@@ -13,11 +13,11 @@ import Azurite.AzFloat.Equiv.LnEncl
 import Azurite.AzFloat.Equiv.PiBracket
 import Azurite.AzFloat.Equiv.Compare
 import Azurite.AzFloat.Equiv.Constants
-import Azurite.AzNat.Equiv.TangentNumbers
+import Azurite.AzNat.Equiv.Combinatorics.TangentNumbers
 import Azurite.AzNat.Equiv.Sub
 import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.Transcendental.LogGammaStirling
-import Azurite.BrentZimmermann.Chapter4.StirlingLogGamma
+import Azurite.Theory.Transcendental.LogGammaStirling
+import Azurite.Texts.BrentZimmermann.Chapter4.StirlingLogGamma
 
 /-!
 # Equivalence: the bracket of `ln Γ`

@@ -8,7 +8,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 import Azurite.AzFermat.Basic
-import Azurite.BrentZimmermann.Chapter2.FFT
+import Azurite.Texts.BrentZimmermann.Chapter2.FFT
 
 /-!
 # The FFT over `AzFermat N`
@@ -17,7 +17,7 @@ Algorithms 2.2 (ForwardFFT) and 2.3 (BackwardFFT) of Brent–Zimmermann on array
 residues modulo `2^N + 1`.  The root of unity is a power of two, `ω = 2^e`, so every twiddle
 multiplication is `mulPow2`.  `forwardFFT` takes the natural order to the bit-reversed order and
 `backwardFFT` the bit-reversed order back to the natural order, exactly as the functional
-`BZ.forwardFFT` / `BZ.backwardFFT` of `BrentZimmermann/Chapter2/FFT.lean`; the correspondence,
+`BZ.forwardFFT` / `BZ.backwardFFT` of `Texts/BrentZimmermann/Chapter2/FFT.lean`; the correspondence,
 position by position through `toZMod`, is in `Equiv/FFT.lean`.
 
 The arrays carry their size in the type (`{ b // b.size = 2^k }`) so that every index is

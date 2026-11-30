@@ -8,7 +8,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 import Azurite.AzRat.Construct
-import Azurite.AzNat.TangentNumbers
+import Azurite.AzNat.Combinatorics.TangentNumbers
 import Azurite.AzNat.ShiftLeft
 import Azurite.AzNat.Sub
 

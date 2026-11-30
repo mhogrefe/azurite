@@ -11,7 +11,7 @@ import Azurite.AzFloat.CosBracket
 import Azurite.AzFloat.Equiv.Interval
 import Azurite.AzFloat.Equiv.Rem
 import Azurite.AzFloat.Equiv.LambertWBracket
-import Azurite.Transcendental.Cos
+import Azurite.Theory.Transcendental.Cos
 import Azurite.AzFloat.Equiv.NegRound
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds

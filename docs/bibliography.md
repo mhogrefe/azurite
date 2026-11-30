@@ -25,30 +25,30 @@ GMP-backed and which serves as the benchmark baseline.
 
 ## Texts formalized
 
-The `BasuPollackRoy/`, `GathenGerhard/`, `CrandallPomerance/` and `CohenLenstra/`
+The `Texts/BasuPollackRoy/`, `Texts/GathenGerhard/`, `Texts/CrandallPomerance/` and `Texts/CohenLenstra/`
 directories follow these sources statement by statement.
 
 - **(BPR)** Saugata Basu, Richard Pollack, Marie-Françoise Roy. *Algorithms in Real
   Algebraic Geometry*, 2nd ed. Algorithms and Computation in Mathematics 10.
-  Springer, 2006. — `Azurite/BasuPollackRoy/` (Chapters 1–4, 8, 10), the signed
+  Springer, 2006. — `Azurite/Texts/BasuPollackRoy/` (Chapters 1–4, 8, 10), the signed
   subresultant, Cauchy index and Tarski query algorithms in `AzPolynomial/`, the
   determinant, rank, signature and characteristic-polynomial algorithms in `AzMatrix/`,
   and `AzFormula/`.
 - **(GG)** Joachim von zur Gathen, Jürgen Gerhard. *Modern Computer Algebra*, 3rd ed.
-  Cambridge University Press, 2013. — `Azurite/GathenGerhard/Chapter14/` and the
+  Cambridge University Press, 2013. — `Azurite/Texts/GathenGerhard/Chapter14/` and the
   finite-field factorization rail in `AzPolynomial/` (distinct-degree factorization,
   equal-degree splitting, Ben-Or's irreducibility test).
 - **(C&P)** Richard Crandall, Carl Pomerance. *Prime Numbers: A Computational
-  Perspective*, 2nd ed. Springer, 2005. — `Azurite/CrandallPomerance/` (Chapter 2:
+  Perspective*, 2nd ed. Springer, 2005. — `Azurite/Texts/CrandallPomerance/` (Chapter 2:
   Chinese remaindering and Garner's algorithm; Chapter 4: primality proving), the
   `n − 1`, `n + 1` and finite-field tests in `AzNat/` and `AzPolynomial/`, and the Gauss
   sum test.
 - **(CL)** Henri Cohen, Hendrik W. Lenstra, Jr. Primality testing and Jacobi sums.
-  *Mathematics of Computation* 42 (1984), no. 165, 297–330. — `Azurite/CohenLenstra/`
-  (the `Theorem_*`, `Proposition_*`, `Lemma_*`, `Method_*` files), `Azurite/APRCL/`.
+  *Mathematics of Computation* 42 (1984), no. 165, 297–330. — `Azurite/Texts/CohenLenstra/`
+  (the `Theorem_*`, `Proposition_*`, `Lemma_*`, `Method_*` files), `Azurite/Primality/APRCL/`.
 - **(CLI)** Henri Cohen, Arjen K. Lenstra. Implementation of a new primality test.
   *Mathematics of Computation* 48 (1987), no. 177, 103–121, with supplement S1–S4. —
-  `Azurite/CohenLenstra/Impl_*.lean`, `Azurite/APRCL/` (the certificate checker and the
+  `Azurite/Texts/CohenLenstra/Impl_*.lean`, `Azurite/Primality/APRCL/` (the certificate checker and the
   (5.5) selection).
 - Leonard M. Adleman, Carl Pomerance, Robert S. Rumely. On distinguishing prime
   numbers from composite numbers. *Annals of Mathematics* (2) 117 (1983), no. 1,
@@ -60,7 +60,7 @@ directories follow these sources statement by statement.
   Cambridge Monographs on Applied and Computational Mathematics 18. Cambridge
   University Press, 2010. — `AzNat/`: binary GCD (Algorithm 1.18), Toom–Cook
   multiplication (§1.3), divide-and-conquer division, integer roots (§1.5);
-  `BrentZimmermann/Chapter2`: the discrete Fourier transform over a ring (§2.3.1),
+  `Texts/BrentZimmermann/Chapter2`: the discrete Fourier transform over a ring (§2.3.1),
   toward the Schönhage–Strassen multiplication (§2.3.3); `AzFloat/`: Chapter 3
   (floating-point arithmetic) is the designated source for the arithmetic, as the arc
   proceeds (`docs/azfloat_plan.md`).
@@ -101,7 +101,7 @@ directories follow these sources statement by statement.
   Computational Physics* 1 (1967), 397–405. — the binary GCD in `AzNat/Gcd.lean` and
   `AzInt/` (extended form).
 - Harvey L. Garner. The residue number system. *IRE Transactions on Electronic
-  Computers* EC-8 (1959), 140–147. — `CrandallPomerance/Chapter2/Algorithm_2_1_7.lean`.
+  Computers* EC-8 (1959), 140–147. — `Texts/CrandallPomerance/Chapter2/Algorithm_2_1_7.lean`.
 - David Y. Y. Yun. On square-free decomposition algorithms. *Proceedings of SYMSAC
   '76*, ACM, 1976, 26–35. — `AzPolynomial/SquarefreeFactorization.lean`,
   `AzMvPolynomial/` multivariate Yun.
@@ -110,9 +110,9 @@ directories follow these sources statement by statement.
   `AzPolynomial/EqualDegreeSplitting.lean` (GG Algorithm 14.8).
 - Michael Ben-Or. Probabilistic algorithms in finite fields. *Proceedings of the 22nd
   IEEE Symposium on Foundations of Computer Science*, 1981, 394–398. —
-  `AzPolynomial/IrreducibleOrFactor.lean`, `GathenGerhard/Chapter14/Theorem_14_2.lean`.
+  `AzPolynomial/IrreducibleOrFactor.lean`, `Texts/GathenGerhard/Chapter14/Theorem_14_2.lean`.
 - Elwyn R. Berlekamp. Factoring polynomials over finite fields. *Bell System Technical
-  Journal* 46 (1967), 1853–1859. — root finding in `CohenLenstra/Method_10_2.lean`.
+  Journal* 46 (1967), 1853–1859. — root finding in `Texts/CohenLenstra/Method_10_2.lean`.
 - Erwin H. Bareiss. Sylvester's identity and multistep integer-preserving Gaussian
   elimination. *Mathematics of Computation* 22 (1968), 565–578. — `AzMatrix/` Bareiss
   determinant and rank (BPR Algorithm 8.16).
@@ -125,14 +125,14 @@ directories follow these sources statement by statement.
 ## Primality
 
 - Vaughan R. Pratt. Every prime has a succinct certificate. *SIAM Journal on
-  Computing* 4 (1975), no. 3, 214–220. — `AzNat/Pratt.lean` (Lucas–Pratt certificates).
+  Computing* 4 (1975), no. 3, 214–220. — `AzNat/Prime/Pratt.lean` (Lucas–Pratt certificates).
 - Gary L. Miller. Riemann's hypothesis and tests for primality. *Journal of Computer
   and System Sciences* 13 (1976), no. 3, 300–317; and Michael O. Rabin. Probabilistic
   algorithm for testing primality. *Journal of Number Theory* 12 (1980), no. 1,
-  128–138. — `AzNat/MillerRabin.lean`.
+  128–138. — `AzNat/Prime/MillerRabin.lean`.
 - Jon Sorenson, Jonathan Webster. Strong pseudoprimes to twelve prime bases.
   *Mathematics of Computation* 86 (2017), no. 304, 985–1003. — the source of the
-  pseudoprime 3317044064679887385961981 used as a guard in `AzNat/IsPrime.lean` and in
+  pseudoprime 3317044064679887385961981 used as a guard in `AzNat/Prime/IsPrime.lean` and in
   `Examples.lean`.
 - François Arnault. Constructing Carmichael numbers which are strong pseudoprimes to
   several bases. *Journal of Symbolic Computation* 20 (1995), no. 2, 151–161. — the
@@ -143,8 +143,8 @@ directories follow these sources statement by statement.
   discussion of the Lucas–Lehmer stage (`docs/aprcl_implementation_plan.md`).
 - Henry C. Pocklington. The determination of the prime or composite nature of large
   numbers by Fermat's theorem. *Proceedings of the Cambridge Philosophical Society* 18
-  (1914–1916), 29–30. — `CrandallPomerance/Chapter4/` (Theorem 4.1.3) and the order
-  climbs in `CohenLenstra/`.
+  (1914–1916), 29–30. — `Texts/CrandallPomerance/Chapter4/` (Theorem 4.1.3) and the order
+  climbs in `Texts/CohenLenstra/`.
 - John Brillhart, Derrick H. Lehmer, John L. Selfridge. New primality criteria and
   factorizations of 2^m ± 1. *Mathematics of Computation* 29 (1975), no. 130, 620–647.
   — the BLS tests, C&P Theorems 4.1.5 and 4.2.10.
@@ -154,7 +154,7 @@ directories follow these sources statement by statement.
 - Sergei Konyagin, Carl Pomerance. On primes recognizable in deterministic polynomial
   time. In *The Mathematics of Paul Erdős I*, Algorithms and Combinatorics 13,
   Springer, 1997, 176–198. — C&P Theorem 4.1.6 and Algorithm 4.1.7
-  (`AzNat/NMinusOneTest.lean`).
+  (`AzNat/Prime/NMinusOneTest.lean`).
 - Hendrik W. Lenstra, Jr. Divisors in residue classes. *Mathematics of Computation* 42
   (1984), no. 165, 331–340. — C&P Theorems 4.2.11 and 4.2.12, `lenstraDivisors`.
 - Hendrik W. Lenstra, Jr. Galois theory and primality testing. In *Orders and their

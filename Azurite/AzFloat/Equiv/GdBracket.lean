@@ -10,8 +10,8 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzFloat.GdBracket
 import Azurite.AzFloat.Equiv.AtanRatBracket
 import Azurite.AzFloat.Equiv.TanhBracket
-import Azurite.Transcendental.Catalan
-import Azurite.Transcendental.Gudermannian
+import Azurite.Theory.Transcendental.Catalan
+import Azurite.Theory.Transcendental.Gudermannian
 
 /-!
 # Equivalence: the bracket of the Gudermannian

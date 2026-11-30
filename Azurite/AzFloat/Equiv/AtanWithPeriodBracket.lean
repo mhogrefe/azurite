@@ -9,7 +9,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 import Azurite.AzFloat.AtanWithPeriodBracket
 import Azurite.AzFloat.Equiv.AtanBracket
-import Azurite.Transcendental.NivenTan
+import Azurite.Theory.Transcendental.NivenTan
 
 /-!
 # Equivalence: the bracket of `arctan (x) u / (2π)`

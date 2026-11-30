@@ -16,7 +16,7 @@ import Azurite.AzFloat.Equiv.PochhammerWidth
 # Equivalence: the local extrema of the Gamma function
 
 `gammaExtremumPrecRound n p mode` is the correct rounding of `Γ(psiZeroAt n)`, the value of
-`Γ` at the `n`-th real zero of `ψ` (`Transcendental/PsiZero.lean`), or `(nan, .eq)` when the
+`Γ` at the `n`-th real zero of `ψ` (`Theory/Transcendental/PsiZero.lean`), or `(nan, .eq)` when the
 fuel runs out (`gammaExtremumPrecRound_eq_or`); `gammaExtremumPrecRoundFuel_zivSpec` adds
 that every large enough fuel gives the value wherever it is no rounding boundary.
 

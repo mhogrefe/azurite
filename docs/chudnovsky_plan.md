@@ -65,7 +65,7 @@ the points `ω₁/2 + h₁ω₁ + h₂ω₂`.  Fix `0 < ν < 1`, `N` large, `L =
   gives `η₂` from `η₁`; Legendre then gives `η₁ = π/ω₁` up to an algebraic factor.
 * The period integrals `ω₁ = Γ(1/4)²/√(8π)` and its analogue for `Γ(1/3)`: that the lattice
   with these periods has `g₂ = 4, g₃ = 0` (resp. `g₂ = 0, g₃ = 4`).  The Beta integrals are
-  in `Transcendental/GammaAGM.lean`.
+  in `Theory/Transcendental/GammaAGM.lean`.
 
 ## Specialization
 
@@ -121,7 +121,7 @@ Self-contained; complete proofs with explicit constants.
 
 ### Progress on M6
 
-**Lemmas 1–5 DONE (2026-11-18)**, `Azurite/Feldman/Dirichlet.lean`, `Azurite/Feldman/Liouville.lean`.
+**Lemmas 1–5 DONE (2026-11-18)**, `Azurite/Theory/Feldman/Dirichlet.lean`, `Azurite/Theory/Feldman/Liouville.lean`.
 Differences from the paper, all recorded in the module docstrings:
 
 * Lemma 1: `dirichlet_box` takes the number `N` of subdivisions as a parameter
@@ -144,7 +144,7 @@ then Theorem 3.
 
 ### Plan for Lemmas 6 and 7 (2026-11-18)
 
-**Lemma 6** (`Azurite/Feldman/Interpolation.lean`), by norms instead of the explicit cofactor
+**Lemma 6** (`Azurite/Theory/Feldman/Interpolation.lean`), by norms instead of the explicit cofactor
 formula (2).  `f(z) = ∑_{l<q} P_l(z) e^{lz}`, `deg P_l < q₀`, `D = d/dz`, `‖·‖₁` the sum of the
 absolute values of the coefficients.
 1. `f⁽ˢ⁾(z) = ∑_l e^{lz} ((D + l)^s P_l)(z)`; at `z = 2πix` the exponentials are `1`, so
@@ -182,7 +182,7 @@ those `q`, and `gammaPrecRound` on the floats that are quarter- or half-integers
 is known for other denominators (the transcendence of `Γ(1/5)` is open), so the general loop
 keeps its fuel.
 
-**Lemma 6 DONE (2026-11-19)**, `Azurite/Feldman/Interpolation.lean`, as planned above:
+**Lemma 6 DONE (2026-11-19)**, `Azurite/Theory/Feldman/Interpolation.lean`, as planned above:
 `l1_le_of_iteratedDeriv_le`.  Next: Lemma 7, then Theorem 3.
 
 ### Deliverable after M7 (user request, 2026-11-19)
@@ -195,7 +195,7 @@ the irrationality proof as its termination argument (the swap recipe of the
 pending-irrationality notes), for the constants `Γ(1/4)`, `Γ(1/3)` and for the values derived
 from them and from `√π` by reflection, duplication and the recurrence.
 
-**Lemma 7 DONE (2026-11-19)**, `Azurite/Feldman/Hermite.lean`, as planned: `norm_le_of_small_jets`
+**Lemma 7 DONE (2026-11-19)**, `Azurite/Theory/Feldman/Hermite.lean`, as planned: `norm_le_of_small_jets`
 with abstract nodes.  All of Fel'dman's §1 is now formal.  Next: **Theorem 3** (pp. 68–72):
 the auxiliary function by `dirichlet_box`, the zero step by `liouville_gaussian`, Lemma B by
 `norm_le_of_small_jets` (nodes `πix`, `ρ = π/2`; needs `D ≥ ((π/2)^{2y₀}(y₀!)²)^T` and Cauchy's
@@ -243,22 +243,22 @@ and `V(s, x, ξ) = Q₁(ξ) + i Q₂(ξ)` with `Q₁, Q₂ ∈ ℤ[X]` of degree
 `q₀ = a₀ n b`, `c = a_c N b²`, `g = 4 n c`, with `a_q = 1200`, `a_s = 41 a_q`, `a_x = 27`,
 `a₀ = 24 a_s a_x / a_q = 26568`, `a_c = 3a_s + 6a₀ + 30`, `Φ = 5 b s₀ q₀`.
 
-**Files**: `Feldman/Dirichlet` (finset wrapper), `Feldman/ExpPoly` (more `l1`, `shiftDZ`,
-`reI`/`imI`), `Feldman/Auxiliary` (`V`, bounds, `Q₁`, `Q₂`), `Feldman/Extrapolation` (Hermite at
-`πix`), `Feldman/Theorem3` (core with exponent hypotheses, then the parameter choice).
+**Files**: `Theory/Feldman/Dirichlet` (finset wrapper), `Theory/Feldman/ExpPoly` (more `l1`, `shiftDZ`,
+`reI`/`imI`), `Theory/Feldman/Auxiliary` (`V`, bounds, `Q₁`, `Q₂`), `Theory/Feldman/Extrapolation` (Hermite at
+`πix`), `Theory/Feldman/Theorem3` (core with exponent hypotheses, then the parameter choice).
 
-**Theorem 3 progress (2026-11-19).**  Done and compiling: `Feldman/Dirichlet` (`dirichlet_box`
-for Fintype indices, `dirichlet_box_finset`), `Feldman/ExpPoly`, `Feldman/Auxiliary` (all of
-`auxV`, bounds, `auxV_eq_sum`, `auxV_eq_aeval`, `auxQ` degree and heights), `Feldman/Extrapolation`
+**Theorem 3 progress (2026-11-19).**  Done and compiling: `Theory/Feldman/Dirichlet` (`dirichlet_box`
+for Fintype indices, `dirichlet_box_finset`), `Theory/Feldman/ExpPoly`, `Theory/Feldman/Auxiliary` (all of
+`auxV`, bounds, `auxV_eq_sum`, `auxV_eq_aeval`, `auxQ` degree and heights), `Theory/Feldman/Extrapolation`
 (`extrapolate`, `extrapolate_deriv`, nodes `πix` for **`0 ≤ x ≤ X` only** — one-sided, so the
 exponent hypotheses read `42 q ≤ s₀`, `(s₀ − 42q) x₀ ≥ b s₀ + c + W + Y + 2`,
 `Φ ≥ 2 b s₀ q₀ + 2 b s₀ + c + W + Y + 4b + 6`, Dirichlet with `2 s₀ (x₀ + 1)` forms), and in
-`Feldman/Theorem3`: the structure `Thm3Data` (fields `h2`–`h6`, `Y = 2n(c+W) + 2bn + 3(q₀+n)Nb`),
+`Theory/Feldman/Theorem3`: the structure `Thm3Data` (fields `h2`–`h6`, `Y = 2n(c+W) + 2bn + 3(q₀+n)Nb`),
 `norm_auxV_le_two_pow`, `norm_auxV_pi_sub_le`, `auxV_ξ_eq_zero` (Liouville).  Remaining in
 `Theorem3`: the step `Z(X) ⟹ Z(2X)`, the start by Dirichlet, the end by Lemma 6, the
 parameter choice; then Theorem 4.
 
-**THEOREM 3 DONE (2026-11-19)**: `feldman_theorem3` in `Azurite/Feldman/Theorem3.lean`, via
+**THEOREM 3 DONE (2026-11-19)**: `feldman_theorem3` in `Azurite/Theory/Feldman/Theorem3.lean`, via
 `Thm3Data.false`.  Final parameters: `q = 1000 N b`, `s₀ = 84000 N b`, `x₀ = 43 n b`,
 `q₀ = 29568 n b`, `c = 429435 N b²`, `g = 4 n c`, `Φ = 4 b s₀ q₀`; hypotheses `n ≤ N`, `b ≥ 1`,
 `(n + 1) H ≤ 2^(N b)`, `2^23 N b ≤ 2^b`.  Statement: `1 ≤ ‖ξ − π‖ · 2^Φ`.
@@ -269,7 +269,7 @@ its root nearest `π` (`norm_aeval_ge_dist_root`), Theorem 3; then the transcend
 `≤ τ < 3` of `ℚ(π)` in the form the Chudnovsky argument uses (M6 complete), and as a corollary
 the transcendence of `π`.
 
-**THEOREM 4 DONE, M6 COMPLETE (2026-11-19)**: `Azurite/Feldman/Theorem4.lean`.
+**THEOREM 4 DONE, M6 COMPLETE (2026-11-19)**: `Azurite/Theory/Feldman/Theorem4.lean`.
 `pi_measure`: for `P ∈ ℤ[X]`, `P ≠ 0`, `deg P ≤ t`, height `≤ 2^t`, `t ≥ 1`, `b = 2 size t + 30`:
 `1 ≤ ‖P(π)‖ · 2^(kappa t b · t)`, `kappa N b = 1 + b + 2Nb + 9934848000 N b³`.  So
 `log₂ |P(π)| ≥ −O(t² log³ t)`: type `≤ 2 + ε`, which is what step 5 of the proof of
@@ -320,7 +320,7 @@ periodicity, Laurent expansion, `℘′² = 4℘³ − g₂℘ − g₃`), then 
 
 Order of work: F1, F3, F4 (pure series/ODE), F2, F7, F5, F6, F8, F9.
 
-**F1, F3 (`℘″`), F4 DONE (2026-11-19)**: `Azurite/Chudnovsky/Zeta.lean` (`weierstrassZeta`,
+**F1, F3 (`℘″`), F4 DONE (2026-11-19)**: `Azurite/Theory/Chudnovsky/Zeta.lean` (`weierstrassZeta`,
 `deriv_weierstrassZeta`, `weierstrassZeta_neg`), `QuasiPeriod.lean` (`quasiPeriod`,
 `weierstrassZeta_add_coe`, `quasiPeriod_int_combo`, `weierstrassZeta_half_add`), `Values.lean`
 (`halfValue`, `four_mul_halfValue_cube`, `derivWeierstrassP_half_add`,
@@ -391,16 +391,16 @@ real axis if `e₁ > 0` (`√e₁ = I₊`), imaginary axis if `e₁ < 0` (`√|e
 `I₊ = ∫₁^∞ ds/√(s³ − 1) = ⅓B(1/6, 1/2)`; `e₁ = 0` is excluded by non-integrability.  One generic
 "half-period integral" lemma (monotone substitution `t = p(x)`).
 
-**P1 (algebraic part) DONE (2026-11-19)**: `Chudnovsky/Transfer.lean`, theorem `transfer`:
+**P1 (algebraic part) DONE (2026-11-19)**: `Theory/Chudnovsky/Transfer.lean`, theorem `transfer`:
 `∃ 𝒟 ≠ 0`, `deg 𝒟 ≤ d(gM + Dρ)`, `‖𝒟‖₁ ≤ d!((D+1) LM (d·lam)^D)^d`,
 `|𝒟(ϖ)| ≤ |δ|^D |M(ϖ,e)| · d · d! B₁^d max(1,|e|)^d`.  Still to do for P1: combine with the
 measure (`pi_measure`, and its analogue for `2π/√3`), and the `𝒪_F`-coefficient version
-(`Q = A + τB`, norm trick).  `Chudnovsky/RealStructure.lean` (conjugation, mean values) is also
+(`Q = A + τB`, norm trick).  `Theory/Chudnovsky/RealStructure.lean` (conjugation, mean values) is also
 done and registered.
 
-**P1 complete, P2/P3 complete (2026-11-19).**  `Chudnovsky/PairMeasure.lean`
+**P1 complete, P2/P3 complete (2026-11-19).**  `Theory/Chudnovsky/PairMeasure.lean`
 (`exists_pairMeasure`: `HasMeasure ϖ c₀` and a relation `R(ϖ, e) = 0`, `R ≠ 0`, give
-`PairMeasure ϖ e τ c`) and `Chudnovsky/Derivation.lean` (`iteratedDeriv_aeval`, sizes).  The
+`PairMeasure ϖ e τ c`) and `Theory/Chudnovsky/Derivation.lean` (`iteratedDeriv_aeval`, sizes).  The
 variables are `Z = 2z`, `T = 2ζ` (so that the values at `w_h = 1/2 + m + nτ` are integral:
 `Z ↦ 1 + 2m + 2nτ`, `P, Y ↦ e`, `P′ ↦ 0`, `T ↦ ϖ(1 + 2m + 2nα)`, `W ↦ ϖ`).
 
@@ -413,7 +413,7 @@ variables are `Z = 2z`, `T = 2ζ` (so that the values at `w_h = 1/2 + m + nτ` a
 * Pole cancelling: `E_S(z) = ∏_{l ∈ S}(z − l)`; analytic extensions `p̃`, `q̃` of `E²℘`, `Eζ`
   to `(Λ ∖ S)ᶜ` by a removable-singularity lemma with explicit local representatives
   (`℘ = ℘Except_s + 1/(z−s)² − 1/s²`); `ψ̃ = ∑ c_λ (2z)^λ₀ p̃^λ₁ (2q̃)^λ₂ E^(3L − 2λ₁ − λ₂)`.
-* Schwarz lemma on a bounded open set (generalize `Feldman/Hermite.lean`); zeros of order `N`
+* Schwarz lemma on a bounded open set (generalize `Theory/Feldman/Hermite.lean`); zeros of order `N`
   from `iteratedDeriv` (`natCast_le_analyticOrderAt…`).
 * No inner induction on the order: Cauchy's estimate for `Φ` itself on `|z − w| = 1/4`, with
   `|E(z)| ≥ 4^(−|S|)` there.  Result:
@@ -427,7 +427,7 @@ variables are `Z = 2z`, `T = 2ζ` (so that the values at `w_h = 1/2 + m + nτ` a
 
 ## STATUS 2026-11-19 (night): the core is PROVEN
 
-`Chudnovsky/Theorem.lean`: **`CMData.ev2_ne_zero`** (for a CM lattice as in `CMData`, a
+`Theory/Chudnovsky/Theorem.lean`: **`CMData.ev2_ne_zero`** (for a CM lattice as in `CMData`, a
 Fel'dman-type measure for `ϖ = η(1)` implies that `ϖ` and `e = ℘(1/2)` are algebraically
 independent) and **`chudnovsky_rho`** (the instance `ℤ[ρ]`: `2π/√3` and `℘(1/2)`), by plan B′:
 `Schwarz`, `Bounds`, `AuxFunction` (analysis), `Rep`, `Start`, `Independence` (arithmetic,
@@ -440,7 +440,7 @@ Remaining (F7 and consequences):
    `Re z = 1/2` is `π > 0` and `℘′² ≤ 0` there, so `g₂ ≥ 4π² > 0`; on the real axis
    `℘(4℘² − g₂) = ℘′² ≥ 0`, `℘ → +∞` at `0`, so `℘ ≥ √g₂/2` on `(0, 1)` by connectedness.
 2. Periods as Gamma values: `1/2 = ∫_{e₁}^∞ dt/√(4t³ − g₂t − g₃)` (monotone substitution on
-   `(0, 1/2]`), evaluated with `Transcendental/GammaAGM.lean`:
+   `(0, 1/2]`), evaluated with `Theory/Transcendental/GammaAGM.lean`:
    `e₁(ℤ[i]) = Γ(1/4)⁴/(8π)`, `e₁(ℤ[ρ]) = Γ(1/3)⁶/(2^(8/3)π²)` (sign of `e₁(ℤ[ρ])` first).
 3. Corollaries: `π, Γ(1/4)` and `π, Γ(1/3)` algebraically independent; irrationality of the
    `Γ` values at rationals with denominators 2, 3, 4, 6; then fuel-free `zivLoopCertified`
@@ -480,14 +480,14 @@ and by `integral_image_eq_integral_abs_deriv_smul`:
 irrationality of `Γ(q)`, `q ∉ ℤ` with denominator 2, 3, 4, 6 (reflection and duplication
 formulas, recurrence); fuel-free `Γ` in AzFloat for those arguments.
 
-**2026-11-19 (late): `Γ(1/3)` DONE.**  `Chudnovsky/{AlgOver,HalfPeriod,AxisODE,PeriodRho,
+**2026-11-19 (late): `Γ(1/3)` DONE.**  `Theory/Chudnovsky/{AlgOver,HalfPeriod,AxisODE,PeriodRho,
 GammaThird}.lean`: `not_algOver_gamma_one_third`, `irrational_gamma_one_third`.  Next: the
 other values of the `ℤ[ρ]` family (`Γ(2/3)`, `Γ(1/6)`, `Γ(5/6)`: reflection and duplication,
 with the `AlgOver` calculus), then `ℤ[i]` (the field `hg` of its `CMData` instance and
 `e₁ = Γ(1/4)⁴/(8π)`), then the AzFloat side.
 
-**2026-11-19 (final math): ALL GAMMA COROLLARIES DONE.**  `Chudnovsky/PeriodI.lean`
-(`g₂_latI`, `iE_eq`) and `Chudnovsky/GammaValues.lean`: `cmI`, `not_algOver_gamma_one_quarter`,
+**2026-11-19 (final math): ALL GAMMA COROLLARIES DONE.**  `Theory/Chudnovsky/PeriodI.lean`
+(`g₂_latI`, `iE_eq`) and `Theory/Chudnovsky/GammaValues.lean`: `cmI`, `not_algOver_gamma_one_quarter`,
 `not_algOver_gamma_three_quarters`, `not_algOver_gamma_two_thirds`,
 `not_algOver_gamma_one_sixth`, `not_algOver_gamma_five_sixths`, `irrational_gamma_one_half`,
 **`irrational_gamma_of_den`** (`Γ(q)` irrational for every rational `q` with denominator
@@ -497,7 +497,7 @@ unconditional correctness theorems).
 **AzFloat side: DONE 2026-11-19.**  The widths of the Stirling bracket of `ln Γ` and of the
 pieces of `Γ` are proven (`AzFloat/Equiv/EnclWidth.lean`, `Equiv/LnGammaWidth.lean`,
 `Equiv/LnGammaEventually.lean`, `Equiv/GammaWidth.lean`, `Equiv/GammaRatBracket.lean`,
-`Transcendental/StirlingTermBound.lean`); with `irrational_gamma_of_den` they give the Ziv
+`Theory/Transcendental/StirlingTermBound.lean`); with `irrational_gamma_of_den` they give the Ziv
 certificates `gammaApprox_cert` and `gammaRatApprox_cert` (`Equiv/GammaCertificate.lean`).
 `gammaPrecRound` / `reciprocalGammaPrecRound` at the floats `n/4` that are not integers and
 `gammaRatPrecRound` / `reciprocalGammaRatPrecRound` at the denominators `2, 3, 4, 6` run
@@ -516,7 +516,7 @@ Gauss's constant `1/AGM(1, √2) = Γ(1/4)²/(2π √(2π))` and the lemniscate 
 irrational (`irrational_gauss`, `irrational_lemniscate`), and their rounded functions are free
 of fuel too.  M7 is complete.
 
-**Beta values (2026-11-19).**  `Azurite/Chudnovsky/BetaValues.lean`: for rational `a`, `b`
+**Beta values (2026-11-19).**  `Azurite/Theory/Chudnovsky/BetaValues.lean`: for rational `a`, `b`
 that are not integers, `B(a, b)` is irrational when `a + b` is a positive integer (`π` over
 an algebraic sine) and when `a + b` is not an integer and the denominators both divide `4` or
 both divide `6` (`irrational_beta_of_den`).  Each `Γ(N/4)` is `Γ(1/4)^d` and each `Γ(N/6)` is

@@ -12,7 +12,7 @@ import Azurite.AzFloat.Constants
 import Azurite.AzFloat.Div
 import Azurite.AzFloat.Ln2Bracket
 import Azurite.AzInt.Instances
-import Azurite.BrentZimmermann.Chapter4.BrentSalamin
+import Azurite.Texts.BrentZimmermann.Chapter4.BrentSalamin
 
 /-!
 ## The bracket of `π`: Machin's formula by binary splitting, and Brent–Salamin

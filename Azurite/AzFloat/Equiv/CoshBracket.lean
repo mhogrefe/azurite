@@ -10,7 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzFloat.CoshBracket
 import Azurite.AzFloat.Equiv.Atan2Bracket
 import Azurite.AzFloat.Equiv.PowRatBracket
-import Azurite.Transcendental.Sinh
+import Azurite.Theory.Transcendental.Sinh
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 
 /-!

@@ -9,7 +9,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 import Azurite.AzFloat.BetaBracket
 import Azurite.AzFloat.Equiv.GammaBracket
-import Azurite.BrentZimmermann.Chapter4.StirlingLogGamma
+import Azurite.Texts.BrentZimmermann.Chapter4.StirlingLogGamma
 
 /-!
 # Equivalence: the bracket of the Beta function

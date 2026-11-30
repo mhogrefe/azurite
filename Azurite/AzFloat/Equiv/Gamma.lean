@@ -14,7 +14,7 @@ import Azurite.AzFloat.Equiv.GammaSpecial
 import Azurite.AzFloat.Equiv.ZivSpec
 import Azurite.AzFloat.Equiv.Pow2
 import Azurite.AzFloat.Equiv.Div
-import Azurite.AzNat.Equiv.Factorial
+import Azurite.AzNat.Equiv.Combinatorics.Factorial
 
 /-!
 # Equivalence: `Γ` and `1/Γ`

@@ -28,7 +28,7 @@ It is the exponential of `barnesGLnEncl`, an enclosure of `ln |G(x)|`:
   `ln G(y + 1) = y²/4 + y ln Γ(y + 1) − (y (y + 1)/2 + 1/12) ln y − ln A − μ(y)`, with
   `μ(y) = τ₁ − τ₂ + ⋯`, `τ_k = |B_{2k+2}| / (2k (2k + 1) (2k + 2) y^{2k})` — the terms of the
   constant (`glaisherTermEncl`), summed by `altSumLoop`; they envelop the remainder at every
-  real `y > 0` (`Transcendental/BarnesG.lean`).  So
+  real `y > 0` (`Theory/Transcendental/BarnesG.lean`).  So
 
     `ln |G(x)| = y²/4 + (x − 1) ln Γ(Y) − (y (y + 1)/2 + 1/12) ln y − ln A − μ(y) + ln P`,
 

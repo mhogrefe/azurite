@@ -10,7 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzFloat.AsinWithPeriodBracket
 import Azurite.AzFloat.Equiv.AsinBracket
 import Azurite.AzFloat.Equiv.AtanWithPeriodBracket
-import Azurite.Transcendental.NivenSin
+import Azurite.Theory.Transcendental.NivenSin
 
 /-!
 # Equivalence: the bracket of `arcsin (x) u / (2π)`

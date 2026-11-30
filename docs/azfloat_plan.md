@@ -501,7 +501,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   step `x₁ = x₀ − f(x₀)/f'(x₀)` with `x₁ − ζ = O(|x₀ − ζ|²)`, halving `|x₁ − ζ| ≤ |x₀ − ζ|/2` near
   the zero, the iteration (4.2), order of convergence at least two (`|e_{n+1}| ≤ K|e_n|²`), and
   (4.3) `e_{n+1} = f''(ζ)/(2f'(ζ)) e_n² + O(|e_n|³)` for `f ∈ C³`.  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/Newton.lean` (namespace `Azurite.BZ`, all proven): Taylor
+  `Azurite/Texts/BrentZimmermann/Chapter4/Newton.lean` (namespace `Azurite.BZ`, all proven): Taylor
   with Lagrange remainder to orders 1–3 between any two points in either order (`uIcc`/`uIoo`,
   through the Cauchy mean value theorem rather than Mathlib's one-directional
   `taylor_mean_remainder_lagrange`), `newtonStep`/`newtonSeq`, `newtonStep_sub_root` (= (4.1)
@@ -521,7 +521,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   `f'(x) = m x^(−(m+1))`, Newton's step is `x + x(1 − xᵐy)/m` (4.4), division-free apart from
   the integer `m`, converging to `y^(−1/m)` from a close enough start; `m = 1, 2` are the
   reciprocal and reciprocal square root (§4.2.2–4.2.3).  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/InverseRoot.lean` (all proven): `inverseRootFun`/`'`/`''`
+  `Azurite/Texts/BrentZimmermann/Chapter4/InverseRoot.lean` (all proven): `inverseRootFun`/`'`/`''`
   (as `y − 1/xᵐ`, `m/x^(m+1)`, `−m(m+1)/x^(m+2)`, `HasDerivAt` for `x ≠ 0`), `inverseRootStep`,
   `inverseRootSeq`, `newtonStep_inverseRootFun` ((4.4) = Newton's step), `rpow_neg_inv_pow_mul`
   and `inverseRootFun_root` (the zero), `inverseRootStep_rel` (relative-error form, the tool
@@ -539,7 +539,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   issues: (4.8) `x_j(2 − x_j y)` is mathematically but not computationally equivalent — in (4.5)
   the correction product needs only `n/2` bits, in (4.8) the product needs `n`; rule: separate
   terms of different order (exception: Schönhage's `3M(n)/2` reciprocal, §3.8).  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/Reciprocal.lean` (all proven): `reciprocalStep`/`Seq`
+  `Azurite/Texts/BrentZimmermann/Chapter4/Reciprocal.lean` (all proven): `reciprocalStep`/`Seq`
   (computable, real-valued), `recipError`, (4.6), (4.7), `reciprocalSeq_sub_inv`
   (`x_j − 1/y = −u_0^(2^j)/y`), `abs_recipError_lt_one_iff`, `tendsto_recipError_iff`,
   `tendsto_reciprocalSeq_iff` (both directions; the "only if" via `|u_0|^(2^j) ≥ 1`),
@@ -557,7 +557,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   `y^(1/2) = y · y^(−1/2)` in one multiplication; Newton on `x² − y` gives Heron (4.10)
   `(x_j + y/x_j)/2`, which divides by `x_j` each step, so (4.9) is expected to be cheaper
   (division vs multiplication cost); both second order; see §3.5.1, §3.8.  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/InverseSqrt.lean` (all proven; goes beyond the text with the
+  `Azurite/Texts/BrentZimmermann/Chapter4/InverseSqrt.lean` (all proven; goes beyond the text with the
   exact error recurrence): `rsqrtStep`/`rsqrtSeq`, `rsqrtError u = 1 − x²y`,
   `rsqrtError_rsqrtStep` (`u' = u²(3 + u)/4`), `|u| ≤ 1 ⇒ |u'| ≤ u²`, `|u_j| ≤ |u_0|^(2^j)`,
   `rsqrtStep_rel` (`ε' = −(3ε² + ε³)/2`, via `inverseRootStep_rel`), `rsqrtStep_pos`,
@@ -578,7 +578,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   `∑ zⁿ`, where quadratic means `ord e_j ~ 2^j`; `u_0 = z`, `u_j = z^(2^j)`,
   `x_j = (1 − u_j)/(1 − z)`; formal derivative `∑ j a_j z^(j−1)` and integral `∑ a_j/(j+1) z^(j+1)`
   have no integer analogue (Ex. 4.1).  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/FormalPowerSeries.lean` (all proven): `ringReciprocalStep`/
+  `Azurite/Texts/BrentZimmermann/Chapter4/FormalPowerSeries.lean` (all proven): `ringReciprocalStep`/
   `Seq`/`ringRecipError` with (4.6), (4.7) over any `CommRing` (the ℝ version of §4.2.2 is the
   instance, `reciprocalStep_eq_ringReciprocalStep`); `ringReciprocalSeq_one_sub` (`x_j = ∑_{n<2^j} zⁿ`,
   by induction `x_{j+1} = x_j (1 + z^(2^j))` + `Finset.sum_range_add`); in `PowerSeries R`:
@@ -596,7 +596,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   `g'`: `h` costs the same order as `g` when `g'` and division cost no more than `g`.  Example
   `g = ln`: (4.11) `x_{j+1} = x_j + x_j(y − ln x_j)` and Algorithm 4.1 LiftExp (`t = ln x_j` to
   `n` bits, `u = y − t`, `v = x_j u` to `n/2` bits, `x_{j+1} = x_j + v`).  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/FunctionalInverse.lean` (all proven): `inverseStep`/`Seq`,
+  `Azurite/Texts/BrentZimmermann/Chapter4/FunctionalInverse.lean` (all proven): `inverseStep`/`Seq`,
   `inverseStep_eq_newtonStep` (`a/(−b) = −(a/b)` makes this unconditional), `inverseStep_root`,
   `tendsto_inverseSeq` (generic Newton theorem with `f'' = −g''`); `expStep`/`expSeq`,
   `inverseStep_log`; `abs_log_one_add_sub_le` (`|ln(1+ε) − (ε − ε²/2)| ≤ 2|ε|³`, from Mathlib's
@@ -619,7 +619,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   (`ε = y − ln x`); systematically `1/y = x ∑ εᵐ` gives the order-`k` iteration (4.15)
   `x ∑_{m<k} εᵐ`, and `e^y/x = exp ε` gives (4.16) `x ∑_{m<k} εᵐ/m!`; `k = 2` Newton, `k = 3`
   the cubic ones; generalizations in Ex. 4.3, 4.6.  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/HigherOrder.lean` (all proven): `cubicStep` + the two
+  `Azurite/Texts/BrentZimmermann/Chapter4/HigherOrder.lean` (all proven): `cubicStep` + the two
   instance identities (`field_simp; ring`); (4.15) `recipOrderStep`/`Seq` over any `CommRing`,
   `ringRecipError_recipOrderStep` (`ε' = ε^k`, via `mul_neg_geom_sum`) and `ε_j = ε_0^(k^j)`,
   `inv_eq_mul_tsum_geometric`; (4.16) `expOrderStep`/`_two`/`_three`, `exp_eq_mul_exp_sub_log`,
@@ -638,7 +638,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   `cos` too — fixed in §4.3.4, §4.9.1); additive (`x − kc`, periodic, `c = 2π`) vs
   multiplicative (`x/c^k`, `c = 2` for `exp`) reduction, both possible for `sin`; "increase"
   for `Γ` via `xΓ(x) = Γ(x+1)` (§4.5); none known for `erf`.  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/ArgumentReduction.lean` (all proven): structure
+  `Azurite/Texts/BrentZimmermann/Chapter4/ArgumentReduction.lean` (all proven): structure
   `ArgumentReduction f` (reduce, `g`, reconstruct, spec), (4.17) incl. `tan_add'` proven directly
   from `sin_add`/`cos_add` under `cos x ≠ 0`, `cos y ≠ 0`, `1 − tan x tan y ≠ 0` (Mathlib's
   `Real.tan_add` has the `(2k+1)π/2` form), (4.18), tripling, `exp_eq_pow_two_pow`,
@@ -655,7 +655,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   alternating series cancel — `exp(−10)` terms grow until `k > |x|`; 51 terms at 10 digits give
   ~3 digits; use `exp x = 1/exp(−x)`; or a sign-free series for a related function (erf, (4.22)
   vs (4.23); Ex. 4.19–4.20).  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/RepeatedDoubling.lean` (all proven):
+  `Azurite/Texts/BrentZimmermann/Chapter4/RepeatedDoubling.lean` (all proven):
   `abs_exp_sub_sum_div_two_pow_le` (series error at `x/2^k`, from `Real.exp_bound`); the squaring
   error model `squareSeq t θ` with `squareSeq_eq` and `abs_squareSeq_sub_exp_le` — generic
   perturbation lemmas `|(1+a)^e − 1| ≤ (1+|a|)^e − 1`, the product version, `∏(1+|a_i|)^(e_i) ≤
@@ -680,7 +680,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   the `k` squarings lose ≈1 bit each → `n − k` bits; backward summation at precision `n + k`
   through the squarings → `n` bits.  Alternative: `expm1 x = exp x − 1` with a doubling formula
   avoiding loss of significance for small `|x|` (Ex. 4.7–4.9).  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/GuardDigits.lean` (all proven): `abs_one_add_mul_sub_le`
+  `Azurite/Texts/BrentZimmermann/Chapter4/GuardDigits.lean` (all proven): `abs_one_add_mul_sub_le`
   (`|tε| ≤ 2^(−(n+k))`), `relError_one_add_le` (relative `≤ 2^(1−(n+k))`, `k ≥ 1`),
   `abs_mul_one_add_sub_one_le` (compounding with the rounding at `n`); from §4.3.1's
   `abs_squareSeq_sub_exp_le`: `abs_squareSeq_sub_exp_le_of_uniform` (`|ε| ≤ 3η`, `|θ_i| ≤ η`,
@@ -703,7 +703,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   (tripling = 1 mul + 1 square vs two squarings for a factor 4 > 3); drawback: cancellation in
   `e^x − e^(−x)` for small `|x|`, cured by (4.20) `sinh x = (expm1 x − expm1(−x))/2` (Ex. 4.10);
   more in §4.12 (FFT range).  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/DoublingTripling.lean` (all proven): the three formulae
+  `Azurite/Texts/BrentZimmermann/Chapter4/DoublingTripling.lean` (all proven): the three formulae
   (`cosh_eq_sqrt`, `sinh_two_mul_sqrt`, `sinh_three_mul'` from Mathlib's `sinh_three_mul`),
   `three_pow_lt_four_pow`, `sinh_of_exp_perturbed` (`±ρ` on the two exponentials → error
   `ρ cosh x`), `sinh_le_mul_exp` (`sinh x ≤ x eˣ`, all `x`), `relError_sinh_of_exp_ge`
@@ -723,7 +723,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   `2|x|/log 2` guard digits (Lehmer's "catastrophic cancellation"), avoid via `1/exp(−x)`; erf
   series (4.22) (alternating, no exp) vs (4.23) (positive terms, needs `e^(−x²)`), both `Ω(x²)`
   terms for large `|x|` → asymptotic `erfc` (§4.5), continued fraction (4.40) in between.
-  Formalized in `Azurite/BrentZimmermann/Chapter4/PowerSeriesEval.lean` (all proven):
+  Formalized in `Azurite/Texts/BrentZimmermann/Chapter4/PowerSeriesEval.lean` (all proven):
   `hasSum_exp_series` (via `Real.exp_eq_exp_ℝ` + `NormedSpace.expSeries_div_hasSum_exp`),
   `hasSum_log_one_add_series` (from `Real.hasSum_pow_div_log_of_abs_lt_one` at `−x`);
   `abs_exp_sub_sum_le` for ALL `x` (tail = `∑' x^(n+d)/(n+d)!` via
@@ -751,7 +751,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   fails it (tangent/Bernoulli numbers, §4.7.2) → Newton on `arctan` or `sin/cos`.  Entire
   functions (exp, sin): `deg den > deg num`, series converges everywhere; otherwise a boundary
   singularity: `ln(1+x)` and `arctan` have radius 1 (`arctan`: poles at `±i` despite being bounded
-  on ℝ).  Formalized in `Azurite/BrentZimmermann/Chapter4/CoefficientRatio.lean` (all proven):
+  on ℝ).  Formalized in `Azurite/Texts/BrentZimmermann/Chapter4/CoefficientRatio.lean` (all proven):
   `structure RationalRatio a δ` (num/den polynomials, `den` nonvanishing on ℕ, the ratio law),
   `R`, `eq_mul_prod`/`eq_mul_prod_one`, `tendsto_zero_of_degree_lt`,
   `tendsto_leadingCoeff_div_of_degree_eq` (Mathlib's `Polynomial.div_tendsto_atTop_*` composed
@@ -774,7 +774,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   `arctan x = 2 arctan(x/(1+√(1+x²)))` (square roots at `O(M(n))`, §3.5; Ex. 4.8–4.9);
   symmetries: `ln((1+y)/(1−y)) = 2∑ y^(2j+1)/(2j+1)`, `y = x/(2+x)`, halves the terms and
   `y < x/2`, usable once (Ex. 4.11).  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/SeriesReduction.lean` (all proven): `abs_tail_le_of_abs_le`
+  `Azurite/Texts/BrentZimmermann/Chapter4/SeriesReduction.lean` (all proven): `abs_tail_le_of_abs_le`
   (geometric tail, `Summable.of_nonneg_of_le` + `tsum_geometric_of_lt_one`),
   `terms_suffice_direct`, `terms_suffice_reduced` (`A = 0` split off), `exp_terms_suffice_reduced`,
   `two_sqrt_le_add_div` (AM–GM), `exp_eq_sq_exp_half`, `log_one_add_eq_two_mul_log_one_add`
@@ -794,7 +794,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   `O(n)` scalar products + `O(n)` additions, `O(√n)` storage; classical splitting `d = jk`,
   `y = x^k`, `P = ∑_ℓ y^ℓ P_ℓ(x)`, powers `x², …, x^k` (even ones by squaring), inner `P_ℓ` by
   scalar products (NOT Horner), outer Horner in `y`; example `d = 12 = 3·4`: 5 vs `d − 2 = 10`.
-  Formalized in `Azurite/BrentZimmermann/Chapter4/RectangularSplitting.lean` (all proven):
+  Formalized in `Azurite/Texts/BrentZimmermann/Chapter4/RectangularSplitting.lean` (all proven):
   `polyEval_split` (induction on `j` with `sum_range_add`), `hornerEval` + `hornerEval_eq`
   (induction generalizing the coefficient function), `polyEval_eq_horner`, `pow_two_mul_eq_sq`,
   `classicalNonscalar` and its three facts (`≤ d − 2` for `j, k ≥ 2`; `3·4 ↦ 5` by `decide`;
@@ -828,7 +828,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   as `log_7 13 < 4/3`): `d ~ n^(2/3)`, `T = O(n^(1/3) M(n)) ≫ n^(5/3)`; case 2 `M(n) ≪ n^(4/3)`:
   balance first and last terms, `Θ(n √M(n)) ≫ n^(3/2)`; AGM's `O(n^(1+ε))` out of reach (§4.8).
   (The first transcription read `d = M(n)`; the source says `d = √M(n)`, as formalized.)  Formalized
-  in `Azurite/BrentZimmermann/Chapter4/SplittingComplexity.lean` (all proven; costs as reals, no
+  in `Azurite/Texts/BrentZimmermann/Chapter4/SplittingComplexity.lean` (all proven; costs as reals, no
   operation-count model): `splitCost`, `splitCost_ge` (`n^(1/3) M` for all `d ≥ 1`, by cases on
   `d ≤ n^(2/3)`), `splitCost_le_case1` (`3 n^(1/3) M`), `splitCost_le_case2` (`3 n √M`, via
   `M^(1/4) ≤ n^(1/3)` and `√M ≤ n^(2/3)`), `rpow_three_halves_le_mul_sqrt`,
@@ -851,7 +851,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   consecutive partial sums (true here for `x > 0`); `k = ⌊x⌋`: relative error `O(√x e^(−x))` via
   (4.30) `|R_k(k)| ≤ k!/k^(k+1) = O(k^(−1/2) e^(−k))`; precision `n` once `x > n ln 2 + O(ln n)`;
   two-sided Stirling with `e^(1/(12k))`; small `x`: Ex. 4.19 cancellation-free series.
-  Formalized in `Azurite/BrentZimmermann/Chapter4/AsymptoticExpansion.lean` (all proven, Lebesgue
+  Formalized in `Azurite/Texts/BrentZimmermann/Chapter4/AsymptoticExpansion.lean` (all proven, Lebesgue
   integrals on `Ioi x`): `expTail`, `expIntegral`, `integrableOn_expTail` (domination by
   `e^(−u) x^(−(k+1))`, `Integrable.mono'`), `expTail_nonneg/pos` (`setIntegral_pos_iff_support_of_nonneg_ae`,
   `volume (Ioi x) = ⊤`), `expTail_le`, `expTail_succ` (Mathlib's
@@ -881,7 +881,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   |T_{m+1,p}(s)(s+2m+1)/(σ+2m+1)|`; for polynomial time both `m, p → ∞` so Bernoulli numbers must
   be computed on demand (§4.7); prefer expansions with known coefficients (`ln Γ` (4.38) vs
   Stirling for Γ, Ex. 4.42).  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/AsymptoticExamples.lean` (all proven):
+  `Azurite/Texts/BrentZimmermann/Chapter4/AsymptoticExamples.lean` (all proven):
   `tendsto_harmonic_sub_log'` (Mathlib), `harmonic_sub_log_sub_gamma_bounds` (from Mathlib's
   `eulerMascheroniSeq n < γ < eulerMascheroniSeq' n` and `log(1 + 1/N) ≤ 1/N`); `zetaReal`,
   `zetaReal_eq_riemannZeta` (`zeta_eq_tsum_one_div_nat_cpow` + `Complex.ofReal_tsum`/`ofReal_cpow`),
@@ -908,7 +908,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   shrink ⇒ prefer (4.37) when accurate enough; Algorithm 4.2 Erf (`m = ⌈n − (x² + ln x +
   ln π/2)/ln 2⌉`, `(m + 1/2) ln 2 < x²` ⇒ asymptotic at precision `m`, else (4.22) for `x < 1`,
   (4.23) otherwise); `j₀` root of `j(ln j − 2 ln x − 1) = n ln 2`; examples `x = 800, 589`.
-  Formalized in `Azurite/BrentZimmermann/Chapter4/ErrorFunction.lean` (all proven):
+  Formalized in `Azurite/Texts/BrentZimmermann/Chapter4/ErrorFunction.lean` (all proven):
   `gaussTail`/`erfc`/`erf` (own definitions; Mathlib has no erf), `integrableOn_exp_neg_sq_Ioi`
   (from `integrable_exp_neg_mul_sq`), `gaussTail_succ` (parts with `u = t^(−(2k+1))`,
   `v = −e^(−t²)/2`; the `∞` boundary via `e^(−t²) ≤ e^(−t)` for `t ≥ 1`), `gaussTail_le`,
@@ -932,7 +932,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   (x − 1/2) ln x − x + ln(2π)/2 + ∑_{k<m} B_{2k}/(2k(2k−1)x^(2k−1)) + R_m`, `|R_m| ≤` first omitted
   term, same sign (complex `|arg x| < π` version more delicate); ratio `t_{k+1}/t_k ≈ −(k/(πx))²`,
   terms grow for `k > πx`, so `ln|R_m(x)| > −2πx ln x + O(x)`; shift by `Γ(x+1) = xΓ(x)` to a large
-  `x' = x + δ` (Ex. 4.21).  Formalized in `Azurite/BrentZimmermann/Chapter4/StirlingLogGamma.lean`
+  `x' = x + δ` (Ex. 4.21).  Formalized in `Azurite/Texts/BrentZimmermann/Chapter4/StirlingLogGamma.lean`
   (all proven except the remainder bound, which is stated only as a definition `stirlingRem`):
   `zetaReal_two_mul_eq` (Mathlib's `hasSum_zeta_nat`), `one_le_zetaReal_two_mul`,
   `zetaReal_two_mul_le` (`≤ ζ(2) = π²/6` via `hasSum_zeta_two`), `bernoulli_two_mul_eq_zeta`,
@@ -962,7 +962,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   in `Ĉ`, value `lim f_k`, `k`-th approximant (4.41); Euler's (4.39) converges for all `x > 0`, best
   for `E₁` between cancellation and asymptotic regimes, slow for small `x`: use for
   `x ∈ (c₁n, c₂n)`, `c₁ ≈ 0.1`, `c₂ = ln 2` (Ex. 4.24).  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/ContinuedFraction.lean` (all proven) on Mathlib's
+  `Azurite/Texts/BrentZimmermann/Chapter4/ContinuedFraction.lean` (all proven) on Mathlib's
   `GenContFract`: `contFrac` (via `Stream'.Seq.ofStream`; `get?`/`head`/`tail` are `rfl`),
   `approximant := convs'`, `approximant_succ` (shift lemma, `rfl` after `convs'Aux_succ_some`),
   `HasContFracValue`, continuant initial values and recurrences re-exported from Mathlib
@@ -988,7 +988,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   (4.46) to avoid cancellation.  Theorem 4.1: for `a_j, b_j > 0` (`j ≥ 1`), `(f_{2k})` strictly
   increasing, `(f_{2k+1})` strictly decreasing, so `f_{2k} < f < f_{2k+1}` and
   `|f − (f_{m−1}+f_m)/2| < |f_m − f_{m−1}|/2`.  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/ContinuedFractionEval.lean` (all proven), with `b₀` kept as the
+  `Azurite/Texts/BrentZimmermann/Chapter4/ContinuedFractionEval.lean` (all proven), with `b₀` kept as the
   head so (4.42) is `approximant a b k` at `b 0 = 0`: `tailFrac` (well-founded on `k + 1 − j`;
   `tailFrac_shift`, `approximant_eq_tailFrac`, `tailFrac_nonneg`), `backR` (well-founded on
   `k − j`; `backR_pos`, invariant in product form `backR_pred` and quotient form `backR_div`,
@@ -1018,7 +1018,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   `J_ν(x) = (x/2)^ν ∑ (−x²/4)^j/(j! Γ(ν+j+1))` (4.48, also for `ν ∉ ℤ`); second kind
   `Y_ν(x) = lim_{μ→ν} (J_μ cos πμ − J_{−μ})/sin πμ` (4.49); both solve
   `x²y'' + xy' + (x² − ν²)y = 0` (4.50).  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/Bessel.lean` (all proven; Mathlib has no Bessel functions):
+  `Azurite/Texts/BrentZimmermann/Chapter4/Bessel.lean` (all proven; Mathlib has no Bessel functions):
   `besselJTerm`/`besselJ` from (4.48) — Mathlib's `Real.Gamma` is `0` at non-positive integers,
   so `1/Γ = 0` kills the first `−ν` terms for `ν < 0` and (4.48) literally gives the standard
   `J_{−n} = (−1)^n J_n` (`besselJ_neg`); `abs_inv_Gamma_int_le_one`, `summable_besselJTerm`;
@@ -1063,7 +1063,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   `aJ_ν + bY_ν`, and `|Y_ν|` grows exponentially for `ν > ex/2` while `J_ν` is bounded; precisely
   `J_ν(x) ~ (ex/2ν)^ν/√(2πν)`, `Y_ν(x) ~ −√(2/πν) (2ν/ex)^ν` (4.55); Miller is best where the
   series (4.48) cancels catastrophically but asymptotics are not yet accurate (more in §4.12).
-  Formalized in `Azurite/BrentZimmermann/Chapter4/BesselRecurrence.lean` (all proven): (4.51)
+  Formalized in `Azurite/Texts/BrentZimmermann/Chapter4/BesselRecurrence.lean` (all proven): (4.51)
   from the series (`bessel_rec_term`: `c^n_{j+1} + c^{n+2}_j = (n+1) c^{n+1}_{j+1}` after the
   `(x/2)` shift; `besselJNat_recurrence` by `hasSum_nat_add_iff'`/`HasSum.unique`), extended to
   all `ν ∈ ℤ` by `besselJ_neg` (`besselJ_recurrence`, product form; `besselJ_recurrence'` for
@@ -1110,7 +1110,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   tolerable if the `C_k` only feed an Euler–Maclaurin sum whose terms shrink by ≥ 4, or with
   exact rationals; otherwise guard digits or the stable recurrence from (4.57) × `sinh(x/2)/x`:
   `∑_{j≤k} C_j/((2k+1−2j)! 4^{k−j}) = 1/((2k)! 4^k)` (4.60), relative error `O(k² 2^{−n})`.
-  Formalized in `Azurite/BrentZimmermann/Chapter4/BernoulliRecurrence.lean` (all proven, exact,
+  Formalized in `Azurite/Texts/BrentZimmermann/Chapter4/BernoulliRecurrence.lean` (all proven, exact,
   in `ℚ` and `ℚ⟦X⟧`): `scaledBernoulli`; (4.56) is Mathlib's `bernoulliPowerSeries_mul_exp_sub_one`
   (Mathlib's `bernoulli` has `B_1 = −1/2`, matching the text); (4.57) as
   `scaledBernoulliPowerSeries = bernoulliPowerSeries ℚ + C (1/2) X` with even coefficients `C_k`
@@ -1149,7 +1149,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   `2^{2j} − 1` (von Staudt–Clausen: `p ∣ den B_{2j}` iff `(p−1) ∣ 2j`); with `t = tan x`,
   `Dt = 1 + t²`, `D(tⁿ) = n tⁿ⁻¹(1 + t²)`, `Dⁿ t = P_n(t)`, `deg P_n = n + 1`,
   `p_{n,j} = (j−1) p_{n−1,j−1} + (j+1) p_{n−1,j+1}` (4.63), `p_{n,j} = 0` for `n + j` even.
-  Formalized in `Azurite/BrentZimmermann/Chapter4/TangentNumbers.lean` (all proven):
+  Formalized in `Azurite/Texts/BrentZimmermann/Chapter4/TangentNumbers.lean` (all proven):
   `tanDerivPoly : ℕ → ℤ[X]` by `P_{n+1} = P_n'(1 + X²)`; (4.63) split as `p_{n+1,0} = p_{n,1}` and
   `p_{n+1,j+1} = j p_{n,j} + (j+2) p_{n,j+2}` (so the text's `(j−1) p_{n−1,j−1}` term is read as `0`
   at `j = 0`); nonnegativity, parity, `p_{n,j} = 0` for `j > n+1`, `p_{n,n+1} = n!`,
@@ -1197,7 +1197,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   `(1 − 2^{−s})ζ(s) = 1 + 3^{−s} + 5^{−s} + …`; Bernoulli numbers grow more slowly (singularities at
   `±2πi`): `(−1)^{k−1}B_{2k}/(2k)! = 2ζ(2k)/(2π)^{2k}` (4.65), `ζ(2k) = 1 + O(4^{−k})`, so
   `|B_{2k}| ∼ 2(2k)!/(2π)^{2k}` (4.66); (4.64) ⟺ (4.65) via (4.62); fast Bernoulli computation is
-  Ex. 4.41, low-space in §4.10.  Formalized in `Azurite/BrentZimmermann/Chapter4/TangentAlgorithm.lean`
+  Ex. 4.41, low-space in §4.10.  Formalized in `Azurite/Texts/BrentZimmermann/Chapter4/TangentAlgorithm.lean`
   (all proven): the algorithm as a **model over `ℕ`** (not the `AzNat` implementation — per the
   standing "theorems, no algorithms yet" instruction): `tangentInit j = (j−1)!`, `tangentStep`
   (`Function.update`), `tangentPass k a s` (`s` inner steps), `tangentOuter m a r` (`r` passes),
@@ -1234,7 +1234,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   it converges quadratically to `AGM(a_0, b_0)`; useful because (1) quadratic convergence ⇒
   `O(log n)` iterations, (2) each iteration `O(M(n))` (Newton square root, §3.5/§4.2.3), (3)
   suitable starts give `log` directly, other elementary functions less directly, and `π`, `ln 2`.
-  Formalized in `Azurite/BrentZimmermann/Chapter4/AGM.lean` (all proven, real positive starts):
+  Formalized in `Azurite/Texts/BrentZimmermann/Chapter4/AGM.lean` (all proven, real positive starts):
   `agmSeq` by recursion with `agmA`/`agmB`; `agm_pos`; AM–GM `b_{j+1} ≤ a_{j+1}`
   (`Real.sqrt_le_iff` + `nlinarith`), `a` antitone / `b` monotone from index 1; the gap identity
   `a_{j+1} − b_{j+1} = (√a_j − √b_j)²/2`; `≤ (a_j − b_j)/2` and `≤ (a_j − b_j)²/(8 b_j)`
@@ -1263,7 +1263,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   complementary `k' = √(1−k²)`, `K'(k) := K(k')`; Gauss: `1/AGM(1,k) = (2/π) K'(k)` (4.68) — computes
   `K` fast and leads to logarithms; `K(k) = (π/2) ₂F₁(1/2,1/2;1;k²)`, `K(k) = (π/2)(1 + k²/4 + O(k⁴))`
   (4.69), `K'(k) = (2/π) ln(4/k) K(k) − k²/4 + O(k⁴)` (4.70).  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/EllipticIntegrals.lean` (all proven): `ellipticK`/`ellipticE` as
+  `Azurite/Texts/BrentZimmermann/Chapter4/EllipticIntegrals.lean` (all proven): `ellipticK`/`ellipticE` as
   interval integrals (θ-form), `K(0) = E(0) = π/2`, `E ≤ π/2 ≤ K` (`k² < 1`), (4.69) as
   `(π/2)(1 + k²/4) ≤ K(k) ≤ (π/2)(1 + k²/4 + 3k⁴/8)` for `k² ≤ 1/2` (from
   `1 + x/2 ≤ (1−x)^{−1/2} ≤ 1 + x/2 + x²` on `[0, 1/2]` and `∫_0^{π/2} sin² = π/4`, `∫ sin⁴ = 3π/16`);
@@ -1303,7 +1303,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   `ln(x^{2^ℓ}) = 2^ℓ ln x` (gives `ln 2` from `π`); rigorous error `|(π/2)/AGM(1,k) − ln(4/k)| ≤
   4k²(8 − ln k)` on `(0,1]` (4.73), `0.37k²(2.4 − ln k)` on `(0, 0.5]`; the `O(k²|ln k|)` error blocks
   using larger `k`, motivating the exact theta-function formula (next).  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/AGMLog.lean` (all proven): `agmLog x := (π/2)/AGM(1, 4/x)`, exactly
+  `Azurite/Texts/BrentZimmermann/Chapter4/AGMLog.lean` (all proven): `agmLog x := (π/2)/AGM(1, 4/x)`, exactly
   `= K(√(1 − (4/x)²))` for `x ≥ 4` and `= ∫_0^{π/2} dθ/√(cos²θ + (4/x)² sin²θ)` for `x > 0` (from
   §4.8.1); `log_two_pow_mul`, `log_pow_two_pow`; error transport: shifting by `2^ℓ` keeps the absolute
   error, squaring `ℓ` times divides it by `2^ℓ` (`abs_agmLog_pow_sub`); iteration count:
@@ -1334,7 +1334,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   `AGM(1, k') = 1/θ₃²(q)` for `k' = θ₄²/θ₃²`, equivalently `k = θ₂²/θ₃²` by Jacobi `θ₂⁴ + θ₄⁴ = θ₃⁴`, and
   with (4.68) `K(k) = (π/2)θ₃²(q)` (4.77), `q` the nome; inverse `q = exp(−πK'/K)`, `ln(1/q) = πK'(k)/K(k)`
   (4.78); Sasaki–Kanada `ln(1/q) = π/AGM(θ₂²(q), θ₃²(q))` (4.79).  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/ThetaFunctions.lean` (all proven): `theta3`/`theta4` as `ℤ`-sums
+  `Azurite/Texts/BrentZimmermann/Chapter4/ThetaFunctions.lean` (all proven): `theta3`/`theta4` as `ℤ`-sums
   with `m.natAbs` exponents (keeps everything in `Monoid.npow`), `theta2` one-sided with `rpow q^{1/4}`;
   summability via `|q|^{m²} ≤ |q|^{|m|}` and `Summable.int_rec`; one-sided forms by `tsum_int_rec` +
   `tsum_eq_zero_add`; `θ₄(q) = θ₃(−q)`; `theta2_eq_tsum_int` (`0 < q < 1`); **both AGM identities
@@ -1372,7 +1372,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   States: `θ₂⁴ + θ₄⁴ = θ₃⁴` (Jacobi), so `k = θ₂²/θ₃²`, `k' = θ₄²/θ₃²` are complementary moduli and
   `K(k) = (π/2)θ₃²(q)` (4.77); the nome inverse `ln(1/q) = πK'(k)/K(k)` (4.78); Sasaki–Kanada
   `ln(1/q) = π/AGM(θ₂²(q), θ₃²(q))` (4.79).  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/ThetaModular.lean` (all proven): `theta2Int q = ∑_ℤ q^{a(a+1)}`
+  `Azurite/Texts/BrentZimmermann/Chapter4/ThetaModular.lean` (all proven): `theta2Int q = ∑_ℤ q^{a(a+1)}`
   with `θ₂ = q^{1/4}·theta2Int` (`theta2_eq_rpow_mul`, summability via `|a||a+1| ≥ |a| − 1`); two more
   `ℤ²` parity splits `θ₃² − θ₄² = 2q θ₂Int(q²)²` (`theta3_sq_sub_theta4_sq`, odd pairs via
   `(a+b+1, a−b)`) and `θ₂Int(q)² = 2θ₃(q²)θ₂Int(q²)` (`theta2Int_sq`, even pairs via `(c+d, c−d)`,
@@ -1401,7 +1401,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   `ring` is an error ("No goals") — check the goal state rather than appending finishers.
 * **§4.8.2 continued: the error bound (4.73) and (4.71) (2026-10-17).**  States:
   `|(π/2)/AGM(1,k) − ln(4/k)| ≤ 4k²(8 − ln k)` for `k ∈ (0,1]` (4.73); `(π/2)/AGM(1,k) =
-  ln(4/k)(1 + O(k²))` (4.71).  Formalized in `Azurite/BrentZimmermann/Chapter4/AGMLogBound.lean`
+  ln(4/k)(1 + O(k²))` (4.71).  Formalized in `Azurite/Texts/BrentZimmermann/Chapter4/AGMLogBound.lean`
   (all proven), by an elementary argument instead of the theta route: Gauss (4.68) gives
   `(π/2)/AGM(1,k) = ∫_0^∞ dt/√((1+t²)(k²+t²))`, split at `t = 1`.  On `[1,∞)` the integrand is
   `1/(t√(1+t²)) − r₁` with `0 ≤ r₁ ≤ k²/(2t³)` (`inv_sub_inv_sqrt_le`), and
@@ -1501,7 +1501,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   squares for products (§4.12); drawbacks: not self-correcting (full precision throughout, a `log n`
   factor lost against Newton/series), `exp` only via Newton on `ln` (§4.2.5, Ex. 4.6), trigonometric
   functions need complex AGM or Landen for incomplete integrals (larger constants); at best `O(1)`
-  iterations saved.  Formalized in `Azurite/BrentZimmermann/Chapter4/SecondAGMLog.lean` (all
+  iterations saved.  Formalized in `Azurite/Texts/BrentZimmermann/Chapter4/SecondAGMLog.lean` (all
   proven): `nome_log` (`q = e^{−πs}` with `s = −ln q/π`), hence `sasaki_kanada'` for every
   `0 < q < 1` and `log_eq_pi_div_four_div_AGM` for `x > 1`; `theta2_pow_four` via
   `Real.pow_rpow_inv_natCast`; `theta2Int_eq_two_mul_tsum` by cancelling `q^{1/4}`; the generic
@@ -1531,7 +1531,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   `4M/3` (2 + 2); Table 4.1 (real/complex: squaring 0.666/1.333, multiplication 1/2, reciprocal
   1.444/3.444, division 1.666/4.777, square root 1.333/5.333, AGM iteration 2/6.666, log via AGM
   `4 lg n`/`13.333 lg n`), details in §4.12.  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/ComplexAGM.lean` (all proven): `arctan_eq_im_log` via
+  `Azurite/Texts/BrentZimmermann/Chapter4/ComplexAGM.lean` (all proven): `arctan_eq_im_log` via
   `Complex.log_im`, `Complex.tan_arg`, `Complex.abs_arg_lt_pi_div_two_iff`, `Real.arctan_tan`;
   `arcsin_eq_arctan'`/`arccos_eq_arctan` (Mathlib's `Real.arcsin_eq_arctan`,
   `arccos_eq_pi_div_two_sub_arcsin`); `exp_mul_I_eq` (`Complex.exp_mul_I`);
@@ -1556,7 +1556,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   `∑_{k=1}^{⌈lg n⌉} 2^k M(2^{−k} n log n) = O((log n)^α M(n))`, `α = 2` in the FFT range, `α ≤ 2` in
   general (Ex. 4.47); precision `n` at the top levels saves a little, still `α = 2`; in practice
   the multiplication algorithm depends on the operand size.  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/BinarySplitting.lean` (all proven): `arctanTerm`,
+  `Azurite/Texts/BrentZimmermann/Chapter4/BinarySplitting.lean` (all proven): `arctanTerm`,
   `hasSum_arctanTerm` (Mathlib has `Real.hasSum_arctan` — the §4.4 note "arctan series not in
   Mathlib" is outdated), `abs_arctan_sub_sum_le` (tail `≤ |x|^{2N+1}/((2N+1)(1−x²))` via
   `norm_tsum_le_tsum_norm` + geometric series), `abs_arctan_sub_sum_le_two_pow` (`|x| ≤ 1/2`, `n/2+1`
@@ -1585,7 +1585,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   `O((log n)^α M(n))`, total `O((log n)^{α+1} M(n))`; `0 ≤ p_i < 2^{2^{i−1}}` (`2^{i−1}` bits), value
   `O(2^{−2^{i−1}})`, size `O(2^i)`; `α + 1 ∈ {2, 3}`; small constants, useful to `≥ 10⁶` digits;
   generalization: Chudnovsky bit-burst for linear ODEs (§4.9.2).  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/ArctanBinarySplitting.lean` (all proven): `arctan_sub_arctan`
+  `Azurite/Texts/BrentZimmermann/Chapter4/ArctanBinarySplitting.lean` (all proven): `arctan_sub_arctan`
   (from `Real.arctan_add` at `−b`), `arctan_eq_arctan_rat_add`, `delta_nonneg_le`, `delta_lt_inv`
   (`δ ≤ x − p/q` since the denominator is `≥ q`; `<` would fail at `p = 0`, where `δ = x`); the
   iteration `bitBurstQ i = 2^{2^{i+1}}` (`Q₀ = 4` matches `x < 1/4`; `Q_{i+1} = Q_i²`),
@@ -1613,7 +1613,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   `S_j = sin y_j C_{j+1} + cos y_j S_{j+1}`, `C_j = cos y_j C_{j+1} − sin y_j S_{j+1}`; `x_j = y_j + x_{j+1}`
   justifies step 6 by the addition formulae; `y_j` small rational so the powers stay `≤ n` bits;
   same `O(M(n) log² n)` as Brent's `exp`; useful for `tan x` and plane rotations.  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/SinCosBinarySplitting.lean` (all proven): `floor_mul_pow_bounds`
+  `Azurite/Texts/BrentZimmermann/Chapter4/SinCosBinarySplitting.lean` (all proven): `floor_mul_pow_bounds`
   (`2^m⌊y⌋ ≤ ⌊2^m y⌋ < 2^m(⌊y⌋+1)`), the digits `sinCosDigit x i = ⌊x2^{2^{i+1}}⌋ − 2^{2^i}⌊x2^{2^i}⌋`
   with `sinCosDigit_nonneg/lt`, `sum_sinCosDigit_div` (telescoping `Finset.sum_range_sub`, `⌊2x⌋ = 0`),
   `sub_sum_sinCosDigit_bounds`/`_lt_two_pow` (`n ≤ 2^{k+1}` ⇒ `< 2^{−n}`); `tailSum`, `tailSum_eq_add`,
@@ -1644,7 +1644,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   Taylor coefficients; closed under `+`, `×`, not `/`; `exp`, `ln`, `sin`, `cos` holonomic, `tan` not;
   hypergeometric (`u_{k+1}/u_k = R(k)`, §4.4) is the order-one case `u_{k+1}Q(k) − u_kP(k) = 0`; much
   more general (Ex. 4.48): hypergeometric term ratios have size `O(log k)`, holonomic ones can be much
-  larger.  Formalized in `Azurite/BrentZimmermann/Chapter4/Holonomic.lean` (all proven): on `ℝ`,
+  larger.  Formalized in `Azurite/Texts/BrentZimmermann/Chapter4/Holonomic.lean` (all proven): on `ℝ`,
   `IsHolonomic f := ∃ r a, (∃ i, a i ≠ 0) ∧ ∀ x, ∑_{i≤r} (a i).eval x · iteratedDeriv i f x = 0` and
   `IsPRecursive u` likewise; `isHolonomic_exp` (`−f + f′ = 0`), `isHolonomic_sin/cos` (`f + f″ = 0`),
   `isHolonomic_log` (`f′ + x f″ = 0` — true at `x = 0` too with Lean's `0⁻¹ = 0`, `Real.deriv_log'`,
@@ -1684,7 +1684,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   partial sums `s_ℓ` via `u_ℓ = (s_ℓ − s_{ℓ−1})/r^ℓ`, order `d+1` recurrence, matrix form
   `S_ℓ = M_ℓ S_{ℓ−1}`, product (4.81) by binary splitting in `O(M(n) log² n)`; example `arctan`:
   `f′(1+t²) = 1`, `(1+x_i²)ℓu_ℓ + 2x_i(ℓ−1)u_{ℓ−1} + (ℓ−2)u_{ℓ−2} = 0`, the `v_ℓ = u_ℓ r^ℓ` and `s_ℓ` forms,
-  3×3 matrices.  Formalized in `Azurite/BrentZimmermann/Chapter4/BitBurst.lean` (all proven; the
+  3×3 matrices.  Formalized in `Azurite/Texts/BrentZimmermann/Chapter4/BitBurst.lean` (all proven; the
   cost claims are not): `blockNum x a b = ⌊x2^b⌋ − 2^{b−a}⌊x2^a⌋` with `0 ≤ · < 2^{b−a}`,
   `bitBlock = blockNum/2^b < 2^{−a}`, `bitBlock_eq_sub`; `burstBlock x i = bitBlock x (2^i−1) (2^{i+1}−1)`
   (`burstBlock_num_lt : < 2^{2^i}`, `burstBlock_lt : < 2·(1/2)^{2^i}`), `sum_burstBlock` (telescoping to
@@ -1724,7 +1724,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
   `R = 2π`, (4.87) and `B_{2j}` with relative error `O((2π)^{−k})` from `k` evaluations; cancellation
   ⇒ `O(j)` guard digits (`j = O(n)`); time `O(jnM(n))`, space `O(n)` (vs `Θ(jn)` for §4.7.2's
   recurrence), useful when all `B_{2i}` are consumed on the fly as in (4.38).  Formalized in
-  `Azurite/BrentZimmermann/Chapter4/ContourIntegration.lean` (all proven): `hasSum_cauchy_coeff`
+  `Azurite/Texts/BrentZimmermann/Chapter4/ContourIntegration.lean` (all proven): `hasSum_cauchy_coeff`
   ((4.83) for `f` differentiable on the closed unit disc: `f z = ∑_j ((2πi)⁻¹∮ f w/w^{j+1}) z^j`,
   from `DifferentiableOn.hasFPowerSeriesOnBall`, `HasFPowerSeriesOnBall.hasSum`,
   `cauchyPowerSeries_apply`, `circleIntegral.integral_const_mul`); `aliasSum a j k` with
@@ -1758,7 +1758,7 @@ into Lean theorem statements (proven where feasible) before anything is implemen
 
 Answers to the exercises of Brent–Zimmermann Chapter 4, one bullet each (user instruction
 2026-10-17: proofs and/or prose, so the answer can be looked up here).  Formal content lives in
-`Azurite/BrentZimmermann/Chapter4/Exercises.lean`.
+`Azurite/Texts/BrentZimmermann/Chapter4/Exercises.lean`.
 
 * **Exercise 4.1** (`ln A` for a formal power series `A = ∑ a_j x^j`, `a₀ = 1`, with error
   `O(xⁿ)` in time `O(M(n))`; hint `(ln A)′ = A′/A`; and whether the same holds for `n`-bit numbers
@@ -3108,7 +3108,7 @@ correctly rounded in every mode, with proven error bounds; then a port to Malach
 `Bi′`; covering the four functions on the whole line is the "strictly better" target.
 
 **Facts (DLMF §9).** `Ai = c₁ f − c₂ g`, `Bi = √3(c₁ f + c₂ g)` with the series `f`, `g` of
-`Azurite/Airy/Series.lean`; `ζ = (2/3)|x|^(3/2)`, `u_k = (2k+1)(2k+3)⋯(6k−1)/(216^k k!)`.
+`Azurite/Theory/Airy/Series.lean`; `ζ = (2/3)|x|^(3/2)`, `u_k = (2k+1)(2k+3)⋯(6k−1)/(216^k k!)`.
 Large `x > 0` (9.7.5–9.7.8): `Ai(x) ~ e^(−ζ)/(2√π x^(1/4)) ∑ (−1)^k u_k ζ^(−k)`,
 `Bi(x) ~ e^(ζ)/(√π x^(1/4)) ∑ u_k ζ^(−k)`; large `x < 0` (9.7.9–9.7.11): `Ai(−x) ~ (1/(√π x^(1/4)))
 [sin(ζ+π/4) ∑(−1)^k u_{2k} ζ^(−2k) − cos(ζ+π/4) ∑(−1)^k u_{2k+1} ζ^(−2k−1)]`, `Bi(−x)` with
@@ -3171,7 +3171,7 @@ f(x₀))`, `c₂ = (Bi(x₀)/√3 − Ai(x₀))/(2 g(x₀))` at `x₀ = X_a(p)` 
 series method on the whole line is unblocked as soon as `Γ(1/3)` (and `π`, cube root) exist; the
 large-`|x|` acceleration additionally needs `exp` (and `sin`/`cos` for `x < 0`).
 
-**Theory status.** DONE (2026-10-18, `Azurite/Airy/Series.lean`, all proven): the series,
+**Theory status.** DONE (2026-10-18, `Azurite/Theory/Airy/Series.lean`, all proven): the series,
 `d_k ≥ (2k)!`, growth bounds, truncation with the halving criterion, exact rational partial sums,
 termwise derivatives, `f″ = xf`, `g″ = xg`, `W(f,g) = 1`, `c₁ c₂ = 1/(2√3π)`, `Ai`, `Bi`, `Ai′`,
 `Bi′`, `Ai″ = x Ai`, `Bi″ = x Bi`, `W(Ai,Bi) = 1/π`. TODO: **T3** the Bessel representations —
@@ -3212,7 +3212,7 @@ Newton on `exp` (needs `exp`). Every partial sum is an exact rational and the ta
 exactly, so there is no floating-point error analysis: `ln 2 ∈ [lo, hi]` with rational `lo`, `hi`,
 then `AzRat → AzFloat` rounding and `roundingPossible`. Termination of the rounding loop is not
 provable from Mathlib alone (no transcendence of `e` there); **resolved 2026-10-18**: Hermite's
-theorem is now proven in `Azurite/Transcendental/Exp.lean` (`transcendental_exp_one`, from Mathlib's
+theorem is now proven in `Azurite/Theory/Transcendental/Exp.lean` (`transcendental_exp_one`, from Mathlib's
 `LindemannWeierstrass.exp_polynomial_approx`), giving `irrational_log_two`, so `ln2PrecRound` can
 use the `Nat.find` termination argument planned for `π` (existence from irrationality + shrinking
 brackets) instead of fuel.
@@ -3330,7 +3330,7 @@ brackets) instead of fuel.
 
 ## Transcendence of `e` (DONE 2026-10-18)
 
-`Azurite/Transcendental/Exp.lean`. Mathlib (pinned version) contains only the analytic part of the
+`Azurite/Theory/Transcendental/Exp.lean`. Mathlib (pinned version) contains only the analytic part of the
 Lindemann–Weierstrass project, but that part ends with the public Hermite approximation lemma
 `LindemannWeierstrass.exp_polynomial_approx (f : ℤ[X]) (hf : f.eval 0 ≠ 0) : ∃ c, ∀ p >
 |f(0)|, p.Prime → ∃ nₚ, ¬p ∣ nₚ ∧ ∃ gₚ, deg gₚ ≤ p deg f − 1 ∧ ∀ r ∈ f.aroots ℂ, ‖nₚ e^r − p gₚ(r)‖
@@ -3678,7 +3678,7 @@ Files: `AzFloat/LnBracket.lean`, `AzFloat/Ln.lean`, `AzFloat/Equiv/LnBracket.lea
   `AzNatGcd`, `AzRatProfile`, `AzFloatLn` needed `: Array Nat` ascriptions on their
   `let bitsList := match cfg[…]` (the toolchain now infers `Std.Rio ℕ` from the `for` loop; the
   gate does not build the `benchmark` executable, so this had gone unnoticed).  Side effect: the kernel-checked endpoint data
-  of `½ ln 10` in `DLMF/Chapter4/Section45Numerics.lean` (`e45HalfLn10_data`) changed in its
+  of `½ ln 10` in `Texts/DLMF/Chapter4/Section45Numerics.lean` (`e45HalfLn10_data`) changed in its
   lower end and was recomputed — a `decide +kernel` on stale data reports "failed to reduce",
   not "false".
 
@@ -3715,12 +3715,12 @@ Files: `AzFloat/LnBracket.lean`, `AzFloat/Ln.lean`, `AzFloat/Equiv/LnBracket.lea
   of the `π` time at 53 bits (`w = 117 → 154`, one more step), still far below the interval
   version.  Kernel-checked endpoint data that depends on `π` was recomputed with `#eval`
   (twice — after the point iteration and again after `piWork`) in
-  `DLMF/Chapter2/Section11Numerics.lean` (`s11Q1/Q2/Q3/S3/I10_data`),
-  `DLMF/Chapter3/Section12.lean` (`pi128_data`; the 20-decimal claim `dlmf_3_12_1` was moved from
+  `Texts/DLMF/Chapter2/Section11Numerics.lean` (`s11Q1/Q2/Q3/S3/I10_data`),
+  `Texts/DLMF/Chapter3/Section12.lean` (`pi128_data`; the 20-decimal claim `dlmf_3_12_1` was moved from
   `Encl.pi 96` to `Encl.pi 128` when the raw bracket was too wide, and left there),
-  `DLMF/Chapter3/Section5GaussHermiteTables.lean` (the rational bounds `hermPiL`/`hermPiU` =
+  `Texts/DLMF/Chapter3/Section5GaussHermiteTables.lean` (the rational bounds `hermPiL`/`hermPiU` =
   the ends of `Encl.pi 128`, now at `piWork 128 = 168` bits) and
-  `DLMF/Chapter4/Section45Numerics.lean` (`e45HalfPi_data`, `e45HalfLn10_data`); all dependent
+  `Texts/DLMF/Chapter4/Section45Numerics.lean` (`e45HalfPi_data`, `e45HalfLn10_data`); all dependent
   decimal claims go through.  `lnBaseFloatBracket_spec` (`Equiv/LogBaseFloatBracket.lean`) hit
   the 200k-heartbeat limit after the change and got `set_option maxHeartbeats 400000`.
   **Lesson:** with a priori error bounds, check the *actual* bracket width against the Ziv
@@ -3854,7 +3854,7 @@ Files: `AzFloat/LnBracket.lean`, `AzFloat/Ln.lean`, `AzFloat/Equiv/LnBracket.lea
   `m₀ ∈ [1/√2, √2)` (halves `t` for free), and the `ln 2`-free variant for small `|e|`.  Also
   moved `maxOf`/`minOf` (+ `toVal_maxOf`/`toVal_minOf`) from `LogBaseFloatBracket` to
   `Compare`/`Equiv/Compare` for the clamp.  The only kernel-checked datum on `lnBracket` below
-  the threshold, `e45HalfLn10_data` (`DLMF/Chapter4/Section45Numerics.lean`), was recomputed.
+  the threshold, `e45HalfLn10_data` (`Texts/DLMF/Chapter4/Section45Numerics.lean`), was recomputed.
 
 * **`π` by Machin's formula and binary splitting (2026-11-08).**  `piBracket w` is now
   `piMachinBracket w`: `π = 16 arctan(1/5) − 4 arctan(1/239)` (Mathlib's
@@ -3885,7 +3885,7 @@ Files: `AzFloat/LnBracket.lean`, `AzFloat/Ln.lean`, `AzFloat/Equiv/LnBracket.lea
   | 5000 | 1.83 | 1.21 | 1.5 |
   | 20000 | 16.3 | 12.6 | 1.3 |
 
-  Only `pi128_data` (`DLMF/Chapter3/Section12.lean`) and the Hermite table bounds
+  Only `pi128_data` (`Texts/DLMF/Chapter3/Section12.lean`) and the Hermite table bounds
   `hermPiL`/`hermPiU` changed among the kernel-checked data (the 64-bit enclosures of
   `Section11Numerics`/`Section45Numerics` came out identical).  Not done: Størmer's four-term
   formula (fewer terms, more series — binary splitting favours few series), and sharing the
@@ -4870,7 +4870,7 @@ reciprocals and square roots of `π` as well.
 ## Pending irrationality proofs (ledger, 2026-10-25)
 
 > **Resolved since (2026-11-19).**  `e^π`, `e^(π √163)`, `2^√2` — the Gelfond–Schneider theorem
-> for a quadratic exponent and rational values is proven (`Transcendental/GelfondSchneider.lean`,
+> for a quadratic exponent and rational values is proven (`Theory/Transcendental/GelfondSchneider.lean`,
 > about 1000 lines, not the 5–8k estimated below: the three constants only need a quadratic
 > integer exponent and rational values, so the algebraic number theory reduces to the norm of
 > `ℤ[β]`).  Gauss's constant, the lemniscate constant, `Γ(1/4)`, `Γ(1/3)` — irrational by
@@ -4893,7 +4893,7 @@ The remaining fuel-based loops, with specification "correctly rounded or `NaN`":
   `e^π` (interpolation at the Gaussian integers, `e^{π(a+bi)} = ±e^{πa}`) is 3–4k lines but
   shares the hard parts.  A multi-week arc.
 - **`e^(π √163)`** (`ramanujanPrecRound`, `AzFloat/Ramanujan.lean`): the same theorem
-  (Gelfond–Schneider).  `Transcendental/Ramanujan.lean` proves it is not an integer, which is
+  (Gelfond–Schneider).  `Theory/Transcendental/Ramanujan.lean` proves it is not an integer, which is
   weaker than irrationality.
 - **`2^√2`** (`gelfondSchneiderPrecRound`, `AzFloat/GelfondSchneider.lean`, 2026-10-26): the
   Gelfond–Schneider theorem itself (`α = 2`, `β = √2`); the same missing formalization.
@@ -4945,7 +4945,7 @@ expOfBracket (piSqrt163Bracket w) w`; `zivLoop` with fuel, spec `ramanujanPrecRo
 so the Ziv loop's first level fails below precision about 100 and the loop doubles; tests at
 60 bits check that the nearest value is the integer itself, from above.
 
-**Near-integrality (user request), `Transcendental/Ramanujan.lean`**: certified enclosure
+**Near-integrality (user request), `Theory/Transcendental/Ramanujan.lean`**: certified enclosure
 `N − 10^(−12) < e^(π √163) < N`, `N = 262537412640768744`, hence `ramanujan_not_integer`,
 `floor_ramanujan`, `ramanujan_near_integer`.  Recipe (reusable for other constants):
 (1) `π` to 35 digits with Mathlib's `pi_lower_bound [...]`/`pi_upper_bound [...]`: witnesses
@@ -4968,7 +4968,7 @@ formalized.
 
 User: Azurite's purpose is to enable such proofs without trusting GMP's multi-limb algorithms;
 kernel-checking limb code only exercises the kernel's `Nat` on `≤ 2`-word operands, while
-`norm_num` certificates over 4000-digit rationals (the first `Transcendental/Ramanujan`) do
+`norm_num` certificates over 4000-digit rationals (the first `Theory/Transcendental/Ramanujan`) do
 not.  **Measurements** (`decide +kernel`; plain `decide` stops at `Nat.beq` in `Meta.whnf`):
 2-limb add and 2/4/8/16-limb mul, 4/8-limb div: 2–6 s each including imports; `piBracket 80`:
 20 s, `piBracket 200`: 22 s; `sqrtPrecRound two 100`: 8 s; `expBracket one 200`: 10 s; the AGM
@@ -4983,7 +4983,7 @@ unevaluated computations symbolically.  **Fixed**: `roundingPossible` now compar
 `gaussConstantPrecRound 20`: 4 s (was `> 900 s`), a fuel `π` loop at 20 bits: 7 s.  Rule for
 kernel-evaluable code: never decide `=` between computed structures; use Bool comparisons
 (`eqIEEE`, `partialCompare`, `Nat`/`Bool` projections).  **Result**:
-`Transcendental/Ramanujan.lean` rewritten to evaluate `ramanujanPrecRound 110` in both modes in
+`Theory/Transcendental/Ramanujan.lean` rewritten to evaluate `ramanujanPrecRound 110` in both modes in
 the kernel (≈ 4 min each) and derive the enclosure from the specification — the `π`-digit
 certificates and the big `norm_num` sums are gone.  Also: run `lake env lean` only from the
 project root (running from elsewhere made elan download a stray toolchain, since deleted).
@@ -4991,7 +4991,7 @@ project root (running from elsewhere made elan download a stray toolchain, since
 ## Continuation notes: proofs by kernel evaluation (2026-10-26)
 
 Where to pick this up:
-1. **Helpers**: `ratData r` + `toVal_of_ratData` (now local to `Transcendental/Ramanujan`) belong
+1. **Helpers**: `ratData r` + `toVal_of_ratData` (now local to `Theory/Transcendental/Ramanujan`) belong
    in `AzFloat/Equiv/`, with a lemma pair "`ratData (f p .Floor) = some (true, n, d)` and
    `f p .Floor = roundVal p .Floor (some x)` give `n/d ≤ x`" (and the ceiling twin), so that a
    concrete enclosure is three lines: two `decide +kernel`, one `linarith`.
@@ -5342,14 +5342,14 @@ yet.  `AzFloat/Interval.lean`: `Encl = AzFloat × AzFloat` with directed-rounded
 `Equiv/Interval.lean`: `IsEncl`/`IsEncl0`/`IsEnclPos` and one soundness lemma per operation,
 `IsEncl.bounds`.  The certified `piPrecRound`/`expPrecRound` are not kernel-reducible
 (well-founded Ziv loop); the brackets are, and are enough for enclosures.  First use: DLMF
-§2.11(i) (`DLMF/Chapter2/Section11Numerics.lean`), all enclosures at 64 bits, kernel time
+§2.11(i) (`Texts/DLMF/Chapter2/Section11Numerics.lean`), all enclosures at 64 bits, kernel time
 about a minute for the whole file.  Not yet: enclosures of signed products/quotients (only
 nonnegative factors and positive divisors), `ln`, roots, special functions.
 
 ## Euler's constant `γ` (DONE 2026-11-09, fuel-based; faster partial sum 2026-11-17)
 
 User request ("implement Euler's gamma constant … a relatively efficient, provable algorithm").
-Files: `Transcendental/EulerGamma.lean` (theory), `AzInt/SignedSplit.lean` + `Equiv` + `Tests`
+Files: `Theory/Transcendental/EulerGamma.lean` (theory), `AzInt/SignedSplit.lean` + `Equiv` + `Tests`
 (signed binary splitting), `AzFloat/EulerGamma.lean`, `Equiv/EulerGamma.lean`,
 `Tests/EulerGamma.lean`, `Benchmark/AzFloatEulerGamma.lean` (`az_float_euler_gamma`).
 
@@ -5727,10 +5727,10 @@ Ziv loops on nine input pairs at 1/2/10/53/200/1000 bits).
 ## The real Lambert `W` function (DONE 2026-11-09, fuel-free)
 
 User request ("implement both real branches of the Lambert W function! Review DLMF and do
-additional research if needed").  DLMF §4.13 was already formalized (`DLMF/Chapter4/Section13*`:
+additional research if needed").  DLMF §4.13 was already formalized (`Texts/DLMF/Chapter4/Section13*`:
 the branches `lambertW0`, `lambertWm1` on the real line, 4.13.1–4.13.4, the series, the
 branch-point and asymptotic expansions); the numerics are new.  Files:
-`Transcendental/LambertW.lean` (analysis), `AzFloat/LambertWBracket.lean` + `Equiv/`,
+`Theory/Transcendental/LambertW.lean` (analysis), `AzFloat/LambertWBracket.lean` + `Equiv/`,
 `AzFloat/LambertW.lean` + `Equiv/` + `Tests/`.
 
 * **The problem.**  `W` has no argument reduction and no series that converges fast on the whole
@@ -5782,7 +5782,7 @@ branch-point and asymptotic expansions); the numerics are new.  Files:
   `64 + 2 compBits` bits so that `−1 + √(2q/e)` does not collapse onto `−1` (if it did, the
   rounds would be skipped and the fallback would run — still correct).
 * **Irrationality.**  `W e^W = x` rational with `W` rational nonzero gives `e^W = x/W` rational,
-  against `irrational_exp_rat` (`Transcendental/Exp.lean`); `−e⁻¹` is irrational, so a float
+  against `irrational_exp_rat` (`Theory/Transcendental/Exp.lean`); `−e⁻¹` is irrational, so a float
   never sits on the domain boundary.  Hence both drivers are fuel-free.
 * **Spec.**  `Spec.lambertW0`: `+∞ ↦ +∞`, `NaN` below `−e⁻¹` and at `−∞`, else `W₀`;
   `Spec.lambertWm1`: `0 ↦ −∞`, `NaN` at `±∞`, below `−e⁻¹` and for `x > 0`.
@@ -5832,11 +5832,11 @@ branch-point and asymptotic expansions); the numerics are new.  Files:
 ## Irrationality of `cos q`, `sin q` (DONE 2026-11-09)
 
 User request, as the groundwork for a fuel-free `cos`: "Let's do the necessary work for cos
-irrationality first."  `Transcendental/Cos.lean`: `irrational_cos_rat`, `irrational_sin_rat`
+irrationality first."  `Theory/Transcendental/Cos.lean`: `irrational_cos_rat`, `irrational_sin_rat`
 (and `irrational_cos_int`).  Mathlib has no Lindemann–Weierstrass beyond the analytic lemma
 `exp_polynomial_approx` (Hermite's approximation: for `f ∈ ℤ[X]`, `f(0) ≠ 0`, every large
 prime `p` has `nₚ`, `gₚ ∈ ℤ[X]` with `|nₚ e^r − p gₚ(r)| ≤ c^p/(p−1)!` at the roots `r` of `f`),
-which the repo had used for `e` (`Transcendental/Exp.lean`).  The same lemma at the conjugate
+which the repo had used for `e` (`Theory/Transcendental/Exp.lean`).  The same lemma at the conjugate
 pair `±in` (`f = X² + n²`, roots algebraic integers) gives `cos n`: summing the two
 approximations, `gₚ(in) + gₚ(−in)` is an integer (even powers only), `e^{in} + e^{−in} = 2 cos n`,
 and a rational `cos n = c/d` makes `2c nₚ − p d m` an integer of modulus `< 1`, hence `0`,
@@ -5924,7 +5924,7 @@ User request, after Malachite's `cos_with_period_prec_round(x, u, prec, rm)` ("c
 `cos(2πx/u)`; this allows for easily using degrees or other integer subdivisions of the circle.
 You'll need to account for more rational outputs").  `AzFloat/CosWithPeriod.lean`,
 `CosWithPeriodBracket.lean`, Equivs, `Tests/CosWithPeriod.lean`, and the analytic core
-`Transcendental/Niven.lean`: `cosWithPeriodPrecRound x u p mode` (`u : UInt64`; `u = 0`, `NaN`,
+`Theory/Transcendental/Niven.lean`: `cosWithPeriodPrecRound x u p mode` (`u : UInt64`; `u = 0`, `NaN`,
 `±∞` give `NaN`; `x = 0` gives `1`), `cosWithPeriod x u`; `Spec.cosWithPeriod : EReal → ℕ →
 Option EReal`; `cosWithPeriodPrecRound_eq`.
 
@@ -5937,7 +5937,7 @@ evenness and periodicity.
 
 **The rational outputs — Niven's theorem.**  `cos (2πr)` for rational `r` is rational exactly
 when the reduced denominator of `r` is `1, 2, 3, 4, 6` (values `1, −1, −1/2, 0, 1/2`).  Proof in
-`Transcendental/Niven.lean`, from first principles with Mathlib's integral-closure API:
+`Theory/Transcendental/Niven.lean`, from first principles with Mathlib's integral-closure API:
 `2 cos (2πr) = e^{2πir} + e^{−2πir}` is a sum of roots of unity (roots of `X^den − 1`), hence an
 algebraic integer (`isIntegral_two_cos_two_pi_mul_rat`); a rational algebraic integer is an
 integer (`IsIntegrallyClosed ℤ` from `GCDMonoid.toIsIntegrallyClosed`, through
@@ -6162,7 +6162,7 @@ three modes and both signs; the `−1` variants are cross-checked against the or
 ## The Dottie number (DONE 2026-11-10, fuel-free)
 
 User request: "implement the Dottie number, following the patterns established by the other
-constants."  `d = 0.739085…`, the solution of `cos x = x`.  `Transcendental/Dottie.lean`,
+constants."  `d = 0.739085…`, the solution of `cos x = x`.  `Theory/Transcendental/Dottie.lean`,
 `AzFloat/DottieBracket.lean`, `AzFloat/Dottie.lean`, Equivs, `Tests/Dottie.lean`:
 `dottiePrecRound p mode`, `dottie p`; `dottiePrecRound_eq_liftVal₀` against the real
 `Azurite.dottieNumber` (`exists_cos_eq_self` by the intermediate value theorem on `[0, 1]`,
@@ -6284,7 +6284,7 @@ other callers.  Both sides huge and coprime: the half-binary GCD, inherently sup
 ## `sin (2π x / u)` (DONE 2026-11-10, fuel-free)
 
 `AzFloat/SinWithPeriodBracket.lean`, `SinWithPeriod.lean`, Equivs, `Tests/SinWithPeriod.lean`,
-`Transcendental/NivenSin.lean`: `sinWithPeriodPrecRound x (u : UInt64) p mode`,
+`Theory/Transcendental/NivenSin.lean`: `sinWithPeriodPrecRound x (u : UInt64) p mode`,
 `sinWithPeriod x u`, `Spec.sinWithPeriod`,
 `sinWithPeriodPrecRound_eq : = roundVal p mode (x.toVal.bind (Spec.sinWithPeriod · u))`.
 
@@ -6622,7 +6622,7 @@ a sweep against the rounded quotient of `sinCosRat` at `p + 300` bits, a 50-digi
 ## `tanWithPeriod`, `tanRatWithPeriod`, `tanPi`, `tanPiRat` (DONE 2026-11-14, TIMED 2026-11-17)
 
 User decision on the poles: "We should follow the behavior of IEEE 754's tanPi."
-`Transcendental/NivenTan.lean`, `AzFloat/TanWithPeriodBracket.lean`, `AzFloat/TanWithPeriod.lean`,
+`Theory/Transcendental/NivenTan.lean`, `AzFloat/TanWithPeriodBracket.lean`, `AzFloat/TanWithPeriod.lean`,
 `AzFloat/TanRatWithPeriod.lean`, `AzFloat/TanPi.lean`, Equivs, three test files:
 `tanWithPeriodPrecRound x u p mode`, `tanWithPeriod x u`; `tanRatWithPeriodPrecRound q u p mode`,
 `tanRatWithPeriod q u p`; `tanPiPrecRound`, `tanPi`, `tanPiRatPrecRound`, `tanPiRat`;
@@ -6804,13 +6804,13 @@ are complete.
 ## Catalan's constant `G` (DONE 2026-11-15, fuel-free, TIMED 2026-11-15)
 
 User request ("let's implement Catalan's constant", with OpenAI's 2026 irrationality proof).
-Files: `Transcendental/Catalan.lean` (theory), `Transcendental/CatalanIrrational.lean` (bridge),
-`CatalanIrrational/` (vendored proof, 489 files), `AzNat/HypSplit.lean` + `Equiv` + `Tests`,
+Files: `Theory/Transcendental/Catalan.lean` (theory), `Theory/Transcendental/CatalanIrrational.lean` (bridge),
+`Theory/CatalanIrrational/` (vendored proof, 489 files), `AzNat/HypSplit.lean` + `Equiv` + `Tests`,
 `AzFloat/CatalanBracket.lean` + `Equiv`, `AzFloat/Catalan.lean` + `Equiv` + `Tests`.
 
 * **Formula.**  The defining series `∑ (−1)^j/(2j+1)²` converges like `1/j`.  Ramanujan's
   `G = (π/8) ln(2 + √3) + (3/8) ∑ 1/((2k+1)² C(2k,k))` (ratio `→ 1/4`, 2 bits per term) is proved
-  from first principles in `Transcendental/Catalan.lean` (log-tangent integral, triplication of
+  from first principles in `Theory/Transcendental/Catalan.lean` (log-tangent integral, triplication of
   the tangent, Wallis' integrals — see the file header).  Candidates not taken: the
   Lupaş/Pilehrood–Guillera series (also `≈ 2`–`3` bits per term, purely rational, but their
   proofs are Wilf–Zeilberger certificates that would have to be found first).
@@ -6834,7 +6834,7 @@ Files: `Transcendental/Catalan.lean` (theory), `Transcendental/CatalanIrrational
   an OpenAI model (September 2026; Lean formalization in <https://github.com/openai/math>,
   `lean/OAI/NumberTheory/Catalan/`).  A Lake dependency on that repository was not an option
   (≈ 54 000 files, ≈ 30 patched dependencies, Lean 4.34.1, another Mathlib commit), so the
-  import closure of the theorem is **vendored** in `Azurite/CatalanIrrational/` (489 of the 981
+  import closure of the theorem is **vendored** in `Azurite/Theory/CatalanIrrational/` (489 of the 981
   upstream Catalan files, 7 `ZetaFive` files, and the 10-file weak PNT that upstream adapted
   from PrimeNumberTheoremAnd), with attribution headers; it needs only Mathlib, has no `sorry`,
   no `native_decide`, and passes the 3-axiom check.  It compiled on Lean 4.35.0 after replacing
@@ -6853,7 +6853,7 @@ Struve functions, and Clenshaw-type Chebyshev-series solutions of ODEs. Not a re
 binary splitting of convergent series (`exp`, `ln`, `Γ`, …); it pays off for whole columns
 `w₀, …, w_M` (`O(N)` work) and where a direct series cancels badly (e.g. `Jₙ(x)` for large `x`).
 
-The formal groundwork exists (DLMF §3.6(v) and Olver (1967a), `Azurite/DLMF/Chapter3/`):
+The formal groundwork exists (DLMF §3.6(v) and Olver (1967a), `Azurite/Texts/DLMF/Chapter3/`):
 
 * `Section6Olver`: `pₙ`, `eₙ` (3.6.8), back substitution 3.6.10; `olverW_eq` — with `pₙ`, `eₙ`
   exact, the computed values are exactly `wₙ − (w_N/p_N) pₙ`, so the only error is truncation.
@@ -7516,7 +7516,7 @@ Start of the hyperbolic arc (user request; no special-case table given: `NaN ↦
   `tanh |x| = v/(2 + v)` with `v = exp (2|x|) − 1`.
 * **Tiny arguments**: `|x| < sinh |x| ≤ |x| + |x|³` on `(0, 1]` (`sinh_tiny_bounds`, from
   `Real.exp_bound`), the hypotheses of `tanTiny?_eq_of`, so `tanTiny?` is reused as is.
-* **Irrationality**: `irrational_sinh_rat` (`Transcendental/Sinh.lean`): a rational `sinh q`
+* **Irrationality**: `irrational_sinh_rat` (`Theory/Transcendental/Sinh.lean`): a rational `sinh q`
   would make `e^q` quadratic over `ℚ`, against `transcendental_exp_rat`.
   `isAlgebraic_of_quadratic` serves `cosh` (`y² − 2ry + 1`) the same way.
 * **Huge arguments** cost what `exp` costs; nothing overflows (AzInt exponent).
@@ -8101,7 +8101,7 @@ Files: `AzFloat/TreeT.lean`, `Equiv/TreeT.lean`, `Tests/TreeT.lean`.
 
 User request.  `ω(x) = W₀(eˣ)`, the positive root of `y + ln y = x` (DLMF 4.13.1_2;
 `Azurite.DLMF.wrightOmegaReal`; the complex `wrightOmega` is in `Section13Omega`).  Files:
-`Transcendental/WrightOmega.lean`, `AzFloat/WrightOmegaBracket.lean` + `Equiv/`,
+`Theory/Transcendental/WrightOmega.lean`, `AzFloat/WrightOmegaBracket.lean` + `Equiv/`,
 `AzFloat/WrightOmega.lean` + `Equiv/`, `Tests/WrightOmega.lean`, `Tests/WrightOmegaRat.lean`.
 
 * **Names**: `wrightOmegaPrecRound x p mode`, `wrightOmegaFloat x`, `wrightOmegaRatPrecRound
@@ -8157,7 +8157,7 @@ User request.  `ω(x) = W₀(eˣ)`, the positive root of `y + ln y = x` (DLMF 4.
 `gd x = ∫₀ˣ sech t dt` (DLMF 4.23.39), `gdPrecRound`, `gd` (`AzFloat/Gd.lean`); special values
 `gd (±∞) = ±π/2` correctly rounded, `gd 0 = 0`, odd.
 
-**Irrationality** (`Transcendental/Gudermannian.lean`, `irrational_gd_rat`): if `gd x = r`
+**Irrationality** (`Theory/Transcendental/Gudermannian.lean`, `irrational_gd_rat`): if `gd x = r`
 then `cos r cosh x = 1`, i.e. `e^{x+ir} + e^{x−ir} + e^{−x+ir} + e^{−x−ir} = 4`.  For rationals
 `x = a/N`, `r = b/N` the four exponents are the roots of `N⁴X⁴ − 2N²(a² − b²)X² + (a² + b²)²`;
 Mathlib's `LindemannWeierstrass.exp_polynomial_approx` gives `nₚ`, `gₚ` with
@@ -8256,7 +8256,7 @@ Survey and order agreed with the user (2026-11-17): (1) Bernoulli numbers, (2) `
 `x > 0` (shift + Stirling with the proven error bound of §5.11(ii)), (3) `Γ` and `1/Γ`
 (exact at integers and half-integers, reflection, poles), (4) `ψ` and then its zeros
 (`psiZero n`, the extrema of `Γ`, DLMF Table 5.4.1 — existence and uniqueness are in
-`DLMF/Chapter5/Section4Zeros.lean`), (5) Beta, `ln` Beta, Pochhammer for a float argument,
+`Texts/DLMF/Chapter5/Section4Zeros.lean`), (5) Beta, `ln` Beta, Pochhammer for a float argument,
 (6) polygamma (zeros between the poles for even order only), (7) the constants `Γ(1/3)`,
 `Γ(1/4)`, (8) Barnes `G`, (9) `q`-gamma.  Derivatives of `Γ` are left out (they are `Γ` times
 polynomials in polygammas); `Γ′` alone may be reconsidered after `ψ`.  Correct rounding will
@@ -8266,11 +8266,11 @@ Malachite's table of special values is needed before step 3.
 ### 1. Bernoulli numbers (DONE 2026-11-17)
 
 `AzRat/Bernoulli.lean` (`bernoulli n`, `bernoulliEvens m`, `bernoulliOfTangent`),
-`AzNat/TangentNumbers.lean` (`tangentNumbers m`), `AzNat/MulNat.lean` (moved out of
+`AzNat/Combinatorics/TangentNumbers.lean` (`tangentNumbers m`), `AzNat/MulNat.lean` (moved out of
 `AzInt/SweeneyHorner.lean`), with `Equiv` and `Tests`; benchmark `az_rat_bernoulli`.
 
 * **Algorithm**: MCA §4.7.2, Algorithm 4.3 (TangentNumbers) and (4.62) — the model over `ℕ`
-  and both identities were already formalized in `BrentZimmermann/Chapter4/TangentAlgorithm`
+  and both identities were already formalized in `Texts/BrentZimmermann/Chapter4/TangentAlgorithm`
   and `TangentNumbers`, so the work was the array version (`TangentRepr`: the array holds the
   row of the model) and the reduction to lowest terms.  `toRat_bernoulli` is against Mathlib's
   `bernoulli` (`B_1 = −1/2`).
@@ -8290,7 +8290,7 @@ Malachite's table of special values is needed before step 3.
 
 ### 2. `ln Γ(x)`, `x > 0` (DONE 2026-11-17, fuel-based, TIMED)
 
-Files: `Transcendental/LogGammaStirling.lean`, `AzFloat/LnGammaBracket.lean`,
+Files: `Theory/Transcendental/LogGammaStirling.lean`, `AzFloat/LnGammaBracket.lean`,
 `AzFloat/LnGamma.lean`, `Equiv/LnGammaBracket.lean`, `Equiv/LnGamma.lean`, `Tests/LnGamma.lean`,
 `Benchmark/AzFloatLnGamma.lean` (`az_float_ln_gamma`); `AzFloat/LnEncl.lean` + `Equiv` (the
 logarithm of an enclosure, moved out of the inverse Gudermannian).
@@ -8406,7 +8406,7 @@ Files: `AzFloat/LnGammaRat.lean`, `Equiv/LnGammaRat.lean`, `Tests/LnGammaRat.lea
 ### 3. `Γ(x)` and `1/Γ(x)` (DONE 2026-11-17, fuel-based, TIMED)
 
 Files: `AzFloat/GammaBracket.lean`, `AzFloat/Gamma.lean`, `Equiv/GammaBracket.lean`,
-`Equiv/Gamma.lean`, `Tests/Gamma.lean`, `Transcendental/GammaNearZero.lean`.
+`Equiv/Gamma.lean`, `Tests/Gamma.lean`, `Theory/Transcendental/GammaNearZero.lean`.
 
 * **Conventions** (own choice, no Malachite table was at hand — to be confirmed):
   `Γ(0) = +∞` (no negative zero), `Γ(+∞) = +∞`, `NaN` at the negative integers and at `−∞`;
@@ -8514,7 +8514,7 @@ non-integer: `(num / den).isOdd`.  Proofs (`Equiv/LnGammaRat.lean`):
 
 User request.  `digammaPrecRound x p mode`, `digamma x` (`AzFloat/Digamma.lean`);
 `digammaRatPrecRound q p mode`, `digammaRat q p` (`AzFloat/DigammaRat.lean`); the pieces in
-`AzFloat/DigammaBracket.lean`, the analysis in `Transcendental/DigammaStirling.lean`; `Equiv`
+`AzFloat/DigammaBracket.lean`, the analysis in `Theory/Transcendental/DigammaStirling.lean`; `Equiv`
 and `Tests` for each.
 
 * **`x > 0`**: the shift and the asymptotic series, as for `ln Γ` (whose shift
@@ -8565,7 +8565,7 @@ and `Tests` for each.
 
 User request.  `psiZeroPrecRound n p mode`, `psiZero n p` (`AzFloat/PsiZero.lean`): the zero
 `xₙ` of DLMF Table 5.4.1 — `x₀ = 1.4616…` (the minimum of `Γ` on `(0, ∞)`), and for `n ≥ 1`
-the zero in `(−n, −n + 1)`.  Analysis in `Transcendental/PsiZero.lean`, proofs in
+the zero in `(−n, −n + 1)`.  Analysis in `Theory/Transcendental/PsiZero.lean`, proofs in
 `Equiv/PsiZero.lean`, tests in `Tests/PsiZero.lean`.
 
 * **Specification value** `psiZeroAt n`: `psiZeroPos` (from `DLMF.dlmf_5_3_F1_min`,
@@ -8909,7 +8909,7 @@ User request.  `lnAbsBetaPrecRound a b p mode : (AzFloat × Ordering) × Bool`, 
 User request.  `pochhammerPrecRound x n p mode`, `pochhammer x n` (`AzFloat/Pochhammer.lean`,
 `Equiv/Pochhammer.lean`, `Tests/Pochhammer.lean`), `n : Nat`.
 
-* **Specification**: Mathlib's `(ascPochhammer ℝ n).eval x`, as in `DLMF/Chapter5/Section2`
+* **Specification**: Mathlib's `(ascPochhammer ℝ n).eval x`, as in `Texts/DLMF/Chapter5/Section2`
   (`Spec.pochhammer n`, `ascPochhammer_eval_eq_prod`).  A polynomial: no poles.  `(x)₀ = 1`
   for every `x` but `NaN`, the infinities included; for `n ≥ 1`, `(+∞)ₙ = +∞`,
   `(−∞)ₙ = (−1)ⁿ∞`; **`0` exactly when a factor vanishes** (`pochHasZero`: `x` an integer with
@@ -9126,10 +9126,10 @@ User request ("Should trigamma have a separate implementation or no?" — no: on
 for every `n ≥ 1`, in which `n` only enters the terms of the series; `trigammaPrecRound`,
 `trigamma` are the instance `n = 1`).  `polygammaPrecRound n x p mode`, `polygamma n x`
 (`AzFloat/Polygamma.lean`, `AzFloat/PolygammaBracket.lean`, their `Equiv/` files,
-`Transcendental/PolygammaStirling.lean`, `Tests/Polygamma.lean`).  `n = 0` is `digamma`.
+`Theory/Transcendental/PolygammaStirling.lean`, `Tests/Polygamma.lean`).  `n = 0` is `digamma`.
 
-* **Theory** (`Transcendental/PolygammaStirling.lean`), on DLMF §5.15 as formalized in
-  `DLMF/Chapter5/Section15*.lean`: `polygammaR n x` (real part of `iteratedDeriv n digamma`),
+* **Theory** (`Theory/Transcendental/PolygammaStirling.lean`), on DLMF §5.15 as formalized in
+  `Texts/DLMF/Chapter5/Section15*.lean`: `polygammaR n x` (real part of `iteratedDeriv n digamma`),
   `polygamma_ofReal`, the series `hasSum_polygammaR` (5.15.1), the recurrence
   `polygammaR_add_nat` (5.15.5), and **the asymptotic series with a remainder bound**
   `polygammaR_eq_sum_add`: for `x > 0`,
@@ -9268,7 +9268,7 @@ contract `polygammaRatPrecRound_eq_or` (correctly rounded, or `NaN` when the fue
 
 `gammaOneQuarterPrecRound p mode`, `gammaOneQuarter p`, `gammaOneThirdPrecRound p mode`,
 `gammaOneThird p` (`AzFloat/GammaConstants.lean`, proofs `Equiv/GammaConstants.lean`, tests
-`Tests/GammaConstants.lean`, theory `Transcendental/GammaAGM.lean`).
+`Tests/GammaConstants.lean`, theory `Theory/Transcendental/GammaAGM.lean`).
 
 * **Formulas**, both proven from first principles:
 
@@ -9276,14 +9276,14 @@ contract `polygammaRatPrecRound_eq_or` (correctly rounded, or `NaN` when the fue
     `Γ(1/3)³ = 2 ∛2 π² / AGM(√((√3 + 3/2)/2), √√3)`          (`gamma_one_third_cube`).
 
 * **Theory.**  One substitution serves both: in `B(1/2, b) = ∫₀^∞ t^(−1/2)(1 + t)^(−1/2−b) dt`
-  (DLMF 5.12.3, already in `DLMF/Chapter5/Section12.lean`) put `t = (1 + s²)ⁿ − 1`
+  (DLMF 5.12.3, already in `Texts/DLMF/Chapter5/Section12.lean`) put `t = (1 + s²)ⁿ − 1`
   (`integral_comp_powSubst`); `n = 2`, `b = 1/4` gives `4 ∫₀^∞ ds/√((s² + 1)(s² + 2))`, which is
   Gauss's `J(1, √2)`; `n = 3`, `b = 1/6` gives `6 ∫₀^∞ ds/√(s⁴ + 3s² + 3)`.  That quartic is
   `(s² + a²)(s² + b²)` only with complex-conjugate `a`, `b`, but the Landen substitution
   `u = (s − d/s)/2` involves only `ab = d` and `((a + b)/2)² = (d + c)/2`:
   `∫₀^∞ ds/√(s⁴ + 2cs² + d²) = J(√((d + c)/2), √d)` for `d > 0`, `d + c > 0`
   (`integral_quarticKernel`, reusing `landen`, `landen_injOn`, `landen_image` of
-  `BrentZimmermann/Chapter4/EllipticIntegrals.lean`).  The Gamma quotients are reduced by
+  `Texts/BrentZimmermann/Chapter4/EllipticIntegrals.lean`).  The Gamma quotients are reduced by
   reflection (`Γ(3/4)`, `Γ(2/3)`) and duplication (`Γ(1/6) Γ(2/3) = 2^(2/3) √π Γ(1/3)`).
   The cube root of `2` is intrinsic to `Γ(1/3)³` (there is no form with square roots only).
 * **Algorithm.**  Enclosure arithmetic at `w + 32` bits: `Encl.sqrt`, `Encl.cbrt`, and
@@ -9455,7 +9455,7 @@ more: `gammaOneQuarterEncl_conv` is five lines.
   `Equiv/GaussConstant.lean` for five lemmas about rounding above a float, which made Gauss's
   constant an ancestor of every enclosure lemma — they are now `Equiv/FloorGe.lean`.
 
-**6. The Gelfond–Schneider theorem** (`Transcendental/GelfondSchneider.lean`): for a quadratic
+**6. The Gelfond–Schneider theorem** (`Theory/Transcendental/GelfondSchneider.lean`): for a quadratic
 irrational integer `β` (`β² = uβ + v`) and `ℓ ≠ 0`, `e^ℓ` and `e^{βℓ}` are not both rational
 (`GelfondSchneider.not_rational_exp_pair`), hence **`irrational_exp_pi`**,
 **`irrational_two_rpow_sqrt_two`**, **`irrational_exp_pi_sqrt`** (`e^{π√n}`, every `n ≥ 1`).
@@ -9463,7 +9463,7 @@ Gelfond's proof: the auxiliary function `F(z) = ∑_{i,j<q} c_{ij} e^{(i+jβ)z}`
 coefficients from Siegel's lemma (Mathlib) vanishing to order `T` at the seven points `kℓ`
 (`q² = 28 T` unknowns, `14 T` equations: each value lies in `d^{−2qk} ℤ[β]`, two integer
 equations); a nonzero element of `ℤ[β]` times its conjugate is a nonzero integer (the only
-algebraic number theory needed); Schwarz's lemma with zeros (`Feldman/Hermite.lean`) and
+algebraic number theory needed); Schwarz's lemma with zeros (`Theory/Feldman/Hermite.lean`) and
 Cauchy's estimate bound the first derivative that does not vanish; the two bounds contradict
 each other for every order `s ≥ T` once `κ` is large (`final_ineq`, with `R = ⌊√s⌋` so that no
 real square root appears), so all derivatives vanish at `0` and a Vandermonde determinant
@@ -9474,7 +9474,7 @@ brackets by `expOfBracket_bracketConv` (`Equiv/GelfondBracket.lean`; the bracket
 
 **7. `zivLoopBacked`** (`AzFloat/Ziv.lean`): the loop with fuel in front of the certified loop.
 The kernel evaluates the first (structural recursion) and never looks at the second, so
-`Transcendental/Ramanujan.lean` still evaluates `ramanujanPrecRound 110` by `decide +kernel`;
+`Theory/Transcendental/Ramanujan.lean` still evaluates `ramanujanPrecRound 110` by `decide +kernel`;
 `zivLoopBacked_eq` is the unconditional specification.  The seven constants above use it.
 `nanOrElse` moved to `AzFloat/Ziv.lean`.
 
@@ -9513,7 +9513,7 @@ is Pochhammer's symbol reflected and waits for that family.
 **10. The Beta function, floats and rationals (2026-11-19).**  User: the full set of
 arguments where irrationality is reachable by Chudnovsky's theorem, not only the `π` cases.
 
-* *Irrational values* (`Azurite/Chudnovsky/BetaValues.lean`,
+* *Irrational values* (`Azurite/Theory/Chudnovsky/BetaValues.lean`,
   `irrational_beta_of_den`): for rational `a`, `b` that are not integers, `B(a, b)` is
   irrational when `a + b` is a positive integer (`irrational_beta_of_add_eq_nat`: a rational
   multiple of `π / sin (π a)`; Niven's algebraicity of the sine from Mathlib and the
@@ -9590,7 +9590,7 @@ the pair of the exact value and the sign `true`.
   from a higher level: the bound is the supremum of the tail, `exists_tail_bound`);
   `polygammaApprox_bracketConv`.  Rationals: `polygammaRatNegEncl_conv`,
   `polygammaRatApprox_bracketConv` (`Equiv/PolygammaRatCertificate.lean`).
-* *Irrational values* (`Azurite/Transcendental/PolygammaValues.lean`): for an odd `n`,
+* *Irrational values* (`Azurite/Theory/Transcendental/PolygammaValues.lean`): for an odd `n`,
   `ψ⁽ⁿ⁾(1) = n! ζ(n + 1)` is a nonzero rational multiple of `π^(n+1)` (DLMF 5.15.2 and the
   even zeta values of Mathlib), `ψ⁽ⁿ⁾(1/2) = (2^(n+1) − 1) ψ⁽ⁿ⁾(1)` (`polygammaR_half`, the
   series over the odd and the even integers), and the recurrence shifts by rationals:
@@ -9779,7 +9779,7 @@ match Wikipedia".  `glaisherKinkelinPrecRound p mode`, `glaisherKinkelin p`
 (`AzFloat/GlaisherKinkelin.lean`): `A = 1.2824271291006226368753…`, `ln A = 1/12 − ζ′(−1)`;
 the specification is against `DLMF.glaisherA` (§5.17, where it is Glaisher's constant).
 
-* **Mathematics** (`Transcendental/GlaisherKinkelin.lean`): `abs_glaisherC_sub_le` — for
+* **Mathematics** (`Theory/Transcendental/GlaisherKinkelin.lean`): `abs_glaisherC_sub_le` — for
   `n ≥ 1`, `j ≥ 1`, `|C − (glaisherSeq n + ∑_{k=1}^{j} t_k)| ≤ |t_j|`,
   `t_k = B_{2k+2}/(2k(2k+1)(2k+2) n^{2k})` — from the expansion 5.17.5 with its integral
   remainder (`glaisherR_sub_sum`) and `|B̃_{2m}| ≤ |B_{2m}|`; `abs_glaisherTerm_le`
@@ -9905,7 +9905,7 @@ the specification is against `DLMF.glaisherA` (§5.17, where it is Glaisher's co
   for four passes at these `m`): exact, the same interface, perhaps a factor of two, a new
   proof of the merged recurrence.  (b) Whether `A` is irrational is open, so the fuel stays.
 * **DLMF.**  The decimals of 5.17.6 are backfilled with this function:
-  `dlmf_5_17_6_numerics` (`DLMF/Chapter5/Section17Numerics.lean`), the enclosure at level 72
+  `dlmf_5_17_6_numerics` (`Texts/DLMF/Chapter5/Section17Numerics.lean`), the enclosure at level 72
   evaluated in the kernel in about a minute.
 * The benchmark `az_float_families` takes `only:<text>` to run the rows whose name contains
   the text.
@@ -9997,7 +9997,7 @@ User request: "implement the Barnes G function".  `barnesGPrecRound x p mode`, `
   with the parity of the negative factors = the sign of `G(x)`.  `V = w + 3 eb + 64`.
 * **Special values**: `NaN`; `G(+∞) = +∞`; `G(−∞) = NaN`; **zeros at `0, −1, −2, …` exactly**;
   positive integers `n ≤ max 64 ⌊√(4p + 64)⌋` exactly (`barnesGNat`, `∏_{k ≤ n−2} k!`).
-* **Theory** (`Transcendental/BarnesG.lean`).  `barnesGR x = (barnesG x).re`; `G` is real on the
+* **Theory** (`Theory/Transcendental/BarnesG.lean`).  `barnesGR x = (barnesG x).re`; `G` is real on the
   reals (`barnesG_ofReal`), positive for `x > 0`, `0` at `−m` (`tprod` with a zero factor),
   `barnesGR_add_one`, `barnesGR_eq_shift`, `log_barnesGR_add_one`.  **New: the expansion with
   its remainder at a real `y > 0`.**  The constant had it at the integers only (through
@@ -10151,7 +10151,7 @@ the base and for the argument.
   `Γ_q(x) = (1 − q)^(1−x) ∏_{k ≥ 0} (1 − q^(k+1))/(1 − q^(x+k))`; `Γ_1 = Γ`; for `q > 1`
   `Γ_q(x) = Γ_{1/q}(x) q^((x−1)(x−2)/2)` — the usual continuation in the base, which keeps
   `Γ_q(x + 1) = (q^x − 1)/(q − 1) Γ_q(x)` and `Γ_q(n + 1) = ∏_{k ≤ n} (1 + q + ⋯ + q^(k−1))`.
-  The real function is `DLMF.qGammaReal` (`Transcendental/QGamma.lean`), with
+  The real function is `DLMF.qGammaReal` (`Theory/Transcendental/QGamma.lean`), with
   `qGamma_ofReal_eq` (it is DLMF's `qGamma` at a real argument for `q < 1`),
   `qGammaR_eq_trunc` (the product of `K` factors and the two tails), `qPochR_bounds`
   (`1 − a/(1 − p) ≤ (a; p)_∞ ≤ 1`) and `qGammaReal_nat` (the `q`-factorial, every base).
@@ -10226,7 +10226,7 @@ the base and for the argument.
     empty this time**: the integers `n ≥ 3` whose `q`-factorial is formed — `ln` of a
     rational above `1` is irrational (`irrational_log_rat`, `one_lt_qFactorial`), in every
     base, rational or float.  Sign theorems `lnAbsQGamma…PrecRoundFuel_sign`.
-  * Mathematics added (`Transcendental/QGamma.lean`): `qPochR_pos`, `qGammaR_pos`,
+  * Mathematics added (`Theory/Transcendental/QGamma.lean`): `qPochR_pos`, `qGammaR_pos`,
     `qGammaReal_pos` (`Γ_q(x) > 0` for `x > 0`, every base), `one_lt_qFactorial`.
   * Tests `Tests/LnQGamma.lean` (values checked against an independent 90-digit product).
     Benchmark rows `lnAbsQGamma 1/2 x`, `lnAbsQGamma 2 x`, `lnQGamma 1/2 x`,

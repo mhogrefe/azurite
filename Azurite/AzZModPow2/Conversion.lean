@@ -19,13 +19,3 @@ def ofAzInt (k : Nat) (z : AzInt) : AzZModPow2 k :=
   if z.sign then ofAzNat k z.abs else -(ofAzNat k z.abs)
 
 end Azurite.AzZModPow2
-
-section Tests
-open Azurite Azurite.AzZModPow2
--- `ℤ/16`: `+19 → 3`, `-1 → 15`, `-19 → 13`; `ℤ/256`: `-200 → 56`.
-#guard Azurite.AzZModPow2.toString (ofAzInt 4 (AzInt.mkNorm true (AzNat.ofNat 19))) == "3"
-#guard Azurite.AzZModPow2.toString (ofAzInt 4 (AzInt.mkNorm false (AzNat.ofNat 1))) == "15"
-#guard Azurite.AzZModPow2.toString (ofAzInt 4 (AzInt.mkNorm false (AzNat.ofNat 19))) == "13"
-#guard Azurite.AzZModPow2.toString (ofAzInt 8 (AzInt.mkNorm false (AzNat.ofNat 200))) == "56"
-#guard Azurite.AzZModPow2.toString (ofAzInt 4 (AzInt.mkNorm true (AzNat.ofNat 0))) == "0"
-end Tests

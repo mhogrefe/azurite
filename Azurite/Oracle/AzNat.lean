@@ -50,7 +50,7 @@ import Azurite.AzNat.SetBit
 import Azurite.AzNat.ClearBit
 import Azurite.AzNat.GetBits
 import Azurite.AzNat.IsSquare
-import Azurite.AzNat.IsPrime
+import Azurite.AzNat.Prime.IsPrime
 import Azurite.AzNat.CompareProduct
 import Azurite.AzNat.CompareProducts
 

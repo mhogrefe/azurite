@@ -8,7 +8,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 import Azurite.AzFloat.WrightOmegaBracket
-import Azurite.Transcendental.WrightOmega
+import Azurite.Theory.Transcendental.WrightOmega
 import Azurite.AzFloat.Equiv.LambertWBracket
 import Azurite.AzFloat.Equiv.LnEncl
 import Azurite.AzFloat.Equiv.ExpRat

@@ -10,8 +10,8 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzNat.AtanhSplit
 import Azurite.AzNat.Equiv.Add
 import Azurite.AzNat.Equiv.Pow
-import Azurite.BrentZimmermann.Chapter4.Ln2BinarySplitting
-import Azurite.BrentZimmermann.Chapter4.PiBinarySplitting
+import Azurite.Texts.BrentZimmermann.Chapter4.Ln2BinarySplitting
+import Azurite.Texts.BrentZimmermann.Chapter4.PiBinarySplitting
 
 /-!
 # Equivalence: the binary splitting computes the exact partial sums

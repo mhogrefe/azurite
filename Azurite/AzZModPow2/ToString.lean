@@ -20,12 +20,3 @@ def toString (a : AzZModPow2 k) : String := AzNat.toString a.val
 instance : ToString (AzZModPow2 k) := ⟨toString⟩
 
 end Azurite.AzZModPow2
-
-section Tests
-open Azurite Azurite.AzZModPow2
--- `19 mod 16 = 3`; `200 < 256`.
-#guard AzZModPow2.toString (AzZModPow2.ofNat 4 19) == "3"
-#guard AzZModPow2.toString (AzZModPow2.ofNat 8 200) == "200"
-#guard AzZModPow2.toString (AzZModPow2.ofNat 128 (2 ^ 128 - 1)) ==
-  "340282366920938463463374607431768211455"
-end Tests

@@ -12,7 +12,7 @@ import Azurite.AzFloat.Equiv.Atan2Bracket
 import Azurite.AzFloat.Equiv.LnBracket
 import Azurite.AzFloat.Equiv.SinRatBracket
 import Azurite.AzFloat.Equiv.TanhBracket
-import Azurite.Transcendental.Sinh
+import Azurite.Theory.Transcendental.Sinh
 
 /-!
 # Equivalence: the brackets of `asinh x` and `asinh q`

@@ -11,7 +11,7 @@ import Azurite.AzVector.DotSignRat
 import Azurite.AzVector.Equiv.DotSignInt
 import Azurite.AzRat.Equiv.CompareProducts
 import Azurite.AzRat.Equiv.RingEquiv
-import Azurite.AzNat.Equiv.Landau
+import Azurite.AzNat.Equiv.Combinatorics.Landau
 
 /-!
 ## Correctness of `AzRat.dotSign`

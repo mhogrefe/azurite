@@ -9,7 +9,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 import Azurite.AzFloat.AcosBracket
 import Azurite.AzFloat.Equiv.Atan2Bracket
-import Azurite.Transcendental.Cos
+import Azurite.Theory.Transcendental.Cos
 
 /-!
 # Equivalence: the bracket of `arccos x`

@@ -10,13 +10,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzFloat.PsiZero
 import Azurite.AzFloat.Equiv.Digamma
 import Azurite.AzFloat.Equiv.ZivSpec
-import Azurite.Transcendental.PsiZero
+import Azurite.Theory.Transcendental.PsiZero
 
 /-!
 # Equivalence: the real zeros of the digamma function
 
 `psiZeroPrecRound_eq_or`: `psiZeroPrecRound n p mode` is the correct rounding of the `n`-th
-real zero `psiZeroAt n` of `ψ` (`Transcendental/PsiZero.lean`), or `(nan, .eq)` when the fuel of
+real zero `psiZeroAt n` of `ψ` (`Theory/Transcendental/PsiZero.lean`), or `(nan, .eq)` when the fuel
+of
 the Ziv loop runs out.  The steps: `psiZeroInside_zero`, `psiZeroInside_pos` (the float
 comparisons place the candidate in the interval of the zero), `psiZeroAround_spec` (the
 enclosure from the residual, whatever the candidate), `psiZeroEncl_spec`.

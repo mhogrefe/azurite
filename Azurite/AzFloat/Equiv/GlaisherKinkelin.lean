@@ -10,7 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzFloat.GlaisherKinkelin
 import Azurite.AzFloat.Equiv.PochhammerWidth
 import Azurite.AzFloat.Equiv.PolygammaWidth
-import Azurite.Transcendental.GlaisherKinkelin
+import Azurite.Theory.Transcendental.GlaisherKinkelin
 
 /-!
 # Equivalence: the Glaisher–Kinkelin constant

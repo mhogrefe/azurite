@@ -3,7 +3,7 @@
 Discrepancies with the DLMF found along the way are collected in `docs/dlmf_errata.md`.
 
 A walk through the NIST Digital Library of Mathematical Functions (<https://dlmf.nist.gov>),
-one Lean theorem per equation, in `Azurite/DLMF/ChapterC/SectionS.lean` with the theorem
+one Lean theorem per equation, in `Azurite/Texts/DLMF/ChapterC/SectionS.lean` with the theorem
 `dlmf_C_S_N` for equation C.S.N (suffixes for the several equalities of one equation).  Each
 theorem is either a thin restatement of a Mathlib lemma, named in its docstring and here, or a
 proof of its own.  Statements follow the DLMF text (variables, hypotheses, ranges); where the
@@ -12,7 +12,7 @@ at the natural generality.
 
 ## Chapter 1: Algebraic and Analytic Methods
 
-### §1.2 Elementary Algebra (`Azurite/DLMF/Chapter1/Section2.lean`)
+### §1.2 Elementary Algebra (`Azurite/Texts/DLMF/Chapter1/Section2.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -98,7 +98,7 @@ Conventions: the partial-fraction identities (§1.2(iii)) are stated between ele
 `Ring.choose z k` (`BinomialRing`), which agrees with `Nat.choose` on the natural numbers
 (`Ring.choose_natCast`); the rising factorial `(z)_k` is `(ascPochhammer ℂ k).eval z`.
 
-### §1.3 Determinants, Linear Operators, and Spectral Expansions (`Azurite/DLMF/Chapter1/Section3.lean`)
+### §1.3 Determinants, Linear Operators, and Spectral Expansions (`Azurite/Texts/DLMF/Chapter1/Section3.lean`)
 
 Prose statements (no equation number) are named `dlmf_1_3_i_<topic>` after their subsection.
 
@@ -131,7 +131,7 @@ Prose statements (no equation number) are named `dlmf_1_3_i_<topic>` after their
 
 §1.3 is complete.
 
-### §1.4 Calculus of One Variable (`Azurite/DLMF/Chapter1/Section4.lean`)
+### §1.4 Calculus of One Variable (`Azurite/Texts/DLMF/Chapter1/Section4.lean`)
 
 Prose statements (no equation number) are named `dlmf_1_4_i_<topic>`, `dlmf_1_4_ii_<topic>`, …
 after their subsection.
@@ -155,7 +155,7 @@ after their subsection.
 | 1.4.11 | `dlmf_1_4_11` (mean value theorem) | `exists_deriv_eq_slope` |
 | §1.4(iii) prose | `dlmf_1_4_iii_monotone` (`f' ≥ 0`), `dlmf_1_4_iii_antitone` (`f' ≤ 0`), `dlmf_1_4_iii_const` (`f' = 0`) on `(a, b)` | `monotoneOn_of_deriv_nonneg`, `antitoneOn_of_deriv_nonpos` |
 | 1.4.12 | `dlmf_1_4_12` (Leibniz, `∑ C(n, k) f⁽ⁿ⁻ᵏ⁾ g⁽ᵏ⁾`) | `iteratedDeriv_mul`, `Finset.sum_range_reflect`, `Nat.choose_symm` |
-| 1.4.13 | `dlmf_1_4_13` (DLMF's multiplicity form `∑_{m₁+2m₂+⋯+nmₙ=n} n!/(m₁!⋯mₙ!) f⁽ᵏ⁾(g) ∏ (g⁽ʲ⁾/j!)^{mⱼ}`, the solutions indexed by `Nat.Partition n` with `mⱼ = count j`), `dlmf_1_4_13_tuples` (literally over the tuples `multiplicityVectors n`; bijection `multiplicities`/`partitionOfMultiplicities`), `dlmf_1_4_13_partitions` (Mathlib's ordered-set-partition form), `dlmf_1_4_13_two`, `dlmf_1_4_13_three`. The bridge is `Azurite/DLMF/Chapter1/SetPartitionCount.lean`: `cnt_eq_bell` (the number of ordered finpartitions of `Fin n` with block sizes `s` is `Multiset.bell s` — Mathlib's TODO), by induction via `OrderedFinpartition.extendEquiv` (`sizes_extendLeft`, `sizes_extendMiddle`, `cnt_succ`) with the weight `wt` (`wt_erase_one`, `wt_grow`, `cnt_mul_wt`, `bell_mul_wt`); then `iteratedDeriv_comp_eq_sum_partition` (regrouping by `Finset.sum_comp`) and `bell_cast_eq` | `iteratedDeriv_comp_eq_sum_orderedFinpartition`, `OrderedFinpartition.extendEquiv`, `Multiset.bell_mul_eq`, `Finset.prod_multiset_map_count`, `Finset.sum_comp`, `Nat.Partition`, `iteratedDeriv_comp_two`, `iteratedDeriv_comp_three` |
+| 1.4.13 | `dlmf_1_4_13` (DLMF's multiplicity form `∑_{m₁+2m₂+⋯+nmₙ=n} n!/(m₁!⋯mₙ!) f⁽ᵏ⁾(g) ∏ (g⁽ʲ⁾/j!)^{mⱼ}`, the solutions indexed by `Nat.Partition n` with `mⱼ = count j`), `dlmf_1_4_13_tuples` (literally over the tuples `multiplicityVectors n`; bijection `multiplicities`/`partitionOfMultiplicities`), `dlmf_1_4_13_partitions` (Mathlib's ordered-set-partition form), `dlmf_1_4_13_two`, `dlmf_1_4_13_three`. The bridge is `Azurite/Texts/DLMF/Chapter1/SetPartitionCount.lean`: `cnt_eq_bell` (the number of ordered finpartitions of `Fin n` with block sizes `s` is `Multiset.bell s` — Mathlib's TODO), by induction via `OrderedFinpartition.extendEquiv` (`sizes_extendLeft`, `sizes_extendMiddle`, `cnt_succ`) with the weight `wt` (`wt_erase_one`, `wt_grow`, `cnt_mul_wt`, `bell_mul_wt`); then `iteratedDeriv_comp_eq_sum_partition` (regrouping by `Finset.sum_comp`) and `bell_cast_eq` | `iteratedDeriv_comp_eq_sum_orderedFinpartition`, `OrderedFinpartition.extendEquiv`, `Multiset.bell_mul_eq`, `Finset.prod_multiset_map_count`, `Finset.sum_comp`, `Nat.Partition`, `iteratedDeriv_comp_two`, `iteratedDeriv_comp_three` |
 | 1.4.14–1.4.15 | `dlmf_1_4_15` (L'Hôpital `0/0`), `dlmf_1_4_15_atTop` (`∞/∞`, proven here: `lhopital_atTop_estimate`, `lhopital_atTop_right_on_Ioo` via Cauchy's MVT on `[x, y]`, `lhopital_atTop_left_on_Ioo` by reflection) | `deriv.lhopital_zero_nhdsNE`, `exists_ratio_hasDerivAt_eq_ratio_slope`, `exists_hasDerivAt_eq_slope`, `differentiableAt_of_deriv_ne_zero`, `tendsto_neg_nhdsGT_neg` |
 | §1.4(iv) prose | `IsAntiderivOn`, `IsAntiderivOn.add_const`, `dlmf_1_4_iv_antideriv` (`∫ f dx = F(x) + C`: two indefinite integrals on an open preconnected set differ by a constant) | `IsOpen.is_const_of_deriv_eq_zero` |
 | 1.4.16 | `dlmf_1_4_16` (`F g − H` is an indefinite integral of `f g` when `F' = f`, `H' = F g'`), `dlmf_1_4_16_definite` | `HasDerivAt.mul`, `intervalIntegral.integral_mul_deriv_eq_deriv_mul` |
@@ -196,7 +196,7 @@ after their subsection.
 
 §1.4 is complete.
 
-### §1.5 Calculus of Two or More Variables (`Azurite/DLMF/Chapter1/Section5.lean`)
+### §1.5 Calculus of Two or More Variables (`Azurite/Texts/DLMF/Chapter1/Section5.lean`)
 
 `f(x, y)` is a curried `f : ℝ → ℝ → ℝ`; plane continuity/differentiability is that of
 `Function.uncurry f` (the max metric on `ℝ × ℝ` matches `|α|, |β| < δ`).
@@ -246,7 +246,7 @@ after their subsection.
 
 §1.5 is complete.
 
-### §1.6 Vectors and Vector-Valued Functions (`Azurite/DLMF/Chapter1/Section6.lean`)
+### §1.6 Vectors and Vector-Valued Functions (`Azurite/Texts/DLMF/Chapter1/Section6.lean`)
 
 Vectors are `a : Fin 3 → ℝ` (components `a 0, a 1, a 2`), with Mathlib's dot product `⬝ᵥ` and
 cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 3 → ℝ` is the sup norm).
@@ -295,8 +295,8 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | §1.6(iv) prose | `IsSimpleClosedPath`, `IsPiecewiseDifferentiablePath` | — |
 | 1.6.43–1.6.44 | `lineIntegral2`, `rectBoundaryIntegral`, `rectBoundaryIntegral_eq`, `dlmf_1_6_44_rect` (Green's theorem for rectangles), `dlmf_1_6_iv_area` (area via `−y i`, `x j`, `−½y i + ½x j`); general regions: see the next rows | `MeasureTheory.integral2_divergence_prod_of_hasFDerivAt`; `partialX_of_hasFDerivAt` (§1.5) |
 | 1.6.44 (regions between graphs) | `lineIntegral2_graph`, `lineIntegral2_vertical`, `regionXBoundaryIntegral`, `dlmf_1_6_44_regionX` (`S = {a ≤ x ≤ b, φ₁(x) ≤ y ≤ φ₂(x)}`, `φᵢ` `C¹`: `F₁ dx` part by Fubini + FTC, `F₂ dy` part by Leibniz 1.5.22 for `H(x) = ∫_{φ₁}^{φ₂} F₂ dy`), `dlmf_1_6_iv_area_regionX` | `dlmf_1_5_31`, `hasDerivAt_integral_variable` (§1.5), `continuous_parametric_intervalIntegral_of_continuous` |
-| 1.6.44 (general closed curves) | `toComplexPath`, `IsSimpleClosedPlanePath`, `planeInterior` (`S` = union of the bounded components of the complement of the curve), `preimage_planeInterior`/`planeInterior_eq_image` (= `JordanCurve.jordanInterior` in `ℂ`), `fderiv_comp_equivRealProd`, **`dlmf_1_6_44`** (closed piecewise-`C¹` curve `JordanCurve.ClosedPiecewiseC1 (toComplexPath c) a b`, positively oriented = winding number `1` on `S`, `F₁ F₂` `C¹`), `lineIntegral2_eq_mul_setIntegral` (constant winding number `w` on `S`), `dlmf_1_6_44_nhds` + `lineIntegral2_eq_mul_setIntegral_of_contDiffOn` (fields `C¹` on an open `U ⊇ S ∪ C`, via `isCompact_closure_planeInterior_union` and the smooth cutoff `exists_contDiff_eqOn_nhds`), `dlmf_1_6_44_simple` (simple closed curve, no orientation hypothesis: positively oriented with Green's formula or negatively oriented with a minus sign), `lineIntegral2_reverse`, `planeInterior_reverse`, `dlmf_1_6_44_simple_or_reverse`, `planeInterior_nonempty_isConnected`, `dlmf_1_6_iv_area_general`. Engine in `Azurite/JordanCurve/`: `WindingNumber` (contour integral, integer-valued locally constant winding number, `= 0` on unbounded components), `CauchyPompeiu` (`∫ ∂̄g/(p − z) = −π g(z)` for compactly supported `C¹` `g`, via polar coordinates), `Green` (`∮ g dz = 2i ∫ ∂̄g · W` by Fubini + the null curve; bump cutoff; real form; `lineIntegralRe_eq_setIntegral_jordanInterior`), `Interior` (`jordanInterior`/`jordanExterior`; Jordan curve theorem transported from the vendored `jordan_curve` via `AddCircle.liftIco`: unique bounded and unbounded components, winding number constant on the interior, `IsPositivelyOriented`), `Orientation` (`W = ±1` on the interior of a Jordan curve: jump of the winding number across a regular arc, by rescaling + dominated convergence; `ClosedPiecewiseC1.reverse`) | `integral_univ_inv_one_add_sq`, `exists_contDiff_support_eq_eq_one_iff`, `exists_open_between_and_isCompact_closure`, `integrableOn_ball_of_norm_le_rpow`, `integral_integral_swap`, `Complex.integral_comp_polarCoord_symm`, `addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero`, `ContDiffBump`, `Complex.volume_preserving_equiv_real_prod`, `AddCircle.liftIco_continuous`, `AddCircle.homeomorphCircle`, `Homeomorph.image_connectedComponentIn`; vendored `step_A_exists_bounded`, `step_B_bounded_unique`, `exists_unbounded_component`, `unbounded_component_unique` |
-| §1.6(v) | Surfaces and integrals over surfaces, in `Azurite/DLMF/Chapter1/Section6Surfaces.lean` | |
+| 1.6.44 (general closed curves) | `toComplexPath`, `IsSimpleClosedPlanePath`, `planeInterior` (`S` = union of the bounded components of the complement of the curve), `preimage_planeInterior`/`planeInterior_eq_image` (= `JordanCurve.jordanInterior` in `ℂ`), `fderiv_comp_equivRealProd`, **`dlmf_1_6_44`** (closed piecewise-`C¹` curve `JordanCurve.ClosedPiecewiseC1 (toComplexPath c) a b`, positively oriented = winding number `1` on `S`, `F₁ F₂` `C¹`), `lineIntegral2_eq_mul_setIntegral` (constant winding number `w` on `S`), `dlmf_1_6_44_nhds` + `lineIntegral2_eq_mul_setIntegral_of_contDiffOn` (fields `C¹` on an open `U ⊇ S ∪ C`, via `isCompact_closure_planeInterior_union` and the smooth cutoff `exists_contDiff_eqOn_nhds`), `dlmf_1_6_44_simple` (simple closed curve, no orientation hypothesis: positively oriented with Green's formula or negatively oriented with a minus sign), `lineIntegral2_reverse`, `planeInterior_reverse`, `dlmf_1_6_44_simple_or_reverse`, `planeInterior_nonempty_isConnected`, `dlmf_1_6_iv_area_general`. Engine in `Azurite/Theory/JordanCurve/`: `WindingNumber` (contour integral, integer-valued locally constant winding number, `= 0` on unbounded components), `CauchyPompeiu` (`∫ ∂̄g/(p − z) = −π g(z)` for compactly supported `C¹` `g`, via polar coordinates), `Green` (`∮ g dz = 2i ∫ ∂̄g · W` by Fubini + the null curve; bump cutoff; real form; `lineIntegralRe_eq_setIntegral_jordanInterior`), `Interior` (`jordanInterior`/`jordanExterior`; Jordan curve theorem transported from the vendored `jordan_curve` via `AddCircle.liftIco`: unique bounded and unbounded components, winding number constant on the interior, `IsPositivelyOriented`), `Orientation` (`W = ±1` on the interior of a Jordan curve: jump of the winding number across a regular arc, by rescaling + dominated convergence; `ClosedPiecewiseC1.reverse`) | `integral_univ_inv_one_add_sq`, `exists_contDiff_support_eq_eq_one_iff`, `exists_open_between_and_isCompact_closure`, `integrableOn_ball_of_norm_le_rpow`, `integral_integral_swap`, `Complex.integral_comp_polarCoord_symm`, `addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero`, `ContDiffBump`, `Complex.volume_preserving_equiv_real_prod`, `AddCircle.liftIco_continuous`, `AddCircle.homeomorphCircle`, `Homeomorph.image_connectedComponentIn`; vendored `step_A_exists_bounded`, `step_B_bounded_unique`, `exists_unbounded_component`, `unbounded_component_unique` |
+| §1.6(v) | Surfaces and integrals over surfaces, in `Azurite/Texts/DLMF/Chapter1/Section6Surfaces.lean` | |
 | 1.6.45 | `surfaceParam` (`Φ : ℝ × ℝ → ℝ³` on an open `D`) | |
 | 1.6.46–1.6.47 | `tangentU`, `tangentV` (`DΦ` applied to the coordinate directions), `tangentU_surfaceParam`, `tangentV_surfaceParam`, `dlmf_1_6_46`, `dlmf_1_6_47`, tangency `hasDerivAt_tangentU`/`hasDerivAt_tangentV` | `hasFDerivAt_pi'`, `partialX_of_hasFDerivAt` (§1.5) |
 | §1.6(v) prose | `IsSmoothAt`, `IsSmoothSurface`, normal `dlmf_1_6_v_normal`; area independent of the parametrization `cross_tangent_comp` (`T_u × T_v` scales by `det Dψ`), `surfaceIntegral_comp`, `dlmf_1_6_v_area_reparam`; orientation `IsOrientationPreserving`, `IsOrientationReversing`, `IsOrientable`, `det_pos_or_neg` | `integral_image_eq_integral_abs_det_fderiv_smul`, `ContinuousLinearMap.det_prod_two` (§1.5) |
@@ -309,12 +309,12 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | 1.6.57 | `dlmf_1_6_57` (Stokes for `S = Φ(D)`, `D` bounded by a positively oriented closed piecewise-`C¹` curve `γ`, `Φ` `C²` near `D ∪ γ`, boundary `Φ ∘ γ`; pull-back to Green 1.6.44: `partialX_sub_partialY_pullback`, `lineIntegral2_pullback`, `hasDerivAt_dotProduct`, `dot_fderiv_sub`). Single-chart surfaces only (no gluing of several parametrizations) | `dlmf_1_6_44_nhds` (§1.6(iv)), `ContDiffAt.isSymmSndFDerivAt` |
 | 1.6.58 | `boxFace`, `boxFlux`, `dlmf_1_6_58` (divergence theorem for boxes `[a, b] ⊂ ℝ³`, outward normals `±eᵢ`) | `MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable` |
 | 1.6.59–1.6.60 | `boxNormalDerivIntegral` (`∬ f ∂g/∂n dA`), `dlmf_1_6_59`, `dlmf_1_6_60` (boxes) | `dlmf_1_6_25` |
-| 1.6.58–1.6.60 (general regions) | In `Azurite/DLMF/Chapter1/Section6Gauss.lean`: `SurfacePiece`, `ClosedSurface` (pieces with cancelling boundary curves), solid angle `ClosedSurface.windingNumber`, `ClosedSurface.flux_eq_integral` (`∬_S F · dS = ∭ (∇ · F) W` for `F ∈ C¹_c`: Newton kernel identity in polar coordinates `integral_newton`, Newton field `div3_newtonField`, Poincaré lemma `curl3_vectorPotential`, Stokes 1.6.57 on each piece, Fubini `SurfacePiece.flux_newtonField`, mollification), `ClosedSurface.BoundsOutward` (`W = 1_V` a.e.), **`dlmf_1_6_58_general`**, **`dlmf_1_6_59_general`**, **`dlmf_1_6_60_general`** (fields `C¹`/`C²` on an open set containing `V̄ ∪ S`). Geometric outward normal ⇒ `BoundsOutward`: see the orientation row | `homeomorphUnitSphereProd`, `Measure.toSphere_apply_univ`, `EuclideanSpace.volume_ball_fin_three`, `HasCompactSupport.hasFDerivAt_convolution_right`, `hasFDerivAt_integral_of_dominated_of_fderiv_le''`, `ContDiffBump.convolution_tendsto_right_of_continuous`, `exists_contDiff_support_eq_eq_one_iff` |
-| 1.6.58–1.6.60 (outward orientation) | In `Azurite/DLMF/Chapter1/Section6GaussOrientation.lean`: `ClosedSurface.OutwardBoundary S V` (`V` bounded, `frontier V = S`, connected interior and exterior, one exterior-to-interior segment crossing `S` once at an interior parameter point against the normal) ⇒ `ClosedSurface.BoundsOutward` (`boundsOutward_of_crossing`). Crossing map `Ψ(τ, p) = Φ(p) − y₀ − τ v` with Jacobian `−v · (T_u × T_v)` (`det_crossDeriv`, `det_eq_triple`), Fubini `SurfacePiece.flux_segField_eq`, inverse function theorem + change of variables ⇒ segment-field flux `−1` (`exists_flux_segField_eq_neg_one`) ⇒ jump `W(y₀ + v) = W(y₀) + 1` (`windingNumber_add_eq_add_one`); surface null (`volume_image`); `W = 0` outside by constancy + decay. **`dlmf_1_6_58_outward`**, **`dlmf_1_6_59_outward`**, **`dlmf_1_6_60_outward`**. Connectedness of interior/exterior is a hypothesis there; `Section6GaussSeparation.lean` derives it via Jordan–Brouwer | `ContDiffAt.toOpenPartialHomeomorph`, `ContinuousLinearMap.toContinuousLinearEquivOfDetNeZero`, `integral_image_eq_integral_abs_det_fderiv_smul`, `setIntegral_prod_swap`, `volume_preserving_piFinSuccAbove`, `addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero`, `Measure.addHaar_submodule` |
+| 1.6.58–1.6.60 (general regions) | In `Azurite/Texts/DLMF/Chapter1/Section6Gauss.lean`: `SurfacePiece`, `ClosedSurface` (pieces with cancelling boundary curves), solid angle `ClosedSurface.windingNumber`, `ClosedSurface.flux_eq_integral` (`∬_S F · dS = ∭ (∇ · F) W` for `F ∈ C¹_c`: Newton kernel identity in polar coordinates `integral_newton`, Newton field `div3_newtonField`, Poincaré lemma `curl3_vectorPotential`, Stokes 1.6.57 on each piece, Fubini `SurfacePiece.flux_newtonField`, mollification), `ClosedSurface.BoundsOutward` (`W = 1_V` a.e.), **`dlmf_1_6_58_general`**, **`dlmf_1_6_59_general`**, **`dlmf_1_6_60_general`** (fields `C¹`/`C²` on an open set containing `V̄ ∪ S`). Geometric outward normal ⇒ `BoundsOutward`: see the orientation row | `homeomorphUnitSphereProd`, `Measure.toSphere_apply_univ`, `EuclideanSpace.volume_ball_fin_three`, `HasCompactSupport.hasFDerivAt_convolution_right`, `hasFDerivAt_integral_of_dominated_of_fderiv_le''`, `ContDiffBump.convolution_tendsto_right_of_continuous`, `exists_contDiff_support_eq_eq_one_iff` |
+| 1.6.58–1.6.60 (outward orientation) | In `Azurite/Texts/DLMF/Chapter1/Section6GaussOrientation.lean`: `ClosedSurface.OutwardBoundary S V` (`V` bounded, `frontier V = S`, connected interior and exterior, one exterior-to-interior segment crossing `S` once at an interior parameter point against the normal) ⇒ `ClosedSurface.BoundsOutward` (`boundsOutward_of_crossing`). Crossing map `Ψ(τ, p) = Φ(p) − y₀ − τ v` with Jacobian `−v · (T_u × T_v)` (`det_crossDeriv`, `det_eq_triple`), Fubini `SurfacePiece.flux_segField_eq`, inverse function theorem + change of variables ⇒ segment-field flux `−1` (`exists_flux_segField_eq_neg_one`) ⇒ jump `W(y₀ + v) = W(y₀) + 1` (`windingNumber_add_eq_add_one`); surface null (`volume_image`); `W = 0` outside by constancy + decay. **`dlmf_1_6_58_outward`**, **`dlmf_1_6_59_outward`**, **`dlmf_1_6_60_outward`**. Connectedness of interior/exterior is a hypothesis there; `Section6GaussSeparation.lean` derives it via Jordan–Brouwer | `ContDiffAt.toOpenPartialHomeomorph`, `ContinuousLinearMap.toContinuousLinearEquivOfDetNeZero`, `integral_image_eq_integral_abs_det_fderiv_smul`, `setIntegral_prod_swap`, `volume_preserving_piFinSuccAbove`, `addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero`, `Measure.addHaar_submodule` |
 | 1.6.58–1.6.60 (Jordan–Brouwer) | `Section6JordanBrouwer.lean`: `LocallyTwoSided`, `subset_closure_connectedComponentIn` (Lima), `connectedComponentIn_two`, `frontier_connectedComponentIn`, `isPreconnected_of_compl_eq_union`, `IsLocallyGraphAt`/`IsLocallyGraph`, `jordanBrouwer_le_two` (ℝⁿ, n ≥ 2: at most two components, unique unbounded one), `isLocallyGraphAt_of_hasStrictFDerivAt` (regular level sets); `Section6GaussSeparation.lean`: **`ClosedSurface.jordanBrouwer`** (exactly two components, `W = 0` / `±1`), `outwardBoundary_of_isLocallyGraph`, `dlmf_1_6_58_jordanBrouwer`, example `Sphere3.jordanBrouwer` (ledger `docs/jordan_brouwer_plan.md`) | `IsOpen.connectedComponentIn`, `isPreconnected_iff_subset_of_disjoint`, `HasStrictFDerivAt.implicitToOpenPartialHomeomorph`, `isConnected_compl_singleton_of_one_lt_rank`, `Real.injOn_cos`, `Complex.cos_arg` |
-| 1.6.58 (examples) | In `Azurite/DLMF/Chapter1/Section6GaussExamples.lean`: rectangles as Green regions (`Rect`, `Rect.planeInterior_eq`, `Rect.isPositivelyOriented`, `SurfacePiece.ofRect`); the box `Box3.surface` (six affine faces, edges cancel: `Box3.face_closed`; flux = Mathlib's box flux `Box3.surface_flux`; solid angle `1`/`0` via the cut-off point source `cutSource` and Mathlib's box divergence theorem; `Box3.boundsOutward`, `Box3.gauss`); general properties of the solid angle (continuity, local constancy `ClosedSurface.eventually_windingNumber_eq`, constancy on connected sets, decay `exists_abs_windingNumber_le`); the sphere `Sphere3.surface` (one chart, poles and a doubled meridian: `Sphere3.boundaryIntegral_piece`; `W = 1` at the centre, `1` on the ball, `0` outside; `Sphere3.boundsOutward`, `Sphere3.gauss`) | `MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable`, `Measure.univ_pi_Ioo_ae_eq_Icc`, `volume_preserving_finTwoArrow`, `setIntegral_prod_swap`, `Measure.addHaar_sphere`, `continuousAt_of_dominated` |
+| 1.6.58 (examples) | In `Azurite/Texts/DLMF/Chapter1/Section6GaussExamples.lean`: rectangles as Green regions (`Rect`, `Rect.planeInterior_eq`, `Rect.isPositivelyOriented`, `SurfacePiece.ofRect`); the box `Box3.surface` (six affine faces, edges cancel: `Box3.face_closed`; flux = Mathlib's box flux `Box3.surface_flux`; solid angle `1`/`0` via the cut-off point source `cutSource` and Mathlib's box divergence theorem; `Box3.boundsOutward`, `Box3.gauss`); general properties of the solid angle (continuity, local constancy `ClosedSurface.eventually_windingNumber_eq`, constancy on connected sets, decay `exists_abs_windingNumber_le`); the sphere `Sphere3.surface` (one chart, poles and a doubled meridian: `Sphere3.boundaryIntegral_piece`; `W = 1` at the centre, `1` on the ball, `0` outside; `Sphere3.boundsOutward`, `Sphere3.gauss`) | `MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable`, `Measure.univ_pi_Ioo_ae_eq_Icc`, `volume_preserving_finTwoArrow`, `setIntegral_prod_swap`, `Measure.addHaar_sphere`, `continuousAt_of_dominated` |
 
-### §1.7 Inequalities (`Azurite/DLMF/Chapter1/Section7.lean`)
+### §1.7 Inequalities (`Azurite/Texts/DLMF/Chapter1/Section7.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -338,7 +338,7 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | 1.7.10 | `dlmf_1_7_10` (`φ` convex on `(a, b)`, endpoints in `[−∞, +∞]`, `φ ∘ f` integrable); general `convexOn_intervalIntegral_le` (open convex set), `exists_affine_le_of_convexOn` (supporting line), `exists_mem_Icc_le_intervalIntegral` | `ConvexOn.slope_mono_adjacent`, `intervalIntegral.intervalIntegral_pos_of_pos_on` |
 | 1.7.11 | `dlmf_1_7_11` (`≤`), `dlmf_1_7_11_lt` (strict unless `f` a.e. constant; **DLMF prints `<` unconditionally, false for constant `f`**), `dlmf_1_7_11_eq_iff` | `StrictConvexOn.ae_eq_const_or_map_average_lt`, `strictConvexOn_exp` |
 
-### §1.8 Fourier Series (`Azurite/DLMF/Chapter1/Section8.lean`)
+### §1.8 Fourier Series (`Azurite/Texts/DLMF/Chapter1/Section8.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -361,12 +361,12 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | 1.8.12 | `dlmf_1_8_12` (all real `x`; `f` periodic and square-integrable on a period), `hasSum_integral_of_mem` (Parseval 1.8.6_1 against `orientedIndicator`), `fourierA_orientedIndicator`, `fourierB_orientedIndicator` | `setIntegral_indicator` |
 | §1.8(iii) prose (termwise differentiation) | `dlmf_1_8_iii_deriv` (`f ∈ C²` periodic: `f′(x) = ∑ n (bₙ cos nx − aₙ sin nx)`); `fourierC_deriv`, `fourierA_deriv`, `fourierB_deriv`, `periodic_deriv` | `Summable.of_norm_bounded_eventually`, `Real.summable_one_div_int_pow`, `intervalIntegral.integral_deriv_eq_sub` |
 | 1.8.13 | moved by DLMF to 1.8.6_1 (`dlmf_1_8_6_1`) | |
-| 1.8.14 | In `Azurite/DLMF/Chapter1/Section8Poisson.lean`: `dlmf_1_8_14` (DLMF hypotheses `f ∈ C²`, `f`, `f″` integrable; both series converge); `norm_le_integral_add`, `norm_deriv_le_integral` (weight `6(t−a)(a+1−t)`), `poisson_aux` (`f′` integrable, translates summable on compacts), `summable_integral_norm_Ioc`, `norm_fourier_le` | `Real.tsum_eq_tsum_fourier`, `Real.fourier_deriv`, `Real.integrable_of_summable_norm_Icc`, `hasSum_integral_iUnion` |
+| 1.8.14 | In `Azurite/Texts/DLMF/Chapter1/Section8Poisson.lean`: `dlmf_1_8_14` (DLMF hypotheses `f ∈ C²`, `f`, `f″` integrable; both series converge); `norm_le_integral_add`, `norm_deriv_le_integral` (weight `6(t−a)(a+1−t)`), `poisson_aux` (`f′` integrable, translates summable on compacts), `summable_integral_norm_Ioc`, `norm_fourier_le` | `Real.tsum_eq_tsum_fourier`, `Real.fourier_deriv`, `Real.integrable_of_summable_norm_Icc`, `hasSum_integral_iUnion` |
 | §1.8(iv) prose (1.14.1 form) | `dlmf_1_8_iv_fourier` (integral `= √(2π) 𝓕(f)(−2πn)`) | |
 | 1.8.15 | `dlmf_1_8_15` (continuous, bounded variation, integrable on `[0, ∞)`; right series via partial sums); Jordan's test: `dirichlet1`, `abs_integral_dirichlet1_le`, `tendsto_integral_mul_sin_real`, `tendsto_integral_monotone_mul_dirichlet1`, `tendsto_integral_bv_mul_dirichlet1`, `abs_integral_bv_mul_dirichlet1_le`; pieces `integral_piece_eq`, `tendsto_piece`, `abs_piece_le`, `hasSum_pieces`, `integral_mul_dirichlet1_eq` | `exists_le_const_mul_norm_intervalIntegral_of_nonneg_of_antitoneOn` (second mean value theorem), `variationOnFromTo.monotoneOn`, `variationOnFromTo.sub_self_monotoneOn`, `eVariationOn.comp_le_of_monotoneOn`, `tendsto_tsum_of_dominated_convergence`, `intervalIntegral_tendsto_integral_Ioi` |
 | 1.8.16 | `dlmf_1_8_16` (`ℜω > 0`, complex `x`) | `Complex.tsum_exp_neg_quadratic`, `summable_jacobiTheta₂_term_iff`, `Complex.inv_cpow` |
 
-### §1.9 Calculus of a Complex Variable (`Azurite/DLMF/Chapter1/Section9.lean`, `Section9Integration.lean`, `Section9CauchyJordan.lean`, `Section9Conformal.lean`, `Section9Series.lean`, `Section9Limits.lean`, `Section9PowerSeries.lean`)
+### §1.9 Calculus of a Complex Variable (`Azurite/Texts/DLMF/Chapter1/Section9.lean`, `Section9Integration.lean`, `Section9CauchyJordan.lean`, `Section9Conformal.lean`, `Section9Series.lean`, `Section9Limits.lean`, `Section9PowerSeries.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -444,7 +444,7 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | 1.9.69–1.9.70 | `dlmf_1_9_69_iff_70` (the conditions coincide) | `lintegral_tsum` |
 | 1.9.71 | `dlmf_1_9_71` (`eIoo a b`, `EReal` endpoints) | `integral_tsum`, `ae_lt_top'` |
 
-### §1.10 Functions of a Complex Variable (`Azurite/DLMF/Chapter1/Section10.lean`, `Section10Continuation.lean`, `Section10Laurent.lean`, `Section10Bloch.lean`, `Section10Schottky.lean`, `Section10Picard.lean`, `Section10Residue.lean`, `Section10MaxModulus.lean`, `Section10Multivalued.lean`, `Section10Inverse.lean`, `Section10ContourIntegrals.lean`, `Section10Products.lean`, `Section10PartialFractions.lean`, `Section10Generating.lean`)
+### §1.10 Functions of a Complex Variable (`Azurite/Texts/DLMF/Chapter1/Section10.lean`, `Section10Continuation.lean`, `Section10Laurent.lean`, `Section10Bloch.lean`, `Section10Schottky.lean`, `Section10Picard.lean`, `Section10Residue.lean`, `Section10MaxModulus.lean`, `Section10Multivalued.lean`, `Section10Inverse.lean`, `Section10ContourIntegrals.lean`, `Section10Products.lean`, `Section10PartialFractions.lean`, `Section10Generating.lean`)
 
 | DLMF | Azurite | Mathlib |
 |---|---|---|
@@ -490,7 +490,7 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | 1.10.25 | `dlmf_1_10_25` (extra `‖zₙ‖ → ∞`), `mittagLeffler`, `mittagLeffler_split`, `norm_mlTerm_le` | `differentiableOn_tsum_of_summable_norm`, `circleIntegral.integral_sub_center_inv` |
 | 1.10.26–1.10.27 | `dlmf_1_10_27`, `circleIntegral_pow_div_pow` (`Section10Generating.lean`) | `intervalIntegral.hasSum_integral_of_dominated_convergence`, `circleIntegral.integral_sub_zpow_of_ne` |
 
-### §1.11 Zeros of Polynomials (`Azurite/DLMF/Chapter1/Section11.lean`, `Section11Division.lean`, `Section11LowDegree.lean`, `Section11Roots.lean`, `Section11Stable.lean`)
+### §1.11 Zeros of Polynomials (`Azurite/Texts/DLMF/Chapter1/Section11.lean`, `Section11Division.lean`, `Section11LowDegree.lean`, `Section11Roots.lean`, `Section11Stable.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -518,7 +518,7 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | 1.11.9 | `discriminantOfZeros`, `dlmf_1_11_9` (Mathlib's `discr` = `aₙ^{2n−2} ∏_{j<k}(zⱼ − zₖ)²`), `prod_prod_erase_sub`, `sum_card_Ioi`, `dlmf_1_11_9_complex` | `resultant_deriv`, `resultant_eq_prod_eval`, `eval_multiset_prod_X_sub_C_derivative`, `discr_C` |
 | 1.11.10 | `dlmf_1_11_10` (general `k`), `dlmf_1_11_10_sum`, `dlmf_1_11_10_pairs`, `dlmf_1_11_10_prod` | `coeff_eq_esymm_roots_of_card` |
 
-### §1.12 Continued Fractions (`Azurite/DLMF/Chapter1/Section12.lean`, `Section12Contraction.lean`, `Section12Convergence.lean`, `Section12VanVleck.lean`)
+### §1.12 Continued Fractions (`Azurite/Texts/DLMF/Chapter1/Section12.lean`, `Section12Contraction.lean`, `Section12Convergence.lean`, `Section12VanVleck.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -541,7 +541,7 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | 1.12.26–1.12.27 | `dlmf_1_12_27` (sector of the convergents), `VVSector`, `arg_sector_iff`, `vanVleck_tails`; `dlmf_1_12_v_vanVleck_ph` (`|ph C| ≤ π/2`) | `Complex.arg_of_re_nonneg`, `Real.arcsin_lt_arcsin` |
 | 1.12.28 (+ even/odd convergence) | `dlmf_1_12_28` (Van Vleck, full proof, `Section12VanVleck.lean`): `posC_even_tendsto`, `posC_odd_tendsto`, `posC_tendsto` (Seidel–Stern), `stern_stolz`, `coeff_tendsto_of_bounded`, `tendsto_of_bounded_power_series` (Vitali, power-series form), `vvFamily`, `vvFamily_sector`, `cfConv_differentiableOn`, `norm_cfConv_le` | `Complex.hasSum_taylorSeries_on_ball`, `Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le`, `tendsto_tsum_of_dominated_convergence`, `tendsto_atTop_ciSup` |
 
-### §1.13 Differential Equations (`Azurite/DLMF/Chapter1/Section13.lean`, `Section13Primitive.lean`, `Section13Parameter.lean`, `Section13Inhomogeneous.lean`, `Section13Change.lean`, `Section13Products.lean`, `Section13SturmLiouville.lean`)
+### §1.13 Differential Equations (`Azurite/Texts/DLMF/Chapter1/Section13.lean`, `Section13Primitive.lean`, `Section13Parameter.lean`, `Section13Inhomogeneous.lean`, `Section13Change.lean`, `Section13Products.lean`, `Section13SturmLiouville.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -569,7 +569,7 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | 1.13.29–1.13.31 | `lvT`, `lvX`, `lvW`, `lvU`, `lvQhat`, `lv_identity`, `dlmf_1_13_29`, `isLiouvilleSolution_lvW`, `isSLSolution_lvU`, `IsLiouvilleEigenvalue` | `HasDerivAt.of_local_left_inverse`, `continuousAt_of_monotoneOn_of_image_mem_nhds`, `Continuous.integral_hasStrictDerivAt` |
 | §1.13(viii) (i)–(iii) | `dlmf_1_13_viii_eigenvalues_unmixed` (+ `lvBC₁`, `lvBC₂`, `lvBC_ne`, `lv_bc_eq`), `dlmf_1_13_viii_zeros`, `dlmf_1_13_viii_zeros'`, `lv_periodic_iff`, `dlmf_1_13_viii_eigenvalues_periodic` (periodic case needs `p, ρ, p′, ρ′` equal at `a`, `b`) | `Function.Injective.encard_image` |
 
-### §1.14 Integral Transforms (`Azurite/DLMF/Chapter1/Section14.lean`, `Section14Parseval.lean`, `Section14Inversion.lean`, `Section14CosSin.lean`, `Section14Laplace.lean`, `Section14LaplaceInversion.lean`, `Section14Mellin.lean`, `Section14Hilbert*.lean`, `Section14Stieltjes*.lean`)
+### §1.14 Integral Transforms (`Azurite/Texts/DLMF/Chapter1/Section14.lean`, `Section14Parseval.lean`, `Section14Inversion.lean`, `Section14CosSin.lean`, `Section14Laplace.lean`, `Section14LaplaceInversion.lean`, `Section14Mellin.lean`, `Section14Hilbert*.lean`, `Section14Stieltjes*.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -625,7 +625,7 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | Table 1.14.4 (Laplace transforms) | rows `dlmf_table_1_14_4_r1` … `_r16`: rows 1–12 in `Section14TableLaplace.lean` (`∫_0^∞ tⁿ e^{−ct} = n!/c^{n+1}` by induction, `laplace_two_exp`; row 3 from the half-integer Gamma integral); rows 13–16 in `Section14TableLaplaceLog.lean` (Fubini over a segment parameter; principal-log identities; row 16 via `arctan(va/s)`). **Discrepancy:** row 14's printed condition `ℜ(s + a) > 0` is insufficient (`_r14_condition`, `a = 1`, `s = 1/2`); proved for `ℜs > |ℜa|`. Row 15 for `ℜs > |ℑa|` (DLMF's `ℜs > 0` for real `a`); row 16 for real `a` | `integral_Ioi_mul_deriv_eq_deriv_mul`, `integral_integral_swap`, `HasDerivAt.clog_real`, `log_exp`, `Complex.cosh_mul_I`, `integrableOn_const_iff` |
 | Table 1.14.5 (Mellin transforms) | rows `dlmf_table_1_14_5_r1` … `_r11`: `Section14TableMellin.lean` (rows 1, 2 via `x = e^{−u}` and Table 1.14.4; core `∫_0^∞ x^{s−1}/(1 + ax) dx = a^{−s}π/sin(πs)` by Fubini + Gamma for `a = 1`, scaling, continuation in `a` over the slit plane; rows 4, 10, 11), `Section14TableMellinLog.lean` (`mellin_by_parts`; rows 5, 7, 8, 9), `Section14TableMellinPV.lean` (`𝓜[ln|1 − x|] = π cot(sπ)/s` as `θ → π`; row 6 by the identity theorem in `s`, for `s ≠ 0`; row 3 as an explicit principal value). Row 2 for `ℜs > 0` (DLMF: `ℜs > 1`); row 9 with `arccot x = arctan(1/x)` | `mellin_comp_mul_left`, `mellin_comp_rpow`, `mellin_comp_inv`, `Complex.Gamma_mul_Gamma_one_sub`, `integral_cpow_mul_exp_neg_mul_Ioi`, `hasDerivAt_integral_of_dominated_loc_of_deriv_le`, `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq` |
 
-### §1.15 Summability Methods (`Azurite/DLMF/Chapter1/Section15.lean`)
+### §1.15 Summability Methods (`Azurite/Texts/DLMF/Chapter1/Section15.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -654,7 +654,7 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | 1.15.54–1.15.55, §1.15(viii) | `littlewood` (`Section15Tauberian.lean`; Karamata–Wielandt: step `1_{[e^{−1},1]} = t + t(1−t)h(t)`, polynomial sandwich, samples `x_N = e^{−1/(N+1/2)}`), `dlmf_1_15_55` (`AbelSum` of a real series + `aₙ > −K/n` ⇒ `SeriesConverges`); tools `karamata_poly`, `abel_poly`, `exists_poly_sandwich`, `tauberPoint` | `exists_polynomial_near_of_continuousOn`, `Polynomial.induction_on'`, `integral_pow`, `Real.add_one_le_exp` |
 | 1.15.56–1.15.57 | `hardy_littlewood_nonneg`, `dlmf_1_15_57_nonneg` (`aₙ ≥ 0`; summability on `(0,1)` assumed), `dlmf_1_15_57_bounded` (complex `aₙ`, `\|aₙ\| ≤ K`, via `aₙ + K` on real and imaginary parts) | `Complex.hasSum_iff`, `tsum_geometric_of_lt_one` |
 
-### §1.16 Distributions (`Azurite/DLMF/Chapter1/Section16*.lean`)
+### §1.16 Distributions (`Azurite/Texts/DLMF/Chapter1/Section16*.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -688,7 +688,7 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | 1.16.44–1.16.47 | `dlmf_1_16_44`, `integral_Ioi_deriv_temp`, `dlmf_1_16_45_sign`, `dlmf_1_16_45_heaviside`, `dlmf_1_16_46`; `tempX`, `hasDerivAt_dlmfFourier_temp`, `derivTempTest_fourierTest1`, `fourierDist1_tempDeriv` (`𝓕(u′) = (x/i)𝓕(u)`), `dlmf_1_16_47` | `hasDerivAt_integral_of_dominated_loc_of_deriv_le` |
 | 1.16.48–1.16.51 | `pvInvX`, `integrableOn_pvInvX`, `tendsto_pvInvX` (PV limit), `pvDist`; `tendsto_conjPoissonInt_zero`, `dlmf_1_16_49` (via damping `e^{−ε|x|}` and §1.14's conjugate Poisson integral), `dlmf_1_16_48`, `tempH_eq`, `dlmf_1_16_50`, `dlmf_1_16_51` | `norm_image_sub_le_of_norm_deriv_le_segment'`, `tendsto_integral_filter_of_dominated_convergence`, `integral_comp_neg_Ioi` |
 
-### §1.17 Integral and Series Representations of the Dirac Delta (`Azurite/DLMF/Chapter1/Section17*.lean`)
+### §1.17 Integral and Series Representations of the Dirac Delta (`Azurite/Texts/DLMF/Chapter1/Section17*.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -708,7 +708,7 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | 1.17.21 | `dlmf_1_17_21` (Dirac comb: `∫ δₙ(x−a)φ → ∑ₘ φ(a+2πm)` for test functions, via Poisson 1.8.14) | `tendsto_atTop_finset_of_monotone` |
 | 1.17.22–1.17.25 | **Deferred**: Legendre, Laguerre, Hermite, spherical-harmonic completeness (Chs. 14, 18) | — |
 
-### §1.18 Linear Second Order Differential Operators and Eigenfunction Expansions (`Azurite/DLMF/Chapter1/Section18*.lean`)
+### §1.18 Linear Second Order Differential Operators and Eigenfunction Expansions (`Azurite/Texts/DLMF/Chapter1/Section18*.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -749,7 +749,7 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 
 ## Chapter 2: Asymptotic Approximations
 
-### §2.1 Definitions and Elementary Properties (`Azurite/DLMF/Chapter2/Section1*.lean`)
+### §2.1 Definitions and Elementary Properties (`Azurite/Texts/DLMF/Chapter2/Section1*.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -771,7 +771,7 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | 2.1.19–2.1.21 | `IsAsympScaleDLMF`, `IsGenAsympExpansionDLMF`, `IsUnifGenAsympExpansionDLMF`; `isAsympExpansionDLMF_iff_gen` (Poincaré = scale `x^{−s}`), `term_isBigO`, `remainder_isLittleO`, `isGenAsympExpansion_trivial` (non-uniqueness) (`Section1Generalized.lean`) | |
 | §2.1(v) prose | `dlmf_2_1_v_mul_counterexample` (multiplication fails: scale `1, x⁻¹, x⁻³, x⁻⁴, …`), `dlmf_2_1_v_convergent_wrong_sum` (`e^{−x} ∼ 0`, series converges to `0`) | |
 
-### §2.2 Transcendental Equations (`Azurite/DLMF/Chapter2/Section2*.lean`)
+### §2.2 Transcendental Equations (`Azurite/Texts/DLMF/Chapter2/Section2*.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -780,7 +780,7 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | Lagrange's formula | `lagrange_inversion` (formal, `n[wⁿ]H(Ψ) = [v^{n−1}]H′φⁿ`, not in Mathlib), `lagrangeF`, `inv_subst_eq_lagrangeF` (`Section2Lagrange.lean`) | `PowerSeries.derivative_subst`, `PowerSeries.derivative_inv'`, `PowerSeries.eq_X_pow_mul_shift_add_trunc` |
 | 2.2.7–2.2.8 | `dlmf_2_2_8` (reversion: `x − y ∼ −F₀ − F₁y⁻¹ − ⋯`), `dlmf_2_2_8_coeff` (`sFₛ` is the `x⁻¹` coefficient of `f(x)ˢ`); `exists_reversion_series`, `HasPowExpansion.div_var`, `.pow`, `isBigO_eval_sub_eval`, `coeff_mul_subst_trunc` (`Section2Reversion.lean`). Validity in `ℂ` and the Airy applications are references only | `PowerSeries.substInvOfIsUnit`, `PowerSeries.subst_substInvOfIsUnit_right`, `Polynomial.sub_dvd_eval_sub`, `geom_sum₂_mul` |
 
-### §2.3 Integrals of a Real Variable (`Azurite/DLMF/Chapter2/Section3*.lean`)
+### §2.3 Integrals of a Real Variable (`Azurite/Texts/DLMF/Chapter2/Section3*.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -803,7 +803,7 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | 2.3.29–2.3.31 | `bleisteinAmp` (`f` of 2.3.30), `dlmf_2_3_29` (any measurable `t`-range `S ⊆ J ∩ (0, ∞)`), `dlmf_2_3_29_Ioo` (`κ = w(k)`, `image_Ioo`), `integrableOn_iff`; 2.3.31 enters as a uniform Taylor remainder bound | `integral_image_eq_integral_abs_deriv_smul`, `integrableOn_image_iff_integrableOn_abs_deriv_smul`, `measurable_image_of_fderivWithin` |
 | 2.3.32–2.3.33 | `bleisteinF` (`Fₛ`), `bleisteinG` (`\|τ − y\|ˢ` majorant), `dlmf_2_3_33` (term-by-term integral `= x^{−(λ+s)/2}Fₛ(a√x)`), `dlmf_2_3_32` (uniform in `α`: error after `n` terms `≤ K x^{−(λ+n)/2}Gₙ(a√x)`, given a uniform Taylor remainder bound and `κ ≥ a + δ`), `dlmf_2_3_32_even` (`Gₙ = Fₙ`), `dlmf_2_3_32_integral` (for `I(α, x)` via 2.3.29), `bleisteinF_zero` (`Fₛ(0) = 2^{(λ+s)/2−1}Γ((λ+s)/2)`) (`Section3Bleistein.lean`) | `integral_comp_mul_left_Ioi`, `integrableOn_rpow_mul_exp_neg_mul_sq`, `integral_rpow_mul_exp_neg_mul_rpow` |
 
-### §2.4 Contour Integrals (`Azurite/DLMF/Chapter2/Section4*.lean`)
+### §2.4 Contour Integrals (`Azurite/Texts/DLMF/Chapter2/Section4*.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -818,7 +818,7 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | 2.4.15 | `SaddlePoint.dlmf_2_4_15` (`e^{zp(t₀)} I(z) ∼ 2∑ Γ(s+½) b₂ₛ z^{−(s+½)}` along `cobounded ℂ ⊓ 𝓟 {θ₁ ≤ ph z ≤ θ₂}`, by `dlmf_2_4_12` on both halves, the coefficient relation and `IsGenAsympExpansionDLMF.even`), `dlmf_2_4_15'` (DLMF's form with `e^{−zp(t₀)}` on the right), `saddleCoeff`; `IsGenAsympExpansionDLMF.sub`, `.even` (odd terms vanish ⇒ expansion in the even scale), `IsAsympScaleDLMF.congr` (`Section4Saddle.lean`) | `dlmf_2_4_12`, `WatsonSector.isAsympScale_cpow_neg` |
 | 2.4.16 | `SaddlePoint.dlmf_2_4_16_b0` (`b₀ = q(t₀)/(2p″(t₀))^{1/2}`, branch `(2\|p″\|)^{1/2}e^{iω₀/2}`), `dlmf_2_4_16_branch` (`p″(t₀) = \|p″(t₀)\|e^{iω₀}`), `saddleCoeff_zero`, `iteratedDeriv_two` (`p″(t₀) = 2P(t₀)`), `UnifSetup.deriv_unifInv_zero` (`Section4Saddle.lean`); `dlmf_2_4_16_b2` (`b₂ = (2q″ − 2(p‴/p″)q′ + (5(p‴)²/(6(p″)²) − p⁗/(2p″))q)/(2p″)^{3/2}`, branch `(2\|p″\|)^{3/2}e^{3iω₀/2}`), `UnifSetup.laplaceCoeff_two` (`b₂` in `P`, `Q`, `E = P^{1/2}`: `t′(0)`, `t″(0)`, `t‴(0)` from differentiating `t′(w)u′(t(w)) = 1` twice, `u′ = E`, `u″ = 2E′`, `u‴ = 3E″` at `t₀`), `sqrtP`, `eventually_deriv2_unifInv`, `deriv3_unifInv_zero`, `iteratedDeriv_two_laplaceG` (`G″(0) = Q″t′³ + 3Q′t′t″ + Qt‴`), `iteratedDeriv_three`/`four` (`p‴ = 6P′`, `p⁗ = 12P″`) (`Section4SaddleCoeff.lean`) | `HasDerivAt.unique`, `HasDerivAt.congr_of_eventuallyEq`, `AnalyticAt.deriv`, `Filter.EventuallyEq.deriv_eq`, `HasDerivAt.div` |
 | 2.4.17–2.4.18 | `cfuIntegral` (`I(α,z) = ∫_𝒫 e^{−zp(α,t)}q(α,t) dt`), `cfuCubic` (`⅓w³ + aw² + bw + c`), `cfuQuad` (`w² + 2aw + b`), `CFUTransform` (the change of variable 2.4.18 as data: `w` analytic, one-to-one, `w′ ≠ 0` on an open `U ⊇ 𝒫`, `p = ⅓w³ + aw² + bw + c`; its existence, uniformly in `α` through the confluence, is the theorem of Chester–Friedman–Ursell (1957), not stated by DLMF and not proved), `CFUTransform.dlmf_2_4_18` (`∂p/∂t = 0 ↔ w² + 2aw + b = 0`), `dlmf_2_4_18_vieta` (two saddle points: `w₁ + w₂ = −2a`, `w₁w₂ = b`), `dlmf_2_4_18_coalesce` (double zero of `∂p/∂t` ↔ `b = a²`, `w = −a`), `cfuQuad_eq_zero_iff` (`Section4Coalescing.lean`) | `HasDerivAt.comp`, `Filter.EventuallyEq.deriv_eq` |
-| 2.4.19–2.4.21 | `CFUTransform.inv` (`t = t(w)`, analytic on `w(U)` by the inverse function theorem: `analyticAt_inv`, `hasDerivAt_inv`), `amp` (`f(α,w) = q dt/dw`), `dlmf_2_4_20` (`= q (w² + 2aw + b)/(∂p/∂t)`), `dlmf_2_4_20_analytic` (`f` analytic at `w₁`, `w₂` and at the confluence), `dlmf_2_4_19` (`I = e^{−cz}∫_𝒬 exp(−z(⅓w³ + aw² + bw)) f dw` along `w(𝒫)`), `dlmf_2_4_21_cubic` (`w = z^{−1/3}v − a`: `z(⅓w³ + aw² + bw) = ⅓v³ + (b − a²)z^{2/3}v + z(⅔a³ − ab)`), `dlmf_2_4_21` (`I = e^{−z(c + ⅔a³ − ab)} z^{−1/3} ∫ exp(−(⅓v³ + (b − a²)z^{2/3}v)) f(α, z^{−1/3}v − a) dv`, with `z = ζ³`; the Airy/Scorer identification of §9.5 is not formalized) (`Section4Coalescing.lean`) | `AnalyticAt.analyticAt_localInverse`, `HasStrictDerivAt.to_localInverse`, `Set.InjOn.leftInvOn_invFunOn`, `intervalIntegral.integral_congr` |
+| 2.4.19–2.4.21 | `CFUTransform.inv` (`t = t(w)`, analytic on `w(U)` by the inverse function theorem: `analyticAt_inv`, `hasDerivAt_inv`), `amp` (`f(α,w) = q dt/dw`), `dlmf_2_4_20` (`= q (w² + 2aw + b)/(∂p/∂t)`), `dlmf_2_4_20_analytic` (`f` analytic at `w₁`, `w₂` and at the confluence), `dlmf_2_4_19` (`I = e^{−cz}∫_𝒬 exp(−z(⅓w³ + aw² + bw)) f dw` along `w(𝒫)`), `dlmf_2_4_21_cubic` (`w = z^{−1/3}v − a`: `z(⅓w³ + aw² + bw) = ⅓v³ + (b − a²)z^{2/3}v + z(⅔a³ − ab)`), `dlmf_2_4_21` (`I = e^{−z(c + ⅔a³ − ab)} z^{−1/3} ∫ exp(−(⅓v³ + (b − a²)z^{2/3}v)) f(α, z^{−1/3}v − a) dv`, with `z = ζ³`; the Theory/Airy/Scorer identification of §9.5 is not formalized) (`Section4Coalescing.lean`) | `AnalyticAt.analyticAt_localInverse`, `HasStrictDerivAt.to_localInverse`, `Set.InjOn.leftInvOn_invFunOn`, `intervalIntegral.integral_congr` |
 | 2.4.18 (existence) | The Chester–Friedman–Ursell existence theorem for one value of `α`: `exists_cfuTransform_confluence` (`p = p(t̂) + (t − t̂)³P`, `P(t̂) ≠ 0`: `w = (3P)^{1/3}(t − t̂)` is a change of variable 2.4.18 with `a = b = 0`), `exists_cfuTransform_saddle` (simple saddle point `p = p(t₀) + (t − t₀)²P`, any prescribed critical point `w₀ ≠ 0`: `W = Φ⁻¹∘Ψ`, `Ψ = (t − t₀)P^{1/2}`, `Φ = (w − w₀)((w + 2w₀)/3)^{1/2}`, gives `p = ⅓W³ − w₀²W + p(t₀) + ⅔w₀³`), `exists_cfuTransform_pair` (two separated simple saddle points with `p(t₁) ≠ p(t₂)`: one cubic `⅓w³ − w₁²w + (p(t₁)+p(t₂))/2`, `w₁³ = ¾(p(t₂) − p(t₁))`, with local changes of variable at both onto `w₁`, `−w₁`); `exists_ball_injOn_of_analyticAt`, `unif_two_sq`, `unif_three_cube`, `UnifSetup.const_mul` (`Section4CoalescingExists.lean`). Not done: gluing the two local transformations along the path, and the analytic dependence on `α` through the confluence | `unifInv` (analytic local inverse), `Complex.cpow_nat_inv_pow`, `Complex.norm_mul_exp_arg_mul_I` |
 | 2.4.18 (Chester–Friedman–Ursell) | `chester_friedman_ursell`: for `p(α,t)` analytic in `t` on `\|t − t̂\| < R`, continuous in `(α,t)` (DLMF's hypotheses), with `∂ₜp = ∂ₜ²p = 0 ≠ ∂ₜ³p` at `(α̂, t̂)`, there are `N ∈ 𝓝 α̂`, `ρ > 0`, continuous `b`, `c` on `N`, and `w(α,t)` continuous in `(α,t)` with `CFUTransform (p α) (ball t̂ ρ) (w α) 0 (b α) (c α)` for all `α ∈ N` (`p = ⅓w³ + bw + c`, `w` analytic one-to-one with `∂ₜw ≠ 0` on one fixed disc), `b(α̂) = 0`, `w(α̂, t̂) = 0`. Proof: prepared form `p(α, t̂+s) = p(α,t̂) + ε₁s + ε₂s² + s³V(α,s)` by three `dslope` divisions, jointly continuous via Cauchy's formula for `dslope` (`dslope_eq_circleIntegral`, `continuousOn_dslope_param`, `cfu_prep`, `cfuV_self`, `exists_cfuV_ne_zero`, `Section4CoalescingPrep.lean`); the fixed coordinate `u = (s − t̂)(3V(α̂,s))^{1/3}` with `p(α̂,·) − p(α̂,t̂) = ⅓u³`; the disc algebra `discAlg r` (continuous on the closed disc, analytic inside; closed subalgebra of `C(closedBall 0 r, ℂ)`, Banach: `Section4CoalescingDisc.lean`); the linear map `(b,c,h) ↦ c + bz + z²h`, a continuous linear equivalence `cfuLE` (`Section4CoalescingLinear.lean`); `Φ(b,c,h) = ⅓(z+h)³ + b(z+h) + c` with strict derivative `cfuLE` at `0`, hence a local homeomorphism `cfuPH` by the Banach inverse function theorem, Cauchy estimate `norm_deriv_discExt_le`, `injOn_add_discExt` (`Section4CoalescingIFT.lean`); assembly with `g_α(W) = p(α, u⁻¹(W)) − p(α,t̂)`, `g_α̂ = ⅓W³`, `(b,c,h)(α) = cfuPH⁻¹(g_α)`, `w(α,s) = u(s) + h_α(u(s))` (`Section4CoalescingTheorem.lean`) | `HasStrictFDerivAt.toOpenPartialHomeomorph`, `ContinuousLinearEquiv.ofBijective`, `TendstoLocallyUniformlyOn.differentiableOn`, `Complex.differentiableOn_dslope`, `HasFPowerSeriesAt.has_fpower_series_iterate_dslope_fslope`, `Complex.norm_deriv_le_of_forall_mem_sphere_norm_le`, `Convex.norm_image_sub_le_of_norm_deriv_le`, `ContinuousMap.continuous_of_continuous_uncurry`, `ContinuousEval.continuous_eval` |
 
@@ -964,7 +964,7 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | 2.8.13 | `dlmfA ψ x₀ c` (`A₀ = 1`, `A_{s+1} = −½A_s′ + ½∫_{x₀}^{ξ} ψA_s + c_s`, constants of integration arbitrary), `dlmf_2_8_13` (for `ψ ∈ C^∞`: every `A_s` is `C^∞` and `2A_{s+1}′ = −A_s″ + ψA_s`), `CaseIData.of_dlmfA` (`Section8CaseI.lean`) | `contDiffOn_infty_iff_deriv_of_isOpen`, `ContDiffOn.deriv_of_isOpen` |
 | §2.8(ii) remarks | Not formalized: error bounds, pure imaginary or complex `u`, inhomogeneous equations, independence of `n` (DLMF refers to Olver 1997b, Ch. 10); the complex-domain regions `𝚫_j(α_j)` | |
 | 2.8.14 | The equation `d²W/dξ² = (u²ξ + ψ(ξ)) W` on `(α₁, α₂) ∋ 0` (in the residual form of `CaseIIData.dlmf_2_8_15_formal`) (`Section8CaseII.lean`) | |
-| 2.8.15–2.8.16 | `CaseIIData.dlmf_2_8_15_formal`: for any solution `(𝒜, 𝒜′)` of Airy's equation (`Ai` or `Bi`), the truncated expansion `𝒜(u^{2/3}ξ)∑_{s<n}A_s/u^{2s} + 𝒜′(u^{2/3}ξ)∑_{s<n−1}B_s/u^{2s+4/3}` satisfies 2.8.14 up to the single residual `u^{2−2n}(A″_{n−1} − ψA_{n−1})𝒜(u^{2/3}ξ)` (coefficient identities `CaseIIData.coeff_Ai`, `coeff_Ai'`); hypotheses `CaseIIData`. DEFERRED: the existence of solutions `W_{n,j}` with the error terms `O(u^{1−2n})` (Olver 1997b, Ch. 11), which need DLMF Ch. 9 Airy theory (Wronskian, asymptotics, modulus and weight-function bounds; Azurite has only the Maclaurin series in `Azurite/Airy/Series.lean`) (`Section8CaseII.lean`) | |
+| 2.8.15–2.8.16 | `CaseIIData.dlmf_2_8_15_formal`: for any solution `(𝒜, 𝒜′)` of Airy's equation (`Ai` or `Bi`), the truncated expansion `𝒜(u^{2/3}ξ)∑_{s<n}A_s/u^{2s} + 𝒜′(u^{2/3}ξ)∑_{s<n−1}B_s/u^{2s+4/3}` satisfies 2.8.14 up to the single residual `u^{2−2n}(A″_{n−1} − ψA_{n−1})𝒜(u^{2/3}ξ)` (coefficient identities `CaseIIData.coeff_Ai`, `coeff_Ai'`); hypotheses `CaseIIData`. DEFERRED: the existence of solutions `W_{n,j}` with the error terms `O(u^{1−2n})` (Olver 1997b, Ch. 11), which need DLMF Ch. 9 Airy theory (Wronskian, asymptotics, modulus and weight-function bounds; Azurite has only the Maclaurin series in `Azurite/Theory/Airy/Series.lean`) (`Section8CaseII.lean`) | |
 | 2.8.17 | `regB g ξ = ∫_0^1 g(ξσ²) dσ` (`regPhi`), `dlmf_2_8_17_pos` / `dlmf_2_8_17_neg` (DLMF's two one-sided formulas, via equal derivatives and `O(√ξ)` at `0`), `regB_ode` (`B + 2ξB′ = g`), `regPhi_hasDerivAt`, `regPhi_smooth` (`C^∞` through the turning point) (`Section8CaseII.lean`) | `intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le`, `integral_rpow`, `intervalIntegral.integral_comp_neg`, `contDiffOn_infty` |
 | 2.8.18 | `caseIIA`, `caseIIB`, `caseIIBOf`, `dlmf_2_8_18` (all `A_s`, `B_s` are `C^∞`; `B_s + 2ξB_s′ = ψA_s − A_s″`; `2A_{s+1}′ = −B_s″ + ψB_s`; constants of integration arbitrary) (`Section8CaseII.lean`) | |
 | 2.8.19 | DEFERRED: `c = −0.36604…`, the root of `Ai(x) = Bi(x)` of smallest absolute value (needs Airy functions); used as a hypothesis | |
@@ -1107,7 +1107,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 
 ## Chapter 3: Numerical Methods
 
-### §3.1 Arithmetics and Error Measures (`Azurite/DLMF/Chapter3/Section1*.lean`)
+### §3.1 Arithmetics and Error Measures (`Azurite/Texts/DLMF/Chapter3/Section1*.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1127,7 +1127,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 3.1.8–3.1.11 | `absErr`, `relErr`, `relPrec`, `mollErr`; `dlmf_3_1_9`, `mollErr_eq`, `relPrec_ofReal`, `relPrec_symm`, `relErr_relPrec` | |
 | references (Goldberg, Overton, Moore, IEEE 1788, Olver 1983, …) | Not formalized | |
 
-### §3.2(i) Gaussian Elimination (`Azurite/DLMF/Chapter3/Section2*.lean`)
+### §3.2(i) Gaussian Elimination (`Azurite/Texts/DLMF/Chapter3/Section2*.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1141,7 +1141,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | partial pivoting, "`\|ℓ_{jk}\| ≤ 1` in all cases" | `pivotRow`, `ppSwap`, `ppElim`, `ppRun`, `gaussPP`, `ppL`, `ppU`, `ppPA`; `gaussPP_factorization` (`PA = LU` for every square matrix), `ppRun_invariant`, `ppR_swap`, `ppR_elim`; `ppRun_mult_le_one`, `ppL_le_one` (`Section2Pivot.lean`) | |
 | iterative refinement | `iterative_refinement_lu` (residual `r = b − Ax`, correction from the existing `L`, `U` by forward elimination and back substitution, `x + δx` solves `Ax = b`), `iterative_refinement` (the identity `A(x + δx) = b`); the effect of rounding errors is not formalized | `Matrix.mulVec_add`, `dotProduct_add` |
 
-### §3.2(ii) Gaussian Elimination for a Tridiagonal Matrix (`Azurite/DLMF/Chapter3/Section2Tridiag.lean`)
+### §3.2(ii) Gaussian Elimination for a Tridiagonal Matrix (`Azurite/Texts/DLMF/Chapter3/Section2Tridiag.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1153,7 +1153,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 3.2.11 | `triY`, `dlmf_3_2_11` | |
 | 3.2.12 | `triX`, `dlmf_3_2_12`; `tridiag_solve` (`Ax = f` for `d₁, …, d_n ≠ 0`), `sum_lower_bidiag`, `sum_upper_bidiag` | `Finset.sum_eq_add`, `Finset.sum_eq_single` |
 
-### §3.2(iii) Condition of Linear Systems (`Azurite/DLMF/Chapter3/Section2Cond.lean`)
+### §3.2(iii) Condition of Linear Systems (`Azurite/Texts/DLMF/Chapter3/Section2Cond.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1164,7 +1164,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 3.2.17 | `dlmf_3_2_17` | `Matrix.nonsing_inv_mul` |
 | "the larger the value `κ(A)`, the more ill-conditioned the system" | Not formalized (interpretation of 3.2.17) | |
 
-### §3.2(iv) Eigenvalues and Eigenvectors, §3.2(v) Condition of Eigenvalues (`Azurite/DLMF/Chapter3/Section2Eigen.lean`)
+### §3.2(iv) Eigenvalues and Eigenvectors, §3.2(v) Condition of Eigenvalues (`Azurite/Texts/DLMF/Chapter3/Section2Eigen.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1174,7 +1174,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 3.2.20 | `eigCond`; `eigvec_eq_smul_of_simple`, `dotProduct_ne_zero_of_simple` (`yᵀx ≠ 0`), `one_le_eigCond` ("`κ(λ) ≥ 1`"), `abs_dotProduct_eq_abs_cos` ("`\|yᵀx\| = \|cos θ\|`"), `eigCond_eq_one_of_symm` (symmetric `A`: `κ(λ) = 1`) | `basisOfLinearIndependentOfCardEqFinrank`, `InnerProductGeometry.cos_angle_mul_norm_mul_norm`, `Real.sum_mul_le_sqrt_mul_sqrt` |
 | "the calculation of its eigenvalues is a well-conditioned problem" | Not formalized (interpretation) | |
 
-### §3.2(vi) Lanczos Tridiagonalization of a Symmetric Matrix (`Azurite/DLMF/Chapter3/Section2Lanczos.lean`)
+### §3.2(vi) Lanczos Tridiagonalization of a Symmetric Matrix (`Azurite/Texts/DLMF/Chapter3/Section2Lanczos.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1184,7 +1184,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 3.2.24 (`S`-orthogonality, `S = LᵀL`) | `dlmf_3_2_24` (the recursion), `lanczosS_orthonormal`, `dlmf_3_2_24_orthonormal` (`v_jᵀSv_k = δ_{j,k}`) | `Matrix.transpose_nonsing_inv`, `Matrix.mul_nonsing_inv` |
 | relation to Gauss quadrature (§3.5(v)), numerical remarks | Not formalized (§3.5 not yet available; references) | |
 
-### §3.3(i) Lagrange Interpolation (`Azurite/DLMF/Chapter3/Section3.lean`, `Section3Contour.lean`)
+### §3.3(i) Lagrange Interpolation (`Azurite/Texts/DLMF/Chapter3/Section3.lean`, `Section3Contour.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1199,7 +1199,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 3.3.5 | `dlmf_3_3_5` (`f` `n + 1` times differentiable on an open set containing `I`; continuity of `f^{(n+1)}` not needed); generalized Rolle `exists_iteratedDeriv_eq_zero` | `exists_deriv_eq_zero`, `Finset.orderEmbOfFin`, `Polynomial.coeff_iterate_derivative` |
 | 3.3.6 | `dlmf_3_3_6` (Jordan contour, `f` continuous on the closed region and analytic inside; all nodes `z₀, …, z_n` enclosed, see errata); `nodal_partialFraction`, `ClosedPiecewiseC1.contourIntegral_finsetSum` | `Polynomial.mul_divByMonic_eq_iff_isRoot` |
 
-### §3.3(ii) Lagrange Interpolation with Equally-Spaced Nodes, through Linear Interpolation (`Azurite/DLMF/Chapter3/Section3Equal.lean`)
+### §3.3(ii) Lagrange Interpolation with Equally-Spaced Nodes, through Linear Interpolation (`Azurite/Texts/DLMF/Chapter3/Section3Equal.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1213,7 +1213,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 3.3.14 | `dlmf_3_3_14` (every real `t`), `lagCoeff'_one` | |
 | 3.3.15 | `dlmf_3_3_15` (`c₁ = 1/8` on `(0, 1)`, maximum attained at `t = ½`), `dlmf_3_3_15_bound` (`\|R_{1,t}\| ≤ h²\|f''(ξ)\|/8`, `ξ ∈ [x₀, x₀ + h]`) | `IsGreatest.csSup_eq` |
 
-### §3.3(ii) Three-Point and Four-Point Formulas (`Azurite/DLMF/Chapter3/Section3Points.lean`)
+### §3.3(ii) Three-Point and Four-Point Formulas (`Azurite/Texts/DLMF/Chapter3/Section3Points.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1225,7 +1225,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 3.3.20 | `dlmf_3_3_20` | |
 | 3.3.21 | `dlmf_3_3_21_inner` (`3/128` on `(0, 1)`, attained at `t = ½`), `dlmf_3_3_21_outer` (`1/24` on `(−1, 0) ∪ (1, 2)`, attained at `t = (1 − √5)/2`), `dlmf_3_3_21_decimal`, `dlmf_3_3_21_bound_inner`, `dlmf_3_3_21_bound_outer` | `IsGreatest.csSup_eq` |
 
-### §3.3(ii) Five-Point and Six-Point Formulas (`Azurite/DLMF/Chapter3/Section3PointsFiveSix.lean`)
+### §3.3(ii) Five-Point and Six-Point Formulas (`Azurite/Texts/DLMF/Chapter3/Section3PointsFiveSix.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1237,7 +1237,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 3.3.26 | `dlmf_3_3_26` | |
 | 3.3.27 | `dlmf_3_3_27_inner` (`c₅ = 5/1024` exactly on `(0, 1)`), `dlmf_3_3_27_inner_decimal` (`0.00488…`), `dlmf_3_3_27_mid` (`0.00701 ≤ c₅ < 0.00702` on `(−1, 0) ∪ (1, 2)`), `dlmf_3_3_27_outer` (`0.0234 ≤ c₅ < 0.0235` on `(−2, −1) ∪ (2, 3)`); certificates `cubic_le_inner`, `cubic_le_mid`, `cubic_le_outer`; remainder bounds `dlmf_3_3_27_bound_inner`, `_mid`, `_outer` | |
 
-### §3.3(ii) Seven-Point and Eight-Point Formulas (`Azurite/DLMF/Chapter3/Section3PointsSevenEight.lean`)
+### §3.3(ii) Seven-Point and Eight-Point Formulas (`Azurite/Texts/DLMF/Chapter3/Section3PointsSevenEight.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1248,7 +1248,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 3.3.32 | `dlmf_3_3_32` | |
 | 3.3.33 | `dlmf_3_3_33_inner` (`c₇ = 35/32768` exactly), `dlmf_3_3_33_inner_decimal` (`0.00106…`), `dlmf_3_3_33_mid` (`0.00139 ≤ c₇ < 0.00140`), `dlmf_3_3_33_third` (`0.00321 ≤ c₇ < 0.00322`), `dlmf_3_3_33_outer` (`0.0158 ≤ c₇ < 0.0159`); certificates `quartic_le_inner`, `quartic_le_mid`, `quartic_le_third`, `quartic_le_outer`; `dlmf_3_3_33_bound` (all four `t`-sets) | |
 
-### §3.3(iii) Divided Differences (`Azurite/DLMF/Chapter3/Section3Divided.lean`)
+### §3.3(iii) Divided Differences (`Azurite/Texts/DLMF/Chapter3/Section3Divided.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1258,7 +1258,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 3.3.36 | `dlmf_3_3_36` (`f` `n` times differentiable on an open set containing the smallest interval containing the nodes; `ξ` in that interval), `iterate_derivative_of_natDegree_le` | `Polynomial.coeff_iterate_derivative` |
 | 3.3.37 | `dlmf_3_3_37` (Jordan contour, `f` continuous on the closed region and analytic inside; vacuous "for `z ∈ D`", see errata) | |
 
-### §3.3(iv) Newton's Interpolation Formula (`Azurite/DLMF/Chapter3/Section3Newton.lean`)
+### §3.3(iv) Newton's Interpolation Formula (`Azurite/Texts/DLMF/Chapter3/Section3Newton.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1267,7 +1267,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | "robustness with respect to confluence" | Not formalized (qualitative remark) | |
 | `[z₀, z₀, …, z₀] f = f^{(k)}(z₀)/k!` (limiting form) | `divDiff_confluent` (real nodes: ε–δ limit as `k + 1` distinct points tend to `z₀`; `f` `k` times differentiable near `z₀`, `f^{(k)}` continuous at `z₀`). Complex nodes (analytic `f`) deferred: needs the limit under the 3.3.37 contour integral | `Metric.isOpen_iff`, `Metric.continuousAt_iff` |
 
-### §3.3(v) Inverse Interpolation (`Azurite/DLMF/Chapter3/Section3Inverse.lean`)
+### §3.3(v) Inverse Interpolation (`Azurite/Texts/DLMF/Chapter3/Section3Inverse.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1284,7 +1284,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | `[x₀, …, x₃] f = −0.26608 28233`, `x = −2.33810 7373` | `airyNewton3`, `airyNewton3_hasDerivAt`, `dlmf_3_3_v_newton_final` (from the printed divided difference; sign erratum); the divided difference itself deferred (needs `Ai`; numerical drift in the 8th digit, see errata) | |
 | "4 / 9 / 8 correct digits" | `dlmf_3_3_v_correct_digits` (given `−2.33810 7411 < a₁ ≤ −2.33810 7410`) | |
 
-### §3.3(vi) Other Interpolation Methods (`Azurite/DLMF/Chapter3/Section3Cardinal.lean`)
+### §3.3(vi) Other Interpolation Methods (`Azurite/Texts/DLMF/Chapter3/Section3Cardinal.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1295,7 +1295,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 
 ## Section 3.4
 
-### §3.4(i) Equally-Spaced Nodes, through 3.4.4 (`Azurite/DLMF/Chapter3/Section4.lean`)
+### §3.4(i) Equally-Spaced Nodes, through 3.4.4 (`Azurite/Texts/DLMF/Chapter3/Section4.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1304,7 +1304,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 3.4.3 | `dlmf_3_4_3` (corrected: second term `h^{n+2}/(n+2)!`), general nodes `hasDerivAt_lagrangeRem_mean`, `remG`, `lagrangeRem_eq_nodal_mul_remG`, `remG_slope`, `eq_C_mul_nodal`, `divDiff_mem_image`, `eqNode_nodal_deriv`; erratum `dlmf_3_4_3_erratum` | `Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero`, `hasDerivAt_iff_tendsto_slope`, `Lagrange.eval_nodal_derivative_eval_node_eq`, `IsCompact.image_of_continuousOn` |
 | 3.4.4 | `dlmf_3_4_4` (corrected: `c_n h \|f^{(n+2)}(ξ₁)\|`); `abs_deriv_prod_Icc_eqN_le` (`\|(d/dt) ∏_{k=n₀}^{n₁} (t − k)\| ≤ n!` on `[n₀, n₁]`, all `n`, by induction via `fallProd`, `abs_fallProd_le`, `abs_deriv_fallProd_le`, `prod_Icc_eqN_eq_fallProd`) | `Finset.prod_range_succ'`, `HasDerivAt.fun_mul`, `Fin.prod_univ_eq_prod_range` |
 
-### §3.4(i) Two-Point through Eight-Point Formulas (`Azurite/DLMF/Chapter3/Section4Points.lean`)
+### §3.4(i) Two-Point through Eight-Point Formulas (`Azurite/Texts/DLMF/Chapter3/Section4Points.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1319,7 +1319,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | bounds for `n = 3, …, 7` | Not stated separately: `dlmf_3_4_4` with the `t`-sets and `c_n` bounds of §3.3(ii) (`dlmf_3_3_21_*`, `dlmf_3_3_24_*`, `dlmf_3_3_27_*`, `dlmf_3_3_30_*`, `dlmf_3_3_33_*`) | |
 | higher derivatives (Collatz), Sinc-based formulas (Stenger) | Not formalized (references) | |
 
-### §3.4(ii) Analytic Functions (`Azurite/DLMF/Chapter3/Section4Analytic.lean`)
+### §3.4(ii) Analytic Functions (`Azurite/Texts/DLMF/Chapter3/Section4Analytic.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1331,7 +1331,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | "with the factor `k^{−k}` … a rough approximation to `1/k!`" | `dlmf_3_4_19_bound` (`1/k! ≤ e^k/k^k`) | `intervalIntegral.integral_mono_on` |
 | saddle-point motivation, efficiency of the trapezoidal rule | Not formalized (pointers to §2.4(iv), §3.5(i), §3.5(ix)) | |
 
-### §3.4(iii) Partial Derivatives (`Azurite/DLMF/Chapter3/Section4Partial.lean`)
+### §3.4(iii) Partial Derivatives (`Azurite/Texts/DLMF/Chapter3/Section4Partial.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1350,7 +1350,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 
 ## Section 3.5
 
-### §3.5(i) Trapezoidal Rules (`Azurite/DLMF/Chapter3/Section5.lean`, `Section5Smooth.lean`)
+### §3.5(i) Trapezoidal Rules (`Azurite/Texts/DLMF/Chapter3/Section5.lean`, `Section5Smooth.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1362,7 +1362,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 3.5.5 ("Similar results hold … analytic in a strip") | Deferred: no precise statement; the natural route is Poisson summation with decay of the Fourier transform (Mathlib's `Real.tsum_eq_tsum_fourier`) | |
 | improvement by Euler–Maclaurin (§2.10(i)); Goodwin, Stenger | Not formalized (pointers) | |
 
-### §3.5(ii) Simpson's Rule (`Azurite/DLMF/Chapter3/Section5Simpson.lean`)
+### §3.5(ii) Simpson's Rule (`Azurite/Texts/DLMF/Chapter3/Section5Simpson.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1371,7 +1371,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 3.5.8 | `dlmf_3_5_8` (`n = 2N`) | `sum_integral_adjacent_intervals` |
 | "a combination of two trapezoidal rules, one with step size `h` and one with step size `h/2`" | `simpsonSum_eq_trapezoid` (`S_{2N} = (4T_{2N} − T_N)/3`); the refinement of the error term itself is not formalized | |
 
-### §3.5(iii) Romberg Integration (`Azurite/DLMF/Chapter3/Section5Romberg.lean`)
+### §3.5(iii) Romberg Integration (`Azurite/Texts/DLMF/Chapter3/Section5Romberg.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1393,7 +1393,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 20-point Gauss–Laguerre, 15 evaluations | Deferred to Chapter 10 (needs `J₀`; the 20-point nodes and weights are certified in `dlmf_table_3_5_9`) | |
 | Davis and Rabinowitz (singular `f`) | Not formalized (reference) | |
 
-### §3.5(iv) Interpolatory Quadrature Rules (`Azurite/DLMF/Chapter3/Section5Interpolatory.lean`)
+### §3.5(iv) Interpolatory Quadrature Rules (`Azurite/Texts/DLMF/Chapter3/Section5Interpolatory.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1409,7 +1409,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 3.5.16–3.5.17 | `ccG`, `ccB`, `ccWeight`, `dlmf_3_5_16` (`n ≥ 1`; interpolatory, weights = `∫₋₁¹ ℓₖ`), `integral_eq_sum_ccWeight`, `ccWeight_mul_cos`, `sum_ccG_mul_cos`, `sum_range_two_mul_cos`, `integral_T_real`, `integral_neg_one_one_eq`, `integral_sin_mul_zero_pi`, `ccNode_injOn` | `Polynomial.Sequence.span_degreeLT`, `Polynomial.Chebyshev.chebyshevTsequence`, `Polynomial.Chebyshev.T_real_cos`, `geom_sum_eq`, `Real.injOn_cos`, `intervalIntegral.integral_comp_mul_deriv` |
 | Mason–Handscomb, Davis–Rabinowitz, Clenshaw–Curtis; comparisons with Gauss quadrature (Trefethen) | Not formalized (references) | |
 
-### §3.5(v) Gauss Quadrature, through the paragraph before "Gauss–Legendre Formula" (`Azurite/DLMF/Chapter3/Section5Gauss.lean`, `Section5GaussError.lean`)
+### §3.5(v) Gauss Quadrature, through the paragraph before "Gauss–Legendre Formula" (`Azurite/Texts/DLMF/Chapter3/Section5Gauss.lean`, `Section5GaussError.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1425,7 +1425,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | weight chosen to simulate asymptotics; efficiency for `C^∞`; adaptive algorithms; references (Gautschi, Gil et al., Davis–Rabinowitz, Stroud–Secrest) | Not formalized (remarks, references) | |
 | "The given quantities `γ_n` follow from (18.2.5), (18.2.7), Table 18.3.1, and the relation `γ_n = h_n/k_n²`" | `gaussGamma_eq_div` (the relation); the tabulated values belong to the Gauss–Legendre … formulas (Chapter 18) | |
 
-### §3.5(v) Gauss–Legendre Formula (`Azurite/DLMF/Chapter3/Section5GaussLegendre.lean`, `Section5GaussLegendreTables.lean`)
+### §3.5(v) Gauss–Legendre Formula (`Azurite/Texts/DLMF/Chapter3/Section5GaussLegendre.lean`, `Section5GaussLegendreTables.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1441,7 +1441,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | Table 3.5.5 (`n = 80`, 21D) | `dlmf_table_3_5_5`; erratum `dlmf_table_3_5_5_erratum_32` | |
 | Certificate method | `glRH`, `glAC`, `glRowOK_sound`, `glZeroOK_sound`, `glTableOK_sound`, `GLTableSpec` (exact `Nat`/`Int` kernel arithmetic, `D = 10^90`; about 10 s) | `intermediate_value_Ioo` |
 
-### §3.5(v) Gauss–Chebyshev Formula (`Azurite/DLMF/Chapter3/Section5GaussChebyshev.lean`)
+### §3.5(v) Gauss–Chebyshev Formula (`Azurite/Texts/DLMF/Chapter3/Section5GaussChebyshev.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1455,7 +1455,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 3.5.25 (`α = −½`: nodes `−cos(2kπ/(2n+1))`) | `gcV`, `isOrthMonic_gcV`, `gcNodesV`, `dlmf_3_5_25_V`, `dlmf_3_5_25_gamma_V` | |
 | (tools) | `gauss_rule_eq`, `eq_zero_of_T`, `trap_exact`, `circ_exact`, `cheb_U_identity`, `cheb_W_identity`, `cheb_V_identity` | `Polynomial.Sequence.span_degreeLT` |
 
-### §3.5(v) Gauss–Jacobi Formula (`Azurite/DLMF/Chapter3/Section5GaussJacobi.lean`)
+### §3.5(v) Gauss–Jacobi Formula (`Azurite/Texts/DLMF/Chapter3/Section5GaussJacobi.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1464,7 +1464,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | "The `p_n(x)` are the monic Jacobi polynomials `P_n^{(α,β)}(x)` (§18.3)" | `jacobiP` (Rodrigues), `jacobiP_rodrigues` (18.5.5), `jacMonic`, `isOrthMonic_jacMonic`, `jacMonic_eq_jacobiP` | |
 | (tools) | `jacR`, `jacF`, `hasDerivAt_jacF`, `iteratedDeriv_jac`, `integral_mul_jacF`, `jacR_degree`, `jacLead`, `integral_rpow_mul_one_sub_rpow`, `integral_jac_beta`, `jacGamma_add_nat` | `intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le` |
 
-### §3.5(v) Gauss–Laguerre Formula (`Azurite/DLMF/Chapter3/Section5GaussLaguerre.lean`, `Section5GaussLaguerreTables.lean`)
+### §3.5(v) Gauss–Laguerre Formula (`Azurite/Texts/DLMF/Chapter3/Section5GaussLaguerre.lean`, `Section5GaussLaguerreTables.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1479,7 +1479,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | Table 3.5.9 (`n = 20`, 18S) | `dlmf_table_3_5_9` | |
 | Certificate method | `lagS`, `lagH`, `lagK_spec`, `lagRowOK_sound`, `lagTableOK_sound`, `LagTableSpec`, `lagNodes`, `lagWeight` (exact `Nat`/`Int` kernel arithmetic, `D = 10^100`, brackets in `[0, R]`) | `intermediate_value_Ioo` |
 
-### §3.5(v) Gauss–Hermite Formula (`Azurite/DLMF/Chapter3/Section5GaussHermite.lean`, `Section5GaussHermiteTables.lean`)
+### §3.5(v) Gauss–Hermite Formula (`Azurite/Texts/DLMF/Chapter3/Section5GaussHermite.lean`, `Section5GaussHermiteTables.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1494,7 +1494,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | Table 3.5.13 (`n = 20`, 21S) | `dlmf_table_3_5_13` | |
 | Certificate method | `hermRH`, `hermAC_spec`, `herm_pi_bounds` (128-bit AzFloat `Encl.pi`, `decide +kernel`), `hermWOK_sound`, `hermRowOK_sound`, `hermZeroOK_sound`, `hermTableOK_sound`, `HermTableSpec`, `hermNodes`, `hermWeight` (exact `Nat`/`Int` kernel arithmetic, `D = 10^100`) | `intermediate_value_Ioo`, `Real.le_sqrt`, `Real.sqrt_le_left` |
 
-### §3.5(v) Gauss Formula for a Logarithmic Weight Function (`Azurite/DLMF/Chapter3/Section5GaussLog.lean`, `Section5GaussLogTables.lean`)
+### §3.5(v) Gauss Formula for a Logarithmic Weight Function (`Azurite/Texts/DLMF/Chapter3/Section5GaussLog.lean`, `Section5GaussLogTables.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1508,7 +1508,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | Table 3.5.17 (`n = 20`, 21S) | `dlmf_table_3_5_17` | |
 | Certificate method | `logRowOK_sound`, `logTableOK_sound`, `LogTableSpec`, `logNodes`, `logWeight`, `logGR_lip` (exact `ℚ` kernel arithmetic, `D = 10^100`) | `intermediate_value_Ioo` |
 
-### §3.5(vi) Eigenvalue/Eigenvector Characterization of Gauss Quadrature Formulas (`Azurite/DLMF/Chapter3/Section5Eigen.lean`, `Section5EigenClassical.lean`, `Section5EigenChebyshev.lean`, `Section5EigenJacobi.lean`)
+### §3.5(vi) Eigenvalue/Eigenvector Characterization of Gauss Quadrature Formulas (`Azurite/Texts/DLMF/Chapter3/Section5Eigen.lean`, `Section5EigenClassical.lean`, `Section5EigenChebyshev.lean`, `Section5EigenJacobi.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1537,7 +1537,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | (tools) | `recAB_of_rec` (uniqueness of recurrence coefficients), `recA_eq_coeff`, `eq_zero_of_wInt_mul_P` | |
 | 3.5.33_3, `q_n = L_n^{(α)}/√h_n` | `lagOrtho`, `dlmf_3_5_33_3`, `wInt_lagL_sq` (`h_n = Γ(n + α + 1)/n!`) | |
 
-### §3.5(vii) Oscillatory Integrals (`Azurite/DLMF/Chapter3/Section5Oscillatory.lean`)
+### §3.5(vii) Oscillatory Integrals (`Azurite/Texts/DLMF/Chapter3/Section5Oscillatory.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1548,7 +1548,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | "Convergence acceleration schemes, for example Levin's transformation (§3.9(v))" | Deferred to §3.9(v) | |
 | Clendenin (1966), Lyness (1985), Iserles et al. (2006) | Not formalized (references) | |
 
-### §3.5(viii) Complex Gauss Quadrature (`Azurite/DLMF/Chapter3/Section5ComplexGauss.lean`, `Section5ComplexGaussTable.lean`)
+### §3.5(viii) Complex Gauss Quadrature (`Azurite/Texts/DLMF/Chapter3/Section5ComplexGauss.lean`, `Section5ComplexGaussTable.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1572,7 +1572,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | "Agreement is very good for small values of `t`, but not for larger values" | `dlmf_table_3_5_19_agreement` | |
 | "the integration path may need to be deformed; see §3.5(ix)" | See §3.5(ix) (`dlmf_3_5_45_path`) | |
 
-### §3.5(ix) Other Contour Integrals (`Azurite/DLMF/Chapter3/Section5Contour.lean`, `Section5ContourBromwich.lean`, `Section5ContourTable.lean`)
+### §3.5(ix) Other Contour Integrals (`Azurite/Texts/DLMF/Chapter3/Section5Contour.lean`, `Section5ContourBromwich.lean`, `Section5ContourTable.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1593,7 +1593,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | Kress and Martensen (1970) | Not formalized (reference) | |
 | Hankel (§10.22(v)), Kontorovich–Lebedev (§10.43(v)), Mellin (§1.14(iv)) transforms | Not formalized (pointers) | |
 
-### §3.5(x) Cubature Formulas (`Azurite/DLMF/Chapter3/Section5Cubature.lean`, `Section5CubatureTable.lean`, `Section5MonteCarlo.lean`)
+### §3.5(x) Cubature Formulas (`Azurite/Texts/DLMF/Chapter3/Section5Cubature.lean`, `Section5CubatureTable.lean`, `Section5MonteCarlo.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1607,7 +1607,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 
 ## Section 3.6
 
-### §3.6(i) Introduction (`Azurite/DLMF/Chapter3/Section6.lean`)
+### §3.6(i) Introduction (`Azurite/Texts/DLMF/Chapter3/Section6.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1616,7 +1616,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | homogeneous / inhomogeneous | `IsHomogeneousDiff` | |
 | "problems of severe instability often arise" | Made precise in §3.6(ii) | |
 
-### §3.6(ii) Homogeneous Equations (`Azurite/DLMF/Chapter3/Section6.lean`)
+### §3.6(ii) Homogeneous Equations (`Azurite/Texts/DLMF/Chapter3/Section6.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1630,7 +1630,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | "the unwanted multiples of `gₙ` now decay in comparison with `wₙ`" | `bwdPerturbed`, `bwdPerturbed_isRec3`, `bwdPerturbed_start`, `dlmf_3_6_ii_backward_stable` | |
 | starting values from asymptotic expansions (§2.9); §§3.6(iii), 3.6(v) | Not formalized (pointers) | |
 
-### §3.6(iii) Miller's Algorithm (`Azurite/DLMF/Chapter3/Section6Miller.lean`)
+### §3.6(iii) Miller's Algorithm (`Azurite/Texts/DLMF/Chapter3/Section6Miller.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1640,7 +1640,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 3.6.5 `∑ λₙwₙ = 1` | `millerSumNorm`, `dlmf_3_6_iii_miller_sum` (convergence when `(w_{N+1}/g_{N+1})∑_{k≤N} λₖgₖ → 0`; no condition on `w₀`) | `HasSum.tendsto_sum_nat` |
 | repetition with higher `N` until agreement; references (Wimp, Gautschi, Olver, Gil et al.), continued fractions | Not formalized (algorithmic loop, references) | |
 
-### §3.6(iv) Inhomogeneous Equations (`Azurite/DLMF/Chapter3/Section6Inhom.lean`)
+### §3.6(iv) Inhomogeneous Equations (`Azurite/Texts/DLMF/Chapter3/Section6Inhom.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1653,7 +1653,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | "as `N → ∞` with `n` fixed, `wₙ^{(N)} → wₙ`" | `dlmf_3_6_iv_boundary` (solvable for large `N`; convergence), `bvH`, `bvH_isRec3`, `eq_mul_bvH_of_zero`, `dlmf_3_6_iv_wanted_unique` | `Classical.epsilon_spec` |
 | Olver (1967a) | Not formalized (reference) | |
 
-### §3.6(v) Olver's Algorithm (`Azurite/DLMF/Chapter3/Section6Olver.lean`)
+### §3.6(v) Olver's Algorithm (`Azurite/Texts/DLMF/Chapter3/Section6Olver.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1669,7 +1669,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | Olver (1967a) §8 (Miller/Shintani as backward elimination), §11 (alternative method, first-order error decomposition), examples; Olver and Sookne (1972), Wimp (1984) | Not formalized | |
 | examples | See §3.6(vi) | |
 
-### §3.6(vi) Examples (`Azurite/DLMF/Chapter3/Section6Examples.lean`, `Section6Weber.lean`, `Section6WeberTable.lean`)
+### §3.6(vi) Examples (`Azurite/Texts/DLMF/Chapter3/Section6Examples.lean`, `Section6Weber.lean`, `Section6WeberTable.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1687,7 +1687,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | "for `n > 10` … the underlined digits are in error" | `dlmf_table_3_6_1_digits` (`n = 11–14` consistent with the half-unit criterion; **erratum** at `n = 15`) | |
 | Gil et al., references | Not formalized | |
 
-### §3.6(vii) Linear Difference Equations of Other Orders (`Azurite/DLMF/Chapter3/Section6Other.lean`)
+### §3.6(vii) Linear Difference Equations of Other Orders (`Azurite/Texts/DLMF/Chapter3/Section6Other.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1702,14 +1702,14 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 
 ## Section 3.7
 
-### §3.7(i) Introduction (`Azurite/DLMF/Chapter3/Section7.lean`)
+### §3.7(i) Introduction (`Azurite/Texts/DLMF/Chapter3/Section7.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
 | 3.7.1 (`f`, `g`, `h` analytic in a domain `D`) | `IsInhomSolution` (§1.13(iii)); homogeneous case `dlmf_3_7_1_homogeneous` (= `IsODESolution`) | |
 | §1.13, §2.7, Ascher–Petzold (1998), Hairer et al. (1993), Iserles (1996) | Not formalized (pointers) | |
 
-### §3.7(ii) Taylor-Series Method: Initial-Value Problems (`Azurite/DLMF/Chapter3/Section7.lean`)
+### §3.7(ii) Taylor-Series Method: Initial-Value Problems (`Azurite/Texts/DLMF/Chapter3/Section7.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1722,7 +1722,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | "computed in a stable manner … grows in magnitude at least as fast as all other solutions" | `taylorPath_sub` (errors propagate as homogeneous solutions), `dlmf_3_7_ii_forward_stable` (relative error `≤ C ∑` relative step errors) | |
 | "decaying at least as fast … reverse the labeling … initial values `w(b)` and `w′(b)`" | `dlmf_3_7_ii_backward_stable` | |
 
-### §3.7(iii) Taylor-Series Method: Boundary-Value Problems (`Azurite/DLMF/Chapter3/Section7BVP.lean`)
+### §3.7(iii) Taylor-Series Method: Boundary-Value Problems (`Azurite/Texts/DLMF/Chapter3/Section7BVP.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1737,7 +1737,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | "or by Olver's algorithm (§3.6(v)) … especially useful if the endpoint `b` … is at `∞`" | Not formalized (the reduced system is not of the second-order form 3.6.7; see §3.6(v)) | |
 | Parallelism remark; Olde Daalhuis–Olver (1998), Lozier–Olver (1993), Ascher et al. (1995) | Not formalized (prose, references) | |
 
-### §3.7(iv) Sturm–Liouville Eigenvalue Problems (`Azurite/DLMF/Chapter3/Section7SL.lean`)
+### §3.7(iv) Sturm–Liouville Eigenvalue Problems (`Azurite/Texts/DLMF/Chapter3/Section7SL.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1749,7 +1749,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | `q` piecewise continuous | Not formalized (continuous `q` only) | |
 | Discretization by 3.7.13: tridiagonal, entries polynomials in `λ`; compare §3.2(vi); step size; Pryce (1993) | Not formalized (method description; the entries are polynomials only after truncating 3.7.8) | |
 
-### §3.7(v) Runge–Kutta Method (`Azurite/DLMF/Chapter3/Section7RK.lean`)
+### §3.7(v) Runge–Kutta Method (`Azurite/Texts/DLMF/Chapter3/Section7RK.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1764,7 +1764,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 
 ## Section 3.8
 
-### §3.8(i) Introduction (`Azurite/DLMF/Chapter3/Section8.lean`)
+### §3.8(i) Introduction (`Azurite/Texts/DLMF/Chapter3/Section8.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1777,7 +1777,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | "`p` is the largest of the possible set of indices" | **Imprecision**: `slowSeq`, `slowSeq_hasConvOrder`, `slowSeq_not_two`, `tendsto_slowSeq`, `dlmf_3_8_3_no_largest` | `tendsto_pow_const_div_const_pow_of_one_lt` |
 | Local convergence | `ConvergesLocally`, `convergesLocally_of_contract` | |
 
-### §3.8(ii) Newton's Rule (`Azurite/DLMF/Chapter3/Section8Newton.lean`, `Section8NewtonExample.lean`, `Section8NewtonTable.lean`)
+### §3.8(ii) Newton's Rule (`Azurite/Texts/DLMF/Chapter3/Section8Newton.lean`, `Section8NewtonExample.lean`, `Section8NewtonTable.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1792,7 +1792,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | "When `x₀ ≤ 4.2875` or `x₀ ≥ 4.7125` … does not converge" | **Erratum** (`x₀ = 2.25` converges): `dlmf_3_8_ii_example_erratum`; the `x₀ ≥ 4.7125` part not formalized | |
 | "faster when we use instead `f(x) = x cos x − sin x`" | `exG`, `exG_eq`, `newtonStep_exG` (Newton map `x + cot x − 1/x`); speed and interval claims not formalized | |
 
-### §3.8(iii) Other Methods (`Azurite/DLMF/Chapter3/Section8Other.lean`, `Section8Secant.lean`)
+### §3.8(iii) Other Methods (`Azurite/Texts/DLMF/Chapter3/Section8Other.lean`, `Section8Secant.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1809,7 +1809,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | Le (1985) | Not formalized | |
 | Eigenvalue methods (zeros of orthogonal polynomials as eigenvalues of tridiagonal matrices, §3.5(vi)); Gil et al., Grad–Zakrajšek, Ikebe, Ball | See §3.5(vi) (`Section5Eigen`); references not formalized | |
 
-### §3.8(iv) Zeros of Polynomials (`Azurite/DLMF/Chapter3/Section8Poly.lean`, `Section8Bairstow.lean`, `Section8AbelRuffini.lean`)
+### §3.8(iv) Zeros of Polynomials (`Azurite/Texts/DLMF/Chapter3/Section8Poly.lean`, `Section8Bairstow.lean`, `Section8AbelRuffini.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1827,7 +1827,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | Table 3.8.3 | `dlmf_table_3_8_3` (all entries correct; `‖e_{k+1}‖ ≤ ‖e_k‖²`, `k ≤ 4`), `tab383`, `errQ`, `tab383_check`, `bairExStepQ`, `bairEx_iterate_cast`, `bairStep_map` | |
 | National Physical Laboratory (1961); McNamee (2007) | Not formalized (references) | |
 
-### §3.8(v) Zeros of Analytic Functions (`Azurite/DLMF/Chapter3/Section8Halley.lean`)
+### §3.8(v) Zeros of Analytic Functions (`Azurite/Texts/DLMF/Chapter3/Section8Halley.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1838,7 +1838,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | Initial approximations: phase principle, Rouché's theorem (§1.10(iv)) | See §1.10(iv): `dlmf_1_10_9`, `dlmf_1_10_9_phase`, `dlmf_1_10_iv_rouche` | |
 | Fabijonas and Olver (1999); Segura (2002, 2013); Gil and Segura (2003); Gil et al. (2007a) | Not formalized (references) | |
 
-### §3.8(vi) Conditioning of Zeros (`Azurite/DLMF/Chapter3/Section8Conditioning.lean`)
+### §3.8(vi) Conditioning of Zeros (`Azurite/Texts/DLMF/Chapter3/Section8Conditioning.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1856,7 +1856,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 |---|---|---|
 | "For fixed-point iterations and Newton's method for solving systems of nonlinear equations, see Gautschi (1997a) and Ortega and Rheinboldt (1970)" | Pointer. Available in Azurite: Newton's method in a normed space with quadratic local convergence (`newton_sq_bound`, `iter_of_sq_bound`, `Section8Bairstow`), contraction iterations (`convergesLocally_of_contract`, `Section8`) | `ContractingWith.fixedPoint`, `ContractingWith.tendsto_iterate_fixedPoint` (Banach) |
 
-### §3.8(viii) Fixed-Point Iterations: Fractals (`Azurite/DLMF/Chapter3/Section8Fractal.lean`)
+### §3.8(viii) Fixed-Point Iterations: Fractals (`Azurite/Texts/DLMF/Chapter3/Section8Fractal.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1868,7 +1868,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 
 ## Section 3.9
 
-### §3.9(i) Sequence Transformations (`Azurite/DLMF/Chapter3/Section9.lean`)
+### §3.9(i) Sequence Transformations (`Azurite/Texts/DLMF/Chapter3/Section9.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1879,7 +1879,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | "effective for one type of sequence but may not accelerate convergence for another type" | `shiftT`, `shiftT_limitPreserving`, `shiftT_accelerates_factorial` (`1/n!`), `shiftT_not_accelerating_geometric` (`qⁿ`); `id_not_accelerating` | `factorial_tendsto_atTop` |
 | "It may even fail altogether by not being limit-preserving" | `linExtrap` (`sₙ + n(s_{n+1} − sₙ)`), `linExtrap_accelerates` (`1/(n + 1)`), `linExtrap_not_limitPreserving` (`(−1)ⁿ/(n + 1)`) | |
 
-### §3.9(ii) Euler's Transformation of Series (`Azurite/DLMF/Chapter3/Section9Euler.lean`)
+### §3.9(ii) Euler's Transformation of Series (`Azurite/Texts/DLMF/Chapter3/Section9Euler.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1890,7 +1890,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 3.9.5 | `dlmf_3_9_5` (both series → `ln 2`; Euler terms `1/(k 2ᵏ)`), `fwdDiff_iter_inv_affine` | `Real.hasSum_pow_div_log_of_abs_lt_one`, `Antitone.tendsto_alternating_series_of_tendsto_zero` |
 | 3.9.6 | `dlmf_3_9_6` (both series → `π/4`; terms `½ k!/(1·3⋯(2k + 1))`) | `Real.tendsto_sum_pi_div_four` |
 
-### §3.9(iii) Aitken's Δ²-Process (`Azurite/DLMF/Chapter3/Section9Aitken.lean`)
+### §3.9(iii) Aitken's Δ²-Process (`Azurite/Texts/DLMF/Chapter3/Section9Aitken.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1899,7 +1899,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | "This transformation is accelerating if `{sₙ}` is a linearly convergent sequence" | `dlmf_3_9_iii_accelerating` (with `sₙ ≠ σ`), `aitken_ratio`; exactness on geometric sequences `aitken_geometric` | |
 | Iterated Δ²-process; Brezinski and Redivo Zaglia (1991) | `aitkenIter`; reference not formalized | |
 
-### §3.9(iv) Shanks' Transformation (`Azurite/DLMF/Chapter3/Section9Shanks.lean`, `Section9Hankel.lean`, `Section9ShanksTable.lean`, `Section9ShanksExample.lean`)
+### §3.9(iv) Shanks' Transformation (`Azurite/Texts/DLMF/Chapter3/Section9Shanks.lean`, `Section9Hankel.lean`, `Section9ShanksTable.lean`, `Section9ShanksExample.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1914,7 +1914,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | Example 3.9.12, `s_∞ = π²/12 = 0.82246 70334 24…` | `s391`, `sQ391`, `s391_eq`, `dlmf_3_9_12` | `hasSum_zeta_two`, `HasSum.even_add_odd`, `Real.pi_gt_d20` |
 | Table 3.9.1 | `dlmf_table_3_9_1`; `lapDet`, `lapDet_eq` (Laplace expansion in `ℚ`), `sTab391`, `sT391_eq`, `tQ391`, `tab391`, `tab391_check` (`decide +kernel`), `shanks_s391`, `hankel_ratCast`, `hankel_congr`; **erratum** `t_{9,10}` | `RingHom.map_det` |
 
-### §3.9(v) Levin's and Weniger's Transformations (`Azurite/DLMF/Chapter3/Section9Levin.lean`)
+### §3.9(v) Levin's and Weniger's Transformations (`Azurite/Texts/DLMF/Chapter3/Section9Levin.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1928,7 +1928,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 
 ## Section 3.10
 
-### §3.10(i) Introduction (`Azurite/DLMF/Chapter3/Section10.lean`)
+### §3.10(i) Introduction (`Azurite/Texts/DLMF/Chapter3/Section10.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1936,7 +1936,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 3.10.1 (`aₙ ≠ 0`) | `IsCF`, `dlmf_3_10_1` (`CfConverges`, §1.12) | |
 | 3.10.2; "`Cₙ` is the `n`th approximant or convergent" | `dlmf_3_10_2` (`cfConv = cfA/cfB` with recurrences 1.12.5–1.12.6), `cfConv_zero_one` | |
 
-### §3.10(ii) Relations to Power Series (`Azurite/DLMF/Chapter3/Section10Series.lean`, `Section10QD.lean`)
+### §3.10(ii) Relations to Power Series (`Azurite/Texts/DLMF/Chapter3/Section10Series.lean`, `Section10QD.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1952,7 +1952,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | "`Cₙ` of the Jacobi fraction equals `C_{2n}` of the Stieltjes fraction" | `contrAlpha`, `contrBeta`, `contraction_seq`, `dlmf_3_10_11_contraction`, `sCorresponds_jAssociated` | |
 | Examples (§§4.9, 4.35, 5.10, 7.9, 8.9, …); Lorentzen and Waadeland (1992), Cuyt et al. (2008) | Pointers; not formalized | |
 
-### §3.10(iii) Numerical Evaluation of Continued Fractions (`Azurite/DLMF/Chapter3/Section10Eval.lean`)
+### §3.10(iii) Numerical Evaluation of Continued Fractions (`Azurite/Texts/DLMF/Chapter3/Section10Eval.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -1965,7 +1965,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 
 ## Section 3.11
 
-### §3.11(i) Minimax Polynomial Approximations (`Azurite/DLMF/Chapter3/Section11Minimax.lean`)
+### §3.11(i) Minimax Polynomial Approximations (`Azurite/Texts/DLMF/Chapter3/Section11Minimax.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -2076,7 +2076,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 
 ## Section 3.12
 
-### §3.12 Mathematical Constants (`Azurite/DLMF/Chapter3/Section12.lean`)
+### §3.12 Mathematical Constants (`Azurite/Texts/DLMF/Chapter3/Section12.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -2088,7 +2088,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 
 ## Chapter 4: Elementary Functions
 
-### §4.2(i) The Logarithm (`Azurite/DLMF/Chapter4/Section2.lean`)
+### §4.2(i) The Logarithm (`Azurite/Texts/DLMF/Chapter4/Section2.lean`)
 
 `ln z` is `Complex.log` (`log 0 = 0`), `ph z` is `Complex.arg`; paths are `C¹` maps `γ : ℝ → ℂ` on `[0, 1]`, and `∫₁^z dt/t` along `γ` is `pathLogIntegral γ = ∫₀¹ γ′/γ`.
 
@@ -2106,7 +2106,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | "`ln z` is two-valued on the cut, and discontinuous across the cut" | `dlmf_4_2_i_discontinuous` | |
 | Regions of validity of 4.8.7, 4.2.37; §§4.23, 4.24, 4.37, 4.38 | Not formalized here (later sections) | |
 
-### §4.2(ii) Logarithms to a General Base (`Azurite/DLMF/Chapter4/Section2Base.lean`)
+### §4.2(ii) Logarithms to a General Base (`Azurite/Texts/DLMF/Chapter4/Section2Base.lean`)
 
 `log_a z = ln z / ln a` is `logBase` (principal `ln = Complex.log`).  The constants are certified with AzFloat's correctly rounded `ePrecRound`, `log10EPrecRound`, `ln10PrecRound` at 80 bits, rounded down and up, each identified with Ziv's loop with fuel (`const_eq_zivLoop` in `AzFloat/Equiv/ConstantKernel.lean`, via `zivLoop_eq_of_ne_nan_threshold`) and evaluated by `decide +kernel`.
 
@@ -2125,7 +2125,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 4.2.18 (`ln 10 = 2.30258 50929 94045 68401 …`) | `dlmf_4_2_18` (all 20 decimals; `ln1080_data`) | |
 | "Napierian or hyperbolic logarithm", "common or Briggs logarithm" | Not formalized (terminology) | |
 
-### §4.2(iii) The Exponential Function (`Azurite/DLMF/Chapter4/Section2Exp.lean`)
+### §4.2(iii) The Exponential Function (`Azurite/Texts/DLMF/Chapter4/Section2Exp.lean`)
 
 `exp` is `Complex.exp`; the general logarithm `Ln ζ` is `genLogSet ζ = {ln ζ + 2kπi}`, equal to the set of path integrals `∫₁^ζ dt/t` of §4.2(i) (`genLogSet_eq_pathIntegrals`).
 
@@ -2141,7 +2141,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 4.2.25 (`ζ ≠ 0`) | `dlmf_4_2_25` (`genLogSet`) | |
 | Hobson (1928, pp. 289–296) | Not formalized (reference) | |
 
-### §4.2(iv) Powers (`Azurite/DLMF/Chapter4/Section2Pow.lean`)
+### §4.2(iv) Powers (`Azurite/Texts/DLMF/Chapter4/Section2Pow.lean`)
 
 The principal value is `Complex.cpow`; the general value is `genPowSet z a = {exp(a w) : w ∈ Ln z}`; the principal value under the closed definition (`ph z ∈ [−π, π]`, two values on the cut) is `closedPowSet z a`.
 
@@ -2162,7 +2162,7 @@ The principal value is `Complex.cpow`; the general value is `genPowSet z a = {ex
 | 4.2.37, "without the closed definition the `≥` and `≤` signs would have to be replaced by `>` and `<`" | `dlmf_4_2_37` (closed), `dlmf_4_2_37_open` (strict signs), `dlmf_4_2_37_open_fails` (`z = ∓i`) | `Complex.abs_arg_le_pi_div_two_iff` |
 | "Unless indicated otherwise … principal value"; Levinson and Redheffer (1970) | Not formalized (convention, reference) | |
 
-### §4.3 Graphics (`Azurite/DLMF/Chapter4/Section3.lean`)
+### §4.3 Graphics (`Azurite/Texts/DLMF/Chapter4/Section3.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -2173,7 +2173,7 @@ The principal value is `Complex.cpow`; the general value is `genPowSet z a = {ex
 | Figure 4.3.3 ("There is a branch cut along the negative real axis") | `dlmf_4_2_i_discontinuous` (§4.2(i)) | |
 | Figure 4.3.4 (height `|e^{x+iy}|`, color the phase) | `dlmf_4_2_22`, `dlmf_4_2_23` (§4.2(iii)) | |
 
-### §4.4 Special Values and Limits (`Azurite/DLMF/Chapter4/Section4.lean`)
+### §4.4 Special Values and Limits (`Azurite/Texts/DLMF/Chapter4/Section4.lean`)
 
 Powers `e^w` are principal values `(Real.exp 1 : ℂ) ^ w` (`epow`, from 4.2.32).
 
@@ -2199,7 +2199,7 @@ Powers `e^w` are principal values `(Real.exp 1 : ℂ) ^ w` (`epow`, from 4.2.32)
 | 4.4.18 | `dlmf_4_4_18` | `Real.tendsto_one_add_div_pow_exp` |
 | 4.4.19 (`γ = 0.57721 56649 01532 86060 …`) | `dlmf_4_4_19` (limit, and all 20 decimals from `dlmf_3_12_4`, 2026-11-09) | `Real.tendsto_harmonic_sub_log` |
 
-### §4.5 Inequalities (`Azurite/DLMF/Chapter4/Section5.lean`)
+### §4.5 Inequalities (`Azurite/Texts/DLMF/Chapter4/Section5.lean`)
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -2217,7 +2217,7 @@ Powers `e^w` are principal values `(Real.exp 1 : ℂ) ^ w` (`epow`, from 4.2.32)
 | 4.5.16 | `dlmf_4_5_16` | `NormedSpace.expSeries_div_hasSum_exp`, `Real.add_one_le_exp` |
 | Taylor bounds for the constants | `taylorQ`, `taylorErrQ`, `exp_taylorQ`; kernel checks `f453_lo_check`, `f453_hi_check`, `g4514_lo_check`, `g4514_hi_check` (`decide +kernel` over `ℚ`) | `Real.exp_bound` |
 
-### §4.6 Power Series (`Azurite/DLMF/Chapter4/Section6.lean`)
+### §4.6 Power Series (`Azurite/Texts/DLMF/Chapter4/Section6.lean`)
 
 The logarithmic series converge only conditionally on the boundary, so they are stated as limits of partial sums.
 
@@ -2233,7 +2233,7 @@ The logarithmic series converge only conditionally on the boundary, so they are 
 | 4.6.7 (`|z| < 1`, binomial coefficients 1.2.6) | `dlmf_4_6_7` | `Complex.one_add_cpow_hasFPowerSeriesOnBall_zero`, `binomialSeries_apply` |
 | "If `a = 0, 1, 2, …`, then the series terminates and `z` is unrestricted" (generalizes 1.2.2) | `dlmf_4_6_7_nat` | `add_pow`, `Ring.choose_natCast` |
 
-### §4.7 Derivatives and Differential Equations (`Azurite/DLMF/Chapter4/Section7.lean`)
+### §4.7 Derivatives and Differential Equations (`Azurite/Texts/DLMF/Chapter4/Section7.lean`)
 
 A branch of `Ln` on an open `U` is `IsLnBranch L U` (`L` continuous, `exp ∘ L = id` on `U`).
 
@@ -2253,7 +2253,7 @@ A branch of `Ln` on an open `U` is `IsLnBranch L U` (`L` continuous, `exp ∘ L 
 | 4.7.14, 4.7.15 (`a ≠ 0`) | `dlmf_4_7_15` (`√a = a^{1/2}`) | `Complex.cpow_ofNat_inv_pow` |
 | Kamke (1977) | Not formalized (reference) | |
 
-### §4.8 Identities (`Azurite/DLMF/Chapter4/Section8.lean`)
+### §4.8 Identities (`Azurite/Texts/DLMF/Chapter4/Section8.lean`)
 
 `Ln z` is `genLogSet z`; the closed principal values (DLMF default, `ph ∈ [−π, π]`) are `closedLogSet z` (and `closedPowSet`); Mathlib's `Complex.log` uses `ph ∈ (−π, π]`.
 
@@ -2277,7 +2277,7 @@ A branch of `Ln` on an open `U` is `IsLnBranch L U` (`L` continuous, `exp ∘ L 
 | 4.8.16 | `dlmf_4_8_16` | |
 | 4.8.17, "The restriction on `z₁` can be removed when `z₂` is an integer" | `dlmf_4_8_17` (closed), `dlmf_4_8_17_open`, `dlmf_4_8_17_int` | `Complex.cpow_intCast` |
 
-### §4.9 Continued Fractions (`Azurite/DLMF/Chapter4/Section9Log.lean`, `Section9Markov.lean`, `Section9Exp.lean`, `Section9PadeExp.lean`)
+### §4.9 Continued Fractions (`Azurite/Texts/DLMF/Chapter4/Section9Log.lean`, `Section9Markov.lean`, `Section9Exp.lean`, `Section9PadeExp.lean`)
 
 Convergents are `cfA/cfB` of §1.12; each theorem states that the denominators are eventually nonzero and the convergents tend to the function on DLMF's full region. No errata.
 
@@ -2290,7 +2290,7 @@ Convergents are `cfA/cfB` of §1.12; each theorem states that the denominators a
 | 4.9.5 | `eSum`, `exp_sub_eSum` (Taylor remainder) | |
 | §4.9(iii) | reference only | |
 
-### §4.10 Integrals (`Azurite/DLMF/Chapter4/Section10.lean`)
+### §4.10 Integrals (`Azurite/Texts/DLMF/Chapter4/Section10.lean`)
 
 Indefinite integrals `∫ f dz = F` are stated as `F′ = f` (`HasDerivAt`) on the region where the principal branches are holomorphic. No errata.
 
@@ -2311,7 +2311,7 @@ Indefinite integrals `∫ f dz = F` are stated as `F′ = f` (`HasDerivAt`) on t
 | 4.10.13 | `dlmf_4_10_13` | `integral_Ioi_of_hasDerivAt_of_nonneg'` |
 | §4.10(iii) | reference only | |
 
-### §4.12 Generalized Logarithms and Exponentials (`Azurite/DLMF/Chapter4/Section12.lean`)
+### §4.12 Generalized Logarithms and Exponentials (`Azurite/Texts/DLMF/Chapter4/Section12.lean`)
 
 The simplest choice is `simpleGenExp` (`φ`) / `simpleGenLog` (`ψ`) (`genLog` is taken by §3.1). In Lean `log 0 = 0`, so the integer `ℓ` of 4.12.10 is pinned down by also requiring the earlier iterates to be positive. No errata.
 
@@ -2329,7 +2329,7 @@ The simplest choice is `simpleGenExp` (`φ`) / `simpleGenLog` (`ψ`) (`genLog` i
 | "Both `φ(x)` and `ψ(x)` are continuously differentiable" | `contDiffOn_genExp` (on `(−1, ∞)`), `contDiff_genLog` (gluing lemma `contDiffOn_glue`) | |
 | Clenshaw et al., Walker, Kneser | references only | |
 
-### §4.13 Lambert W-Function (`Azurite/DLMF/Chapter4/Section13Real.lean`, `Section13OmegaAux.lean`, `Section13Omega.lean`, `Section13Branch.lean`, `Section13Cut.lean`, `Section13Deriv.lean`, `Section13Abel.lean`, `Section13Taylor.lean`, `Section13BranchPoint.lean`, `Section13Series.lean`, `Section13SeriesD.lean`, `Section13Asymp.lean`, `Section13Figure.lean`, `Section13Zero.lean`, `Section13Moments.lean`, `Section13Integrals.lean`, `Section13Lagrange.lean`, `Section13AsympSeries.lean`, `Section13Converge.lean`) — COMPLETE (full complex scope; 4.13.9 added 2026-11-11 after §5.11); **numerics** (2026-11-09): correctly rounded `W₀`, `W₋₁` in `Azurite/AzFloat/LambertW.lean` (`lambertW0PrecRound`, `lambertWm1PrecRound`, fuel-free, see `docs/azfloat_plan.md`), and the tree function `T(x) = −W(−x)`, both real branches, in `Azurite/AzFloat/TreeT.lean` (`treeT0PrecRound`, `treeTm1PrecRound`, 2026-11-17)
+### §4.13 Lambert W-Function (`Azurite/Texts/DLMF/Chapter4/Section13Real.lean`, `Section13OmegaAux.lean`, `Section13Omega.lean`, `Section13Branch.lean`, `Section13Cut.lean`, `Section13Deriv.lean`, `Section13Abel.lean`, `Section13Taylor.lean`, `Section13BranchPoint.lean`, `Section13Series.lean`, `Section13SeriesD.lean`, `Section13Asymp.lean`, `Section13Figure.lean`, `Section13Zero.lean`, `Section13Moments.lean`, `Section13Integrals.lean`, `Section13Lagrange.lean`, `Section13AsympSeries.lean`, `Section13Converge.lean`) — COMPLETE (full complex scope; 4.13.9 added 2026-11-11 after §5.11); **numerics** (2026-11-09): correctly rounded `W₀`, `W₋₁` in `Azurite/AzFloat/LambertW.lean` (`lambertW0PrecRound`, `lambertWm1PrecRound`, fuel-free, see `docs/azfloat_plan.md`), and the tree function `T(x) = −W(−x)`, both real branches, in `Azurite/AzFloat/TreeT.lean` (`treeT0PrecRound`, `treeTm1PrecRound`, 2026-11-17)
 
 `W_k(z) = ω(ln z + 2πik)` via the Wright `ω`-function, the unique solution of `y + ln y = z` (off the half-lines `L± = {t ± iπ : t ≤ −1}`; existence/uniqueness via `y = ρe^{iα}` and the strictly monotone `omegaG`). Values on the cuts are limits from above (counterclockwise continuity). Real branches: `lambertW0`, `lambertWm1`. Erratum: 4.13.1_2 on `L₋`.
 
@@ -2355,7 +2355,7 @@ The simplest choice is `simpleGenExp` (`φ`) / `simpleGenLog` (`ψ`) (`genLog` i
 | 4.13.12–4.13.14 | `dlmf_4_13_12`, `dlmf_4_13_13`, `dlmf_4_13_14` (real `W₀`), `dlmf_4_13_12_complex`–`dlmf_4_13_14_complex` (all `W_k`) | |
 | 4.13.15–4.13.16 (on `ℂ ∖ (−∞, −e⁻¹]`) | `dlmf_4_13_16` (`W₀ = (1/π)∫₀^π ln(1 + z (sin t/t) e^{t cot t}) dt`), `dlmf_4_13_15` (by parts, `nFun`, `hasDerivAt_lamA`: `−t a′ = ((1 − t cot t)² + t²) a`); near `0`: `dlmf_4_13_16_small` (termwise against the moments `integral_lamA_pow`: `∫₀^π aⁿ = π nⁿ/n!`, proven along `w = −ln sinc t + it` with an entire primitive of `exp(n(eʷ − w))` and the circle `\|z\| = 1/sinc T`); extension: `differentiableOn_integral_log` (`one_add_mul_lamA_mem_slitPlane`, `exists_norm_one_add_mul_lamA_ge`), `isPreconnected_cutW0` | `exists_primitive_of_simplyConnected` (§1.13), `DifferentiableOn.circleIntegral_one_div_sub_center_pow_smul`, `intervalIntegral.hasSum_integral_of_dominated_convergence`, `intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le`, `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq` |
 
-### §4.14 Definitions and Periodicity (`Azurite/DLMF/Chapter4/Section14.lean`) — COMPLETE
+### §4.14 Definitions and Periodicity (`Azurite/Texts/DLMF/Chapter4/Section14.lean`) — COMPLETE
 
 Mathlib has `Complex.sin`, `cos`, `tan`, `cot`; `csc`, `sec` are defined here (`cscC`, `secC`). A pole is stated as `|f(w)| → ∞` as `w → z₀` (Lean's `x/0 = 0` makes the values at poles junk). No errata.
 
@@ -2367,7 +2367,7 @@ Mathlib has `Complex.sin`, `cos`, `tan`, `cot`; `csc`, `sec` are defined here (`
 | `tan`, `csc`, `sec`, `cot` meromorphic; zeros and poles | `dlmf_4_14_meromorphic`, `dlmf_4_14_tan_zeros`, `dlmf_4_14_cot_zeros`, `dlmf_4_14_csc_sec_ne_zero`, `dlmf_4_14_tan_poles`, `dlmf_4_14_cot_poles`, `dlmf_4_14_csc_poles`, `dlmf_4_14_sec_poles` (via `tendsto_norm_div_of_simple_zero`) | `MeromorphicAt.div`, `HasDerivAt.eventually_ne`, `tendsto_inv₀_nhdsNE_zero` |
 | 4.14.8–4.14.10 | `dlmf_4_14_8`, `dlmf_4_14_9`, `dlmf_4_14_10` | `Complex.sin_add_int_mul_two_pi`, `Complex.tan_periodic` |
 
-### §4.15 Graphics (`Azurite/DLMF/Chapter4/Section15.lean`) — COMPLETE (4.23.18 deferred to §4.23)
+### §4.15 Graphics (`Azurite/Texts/DLMF/Chapter4/Section15.lean`) — COMPLETE (4.23.18 deferred to §4.23)
 
 The inverse trigonometric functions are defined only in §4.23, so the definitions of §4.23(i)–(ii) are formalized here first.
 * **General values** (4.23.1–4.23.2, 4.23.4–4.23.5): integrals over `C¹` paths avoiding `±1`, with the square root continued from its principal value at `t = 0` (imprecision noted in the errata).
@@ -2395,7 +2395,7 @@ Figures 4.15.1, 4.15.3, 4.15.5 (graphs of `sin`, `cos`, `tan`, `cot`, `csc`, `se
 | 4.15.1–4.15.3 | `dlmf_4_15_1`, `dlmf_4_15_2`, `dlmf_4_15_3` | `Complex.sin_add_pi_div_two`, `Complex.cos_add_pi_div_two` |
 | Surfaces of `arccos`, `arccot`, `arcsec` "with the aid of equations (4.23.16)–(4.23.18)" | `dlmf_4_23_16`, `dlmf_4_23_17`; 4.23.18 TODO (§4.23) | |
 
-### §4.16 Elementary Properties (`Azurite/DLMF/Chapter4/Section16.lean`) — COMPLETE
+### §4.16 Elementary Properties (`Azurite/Texts/DLMF/Chapter4/Section16.lean`) — COMPLETE
 
 Notes on how the tables are stated:
 * Real `csc`, `sec` are written `1/sin`, `1/cos` (4.14.5–4.14.6), and complex ones are `cscC`, `secC` (§4.14).
@@ -2411,7 +2411,7 @@ No errata: all 36 entries of Table 4.16.3 were checked against the proofs.
 | Table 4.16.2 (quarter periods, change of sign) | `dlmf_table_4_16_2_sin`, `_cos`, `_tan`, `_csc`, `_sec`, `_cot` (`±` as two conjuncts) | `Complex.sin_add`, `Complex.cos_sub` |
 | Table 4.16.3 (interrelations) | `dlmf_table_4_16_3_sin`, `_cos`, `_tan`, `_csc`, `_sec`, `_cot` (one per column `f(θ) = a`; `sqrt_eq_of_eq_sq`, `first_quadrant_facts`) | `Real.sqrt_sq` |
 
-### §4.17 Special Values and Limits (`Azurite/DLMF/Chapter4/Section17.lean`) — COMPLETE
+### §4.17 Special Values and Limits (`Azurite/Texts/DLMF/Chapter4/Section17.lean`) — COMPLETE
 
 * Table 4.17.1 is stated over real `θ`, with `csc = 1/sin` and `sec = 1/cos`.
 * A finite row is `TrigRow θ s c t cs se ct`, in the order `sin, cos, tan, csc, sec, cot`.
@@ -2429,7 +2429,7 @@ No errata: every entry of the table was checked.
 | 4.17.1–4.17.2 | `dlmf_4_17_1`, `dlmf_4_17_2` (derivative quotients at `0`) | `hasDerivAt_iff_tendsto_slope`, `Complex.hasDerivAt_tan` |
 | 4.17.3 | `dlmf_4_17_3` (`1 − cos z = 2 sin²(z/2)` and 4.17.1) | `Complex.cos_two_mul` |
 
-### §4.18 Inequalities (`Azurite/DLMF/Chapter4/Section18.lean`) — COMPLETE
+### §4.18 Inequalities (`Azurite/Texts/DLMF/Chapter4/Section18.lean`) — COMPLETE
 
 Conventions, none of which are errata:
 * In 4.18.3, `sin x / x` at `x = 0` means its limit `1`. The main statement uses `Real.sinc`, and a quotient form covers `0 < x ≤ π`.
@@ -2448,7 +2448,7 @@ Conventions, none of which are errata:
 | 4.18.9 | `dlmf_4_18_9` (Maclaurin series, `norm_sin_le_of_bound`) | `Complex.hasSum_sin`, `Real.hasSum_sinh`, `tsum_of_norm_bounded` |
 | 4.18.10 | `dlmf_4_18_10` (`cosh 1 < 2`, `\|sin z\| ≤ \|z\| sinh 1 ≤ (6/5)\|z\|`) | `Real.exp_one_lt_d9` |
 
-### §4.19 Maclaurin Series and Laurent Series (`Azurite/DLMF/Chapter4/Section19.lean`, `Section19Sec.lean`, `Section19Log.lean`) — COMPLETE
+### §4.19 Maclaurin Series and Laurent Series (`Azurite/Texts/DLMF/Chapter4/Section19.lean`, `Section19Sec.lean`, `Section19Log.lean`) — COMPLETE
 
 * **Notation.** `B_n` is Mathlib's `bernoulli` (`B₁ = −1/2`, the DLMF convention). The DLMF index `n ≥ 1` is written `n = m + 1`, and the coefficients are rational functions of `m` (`cotCoeff`, `tanCoeff`, …).
 * **Euler numbers.** These are defined only in §24.2(ii). They are formalized from DLMF 24.2.6 as `n!` times the Taylor coefficients of `2eᵗ/(e^{2t} + 1)` (`eulerNumber`), with the expansion on `|t| < π/2` proven (`hasSum_eulerGen`).
@@ -2468,7 +2468,7 @@ No errata.
 | 4.19.8 (`\|z\| < π/2`) | `dlmf_4_19_8` (`cos z = (sin 2z/2z)/(sin z/z)`, branch from `\|arg cos z\| < π/2`, `abs_im_logSinSum_lt_half`), `logCosCoeff` | `Complex.exp_eq_exp_iff_exists_int`, `Complex.abs_arg_lt_pi_div_two_iff` |
 | 4.19.9 (`\|z\| < π/2`) | `dlmf_4_19_9` (`ln(sin z/z) − ln cos z`), `logTanCoeff` | `Complex.log_exp` |
 
-### §4.20 Derivatives and Differential Equations (`Azurite/DLMF/Chapter4/Section20.lean`) — COMPLETE
+### §4.20 Derivatives and Differential Equations (`Azurite/Texts/DLMF/Chapter4/Section20.lean`) — COMPLETE
 
 * The derivatives of `tan`, `csc`, `sec`, `cot` are stated away from their poles, with `csc` as `cscC` and `sec` as `secC` (§4.14).
 * The differential equations are solved on a domain `D` (open and preconnected) for holomorphic `w`, with `deriv`.
@@ -2483,7 +2483,7 @@ No errata.
 | 4.20.10, 4.20.13 | `dlmf_4_20_13` (`w′(w″ + a²w) = 0`, `mul_eq_zero_dichotomy`; the constant `c` from `e^{ic} = aB + i aA`), `dlmf_4_20_13_singular` | `AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero` |
 | 4.20.11, 4.20.14 | `dlmf_4_20_14` (`p = aw`. If `p` reaches `±i` then it is constant, by `zero_propagation_of_deriv_eq_mul`, which uses a local primitive on a disc. Otherwise `g = (p − i)/(p + i)` solves `g′ = 2ia g`, so `g = C e^{2iaz}` by `dlmf_4_7_13`.), `dlmf_4_20_14_singular` | `DifferentiableOn.isExactOn_ball` |
 
-### §4.21 Identities (`Azurite/DLMF/Chapter4/Section21.lean`) — COMPLETE
+### §4.21 Identities (`Azurite/Texts/DLMF/Chapter4/Section21.lean`) — COMPLETE
 
 * Each `±` is stated as two conjuncts.
 * `tan`/`cot` identities are stated where the needed `cos`/`sin` are nonzero.
@@ -2512,7 +2512,7 @@ No errata.
 | 4.21.39–4.21.40 | `dlmf_4_21_39`, `dlmf_4_21_40` (multiply by `2 cos z̄`, `2 sin z̄` and use 4.21.15–4.21.17; valid everywhere, `div_eq_mul_div_mul_of_imp`) | `Complex.cos_conj`, `Complex.sin_mul_I`, `Complex.cos_mul_I` |
 | 4.21.41–4.21.43 | `dlmf_4_21_41`, `dlmf_4_21_42`, `dlmf_4_21_43` (`norm_sin_sq_eq`, `norm_cos_sq_eq` from §4.18) | `Real.sqrt_div'`, `Real.cosh_two_mul` |
 
-### §4.22 Infinite Products and Partial Fractions (`Azurite/DLMF/Chapter4/Section22.lean`) — COMPLETE
+### §4.22 Infinite Products and Partial Fractions (`Azurite/Texts/DLMF/Chapter4/Section22.lean`) — COMPLETE
 
 Products and sums over `n ≥ 1` are indexed by `n + 1` (and odd numbers `2n − 1` by `2n + 1`), `n ≥ 0`. No errata.
 
@@ -2524,7 +2524,7 @@ Products and sums over `n ≥ 1` are indexed by `n + 1` (and odd numbers `2n −
 | 4.22.4 (`z ≠ nπ`) | `dlmf_4_22_4`. `G(w) = ∑ₙ 1/((z − nπ)(w − nπ))` equals `(cot z − cot w)/(w − z)`, and `G` is continuous at `z` by the M-test (`exists_norm_sub_int_mul_pi_ge`, `summable_norm_inv_sub_sq`), so `G(z) = −cot′(z)` | `EisensteinSeries.linear_right_summable`, `continuousOn_tsum`, `tsum_of_add_one_of_neg_add_one`, `dlmf_4_20_6` |
 | 4.22.5 (`z ≠ nπ`) | `dlmf_4_22_5` (`csc z = cot(z/2) − cot z`, even/odd split) | `HasSum.even_add_odd` |
 
-### §4.23 Inverse Trigonometric Functions (`Azurite/DLMF/Chapter4/Section23.lean`, §4.23(viii) in `Section23Gudermannian.lean`; definitions in `Section15.lean`) — COMPLETE
+### §4.23 Inverse Trigonometric Functions (`Azurite/Texts/DLMF/Chapter4/Section23.lean`, §4.23(viii) in `Section23Gudermannian.lean`; definitions in `Section15.lean`) — COMPLETE
 
 The definitions were formalized in §4.15 from the 4.23(i) integrals:
 * general values `arcsinGen`, `arccosGen`, `arccscGen`, `arcsecGen`;
@@ -2571,7 +2571,7 @@ A branch point `c` is formalized as: there is no continuous single-valued branch
 | 4.23.41 (inverse of `gd`) | `gdInv`, `gd_mem`, `gdInv_gd`, `gd_gdInv` | `Real.artanh_tanh`, `Real.tanh_artanh` |
 | 4.23.42 | `dlmf_4_23_42` (`gdInv_eq_artanh` by FTC, `gdInv_eq_log`, `tan_half_add_pi_div_four`); **erratum** `dlmf_4_23_42_cosh` (`arccosh(sec x) = arcsech(cos x) = gd⁻¹ \|x\|`) | `Real.artanh_neg`, `Real.arcosh_nonneg` |
 
-### §4.24 Inverse Trigonometric Functions: Further Properties (`Azurite/DLMF/Chapter4/Section24.lean`) — COMPLETE
+### §4.24 Inverse Trigonometric Functions: Further Properties (`Azurite/Texts/DLMF/Chapter4/Section24.lean`) — COMPLETE
 
 All principal values are the 4.23(i) integrals (`arcsinD`, `arccosD`, `arctanD`).
 
@@ -2592,7 +2592,7 @@ All principal values are the 4.23(i) integrals (`arcsinD`, `arccosD`, `arctanD`)
 | 4.24.16 | first equality `dlmf_4_24_16` (set equality); second equality **erratum** `dlmf_4_24_16_arccos` (only LHS ⊆ RHS), `dlmf_4_24_16_arccos_converse_fails` (`u = v = ½`, `w = −½π`) | `Complex.sin_eq_sin_iff`, `Complex.sin_surjective` |
 | 4.24.17 | `dlmf_4_24_17` (both equalities, from 4.24.15 and 4.23.6) | |
 
-### §4.25 Continued Fractions (`Azurite/DLMF/Chapter4/Section25.lean`) — COMPLETE
+### §4.25 Continued Fractions (`Azurite/Texts/DLMF/Chapter4/Section25.lean`) — COMPLETE
 
 Convergents are `cfA a b r / cfB a b r` (§1.12); each formula: denominators eventually nonzero and convergents → the function, on DLMF's full regions.
 
@@ -2604,7 +2604,7 @@ Convergents are `cfA a b r / cfB a b r` (§1.12); each formula: denominators eve
 | 4.25.5 (Figure 4.23.1(iv), `z ∉ [−i, i]`; complex `a`) | `dlmf_4_25_5` (`Section25Exp.lean`): root `expTau` of `1 − 2zτ − τ² = 0` in the unit disc; `expG ε a τ` (`e^{εa(ψ(t)−ψ(0))}p^{−1/2}`) with ODE `expG_ode` and Taylor coefficients `iteratedDeriv_expG_eq` (`= Bᵣ`, `Aᵣ`); decomposition `expG_decomp` (`(1 − t/τ)^{−1/2}k + m`, `expK`, `expM` via the even/odd parts `expC`, `expS` of `exp`); `darboux_limit` (Cauchy estimates + Tannery, `arcsinCoeff` ratios); `κ(0) = 2 arctanInt τ`, `arctanInt_eq` (identity theorem from the real case), `two_mul_arctanD_expTau` (`2 arctan τ = arccot z`, `abs_re_arctan_lt`) | `AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq`, `tendsto_tsum_of_dominated_convergence`, `Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le`, `Complex.arctan_tan` |
 | 4.25.2 (`\|ℜz\| < ½π`, `az ≠ ±½π, …`; complex `a`) | `dlmf_4_25_2`: `tanACFa`; `tanA_cf_eq` (`2i wʳPᵣ = Aᵣ − Bᵣ`, `2wʳQᵣ = Aᵣ + Bᵣ` for the 4.25.5 convergents at `ia`, `w = cot z`); `cot_strip` (`cot z ∉ [−i, i]`, `arccot(cot z) = z`); `tan_eq_exp_ratio`; `z = 0` by `tanA_cf_zero` | `Complex.cos_eq_zero_iff`, `Complex.sin_eq_zero_iff` |
 
-### §4.26 Integrals (`Azurite/DLMF/Chapter4/Section26.lean`) — §4.26(i)–(iv) DONE
+### §4.26 Integrals (`Azurite/Texts/DLMF/Chapter4/Section26.lean`) — §4.26(i)–(iv) DONE
 
 §4.26(i): variables real; extension to `ℂ` "by using continuous branches and avoiding singularities" is realized as `dlmf_4_26_n_complex` with the principal `ln`, wherever its argument is off `(−∞, 0]`. Indefinite integrals `∫ f = F` are `F′ = f` (`HasDerivAt`); improper integrals `∫₀^∞` are limits of `∫₀^R`. Errata: 4.26.9, 4.26.10 (`m = −n ≠ 0`).
 
@@ -2627,7 +2627,7 @@ Convergents are `cfA a b r / cfB a b r` (§1.12); each formula: denominators eve
 | 4.26.19 (`0 < x`) | `dlmf_4_26_19` (`arccotD`), `hasDerivAt_arctan_inv` | |
 | 4.26.20, 4.26.21 (`−1 < x < 1`) | `dlmf_4_26_20`, `dlmf_4_26_21` | |
 
-### §4.28 Definitions and Periodicity (`Azurite/DLMF/Chapter4/Section28.lean`) — COMPLETE
+### §4.28 Definitions and Periodicity (`Azurite/Texts/DLMF/Chapter4/Section28.lean`) — COMPLETE
 
 Mathlib has `Complex.sinh`, `cosh`, `tanh`; `csch`, `sech`, `coth` are defined here from 4.28.5–4.28.7 (`cschC`, `sechC`, `cothC`). 4.28.8–4.28.13 hold for every `z` (at poles both sides are the junk value `0`). §4.27 (Sums) is a reference only. No errata.
 
@@ -2639,7 +2639,7 @@ Mathlib has `Complex.sinh`, `cosh`, `tanh`; `csch`, `sech`, `coth` are defined h
 | periods `2πi` (`sinh`, `cosh`), `πi` (`tanh`) | `dlmf_4_28_sinh_periodic`, `dlmf_4_28_cosh_periodic`, `dlmf_4_28_tanh_periodic`, `dlmf_4_28_periodic_int` | `Complex.sin_sub_two_pi`, `Complex.tan_periodic` |
 | zeros `ikπ` (`sinh`), `i(k + ½)π` (`cosh`) | `dlmf_4_28_sinh_zeros`, `dlmf_4_28_cosh_zeros` | `Complex.sin_eq_zero_iff` |
 
-### §4.29 Graphics (`Azurite/DLMF/Chapter4/Section29.lean`, `Section29InvHyp.lean`) — COMPLETE
+### §4.29 Graphics (`Azurite/Texts/DLMF/Chapter4/Section29.lean`, `Section29InvHyp.lean`) — COMPLETE
 
 As in §4.15, the inverse functions are defined first, from DLMF §4.37 (looked ahead): principal values are the 4.37.1–4.37.3 integrals along paths not crossing the cuts of Figure 4.37.1, and 4.37.7–4.37.9. Cuts (Figure 4.37.1): `arcsinh` `(−i∞, −i] ∪ [i, i∞)`, `arccosh` `(−∞, 1]`, `arctanh` `(−∞, −1] ∪ [1, ∞)`. "Complex" on the real axis is stated as in Figure 4.15.6: on the cut, both one-sided limits exist and are nonreal (general values `Arccosh` etc. are left to §4.37). No errata.
 
@@ -2655,7 +2655,7 @@ As in §4.15, the inverse functions are defined first, from DLMF §4.37 (looked 
 | Figure 4.29.6 (`arcsech x` complex for `x < 0`, `x > 1`) | `dlmf_4_29_F6` | |
 | §4.29(ii) (`w = sinh z` from Figure 4.15.7 rotated by `½π`); surfaces via 4.28.8–4.28.13 | `sinhStrip`, `dlmf_4_29_ii_sinh` (bijective, inverse `arcsinhD`, conformal); `dlmf_4_28_8` … `dlmf_4_28_13` | |
 
-### §4.30 Elementary Properties (`Azurite/DLMF/Chapter4/Section30.lean`) — COMPLETE
+### §4.30 Elementary Properties (`Azurite/Texts/DLMF/Chapter4/Section30.lean`) — COMPLETE
 
 Table 4.30.1's "all square roots have their principal values when the functions are real, nonnegative, and finite" is read as real `θ > 0`, where all six functions are positive and finite (as Table 4.16.3 is read in the first quadrant). Real `csch`, `sech`, `coth` are `1/sinh`, `1/cosh`, `1/tanh`. No errata: all 36 entries were checked against the proofs.
 
@@ -2663,7 +2663,7 @@ Table 4.30.1's "all square roots have their principal values when the functions 
 |---|---|---|
 | Table 4.30.1 (interrelations) | `dlmf_table_4_30_1_sinh`, `_cosh`, `_tanh`, `_csch`, `_sech`, `_coth` (one per column `f(θ) = a`; `positive_hyperbolic_facts`, `sqrt_eq_of_eq_sq`) | `Real.cosh_sq`, `Real.sinh_pos_iff`, `Real.tanh_eq_sinh_div_cosh` |
 
-### §4.31 Special Values and Limits (`Azurite/DLMF/Chapter4/Section31.lean`) — COMPLETE
+### §4.31 Special Values and Limits (`Azurite/Texts/DLMF/Chapter4/Section31.lean`) — COMPLETE
 
 Table 4.31.1 is for complex `z`, one theorem per column. An `∞` entry at a finite point is a pole, `‖f(w)‖ → ∞` as `w → z₀`, `w ≠ z₀` (`tendsto_norm_div_of_simple_zero`, §4.14). **Imprecisions**: `tanh`'s `∞i`/`−∞i` are the same pole (period `πi`); the column `z = ∞` holds only as `ℜz → +∞`.
 
@@ -2673,7 +2673,7 @@ Table 4.31.1 is for complex `z`, one theorem per column. An `∞` entry at a fin
 | Table 4.31.1, `z = ∞` | `dlmf_table_4_31_1_infty` (filter `comap re atTop`, via `e^{−z} → 0`); **imprecision** `dlmf_table_4_31_1_infty_not_cobounded` | `Complex.norm_exp`, `tendsto_norm_atTop_iff_cobounded` |
 | 4.31.1–4.31.3 | `dlmf_4_31_1`, `dlmf_4_31_2`, `dlmf_4_31_3` (from 4.17.1–4.17.3 via `z ↦ iz`, `tendsto_I_mul_punctured`) | |
 
-### §4.32 Inequalities (`Azurite/DLMF/Chapter4/Section32.lean`) — COMPLETE
+### §4.32 Inequalities (`Azurite/Texts/DLMF/Chapter4/Section32.lean`) — COMPLETE
 
 Real `x`. 4.32.1 is stated for `x ≠ 0` (at `0`, `sinh x / x` is the removable value `1`). No errata (4.32.3 has the square root `(sinh x sinh y)^{1/2}`; without it the inequality would fail, e.g. `x = 1`, `y = 2`).
 
@@ -2684,7 +2684,7 @@ Real `x`. 4.32.1 is stated for `x ≠ 0` (at `0`, `sinh x / x` is the removable 
 | 4.32.3 (`x, y > 0`) | `dlmf_4_32_3` (`cosh x − cosh y = 2 sinh((x+y)/2) sinh((x−y)/2)`, `sinh x sinh y = sinh²a − sinh²b`) | `Real.abs_sinh`, `Real.self_le_sinh_iff` |
 | 4.32.4 (`x ≥ 0`) | `dlmf_4_32_4` (`tan(½π tanh x) − x` nondecreasing; `cos_sq_le`: `cos²(½πt) ≤ ½π(1 − t²)`) | `monotoneOn_of_hasDerivWithinAt_nonneg`, `Real.arctan_tan`, `Real.sin_le` |
 
-### §4.33 Maclaurin Series and Laurent Series (`Azurite/DLMF/Chapter4/Section33.lean`) — COMPLETE
+### §4.33 Maclaurin Series and Laurent Series (`Azurite/Texts/DLMF/Chapter4/Section33.lean`) — COMPLETE
 
 As in §4.19, `B_n` is Mathlib's `bernoulli` and the DLMF index `n ≥ 1` is `n = m + 1`. "For expansions that correspond to (4.19.4)–(4.19.9), change `z` to `iz` and use (4.28.8)–(4.28.13)" is carried out: each coefficient is the §4.19 one times `±(−1)^n` (`*Coeff_eq`), stated in DLMF's sign-free form. No errata.
 
@@ -2694,7 +2694,7 @@ As in §4.19, `B_n` is Mathlib's `bernoulli` and the DLMF index `n ≥ 1` is `n 
 | 4.33.3 (`\|z\| < ½π`) | `dlmf_4_33_3` (`tanhCoeff`, `tanhCoeff_eq`; from `dlmf_4_19_3`) | |
 | analogues of 4.19.4–4.19.9 | `dlmf_4_33_csch` (`cschCoeff`, `0 < \|z\| < π`), `dlmf_4_33_sech` (`sechCoeff = E_{2n}/(2n)!`, `\|z\| < ½π`), `dlmf_4_33_coth` (`cothCoeff`, `0 < \|z\| < π`), `dlmf_4_33_log_sinh` (`logSinhCoeff`, `\|z\| < π`), `dlmf_4_33_log_cosh` (`logCoshCoeff`, `\|z\| < ½π`), `dlmf_4_33_log_tanh` (`logTanhCoeff`, `\|z\| < ½π`) | `Complex.I_sq` |
 
-### §4.34 Derivatives and Differential Equations (`Azurite/DLMF/Chapter4/Section34.lean`) — COMPLETE
+### §4.34 Derivatives and Differential Equations (`Azurite/Texts/DLMF/Chapter4/Section34.lean`) — COMPLETE
 
 * Derivatives of `tanh`, `csch`, `sech`, `coth` away from their poles (`cschC`, `sechC`, `cothC` of §4.28).
 * The differential equations are solved on a domain `D` (open, preconnected) for holomorphic `w`, by reduction to §4.20 with `a ↦ ia` (`(ia)² = −a²`); 4.34.9 is 4.34.8 for `iw`.
@@ -2709,7 +2709,7 @@ As in §4.19, `B_n` is Mathlib's `bernoulli` and the DLMF index `n ≥ 1` is `n 
 | 4.34.9, 4.34.13 | `dlmf_4_34_13` (4.34.12 for `iw`; `cosh_sub_pi_div_two_I`, `sinh_add_pi_div_two_I`), `dlmf_4_34_13_singular` | |
 | 4.34.10, 4.34.14 | `dlmf_4_34_14` (from `dlmf_4_20_14`; `tan_I_family`: `tan(iu) = i tanh u`, `tanh u = coth(u + ½πi)`), `dlmf_4_34_14_singular` | |
 
-### §4.35 Identities (`Azurite/DLMF/Chapter4/Section35.lean`) — COMPLETE
+### §4.35 Identities (`Azurite/Texts/DLMF/Chapter4/Section35.lean`) — COMPLETE
 
 * Each `±` is stated as two conjuncts (as §4.21).
 * `tanh`/`coth` identities are stated where the needed `cosh`/`sinh` are nonzero; `coth` is `cothC` (§4.28).
@@ -2726,7 +2726,7 @@ As in §4.19, `B_n` is Mathlib's `bernoulli` and the DLMF index `n ≥ 1` is `n 
 | 4.35.23–4.35.33 | `dlmf_4_35_23`, …, `dlmf_4_35_33` (`tanh` forms of 4.35.26, 4.35.28 for `cosh z ≠ 0`; 4.35.33 for `n ∈ ℤ`) | `Complex.sinh_three_mul`, `Complex.cosh_three_mul`, `Complex.exp_int_mul` |
 | 4.35.34–4.35.40 (`z = x + iy`) | `dlmf_4_35_34`, `dlmf_4_35_35` (direct); `dlmf_4_35_36`, `dlmf_4_35_37`, `dlmf_4_35_38`, `dlmf_4_35_39`, `dlmf_4_35_40` from 4.21.39–4.21.43 at `iz = −y + ix` (`I_mul_add_mul_I`); hold everywhere in Lean's convention | `Complex.sinh_mul_I`, `Complex.cosh_mul_I` |
 
-### §4.36 Infinite Products and Partial Fractions (`Azurite/DLMF/Chapter4/Section36.lean`) — COMPLETE
+### §4.36 Infinite Products and Partial Fractions (`Azurite/Texts/DLMF/Chapter4/Section36.lean`) — COMPLETE
 
 "Replace `z` by `iz` in §4.22": each formula is derived from the §4.22 one at `w = iz` (4.28.8–4.28.13). Indexing as in §4.22 (`n + 1`, odd numbers `2n + 1`). No errata.
 
@@ -2738,7 +2738,7 @@ As in §4.19, `B_n` is Mathlib's `bernoulli` and the DLMF index `n ≥ 1` is `n 
 | 4.36.4 (`z ≠ nπi`) | `dlmf_4_36_4` (from `dlmf_4_22_4`, reindexed by `n ↦ −n`) | `Equiv.hasSum_iff` |
 | 4.36.5 (`z ≠ nπi`) | `dlmf_4_36_5` (from `dlmf_4_22_5`) | |
 
-### §4.37 Inverse Hyperbolic Functions (`Azurite/DLMF/Chapter4/Section37.lean`; principal values in `Section29InvHyp.lean`; §4.37(iv) in `Section37Log.lean`; §4.37(v) in `Section37Fundamental.lean`; §4.37(vi) in `Section37Interrelations.lean`) — §4.37 COMPLETE ((i)–(vi))
+### §4.37 Inverse Hyperbolic Functions (`Azurite/Texts/DLMF/Chapter4/Section37.lean`; principal values in `Section29InvHyp.lean`; §4.37(iv) in `Section37Log.lean`; §4.37(v) in `Section37Fundamental.lean`; §4.37(vi) in `Section37Interrelations.lean`) — §4.37 COMPLETE ((i)–(vi))
 
 The principal values were defined for §4.29 from the 4.37.1–4.37.3 integrals along paths not crossing the cuts (`arcsinhD`, `arccoshD`, `arctanhD`, and 4.37.7–4.37.9). The general values are defined here from the same integrals over `C¹` paths. `Arcsinh`, `Arctanh` correspond to `Arcsin`, `Arctan` at `iz` (`γ ↦ iγ`); `Arccosh` is treated directly (its path starts at the singular point `1`).
 
@@ -2766,7 +2766,7 @@ The principal values were defined for §4.29 from the 4.37.1–4.37.3 integrals 
 | 4.37.26–4.37.31 | `dlmf_4_37_29` (also `z = ±i`), `dlmf_4_37_30` (also `z = 1`), `dlmf_4_37_31` (`cosh w ≠ 0`; `cosh_arctanhD_ne_zero`), from `sinh_eq_iff_neg_one_zpow`, `cosh_eq_iff_pm`, `tanh_eq_iff_add_int_mul_pi_I` (the §4.23(v) lemmas at `iw`); on the cuts with either side value `dlmf_4_37_29_cut`, `dlmf_4_37_30_cut`, `dlmf_4_37_31_cut` (`eq_of_side_limit`, `tanh_side_value`); general-value sets `dlmf_4_37_29_gen`, `dlmf_4_37_30_gen`, `dlmf_4_37_31_gen` | `Complex.sin_eq_sin_iff`, `Complex.cos_eq_cos_iff` (via §4.23) |
 | §4.37(vi) Interrelations (Table 4.30.1) | `inv_hyp_positive` (each principal inverse inverts its function on `θ > 0`), `dlmf_4_37_vi_sinh`, `dlmf_4_37_vi_cosh`, `dlmf_4_37_vi_tanh`, `dlmf_4_37_vi_csch`, `dlmf_4_37_vi_sech`, `dlmf_4_37_vi_coth` (five relations per column, real arguments), DLMF's example `dlmf_4_37_vi_example` | `Real.arsinh_sinh`, `Real.arcosh_cosh`, `Real.artanh_tanh` |
 
-### §4.38 Inverse Hyperbolic Functions: Further Properties (`Azurite/DLMF/Chapter4/Section38.lean`) — §4.38(i)–(iii) DONE
+### §4.38 Inverse Hyperbolic Functions: Further Properties (`Azurite/Texts/DLMF/Chapter4/Section38.lean`) — §4.38(i)–(iii) DONE
 
 **Errata:** 4.38.15 and the second equality of 4.38.18 (only "LHS ⊆ RHS", as 4.24.13/4.24.16). **Imprecisions:** 4.38.3 on the cut `x < −1` and 4.38.4 on the cut `0 < x < 1` give the value from above (the principal values are two-valued there); 4.38.4's condition `ℜz > 0` is not needed off the cut.
 
@@ -2789,7 +2789,7 @@ The principal values were defined for §4.29 from the 4.37.1–4.37.3 integrals 
 | 4.38.18 | first equality `dlmf_4_38_18` (4.24.16 under `w ↦ iw`); second equality **erratum** (one inclusion) `dlmf_4_38_18_arccosh`, counterexample `dlmf_4_38_18_arccosh_converse_fails` (`½πi ∈ Arccosh 0`, `∉ Arcsinh(−i/2) + Arccosh ½`) | |
 | 4.38.19 | `dlmf_4_38_19` (from 4.38.17 with `Arccoth v = Arctanh(1/v)`) | |
 
-### §4.39 Continued Fractions (`Azurite/DLMF/Chapter4/Section39.lean`) — DONE
+### §4.39 Continued Fractions (`Azurite/Texts/DLMF/Chapter4/Section39.lean`) — DONE
 
 Each formula is the §4.25 one at `iz`: only the first partial numerator changes (by the factor `i`), so the numerators scale by `i` and the denominators are unchanged (`cf_first_mul_I`, from `cfP_scale_first`, `cfQ_change_first`).
 
@@ -2799,7 +2799,7 @@ Each formula is the §4.25 one at `iz`: only the first partial numerator changes
 | 4.39.2 | `dlmf_4_39_2` (`z ∈ arcsinhCut`; 4.25.3, `√(1 + z²)` principal) | |
 | 4.39.3 | `dlmf_4_39_3` (`z ∈ arctanhCut`; 4.25.4) | |
 
-### §4.40 Integrals (hyperbolic functions) (`Azurite/DLMF/Chapter4/Section40.lean`; §4.40(iii) in `Section40Definite.lean`; §4.40(iv) in `Section40Inverse.lean`) — §4.40(i)–(iv) DONE
+### §4.40 Integrals (hyperbolic functions) (`Azurite/Texts/DLMF/Chapter4/Section40.lean`; §4.40(iii) in `Section40Definite.lean`; §4.40(iv) in `Section40Inverse.lean`) — §4.40(i)–(iv) DONE
 
 An indefinite integral `∫ f dx = F` is stated as `F′ = f` (`HasDerivAt`), for real `x` on DLMF's interval and, per §4.40(i), for complex `z` with principal branches off their cuts (`_complex`). Real `csch`, `sech`, `coth` are `1/sinh`, `1/cosh`, `1/tanh`.
 
@@ -2820,7 +2820,7 @@ An indefinite integral `∫ f dx = F` is stated as `F′ = f` (`HasDerivAt`), fo
 
 §4.40(v) Compendia and §4.41 Sums contain references only (skipped).
 
-### §4.42 Solution of Triangles (`Azurite/DLMF/Chapter4/Section42.lean`) — DONE
+### §4.42 Solution of Triangles (`Azurite/Texts/DLMF/Chapter4/Section42.lean`) — DONE
 
 Planar: vertices are points of a Euclidean affine space (`EuclideanSpace ℝ (Fin 2)` or any), angles are Mathlib's unoriented `∠`, sides `dist`. Spherical (not in Mathlib): vertices are unit vectors, sides `InnerProductGeometry.angle`, the vertex angle `sphAngle x y z` is the angle between the tangent vectors `y − ⟪x, y⟫x`, `z − ⟪x, z⟫x`.
 
@@ -2832,7 +2832,7 @@ Planar: vertices are points of a Euclidean affine space (`EuclideanSpace ℝ (Fi
 | 4.42.7 | `dlmf_4_42_7` (area = `Affine.Simplex.volume`; `height_mul_dist_eq` from the altitude foot), `dlmf_4_42_7_lebesgue` (Lebesgue measure of the closed triangle in `ℝ²`) | `Affine.Simplex.volume_eq`, `Affine.Simplex.volume_eq_volume_real_closedInterior` |
 | 4.42.8–4.42.12 | `dlmf_4_42_8` … `dlmf_4_42_12` (`sphAngle`, `sphAngle_props`, `sph_master`) | `InnerProductGeometry.cos_angle_mul_norm_mul_norm`, `sin_angle_mul_norm_mul_norm` |
 
-### §4.43 Cubic Equations (`Azurite/DLMF/Chapter4/Section43.lean`) — DONE
+### §4.43 Cubic Equations (`Azurite/Texts/DLMF/Chapter4/Section43.lean`) — DONE
 
 Formalized in DLMF's corrected form (erratum V1.0.10 rewrote cases (a)–(c)). "The roots" are stated as the factorization `z³ + pz + q = (z − z₁)(z − z₂)(z − z₃)` for all `z ∈ ℂ`.
 
@@ -2845,7 +2845,7 @@ Formalized in DLMF's corrected form (erratum V1.0.10 rewrote cases (a)–(c)). "
 
 §4.44 Other Applications: not formalized (user went from §4.43 to §4.45).
 
-### §4.45 Methods of Computation (`Azurite/DLMF/Chapter4/Section45.lean`, numerics in `Section45Numerics.lean`) — DONE
+### §4.45 Methods of Computation (`Azurite/Texts/DLMF/Chapter4/Section45.lean`, numerics in `Section45Numerics.lean`) — DONE
 
 **Imprecision:** 4.45.15 states `−π ≤ ph z ≤ π`; the principal `ph` is in `(−π, π]`, the value `−π` being the limit from below on the negative axis. The page's own erratum V1.0.7 (4.45.8–4.45.9) is already applied.
 
@@ -2863,7 +2863,7 @@ Formalized in DLMF's corrected form (erratum V1.0.10 rewrote cases (a)–(c)). "
 
 ## Chapter 5: Gamma Function
 
-### §5.2 Definitions (`Azurite/DLMF/Chapter5/Section2.lean`) — COMPLETE
+### §5.2 Definitions (`Azurite/Texts/DLMF/Chapter5/Section2.lean`) — COMPLETE
 
 `Γ` is `Complex.Gamma` (junk value `Γ(−n) = 0`), `ψ` is `Complex.digamma = logDeriv Gamma`, `γ` is `Real.eulerMascheroniConstant`, `(a)ₙ` is `(ascPochhammer R n).eval a`, the falling factorial `x(x − 1)⋯(x − n + 1)` is `(descPochhammer R n).eval x`; the poles `0, −1, −2, …` are `gammaPoles` (`isClosed_gammaPoles`, `isPreconnected_compl_gammaPoles`, `not_mem_gammaPoles_of_dist`). "Simple pole" is `meromorphicOrderAt = −1`, "simple zero" is `analyticOrderAt = 1`, "residue `r`" is `(z + n) f(z) → r` on the punctured neighbourhood.
 
@@ -2886,7 +2886,7 @@ Formalized in DLMF's corrected form (erratum V1.0.10 rewrote cases (a)–(c)). "
 | 5.2.8 | `dlmf_5_2_8`, `dlmf_5_2_8_odd` (any field of characteristic zero) | |
 | 5.2.9 | `lah` (recurrence), `lah_eq` (DLMF's closed form, `n, k ≥ 1`; `lah_mul_factorial`), `dlmf_5_2_9`, `dlmf_5_2_9_falling` (any commutative ring) | `descPochhammer_succ_eval` |
 
-### §5.3 Graphics (`Azurite/DLMF/Chapter5/Section3.lean`) — DONE (caption decimals of Figure 5.3.1 deferred to §5.4(iii))
+### §5.3 Graphics (`Azurite/Texts/DLMF/Chapter5/Section3.lean`) — DONE (caption decimals of Figure 5.3.1 deferred to §5.4(iii))
 
 Figure content only, as in §4.3. Mathlib's `Real.exists_isMinOn_Gamma_Ioi` gives a minimizer in `(1, 2)` and leaves uniqueness as a TODO; uniqueness is proved here by the identity theorem (two minimizers ⇒ `Γ` constant on an interval ⇒ constant off the poles, contradicting `Γ(3/2) < 1 = Γ(1)`).
 
@@ -2900,7 +2900,7 @@ Figure content only, as in §4.3. Mathlib's `Real.exists_isMinOn_Gamma_Ioi` give
 | Figure 5.3.3 (`ψ(x)`) | `dlmf_5_3_F3_real`, `dlmf_5_3_F3_mono`, `dlmf_5_3_F3_zero`; `hasDerivAt_Gamma_real` (`Γ′ = Γψ`), `hasDerivAt_log_Gamma_real` | `HasDerivAt.real_of_complex`, `HasDerivAt.comp_ofReal`, `HasDerivAt.ofReal_comp` |
 | Figures 5.3.4–5.3.6 (surfaces) | `dlmf_5_3_F4`, `dlmf_5_3_F5`, `dlmf_5_3_F6` (symmetry under `y ↦ −y`; `digamma_conj`); poles and zeros in §5.2(i) | `Complex.Gamma_conj`, `HasDerivAt.conj_conj` |
 
-### §5.4 Special Values and Extrema (`Azurite/DLMF/Chapter5/Section4.lean`, `Section4Series.lean`, `Section4Gauss.lean`, `Section4Zeros.lean`) — COMPLETE except the numerics (BACKFILL)
+### §5.4 Special Values and Extrema (`Azurite/Texts/DLMF/Chapter5/Section4.lean`, `Section4Series.lean`, `Section4Gauss.lean`, `Section4Zeros.lean`) — COMPLETE except the numerics (BACKFILL)
 
 `ψ′` is `deriv digamma`; `n!!` is `Nat.doubleFactorial` (DLMF's `(−1)!! = 1` appears only through the `n = −1` remark); `coth` is written `cosh/sinh`.
 
@@ -2952,7 +2952,7 @@ Table caption: `Γ′(xₙ) = ψ(xₙ) = 0`. A certified table needs: an AzFloat
 | 5.4.20 | `dlmf_5_4_20` (`IsBigO`), `dlmf_5_4_20_bound` (`≤ 4/(n (ln n)²)` for `n ≥ 3`); `psiZero_eq_arctan`, `abs_arctan_sub_le` | `Real.arctan_tan`, `Real.deriv_arctan`, `exists_deriv_eq_slope` |
 | Table 5.4.1 values | BACKFILL (numerics) | |
 
-### §5.5 Functional Relations (`Azurite/DLMF/Chapter5/Section5.lean`) — COMPLETE
+### §5.5 Functional Relations (`Azurite/Texts/DLMF/Chapter5/Section5.lean`) — COMPLETE
 
 Conditions: Mathlib's junk values (`Γ(−n) = 0`, `ψ(−n) = 0`) make 5.5.3 and 5.5.5 hold for every `z`; 5.5.1 needs `z ≠ 0` (it fails only there), 5.5.2 needs `z ∉ {0, −1, …}`. Gauss's multiplication formula is not in Mathlib: proved on `(0, ∞)` by Bohr–Mollerup (`gaussF`, `gaussC`; `n^y ∏ Γ((y + k)/n)/C` satisfies the hypotheses), with `C` from 5.5.7, then extended to `nz ∉ {0, −1, …}` by the identity theorem (`mulPolesCompl n` open and preconnected); 5.5.9 by logarithmic differentiation of 5.5.6 (as Mathlib does for 5.5.8). Gotcha: `∏ k ∈ s, f k / C` parses as `∏ k ∈ s, (f k / C)` — parenthesize the product.
 
@@ -2969,7 +2969,7 @@ Conditions: Mathlib's junk values (`Γ(−n) = 0`, `ψ(−n) = 0`) make 5.5.3 an
 | 5.5.9 | `dlmf_5_5_9` (`nz ≠ 0, −1, …`) | `logDeriv_fun_prod`, `HasDerivAt.logDeriv_Gamma`, `HasDerivAt.const_cpow` |
 | §5.5(iv) Bohr–Mollerup | `dlmf_5_5_iv` | `Real.eq_Gamma_of_log_convex` |
 
-### §5.6 Inequalities (`Azurite/DLMF/Chapter5/Section6.lean`, `Section6Reciprocal.lean`, `Section6Stirling.lean`, `Section6Ratio.lean`) — COMPLETE 2026-11-11
+### §5.6 Inequalities (`Azurite/Texts/DLMF/Chapter5/Section6.lean`, `Section6Reciprocal.lean`, `Section6Stirling.lean`, `Section6Ratio.lean`) — COMPLETE 2026-11-11
 
 **Reading of the page:** the WebFetch rendering of 5.6.9 showed `exp(1/(6|z|) − 1)`; a numerical check (20 000 random `z`, `ℜz ∈ [0, 6]`) gives a max ratio 0.98 for `√(2π)|z|^{x−1/2} e^{−π|y|/2} e^{1/(6|z|)}` and > 1 with the extra `−1`, so the statement is the former. 5.6.5's first argument is `x + s^{1/2}` (Kershaw).
 
@@ -2988,7 +2988,7 @@ Conditions: Mathlib's junk values (`Γ(−n) = 0`, `ψ(−n) = 0`) make 5.5.3 an
 | 5.6.8 | `dlmf_5_6_8` (`b − a ≥ 1`, `a ≥ 0`, `ℜz > 0`): with `w = z + a`, `c = b − a`, `Γ(w)/Γ(w + c) = Γ(c)⁻¹∫₀^∞ e^{−wu}(1 − e^{−u})^{c−1} du` (`gamma_ratio_eq_integral`, Euler's beta integral with `s = e^{−u}`); rotate the ray to `ph u = −ph w` (`integral_rotRay_eq`, sector bound `sector_facts`), `\|1 − e^{−u}\| ≤ \|u\|` for `ℜu ≥ 0` (`norm_one_sub_exp_neg_le`, from §2.1), so `\|Γ(w)/Γ(w + c)\| ≤ \|w\|^{−c}` (`norm_gamma_ratio_le`), and `\|w\| ≥ \|z\|` | `Complex.Gamma_mul_Gamma_eq_betaIntegral`, `Real.integral_rpow_mul_exp_neg_mul_Ioi` |
 | 5.6.9 | `dlmf_5_6_9` (`ℜz ≥ 0`, `z ≠ 0`): for `ℜz > 0` (`norm_Gamma_le_of_re_pos`) `Γ = √(2π)e^{−z}z^{z−½}e^{J}` (`scaledGamma_eq_exp`), Stieltjes `\|J\| ≤ 1/(6\|z\|)` (`norm_binetJ_le_inv`), `π\|y\|/2 ≤ y ph z + x` (`pi_mul_abs_im_le`, from `ψ cos ψ ≤ sin ψ`, `mul_cos_le_sin`); `ℜz = 0` by continuity (`Section6Stirling.lean`) | `Complex.norm_cpow_of_ne_zero`, `Real.le_tan` |
 
-### §5.7 Series Expansions (`Azurite/DLMF/Chapter5/Section7.lean`, `Section7Zeta.lean`, `Section7Log.lean`, `Section7Recip.lean`) — COMPLETE (2026-11-10)
+### §5.7 Series Expansions (`Azurite/Texts/DLMF/Chapter5/Section7.lean`, `Section7Zeta.lean`, `Section7Log.lean`, `Section7Recip.lean`) — COMPLETE (2026-11-10)
 
 **Reading of the page:** the WebFetch rendering of 5.7.7 dropped the halves; the equation is `ψ(½ + ½z) − ψ(½z) = 2∑_{k≥0} (−1)ᵏ/(k + z)` (checked numerically). `ζ` is Mathlib's `riemannZeta`; Mathlib has no complex `ln Γ`, so 5.7.3 is stated exponentiated on the disc and with the real logarithm on `(−1, 2)`.
 
@@ -3003,7 +3003,7 @@ Conditions: Mathlib's junk values (`Γ(−n) = 0`, `ψ(−n) = 0`) make 5.5.3 an
 | 5.7.7 | `dlmf_5_7_7` (limit of partial sums; conditional convergence); `tendsto_of_even_odd_cplx`, `sum_range_two_mul_pair` | |
 | 5.7.8 | `dlmf_5_7_8` | `Complex.hasSum_im` |
 
-### §5.8 Infinite Products (`Azurite/DLMF/Chapter5/Section8.lean`) — COMPLETE (2026-11-10)
+### §5.8 Infinite Products (`Azurite/Texts/DLMF/Chapter5/Section8.lean`) — COMPLETE (2026-11-10)
 
 Each product is stated as an unconditionally convergent `tprod` (`Multipliable ∧ value`) and, in the helper lemmas, as the limit of its partial products. All come from Euler's sequence `GammaSeq`. Conditions: with Mathlib's junk values (`Γ = 0` at the poles, `x/0 = 0`) 5.8.2 and 5.8.5 hold for every argument; DLMF's "no `bᵢ` a pole" in 5.8.5 is dropped.
 
@@ -3207,7 +3207,7 @@ Reusable tools: vertical-line decay `|Γ(w + it)| ≤ C_ε e^{−(π/2−ε)|t|}
 | 5.17.3 | `dlmf_5_17_3` (definition; unconditional convergence `multipliable_barnesFactor`, `|ℓₖ| ≤ ⅔|z|³/k²` `norm_barnesLogTerm_le`) | `Complex.norm_log_sub_logTaylor_le`, `Complex.multipliable_one_add_of_summable` |
 | 5.17.4 | `dlmf_5_17_4` (`(Ln G)′ = ½ ln 2π − z − ½ + zψ(z + 1)` `hasDerivAt_barnesLog` by termwise differentiation + 5.7.6; `(Ln Γ)′ = ψ`; segment FTC `segInt_eq_sub`) | `hasDerivAt_tsum_of_isPreconnected`, `HasSum.cexp` |
 | 5.17.5 | `dlmf_5_17_5` (`R = Ln G − ¼z² − z Ln Γ(z+1) + (½z(z+1) + 1/12) ln z`, `R′ = ½K₂`, `R + Q/6` constant with `Q = ∫B̃₃/(z+t)²`, `R(n) = −Cₙ`; repeated IBP `bernInt_rec`; coefficients `glaisherCoeff_zero/_even/_odd`) | `stirlingJ_eq_K2`, `stirlingK_rec`, `IsOpen.is_const_of_deriv_eq_zero` |
-| 5.17.6 | `dlmf_5_17_6` (`ln A = C`); decimals `1.28242 71291 00622 63687…`: `dlmf_5_17_6_numerics` (`1.28242712910062263687 < A < 1.28242712910062263688`, `Section17Numerics.lean`, 2026-11-20) — from the enclosure of AzFloat's Glaisher–Kinkelin constant (`glaisherKinkelinCore 72`, `decide +kernel`, about a minute) and `glaisherKinkelinCore_spec`; the expansion behind it is `abs_glaisherC_sub_le` (`Transcendental/GlaisherKinkelin.lean`). Also `glaisherA_eq_exp_zeta`: `A = exp (1/12 − ζ′(−1))` | |
+| 5.17.6 | `dlmf_5_17_6` (`ln A = C`); decimals `1.28242 71291 00622 63687…`: `dlmf_5_17_6_numerics` (`1.28242712910062263687 < A < 1.28242712910062263688`, `Section17Numerics.lean`, 2026-11-20) — from the enclosure of AzFloat's Glaisher–Kinkelin constant (`glaisherKinkelinCore 72`, `decide +kernel`, about a minute) and `glaisherKinkelinCore_spec`; the expansion behind it is `abs_glaisherC_sub_le` (`Theory/Transcendental/GlaisherKinkelin.lean`). Also `glaisherA_eq_exp_zeta`: `A = exp (1/12 − ζ′(−1))` | |
 | 5.17.7 | `dlmf_5_17_7`: limit `tendsto_glaisherSeq` (existence from 5.17.5's argument); `C = 1/12 − ζ′(−1)` (`deriv_zeta_neg_one`: Euler–Maclaurin form `zetaEM n` of `ζ` on `ℜs > −3`, `zeta_em_real` from `em_tail`, holomorphy `hasDerivAt_emInt`, identity theorem `zeta_eqOn_zetaEM`, derivative at `−1` `hasDerivAt_zetaEM_neg_one`); `ζ′(2)` form `zeta_deriv_neg_one_eq` (functional equation differentiated at `s = 2`) | `riemannZeta_one_sub`, `differentiableAt_riemannZeta`, `hasDerivAt_integral_of_dominated_loc_of_deriv_le`, `Complex.digamma_nat_add_one` |
 | Notes (Nemes error bounds, references) | reference only | |
 
@@ -3216,7 +3216,7 @@ Reusable tools: vertical-line decay `|Γ(w + it)| ≤ C_ε e^{−(π/2−ε)|t|}
 
 `a`, `q` complex. `qFactorial` is DLMF's defining product `1 (1 + q) ⋯ (1 + q + ⋯ + q^{n−1})`; 5.18.2's `(1 − q)^{−n}` form needs `q ≠ 1` (at `q = 1` the product is `n!`, `qFactorial_one`). 5.18.3 for `|q| < 1`.
 
-Computation (2026-11-23): `Γ_q(x)` for real `x` and every base `q > 0` is in AzFloat (`AzFloat/QGamma.lean`, four float/rational variants; real function `qGammaReal` with `qGamma_ofReal_eq` in `Transcendental/QGamma.lean`); `ln |Γ_q(x)|` with the sign and `ln Γ_q(x)` in `AzFloat/LnQGamma.lean`; see `docs/azfloat_plan.md`.
+Computation (2026-11-23): `Γ_q(x)` for real `x` and every base `q > 0` is in AzFloat (`AzFloat/QGamma.lean`, four float/rational variants; real function `qGammaReal` with `qGamma_ofReal_eq` in `Theory/Transcendental/QGamma.lean`); `ln |Γ_q(x)|` with the sign and `ln Γ_q(x)` in `AzFloat/LnQGamma.lean`; see `docs/azfloat_plan.md`.
 
 | Equation | Lean | Main tools |
 |---|---|---|
@@ -3301,7 +3301,7 @@ bits via MCA §4.7.2, Horner in `1/x'²`, product, `exp`) and its rounding analy
 
 ## Chapter 6: Exponential, Logarithmic, Sine, and Cosine Integrals
 
-### §6.2(i) Exponential and Logarithmic Integrals (`Azurite/DLMF/Chapter6/Section2.lean`) — COMPLETE 2026-11-14
+### §6.2(i) Exponential and Logarithmic Integrals (`Azurite/Texts/DLMF/Chapter6/Section2.lean`) — COMPLETE 2026-11-14
 
 Principal values: `E₁` is defined by its integral along the horizontal ray from `z` (a valid
 path off the cut; junk value on the cut, where the principal value is two-valued); `Ein` by
@@ -3320,7 +3320,7 @@ the segment integral from `0`; `Ei` as a Cauchy principal value; `li` is §4.10'
 | 6.2.8 | `dlmf_6_2_8` (`x > 1`: the principal value (DLMF 1.4.24 `HasPrincipalValue` at `1`) is `Ei(ln x)`, and equals §4.10's `li` by `dlmf_4_10_7`) | `hasDerivAt_EiEin_log`, `tendsto_log_one_sub_div_log_one_add` (`HasDerivAt.tendsto_slope_zero`), `tendsto_EiEin_atBot` |
 | prose | "`Ein` is entire": `dlmf_6_2_3_entire`; "`Ei(x)` undefined at `0` or non-real `x`": `Ei : ℝ → ℝ`, junk at `0`; `E_p(z)` deferred to Chapter 8 | |
 
-### §6.2(ii) Sine and Cosine Integrals (`Azurite/DLMF/Chapter6/Section2Sine.lean`) — COMPLETE 2026-11-14
+### §6.2(ii) Sine and Cosine Integrals (`Azurite/Texts/DLMF/Chapter6/Section2Sine.lean`) — COMPLETE 2026-11-14
 
 `Si`, `Cin`, `Shi` and the integral in 6.2.16 are segment integrals from `0`; `si`, `Ci` are
 improper integrals (`limUnder atTop` of `∫_0^R`) along the horizontal ray from `z` (`Ci` the
@@ -3339,7 +3339,7 @@ independence; 6.2.14 follows from 6.2.4 at `±ix` and `|E₁(±ix)| ≤ 1/x` (no
 | 6.2.16 | `Chi` (definition), `chiInt` (the integral; `= −(Ein(z) + Ein(−z))/2`), `dlmf_6_2_16_entire`, `dlmf_6_2_16_deriv` (`Chi′ = cosh z / z` off the cut) | `segment_eq_sub` |
 | prose | "odd entire" (`Si`), "even entire" (`Cin`): the theorems above; "principal value; compare 6.2.1" (`Ci`): `dlmf_6_2_11_cut` | |
 
-### §6.2(iii) Auxiliary Functions (`Azurite/DLMF/Chapter6/Section2Aux.lean`) — COMPLETE 2026-11-14
+### §6.2(iii) Auxiliary Functions (`Azurite/Texts/DLMF/Chapter6/Section2Aux.lean`) — COMPLETE 2026-11-14
 
 `f`, `g` are `auxF`, `auxG` (not only internal to §6.2: the DLMF uses them in §6.4, §6.5 and for
 the large-argument expansions of §6.12(ii)).
@@ -3352,7 +3352,7 @@ the large-argument expansions of §6.12(ii)).
 | 6.2.20 | `dlmf_6_2_20` (every `z`) | `Complex.sin_sq_add_cos_sq` |
 | 6.2.21 | `dlmf_6_2_21` (`z ∈ slitPlane`) | `hasDerivAt_Ci` (`Ci′ = cos z / z`, from 6.2.13 on the open `slitPlane`), `hasDerivAt_si` (`si′ = sin z / z`) |
 
-### §6.3 Graphics (`Azurite/DLMF/Chapter6/Section3.lean`) — DONE 2026-11-14
+### §6.3 Graphics (`Azurite/Texts/DLMF/Chapter6/Section3.lean`) — DONE 2026-11-14
 
 Figure content only (no numbered equations), as in §4.3 and §5.3.  No decimals are claimed by
 the captions; the positive zero of `Ei` (the Ramanujan–Soldner constant `ln μ = 0.3725…`, §6.13)
@@ -3365,7 +3365,7 @@ is only located in `(0, 1)` here.
 | 6.3.3 (`\|E₁(x + iy)\|`) | `dlmf_6_3_F3_conj` (symmetry `y ↦ −y`), `dlmf_6_3_F3_log` (`E₁ + ln z → −γ`), `dlmf_6_3_F3` (`\|E₁(z)\|/ln(1/\|z\|) → 1`, `\|E₁(z)\| → ∞`); the cut: `dlmf_6_2_1_cut` | `integral_conj`, `tendsto_norm_nhdsNE_zero`, `abs_arg_le_pi` |
 | "For a graph of `li(x)` see Figure 6.16.2" | pointer only | |
 
-### §6.4 Analytic Continuation (`Azurite/DLMF/Chapter6/Section4.lean`) — COMPLETE 2026-11-14
+### §6.4 Analytic Continuation (`Azurite/Texts/DLMF/Chapter6/Section4.lean`) — COMPLETE 2026-11-14
 
 A point `z e^{iθ}` of the logarithm's Riemann surface is represented by a logarithm `w` of it
 (`z = e^w`, rotation by `θ` adds `iθ`); the general values are entire functions of `w`, equal to
@@ -3383,7 +3383,7 @@ the principal values on the strip `−π < ℑw < π` (§4.3's `logStrip`) and u
 | 6.4.6, 6.4.7 | `dlmf_6_4_6`, `dlmf_6_4_7`, `dlmf_6_4_6_7_principal` | `si_neg` (`si(−z) = −si z − π`), `Complex.exp_mul_I` |
 | "principal values … real on the positive real axis and two-valued on the negative real axis" | `dlmf_6_4_principal_real` (`E₁`, `Ci`, `Chi`, `f`, `g`), `dlmf_6_4_principal_cut` (`Chi`, `f`, `g`; `E₁`, `Ci` in §6.2) | `tendsto_log_nhdsWithin_im_nonneg_of_re_neg_of_im_zero` |
 
-### §6.5 Further Interrelations (`Azurite/DLMF/Chapter6/Section5.lean`) — COMPLETE 2026-11-14
+### §6.5 Further Interrelations (`Azurite/Texts/DLMF/Chapter6/Section5.lean`) — COMPLETE 2026-11-14
 
 | Equation | Lean | Main tools |
 |---|---|---|
@@ -3395,7 +3395,7 @@ the principal values on the strip `−π < ℑw < π` (§4.3's `logStrip`) and u
 | 6.5.6 (`\|ph z\| < π/2`) | `dlmf_6_5_6` | `dlmf_6_2_13`, `Cin_eq` |
 | 6.5.7 (`\|ph z\| < π/2`) | `dlmf_6_5_7` (both signs) | 6.5.5, 6.5.6, `exp_neg_I_mul`, `exp_I_mul` |
 
-### §6.6 Power Series (`Azurite/DLMF/Chapter6/Section6.lean`) — COMPLETE 2026-11-14
+### §6.6 Power Series (`Azurite/Texts/DLMF/Chapter6/Section6.lean`) — COMPLETE 2026-11-14
 
 Sums over `n ≥ 1` are written over `n ≥ 0` with `n + 1` for `n`.
 
@@ -3411,7 +3411,7 @@ Sums over `n ≥ 1` are written over `n ≥ 0` with `n + 1` for `n`.
 
 2.5.48's deferred check "via the series 6.6.3 of `E₁`" (§2.5(iii)) is `dlmf_2_5_48_series`: `∑_{k≥0} (−ln ζ + ψ(k+1)) ζᵏ/k! = e^ζ E₁(ζ) = ℒh(ζ)`, `ζ > 0`.
 
-### §6.7(i) Integral Representations: Exponential Integrals (`Azurite/DLMF/Chapter6/Section7.lean`) — COMPLETE 2026-11-14
+### §6.7(i) Integral Representations: Exponential Integrals (`Azurite/Texts/DLMF/Chapter6/Section7.lean`) — COMPLETE 2026-11-14
 
 Conditionally convergent integrals (the second of 6.7.1, and 6.7.4) are improper integrals
 (limits of `∫_x^R`); the others are Lebesgue integrals.
@@ -3428,7 +3428,7 @@ Conditionally convergent integrals (the second of 6.7.1, and 6.7.4) are improper
 | 6.7.8 (`a, b ∈ ℝ`) | `dlmf_6_7_8` (`Ein(a)` as `(ein a).re`; real by `ein_ofReal`) | `reCLM` |
 | "integrals of the type `∫ e^z R(z) dz` … in finite form" (Lebedev 1965) | Not formalized (pointer) | |
 
-### §6.7(ii) Integral Representations: Sine and Cosine Integrals (`Azurite/DLMF/Chapter6/Section7Sine.lean`) — COMPLETE 2026-11-14
+### §6.7(ii) Integral Representations: Sine and Cosine Integrals (`Azurite/Texts/DLMF/Chapter6/Section7Sine.lean`) — COMPLETE 2026-11-14
 
 | Equation | Lean | Main tools |
 |---|---|---|
@@ -3436,7 +3436,7 @@ Conditionally convergent integrals (the second of 6.7.1, and 6.7.4) are improper
 | 6.7.10 (`z ∈ ℂ`) | `dlmf_6_7_10` | as 6.7.9 (half difference) |
 | 6.7.11 (`a, b ∈ ℝ`) | `dlmf_6_7_11` (`Cin(b)` as `(Cin b).re`; real by `Cin_ofReal`) | `ein_eq_integral_EinDeriv`, `Cin_eq_integral_cinC`, `reCLM` |
 
-### §6.7(iii) Integral Representations: Auxiliary Functions (`Azurite/DLMF/Chapter6/Section7Aux.lean`) — DONE 2026-11-14 (6.7.15–6.7.16 DEFERRED to Chapter 10)
+### §6.7(iii) Integral Representations: Auxiliary Functions (`Azurite/Texts/DLMF/Chapter6/Section7Aux.lean`) — DONE 2026-11-14 (6.7.15–6.7.16 DEFERRED to Chapter 10)
 
 Key identity: `g(z) ± i f(z) = e^{∓iz} E1Gen(ln z ∓ πi/2)` on the cut plane
 (`auxG_add_I_mul_auxF`, 6.5.7 continued by the identity theorem `eqOn_slitPlane_of_re_pos`).
@@ -3453,7 +3453,7 @@ Key identity: `g(z) ± i f(z) = e^{∓iz} E1Gen(ln z ∓ πi/2)` on the cut plan
 
 ### §6.7(iv) Compendia — references only (no equations); noted 2026-11-14
 
-### §6.8 Inequalities (`Azurite/DLMF/Chapter6/Section8.lean`) — COMPLETE 2026-11-14
+### §6.8 Inequalities (`Azurite/Texts/DLMF/Chapter6/Section8.lean`) — COMPLETE 2026-11-14
 
 `x > 0`; `E₁(x)` is the real `expIntE₁R x` (`= expIntE₁ x`, `dlmf_6_3_F1_real`).  One comparison
 principle proves all six bounds: with `F = eˣE₁(x)`, `F′ = F − 1/x`, a bounded `φ` with defect
@@ -3467,7 +3467,7 @@ monotone with limit `0`).
 | 6.8.2 | `dlmf_6_8_2` | `1/(x(x+1)²)`, `−2/(x(x+2))²` |
 | 6.8.3 | `dlmf_6_8_3` | `4/(x(x²+4x+2)²)`, `−12/(x³+6x²+6x)²` |
 
-### §6.9 Continued Fraction (`Azurite/DLMF/Chapter6/Section9.lean`) — COMPLETE 2026-11-14
+### §6.9 Continued Fraction (`Azurite/Texts/DLMF/Chapter6/Section9.lean`) — COMPLETE 2026-11-14
 
 Partial numerators `a₁ = e^{−z}`, `a_k = ⌊k/2⌋` (`e1CFa`), denominators `b₀ = 0`, `z` for odd `k`,
 `1` for even `k ≥ 2` (`e1CFb`), in §1.12's conventions.
@@ -3477,7 +3477,7 @@ Partial numerators `a₁ = e^{−z}`, `a_k = ⌊k/2⌋` (`e1CFa`), denominators 
 | 6.9.1 (`\|ph z\| < π`) | `dlmf_6_9_1` (`CfNonzero` for all `n`, and `CfConverges` to `E₁(z)`) | `e1Weight` (`\|x\| e^{−x²}` as a §5.10 `SymWeight`), `e1Weight_mom_even` (`m_{2j} = j!`, `integral_rpow_mul_exp_neg_mul_rpow`, `integral_comp_abs`), `e1T_closed`/`e1Weight_P_lam` (`λ = 1, 1, 2, 2, …`), `e1Weight_G` (`G(i√z) = −i√z eᶻE₁(z)`, `integral_comp_rpow_Ioi`, 6.2.2), `e1CF_canonical` (contraction), `e1CF_nonzero` (value regions), `SymWeight.tendsto_qz_div_pz_of_not_summable`, `Real.summable_one_div_nat_rpow` |
 | Lorentzen and Waadeland (1992, p. 577); Cuyt et al. (2008, pp. 287–290) | references | |
 
-### §6.10(i) Inverse Factorial Series (`Azurite/DLMF/Chapter6/Section10Factorial.lean`) — COMPLETE 2026-11-14
+### §6.10(i) Inverse Factorial Series (`Azurite/Texts/DLMF/Chapter6/Section10Factorial.lean`) — COMPLETE 2026-11-14
 
 | Equation | Lean | Main tools |
 |---|---|---|
@@ -3494,7 +3494,7 @@ series 10.53). Planned proof of 6.10.4: with `w = z/2`, the recurrences 10.51 gi
 `d/dw (w jₙ²) = w(jₙ₋₁jₙ − jₙjₙ₊₁)` (`n ≥ 1`), so `d/dw (w ∑_{n<N} jₙ²) = sin 2w/(2w) − w j_{N−1}j_N`
 and the tail term tends to `0`; 6.10.5–6.10.6 are expected to telescope likewise with the `aₙ` weights.
 
-### §6.11 Relations to Other Functions (`Azurite/DLMF/Chapter6/Section11.lean`) — 6.11.1 DONE 2026-11-14
+### §6.11 Relations to Other Functions (`Azurite/Texts/DLMF/Chapter6/Section11.lean`) — 6.11.1 DONE 2026-11-14
 
 | Equation | Lean | Main tools |
 |---|---|---|
@@ -3502,7 +3502,7 @@ and the tail term tends to `0`; 6.10.5–6.10.6 are expected to telescope likewi
 | 6.11.1 | `dlmf_6_11_1` (all `z`) | `Complex.cpow_neg_one` |
 | 6.11.2, 6.11.3 (`U(1, 1, ·)`) | DEFERRED (user decision 2026-11-14): needs Kummer's `U`, defined by 13.2.6 (unique solution of Kummer's equation with `U ~ z^{−a}`, `\|ph z\| ≤ 3π/2 − δ`). Plan: once `U` exists, 6.11.2 by uniqueness (`eᶻE₁` continued by `E1Gen` solves `zw″ + (1 − z)w′ − w = 0`), 6.11.3 from 6.11.2 and `auxG_add_I_mul_auxF` | |
 
-### §6.12(i) Exponential and Logarithmic Integrals (`Azurite/DLMF/Chapter6/Section12.lean`) — COMPLETE 2026-11-14
+### §6.12(i) Exponential and Logarithmic Integrals (`Azurite/Texts/DLMF/Chapter6/Section12.lean`) — COMPLETE 2026-11-14
 
 `e1Asymp n z = e^{−z}/z ∑_{s<n} (−1)^s s!/z^s`, `e1Term n z` the `n`-th term, `eiAsymp n x = eˣ/x ∑_{s<n} s!/x^s`.  Bridge `genExpInt_one_eq_E1Gen` (§2.11(ii) `E_p` at `p = 1` = §6.4 `E1Gen`: equal derivatives `−exp(−eʷ)`, both → 0 as `w → +∞`).
 
@@ -3517,7 +3517,7 @@ and the tail term tends to `0`; 6.10.5–6.10.6 are expected to telescope likewi
 | 6.12.2 remainder `≤ (1 + χ(n+1)) ×` next term (`χ` of 9.7.3; Olver 1997b, p. 227) | `dlmf_6_12_2_remainder` (all `x > 0`), `olverChi` (9.7.3). Proof after Olver (1997b), Ch. 6, Ex. 13.5 (on p. 227): one more partial integration, then `(n+1)! ∫ e^{−t}t^{−n−2} dt` from `x e^{πi}` (`Ei_sub_eiAsymp_eq`) on the vertical ray from `−x` as the limit of tilted rays (`norm_eiP_upper_le_tilt`, `norm_eiP_upper_le`, dominated convergence in the tilt angle) | `integral_one_add_sq_rpow_eq_olverChi` (Olver's Lemma 13.1 on a half-line, from `dlmf_5_12_3` with `t = σ²`, `integral_comp_rpow_Ioi`), `eiP_eq_ray`, `tendsto_integral_filter_of_dominated_convergence` |
 | `li(x)` expansion from 6.2.8 and 6.12.2 | `dlmf_6_12_li` (`O(x/(ln x)^{n+1})`, `x ≥ e`) | `dlmf_6_2_8` |
 
-### §6.12(ii) Sine and Cosine Integrals (`Azurite/DLMF/Chapter6/Section12Sine.lean`) — COMPLETE 2026-11-14
+### §6.12(ii) Sine and Cosine Integrals (`Azurite/Texts/DLMF/Chapter6/Section12Sine.lean`) — COMPLETE 2026-11-14
 
 The expansions of `Si`, `Ci` are 6.2.19, 6.2.20 (§6.2(iii)) with those of `f`, `g` below.  `fAsymp n z = (1/z) ∑_{m<n} (−1)^m (2m)!/z^{2m}`, `gAsymp n z = (1/z²) ∑_{m<n} (−1)^m (2m+1)!/z^{2m}`; the first neglected terms are `fAsymp (n+1) z − fAsymp n z` (`norm_fAsymp_succ_sub`) and likewise for `g`.
 
@@ -3532,7 +3532,7 @@ The expansions of `Si`, `Ci` are 6.2.19, 6.2.20 (§6.2(iii)) with those of `f`, 
 | remainders, `π/4 ≤ \|ph z\| < π/2` | `dlmf_6_12_remainder_left` (`≤ csc(2\|ph z\|) ·` first neglected terms) | `\|1 + τ²ω²\| ≥ \|sin 2ph z\|`, `sin_two_mul_abs_eq` |
 | other phases via 6.4.6, 6.4.7; exponentially-improved via 6.5.5, 6.5.6, §6.12(i) | pointers (those equations formalized in §6.4, §6.5) | |
 
-### §6.13 Zeros (`Azurite/DLMF/Chapter6/Section13.lean`, `Section13Poly.lean`) — DONE 2026-11-14 (numerics and the remainder-sign property deferred)
+### §6.13 Zeros (`Azurite/Texts/DLMF/Chapter6/Section13.lean`, `Section13Poly.lean`) — DONE 2026-11-14 (numerics and the remainder-sign property deferred)
 
 | Item | Lean | Main tools |
 |---|---|---|
@@ -3544,7 +3544,7 @@ The expansions of `Si`, `Ci` are 6.2.19, 6.2.20 (§6.2(iii)) with those of `f`, 
 | remainder of 6.13.2 after `n` terms `≤` the `(n+1)`th term, same sign (MacLeod 2002a, Nemes 2025); next three terms | PENDING: needs the source (Nemes 2025 / MacLeod 2002a) | |
 | Riekstynš (1991, pp. 176–177) | reference | |
 
-### §6.14(i) Laplace Transforms (`Azurite/DLMF/Chapter6/Section14.lean`) — COMPLETE 2026-11-14
+### §6.14(i) Laplace Transforms (`Azurite/Texts/DLMF/Chapter6/Section14.lean`) — COMPLETE 2026-11-14
 
 | Equation | Lean | Main tools |
 |---|---|---|
@@ -3552,7 +3552,7 @@ The expansions of `Si`, `Ci` are 6.2.19, 6.2.20 (§6.2(iii)) with those of `f`, 
 | 6.14.2 (`ℜa > 0`) | `dlmf_6_14_2` | `Φ = −(1/a)(e^{−at}Ci(t) + ½E₁((a − i)t) + ½E₁((a + i)t))`, `tendsto_Ci_sub_log`, `abs_CiR_siR_le_two`, `Complex.log_mul` |
 | 6.14.3 (`ℜa > 0`) | `dlmf_6_14_3` (`Complex.arctan`) | `Φ = −(1/a)(e^{−at}si(t) + (E₁((a − i)t) − E₁((a + i)t))/(2i))`, `arctan_eq_of_re_pos` (`arctan a = π/2 − (ln(a + i) − ln(a − i))/(2i)`, `Real.strictMonoOn_tan`, `log_exp`) |
 
-### §6.14(ii) Other Integrals (`Azurite/DLMF/Chapter6/Section14Other.lean`) — COMPLETE 2026-11-14
+### §6.14(ii) Other Integrals (`Azurite/Texts/DLMF/Chapter6/Section14Other.lean`) — COMPLETE 2026-11-14
 
 | Equation | Lean | Main tools |
 |---|---|---|
@@ -3563,7 +3563,7 @@ The expansions of `Si`, `Ci` are 6.2.19, 6.2.20 (§6.2(iii)) with those of `f`, 
 
 ### §6.14(iii) Compendia — references only (no equations); noted 2026-11-14
 
-### §6.15 Sums (`Azurite/DLMF/Chapter6/Section15.lean`) — COMPLETE 2026-11-14
+### §6.15 Sums (`Azurite/Texts/DLMF/Chapter6/Section15.lean`) — COMPLETE 2026-11-14
 
 Sums `∑_{n=1}^∞` as `HasSum` over `n : ℕ` with `n + 1`.
 
@@ -3575,7 +3575,7 @@ Sums `∑_{n=1}^∞` as `HasSum` over `n : ℕ` with `n + 1`.
 | 6.15.4 | `dlmf_6_15_4` | `siR_two_nat_mul_pi`, `hasSum_fR` at `c = 2π`, `binA_two` |
 | Fempl (1960), Hansen (1975), Harris (2000), Prudnikov et al. (1986b), Slavić (1974) | references | |
 
-### §6.16(i) The Gibbs Phenomenon (`Azurite/DLMF/Chapter6/Section16.lean`) — COMPLETE 2026-11-15 (one erratum)
+### §6.16(i) The Gibbs Phenomenon (`Azurite/Texts/DLMF/Chapter6/Section16.lean`) — COMPLETE 2026-11-15 (one erratum)
 
 | Item | Lean | Main tools |
 |---|---|---|
@@ -3598,7 +3598,7 @@ Sums `∑_{n=1}^∞` as `HasSum` over `n : ℕ` with `n + 1`.
 
 ### §6.17 Physical Applications — references only (no equations); noted 2026-11-15
 
-### §6.18 Methods of Computation (`Azurite/DLMF/Chapter6/Section18.lean`) — COMPLETE 2026-11-15
+### §6.18 Methods of Computation (`Azurite/Texts/DLMF/Chapter6/Section18.lean`) — COMPLETE 2026-11-15
 
 | Item | Lean | Main tools |
 |---|---|---|
@@ -3645,7 +3645,7 @@ Gaps (in rough order of usefulness):
 6. Truncation bounds for the continued fraction 6.9.1 / inverse factorial series 6.10.1 (speed only).
 7. Convergence of Miller's algorithm for 6.18.2; spherical Bessel series (needs Chapter 10).
 
-### §6.6 supplement: explicit truncation bounds (`Azurite/DLMF/Chapter6/Section6Tail.lean`) — DONE 2026-11-15
+### §6.6 supplement: explicit truncation bounds (`Azurite/Texts/DLMF/Chapter6/Section6Tail.lean`) — DONE 2026-11-15
 
 Gap 1 of the §6.18 computation list.  Not DLMF equations; tools for certified evaluation.
 
@@ -3660,7 +3660,7 @@ Gap 1 of the §6.18 computation list.  Not DLMF equations; tools for certified e
 Generic: `norm_tail_le_of_ratio` (`HasSum.norm_le_of_bounded` against a geometric series),
 `alternating_tail` (`Antitone.alternating_series_le_tendsto`, `Antitone.tendsto_le_alternating_series`).
 
-### §6.12(i) supplement: computable bounds for `χ` (`Azurite/DLMF/Chapter6/Section12Chi.lean`) — DONE 2026-11-15
+### §6.12(i) supplement: computable bounds for `χ` (`Azurite/Texts/DLMF/Chapter6/Section12Chi.lean`) — DONE 2026-11-15
 
 Gap 3 of the §6.18 computation list.
 

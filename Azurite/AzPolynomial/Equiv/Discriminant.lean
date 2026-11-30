@@ -10,7 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzPolynomial.Discriminant
 import Azurite.AzPolynomial.Equiv.NewtonMatrix
 import Azurite.AzPolynomial.Equiv.NewtonSum
-import Azurite.BasuPollackRoy.Chapter4.Section4_1.Proposition_4_9
+import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Proposition_4_9
 
 /-!
 # Correctness of `discriminantMonic`

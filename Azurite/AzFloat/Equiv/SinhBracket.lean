@@ -10,7 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzFloat.SinhBracket
 import Azurite.AzFloat.Equiv.Atan2Bracket
 import Azurite.AzFloat.Equiv.TanBracket
-import Azurite.Transcendental.Sinh
+import Azurite.Theory.Transcendental.Sinh
 
 /-!
 # Equivalence: the bracket of `sinh x`

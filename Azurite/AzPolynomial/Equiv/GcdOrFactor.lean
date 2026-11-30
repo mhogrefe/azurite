@@ -43,7 +43,7 @@ import Azurite.AzPolynomial.Equiv.Monomial
 import Azurite.AzZMod.Equiv.RingEquiv
 import Azurite.AzZMod.Equiv.Inv
 import Azurite.AzInt.Equiv.ExtendedGcd
-import Azurite.CrandallPomerance.Chapter4.Algorithm_4_3_2
+import Azurite.Texts.CrandallPomerance.Chapter4.Algorithm_4_3_2
 
 namespace Azurite.AzPolynomial
 

@@ -1,7 +1,7 @@
 # DLMF errata found during formalization
 
 Discrepancies between the NIST Digital Library of Mathematical Functions and what is provable,
-found while formalizing DLMF in `Azurite/DLMF/`. Every entry is backed by a Lean theorem; the
+found while formalizing DLMF in `Azurite/Texts/DLMF/`. Every entry is backed by a Lean theorem; the
 theorem names are given, and each proof uses only the axioms `propext`, `Classical.choice`,
 `Quot.sound`.
 

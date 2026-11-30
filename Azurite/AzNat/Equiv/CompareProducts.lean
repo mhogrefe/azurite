@@ -40,9 +40,6 @@ theorem compare_Nat_gt_iff (x y : ℕ) : Ord.compare x y = .gt ↔ y < x := by
   · subst h; simp
   · simp [compare_Nat_eq_of_gt _ _ h, h]
 
-theorem eq_zero_iff_toNat (a : AzNat) : a = 0 ↔ a.toNat = 0 :=
-  ⟨fun h => by rw [h, toNat_zero], fun h => toNat_injective (h.trans toNat_zero.symm)⟩
-
 /-- `2^(size x − 1) ≤ x` for `x > 0`. -/
 theorem two_pow_size_sub_one_le {x : ℕ} (hx : 0 < x) : 2 ^ (x.size - 1) ≤ x :=
   Nat.lt_size.mp (by have := Nat.size_pos.mpr hx; omega)

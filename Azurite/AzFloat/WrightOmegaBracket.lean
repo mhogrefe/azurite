@@ -15,7 +15,7 @@ import Azurite.AzFloat.ExpRat
 ## Brackets of the real Wright `ω` function
 
 `ω(x) = W₀(eˣ)` is the positive root of `y + ln y = x` (DLMF 4.13.1_2; `wrightOmegaReal` of
-`DLMF/Chapter4/Section13Real.lean`).  The bracket is taken from that equation, not from `eˣ`:
+`Texts/DLMF/Chapter4/Section13Real.lean`).  The bracket is taken from that equation, not from `eˣ`:
 for a large `x` the exponential is astronomically larger than `ω(x) ≈ x − ln x`.
 
 * **The candidate** (`omegaCandidate`, unverified): a seed (`Float` Newton steps, or `eˣ` and
@@ -23,7 +23,7 @@ for a large `x` the exponential is astronomically larger than `ω(x) ≈ x − l
   (`logSeedStep`) at doubling precisions, up to **half** the bits wanted.
 * **The enclosure** (`omegaEncl`): with the residual `d = n + ln n − x` of the candidate `n`
   enclosed at full precision (one logarithm), `n − ω = d c` where `c` lies between `t/(1 + t)`
-  at `t = min(n, ω)` and at `t = max(n, ω)` (`Transcendental/WrightOmega.lean`).  The crude
+  at `t = min(n, ω)` and at `t = max(n, ω)` (`Theory/Transcendental/WrightOmega.lean`).  The crude
   bounds `n − d⁺ min(1, n) ≤ ω ≤ n + d⁻ k` (`d⁺ = max(d, 0)`, `d⁻ = max(−d, 0)`, `k = min(1, 2n)`
   when `d⁻ ≤ 1/2` and `1` otherwise) enclose `c`, and `ω ∈ n − [d]·[c]` then has a width of the
   order `d²`: the verification is also the last Newton step.  The cost is about two

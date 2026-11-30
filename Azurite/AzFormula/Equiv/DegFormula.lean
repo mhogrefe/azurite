@@ -18,7 +18,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzFormula.DegFormula
 import Azurite.AzFormula.Equiv.Basic
 import Azurite.AzPolynomial.Equiv.Tru
-import Azurite.BasuPollackRoy.Chapter1.Section1_3.DegFormula
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.DegFormula
 
 namespace Azurite
 

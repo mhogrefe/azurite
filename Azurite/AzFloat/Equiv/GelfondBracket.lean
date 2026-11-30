@@ -13,7 +13,7 @@ import Azurite.AzFloat.Equiv.GammaWidth
 import Azurite.AzFloat.Equiv.Ln2Bracket
 import Azurite.AzFloat.Equiv.PiBracket
 import Azurite.AzFloat.Equiv.Constants
-import Azurite.Transcendental.GelfondSchneider
+import Azurite.Theory.Transcendental.GelfondSchneider
 
 /-!
 # The brackets of `e^π`, `2^√2` and `e^(π √163)` converge, and their Ziv certificates
@@ -25,7 +25,7 @@ import Azurite.Transcendental.GelfondSchneider
 * `gelfondApprox_cert`, `gelfondSchneiderApprox_cert`, `ramanujanApprox_cert`: the three values
   are irrational (`irrational_exp_pi`, `irrational_two_rpow_sqrt_two`,
   `irrational_exp_pi_sqrt`, by the Gelfond–Schneider theorem of
-  `Transcendental/GelfondSchneider.lean`), so some level of each Ziv loop is accepted.
+  `Theory/Transcendental/GelfondSchneider.lean`), so some level of each Ziv loop is accepted.
 -/
 
 namespace Azurite.AzFloat

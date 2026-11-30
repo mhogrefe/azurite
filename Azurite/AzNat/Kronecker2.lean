@@ -21,7 +21,7 @@ at `−B` are `E + O` and `E − O`, with `E = ∑ a₂ⱼ B^(2j)` and `O = ∑ 
 product `u` of the two values at `B` and the product `v` of the two values at `−B`,
 `kroneckerHalves u v = ((u + v) / 2, (u − v) / 2)` are the even and the odd half of the
 product polynomial at `B`, and `kroneckerCoeff2 w` reads the `k`-th coefficient from the
-half of the parity of `k`.  The arithmetic is in `Kronecker/Theory.lean`, the values in
+half of the parity of `k`.  The arithmetic is in `Theory/Kronecker.lean`, the values in
 `Equiv/Kronecker2.lean`.
 -/
 

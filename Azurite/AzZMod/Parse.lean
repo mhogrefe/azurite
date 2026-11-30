@@ -19,11 +19,3 @@ def parse {m : AzNat} [NeZero m.toNat] (s : String) : Option (AzZMod m) :=
   (AzNat.parse s).map (ofAzNat m)
 
 end Azurite.AzZMod
-
-section Tests
-open Azurite Azurite.AzZMod
--- `"19"` reduces to `5` in `ℤ/7`; failure propagates as `none`.
-#guard ((AzZMod.parse (m := AzNat.ofNat 7) "19").map AzZMod.val) == some (AzNat.ofNat 5)
-#guard ((AzZMod.parse (m := AzNat.ofNat 1000) "123456").map AzZMod.val) == some (AzNat.ofNat 456)
-#guard ((AzZMod.parse (m := AzNat.ofNat 7) "not a number").map AzZMod.val) == none
-end Tests

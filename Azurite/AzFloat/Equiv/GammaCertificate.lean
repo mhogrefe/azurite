@@ -11,7 +11,7 @@ import Azurite.AzFloat.Equiv.GammaRatBracket
 import Azurite.AzFloat.Equiv.LogBaseExact
 import Azurite.AzNat.Equiv.Compare
 import Azurite.AzFloat.Equiv.RoundToInteger
-import Azurite.Chudnovsky.GammaValues
+import Azurite.Theory.Chudnovsky.GammaValues
 import Azurite.AzFloat.Equiv.PowBracket
 import Mathlib.Data.Nat.Multiplicity
 

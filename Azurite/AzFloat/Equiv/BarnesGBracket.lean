@@ -10,7 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzFloat.BarnesGBracket
 import Azurite.AzFloat.Equiv.GlaisherKinkelin
 import Azurite.AzFloat.Equiv.BetaBracket
-import Azurite.Transcendental.BarnesG
+import Azurite.Theory.Transcendental.BarnesG
 
 /-!
 # The bracket of the Barnes `G`-function encloses
@@ -20,7 +20,7 @@ float `x` that is no zero of `G` has `neg` the sign of `G(x)` and `L` an enclosu
 `ln |G(x)|`; `barnesGCore_spec`: the same for the enclosure of `|G(x)|`.  The pieces:
 `barnesShift_spec` (`x + N > n + 1`), `barnesProd_spec` (the suffix products and the parity),
 `altSumLoop_isEncl` (the alternating loop, generically), `barnesMu_alt` (the terms envelop
-the remainder at a real argument: `Transcendental/BarnesG.lean`).
+the remainder at a real argument: `Theory/Transcendental/BarnesG.lean`).
 -/
 
 namespace Azurite.AzFloat

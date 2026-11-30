@@ -104,12 +104,6 @@ private theorem ge_iff_toNat_ge (a b : AzNat) : a ≥ b ↔ a.toNat ≥ b.toNat 
   rw [compare_eq_compare_toNat]
   exact Nat.compare_ne_gt
 
-/-- AzNat `s = 0` iff `s.toNat = 0`. -/
-private theorem eq_zero_iff_toNat_zero (s : AzNat) : s = 0 ↔ s.toNat = 0 := by
-  refine ⟨fun h => h ▸ rfl, fun h => ?_⟩
-  apply toNat_injective
-  rw [h]; rfl
-
 -- ─────────────────────────────────────────────────────────────────────────
 -- Initial guess properties
 -- ─────────────────────────────────────────────────────────────────────────
@@ -168,11 +162,11 @@ private theorem toNat_loop_eq_iter (m : AzNat) :
     rw [basecaseSqrtRem.loop]
     by_cases hs0 : s = 0
     · rw [ite_eq_left hs0]
-      rw [(eq_zero_iff_toNat_zero s).mp hs0, Nat.sqrt.iter.eq_1]
+      rw [(eq_zero_iff_toNat s).mp hs0, Nat.sqrt.iter.eq_1]
       simp
     · rw [ite_eq_right hs0]
       have hs_pos : 0 < s.toNat := by
-        have : s.toNat ≠ 0 := fun h => hs0 ((eq_zero_iff_toNat_zero s).mpr h)
+        have : s.toNat ≠ 0 := fun h => hs0 ((eq_zero_iff_toNat s).mpr h)
         omega
       have hu_toNat : ((s + m / s) >>> 1).toNat = (s.toNat + m.toNat / s.toNat) / 2 :=
         toNat_newton_step m s

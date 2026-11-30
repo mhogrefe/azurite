@@ -8,7 +8,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 import Azurite.AzFloat.LambertWBracket
-import Azurite.Transcendental.LambertW
+import Azurite.Theory.Transcendental.LambertW
 import Azurite.AzFloat.Equiv.RatPowBracket
 import Azurite.AzFloat.Equiv.Interval
 import Azurite.AzFloat.Equiv.Ln

@@ -16,7 +16,7 @@ import Azurite.AzFloat.Equiv.Add
 import Azurite.AzFloat.Equiv.Div
 import Azurite.AzFloat.Equiv.Conversion
 import Azurite.AzFloat.Equiv.ExpApprox
-import Azurite.AzNat.Equiv.Factorial
+import Azurite.AzNat.Equiv.Combinatorics.Factorial
 import Azurite.AzRat.Equiv.Conversion
 import Azurite.AzRat.Equiv.LogBase2
 import Azurite.AzNat.Equiv.Gcd.HalfBinary

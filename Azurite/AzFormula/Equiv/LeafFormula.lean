@@ -17,7 +17,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzFormula.LeafFormula
 import Azurite.AzFormula.Equiv.DegFormula
 import Azurite.AzPolynomial.Equiv.TRems
-import Azurite.BasuPollackRoy.Chapter1.Section1_3.LeafFormula
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.LeafFormula
 
 namespace Azurite
 

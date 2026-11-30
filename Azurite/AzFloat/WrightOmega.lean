@@ -16,7 +16,7 @@ import Azurite.AzFloat.Equiv.WrightOmegaBracket
 `wrightOmegaPrecRound x p mode` is `ω(x) = W₀(eˣ)`, the positive root of `y + ln y = x` (DLMF
 4.13.1_2), correctly rounded to precision `p` in `mode` with the comparison against the exact
 value; `wrightOmegaFloat x` rounds to nearest at the precision of `x` (the name `wrightOmega`
-is the complex function of `DLMF/Chapter4/Section13Omega.lean`).  The rational versions
+is the complex function of `Texts/DLMF/Chapter4/Section13Omega.lean`).  The rational versions
 `wrightOmegaRatPrecRound q p mode` and `wrightOmegaRat q p` take an `AzRat`: the same pipeline
 with the target entering through its `Floor`/`Ceiling` roundings.
 
@@ -25,7 +25,8 @@ with the target entering through its `Floor`/`Ceiling` roundings.
 * **Rounding.**  Ziv's loop (`zivLoopCertified`, no fuel) on the brackets of
   `AzFloat/WrightOmegaBracket.lean`: an unverified Newton candidate for `y + ln y = x` with half
   the bits wanted, verified and refined by one enclosure of its residual; the certificate is
-  the irrationality of `ω(x)` for a rational `x ≠ 1` (`Transcendental/WrightOmega.lean`).  The
+  the irrationality of `ω(x)` for a rational `x ≠ 1` (`Theory/Transcendental/WrightOmega.lean`).
+  The
   exponential `eˣ` is never formed, so the cost for a large `x` is that of a logarithm; for a
   very negative `x`, where `ω(x) ≈ eˣ`, it is that of the exponential.
 * **Large arguments** go through `wrightOmegaHuge?` (`x − ln x < ω(x) < x`).

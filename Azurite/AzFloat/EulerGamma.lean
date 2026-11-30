@@ -18,7 +18,7 @@ import Azurite.AzInt.SweeneyHorner
 
   `γ = ∑_{k≥0} (−1)^k n^(k+1) / ((k+1) (k+1)!) − ln n − E₁(n)`,  `0 ≤ E₁(n) ≤ e^(−n)/n`
 
-(`eulerMascheroni_eq_sweeney`, `Azurite/Transcendental/EulerGamma.lean`, from Mathlib's
+(`eulerMascheroni_eq_sweeney`, `Azurite/Theory/Transcendental/EulerGamma.lean`, from Mathlib's
 `γ = −∫₀^∞ ln t e^(−t) dt`).  At working precision `w` the argument is `n = eulerGammaArg w`,
 barely above `eulerGammaN w ≥ 0.7 (w + 5)`, so that `E₁(n) ≤ 2^(−w−5)`, and
 `N = eulerGammaTermsOf n = 37 q − 1` terms with `q = ⌈n/10⌉`, so that the tail of the series

@@ -45,7 +45,7 @@ After each step: timings on semiprimes of growing size, to place the hand-over p
 ## 2026-11-26 — perfect powers
 
 `AzNat/PerfectPower.lean`, `AzNat/Equiv/PerfectPower.lean`, theory
-`Bernstein/PerfectPower.lean`: `isPerfectPower`, `expressAsPower` (2-adic variant, Bernstein
+`Theory/PerfectPower.lean`: `isPerfectPower`, `expressAsPower` (2-adic variant, Bernstein
 §21–§22).  Proven: `isPerfectPower_eq_true_iff`, `expressAsPower_eq_some`,
 `expressAsPower_eq_none_iff`.  The Newton iterations are hints; the candidate root is tested
 and `odd_root_unique` makes it the only possible one.  Untimed (`benchmark perfect_power`).
@@ -82,7 +82,7 @@ perfect powers: `isPerfectPower`, `expressAsPower`, `perfectPowerStep`, `primeRo
 
 ## 2026-11-26 — step 2, Pollard's rho method with Brent's cycle finding
 
-`AzNat/PollardRho.lean` (a search: nothing proven, nothing needed).
+`AzNat/Factor/PollardRho.lean` (a search: nothing proven, nothing needed).
 
 * `rhoBrent n c x₀ batch budget`: Brent's algorithm `P₂″` (BIT 20 (1980), §7) for
   `f(y) = y² + c`: `x = y_r` for `r = 1, 2, 4, …`, the differences `x − y_k` for
@@ -156,13 +156,13 @@ Reading:
 Written while the machine was busy: **not timed yet** (`benchmark factor`,
 `benchmark perfect_power` to be repeated).
 
-* **`AzNat/IsPrimeWord.lean`** — `isPrimeWord n : Option Bool`, `trialOddWord`: trial
+* **`AzNat/Prime/IsPrimeWord.lean`** — `isPrimeWord n : Option Bool`, `trialOddWord`: trial
   division of `n < 2^32` by `2` and the odd numbers up to `√n` in `UInt64` arithmetic.
   Proven (`Equiv/IsPrimeWord.lean`): `isPrimeWord_eq_some`
   (`= some b → (b = true ↔ Nat.Prime n.toNat)`).  `AzNat.isPrime` uses it up to 32 bits
   (`isPrimeNaive` only if it returned `none`, which it does not below `2^32`);
   `isPrime_eq_true_iff` unchanged in statement.
-* **`AzNat/FactorWord.lean`** (namespace `AzNat.Word`, nothing proven) — `mulHi`, `mulMont`
+* **`AzNat/Factor/FactorWord.lean`** (namespace `AzNat.Word`, nothing proven) — `mulHi`, `mulMont`
   (Montgomery product modulo an odd `n < 2^63`, `R = 2^64`), `addMod`, `montOne`, `montR2`,
   `powMont`, `millerRabinRound`, `isProbablePrime` (twelve bases), `absDiff`, `rhoBrent`
   (Brent's `P₂″`, 64 differences per gcd), `sqrtWord`, `smallPrimes` (up to 1024),
@@ -227,7 +227,7 @@ the inverse hint 0.35.  No wrong candidate anywhere (the `rootInt` fallback is n
 
 ## 2026-11-27 — rho in two machine words
 
-`AzNat/RhoTwoWord.lean` (namespace `AzNat.TwoWord`, nothing proven): for an odd `n` of 65
+`AzNat/Factor/RhoTwoWord.lean` (namespace `AzNat.TwoWord`, nothing proven): for an odd `n` of 65
 to 126 bits, residues in two `UInt64` words, Montgomery product with `R = 2^128`
 (`mulMont`: the four-word product, two clearing rounds, `reduce`), `addMod`, `absDiff`,
 `next`, and the loops as recursions on words (`advance`, `batch`) so that a term allocates
@@ -263,7 +263,7 @@ New functions: `TwoWord.reduce`, `mulMont`, `addMod`, `absDiff`, `next`, `advanc
 
 ## 2026-11-27 — primality of one-word primes by the factorization of `n − 1`
 
-`AzNat/IsPrimeLucas.lean`, `AzNat/Equiv/IsPrimeLucas.lean`.  **Not timed yet.**
+`AzNat/Prime/IsPrimeLucas.lean`, `AzNat/Equiv/Prime/IsPrimeLucas.lean`.  **Not timed yet.**
 
 * `lucasHint n` (machine words, not verified): `2 ::` the factors of `(n − 1)/2` from
   `Word.factorWord`, and the first of twenty small primes `a` with `a^((n−1)/q) ≠ 1` for
@@ -297,7 +297,7 @@ certificates).  `30!` is back at 0.017: the 0.12 of the earlier runs was the fir
 
 ## 2026-11-27 — step 4, the `p − 1` and `p + 1` methods
 
-`AzNat/PPlusMinusOne.lean` (namespace `AzNat.PM1`; searches, nothing proven).  **Not timed.**
+`AzNat/Factor/PPlusMinusOne.lean` (namespace `AzNat.PM1`; searches, nothing proven).  **Not timed.**
 
 * `pMinusOne n a B₁ B₂` (Pollard 1974): `a^M`, `M = ∏_{q ≤ B₁} q^⌊log_q B₁⌋`, one prime
   power at a time (`powSmall`, `primePower`), `gcd(a^M − 1, n)`.
@@ -369,7 +369,7 @@ the usual cheap first step), and the number of starting values of `p + 1`.
 
 ## 2026-11-27 — step 5, the elliptic curve method
 
-`AzNat/ECM.lean` (namespace `AzNat.ECM`; a search, nothing proven).  **Not timed.**
+`AzNat/Factor/ECM.lean` (namespace `AzNat.ECM`; a search, nothing proven).  **Not timed.**
 
 * Montgomery curves in `(X : Z)` coordinates (`Pt`), `dbl`, `add` (with the difference),
   `ladder` (`(k P, (k + 1) P)`); Suyama's parametrization (`suyama`: `u = σ² − 5`,
@@ -439,7 +439,7 @@ allocate per operation (also for rho above 126 bits, `p ± 1`, ECPP); (3) the le
 
 ## 2026-11-27 — ECM in two machine words
 
-`AzNat/EcmTwoWord.lean` (namespace `AzNat.TwoWord`; nothing proven).
+`AzNat/Factor/EcmTwoWord.lean` (namespace `AzNat.TwoWord`; nothing proven).
 
 * The method of `ECM.lean` for an `n` of 64 to 126 bits on `TwoWord.mulMont`: `Curve`
   (`n`, `−n⁻¹`, `a₂₄` in words), `subMod`, `dbl`, `add` (inline, on words), `Pt`,
@@ -502,7 +502,7 @@ After both changes (`benchmark factor 20`, ms; `AzNat` ECM with the old order �
 
 ## 2026-11-28 — ECM in four machine words
 
-`AzNat/EcmFourWord.lean` (namespace `AzNat.FourWord`; nothing proven).  **Not timed.**
+`AzNat/Factor/EcmFourWord.lean` (namespace `AzNat.FourWord`; nothing proven).  **Not timed.**
 
 * Why not a faster product on `AzNat` itself: an `AzNat` is an array of `UInt64`, and every
   limb written to such an array is a heap object; a Montgomery product of six limbs writes
@@ -553,7 +553,7 @@ With that ratio: 20 + 20 digits 1.50 s, 0.067 s, 0.23 s; 20 + 40 digits 0.25 s.
 
 ## 2026-11-28 — step 6, the quadratic sieve (first version)
 
-`AzNat/QuadraticSieve.lean` (namespace `AzNat.QS`; a search, nothing proven).  Not yet
+`AzNat/Factor/QuadraticSieve.lean` (namespace `AzNat.QS`; a search, nothing proven).  Not yet
 called by `findDivisor`.
 
 Design (Silverman 1987, read in full; Pomerance's survey and Montgomery's block Lanczos not
@@ -712,7 +712,7 @@ words above 126 bits; ECM above 252 bits.
 
 ## 2026-11-28 — self-initializing polynomials, no limit at 80 digits
 
-`AzNat/QuadraticSieve.lean`: the polynomials are now those of the self-initializing
+`AzNat/Factor/QuadraticSieve.lean`: the polynomials are now those of the self-initializing
 quadratic sieve.  `A = q₁ ⋯ q_s` with primes of the factor base, `B_l = γ_l A/q_l`,
 `b = ± B₁ ± ⋯ ± B_s` (`2^(s−1)` polynomials per `A`), `Q(x) = A x² + 2bx − C'`,
 `H = A x + b`, `H² ≡ A Q(x)`: the primes of `A` get one more in their exponents.  The
@@ -819,7 +819,7 @@ No new measurements; from the figures above.
 
 ## 2026-11-28 — ECM in six machine words
 
-`AzNat/EcmSixWord.lean` (namespace `AzNat.SixWord`; nothing proven): the method of
+`AzNat/Factor/EcmSixWord.lean` (namespace `AzNat.SixWord`; nothing proven): the method of
 `ECM.lean` for an odd `n` of 253 to 380 bits (77 to 114 digits), as `EcmFourWord.lean` does
 it for up to four words.  `W6` (a record of six `UInt64`), `ofAzNat`, `toAzNat`, `ge`,
 `subWords`, `addWords`, `addMod`, `subMod`, `round`, `mulMont` (`R = 2^384`, the `R` of
@@ -1004,7 +1004,7 @@ digits and cubic, so it comes back above 85 digits.
 
 ## 2026-11-29 — Lucas certificates for 64 to 80 bits
 
-`AzNat/IsPrimeLucas.lean`, `AzNat/Equiv/IsPrimeLucas.lean`, `AzNat/IsPrime.lean`.
+`AzNat/Prime/IsPrimeLucas.lean`, `AzNat/Equiv/Prime/IsPrimeLucas.lean`, `AzNat/Prime/IsPrime.lean`.
 Timed below.
 
 * `lucasFactors m` (not verified): the prime factors of `m = n − 1` with multiplicity:
@@ -1074,7 +1074,7 @@ per cent less).  `10^40 + 1`: 10.6 → 8.2 ms.
 
 ## 2026-11-29 — the sieve with several `A` at a time (tasks)
 
-`AzNat/QuadraticSieve.lean`.  Timed below; `parDigits = 36`, `parBatch = 12`.
+`AzNat/Factor/QuadraticSieve.lean`.  Timed below; `parDigits = 36`, `parBatch = 12`.
 
 * `Found` (relations, partial relations with their large prime, counters), `polyFound`
   (one polynomial's candidates into a `Found`), `absorb` (join a `Found` to the `State`:
@@ -1130,7 +1130,7 @@ new sieve times.
 
 ## 2026-11-29 — the steps before the sieve in tasks
 
-`AzNat/ECM.lean`, `AzNat/EcmSixWord.lean`, `AzNat/Factor.lean`.  Timed below.
+`AzNat/Factor/ECM.lean`, `AzNat/Factor/EcmSixWord.lean`, `AzNat/Factor.lean`.  Timed below.
 
 * `ECM.findSomePar batch count f`: `(List.range count).findSome? f` with `f` evaluated at
   `batch` indices at a time in tasks; the first `some` in index order, so the value is the
@@ -1177,7 +1177,7 @@ that was slow).  Same code path; probably where the threads are scheduled.
 
 ## 2026-11-29 — two large primes
 
-`AzNat/QuadraticSieve.lean`.  **Timed (below): no gain up to 76 digits; off by default**
+`AzNat/Factor/QuadraticSieve.lean`.  **Timed (below): no gain up to 76 digits; off by default**
 (`Params.lp2Bits = 0`).
 
 * `Params.lp2Bits`: a cofactor up to `lpBound · 2^lp2Bits` (at most `lpBound²`) is accepted
@@ -1377,15 +1377,15 @@ the code.
 
 ## 2026-11-30 — Euler's totient function
 
-`AzNat/Totient.lean`: `totient n`, the product of `p^(e−1) (p − 1)` over `factor n`, and `0`
-for `n = 0`.  `AzNat/Equiv/Totient.lean`: **`toNat_totient`**,
+`AzNat/Factor/Totient.lean`: `totient n`, the product of `p^(e−1) (p − 1)` over `factor n`, and `0`
+for `n = 0`.  `AzNat/Equiv/Factor/Totient.lean`: **`toNat_totient`**,
 `(totient n).toNat = Nat.totient n.toNat`, from `factor_sorted`, `factor_expand`,
 `factor_exponent` and Mathlib's `Nat.totient_eq_prod_factorization`.  The cost is that of
 `factor`; not timed apart.
 
 ## 2026-11-30 — the inverse of the totient function
 
-`AzNat/InverseTotient.lean`, after Contini, Croot and Shparlinski, *Complexity of inverting
+`AzNat/Factor/InverseTotient.lean`, after Contini, Croot and Shparlinski, *Complexity of inverting
 the Euler function* (2004), Theorem 1 (`~/azurite-sources`).  A solution of `φ(m) = n` is
 `m = ∏ ℓⱼ^(γⱼ+1)` with `n = ∏ ℓⱼ^γⱼ (ℓⱼ − 1)`, so every `ℓⱼ − 1` divides `n`.
 
@@ -1401,7 +1401,7 @@ dropped, and the largest primes come first.  Counted for `n = 12!` (792 divisors
 primes, 52844 solutions): 140 million divisibility tests without the filter, 10 million with
 it and the primes increasing, 1.2 million with the primes decreasing (22 a solution).
 
-**Proven** (`AzNat/Equiv/InverseTotient.lean`): `mem_inverseTotient`
+**Proven** (`AzNat/Equiv/Factor/InverseTotient.lean`): `mem_inverseTotient`
 (`m ∈ inverseTotient n ↔ totient m = n`), `mem_inverseTotient_iff` (the same with
 `Nat.totient`), `inverseTotient_sorted` (strictly increasing).  Theory on natural numbers
 (`InverseTotient.Sol`, `sol_cons`, `sol_filter`), a model of the search on natural numbers

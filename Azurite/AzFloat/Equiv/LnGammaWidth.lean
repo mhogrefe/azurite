@@ -8,7 +8,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 import Azurite.AzFloat.Equiv.EnclWidth
-import Azurite.Transcendental.StirlingTermBound
+import Azurite.Theory.Transcendental.StirlingTermBound
 
 /-!
 # The width of the bracket of `ln Γ`

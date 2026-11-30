@@ -13,9 +13,9 @@ import Azurite.AzFloat.LambertW
 ## The tree function `T`
 
 `T(x) = −W(−x)` (DLMF §4.13: a solution of `T e^(−T) = x`), with the two real branches named
-after those of `W` (`treeTk` in `DLMF/Chapter4/Section13Branch.lean`):
+after those of `W` (`treeTk` in `Texts/DLMF/Chapter4/Section13Branch.lean`):
 
-* `T₀(x) = −W₀(−x)` for `x ≤ e⁻¹` (`treeT` in `DLMF/Chapter4/Section13Real.lean`): increasing,
+* `T₀(x) = −W₀(−x)` for `x ≤ e⁻¹` (`treeT` in `Texts/DLMF/Chapter4/Section13Real.lean`): increasing,
   `T₀(x) ≤ 1`, `T₀(0) = 0`, `T₀(x) → −∞` as `x → −∞`;
 * `T₋₁(x) = −W₋₁(−x)` for `0 < x ≤ e⁻¹`: decreasing, `T₋₁(x) ≥ 1`, `T₋₁(x) → +∞` as
   `x → 0⁺`.

@@ -9,14 +9,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 import Azurite.AzPolynomial.Truncate
 import Azurite.AzPolynomial.Equiv.Basic
-import Azurite.BasuPollackRoy.Chapter1.Section1_3.Truncate
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Truncate
 
 /-!
 # Equivalence: `AzPolynomial.truncate` ↔ BPR's `truncate`
 
 Shows that Azurite's computable `truncate` on `AzPolynomial R` agrees
 with BPR's Notation 1.16 `Tru_i(·)` — as formalized in
-`Azurite/BasuPollackRoy/Chapter1/Section1_3.lean` — under the
+`Azurite/Texts/BasuPollackRoy/Chapter1/Section1_3.lean` — under the
 `toPoly` bridge to Mathlib's `Polynomial R`.
 -/
 

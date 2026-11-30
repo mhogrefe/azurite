@@ -60,7 +60,7 @@ lean_exe «oracle» where
   root := `Azurite.Oracle.Main
 
 /-- `lake exe ecpp_cert <pari|flint> <file>`: elliptic curve primality certificates for the
-numbers in `<file>`, in the formats for exchange (`Azurite/ECPP/CertTool.lean`). -/
+numbers in `<file>`, in the formats for exchange (`Azurite/Primality/ECPP/CertTool.lean`). -/
 lean_exe «ecpp_cert» where
   root := `EcppCert
 

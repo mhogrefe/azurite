@@ -8,12 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 import Azurite.Oracle.Parse
-import Azurite.ECPP.Export
+import Azurite.Primality.ECPP.Export
 
 /-!
 # Oracle modes for elliptic curve primality certificates
 
-Certificates are read in the one-line format of `Azurite/ECPP/Export.lean`
+Certificates are read in the one-line format of `Azurite/Primality/ECPP/Export.lean`
 (`[[N, t, s, a, [x, y]], …]`).
 
 * `az_ecpp_cert_check`: lines `ecpp_verify(<n>, <certificate>) = true` or `= false`.  A

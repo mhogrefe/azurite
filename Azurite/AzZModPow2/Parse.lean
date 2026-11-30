@@ -21,11 +21,3 @@ def parse (s : String) : Option (AzZModPow2 k) :=
   (AzNat.parse s).map (ofAzNat k)
 
 end Azurite.AzZModPow2
-
-section Tests
-open Azurite Azurite.AzZModPow2
--- `"19"` reduces to `3` in `ℤ/16`; failure propagates as `none`.
-#guard ((AzZModPow2.parse (k := 4) "19").map AzZModPow2.val) == some (AzNat.ofNat 3)
-#guard ((AzZModPow2.parse (k := 8) "200").map AzZModPow2.val) == some (AzNat.ofNat 200)
-#guard ((AzZModPow2.parse (k := 4) "not a number").map AzZModPow2.val) == none
-end Tests

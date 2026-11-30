@@ -7,8 +7,8 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.APRCL.Select
-import Azurite.CohenLenstra.Impl_7
+import Azurite.Primality.APRCL.Select
+import Azurite.Texts.CohenLenstra.Impl_7
 import Azurite.Benchmark.Common
 
 open Azurite Azurite.APRCL Azurite.Benchmark

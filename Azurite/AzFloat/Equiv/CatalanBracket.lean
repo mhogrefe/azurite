@@ -12,7 +12,7 @@ import Azurite.AzFloat.Equiv.Constants
 import Azurite.AzFloat.Equiv.PiBracket
 import Azurite.AzFloat.Equiv.Sum
 import Azurite.AzNat.Equiv.HypSplit
-import Azurite.Transcendental.CatalanIrrational
+import Azurite.Theory.Transcendental.CatalanIrrational
 
 /-!
 # Equivalence: the bracket of Catalan's constant

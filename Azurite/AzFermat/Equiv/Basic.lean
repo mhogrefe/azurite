@@ -8,7 +8,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 import Azurite.AzFermat.Basic
-import Azurite.BrentZimmermann.Chapter2.FFTMulMod
+import Azurite.Texts.BrentZimmermann.Chapter2.FFTMulMod
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.LinearCombination
 

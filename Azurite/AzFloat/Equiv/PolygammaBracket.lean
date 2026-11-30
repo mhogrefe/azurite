@@ -10,9 +10,9 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzFloat.PolygammaBracket
 import Azurite.AzFloat.Equiv.DigammaBracket
 import Azurite.AzFloat.Equiv.Beta
-import Azurite.AzNat.Equiv.RisingFallingFactorial
-import Azurite.AzNat.Equiv.Factorial
-import Azurite.Transcendental.PolygammaStirling
+import Azurite.AzNat.Equiv.Combinatorics.RisingFallingFactorial
+import Azurite.AzNat.Equiv.Combinatorics.Factorial
+import Azurite.Theory.Transcendental.PolygammaStirling
 
 /-!
 # Equivalence: the bracket of the polygamma functions

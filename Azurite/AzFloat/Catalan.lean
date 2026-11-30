@@ -16,7 +16,7 @@ import Azurite.AzFloat.Equiv.CatalanBracket
 from the bracket of `CatalanBracket.lean` (two rational series summed exactly by binary
 splitting, `π` and `√3`), rounded by the certified Ziv loop: `G` is irrational
 (`irrational_catalanConstant`, the 2026 theorem of an OpenAI model, vendored in
-`Azurite/CatalanIrrational/`) and the bracket width is at most `2^(−w)`
+`Azurite/Theory/CatalanIrrational/`) and the bracket width is at most `2^(−w)`
 (`catalanBracket_spec`), so `zivLoopCertified` needs no fuel and `catalanConstantPrecRound` is
 total and proven correctly rounded (`Equiv/Catalan.lean`).
 -/

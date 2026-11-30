@@ -10,7 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzFloat.SinWithPeriodBracket
 import Azurite.AzFloat.Equiv.CosWithPeriodBracket
 import Azurite.AzFloat.Equiv.SinRatBracket
-import Azurite.Transcendental.NivenSin
+import Azurite.Theory.Transcendental.NivenSin
 
 /-!
 # Equivalence: the brackets of `sin (2π x / u)`

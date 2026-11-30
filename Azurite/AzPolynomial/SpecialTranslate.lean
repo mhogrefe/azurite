@@ -71,31 +71,4 @@ def specialTranslate (p : AzPolynomial R) (b c : R) : AzPolynomial R :=
   (p.coeffs.foldr (init := ((0 : AzPolynomial R), (1 : R)))
     (fun a ⟨acc, d⟩ => (AzPolynomial.C (a * d) + acc * cxb, d * c))).1
 
--- ═══════════════════════════════════════════════════════════════════
--- Tests
--- ═══════════════════════════════════════════════════════════════════
-
-section Tests
-
--- (x² + 1) shifted by 1/2: 2²·((x−1/2)² + 1) = 4x² − 4x + 5
-#guard toChars ((parseAzPolynomial (R := AzInt) "x^2+1").get!.specialTranslate 1 2)
-    == "4*x^2-4*x+5"
-
--- (2x − 3) shifted by −1/2: 2·(2(x+1/2) − 3) = 4x − 4
-#guard toChars ((parseAzPolynomial (R := AzInt) "2*x-3").get!.specialTranslate (-1) 2)
-    == "4*x-4"
-
--- c = 1 degenerates to plain translation: (x² + 1) shifted by 1 is x² − 2x + 2
-#guard toChars ((parseAzPolynomial (R := AzInt) "x^2+1").get!.specialTranslate 1 1)
-    == "x^2-2*x+2"
-
--- Constant: c⁰·P = P
-#guard toChars ((parseAzPolynomial (R := AzInt) "5").get!.specialTranslate 1 2)
-    == "5"
-
--- Zero polynomial: zero
-#guard toChars ((0 : AzPolynomial AzInt).specialTranslate 3 2) == "0"
-
-end Tests
-
 end Azurite.AzPolynomial

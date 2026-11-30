@@ -16,8 +16,8 @@ import Azurite.AzFloat.Equiv.AddSubRat
 import Azurite.AzRat.Equiv.Order
 import Azurite.AzRat.Equiv.Conversion
 import Azurite.AzRat.Equiv.Mul
-import Azurite.BrentZimmermann.Chapter4.AGMLogBound
-import Azurite.Transcendental.Exp
+import Azurite.Texts.BrentZimmermann.Chapter4.AGMLogBound
+import Azurite.Theory.Transcendental.Exp
 
 /-!
 # Equivalence: the bracket of `ln x`

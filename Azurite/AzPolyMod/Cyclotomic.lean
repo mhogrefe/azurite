@@ -36,7 +36,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 import Azurite.AzPolyMod.GaussTower
 import Azurite.AzPolynomial.Eval
-import Azurite.CohenLenstra.Impl_6_1
+import Azurite.Texts.CohenLenstra.Impl_6_1
 
 namespace Azurite
 

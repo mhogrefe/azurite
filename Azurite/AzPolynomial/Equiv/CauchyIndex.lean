@@ -8,9 +8,9 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 import Azurite.AzPolynomial.Equiv.CauchyIndexBridges
-import Azurite.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_58
-import Azurite.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_61
-import Azurite.BasuPollackRoy.Chapter2.Section2_3.FiberFormula
+import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_58
+import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_61
+import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.FiberFormula
 
 /-!
 # Equivalence: AzPolynomial Cauchy index ↔ BPR Cauchy index

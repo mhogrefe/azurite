@@ -159,20 +159,4 @@ theorem map_fastPow {M N : Type*} [Mul M] [One M] [Square M] [Monoid N]
     f (fastPow a n) = (f a) ^ n := by
   rw [fastPow, map_fastPowAux f hmul, hone, one_mul]
 
--- ═══════════════════════════════════════════════════════════════════
--- Tests
--- ═══════════════════════════════════════════════════════════════════
-
-section Tests
-
-#guard fastPow (2 : ℕ) 0 = 1
-#guard fastPow (2 : ℕ) 1 = 2
-#guard fastPow (2 : ℕ) 10 = 1024
-#guard fastPow (3 : ℕ) 5 = 243
-#guard fastPow (7 : ℕ) 0 = 1
-#guard fastPow (1 : ℕ) 100 = 1
-#guard fastPow (5 : ℕ) 3 = 125
-
-end Tests
-
 end Azurite

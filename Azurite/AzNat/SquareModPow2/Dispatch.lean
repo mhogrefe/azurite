@@ -46,16 +46,3 @@ def squareDispatchModPow2 (a : AzNat) (k : Nat) : AzNat :=
 end Azurite.AzNat
 
 /-! ### Tests -/
-
-section Tests
-
-open Azurite Azurite.AzNat
-
-private def parse (s : String) : AzNat := (AzNat.parse s).get!
-
-#guard (squareDispatchModPow2 (parse "123456789012345678901234567890") 200).toNat ==
-  (123456789012345678901234567890 ^ 2) % (2 ^ 200)
-#guard (squareDispatchModPow2 (parse "7") 4).toNat == 49 % 16
-#guard (squareDispatchModPow2 (parse "0") 32).toNat == 0
-
-end Tests

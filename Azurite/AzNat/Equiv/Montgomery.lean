@@ -8,7 +8,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 import Azurite.AzNat.Montgomery
-import Azurite.Montgomery.Theory
+import Azurite.Theory.Montgomery
 import Azurite.AzNat.Equiv.Add
 import Azurite.AzNat.Equiv.Compare
 import Azurite.AzNat.Equiv.Sub

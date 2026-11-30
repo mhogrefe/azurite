@@ -16,7 +16,7 @@ import Azurite.AzFloat.Equiv.GelfondBracket
 `gelfondBracket w = expOfBracket (piBracket w) w` (`AzFloat/GelfondBracket.lean`;
 `AzFloat/ExpApprox`: the exponential of a bracket).  `e^π = (−1)^(−i)` is irrational —
 Gelfond's theorem (1929), here `Azurite.irrational_exp_pi`
-(`Transcendental/GelfondSchneider.lean`) — and the brackets converge, so the Ziv loop has a
+(`Theory/Transcendental/GelfondSchneider.lean`) — and the brackets converge, so the Ziv loop has a
 termination certificate (`gelfondApprox_cert`, `Equiv/GelfondBracket.lean`): no fuel is
 involved in the result, and the specification `gelfondPrecRound_eq_liftVal₀`
 (`Equiv/Gelfond.lean`) is "correctly rounded".

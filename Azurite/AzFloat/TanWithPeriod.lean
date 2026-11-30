@@ -20,7 +20,8 @@ of `x`.
 The argument is reduced exactly: `|x|/u = m 2^E / u` has the fractional part
 `r = periodFrac m E u ∈ [0, 1)` as a reduced rational, and
 `tan (2π x / u) = ± tan (2πr)` with the sign of `x`.  By Niven's theorem for the tangent
-(`Transcendental/NivenTan.lean`) the value is rational exactly when the reduced denominator of
+(`Theory/Transcendental/NivenTan.lean`) the value is rational exactly when the reduced denominator
+of
 `r` is `1, 2` (the value `0`) or `8` (`±1`) — returned exactly — the denominator `4` is a
 **pole**, and every other value is irrational, which certifies the Ziv loop on `tanPeriodApprox`
 (`AzFloat/TanWithPeriodBracket.lean`).  `tanPeriodCore` is this case distinction after the

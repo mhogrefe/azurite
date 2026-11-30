@@ -1,7 +1,7 @@
 # APR-CL implementation plan
 
 Target: a computable, proven primality test following the 1987 Cohen–A. K. Lenstra
-algorithm (1.3), built on the formalized 1984 theory in `Azurite/CohenLenstra/`.
+algorithm (1.3), built on the formalized 1984 theory in `Azurite/Texts/CohenLenstra/`.
 
 ```lean
 def aprclTest (n : AzNat) : Option Bool          -- some true / some false / none (gave up)
@@ -81,7 +81,7 @@ Binary algorithm (factor out 2s, `(2/n)` by `n mod 8`, reciprocity flip by
 Test (4.3) and (4.10).
 
 ### A4. Tables (1.1)
-File: `Azurite/CohenLenstra/Tables.lean` + `Equiv`.
+File: `Azurite/Texts/CohenLenstra/Tables.lean` + `Equiv`.
 1. `e t` is already computable (`Azurite.CL.e`); `qPrimes t` = primes `q` with
    `q−1 ∣ t` (guarded in Impl_7 against the paper's list).
 2. Per `q`: least primitive root `g`; index table `f` with `1 − g^x = g^(f x)` by a
@@ -209,7 +209,7 @@ C2 to get a shippable two-sided test early while B proceeds.
 
 * **2026-09-22** — A1 (`AzPolyMod/Cyclotomic`, `Equiv/Cyclotomic`), A2 (`AzZMod/Quad`,
   `Equiv/Quad`), A3 (`AzNat/JacobiSym`, `Equiv/JacobiSym`), A4
-  (`CohenLenstra/Tables`) done, all axiom-clean and blueprinted.  The (4.3)/(4.4)/(4.10)
+  (`Texts/CohenLenstra/Tables`) done, all axiom-clean and blueprinted.  The (4.3)/(4.4)/(4.10)
   verdict lemmas now take `u a : ZMod n` with a nonsquare-discriminant hypothesis
   (`not_isSquare_disc` recovers the Jacobi-symbol form).  A5 (AzNat ports of the
   §2/§5 helpers) pending.
@@ -231,12 +231,12 @@ C2 to get a shippable two-sided test early while B proceeds.
   `A_r = (ℤ/r)[T]/(T² − uT − a)`: inert ⟹ `x^{r+1} = N(x)` (have it), split with distinct
   roots ⟹ `x^{r−1} = 1` via the two evaluation maps, ramified ⟹ `x^{2r} = 1` via
   `ε² = 0` and `add_pow_char`; the splitting type is the coherent `ε(r)`.
-* **2026-09-22 (B1 base level done)** — `CohenLenstra/Impl_5_3.lean`: `normOne_pow_cases`
+* **2026-09-22 (B1 base level done)** — `Texts/CohenLenstra/Impl_5_3.lean`: `normOne_pow_cases`
   (inert/split/ramified structure of `A_r`), `test_4_3_confinement` (odd `p`: `r ≡ n^{ε(r)}
   mod p^v`, `ε(r)` = inertness of `Δ` mod `r`), `c1_two_adic`/`c2_two_adic` (the 2-adic
   parity is the same `ε(r)`).  Next in B: the parity-forcing lemma for lifted exponents,
   (10.7) lifting to all levels, then B2 (generalized Theorem (6.3)).
-* **2026-09-22 (B2 done)** — `CohenLenstra/Theorem_6_3_LL.lean`: `theorem_6_3_LL`, the
+* **2026-09-22 (B2 done)** — `Texts/CohenLenstra/Theorem_6_3_LL.lean`: `theorem_6_3_LL`, the
   generalized (6.3) for `s = s₁·s₂` with the LL base congruence + parity at `s₁`-primes and
   characters at `s₂`-primes.  Remaining in B: B3 (feed the per-(p,q) Jacobi checks and the
   (6.4) sources — flags, LL via (10.7) lifting, (i3)/(j)(k) — into `theorem_6_3_LL`'s
@@ -246,7 +246,7 @@ C2 to get a shippable two-sided test early while B proceeds.
   with one exponent per (r,p)).  What remains of B is glue that belongs with the certificate
   in Phase C: per (p,q), `theorem_8_5`/(9.10)/(9.19) → `theorem_7_8` → `chi_eq_chi_pow`, the
   (6.4) sources by case, and the completeness halves.
-* **2026-09-22 (C1/C2 milestone: Lucas–Lehmer stage shipped)** — `Azurite/APRCL/LucasLehmer.lean`
+* **2026-09-22 (C1/C2 milestone: Lucas–Lehmer stage shipped)** — `Azurite/Primality/APRCL/LucasLehmer.lean`
   (`Outcome`, `LLCert`, `test42`/`test43`/`ringParams`/`structOK`/`llStage`/`llCheck`, generator
   `llGenerate`, `llTest : AzNat → Option Bool`) + `Equiv/LucasLehmer.lean` (`llCheck_true`,
   `llCheck_false`, both 3-axiom).  Primality = `theorem_6_3_LL` at `s₁ = F, s₂ = 1, t' = 2` +
@@ -257,7 +257,7 @@ C2 to get a shippable two-sided test early while B proceeds.
   Also fixed the vacuous `step5_prime`/`step5_prime_sqrt` sweep hypothesis (`j ≤ i` → `j < i`).
   Next: the Jacobi-sum stage certificate (per `(p, q)` chain → `chi_eq_chi_pow` → `theorem_6_3_LL`
   with `s₂ ≠ 1`), then `aprclTest` composing both stages, then A5 ports and Phase D.
-* **2026-09-22 (C3: full APR-CL test shipped)** — `Azurite/APRCL/JacobiStage.lean` (per-`(p,q)`
+* **2026-09-22 (C3: full APR-CL test shipped)** — `Azurite/Primality/APRCL/JacobiStage.lean` (per-`(p,q)`
   tests `jOdd`/`j2k1`/`j2k2`/`j2k3`/`jTest` in `CycT`, tables read as `J(χ^{x⁻¹}, χ^{x⁻¹})`
   directly instead of `σ_x⁻¹`), `Equiv/JacobiStage.lean` (each `some h` = `n ∣ W − ζ^h` in
   `ℤ[ζ_{p^k}]`), `Equiv/JacobiChain.lean` (common ring `ℤ[ζ_{q p^k}]`, `χ_R`, `ψ`, CRT-twisted
@@ -271,7 +271,7 @@ C2 to get a shippable two-sided test early while B proceeds.
   halves (checker returns `none` where the paper says "composite" without proof here).
   Guards: 10^6+3, 10^18+3, 10^18+9 certified through the Jacobi stage.  Next: A5 ports and (5.5)
   selection as generator, then Phase D (dedicated Φ-reduction, Montgomery, benchmarks — ask first).
-* **2026-09-22 (A5: (5.5) selection ported)** — `Azurite/APRCL/Select.lean`: `qExp`, `s2OfListAz`,
+* **2026-09-22 (A5: (5.5) selection ported)** — `Azurite/Primality/APRCL/Select.lean`: `qExp`, `s2OfListAz`,
   `bigEnoughAz`, `s2barInitAz`, `pruneStepAz`/`pruneAz`, `procedureAz`, `selectionAz`,
   `certOfSelection`, `generateSel`, `aprclTestSel` (+ `aprclTestSel_true/false`).  Only the guard
   touches `n`.  `t` tried from `[2, 12, 60, 120, 720, 5040, 55440, 720720]`; 2^127−1 certified.
@@ -322,7 +322,7 @@ C2 to get a shippable two-sided test early while B proceeds.
   — estimated ≤ 8% for the 247-digit example (only `p = 7` and small `2^k` are flagged), needs the
   tower ring `ℤ[ζ_{p^k}][ζ_q]` as a domain (generalize `CycPQDomain` to `p^k`) and
   `Λ = AdjoinRoot.lift` twice into `CycModN q n`; AzNat multiplication (user-deferred).
-* **2026-09-23 (Completeness of the Jacobi tests)** — `Azurite/APRCL/Equiv/Complete.lean`: for
+* **2026-09-23 (Completeness of the Jacobi tests)** — `Azurite/Primality/APRCL/Equiv/Complete.lean`: for
   prime `n` coprime to `p q` every `jTest` returns `some h` (`jTest_isSome`; checker shape
   `jTest_isSome_of_checks` with certified generator/index table), so `qCheck` now returns
   `composite` when a Jacobi test finds no `h` (and checks `p ∤ n` per `p ∣ q−1` first: a proper
@@ -341,7 +341,7 @@ C2 to get a shippable two-sided test early while B proceeds.
   `none`): the auxiliary route (k) with `p ∣ h`, and the two-sided statement "prime + valid
   certificate ⟹ `some true`" (would need completeness of the Lucas–Lehmer stage, of the (6.4)
   sources and of the final division).
-* **2026-09-23 (APR-CL is the production `isPrime`)** — `Azurite/AzNat/IsPrime.lean`: `isPrime n` =
+* **2026-09-23 (APR-CL is the production `isPrime`)** — `Azurite/AzNat/Prime/IsPrime.lean`: `isPrime n` =
   trial division for `n.size ≤ 32`, else `millerRabin n 0 0 && (aprclTestSel n).getD-style match` with
   trial division as the fallback on `none`.  Total (`Bool`, never `none`) and PROVEN
   `isPrime_eq_true_iff` unconditionally (`aprclOrNaive_eq_true_iff`: `some b ⟹ b` iff prime by

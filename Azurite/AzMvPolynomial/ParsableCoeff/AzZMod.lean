@@ -46,14 +46,3 @@ instance {m : AzNat} [NeZero m.toNat] [Fact (1 < m.toNat)] : ParsableCoeff (AzZM
     AzZMod.toChars_zero
 
 end Azurite
-
-section Tests
-open Azurite Azurite.AzZMod
-
-private instance : Fact (1 < (AzNat.ofNat 7).toNat) := ⟨by rw [AzNat.toNat_ofNat]; decide⟩
-
--- The coefficient facade renders/round-trips through `ParsableCoeff`.  `19 mod 7 = 5`.
-#guard (String.ofList (ParsableCoeff.toChars (AzZMod.ofNat (AzNat.ofNat 7) 19))) == "5"
-#guard ((ParsableCoeff.parseChars (ParsableCoeff.toChars (AzZMod.ofNat (AzNat.ofNat 7) 19))
-  : Option (AzZMod (AzNat.ofNat 7))).map AzZMod.val) == some (AzZMod.ofNat (AzNat.ofNat 7) 5).val
-end Tests

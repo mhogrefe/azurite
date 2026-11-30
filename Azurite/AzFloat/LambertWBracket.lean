@@ -18,11 +18,11 @@ import Azurite.AzFloat.Interval
 ## Brackets of the real Lambert `W` function
 
 `W₀ x` (`x ≥ −e⁻¹`) and `W₋₁ x` (`−e⁻¹ ≤ x < 0`) are the two real roots of `W e^W = x`
-(DLMF §4.13; `lambertW0`, `lambertWm1` of `DLMF/Chapter4/Section13Real.lean`).  A verified
+(DLMF §4.13; `lambertW0`, `lambertWm1` of `Texts/DLMF/Chapter4/Section13Real.lean`).  A verified
 bracket comes from an **unverified** candidate `n` (Halley's iteration, `halleyCandidate`) and a
 rigorous enclosure `F` of `n eⁿ` (`mulExpBracket`): with `δ ≥ |x − n eⁿ|` from `F` and a lower
 bound `D` of the derivative `|(1 + t) eᵗ|` on an interval `I ∋ W, n`, the mean value theorem
-gives `|W − n| ≤ δ / D` (`mvtRound`, `Transcendental/LambertW.lean`); three rounds, each
+gives `|W − n| ≤ δ / D` (`mvtRound`, `Theory/Transcendental/LambertW.lean`); three rounds, each
 shrinking `I` and hence raising `D`, make the bracket essentially optimal.  The candidate is
 never trusted: if the result is not narrower than a target the loop falls back to a bisection
 on a dyadic grid (`bisectGrid`), whose halving is trivially provable.

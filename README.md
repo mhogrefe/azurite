@@ -171,20 +171,22 @@ Azurite/
   AzVector/ AzMatrix/            vectors and matrices
   AzFormula/                     computable first-order formulas
   Algorithm/ Rounding/ Random/ ExhaustiveGenerator/   shared algorithms and test generators
-  BasuPollackRoy/ GathenGerhard/ CrandallPomerance/ CohenLenstra/   formalized texts
-  BrentZimmermann/ DLMF/         formalized texts behind the float functions
-  Transcendental/ Chudnovsky/ Feldman/ CatalanIrrational/   irrationality and transcendence proofs
-  APRCL/                         the APR-CL primality test (certificate checker and generator)
-  ECPP/                          elliptic curve primality proving (theory, certificate checker, generator)
+  Texts/                         formalized texts: BasuPollackRoy/, GathenGerhard/, CrandallPomerance/,
+                                 CohenLenstra/, BrentZimmermann/, DLMF/
+  Theory/                        mathematics without Az* code: Transcendental/, Chudnovsky/, Feldman/,
+                                 CatalanIrrational/, JordanCurve/, Airy/, Montgomery, Kronecker, PerfectPower
+  Primality/                     APRCL/ (the APR-CL test) and ECPP/ (elliptic curve primality proving:
+                                 theory, certificate checker, generator)
   Benchmark/                     the benchmark harness
 docs/                 module map and design notes
 benchmarks/           benchmark configurations, raw results and charts
 scripts/              axiom checker and build helper
 ```
 
-Each computable directory keeps its implementation at the top level and the
+Each computable directory keeps its implementation at the top level, the
 correctness proofs (the equivalences with the Mathlib objects) in an `Equiv/`
-subdirectory.
+subdirectory and its `#guard` tests in a `Tests/` subdirectory.  `AzNat/` groups
+its number theory in `Factor/`, `Prime/` and `Combinatorics/`.
 
 ## AI usage
 

@@ -10,7 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzFloat.PiBracket
 import Azurite.AzFloat.Equiv.DirectedRounding
 import Azurite.AzFloat.Equiv.Ln2Bracket
-import Azurite.BrentZimmermann.Chapter4.PiBinarySplitting
+import Azurite.Texts.BrentZimmermann.Chapter4.PiBinarySplitting
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.Real.Pi.Irrational
 

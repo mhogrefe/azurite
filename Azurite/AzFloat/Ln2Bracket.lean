@@ -34,7 +34,7 @@ three series per level.  The reciprocal
 bracket `log2EBracket w = (⌊1/hi⌋_w, ⌈1/lo⌉_w)` encloses `log₂ e = 1/ln 2` at the cost of two
 divisions (`log2EApprox`).
 
-The theory is `Azurite/BrentZimmermann/Chapter4/Ln2BinarySplitting.lean`; the proofs are in
+The theory is `Azurite/Texts/BrentZimmermann/Chapter4/Ln2BinarySplitting.lean`; the proofs are in
 `Azurite/AzFloat/Equiv/Ln2Bracket.lean`.
 -/
 

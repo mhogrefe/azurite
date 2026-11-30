@@ -17,7 +17,7 @@ import Azurite.AzFloat.Equiv.LambertWBracket
 `lambertWm1PrecRound x p mode` the branch `W₋₁ x` (`−e⁻¹ ≤ x < 0`), DLMF §4.13, correctly rounded
 to precision `p` in `mode` with the comparison against the exact value; `lambertW0Float x` and
 `lambertWm1Float x` round to nearest at the precision of `x` (the names `lambertW0`,
-`lambertWm1` are the real functions of `DLMF/Chapter4/Section13Real.lean`).  The rational
+`lambertWm1` are the real functions of `Texts/DLMF/Chapter4/Section13Real.lean`).  The rational
 versions `lambertW0RatPrecRound q p mode`, `lambertWm1RatPrecRound q p mode` (and
 `lambertW0Rat q p`, `lambertWm1Rat q p`) take an `AzRat`: the same pipeline with the target
 entering through its `Floor`/`Ceiling` roundings (`ratAt`).
@@ -28,7 +28,7 @@ entering through its `Floor`/`Ceiling` roundings (`ratAt`).
 * **Rounding.**  Ziv's loop (`zivLoopCertified`, no fuel) on the brackets of
   `AzFloat/LambertWBracket.lean`: an unverified Halley candidate, verified by the mean value
   theorem around it, with a bisection fallback; the certificate is the irrationality of the
-  roots for rational `x ≠ 0` (`Transcendental/LambertW.lean`).  The specifications
+  roots for rational `x ≠ 0` (`Theory/Transcendental/LambertW.lean`).  The specifications
   `lambertW0PrecRound_eq`, `lambertWm1PrecRound_eq`, `lambertW0RatPrecRound_eq`,
   `lambertWm1RatPrecRound_eq` are in `Equiv/LambertW.lean`.
 -/

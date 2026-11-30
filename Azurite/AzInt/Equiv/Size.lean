@@ -10,7 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzInt.Size
 import Azurite.AzInt.Equiv.Conversion
 import Azurite.AzNat.Equiv.Size
-import Azurite.BasuPollackRoy.Chapter8.Section8_1.Definition_8_4
+import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.Definition_8_4
 
 namespace Azurite.AzInt
 

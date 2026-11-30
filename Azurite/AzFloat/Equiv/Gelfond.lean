@@ -19,7 +19,7 @@ import Azurite.AzFloat.Equiv.GelfondBracket
 `gelfondApprox_spec`, and
 **`gelfondPrecRound_eq_liftVal₀`**: `gelfondPrecRound p mode` is the correctly rounded `e^π`
 (`liftVal₀ (some (exp π))`), unconditionally: `e^π` is irrational by Gelfond's theorem
-(`Transcendental/GelfondSchneider.lean`) and the Ziv loop has a termination certificate
+(`Theory/Transcendental/GelfondSchneider.lean`) and the Ziv loop has a termination certificate
 (`Equiv/GelfondBracket.lean`).
 -/
 

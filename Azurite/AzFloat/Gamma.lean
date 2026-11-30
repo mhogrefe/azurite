@@ -11,7 +11,7 @@ import Azurite.AzFloat.GammaBracket
 import Azurite.AzFloat.Ziv
 import Azurite.AzFloat.Div
 import Azurite.AzFloat.RoundToInteger
-import Azurite.AzNat.Factorial
+import Azurite.AzNat.Combinatorics.Factorial
 import Azurite.AzFloat.GammaConstants
 import Azurite.AzFloat.GammaSpecial
 import Azurite.AzFloat.Equiv.GammaCertificate

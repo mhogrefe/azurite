@@ -10,7 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzFloat.CosWithPeriodBracket
 import Azurite.AzFloat.Equiv.CosRatBracket
 import Azurite.AzRat.Equiv.Construct
-import Azurite.Transcendental.Niven
+import Azurite.Theory.Transcendental.Niven
 import Azurite.AzFloat.Equiv.RatPow
 
 /-!

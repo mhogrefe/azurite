@@ -16,7 +16,8 @@ import Azurite.AzFloat.Equiv.GelfondBracket
 `sqrt2Ln2Bracket w` encloses `√2 ln 2` (the floats below and above `√2` times the ends of
 `ln2Bracket w`, directed products) and `gelfondSchneiderBracket w = expOfBracket` of it
 (`AzFloat/GelfondBracket.lean`).  `2^√2` is irrational — the Gelfond–Schneider theorem (1934),
-here `Azurite.irrational_two_rpow_sqrt_two` (`Transcendental/GelfondSchneider.lean`) — and the
+here `Azurite.irrational_two_rpow_sqrt_two` (`Theory/Transcendental/GelfondSchneider.lean`) — and
+the
 brackets converge, so the Ziv loop has a termination certificate
 (`gelfondSchneiderApprox_cert`, `Equiv/GelfondBracket.lean`): no fuel is involved in the
 result, and the specification `gelfondSchneiderPrecRound_eq_liftVal₀`

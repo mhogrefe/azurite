@@ -250,6 +250,14 @@ def equivNat : AzNat ≃ Nat where
   apply toNat_injective
   rw [toNat_ofNat, toNat_one]
 
+/-- Two numbers are equal exactly when their values are. -/
+theorem eq_iff_toNat {a b : AzNat} : a = b ↔ a.toNat = b.toNat :=
+  ⟨fun h => h ▸ rfl, fun h => toNat_injective h⟩
+
+theorem eq_zero_iff_toNat (a : AzNat) : a = 0 ↔ a.toNat = 0 := eq_iff_toNat
+
+theorem eq_one_iff_toNat (a : AzNat) : a = 1 ↔ a.toNat = 1 := eq_iff_toNat
+
 @[simp] lemma beqUInt64_eq (a : AzNat) (u : UInt64) :
   a.beqUInt64 u = true ↔ a.toNat = u.toNat := by
   rcases a with ⟨⟨l⟩, hl⟩

@@ -43,7 +43,7 @@ negated when the value is negative.
 **Tiny arguments** (`gammaTiny?`, `reciprocalGammaTiny?`): `Γ(x) = 1/x − γ + O(x)` and
 `1/Γ(x) = x + γ x² + O(x³)` lie within a relative `|x|` of `1/x` and of `x`, which can be
 floats, so the loop would need about `|e|` bits; the inequalities `1/x − 2 < Γ(x) < 1/x` and
-`x < 1/Γ(x) < x + x²` (`Transcendental/GammaNearZero.lean`) settle the rounding by one test.
+`x < 1/Γ(x) < x + x²` (`Theory/Transcendental/GammaNearZero.lean`) settle the rounding by one test.
 
 The proofs are in `Equiv/GammaBracket.lean`.
 -/

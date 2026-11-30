@@ -32,7 +32,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   (`ofPoly_monomial_eq`) — generic `AzPolyMod` facts.
 -/
 import Azurite.AzPolyMod.Equiv.GaussTower
-import Azurite.CrandallPomerance.Chapter4.Theorem_4_4_6_Tower
+import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_4_6_Tower
 
 namespace Azurite
 

@@ -7,8 +7,8 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.MillerRabin
-import Azurite.AzNat.QuadraticSieve
+import Azurite.AzNat.Prime.MillerRabin
+import Azurite.AzNat.Factor.QuadraticSieve
 import Azurite.Benchmark.Common
 
 open Azurite Azurite.Benchmark

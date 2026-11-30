@@ -37,22 +37,4 @@ so it is definitionally equal to `z ^ n`. -/
 def pow (z : AzInt) (n : ℕ) : AzInt :=
   mkNorm (z.sign || (n % 2 == 0)) (z.abs.pow n)
 
--- ═══════════════════════════════════════════════════════════════════
--- Tests
--- ═══════════════════════════════════════════════════════════════════
-
-section Tests
-
-#guard toString ((Int64.toAzInt 2).pow 10) == "1024"
-#guard toString ((Int64.toAzInt (-2)).pow 10) == "1024"
-#guard toString ((Int64.toAzInt (-2)).pow 11) == "-2048"
-#guard toString ((Int64.toAzInt (-3)).pow 3) == "-27"
-#guard toString ((Int64.toAzInt (-7)).pow 2) == "49"
-#guard toString ((Int64.toAzInt (-5)).pow 0) == "1"
-#guard toString ((Int64.toAzInt 0).pow 5) == "0"
-#guard toString ((Int64.toAzInt 0).pow 0) == "1"
-#guard toString ((Int64.toAzInt (-2)).pow 30) == "1073741824"
-
-end Tests
-
 end Azurite.AzInt

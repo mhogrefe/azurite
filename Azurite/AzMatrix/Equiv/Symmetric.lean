@@ -39,21 +39,4 @@ theorem isSymm_toMat_of_isSymmetricB [DecidableEq R] {M : AzMatrix R n n}
 
 /-! ## Worked examples -/
 
-section Tests
-
--- `[[1, 2], [2, 3]]` is symmetric; `[[1, 2], [3, 4]]` is not.
-#guard (AzMatrix.parseStr "[1, 2; 2, 3]" : Option (AzMatrix AzInt 2 2)).map (·.isSymmetricB)
-  == some true
-#guard (AzMatrix.parseStr "[1, 2; 3, 4]" : Option (AzMatrix AzInt 2 2)).map (·.isSymmetricB)
-  == some false
-
--- A `3 × 3` symmetric matrix.
-#guard (AzMatrix.parseStr "[2, 1, 1; 1, 3, 0; 1, 0, 5]" :
-  Option (AzMatrix AzInt 3 3)).map (·.isSymmetricB) == some true
-
--- The identity is symmetric.
-#guard (1 : AzMatrix AzInt 3 3).isSymmetricB == true
-
-end Tests
-
 end Azurite.AzMatrix

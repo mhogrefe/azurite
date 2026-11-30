@@ -35,8 +35,8 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 import Azurite.AzPolynomial.LenstraTest
 import Azurite.AzPolynomial.Equiv.IrreducibleOrFactor
-import Azurite.CrandallPomerance.Chapter4.Algorithm_4_3_4
-import Azurite.AzNat.Equiv.IsPrime
+import Azurite.Texts.CrandallPomerance.Chapter4.Algorithm_4_3_4
+import Azurite.AzNat.Equiv.Prime.IsPrime
 import Azurite.AzNat.Equiv.Pow
 
 namespace Azurite.AzPolynomial

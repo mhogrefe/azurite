@@ -21,7 +21,7 @@ exact value; `gd x` rounds to nearest at the precision of `x`.
 A certified Ziv loop (`zivLoopCertified`, no fuel) on `gdApprox` (`AzFloat/GdBracket.lean`).
 The loop terminates because `gd x` is irrational for every nonzero float `x`
 (`irrational_gd_rat`: a Hermite–Lindemann argument at the four numbers `±x ± i gd x`,
-`Transcendental/Gudermannian.lean`).
+`Theory/Transcendental/Gudermannian.lean`).
 
 **Cost.**  One exponential and one arctangent in general.  For `|x|` below about `1/2` or
 above about `3/2` (at 53 bits; the window widens with the precision) the arctangent is the

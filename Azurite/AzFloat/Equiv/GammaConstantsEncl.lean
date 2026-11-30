@@ -11,7 +11,7 @@ import Azurite.AzFloat.AgmConstants
 import Azurite.AzFloat.Equiv.Agm
 import Azurite.AzFloat.Equiv.Cbrt
 import Azurite.AzFloat.Equiv.GammaBracket
-import Azurite.Transcendental.GammaAGM
+import Azurite.Theory.Transcendental.GammaAGM
 
 /-!
 # The enclosures of `Γ(1/4)` and `Γ(1/3)`: correctness
@@ -21,7 +21,7 @@ import Azurite.Transcendental.GammaAGM
   positive enclosures.
 * `gammaOneQuarterEncl_spec`, `gammaOneThirdEncl_spec`, and the brackets as `Roundable`s
   (`gammaOneQuarterApprox_spec`, `gammaOneThirdApprox_spec`), from the AGM formulas of
-  `Transcendental/GammaAGM.lean`.
+  `Theory/Transcendental/GammaAGM.lean`.
 -/
 
 namespace Azurite.AzFloat

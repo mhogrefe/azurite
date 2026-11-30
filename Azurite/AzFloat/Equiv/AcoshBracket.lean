@@ -14,7 +14,7 @@ import Azurite.AzFloat.Equiv.AsecRat
 import Azurite.AzFloat.Equiv.AtanRatWithPeriodBracket
 import Azurite.AzRat.Equiv.Add
 import Azurite.AzRat.Equiv.Sub
-import Azurite.Transcendental.Sinh
+import Azurite.Theory.Transcendental.Sinh
 
 /-!
 # Equivalence: the brackets of `acosh x` and `acosh q`

@@ -9,7 +9,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 import Azurite.AzPolynomial.Equiv.Gcd
 import Azurite.AzPolynomial.Equiv.SignedSubresultant
-import Azurite.BasuPollackRoy.Chapter10.Section10_1.Proposition_10_14
+import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Proposition_10_14
 
 /-!
 # Boundary cofactors of `extendedSignedSubresultant` (BPR Algorithm 8.22)

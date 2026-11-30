@@ -20,7 +20,7 @@ strict since the float below `√2` is rational), `gelfondSchneiderBracket_spec`
 enclosure of `2^√2`, from `expOfBracket_spec`), `gelfondSchneiderApprox_spec`, and
 **`gelfondSchneiderPrecRound_eq_liftVal₀`**: `gelfondSchneiderPrecRound p mode` is the correctly
 rounded `2^√2` (`liftVal₀ (some (2^√2))`), unconditionally: `2^√2` is irrational by the
-Gelfond–Schneider theorem (`Transcendental/GelfondSchneider.lean`) and the Ziv loop has a
+Gelfond–Schneider theorem (`Theory/Transcendental/GelfondSchneider.lean`) and the Ziv loop has a
 termination certificate (`Equiv/GelfondBracket.lean`).
 -/
 

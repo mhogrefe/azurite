@@ -31,7 +31,7 @@ import Azurite.AzZMod.Equiv.RingEquiv
 import Azurite.AzZMod.Equiv.Pow
 import Azurite.AzNat.Equiv.InvMod
 import Azurite.AzNat.Equiv.Gcd
-import Azurite.CohenLenstra.Impl_4_9
+import Azurite.Texts.CohenLenstra.Impl_4_9
 import Azurite.Algorithm.Equiv.SlidingWindowPowAzNat
 
 namespace Azurite

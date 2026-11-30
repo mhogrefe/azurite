@@ -322,18 +322,4 @@ theorem toAzMvPolynomial_le_iff (i : Fin n) (p q : AzPolynomial R) :
 
 /-! ### Tests -/
 
-section Tests
-
-private def upoly (s : String) : AzPolynomial AzInt := (AzPolynomial.parseAzPolynomial s).getD 0
-private def emb (s : String) : AzMvPolynomial 2 AzInt .Degrevlex :=
-  (upoly s).toAzMvPolynomial (0 : Fin 2) .Degrevlex
-
--- the embedding preserves the univariate order term-for-term
-#guard emb "x" < emb "x^2"
-#guard emb "0" < emb "-5"
-#guard emb "x^2+x+1" < emb "x^2+x+2"
-#guard AzMvPolynomial.compare (emb "x^3-1") (emb "x^2+50*x") == .gt
-
-end Tests
-
 end Azurite

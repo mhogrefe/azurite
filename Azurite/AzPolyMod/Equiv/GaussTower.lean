@@ -32,7 +32,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `ℤ[ζ_p, ζ_q]`.
 -/
 import Azurite.AzPolyMod.GaussTower
-import Azurite.CrandallPomerance.Chapter4.CycPQModN
+import Azurite.Texts.CrandallPomerance.Chapter4.CycPQModN
 
 namespace Azurite
 

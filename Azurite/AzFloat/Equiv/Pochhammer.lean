@@ -9,14 +9,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 import Azurite.AzFloat.Pochhammer
 import Azurite.AzFloat.Equiv.Beta
-import Azurite.BrentZimmermann.Chapter4.ArgumentReduction
+import Azurite.Texts.BrentZimmermann.Chapter4.ArgumentReduction
 import Mathlib.RingTheory.Polynomial.Pochhammer
 
 /-!
 # Equivalence: Pochhammer's symbol
 
 `Spec.pochhammer n : EReal → Option EReal` is `(a)ₙ` on the extended reals — Mathlib's
-`(ascPochhammer ℝ n).eval a`, as in `DLMF/Chapter5/Section2.lean` — and
+`(ascPochhammer ℝ n).eval a`, as in `Texts/DLMF/Chapter5/Section2.lean` — and
 `pochhammerPrecRound_eq_or` says that `pochhammerPrecRound x n p mode` is its correct rounding,
 or `(nan, .eq)` when the fuel of the Ziv loop runs out.
 

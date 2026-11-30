@@ -17,7 +17,7 @@ import Azurite.AzZMod.Pow
 import Azurite.AzZMod.Quad
 import Azurite.AzZMod.ToString
 import Azurite.AzZMod.Sqrt
-import Azurite.AzNat.IsPrime
+import Azurite.AzNat.Prime.IsPrime
 
 /-!
 # Checks for Malachite's `mod_*` operations against `AzZMod`

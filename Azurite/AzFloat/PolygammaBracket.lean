@@ -9,8 +9,8 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 import Azurite.AzFloat.DigammaBracket
 import Azurite.AzFloat.RoundToInteger
-import Azurite.AzNat.RisingFallingFactorial
-import Azurite.AzNat.Factorial
+import Azurite.AzNat.Combinatorics.RisingFallingFactorial
+import Azurite.AzNat.Combinatorics.Factorial
 
 /-!
 ## The bracket of the polygamma functions `ψ⁽ⁿ⁾(x)`, `n ≥ 1`
@@ -24,7 +24,7 @@ argument `y = x + δ`, as for `ψ` (`AzFloat/DigammaBracket.lean`):
   `H(y) = y^{−n} [(n − 1)! + n!/(2y) + ∑_{k=1}^{N−1} (−1)^(k+1) c_k (2k) ⋯ (2k+n−1) / y^(2k) + r]`,
 
 `c_k = T_k / (4^(2k) − 2^(2k))` with the tangent numbers, the remainder `r` between `0` and
-the first omitted term (`polyNu_eq_sum_add`, `Transcendental/PolygammaStirling.lean`).  The
+the first omitted term (`polyNu_eq_sum_add`, `Theory/Transcendental/PolygammaStirling.lean`).  The
 terms are those of `ψ` times a rising factorial, so the loop `polySumLoop` is `psiSumLoop`
 with another term.  The shift sum is taken once, rounded down, and its upper end is that sum
 times a factor just above `1` (`polyShiftSum`, as `harmonicEncl` does for `ψ`).  The ratio of consecutive terms is `(2k+n)(2k+n+1)/(2πy)²`: against `ψ`

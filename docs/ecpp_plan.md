@@ -77,7 +77,7 @@ is the one formalized.)
 
 ## Layers
 
-1. **Theory** (Mathlib objects only): `Azurite/ECPP/Theory/`, namespace `Azurite.ECPP`.
+1. **Theory** (Mathlib objects only): `Azurite/Primality/ECPP/Theory/`, namespace `Azurite.ECPP`.
    **DONE 2026-11-23: the criterion and the Hasse bound, so soundness is unconditional**
    (`Theory/Soundness.lean`: `EcppStep.isPrime`, `EcppProof.isPrime`).
    * `Theory/Chain.lean`: `MulChain W U k T` — the Jacobian triple `T` over a commutative
@@ -125,7 +125,7 @@ is the one formalized.)
      certifies everything.  A windowed or NAF multiplication is still open.
    * Tests `Tests/Check.lean`: certificates made outside the library (point counting for a
      small curve; curves `y² = x³ + ax` for 12, 30 and 60 digits), and rejections.
-3. **Generator** (unproven) — **first version done 2026-11-23**, in `ECPP/Gen/`.
+3. **Generator** (unproven) — **first version done 2026-11-23**, in `Primality/ECPP/Gen/`.
    * `Forms.lean`: reduced forms, class numbers, fundamental discriminants and their prime
      discriminants, `discriminantTable` (small `Nat` arithmetic).
    * `ClassPoly.lean`: `hilbertClassPoly D` by `AzComplexFloat` — `q = e^(2πiτ)`, the
@@ -188,14 +188,14 @@ is the one formalized.)
      non-residue instead of `b = 1, 2, 3, …`.
    * **Montgomery reduction (2026-11-24, fourth run).**  A multiplication modulo `n` spent
      about 80 % of its time in the division.  `AzNat/Montgomery.lean` (theory in
-     `Montgomery/Theory.lean`, proofs in `AzNat/Equiv/Montgomery.lean`) reduces by `n/2`
+     `Theory/Montgomery.lean`, proofs in `AzNat/Equiv/Montgomery.lean`) reduces by `n/2`
      passes of the fused two-row multiply-accumulate instead; measured with
      `benchmark ecpp 1 "modmul:1"` (ns per modular multiplication, plain / Montgomery):
      64 bits 226–256 / 173–181, 256 bits 954–962 / 406–407, 1024 bits 5390–5494 / 2806–2861,
      2048 bits 16 223–16 420 / 8895–8984.  Used, with no change to any definition the
      theory talks about, through three proven `@[csimp]` replacements — `AzZMod.pow`,
      `AzZMod.powAzNat` (odd modulus, exponent of at least 32 bits) and `ECPP.jacMul`
-     (`ECPP/CurveMont.lean`, odd `n`, multiplier of at least 32 bits) — and directly in the
+     (`Primality/ECPP/CurveMont.lean`, odd `n`, multiplier of at least 32 bits) — and directly in the
      unproven `PackedMod` of the generator.  Timed (three primes per size, same as the third
      run):
 
@@ -404,9 +404,9 @@ the previous tier's discriminants.
 
 ## 2026-11-26 — `AzNat.isPrime` uses elliptic curves
 
-* `AzNat.isPrimeAprcl` (`AzNat/IsPrimeAprcl.lean`): the APR-CL test, the `isPrime` of before,
+* `AzNat.isPrimeAprcl` (`AzNat/Prime/IsPrimeAprcl.lean`): the APR-CL test, the `isPrime` of before,
   with `isPrimeAprcl_eq_true_iff`.  The base case of `ECPP.check`.
-* `AzNat.isPrime` (`AzNat/IsPrime.lean`): `isPrimeAprcl` up to 80 bits; above,
+* `AzNat.isPrime` (`AzNat/Prime/IsPrime.lean`): `isPrimeAprcl` up to 80 bits; above,
   `millerRabin n 0 0 && (ECPP.provePrime n || aprclOrNaive n)`.  `isPrime_eq_true_iff`
   unchanged in statement (`provePrime_sound`, `aprclOrNaive_eq_true_iff`,
   `millerRabin_eq_true_of_prime`).
@@ -419,14 +419,14 @@ the previous tier's discriminants.
   once.  A prime that trips the failure count only loses its certificate (`isPrime` then asks
   APR-CL).
 * Guards (interpreter, time of the whole file): `10^50 + 151` ≈ 2 s, `10^100 + 267` ≈ 27 s
-  (both in `AzNat/IsPrime.lean`), `2^521 − 1` ≈ 2.4 min (`ECPP/Tests/Gen.lean`);
+  (both in `AzNat/Prime/IsPrime.lean`), `2^521 − 1` ≈ 2.4 min (`Primality/ECPP/Tests/Gen.lean`);
   `10^200 + 357` took 5.5 min and was left out.
 * Changed signatures (generator, unproven): `SqrtCache` is a structure (`roots`,
   `composite`); `processBatch` also returns the number of failed cofactors.
 
 ## 2026-11-26 — Weber class invariants
 
-Generator only (unproven, `ECPP/Gen/ClassPoly.lean`, `Gen/Search.lean`), for `D ≡ 7 (mod 8)`.
+Generator only (unproven, `Primality/ECPP/Gen/ClassPoly.lean`, `Gen/Search.lean`), for `D ≡ 7 (mod 8)`.
 
 * `weberFn which D A B p`: `𝔣, 𝔣₁, 𝔣₂` at `τ = (−B + √−D)/(2A)` from the pentagonal series,
   all powers of `q` from one `w = e^(2πiτ/48)` (one `exp`, one `cis`).
@@ -441,7 +441,7 @@ Generator only (unproven, `ECPP/Gen/ClassPoly.lean`, `Gen/Search.lean`), for `D 
   `classPolyBits D / 48` (`/ 16` for cubes) plus the margin.
 * `weberRoot n D`: a root `u` modulo `n`, then `(x − 16)³ / x`, `x = u^24` (`u^8` for cubes);
   `classPolyRoot` tries it first and falls back to `hilbertRoot` (the path of before).
-* Tests (`ECPP/Tests/Gen.lean`): `W_23`, `W_31`, `W_47`, and for eleven discriminants (prime,
+* Tests (`Primality/ECPP/Tests/Gen.lean`): `W_23`, `W_31`, `W_47`, and for eleven discriminants (prime,
   composite, with `3`, three prime discriminants) the number from `weberRoot` modulo a
   12-digit prime is a root of `H_{−D}`.
 * Not covered: `D ≡ 3 (mod 8)` and even `D` (other invariants: `γ₂`, `𝔣₁` at level 2, …).
@@ -514,7 +514,7 @@ Generator only (`Gen/ClassPoly.lean`, `Gen/Search.lean`).
 
 ## 2026-11-26 — elliptic curves when APR-CL gives up
 
-`AzNat/IsPrime.lean`, `AzNat/Equiv/IsPrime.lean`.
+`AzNat/Prime/IsPrime.lean`, `AzNat/Equiv/Prime/IsPrime.lean`.
 
 * `isPrime` is now: trial division up to 32 bits; up to 80 bits Miller–Rabin and
   `aprclOrEcpp` (the APR-CL verdict, and `ecppOrNaive` when it gives up); above, as before
@@ -539,7 +539,7 @@ Generator only (`Gen/ClassPoly.lean`, `Gen/Search.lean`).
 Requested by the Malachite session (formats to be shared with Malachite's ECPP port).  No
 source of another library was read; the formats are plain data formats given in the request.
 
-* `ECPP/Export.lean` (checker side, no search): `ExportStep` (`n D a b m q x y : AzNat`:
+* `Primality/ECPP/Export.lean` (checker side, no search): `ExportStep` (`n D a b m q x y : AzNat`:
   curve order `m = c q` and the point before the cofactor multiplication; `D` for
   information), `toStepCert n e` (`(m/q) · (x, y)` by `jacMul`, affine), `chainFrom`,
   **`checkExport n cert`** (chain, conversion, the proven `check`; `[]` for a prime of at
@@ -547,19 +547,19 @@ source of another library was read; the formats are plain data formats given in 
   `parsePari` (one line, `[[N, t, s, a, [x, y]], …]`, `t = N + 1 − m`, `s = m/q`, `b`
   recovered as `y² − x³ − ax mod N`, `D = 0`); helpers `parseDecimal`, `fieldNames`,
   `parseFields`, `parseFlintSteps`, `traceString`, `parsePariStep`.
-* `ECPP/Equiv/Export.lean`: **`checkExport_prime`** (`checkExport n cert = true →
+* `Primality/ECPP/Equiv/Export.lean`: **`checkExport_prime`** (`checkExport n cert = true →
   Nat.Prime n.toNat`).
 * Search: `tryCurve` also returns the point, `processBatch` … `genChain` return
   `StepCert × ExportStep`; `ecppCertificateBoth`, **`ecppCertificateExport`**;
   `ecppCertificate` and `provePrime` are unchanged in what they return.
-* `ECPP/CertTool.lean` (`certText`, `certMain`), root `EcppCert.lean`:
+* `Primality/ECPP/CertTool.lean` (`certText`, `certMain`), root `EcppCert.lean`:
   **`lake exe ecpp_cert <pari|flint> <file>`** — one decimal `n` per line in, `<n>: <cert>`
   (one-line format), or `<n>:` + the multi-line block + an empty line, or `<n>: none`.
 * Oracle (`Oracle/Ecpp.lean`): modes `az_ecpp_cert_check`
   (`ecpp_verify(<n>, <cert>) = true|false`; a rejection by Malachite of a certificate
   Azurite accepts passes unless `strictCert` holds — Malachite's extra conditions) and
   `az_ecpp_cert_roundtrip`.
-* Tests `ECPP/Tests/Export.lean`: exact text of both formats, round trips, rejections of
+* Tests `Primality/ECPP/Tests/Export.lean`: exact text of both formats, round trips, rejections of
   malformed text; for `10^50 + 151`, `2^127 − 1`, `10^100 + 267`: accepted, round trips,
   rejected after changing `x`, `a`, `m ± 1`, `q`, a chain link (45 s in the interpreter).
 * Not timed (no change to the work the search does beyond carrying two more numbers).

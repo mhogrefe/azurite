@@ -10,7 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzFloat.LnEncl
 import Azurite.AzFloat.Ziv
 import Azurite.AzFloat.Conversion
-import Azurite.AzNat.TangentNumbers
+import Azurite.AzNat.Combinatorics.TangentNumbers
 
 /-!
 ## The bracket of `ln Γ(x)` for `x > 0`
@@ -22,7 +22,7 @@ Stirling's series (DLMF 5.11.1) with the argument shifted to where it converges 
 
 `a_k = T_k / ((2k−1) (4^(2k) − 2^(2k)))` with the tangent numbers `T_k`
 (`AzNat.tangentNumbers`), and the remainder `r` between `0` and the first omitted term
-(`stirlingMu_eq_sum_add`, `Transcendental/LogGammaStirling.lean`).
+(`stirlingMu_eq_sum_add`, `Theory/Transcendental/LogGammaStirling.lean`).
 
 * **The shift** (`lnGammaShift`): `y ≥ 2^L` with `2^L` between a quarter and half of the
   working precision (`lnGammaShiftExp`).  For `2^(E−1) ≤ x < 2^E`: nothing when `E > L`,

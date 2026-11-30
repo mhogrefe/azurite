@@ -10,7 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzFloat.Lemniscate
 import Azurite.AzFloat.Equiv.GaussConstant
 import Azurite.AzFloat.Equiv.PiBracket
-import Azurite.BrentZimmermann.Chapter4.Lemniscate
+import Azurite.Texts.BrentZimmermann.Chapter4.Lemniscate
 
 /-!
 # Equivalence: the lemniscate constant

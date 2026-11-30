@@ -10,7 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzPolynomial.Tru
 import Azurite.AzPolynomial.Equiv.Truncate
 import Azurite.AzMvPolynomial.Equiv.Algebra
-import Azurite.BasuPollackRoy.Chapter1.Section1_3.Tru
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Tru
 
 /-!
 # Equivalence: `AzPolynomial.tru` ↔ BPR's `Tru`

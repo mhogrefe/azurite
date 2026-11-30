@@ -9,8 +9,8 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 import Azurite.AzFloat.AgmConstants
 import Azurite.AzFloat.Equiv.EnclConv
-import Azurite.BrentZimmermann.Chapter4.Lemniscate
-import Azurite.Chudnovsky.GammaValues
+import Azurite.Texts.BrentZimmermann.Chapter4.Lemniscate
+import Azurite.Theory.Chudnovsky.GammaValues
 
 /-!
 # The constants computed with the AGM: convergence, irrationality, Ziv certificates

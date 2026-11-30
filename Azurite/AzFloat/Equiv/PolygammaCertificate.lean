@@ -10,7 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzFloat.Equiv.PolygammaWidth
 import Azurite.AzFloat.Equiv.RoundToInteger
 import Azurite.AzFloat.Equiv.BetaCertificate
-import Azurite.Transcendental.PolygammaValues
+import Azurite.Theory.Transcendental.PolygammaValues
 
 /-!
 # The Ziv certificate of the polygamma functions at arguments with irrational values

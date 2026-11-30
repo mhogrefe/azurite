@@ -8,7 +8,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 import Azurite.AzNat.PerfectPower
-import Azurite.Bernstein.PerfectPower
+import Azurite.Theory.PerfectPower
 import Azurite.Algorithm.Equiv.PrimeSieve
 import Azurite.AzNat.Equiv.Conversion
 import Azurite.AzNat.Equiv.IsSquare
@@ -42,15 +42,13 @@ namespace Azurite.AzNat
 def RootSpec (o : Option AzNat) (m k : ℕ) : Prop :=
   (∀ x, o = some x → x.toNat ^ k = m) ∧ (o = none → ¬ ∃ y, y ^ k = m)
 
-private theorem toNat_one' : (1 : AzNat).toNat = 1 := by decide
-
 /-- `powModPow2` computes `r ^ k mod 2 ^ b`. -/
 theorem toNat_powModPow2 (r : AzNat) (b k : ℕ) :
     (powModPow2 r b k).toNat = r.toNat ^ k % 2 ^ b := by
   induction k using Nat.strong_induction_on with
   | _ k ih =>
     rcases k with _ | k
-    · rw [powModPow2, toNat_modPow2, toNat_one', pow_zero]
+    · rw [powModPow2, toNat_modPow2, toNat_one, pow_zero]
     · rw [powModPow2]
       have hh := ih ((k + 1) / 2) (by omega)
       have hsplit : r.toNat ^ (k + 1) =

@@ -15,12 +15,12 @@ import Azurite.AzNat.Equiv.ShiftLeft
 import Azurite.AzNat.Equiv.ShiftRight
 import Azurite.AzInt.Equiv.Add
 import Azurite.AzInt.Equiv.Sub
-import Azurite.Kronecker.Theory
+import Azurite.Theory.Kronecker
 
 /-!
 # Kronecker substitution at two points: the values
 
-The functions of `AzNat/Kronecker2.lean` compute what `Kronecker/Theory.lean` talks about:
+The functions of `AzNat/Kronecker2.lean` compute what `Theory/Kronecker.lean` talks about:
 with `L` the list of the values of the coefficients and `B = 2^(64 w)`,
 
 * `kroneckerPackEven_toNat`, `kroneckerPackOdd_toNat`: `evenValue (natPoly L) B` and

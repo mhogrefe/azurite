@@ -7,7 +7,7 @@ one, what it states, what was formalized and where, and what it defers to later 
 
 Standing rules are those of the rest of the library: Apache-2.0, so no GMP code; the
 description in MCA (and any other published description the user supplies) is the only source.
-Formal statements live under `Azurite/BrentZimmermann/Chapter2/`, namespace `Azurite.BZ`; the
+Formal statements live under `Azurite/Texts/BrentZimmermann/Chapter2/`, namespace `Azurite.BZ`; the
 eventual limb-level implementation goes under `Azurite/AzNat/Mul/` like the Toom variants, with
 the `BZ` theory as its specification.
 
@@ -31,7 +31,7 @@ geometric sums `∑_j τ^j` with `τ = ω^{i+ℓ}` resp. `ω^{ℓ−i}`, which v
 transforms (§2.9); the FFT itself and the `O(n log n log log n)` integer multiplication
 (§2.3.2–2.3.3).
 
-**Formalized** in `Azurite/BrentZimmermann/Chapter2/DFT.lean` (3-axiom):
+**Formalized** in `Azurite/Texts/BrentZimmermann/Chapter2/DFT.lean` (3-axiom):
 
 | MCA | Lean |
 |---|---|
@@ -66,7 +66,7 @@ final display are truncated in the source: `a_{3,7,1}` and `a_{1,5,3}` are `a_{3
 `a_{1,5,3,7}`.) The example does not yet mention that the in-place version delivers the outputs
 in bit-reversed order; the recursion as written delivers them in natural order.
 
-**Formalized** in `Azurite/BrentZimmermann/Chapter2/FFT.lean` (3-axiom), as the general recursion
+**Formalized** in `Azurite/Texts/BrentZimmermann/Chapter2/FFT.lean` (3-axiom), as the general recursion
 the example instantiates:
 
 | MCA | Lean |
@@ -95,7 +95,7 @@ Steps pair up as `(a, a') = (b + ω^j c, b + ω^{j+K/2} c) = (b + ω^j c, b − 
 *in place*, the butterfly on `(a_j, a_{j+K/2})` overwriting those two entries. Algorithm
 ForwardFFT follows in the next fragment.
 
-**Formalized** in `Azurite/BrentZimmermann/Chapter2/FFT.lean` (3-axiom):
+**Formalized** in `Azurite/Texts/BrentZimmermann/Chapter2/FFT.lean` (3-axiom):
 
 | MCA | Lean |
 |---|---|
@@ -132,7 +132,7 @@ example of fragment 2 was decimation in frequency (split first, recurse on sums 
 differences); both are `O(K log K)` and both are useful, since a DIF forward transform followed
 by a DIT backward transform needs no bit reversal at all.
 
-**Formalized** in `Azurite/BrentZimmermann/Chapter2/FFT.lean` (3-axiom):
+**Formalized** in `Azurite/Texts/BrentZimmermann/Chapter2/FFT.lean` (3-axiom):
 
 | MCA | Lean |
 |---|---|
@@ -165,7 +165,7 @@ odd-indexed ones (`bitrev(2j+1, K) = K/2 + bitrev(j, K/2)`), so induction gives
 `b_j = ∑_ℓ ω^{−2jℓ} a_{2ℓ}`, `c_j = ∑_ℓ ω^{−2jℓ} a_{2ℓ+1}`, and the butterfly gives `ã_j` and,
 via `−ω^{−j} = ω^{−K/2−j}` and `ω^{−2j} = ω^{−2(K/2+j)}`, `ã_{K/2+j}`.
 
-**Formalized** in `Azurite/BrentZimmermann/Chapter2/FFT.lean` (3-axiom):
+**Formalized** in `Azurite/Texts/BrentZimmermann/Chapter2/FFT.lean` (3-axiom):
 
 | MCA | Lean |
 |---|---|
@@ -203,7 +203,7 @@ and the correction recover `c_i`. Example: `n = 2^20`, `K = 1024`, `n' = 3072` (
 2: with `θ = 1` (no weighting, divide by `K`, correction at `K 2^{2M}`) the same algorithm
 computes `A·B mod (2^n − 1)` (McLaughlin, §2.4.3).
 
-**Formalized** in `Azurite/BrentZimmermann/Chapter2/FFTMulMod.lean` (3-axiom), the mathematics of
+**Formalized** in `Azurite/Texts/BrentZimmermann/Chapter2/FFTMulMod.lean` (3-axiom), the mathematics of
 the algorithm over a general commutative ring and over `ℤ`, ready for the implementation to
 instantiate at `R = ℤ/(2^{n'}+1)`, `θ = 2^{n'/K}`:
 

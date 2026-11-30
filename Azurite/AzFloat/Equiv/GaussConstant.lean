@@ -12,7 +12,7 @@ import Azurite.AzFloat.Equiv.Agm
 import Azurite.AzFloat.Equiv.Constants
 import Azurite.AzFloat.Equiv.Div
 import Azurite.AzFloat.Equiv.FloorGe
-import Azurite.BrentZimmermann.Chapter4.BrentSalamin
+import Azurite.Texts.BrentZimmermann.Chapter4.BrentSalamin
 
 /-!
 # Equivalence: Gauss's constant

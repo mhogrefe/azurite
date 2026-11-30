@@ -24,7 +24,7 @@ factor `P₁/Q₁`.  As in `AtanhSplit.lean` the engine is generic in the leaf a
 `fuel` times before finishing sequentially, so the fraction is the same for every fuel.
 
 Instances, for Catalan's constant `G = (√3 π/4) A + (3/8) S`
-(`Azurite/Transcendental/Catalan.lean`):
+(`Azurite/Theory/Transcendental/Catalan.lean`):
 
 * `S = ∑_{k≥0} 1/((2k+1)² C(2k,k))`: `p(0) = q(0) = 1`, `p(k) = k(2k−1)`, `q(k) = 2(2k+1)²`
   (`catalanLeaf`); `catalanNumDen N` is the fraction `3 T / (8 Q)` of `(3/8) ∑_{k<N}`.

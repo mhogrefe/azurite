@@ -17,7 +17,7 @@ import Azurite.AzFloat.Equiv.GelfondBracket
 exact float `163`) with directed rounding; `ramanujanBracket w = expOfBracket` of it
 (`AzFloat/GelfondBracket.lean`).  `e^(π √163) = (−1)^(−i √163)` is irrational — the
 Gelfond–Schneider theorem, here `Azurite.irrational_exp_pi_sqrt`
-(`Transcendental/GelfondSchneider.lean`) — and the brackets converge, so the Ziv loop has a
+(`Theory/Transcendental/GelfondSchneider.lean`) — and the brackets converge, so the Ziv loop has a
 termination certificate (`ramanujanApprox_cert`, `Equiv/GelfondBracket.lean`): no fuel is
 involved in the result, and the specification `ramanujanPrecRound_eq_liftVal₀`
 (`Equiv/Ramanujan.lean`) is "correctly rounded".  `e^(π √163) =
@@ -33,7 +33,8 @@ value (`NaN` at precision `0`).  The value is irrational (the Gelfond–Schneide
 `Azurite.irrational_exp_pi_sqrt`), so the Ziv loop has a termination certificate
 (`ramanujanApprox_cert`) and the result is always the correctly rounded value
 (`ramanujanPrecRound_eq_liftVal₀`); the loop with fuel in front of the certified one keeps the
-function evaluable by the kernel (`zivLoopBacked`, used in `Transcendental/Ramanujan.lean`). -/
+function evaluable by the kernel (`zivLoopBacked`, used in `Theory/Transcendental/Ramanujan.lean`).
+-/
 def ramanujanPrecRound (p : Nat) (mode : RoundingMode) : AzFloat × Ordering :=
   if hp : p = 0 then (nan, .eq)
   else

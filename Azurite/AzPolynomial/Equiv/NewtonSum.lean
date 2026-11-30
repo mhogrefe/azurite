@@ -9,7 +9,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 import Azurite.AzPolynomial.NewtonSum
 import Azurite.AzPolynomial.Equiv.Basic
-import Azurite.BasuPollackRoy.Chapter4.Section4_1.Proposition_4_8
+import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Proposition_4_8
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 

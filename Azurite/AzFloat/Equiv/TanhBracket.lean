@@ -12,7 +12,7 @@ import Azurite.AzFloat.Equiv.Atan2Bracket
 import Azurite.AzFloat.Equiv.SinRatBracket
 import Azurite.AzFloat.Equiv.SinhBracket
 import Azurite.AzRat.Equiv.Add
-import Azurite.Transcendental.Sinh
+import Azurite.Theory.Transcendental.Sinh
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 
 /-!

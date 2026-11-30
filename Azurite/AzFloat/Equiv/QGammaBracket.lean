@@ -9,7 +9,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 import Azurite.AzFloat.QGammaBracket
 import Azurite.AzFloat.Equiv.BarnesGBracket
-import Azurite.Transcendental.QGamma
+import Azurite.Theory.Transcendental.QGamma
 
 /-!
 # Equivalence: the bracket of the `q`-gamma function

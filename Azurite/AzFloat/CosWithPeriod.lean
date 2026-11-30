@@ -19,7 +19,7 @@ of `x`.
 
 The argument is reduced exactly: `x/u = m 2^E / u` has the fractional part
 `r = periodFrac m E u ∈ [0, 1)` as a reduced rational, and `cos (2π x / u) = cos (2πr)`.  By
-Niven's theorem (`Transcendental/Niven.lean`) the value is rational exactly when the reduced
+Niven's theorem (`Theory/Transcendental/Niven.lean`) the value is rational exactly when the reduced
 denominator of `r` is `1, 2, 3, 4` or `6` — the values `1, −1, −1/2, 0, 1/2`, returned exactly
 (rounded only to `p` bits) — and irrational otherwise, which certifies the Ziv loop on
 `cosPeriodApprox r` (`AzFloat/CosWithPeriodBracket.lean`).

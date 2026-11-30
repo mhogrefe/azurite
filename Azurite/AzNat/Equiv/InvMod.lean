@@ -24,7 +24,7 @@ import Azurite.AzNat.InvMod
 import Azurite.AzInt.Equiv.ExtendedGcd
 import Azurite.AzInt.Equiv.DivMod
 import Azurite.AzInt.Equiv.Conversion
-import Azurite.CrandallPomerance.Chapter2.Algorithm_2_1_7
+import Azurite.Texts.CrandallPomerance.Chapter2.Algorithm_2_1_7
 
 namespace Azurite
 

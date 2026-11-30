@@ -117,12 +117,6 @@ theorem jacobiNat_eq (a n : ℕ) (hn : n % 2 = 1) : jacobiNat a n = jacobiSym a 
 
 /-! ### The `AzNat` loop mirrors the ℕ reference -/
 
-private theorem eq_zero_iff_toNat (x : AzNat) : x = 0 ↔ x.toNat = 0 := by
-  refine ⟨fun h => h ▸ rfl, fun h => toNat_injective (by rw [h]; rfl)⟩
-
-private theorem eq_one_iff_toNat (x : AzNat) : x = 1 ↔ x.toNat = 1 := by
-  refine ⟨fun h => h ▸ rfl, fun h => toNat_injective (by rw [h]; rfl)⟩
-
 private theorem modPow2_eq_ofNat_iff (x : AzNat) (k c : ℕ) :
     x.modPow2 k = ofNat c ↔ x.toNat % 2 ^ k = c := by
   constructor

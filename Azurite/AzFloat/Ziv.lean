@@ -142,7 +142,7 @@ def nanOrElse (r : AzFloat × Ordering) (f : Unit → AzFloat × Ordering) : AzF
 
 /-- **Ziv's loop with fuel, backed by the certified loop.**  The fuel loop is structurally
 recursive, so the kernel can evaluate it (`decide +kernel` on a result, as in
-`Transcendental/Ramanujan.lean`), which it cannot do with the well-founded recursion of
+`Theory/Transcendental/Ramanujan.lean`), which it cannot do with the well-founded recursion of
 `zivLoopCertified`; should the fuel run out, the certified loop takes over from the same
 start.  With a certificate the result is always the correctly rounded value
 (`zivLoopBacked_eq`, `Equiv/ZivSpec.lean`). -/

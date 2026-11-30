@@ -11,11 +11,11 @@ import Azurite.AzPolynomial.SignedSubresultant
 import Azurite.AzPolynomial.Equiv.SMul
 import Azurite.AzPolynomial.Equiv.ExactDiv
 import Azurite.AzPolynomial.Equiv.QuoRem
-import Azurite.BasuPollackRoy.Chapter8.Section8_3.Theorem_8_34
-import Azurite.BasuPollackRoy.Chapter8.Section8_3.Proposition_8_46
-import Azurite.BasuPollackRoy.Chapter8.Section8_3.Corollary_8_38
-import Azurite.BasuPollackRoy.Chapter8.Section8_3.Lemma_8_43
-import Azurite.BasuPollackRoy.Chapter8.Section8_3.Theorem_8_51
+import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Theorem_8_34
+import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Proposition_8_46
+import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Corollary_8_38
+import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Lemma_8_43
+import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Theorem_8_51
 
 /-!
 # Correctness foundations for `signedSubresultant` (BPR Algorithm 8.21)

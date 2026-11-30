@@ -10,7 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzFloat.DigammaBracket
 import Azurite.AzFloat.Equiv.GammaBracket
 import Azurite.AzFloat.Equiv.SinCosBracket
-import Azurite.Transcendental.DigammaStirling
+import Azurite.Theory.Transcendental.DigammaStirling
 
 /-!
 # Equivalence: the bracket of the digamma function

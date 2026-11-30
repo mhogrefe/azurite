@@ -8,8 +8,8 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 import Azurite.AzNat.Factor
-import Azurite.AzNat.Equiv.IsPrime
-import Azurite.AzNat.Equiv.IsPrimeLucas
+import Azurite.AzNat.Equiv.Prime.IsPrime
+import Azurite.AzNat.Equiv.Prime.IsPrimeLucas
 import Azurite.AzNat.Equiv.PerfectPower
 import Azurite.AzNat.Equiv.Compare
 import Azurite.AzNat.Equiv.Div.DivMod
@@ -42,13 +42,6 @@ namespace Azurite.AzNat
 def FactorsOf (l : List AzNat) (n : ℕ) : Prop :=
   (∀ p ∈ l, p.toNat.Prime) ∧ (l.map toNat).prod = n
 
-private theorem toNat_one'' : (1 : AzNat).toNat = 1 := by decide
-
-private theorem toNat_zero'' : (0 : AzNat).toNat = 0 := by decide
-
-private theorem eq_iff_toNat {a b : AzNat} : a = b ↔ a.toNat = b.toNat :=
-  ⟨fun h => h ▸ rfl, toNat_injective⟩
-
 /-! ### Complete trial division -/
 
 theorem trialFactor.go_spec (n d : AzNat) : 2 ≤ d.toNat → 2 ≤ n.toNat →
@@ -74,13 +67,13 @@ theorem trialFactor.go_spec (n d : AzNat) : 2 ≤ d.toNat → 2 ≤ n.toNat →
     rw [trialFactor.go]
     simp only [h1, h2, hmod, hq, ↓reduceDIte, ↓reduceIte]
     have hdvd : d.toNat ∣ n.toNat := by
-      rw [eq_iff_toNat, toNat_mod, toNat_zero''] at hmod
+      rw [eq_iff_toNat, toNat_mod, toNat_zero] at hmod
       exact Nat.dvd_of_mod_eq_zero hmod
     have hdp : d.toNat.Prime := by
       rw [Nat.prime_def_minFac]
       refine ⟨hd, Nat.le_antisymm (Nat.minFac_le (by omega : 0 < d.toNat)) ?_⟩
       exact hmin _ (Nat.minFac_prime (by omega)) ((Nat.minFac_dvd _).trans hdvd)
-    rw [eq_iff_toNat, toNat_div, toNat_one''] at hq
+    rw [eq_iff_toNat, toNat_div, toNat_one] at hq
     refine ⟨by simpa using hdp, ?_⟩
     have := Nat.div_mul_cancel hdvd
     rw [hq] at this
@@ -91,14 +84,14 @@ theorem trialFactor.go_spec (n d : AzNat) : 2 ≤ d.toNat → 2 ≤ n.toNat →
     rw [trialFactor.go]
     simp only [h1, h2, hmod, hq, ↓reduceDIte, ↓reduceIte]
     have hdvd : d.toNat ∣ n.toNat := by
-      rw [eq_iff_toNat, toNat_mod, toNat_zero''] at hmod
+      rw [eq_iff_toNat, toNat_mod, toNat_zero] at hmod
       exact Nat.dvd_of_mod_eq_zero hmod
     have hdp : d.toNat.Prime := by
       rw [Nat.prime_def_minFac]
       refine ⟨hd, Nat.le_antisymm (Nat.minFac_le (by omega : 0 < d.toNat)) ?_⟩
       exact hmin _ (Nat.minFac_prime (by omega)) ((Nat.minFac_dvd _).trans hdvd)
     have hq1 : (n / d).toNat ≠ 1 := by
-      rw [eq_iff_toNat, toNat_one''] at hq
+      rw [eq_iff_toNat, toNat_one] at hq
       exact hq
     have hmul : n.toNat / d.toNat * d.toNat = n.toNat := Nat.div_mul_cancel hdvd
     have hq2 : 2 ≤ (n / d).toNat := by
@@ -127,10 +120,10 @@ theorem trialFactor.go_spec (n d : AzNat) : 2 ≤ d.toNat → 2 ≤ n.toNat →
     have hnd : ¬ d.toNat ∣ n.toNat := by
       intro hdvd
       apply hmod
-      rw [eq_iff_toNat, toNat_mod, toNat_zero'']
+      rw [eq_iff_toNat, toNat_mod, toNat_zero]
       exact Nat.mod_eq_zero_of_dvd hdvd
-    refine ih (by rw [toNat_add, toNat_one'']; omega) hn (fun p hp hpd => ?_)
-    rw [toNat_add, toNat_one'']
+    refine ih (by rw [toNat_add, toNat_one]; omega) hn (fun p hp hpd => ?_)
+    rw [toNat_add, toNat_one]
     have := hmin p hp hpd
     rcases Nat.lt_or_eq_of_le this with h | h
     · omega
@@ -160,7 +153,7 @@ theorem pullOut_spec {p : AzNat} (hp : p.toNat.Prime) {N : ℕ} :
     · apply ih
       obtain ⟨h1, h2⟩ := h
       have hdvd : p.toNat ∣ n.toNat := by
-        rw [eq_iff_toNat, toNat_mod, toNat_zero''] at hmod
+        rw [eq_iff_toNat, toNat_mod, toNat_zero] at hmod
         exact Nat.dvd_of_mod_eq_zero hmod
       refine ⟨?_, ?_⟩
       · intro q hq
@@ -250,7 +243,7 @@ theorem splitFactors_spec (find : AzNat → Option AzNat) :
             rw [lt_iff_toNat_lt, toNat_ofNat] at hd1
             rw [lt_iff_toNat_lt] at hd2
             have hdvd : d.toNat ∣ n.toNat := by
-              rw [eq_iff_toNat, toNat_mod, toNat_zero''] at hd3
+              rw [eq_iff_toNat, toNat_mod, toNat_zero] at hd3
               exact Nat.dvd_of_mod_eq_zero hd3
             have hmul : d.toNat * (n.toNat / d.toNat) = n.toNat := Nat.mul_div_cancel' hdvd
             have hq2 : 2 ≤ (n / d).toNat := by
@@ -303,7 +296,7 @@ theorem primeFactorList_spec {n : AzNat} (hn : 2 ≤ n.toNat) :
   obtain ⟨hp, hprod⟩ := trialDivide_spec n
   by_cases h1 : (trialDivide n).1 = 1
   · simp only [h1, ↓reduceIte]
-    rw [h1, toNat_one'', mul_one] at hprod
+    rw [h1, toNat_one, mul_one] at hprod
     exact ⟨hp, hprod⟩
   · simp only [h1, ↓reduceIte]
     have hr2 : 2 ≤ (trialDivide n).1.toNat := by
@@ -311,7 +304,7 @@ theorem primeFactorList_spec {n : AzNat} (hn : 2 ≤ n.toNat) :
       have : (trialDivide n).1.toNat = 0 ∨ (trialDivide n).1.toNat = 1 := by omega
       rcases this with h0 | h0
       · rw [h0, mul_zero] at hprod; omega
-      · exact h1 (toNat_injective (by rw [h0, toNat_one'']))
+      · exact h1 (toNat_injective (by rw [h0, toNat_one]))
     obtain ⟨hp2, hprod2⟩ := splitFactors_spec findDivisor (trialDivide n).1.size _ hr2
     refine ⟨?_, ?_⟩
     · intro p hp'

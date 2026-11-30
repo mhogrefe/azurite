@@ -10,7 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzFloat.TanWithPeriodBracket
 import Azurite.AzFloat.Equiv.SinCosWithPeriodBracket
 import Azurite.AzFloat.Equiv.TanBracket
-import Azurite.Transcendental.NivenTan
+import Azurite.Theory.Transcendental.NivenTan
 
 /-!
 # Equivalence: the brackets of `tan (2π x / u)`

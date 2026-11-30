@@ -17,7 +17,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   coefficient out front: `f = C(lc f) · ∏ uᵢ^eᵢ`.
 
   The proof stack, on top of the spec-level lemmas of
-  `Azurite/GathenGerhard/Chapter14/Algorithm_14_13.lean` (the generalized
+  `Azurite/Texts/GathenGerhard/Chapter14/Algorithm_14_13.lean` (the generalized
   crux and the leaf criterion) and the Algorithm 14.8 output contract:
 
   * SEARCH — a sweep candidate that happens to be a prime factor of `g`
@@ -44,8 +44,8 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   splitting only affects how often the pseudorandom attempts succeed; the
   deterministic `gcd`-path backstop carries the proof.
 -/
-import Azurite.GathenGerhard.Chapter14.Algorithm_14_13
-import Azurite.GathenGerhard.Chapter14.Algorithm_14_8
+import Azurite.Texts.GathenGerhard.Chapter14.Algorithm_14_13
+import Azurite.Texts.GathenGerhard.Chapter14.Algorithm_14_8
 import Azurite.AzPolynomial.Factorization
 
 namespace Azurite

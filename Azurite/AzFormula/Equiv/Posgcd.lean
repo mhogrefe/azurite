@@ -17,12 +17,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 import Azurite.AzFormula.Posgcd
 import Azurite.AzFormula.Equiv.LeafFormula
-import Azurite.BasuPollackRoy.Chapter1.Section1_3.LeafFormula
-import Azurite.BasuPollackRoy.Chapter1.Section1_3.Lemma1_19
-import Azurite.BasuPollackRoy.Chapter1.Section1_3.Lemma1_20
-import Azurite.BasuPollackRoy.Chapter1.Section1_3.Posgcd
-import Azurite.BasuPollackRoy.Chapter1.Section1_3.TRems
-import Azurite.BasuPollackRoy.Chapter1.Section1_3.Tru
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.LeafFormula
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Lemma1_19
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Lemma1_20
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Posgcd
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.TRems
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Tru
 
 namespace Azurite
 

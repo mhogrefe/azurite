@@ -15,7 +15,7 @@ import Azurite.AzFloat.Equiv.Mul
 import Azurite.AzFloat.Equiv.Sqrt
 import Azurite.AzFloat.Equiv.Sum
 import Azurite.AzRat.Equiv.Compare
-import Azurite.BrentZimmermann.Chapter4.AGM
+import Azurite.Texts.BrentZimmermann.Chapter4.AGM
 
 /-!
 # Equivalence: the arithmetic–geometric mean

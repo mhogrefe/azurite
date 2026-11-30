@@ -10,8 +10,8 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzPolynomial.GcdDet
 import Azurite.AzPolynomial.Equiv.SignedSubresultant
 import Azurite.AzPolynomial.Equiv.Gcd
-import Azurite.BasuPollackRoy.Chapter10.Section10_1.Proposition_10_14
-import Azurite.BasuPollackRoy.Chapter8.Section8_3.Notation_8_41
+import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Proposition_10_14
+import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Notation_8_41
 
 /-!
 # Correctness of the determinant-route fallback

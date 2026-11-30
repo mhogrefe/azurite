@@ -29,7 +29,7 @@ is the same fraction for every fuel.  Finally
 `∑_{k<N} 1/((2k+1) q^(2k+1)) = q · T(0, N) / (B(0, N) · Q(0, N))` (`atanhNumDen`).
 
 The proofs are in `Azurite/AzNat/Equiv/AtanhSplit.lean`; the theory (tail bounds, the Machin-like
-formula for `ln 2`) in `Azurite/BrentZimmermann/Chapter4/Ln2BinarySplitting.lean`.
+formula for `ln 2`) in `Azurite/Texts/BrentZimmermann/Chapter4/Ln2BinarySplitting.lean`.
 -/
 
 namespace Azurite.AzNat
@@ -88,7 +88,7 @@ def atanhNumDen (q N : Nat) : AzNat × AzNat :=
 with the leaf `((4j+3) q² − (4j+1), (4j+1)(4j+3), q⁴)` representing
 `((4j+3) q² − (4j+1)) / ((4j+1)(4j+3) q⁴)`, and
 `∑_{j<N} [1/((4j+1) q^(4j+1)) − 1/((4j+3) q^(4j+3))] = q · T(0, N) / (B(0, N) · Q(0, N))`
-(`atanNumDen`; the theory is in `Azurite/BrentZimmermann/Chapter4/PiBinarySplitting.lean`). -/
+(`atanNumDen`; the theory is in `Azurite/Texts/BrentZimmermann/Chapter4/PiBinarySplitting.lean`). -/
 
 /-- The pair of terms of index `l` of `arctan(1/q)`:
 `((4l+3) q² − (4l+1), (4l+1)(4l+3), q⁴)` (the small factors as `Nat`, `q4 = q⁴`). -/

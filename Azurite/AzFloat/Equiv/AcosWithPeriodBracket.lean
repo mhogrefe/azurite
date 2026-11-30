@@ -11,7 +11,7 @@ import Azurite.AzFloat.AcosWithPeriodBracket
 import Azurite.AzFloat.Equiv.AcosRatBracket
 import Azurite.AzFloat.Equiv.AsinRatWithPeriodBracket
 import Azurite.AzFloat.Equiv.Atan2WithPeriodBracket
-import Azurite.Transcendental.Niven
+import Azurite.Theory.Transcendental.Niven
 
 /-!
 # Equivalence: the bracket of `arccos (x) u / (2π)`

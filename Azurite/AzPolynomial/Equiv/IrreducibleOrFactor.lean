@@ -36,8 +36,8 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzPolynomial.IrreducibleOrFactor
 import Azurite.AzPolynomial.Equiv.GcdOrFactor
 import Azurite.AzPolynomial.Equiv.Sub
-import Azurite.GathenGerhard.Chapter14.Algorithm_14_3
-import Azurite.GathenGerhard.Chapter14.Theorem_14_2
+import Azurite.Texts.GathenGerhard.Chapter14.Algorithm_14_3
+import Azurite.Texts.GathenGerhard.Chapter14.Theorem_14_2
 import Azurite.AzZMod.Field
 
 namespace Azurite.AzPolynomial

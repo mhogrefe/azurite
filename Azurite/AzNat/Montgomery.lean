@@ -24,7 +24,7 @@ Reduction modulo an odd `m` without division (P. L. Montgomery, *Modular multipl
 trial division*, Math. Comp. 44 (1985)).  With `R = 2 ^ (64 ne)` (`ne` the limb count of `m`
 rounded up to an even number), `redc t = t R⁻¹ mod m` for `t < m R`, at the cost of about one
 multiplication: `ne / 2` passes of the fused two-row multiply-accumulate `mulAdd2Limbs`, each
-clearing two limbs.  The arithmetic behind it is in `Montgomery/Theory.lean`; the proofs about
+clearing two limbs.  The arithmetic behind it is in `Theory/Montgomery.lean`; the proofs about
 the functions here are in `Equiv/Montgomery.lean`.
 
 * `montNegInv n₀`: `−n₀⁻¹ mod 2^64` for odd `n₀`.

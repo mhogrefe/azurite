@@ -8,8 +8,8 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 import Azurite.AzNat.Montgomery
-import Azurite.ECPP.Gen.Search
-import Azurite.AzNat.IsPrime
+import Azurite.Primality.ECPP.Gen.Search
+import Azurite.AzNat.Prime.IsPrime
 import Azurite.Benchmark.Common
 
 open Azurite Azurite.ECPP Azurite.Benchmark

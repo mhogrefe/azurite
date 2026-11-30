@@ -10,7 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzFloat.DottieBracket
 import Azurite.AzFloat.Equiv.CosRatBracket
 import Azurite.AzFloat.Equiv.Constants
-import Azurite.Transcendental.Dottie
+import Azurite.Theory.Transcendental.Dottie
 
 /-!
 # Equivalence: the bracket of the Dottie number

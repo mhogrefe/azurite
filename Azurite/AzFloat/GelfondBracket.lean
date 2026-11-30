@@ -18,7 +18,7 @@ import Azurite.AzFloat.Ziv
 
 Each is the exponential of a bracket (`expOfBracket`, `AzFloat/ExpApprox.lean`): of `π`, of
 `√2 ln 2` and of `π √163`.  The three values are irrational by the Gelfond–Schneider theorem
-(`Transcendental/GelfondSchneider.lean`), and the brackets converge, so the Ziv loops of
+(`Theory/Transcendental/GelfondSchneider.lean`), and the brackets converge, so the Ziv loops of
 `AzFloat/Gelfond.lean`, `AzFloat/GelfondSchneider.lean` and `AzFloat/Ramanujan.lean` have
 termination certificates (`Equiv/GelfondBracket.lean`).
 -/

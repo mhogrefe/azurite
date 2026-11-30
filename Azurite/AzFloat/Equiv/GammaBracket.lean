@@ -14,7 +14,7 @@ import Azurite.AzFloat.Equiv.TanBracket
 import Azurite.AzFloat.Equiv.LnP1
 import Azurite.AzFloat.Equiv.RoundToInteger
 import Azurite.AzInt.Equiv.Parity
-import Azurite.Transcendental.GammaNearZero
+import Azurite.Theory.Transcendental.GammaNearZero
 
 /-!
 # Equivalence: the brackets of `Γ` and `1/Γ`

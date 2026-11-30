@@ -16,7 +16,7 @@ import Azurite.AzNat.Equiv.Pow
 import Azurite.AzNat.Equiv.Add
 import Azurite.AzNat.Equiv.Mul.Dispatch
 import Azurite.AzInt.Equiv.Sub
-import Azurite.Transcendental.Exp
+import Azurite.Theory.Transcendental.Exp
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!

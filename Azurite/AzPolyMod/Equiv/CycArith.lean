@@ -19,7 +19,7 @@ import Azurite.AzPolyMod.Equiv.Cyclotomic
 import Azurite.Algorithm.Equiv.SlidingWindowPowAzNat
 import Azurite.Algorithm.Equiv.WindowPowAzNat
 import Azurite.AzZMod.CastHom
-import Azurite.CohenLenstra.Tables
+import Azurite.Texts.CohenLenstra.Tables
 
 namespace Azurite
 

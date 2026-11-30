@@ -16,7 +16,7 @@ import Azurite.AzFloat.Equiv.AgmConstants
 
 `Γ(1/4) = 3.62560990822190831193068515586767200299…` and
 `Γ(1/3) = 2.67893853470774763365569294097467764412…`, by the arithmetic–geometric mean
-(`Transcendental/GammaAGM.lean`):
+(`Theory/Transcendental/GammaAGM.lean`):
 
   `Γ(1/4)² = 2π √(2π) / AGM(1, √2)`,
   `Γ(1/3)³ = 2 ∛2 π² / AGM(√((√3 + 3/2)/2), √√3)`.

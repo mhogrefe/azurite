@@ -15,8 +15,8 @@ import Azurite.AzPolynomial.Mul
 import Azurite.AzPolynomial.SignedSubresultant
 import Azurite.AzPolynomial.PRem
 import Azurite.AzInt.Equiv.Compare
-import Azurite.BasuPollackRoy.Chapter2.Section2_2.Notation_2_34
-import Azurite.BasuPollackRoy.Chapter4.Section4_2.Notation_4_31
+import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_34
+import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_31
 
 /-!
 # Computable Cauchy Index and Tarski Query on `AzPolynomial`

@@ -15,7 +15,7 @@ import Azurite.AzFloat.Equiv.TanhBracket
 import Azurite.AzFloat.Equiv.TanRatBracket
 import Azurite.AzRat.Equiv.Add
 import Azurite.AzRat.Equiv.Sub
-import Azurite.Transcendental.Sinh
+import Azurite.Theory.Transcendental.Sinh
 
 /-!
 # Equivalence: the brackets of `atanh x` and `atanh q`

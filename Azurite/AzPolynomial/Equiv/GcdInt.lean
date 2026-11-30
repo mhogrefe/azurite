@@ -10,7 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzPolynomial.Equiv.Gcd
 import Azurite.AzPolynomial.Equiv.Content
 import Azurite.AzPolynomial.Equiv.SignedSubresultantBoundary
-import Azurite.BasuPollackRoy.Chapter10.Section10_1.Proposition_10_14
+import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Proposition_10_14
 import Azurite.AzPolynomial.Equiv.Neg
 import Azurite.AzInt.Equiv.RingEquiv
 import Mathlib.RingTheory.Polynomial.GaussLemma

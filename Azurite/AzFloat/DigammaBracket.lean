@@ -21,7 +21,7 @@ are reused):
   `ψ(y) = ln y − 1/(2y) + ∑_{k=1}^{n−1} (−1)^k c_k / y^(2k) + r`,
 
 `c_k = T_k / (4^(2k) − 2^(2k))` with the tangent numbers `T_k`, and the remainder `r` between
-`0` and the first omitted term (`psiNu_eq_sum_add`, `Transcendental/DigammaStirling.lean`).
+`0` and the first omitted term (`psiNu_eq_sum_add`, `Theory/Transcendental/DigammaStirling.lean`).
 The loop `psiSumLoop` sums the series of `−ν(y) = ln y − 1/(2y) − ψ(y)`, whose signs are those
 of Stirling's series, and closes it by the term it stops at.
 The shift sum (`harmonicEncl`) takes one division for two terms, rounded down at the upper end

@@ -8,7 +8,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 import Azurite.AzInt.SweeneyHorner
-import Azurite.Transcendental.EulerGamma
+import Azurite.Theory.Transcendental.EulerGamma
 import Azurite.AzInt.Equiv.Add
 import Azurite.AzInt.Equiv.Sub
 import Azurite.AzInt.Equiv.Mul

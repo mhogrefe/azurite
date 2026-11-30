@@ -29,7 +29,7 @@ rounded to precision `p` in `mode`, with the comparison against the exact value;
 * **The enclosure** (`psiZeroFast`): one enclosure `[D]` of `ψ(c)` at the candidate `c`, inside
   `(−n, −n + 1)` (inside `(0, 2]` for `n = 0`) by float comparisons.  The slope of `ψ` is at
   least `1` on `(−n, −n + 1)` and at least `1/4` between two points of `(0, 2]` — bounds that
-  come from the recurrence, without `ψ′` (`Transcendental/PsiZero.lean`) — so
+  come from the recurrence, without `ψ′` (`Theory/Transcendental/PsiZero.lean`) — so
   `|xₙ − c| ≤ δ` with `δ = max |D|` (`4δ` for `n = 0`).  The candidate is never trusted.
 * **The verified fallback** (`psiZeroFallback`): nothing is proved about `Float`, so nothing
   is proved about the width of the fast enclosure.  When it is missing or wider than

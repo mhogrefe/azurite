@@ -10,8 +10,8 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.AzPolynomial.Equiv.CauchyIndexSubres
 import Azurite.AzPolynomial.Equiv.Map
 import Azurite.AzPolynomial.Equiv.TarskiQuerySubres
-import Azurite.BasuPollackRoy.Chapter4.Section4_2.Theorem_4_33
-import Azurite.BasuPollackRoy.Chapter8.Section8_3.Theorem_8_51
+import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Theorem_4_33
+import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Theorem_8_51
 import Azurite.AzInt.Equiv.RingEquiv
 
 /-!

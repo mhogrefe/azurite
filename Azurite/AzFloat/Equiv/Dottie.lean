@@ -13,7 +13,8 @@ import Azurite.AzFloat.Dottie
 # Equivalence: the Dottie number
 
 `dottiePrecRound_eq_liftVal₀ : dottiePrecRound p mode = liftVal₀ (some dottieNumber) p mode` for
-`p ≠ 0`, with `Azurite.dottieNumber` the solution of `cos x = x` (`Transcendental/Dottie.lean`).
+`p ≠ 0`, with `Azurite.dottieNumber` the solution of `cos x = x`
+(`Theory/Transcendental/Dottie.lean`).
 -/
 
 namespace Azurite.AzFloat

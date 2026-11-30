@@ -11,7 +11,7 @@ import Azurite.AzFloat.BetaBracket
 import Azurite.AzFloat.Equiv.BetaCertificate
 import Azurite.AzFloat.RoundToInteger
 import Azurite.AzFloat.Conversion
-import Azurite.AzNat.Factorial
+import Azurite.AzNat.Combinatorics.Factorial
 import Azurite.AzRat.Instances
 import Azurite.AzRat.Div
 import Azurite.AzInt.Pow

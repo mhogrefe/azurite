@@ -16,7 +16,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   reduction `s.emod n` is its least nonnegative representative.
 
   This is the limb-level counterpart of `Azurite.CP.invMod`
-  (`CrandallPomerance/Chapter2/Algorithm_2_1_7.lean`); the two use
+  (`Texts/CrandallPomerance/Chapter2/Algorithm_2_1_7.lean`); the two use
   DIFFERENT Bézout pairs (binary vs classical extended Euclid), but
   inverses are unique below the modulus, so the values agree on
   coprime inputs (`AzNat/Equiv/InvMod.lean`).

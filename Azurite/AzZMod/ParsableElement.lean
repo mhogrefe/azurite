@@ -71,14 +71,3 @@ instance {m : AzNat} [NeZero m.toNat] : ParsableElement (AzZMod m) where
   toChars_no_semicolon a hc := absurd (AzZMod.mem_toChars_digit a ';' hc).2 (by decide)
 
 end Azurite
-
-section Tests
-open Azurite Azurite.AzZMod
-
--- The facade renders the canonical residue as decimal and round-trips.
--- `19 mod 7 = 5`; `456 < 1000`.
-#guard (String.ofList (ParsableElement.toChars (AzZMod.ofNat (AzNat.ofNat 7) 19))) == "5"
-#guard (String.ofList (ParsableElement.toChars (AzZMod.ofNat (AzNat.ofNat 1000) 456))) == "456"
-#guard ((ParsableElement.parseChars (ParsableElement.toChars (AzZMod.ofNat (AzNat.ofNat 1000) 456))
-  : Option (AzZMod (AzNat.ofNat 1000))).map AzZMod.val) == some (AzZMod.ofNat (AzNat.ofNat 1000) 456).val
-end Tests

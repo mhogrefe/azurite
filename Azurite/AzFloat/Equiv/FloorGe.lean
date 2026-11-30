@@ -13,7 +13,7 @@ import Azurite.AzFloat.Div
 import Azurite.AzFloat.Equiv.Agm
 import Azurite.AzFloat.Equiv.Constants
 import Azurite.AzFloat.Equiv.Div
-import Azurite.BrentZimmermann.Chapter4.BrentSalamin
+import Azurite.Texts.BrentZimmermann.Chapter4.BrentSalamin
 
 /-!
 # Directed rounding above a float

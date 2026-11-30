@@ -12,8 +12,8 @@ import Azurite.AzPolynomial.Equiv.Mul
 import Azurite.AzPolynomial.Equiv.Neg
 import Azurite.AzPolynomial.Equiv.QuoRem
 import Azurite.AzPolynomial.Equiv.SturmSequence
-import Azurite.BasuPollackRoy.Chapter1.Section1_2.Definition1_10
-import Azurite.BasuPollackRoy.Chapter1.Section1_2.Lemma1_11
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Definition1_10
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Lemma1_11
 
 /-!
 # Equivalence: AzPolynomial extended signed remainder sequence ↔ `Polynomial`

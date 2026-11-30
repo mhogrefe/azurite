@@ -22,7 +22,7 @@ The defining series converges like `1/j`, so `G` is computed from Ramanujan's fo
 
   `G = √3 · π · (A/4) + 3S/8`,  `A = ∑ 1/((2k+1) 3^{k+1})`,  `S = ∑ 1/((2k+1)² C(2k,k))`
 
-(`catalanConstant_eq`, `Azurite/Transcendental/Catalan.lean`).  Both series have positive
+(`catalanConstant_eq`, `Azurite/Theory/Transcendental/Catalan.lean`).  Both series have positive
 rational terms with ratios at most `1/3` and `1/4`, so the partial sums are lower bounds and the
 tails are at most `(1/2) 3^{−N}` and `(4/3) 4^{−N}`.  At working precision `w`:
 

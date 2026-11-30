@@ -9,8 +9,8 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 import Azurite.AzPolynomial.Resultant
 import Azurite.AzPolynomial.Equiv.SignedSubresultant
-import Azurite.BasuPollackRoy.Chapter4.Section4_2.Notation_4_27
-import Azurite.BasuPollackRoy.Chapter4.Section4_2.ResReduce
+import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_27
+import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.ResReduce
 import Azurite.AzPolynomial.MvCoeffParse
 import Azurite.AzInt.Instances
 import Azurite.AzInt.ParsableElement

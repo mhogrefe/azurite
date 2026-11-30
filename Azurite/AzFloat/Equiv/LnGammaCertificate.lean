@@ -13,7 +13,7 @@ import Azurite.AzFloat.Equiv.ZivSpec
 import Azurite.AzFloat.Equiv.GammaRatBracket
 import Azurite.AzFloat.Equiv.LogBaseExact
 import Azurite.AzFloat.Equiv.Pow
-import Azurite.Transcendental.Exp
+import Azurite.Theory.Transcendental.Exp
 
 /-!
 # Convergence of the brackets of `ln Γ`, and its Ziv certificate at the integers

@@ -14,21 +14,21 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   passes, and AzFieldAtom-specific constructors.
 -/
 import Azurite.AzFormula.Atom
-import Azurite.BasuPollackRoy.Chapter1.Section1_1.ConstructibleQF
-import Azurite.BasuPollackRoy.Chapter1.Section1_1.ConstructibleSets
-import Azurite.BasuPollackRoy.Chapter1.Section1_1.Definitions
-import Azurite.BasuPollackRoy.Chapter1.Section1_1.Example1_2
-import Azurite.BasuPollackRoy.Chapter1.Section1_1.Exercise1_1
-import Azurite.BasuPollackRoy.Chapter1.Section1_1.Exercise1_2
-import Azurite.BasuPollackRoy.Chapter1.Section1_1.Exercise1_3
-import Azurite.BasuPollackRoy.Chapter1.Section1_1.Exercise1_4
-import Azurite.BasuPollackRoy.Chapter1.Section1_1.FieldFormula
-import Azurite.BasuPollackRoy.Chapter1.Section1_1.Formula
-import Azurite.BasuPollackRoy.Chapter1.Section1_1.Notation1_1
-import Azurite.BasuPollackRoy.Chapter1.Section1_1.PrenexNormalForm
-import Azurite.BasuPollackRoy.Chapter1.Section1_1.Realization
-import Azurite.BasuPollackRoy.Chapter1.Section1_1.RealizationInvariance
-import Azurite.BasuPollackRoy.Chapter1.Section1_1.Sentences
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.ConstructibleQF
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.ConstructibleSets
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Definitions
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Example1_2
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Exercise1_1
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Exercise1_2
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Exercise1_3
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Exercise1_4
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.FieldFormula
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Formula
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Notation1_1
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.PrenexNormalForm
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Realization
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.RealizationInvariance
+import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Sentences
 
 namespace Azurite
 

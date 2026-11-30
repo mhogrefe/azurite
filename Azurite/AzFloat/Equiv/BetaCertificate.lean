@@ -11,7 +11,7 @@ import Azurite.AzFloat.Equiv.BetaWidth
 import Azurite.AzFloat.Equiv.GammaCertificate
 import Azurite.AzFloat.Equiv.RoundToInteger
 import Azurite.AzFloat.Equiv.Ln2Bracket
-import Azurite.Chudnovsky.BetaValues
+import Azurite.Theory.Chudnovsky.BetaValues
 
 /-!
 # The Ziv certificate of the Beta function at arguments with irrational values

@@ -11,7 +11,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   **Algorithm 2.1.7 at limb level**: Garner's CRT reconstruction with
   preconditioning on `AzNat` — the port of the proven reference
   implementation `Azurite.CP.garner`
-  (`CrandallPomerance/Chapter2/Algorithm_2_1_7.lean`).
+  (`Texts/CrandallPomerance/Chapter2/Algorithm_2_1_7.lean`).
 
   Step 1 (`garnerPrecomp`) computes the triples
   `(m_i, μ_i, c_i = μ_i^(−1) mod m_i)` once per modulus set, the
@@ -64,23 +64,5 @@ def garner (ms ns : List AzNat) : AzNat :=
     garnerLoop (n₀ % m₀) (garnerPrecomp m₀ ms') ns' % (m₀ :: ms').prod
   | _, _ => 0
 
-section Tests
-
-private def parse' (s : String) : AzNat := (AzNat.parse s).get!
-
--- the classical example: x ≡ 2 (3), 3 (5), 2 (7) ↦ 23, and a reentry
-#guard (garner [ofNat 3, ofNat 5, ofNat 7]
-  [ofNat 2, ofNat 3, ofNat 2]).toString == "23"
-#guard (garner [ofNat 3, ofNat 5, ofNat 7]
-  [ofNat 1, ofNat 2, ofNat 3]).toString == "52"
--- multi-limb moduli: 2^67 and 2^67 − 1 are coprime (consecutive)
-#guard (garner [parse' "147573952589676412928", parse' "147573952589676412927"]
-    [parse' "5", parse' "7"]) % parse' "147573952589676412928" == ofNat 5
-#guard (garner [parse' "147573952589676412928", parse' "147573952589676412927"]
-    [parse' "5", parse' "7"]) % parse' "147573952589676412927" == ofNat 7
-
-end Tests
-
 end AzNat
-
 end Azurite

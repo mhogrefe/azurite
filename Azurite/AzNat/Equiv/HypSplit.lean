@@ -9,7 +9,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 import Azurite.AzNat.HypSplit
 import Azurite.AzNat.Equiv.AtanhSplit
-import Azurite.Transcendental.Catalan
+import Azurite.Theory.Transcendental.Catalan
 
 /-!
 # Equivalence: the hypergeometric binary splitting computes the exact partial sums
@@ -22,7 +22,7 @@ splitting with any fuel (`hypSpec_seq`, `hypSpec_splitFuel`, `hypSpec_split`).
 
 Instances: `catalanNumDen_eq` (`num/den = (3/8) ∑_{k<N} 1/((2k+1)² C(2k,k))`) and
 `atanhSqrtThreeNumDen_eq` (`num/den = (1/4) ∑_{k<N} 1/((2k+1) 3^{k+1})`, with the `(T, B, Q)`
-engine of `AtanhSplit.lean`), the two series of `Azurite/Transcendental/Catalan.lean`.
+engine of `AtanhSplit.lean`), the two series of `Azurite/Theory/Transcendental/Catalan.lean`.
 -/
 
 namespace Azurite.AzNat

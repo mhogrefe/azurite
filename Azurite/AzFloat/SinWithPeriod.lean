@@ -20,7 +20,8 @@ of `x`.
 The argument is reduced exactly: `|x|/u = m 2^E / u` has the fractional part
 `r = periodFrac m E u ∈ [0, 1)` as a reduced rational, and
 `sin (2π x / u) = ± sin (2πr)` with the sign of `x`.  By Niven's theorem for the sine
-(`Transcendental/NivenSin.lean`) the value is rational exactly when the reduced denominator of
+(`Theory/Transcendental/NivenSin.lean`) the value is rational exactly when the reduced denominator
+of
 `r` is `1, 2` (the value `0`), `4` (`±1`) or `12` (`±1/2`) — returned exactly (rounded only to
 `p` bits), the sign read off the numerator — and irrational otherwise, which certifies the Ziv
 loop on `sinPeriodApprox` (`AzFloat/SinWithPeriodBracket.lean`).
