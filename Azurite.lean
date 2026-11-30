@@ -978,6 +978,7 @@ import Azurite.AzNat.Equiv.Gcd.HalfBinary
 import Azurite.AzNat.Equiv.GetBits
 import Azurite.AzNat.Equiv.HypSplit
 import Azurite.AzNat.Equiv.InvMod
+import Azurite.AzNat.Equiv.InverseTotient
 import Azurite.AzNat.Equiv.IsMultipleOfPow2
 import Azurite.AzNat.Equiv.IsPrime
 import Azurite.AzNat.Equiv.IsPrimeAprcl
@@ -1053,6 +1054,7 @@ import Azurite.AzNat.Equiv.SumProduct
 import Azurite.AzNat.Equiv.TangentNumbers
 import Azurite.AzNat.Equiv.TestBit
 import Azurite.AzNat.Equiv.ToStringBase
+import Azurite.AzNat.Equiv.Totient
 import Azurite.AzNat.Equiv.TrailingZeros
 import Azurite.AzNat.Equiv.TwoAdicPow
 import Azurite.AzNat.ExactDivOdd
@@ -1069,6 +1071,7 @@ import Azurite.AzNat.GetBits
 import Azurite.AzNat.HypSplit
 import Azurite.AzNat.Instances
 import Azurite.AzNat.InvMod
+import Azurite.AzNat.InverseTotient
 import Azurite.AzNat.IsMultipleOfPow2
 import Azurite.AzNat.IsPrime
 import Azurite.AzNat.IsPrimeAprcl
@@ -1150,6 +1153,7 @@ import Azurite.AzNat.SumProduct
 import Azurite.AzNat.TangentNumbers
 import Azurite.AzNat.TestBit
 import Azurite.AzNat.ToStringBase
+import Azurite.AzNat.Totient
 import Azurite.AzNat.TrailingZeros
 import Azurite.AzPolyMod.Basic
 import Azurite.AzPolyMod.CycArith

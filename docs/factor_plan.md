@@ -1374,3 +1374,39 @@ at 28–31 ms in the other.  Nothing in `factor` is behind it:
 So the 28–31 ms were measured while something else had the fast cores (the runs then came
 right after a build); the "group" was whichever lines ran at that moment.  No change to
 the code.
+
+## 2026-11-30 — Euler's totient function
+
+`AzNat/Totient.lean`: `totient n`, the product of `p^(e−1) (p − 1)` over `factor n`, and `0`
+for `n = 0`.  `AzNat/Equiv/Totient.lean`: **`toNat_totient`**,
+`(totient n).toNat = Nat.totient n.toNat`, from `factor_sorted`, `factor_expand`,
+`factor_exponent` and Mathlib's `Nat.totient_eq_prod_factorization`.  The cost is that of
+`factor`; not timed apart.
+
+## 2026-11-30 — the inverse of the totient function
+
+`AzNat/InverseTotient.lean`, after Contini, Croot and Shparlinski, *Complexity of inverting
+the Euler function* (2004), Theorem 1 (`~/azurite-sources`).  A solution of `φ(m) = n` is
+`m = ∏ ℓⱼ^(γⱼ+1)` with `n = ∏ ℓⱼ^γⱼ (ℓⱼ − 1)`, so every `ℓⱼ − 1` divides `n`.
+
+* `divisorsOfFactors`: the divisors of `n` from `factor n`.  `sortDedup` (sorting, then the
+  runs of `groupRuns`).  `totientPrimes n`: the primes among the `d + 1`, largest first.
+* `invTotientGo`, `invTotientPowers`: every prime of the list is left out or used (`ℓ − 1`
+  and any power of `ℓ` taken out of what is left of `n`); `1` left is a solution.
+* `inverseTotient n`: the solutions in increasing order; `[0]` for `n = 0`.
+
+The paper scans the divisors of what is left at every step.  Here the list of primes is
+filtered instead: after a prime is used, the `q` with `q − 1` not a divisor of the rest are
+dropped, and the largest primes come first.  Counted for `n = 12!` (792 divisors, 248
+primes, 52844 solutions): 140 million divisibility tests without the filter, 10 million with
+it and the primes increasing, 1.2 million with the primes decreasing (22 a solution).
+
+**Proven** (`AzNat/Equiv/InverseTotient.lean`): `mem_inverseTotient`
+(`m ∈ inverseTotient n ↔ totient m = n`), `mem_inverseTotient_iff` (the same with
+`Nat.totient`), `inverseTotient_sorted` (strictly increasing).  Theory on natural numbers
+(`InverseTotient.Sol`, `sol_cons`, `sol_filter`), a model of the search on natural numbers
+(`goN_spec`), and the `AzNat` search as its image (`toNat_invTotientGo`); the divisors by
+`mem_divisorsOfFactors`.
+
+Not timed (the machine was busy).  In the interpreter the guards, `12!` included, take
+13 s together.
