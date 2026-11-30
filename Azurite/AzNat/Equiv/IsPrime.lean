@@ -64,15 +64,21 @@ theorem isPrime_eq_true_iff (n : AzNat) :
   rw [ite_eq_right h32]
   by_cases hsize : n.size ≤ 80
   · rw [ite_eq_left hsize, Bool.or_eq_true, Bool.and_eq_true, Bool.and_eq_true,
-      Bool.and_eq_true, aprclOrEcpp_eq_true_iff]
+      Bool.and_eq_true]
     constructor
-    · rintro (h | h)
+    · rintro (h | ⟨-, h⟩)
       · exact lucasCertified_prime 40 n h.2
-      · exact h.2
-    · exact fun hp => Or.inr ⟨millerRabin_eq_true_of_prime hp 0 0, hp⟩
-  · rw [ite_eq_right hsize, Bool.and_eq_true, Bool.or_eq_true, aprclOrNaive_eq_true_iff]
+      · rw [Bool.or_eq_true, Bool.and_eq_true, aprclOrEcpp_eq_true_iff] at h
+        rcases h with h | h
+        · exact lucasCertified_prime 40 n h.2
+        · exact h
+    · exact fun hp => Or.inr ⟨millerRabin_eq_true_of_prime hp 0 0,
+        by rw [Bool.or_eq_true, aprclOrEcpp_eq_true_iff]; exact Or.inr hp⟩
+  · rw [ite_eq_right hsize, Bool.and_eq_true, Bool.or_eq_true, Bool.or_eq_true,
+      Bool.and_eq_true, aprclOrNaive_eq_true_iff]
     constructor
-    · rintro ⟨-, h | h⟩
+    · rintro ⟨-, (h | h) | h⟩
+      · exact lucasCertified_prime 40 n h.2
       · exact ECPP.provePrime_sound h
       · exact h
     · exact fun hp => ⟨millerRabin_eq_true_of_prime hp 0 0, Or.inr hp⟩

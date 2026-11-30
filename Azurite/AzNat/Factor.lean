@@ -11,11 +11,13 @@ import Azurite.Algorithm.PrimeSieve
 import Azurite.AzNat.Compare
 import Azurite.AzNat.Conversion
 import Azurite.AzNat.Div
+import Azurite.AzNat.EcmSixWord
 import Azurite.AzNat.FactorWord
 import Azurite.AzNat.IsPrime
 import Azurite.AzNat.PerfectPower
 import Azurite.AzNat.PPlusMinusOne
 import Azurite.AzNat.PollardRho
+import Azurite.AzNat.QuadraticSieve
 
 /-!
 # Integer factorization
@@ -41,14 +43,18 @@ primes (`checkFactors`, by the proven `isPrime`), and otherwise the steps above 
 (`hinted`).
 
 Only `findDivisor` and `factorHint` are a matter of speed, and they are not part of what is
-proven: whatever it
-returns is used only if it is a divisor strictly between `1` and `n` (three comparisons), and
-the proofs hold for any function in its place.  Primality is decided by the proven `isPrime`.
-For now `findDivisor` is Pollard's rho method with Brent's cycle finding
-(`Azurite/AzNat/PollardRho.lean`), which finds a prime factor `p` in about `3 √p`
-multiplications modulo `n`, interleaved with the `p − 1` and `p + 1` methods
-(`Azurite/AzNat/PPlusMinusOne.lean`), which find a `p` for which `p ∓ 1` is a product of
-small primes.
+proven: whatever they return is used only after it has been checked (a divisor has to lie
+strictly between `1` and `n` and divide `n`; a proposed list of factors has to pass
+`checkFactors`), and the proofs hold for any functions in their place.  Primality is decided
+by the proven `isPrime`.  `findDivisor` runs, in turn: Pollard's rho method with Brent's
+cycle finding (`Azurite/AzNat/PollardRho.lean`), which finds a prime factor `p` in about
+`3 √p` multiplications modulo `n`; some curves of the elliptic curve method
+(`Azurite/AzNat/ECM.lean`; in machine words for an `n` of 64 to 380 bits, `EcmTwoWord.lean`,
+`EcmFourWord.lean`, `EcmSixWord.lean`), whose cost depends on the size of `p` and not of `n`;
+for larger `n` the `p − 1` and `p + 1` methods (`Azurite/AzNat/PPlusMinusOne.lean`), which
+find a `p` for which `p ∓ 1` is a product of small primes; and, for an `n` of up to 90 digits
+whose prime factors are all large, the quadratic sieve
+(`Azurite/AzNat/QuadraticSieve.lean`), whose cost depends on the size of `n`.
 -/
 
 namespace Azurite.AzNat
@@ -115,25 +121,72 @@ def pm1B₁ : Nat := 100000
 /-- The second-stage bound of the `p ± 1` methods. -/
 def pm1B₂ : Nat := 3000000
 
+/-- The curves of the elliptic curve method to run before the quadratic sieve, for an `n` of
+`d` decimal digits, as pairs of a level (`ECM.levels`) and a number of curves: about a third
+of the time the sieve takes for a number of that size, which finds the factors that are
+small for the size of `n` at little cost.  Measured 2026-11-29, the sieve: 6 ms at 30
+digits, 34 ms at 40, 0.23 s at 48, 1.5 s at 56, 2.5 s at 60, 7.9 s at 64, 18 s at 68, 47 s
+at 72, 2.3 min at 76, 4.2 min at 80; a curve of the first four levels: 0.8 and 3.4 ms in two
+words (up to 126 bits), 2.2, 12, 63 and 400 ms in four (up to 252 bits), 3.7, 21, 101 and
+590 ms in six.  These are times on one thread; the sieve and the curves both run in tasks
+since, which shortens both alike. -/
+def curvesBeforeSieve (d : Nat) : List (Nat × Nat) :=
+  if d ≤ 30 then [(0, 2)]
+  else if d ≤ 38 then [(0, 6)]
+  else if d ≤ 42 then [(0, 5)]
+  else if d ≤ 46 then [(0, 12)]
+  else if d ≤ 50 then [(0, 37)]
+  else if d ≤ 54 then [(0, 37), (1, 8)]
+  else if d ≤ 58 then [(0, 37), (1, 35)]
+  else if d ≤ 62 then [(0, 37), (1, 70)]
+  else if d ≤ 66 then [(0, 37), (1, 135), (2, 12)]
+  else if d ≤ 70 then [(0, 37), (1, 135), (2, 60)]
+  else if d ≤ 74 then [(0, 37), (1, 135), (2, 200)]
+  else if d ≤ 78 then [(0, 37), (1, 135), (2, 450)]
+  else if d ≤ 82 then [(0, 37), (1, 135), (2, 450), (3, 60)]
+  else if d ≤ 86 then [(0, 37), (1, 135), (2, 450), (3, 250)]
+  else [(0, 37), (1, 135), (2, 450), (3, 700)]
+
+/-- The number of terms of the short run of Pollard's rho method that comes first, for an
+`n` of `d` decimal digits: in two machine words (up to 126 bits; 37 ns a term) `2^15` up to
+30 digits and `2^16` above, about a fifth of the time of the sieve; on `AzNat` (1.3 to 2 µs
+a term) `2^11`, since there a curve finds a small prime factor more cheaply. -/
+def rhoBefore (n : AzNat) (d : Nat) : Nat :=
+  if d ≤ 30 then 1 <<< 15 else if n.size ≤ 126 then 1 <<< 16 else 1 <<< 11
+
+/-- The largest number of decimal digits given to the quadratic sieve: it has been run up to
+84 digits; beyond 90 the time (hours) is better spent on more curves first, and the table
+of its parameters ends. -/
+def sieveDigits : Nat := 90
+
 /-- **A divisor of a composite `n`** that has no small prime factor and is not a perfect power,
-if one is found: Pollard's rho method for a while, then the `p − 1` and `p + 1` methods, then
-rho (with other constants) without a practical limit.  The first round of rho is as long as
-makes the `p ± 1` methods a modest addition to it (measured 2026-11-27, see
-`docs/factor_plan.md`): `2^26` terms for a number of two machine words, where a term of rho
-costs about 20 ns and `p − 1` with `p + 1` about 0.36 s; `2^17` terms for larger numbers,
-where rho runs on `AzNat` and `2^17` terms cost about as much as `p − 1`.  Not verified, and
-need not be: `splitFactors` checks what it returns. -/
+if one is found.  In turn (`docs/factor_plan.md` has the measurements behind the order):
+
+* Pollard's rho method, briefly (`rhoBefore`: a few milliseconds; prime factors up to some
+  `10^8` in two machine words);
+* some curves of the elliptic curve method (`curvesBeforeSieve`), for a prime factor that
+  is small for the size of `n`, `ECM.parCurves` of them at a time;
+* above 62 digits the `p − 1` and `p + 1` methods (they run on `AzNat` and cost a quarter
+  to half a second), each in a task of its own while the curves run, which take longer
+  there;
+* the quadratic sieve, up to `sieveDigits` digits;
+* all the levels of the elliptic curve method, and at the very end rho without a practical
+  limit.
+
+Not verified, and need not be: `splitFactors` checks what it returns. -/
 def findDivisor (n : AzNat) : Option AzNat :=
-  if n.size ≤ 126 then
-    (pollardRho n 1 (1 <<< 26)).orElse fun _ =>
-    (PM1.pMinusOne n 2 pm1B₁ pm1B₂).orElse fun _ =>
-    (PM1.pPlusOne n 3 pm1B₁ pm1B₂).orElse fun _ =>
-    pollardRho n 16 rhoBudget 2
-  else
-    (pollardRho n 1 (1 <<< 17)).orElse fun _ =>
-    (PM1.pMinusOne n 2 pm1B₁ pm1B₂).orElse fun _ =>
-    ([3, 5, 7].findSome? fun P => PM1.pPlusOne n P pm1B₁ pm1B₂).orElse fun _ =>
-    pollardRho n 16 rhoBudget 2
+  let d := (n.size * 30103 + 99999) / 100000
+  (pollardRho n 1 (rhoBefore n d)).orElse fun _ =>
+  -- the `p ± 1` methods run while the curves do
+  let minus := Task.spawn fun _ => if d > 62 then PM1.pMinusOne n 2 pm1B₁ pm1B₂ else none
+  let plus := Task.spawn fun _ => if d > 62 then PM1.pPlusOne n 3 pm1B₁ pm1B₂ else none
+  ((curvesBeforeSieve d).findSome? fun (level, curves) => ECM.ecmAt n level curves).orElse
+    fun _ =>
+  minus.get.orElse fun _ =>
+  plus.get.orElse fun _ =>
+  (if d ≤ sieveDigits then QS.qs n else none).orElse fun _ =>
+  (ECM.ecmLevelsFast n 0 6).orElse fun _ =>
+  pollardRho n 16 rhoBudget 2
 
 /-- **Is `l` a list of primes with product `n`?**  Primality by the proven `isPrime`. -/
 def checkFactors (n : AzNat) (l : List AzNat) : Bool :=
@@ -243,6 +296,8 @@ private def F (k : Nat) : List (Nat × Nat) := (factor (ofNat k)).map fun (p, e)
 #guard checkFactors (ofNat 15) [ofNat 3, ofNat 5] && !checkFactors (ofNat 15) [ofNat 15]
 #guard !checkFactors (ofNat 16) [ofNat 3, ofNat 5] && !checkFactors (ofNat 15) []
 #guard checkFactors (ofNat 1) [] && !checkFactors (ofNat 12) [ofNat 2, ofNat 6]
+-- two prime factors of 15 digits each: the quadratic sieve (or a lucky curve)
+#guard F (100000000000031 * 100000000000067) == [(100000000000031, 1), (100000000000067, 1)]
 -- the pieces
 #guard (trialFactor (ofNat 360)).map toNat == [2, 2, 2, 3, 3, 5]
 #guard (splitFactors (fun _ => some (ofNat 10007)) 40 (ofNat (10007 * 10009))).map toNat

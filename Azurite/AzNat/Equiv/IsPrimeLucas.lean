@@ -85,8 +85,8 @@ theorem lucasCertified_prime : ∀ (fuel : ℕ) (n : AzNat), lucasCertified fuel
   | zero => intro n h; simp [lucasCertified] at h
   | succ fuel ih =>
     intro n h
-    rw [lucasCertified] at h
-    split_ifs at h with h32 h63 h0
+    rw [lucasCertified, lucasStep] at h
+    split_ifs at h with h32 h63 h0 h80 h0'
     · rw [beq_iff_eq] at h
       exact (isPrimeWord_toUInt64 h32 h).1 rfl
     · have : NeZero n.toNat := ⟨h0⟩
@@ -96,5 +96,13 @@ theorem lucasCertified_prime : ∀ (fuel : ℕ) (n : AzNat), lucasCertified fuel
       · rw [hh] at h
         simp only [Bool.and_eq_true, List.all_eq_true] at h
         refine lucasCheck_prime h.1 (fun q hq => ih q (h.2 q (List.mem_dedup.2 hq)))
+    · have : NeZero n.toNat := ⟨h0'⟩
+      rcases hh : lucasFactors (n - 1) with _ | l
+      · rw [hh] at h
+        cases h
+      · rw [hh] at h
+        simp only [Bool.and_eq_true, List.any_eq_true, List.all_eq_true] at h
+        obtain ⟨⟨a, -, ha⟩, hq⟩ := h
+        exact lucasCheck_prime ha (fun q hq' => ih q (hq q (List.mem_dedup.2 hq')))
 
 end Azurite.AzNat

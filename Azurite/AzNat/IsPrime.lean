@@ -22,11 +22,13 @@ import Azurite.ECPP.Gen.Search
 * up to 32 bits, trial division in machine words (`isPrimeWord`); up to 63 bits, a
   probable prime (an unverified Miller–Rabin test in machine words) is first given to
   Lucas's test with the factorization of `n − 1` (`lucasCertified`: `true` proves
-  primality), and what follows is only for the rest; up to 80 bits, the twelve Miller–Rabin bases and the APR-CL
-  verdict.  If APR-CL gives up (never observed), `ecppOrNaive`: an elliptic curve
-  certificate when `n` has more than `ecppFallbackBits` bits, trial division otherwise or
-  when no certificate is found;
-* above, the twelve fixed Miller–Rabin bases first (`false` proves compositeness), then
+  primality), and what follows is only for the rest; up to 80 bits, the twelve Miller–Rabin
+  bases, then from 64 bits on Lucas's test again (with `n − 1` factored by the unverified
+  searches), and for what is left the APR-CL verdict.  If APR-CL gives up (never observed),
+  `ecppOrNaive`: an elliptic curve certificate when `n` has more than `ecppFallbackBits`
+  bits, trial division otherwise or when no certificate is found;
+* above, the twelve fixed Miller–Rabin bases first (`false` proves compositeness), then,
+  up to `lucasBits` bits, Lucas's test in the same way (`true` proves primality), then
   elliptic curve primality proving (`ECPP.provePrime`: an unproven search for a certificate and
   the proven checker `ECPP.check`, so `true` proves primality), and, only if no certificate is
   found, the APR-CL verdict with its trial-division fallback (`aprclOrNaive`).
@@ -64,11 +66,19 @@ def aprclOrEcpp (n : AzNat) : Bool :=
   | some b => b
   | none => ecppOrNaive n
 
+/-- Up to this many bits Lucas's test (with `n − 1` factored by the unverified searches) is
+tried before an elliptic curve certificate.  Measured 2026-11-29 (`benchmark factor 4000`,
+five primes each, mean ms per prime, Lucas / elliptic curves): 84 bits 0.92 / 4.4;
+92: 1.5 / 6.2; 100: 1.6 / 9.5; 108: 4.8 / 5.6; 112: 3.3 / 12.1; 116: 1.9 / 8.6;
+120: 10.8 / 13.9; 124: 10.2 / 9.7; 128: 10.9 / 12.6. -/
+def lucasBits : Nat := 116
+
 /-- **Primality test**: trial division (in machine words) up to 32 bits; up to 63 bits a
-certificate by the factorization of `n − 1` when one is found; up to 80 bits, Miller–Rabin rejection
-and the APR-CL verdict (an elliptic curve certificate or trial division if it gives up);
-above, Miller–Rabin rejection, then a checked elliptic curve certificate, then APR-CL if none
-was found.  Proven: `isPrime n = true ↔ Nat.Prime n.toNat`. -/
+certificate by the factorization of `n − 1` when one is found; up to 80 bits, Miller–Rabin
+rejection, from 64 bits such a certificate again, and the APR-CL verdict (an elliptic curve
+certificate or trial division if it gives up); above, Miller–Rabin rejection, then (up to
+`lucasBits` bits) such a certificate again, then a checked elliptic curve certificate, then
+APR-CL if none was found.  Proven: `isPrime n = true ↔ Nat.Prime n.toNat`. -/
 def isPrime (n : AzNat) : Bool :=
   if n.size ≤ 32 then
     match isPrimeWord n.toUInt64 with
@@ -76,8 +86,10 @@ def isPrime (n : AzNat) : Bool :=
     | none => isPrimeNaive n
   else if n.size ≤ 80 then
     (decide (n.size ≤ 63) && Word.isProbablePrime n.toUInt64 && lucasCertified 40 n)
-      || (millerRabin n 0 0 && aprclOrEcpp n)
-  else millerRabin n 0 0 && (ECPP.provePrime n || aprclOrNaive n)
+      || (millerRabin n 0 0 &&
+        ((decide (63 < n.size) && lucasCertified 40 n) || aprclOrEcpp n))
+  else millerRabin n 0 0 &&
+    ((decide (n.size ≤ lucasBits) && lucasCertified 40 n) || ECPP.provePrime n || aprclOrNaive n)
 
 end AzNat
 

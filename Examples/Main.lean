@@ -41,7 +41,7 @@ parameter rather than a constant the compiler could evaluate ahead of time. -/
   let (verdict, ms) ← timed fun _ => AzNat.isPrime m
   IO.println s!"{label} ({n.length} digits):"
   IO.println s!"  Miller–Rabin, twelve fixed bases: {if mr then "passes" else "rejected"}"
-  IO.println s!"  isPrime (APR-CL):                {if verdict then "prime" else "composite"} \
+  IO.println s!"  isPrime:                          {if verdict then "prime" else "composite"} \
     ({ms} ms)"
 
 instance : Fact (Nat.Prime (AzNat.ofNat 7).toNat) := ⟨by rw [AzNat.toNat_ofNat]; decide⟩
@@ -68,6 +68,14 @@ instance : Fact (3 ≤ 26) := ⟨by omega⟩
   IO.println s!"{g.toStrWith (XyzVar 3)}"
   IO.println s!"  = {" · ".intercalate shown}  ({ms} ms)"
 
+/-- Report the factorization of `n` (given in decimal) with the time taken.  Not inlined, for
+the same reason as `reportPrime`. -/
+@[noinline] def reportFactor (label n : String) : IO Unit := do
+  let m := (AzNat.parse n).get!
+  let (f, ms) ← timed fun _ => AzNat.factor m
+  let shown := " · ".intercalate (f.map fun (p, e) => if e = 1 then s!"{p}" else s!"{p}^{e}")
+  IO.println s!"{label} ({n.length} digits) = {shown}  ({ms} ms)"
+
 /-- A 305-digit Carmichael number `p₁ p₂ p₃` from Arnault's construction
 (`scripts/arnault_pseudoprime.py`): every base up to 37 is a quadratic non-residue modulo each
 factor, so it is a strong pseudoprime to all twelve fixed Miller–Rabin bases. -/
@@ -75,12 +83,19 @@ def arnault305 : String :=
   "41242747005721162038548341321499615152910657163605971213313452876675832289811005186576688893327893992003242562715703015455677688583475223875165817012584772042407486282863527575008147582507834622927667539942460507392492236948171947378700497551379308182002071044516339445432076900995805343523469691342679867"
 
 def main : IO Unit := do
-  IO.println "── Primality: Miller–Rabin rejection, then the proven APR-CL test ──"
+  IO.println "── Primality: Miller–Rabin rejection, then a checked certificate (APR-CL if none) ──"
   reportPrime "2^127 − 1" "170141183460469231731687303715884105727"
   reportPrime "The smallest strong pseudoprime to twelve bases" "3317044064679887385961981"
   reportPrime "The 180-digit prime of Cohen–Lenstra, Table 4" (toString CL.prime180_table2)
   reportPrime "The 247-digit prime factor of 2^892 + 1" (toString CL.prime247_2_892)
   reportPrime "A 305-digit Carmichael number (Arnault's construction)" arnault305
+  IO.println ""
+  IO.println "── Integer factorization (AzNat.factor): searches checked by proven tests ──"
+  reportFactor "2^128 + 1" "340282366920938463463374607431768211457"
+  reportFactor "10^40 + 1" "10000000000000000000000000000000000000001"
+  reportFactor "30!" "265252859812191058636308480000000"
+  reportFactor "A product of two 25-digit primes"
+    "24000000000000000000000353000000000000000000000693"
   IO.println ""
   IO.println "── Factorization over 𝔽₇ (AzPolynomial.factorization) ──"
   reportFactorization "x^12+6"

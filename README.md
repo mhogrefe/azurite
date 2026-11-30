@@ -54,6 +54,17 @@ and as the baseline the benchmarks compare against.
   numbers and as the fallback; `isPrime n = true ↔ Nat.Prime n` is a theorem.  A
   300-digit prime is certified in about seven seconds (six to find the
   certificate, under one to check it).
+- **Verified integer factorization.** `AzNat.factor` returns the primes of a
+  number with their exponents, by increasing prime; written out with
+  multiplicities, the result is proven to be Mathlib's `Nat.primeFactorsList`.
+  The divisors are found by unproven searches (trial division, Pollard–Brent
+  rho, `p ± 1`, the elliptic curve method and the self-initializing quadratic
+  sieve) and used only after being checked, with every factor passed through
+  the proven `isPrime`.  A 64-bit number is factored in well under a
+  millisecond, a product of two 25-digit primes in about 0.15 seconds, one of
+  two 30-digit primes in under a second and one of two 40-digit primes in
+  under a minute (on twelve cores: the curves and the sieve run in parallel);
+  the sieve has been run up to 84 digits.
 - **Small trusted base.** Every declaration depends only on the three standard
   axioms (`propext`, `Classical.choice`, `Quot.sound`); `native_decide` and
   `sorry` are rejected by CI.
@@ -129,11 +140,11 @@ lake build            # build the library
 lake test             # run the #guard test suites (AzuriteTests)
 lake build benchmark  # build the benchmark executable
 lake env .lake/build/bin/benchmark   # run it
-lake exe examples     # certify a 247-digit prime, factor polynomials (compiled)
+lake exe examples     # certify a 247-digit prime, factor integers and polynomials (compiled)
 ```
 
 [`Examples.lean`](Examples.lean) is a guided tour: primality of large numbers,
-factorization over finite fields, squarefree factorization in `ℤ[x, y, z]` and
+integer factorization, factorization over finite fields, squarefree factorization in `ℤ[x, y, z]` and
 exact linear algebra, each paired with the theorem that makes it correct.  Its
 `#guard`s run when the library is built; `lake exe examples` runs the same
 computations at compiled speed on inputs too large for the interpreter.

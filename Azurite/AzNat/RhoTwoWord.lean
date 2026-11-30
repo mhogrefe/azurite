@@ -18,9 +18,9 @@ import Azurite.UInt64.MulWithCarry
 # Pollard's rho method for numbers of two machine words
 
 Brent's algorithm (`Azurite/AzNat/PollardRho.lean` has the description) for an odd `n` of
-64 to 126 bits (below that `Word.factorWord` does the work), with every residue held in two `UInt64` words and the loops written as
-recursions on words, so that a term of the sequence costs no allocation.  A search: nothing
-is proven, and `AzNat.factor` checks what it returns.
+64 to 126 bits (below that `Word.factorWord` does the work), with every residue held in two
+`UInt64` words and the loops written as recursions on words, so that a term of the sequence
+costs no allocation.  A search: nothing is proven, and `AzNat.factor` checks what it returns.
 
 Montgomery arithmetic with `R = 2^128`: `mulMont a b = a b R⁻¹ mod n` from the four-word
 product and two rounds that each clear the lowest word by adding a multiple of `n`.  Since

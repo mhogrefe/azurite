@@ -933,6 +933,10 @@ import Azurite.AzNat.DivMod10p19
 import Azurite.AzNat.DivRound
 import Azurite.AzNat.Divisors
 import Azurite.AzNat.DoubleFactorial
+import Azurite.AzNat.ECM
+import Azurite.AzNat.EcmFourWord
+import Azurite.AzNat.EcmSixWord
+import Azurite.AzNat.EcmTwoWord
 import Azurite.AzNat.Equiv.Add
 import Azurite.AzNat.Equiv.AddModPow2
 import Azurite.AzNat.Equiv.AtanhSplit
@@ -1119,6 +1123,7 @@ import Azurite.AzNat.Pow2
 import Azurite.AzNat.Pratt
 import Azurite.AzNat.Primality
 import Azurite.AzNat.Primorial
+import Azurite.AzNat.QuadraticSieve
 import Azurite.AzNat.RhoTwoWord
 import Azurite.AzNat.RisingFallingFactorial
 import Azurite.AzNat.RootInt

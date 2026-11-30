@@ -27,9 +27,11 @@ open Azurite
 
 /-! ## 1. Primality of large numbers
 
-`AzNat.isPrime` runs Miller–Rabin to reject composites quickly, then the APR-CL test
-(Adleman–Pomerance–Rumely, in the Cohen–Lenstra form) to certify primes, falling back to trial
-division only if APR-CL gives up.  Its verdict is a theorem, not a heuristic:
+`AzNat.isPrime` runs Miller–Rabin to reject composites quickly and then certifies primes: small
+ones by trial division or by the factorization of `n − 1`, larger ones by an elliptic curve
+certificate, which an unverified search finds and a proven checker accepts.  When no certificate
+is found, the proven APR-CL test (Adleman–Pomerance–Rumely, in the Cohen–Lenstra form) decides,
+with trial division as the last resort.  Its verdict is a theorem, not a heuristic:
 
     AzNat.isPrime_eq_true_iff : isPrime n = true ↔ Nat.Prime n.toNat
 
@@ -49,13 +51,14 @@ def nat (s : String) : AzNat := (AzNat.parse s).get!
 #guard (nat "170141183460469231731687303715884105729").isPrime == false
 
 -- The smallest strong pseudoprime to the first twelve prime bases (Sorenson–Webster): the
--- twelve fixed Miller–Rabin bases accept it, and the APR-CL stage refutes it.
+-- twelve fixed Miller–Rabin bases accept it, the certificate search gives up, and APR-CL
+-- refutes it.
 #guard (nat "3317044064679887385961981").isPrime == false
 
 -- Far beyond trial division: a 78-digit Carmichael number `p₁ p₂ p₃`, built by Arnault's method
 -- (`scripts/arnault_pseudoprime.py`) so that every base up to 37 is a quadratic non-residue
--- modulo each factor.  Miller–Rabin with those twelve bases accepts it; APR-CL proves it
--- composite.
+-- modulo each factor.  Miller–Rabin with those twelve bases accepts it; no certificate is
+-- found, and APR-CL proves it composite.
 def arnault78 : AzNat :=
   nat "329036778720847191859656903270547530434744909229466474573683130695545173606867"
 
@@ -66,7 +69,42 @@ def arnault78 : AzNat :=
 
 example (n : AzNat) : n.isPrime = true ↔ Nat.Prime n.toNat := AzNat.isPrime_eq_true_iff n
 
-/-! ## 2. Factoring polynomials over finite fields
+/-! ## 2. Factoring integers
+
+`AzNat.factor n` is the prime factorization of `n`: the primes with their exponents, by
+increasing prime.  The divisors are found by searches that are not verified — trial division,
+Pollard's rho method, `p ± 1`, the elliptic curve method, the quadratic sieve — and need not be:
+a divisor is used only after it has been checked to divide, every factor is passed through the
+proven `isPrime`, and a list of primes with product `n` can only be *the* factorization.  The
+result is a theorem about Mathlib's own notions:
+
+    AzNat.factor_expand   : (factor n).flatMap (fun pe => List.replicate pe.2 pe.1.toNat)
+                              = Nat.primeFactorsList n.toNat
+    AzNat.factor_exponent : pe ∈ factor n → pe.2 = n.toNat.factorization pe.1.toNat -/
+
+/-- The factorization of a number given in decimal, as pairs of decimal strings and
+exponents. -/
+def factors (s : String) : List (String × Nat) := ((nat s).factor).map fun (p, e) => (toString p, e)
+
+#guard factors "360" == [("2", 3), ("3", 2), ("5", 1)]
+
+-- `2^64 + 1`, the sixth Fermat number.
+#guard factors "18446744073709551617" == [("274177", 1), ("67280421310721", 1)]
+
+-- `10^30 + 1`.
+#guard factors "1000000000000000000000000000001" ==
+  [("61", 1), ("101", 1), ("3541", 1), ("9901", 1), ("27961", 1), ("4188901", 1),
+    ("39526741", 1)]
+
+-- A prime is its own factorization, and `1` has none.
+#guard factors "170141183460469231731687303715884105727" ==
+  [("170141183460469231731687303715884105727", 1)]
+#guard factors "1" == []
+
+example (n : AzNat) : (n.factor).flatMap (fun pe => List.replicate pe.2 pe.1.toNat) =
+    Nat.primeFactorsList n.toNat := AzNat.factor_expand n
+
+/-! ## 3. Factoring polynomials over finite fields
 
 `AzPolynomial.factorization q f seed` is the complete factorization algorithm of von zur Gathen
 and Gerhard's *Modern Computer Algebra*, Chapter 14: squarefree decomposition, distinct-degree
@@ -116,7 +154,7 @@ def showFactors {m : AzNat} [Fact (Nat.Prime m.toNat)]
 
 end FiniteFields
 
-/-! ## 3. Squarefree factorization of multivariate polynomials
+/-! ## 4. Squarefree factorization of multivariate polynomials
 
 `AzMvPolynomial.mvSquarefreeFactorization` decomposes a polynomial in `ℤ[x, y, z, …]` into
 pairwise coprime squarefree parts with multiplicities, by Yun's algorithm in one variable at a
@@ -150,7 +188,7 @@ def showMv (l : List (AzMvPolynomial 3 AzInt .Degrevlex × ℕ)) : List (String 
 
 end Multivariate
 
-/-! ## 4. Exact linear algebra
+/-! ## 5. Exact linear algebra
 
 Matrices over the computable rings, with fraction-free Bareiss elimination for determinants and
 the Newton-sums characteristic polynomial of Basu–Pollack–Roy, both proven equal to Mathlib's

@@ -31,8 +31,9 @@ import Mathlib.Data.List.Sort
 The proof does not look at how divisors are found: `splitFactors_spec` holds for every
 function `find`, because a divisor is used only after it has been checked, and primality is
 `isPrime_eq_true_iff`.  Likewise a proposed list of factors (`factorHint`) is used only if it
-passes `checkFactors` (`checkFactors_spec`, `hinted_spec`).  A list of primes with product `n` is a permutation of
-`Nat.primeFactorsList n` (`Nat.primeFactorsList_unique`), and sorting makes it equal.
+passes `checkFactors` (`checkFactors_spec`, `hinted_spec`).  A list of primes with product
+`n` is a permutation of `Nat.primeFactorsList n` (`Nat.primeFactorsList_unique`), and
+sorting makes it equal.
 -/
 
 namespace Azurite.AzNat
