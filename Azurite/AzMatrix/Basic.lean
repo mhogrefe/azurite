@@ -12,6 +12,7 @@ module
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux
+public import Azurite.Algorithm.Named
 @[expose] public section
 
 /-
@@ -26,6 +27,9 @@ namespace Azurite
 structure AzMatrix (R : Type _) (m n : Nat) where
   data : Vector (Vector R n) m
 deriving DecidableEq
+
+/-- Malachite's `Named`. -/
+instance {R : Type _} (m n : Nat) : Named (AzMatrix R m n) := ⟨"AzMatrix"⟩
 
 variable {R : Type _} {m n : Nat}
 

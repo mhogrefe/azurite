@@ -325,4 +325,19 @@ def sub (a b : AzNat) : AzNat :=
 
 instance : Sub AzNat := ⟨sub⟩
 
+/-- `a - b` if `b ≤ a`, else `none`: Malachite's `checked_sub` (`Nat.psub` on the values).
+One pass of `subGeqLimbs`, as in `sub`, with a final borrow (`a < b`) giving `none`. -/
+def checkedSub (a b : AzNat) : Option AzNat :=
+  if ha : a.limbs.size = 0 then (if b.limbs.size = 0 then some 0 else none)
+  else if hb : b.limbs.size = 0 then some a
+  else if hgt : b.limbs.size > a.limbs.size then none
+  else
+    let r := subGeqLimbs a.limbs b.limbs 0 a.limbs.size 0 b.limbs.size
+              (Nat.zero_add _ ▸ Nat.le_refl _) (Nat.zero_add _ ▸ Nat.le_refl _)
+              (Nat.not_lt.mp hgt)
+              (Nat.pos_of_ne_zero ha)
+              (Nat.pos_of_ne_zero hb)
+    if r.2 then none
+    else some (ofLimbs r.1)
+
 end Azurite.AzNat

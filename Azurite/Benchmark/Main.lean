@@ -19,6 +19,8 @@ import Azurite.Benchmark.AzNatMulModPow2Residue
 import Azurite.Benchmark.AzNatMulModPow2Algorithms
 import Azurite.Benchmark.AzNatSquareModPow2Algorithms
 import Azurite.Benchmark.AzNatSub
+import Azurite.Benchmark.AzNatAddMul
+import Azurite.Benchmark.AzNatOpSites
 import Azurite.Benchmark.AzNatMulAlgorithms
 import Azurite.Benchmark.AzNatMulAlgorithmsToomCook3
 import Azurite.Benchmark.AzNatMulVsNat
@@ -81,7 +83,7 @@ def validBenchmarks : List String :=
    "az_nat_add", "az_nat_add_mod_pow2", "az_nat_add_mod_pow2_residue",
    "az_nat_sub_mod_pow2_residue", "az_nat_mul_mod_pow2_residue",
    "az_nat_mul_mod_pow2_algorithms", "az_nat_square_mod_pow2_algorithms",
-   "az_nat_sub", "az_nat_mul_vs_nat", "az_nat_mul_algorithms",
+   "az_nat_sub", "az_nat_add_mul", "az_nat_op_sites", "az_nat_mul_vs_nat", "az_nat_mul_algorithms",
    "az_nat_mul_algorithms_toomcook3", "az_nat_div_algorithms", "az_nat_div_cross",
    "az_nat_div_newton",
    "az_float_to_string", "az_float_ln", "az_float_ln_series", "az_float_lnp1",
@@ -163,6 +165,8 @@ def main (args : List String) : IO Unit := do
       | "az_nat_mul_mod_pow2_algorithms" => runAzNatMulModPow2Algorithms limit cfg seed
       | "az_nat_square_mod_pow2_algorithms" => runAzNatSquareModPow2Algorithms limit cfg seed
       | "az_nat_sub" => runAzNatSub limit cfg seed
+      | "az_nat_add_mul" => Azurite.Benchmark.AddMul.run cfg
+      | "az_nat_op_sites" => Azurite.Benchmark.OpSites.run
       | "az_nat_mul_vs_nat" => runAzNatMulVsNat limit cfg seed
       | "az_nat_mul_algorithms" => runAzNatMulAlgorithms limit cfg seed
       | "az_nat_mul_algorithms_toomcook3" => runAzNatMulAlgorithmsToomCook3 limit cfg seed

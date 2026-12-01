@@ -39,12 +39,6 @@ namespace Azurite.AzPolynomial
 
 open Polynomial
 
-/-- The magnitude of an `AzInt` represents `natAbs` of the represented
-integer. -/
-theorem _root_.Azurite.AzInt.toNat_abs (z : AzInt) : z.toInt.natAbs = z.abs.toNat := by
-  rw [AzInt.toInt]
-  split <;> simp
-
 /-- A `Nat.gcd` fold divides its initial value. -/
 theorem foldl_gcd_dvd_init (l : List ℕ) (init : ℕ) : l.foldl Nat.gcd init ∣ init := by
   induction l generalizing init with

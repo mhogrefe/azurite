@@ -39,7 +39,7 @@ namespace Azurite.AzNat
 /-- Merge the states of two adjacent ranges, the second of length `n₂`:
 `(P₁ P₂, B₁ B₂, (T₁ B₂) · 2^(s n₂) + P₁ T₂)`. -/
 def expMerge (s n₂ : Nat) (x y : SplitState) : SplitState :=
-  (x.1 * y.1, x.2.1 * y.2.1, ((x.2.2 * y.2.1) <<< (s * n₂)) + x.1 * y.2.2)
+  (x.1 * y.1, x.2.1 * y.2.1, addMulShl (x.1 * y.2.2) x.2.2 y.2.1 (s * n₂))
 
 /-- The single term of index `l`: `p/(2^s (l+1))`, as `(p, l+1, p)`. -/
 def expLeaf (p : AzNat) (l : Nat) : SplitState := (p, ofNat (l + 1), p)

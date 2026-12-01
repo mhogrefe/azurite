@@ -50,10 +50,11 @@ namespace Azurite
   num : AzNat
   den : AzNat
 
-instance : Add Frac := ⟨fun p q => ⟨p.num * q.den + q.num * p.den, p.den * q.den⟩⟩
+instance : Add Frac := ⟨fun p q => ⟨AzNat.mulAddMul p.num q.den q.num p.den, p.den * q.den⟩⟩
 instance : Zero Frac := ⟨⟨0, 1⟩⟩
 
-theorem Frac.add_def (p q : Frac) : p + q = ⟨p.num * q.den + q.num * p.den, p.den * q.den⟩ := rfl
+theorem Frac.add_def (p q : Frac) :
+    p + q = ⟨AzNat.mulAddMul p.num q.den q.num p.den, p.den * q.den⟩ := rfl
 theorem Frac.zero_def : (0 : Frac) = ⟨0, 1⟩ := rfl
 
 /-- The sum of unreduced fractions by a balanced tree. -/

@@ -16,6 +16,7 @@ public import Azurite.AzPolynomial.Basic
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux
+public import Azurite.Algorithm.Named
 
 @[expose] public section
 
@@ -114,6 +115,9 @@ structure AzPolynomialQ where
   last_ne_zero : numerators.back? ≠ some 0
   coprime      : Nat.gcd (listIntGcd numerators.toList) denom = 1
   deriving Repr
+
+/-- Malachite's `Named`. -/
+instance : Named AzPolynomialQ := ⟨"AzPolynomialQ"⟩
 
 namespace AzPolynomialQ
 

@@ -12,6 +12,7 @@ module
 public import Azurite.AzNat.Equiv.Add
 public import Azurite.AzNat.Equiv.Compare
 public import Azurite.AzNat.Equiv.DivBy6
+public import Azurite.AzNat.Equiv.FusedMulAdd
 public import Azurite.AzNat.Equiv.Mul.Basic
 public import Azurite.AzNat.Equiv.Mul.Karatsuba
 public import Azurite.AzNat.Equiv.ShiftLeft
@@ -194,15 +195,16 @@ theorem sum124_toNat (a : Array UInt64) (lo k m : Nat) (h_mk : m ≤ k) :
       = sliceToNat a lo k + 2 * sliceToNat a (lo + k) k + 4 * sliceToNat a (lo + 2 * k) m := by
   unfold sum124
   rw [truncatePad_toNat]
-  · show (ofLimbs (a.extract lo (lo + k)) + mulUInt64 (ofLimbs (a.extract (lo + k) (lo + k + k))) 2
-          + mulUInt64 (ofLimbs (a.extract (lo + 2 * k) (lo + 2 * k + m))) 4).toNat = _
-    rw [toNat_add, toNat_add, toNat_mulUInt64, toNat_mulUInt64,
+  · show (addMulUInt64 (addMulUInt64 (ofLimbs (a.extract lo (lo + k)))
+          (ofLimbs (a.extract (lo + k) (lo + k + k))) 2)
+          (ofLimbs (a.extract (lo + 2 * k) (lo + 2 * k + m))) 4).toNat = _
+    rw [toNat_addMulUInt64, toNat_addMulUInt64,
         toNat_ofLimbs_extract, toNat_ofLimbs_extract, toNat_ofLimbs_extract]
     show _ + _ * (2 : UInt64).toNat + _ * (4 : UInt64).toNat = _
     rw [show (2 : UInt64).toNat = 2 from rfl, show (4 : UInt64).toNat = 4 from rfl]
     ring
   · show (_ : AzNat).toNat < 2^(64*(k+1))
-    rw [toNat_add, toNat_add, toNat_mulUInt64, toNat_mulUInt64,
+    rw [toNat_addMulUInt64, toNat_addMulUInt64,
         toNat_ofLimbs_extract, toNat_ofLimbs_extract, toNat_ofLimbs_extract]
     show _ + _ * (2 : UInt64).toNat + _ * (4 : UInt64).toNat < _
     rw [show (2 : UInt64).toNat = 2 from rfl, show (4 : UInt64).toNat = 4 from rfl]
@@ -562,7 +564,7 @@ theorem toomCook3Interpolate_toNat (v0_az v1_az v2_az vm1_az vinf_az : AzNat)
   | false =>
     simp only [Bool.false_eq_true, ite_false,
                azNat_toNat_hShiftLeft, azNat_toNat_hShiftRight,
-               toNat_add, toNat_sub, toNat_mulUInt64, divBy6_quotient_toNat,
+               toNat_add, toNat_sub, toNat_addMulUInt64, toNat_subMulUInt64, divBy6_quotient_toNat,
                show (2 : UInt64).toNat = 2 from rfl,
                show (3 : UInt64).toNat = 3 from rfl,
                show (2 : Nat) ^ 1 = 2 from rfl]
@@ -570,7 +572,7 @@ theorem toomCook3Interpolate_toNat (v0_az v1_az v2_az vm1_az vinf_az : AzNat)
   | true =>
     simp only [ite_true,
                azNat_toNat_hShiftLeft, azNat_toNat_hShiftRight,
-               toNat_add, toNat_sub, toNat_mulUInt64, divBy6_quotient_toNat,
+               toNat_add, toNat_sub, toNat_addMulUInt64, toNat_subMulUInt64, divBy6_quotient_toNat,
                show (2 : UInt64).toNat = 2 from rfl,
                show (3 : UInt64).toNat = 3 from rfl,
                show (2 : Nat) ^ 1 = 2 from rfl]

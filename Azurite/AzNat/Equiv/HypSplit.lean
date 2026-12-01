@@ -88,7 +88,7 @@ theorem hypSpec_merge {s : HypSeries} {l m n : ℕ} {x y : HypState} (hx : HypSp
       rw [prod_div_distrib, hxP, hxQ]
       push_cast
       rfl
-    simp only [hypMerge, toNat_add, toNat_mul]
+    simp only [hypMerge, toNat_mulAddMul, toNat_mul]
     push_cast
     rw [hsplit, hPQ, ← hxT, ← hyT]
     have h1 := hQ1.ne'

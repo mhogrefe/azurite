@@ -346,6 +346,41 @@ theorem eq_one_iff_toNat (a : AzNat) : a = 1 ↔ a.toNat = 1 := eq_iff_toNat
     · omega
     · omega
 
+
+/-- `unsignedAbsInt64 i` is `|i|`. -/
+@[simp] theorem toNat_unsignedAbsInt64 (i : Int64) :
+    (unsignedAbsInt64 i).toNat = i.toInt.natAbs := by
+  unfold unsignedAbsInt64
+  have h1 : i.toUInt64.toNat = i.toBitVec.toNat := rfl
+  have h2 : i.toInt = i.toBitVec.toInt := rfl
+  have hlt : i.toBitVec.toNat < 2 ^ 64 := i.toBitVec.isLt
+  have hti : i.toBitVec.toInt =
+      if 2 * i.toBitVec.toNat < 2 ^ 64 then (i.toBitVec.toNat : Int)
+      else (i.toBitVec.toNat : Int) - 2 ^ 64 := BitVec.toInt_eq_toNat_cond _
+  have hneg : i < 0 ↔ i.toBitVec.toInt < 0 := by
+    rw [Int64.lt_iff_toInt_lt, h2]; rfl
+  rw [h2]
+  by_cases hi : i < 0
+  · simp only [hi, ↓reduceIte]
+    have hsub : (0 - i.toUInt64).toNat = (2 ^ 64 - i.toUInt64.toNat) % 2 ^ 64 := by
+      rw [UInt64.toNat_sub]; simp
+    rw [hsub, h1]
+    have := hneg.mp hi
+    split_ifs at hti <;> omega
+  · simp only [hi, ↓reduceIte]
+    rw [h1]
+    have := mt hneg.mpr hi
+    split_ifs at hti <;> omega
+
+/-- `eqAbsUInt64 a u` decides `a = |u|`. -/
+@[simp] theorem eqAbsUInt64_eq (a : AzNat) (u : UInt64) :
+    a.eqAbsUInt64 u = true ↔ a.toNat = u.toNat :=
+  beqUInt64_eq a u
+
+/-- `eqAbsInt64 a i` decides `a = |i|`. -/
+@[simp] theorem eqAbsInt64_eq (a : AzNat) (i : Int64) :
+    a.eqAbsInt64 i = true ↔ a.toNat = i.toInt.natAbs := by
+  rw [eqAbsInt64, beqUInt64_eq, toNat_unsignedAbsInt64]
 /-- `(drop lo).take (j+1) = (drop lo).take j ++ [a[lo+j]]`-style decomposition for arrays. -/
 lemma toNatLimbsList_drop_take_succ (a : Array UInt64) (lo j : Nat)
     (h_idx : lo + j < a.size) :

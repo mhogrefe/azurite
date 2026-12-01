@@ -18,6 +18,7 @@ public import Azurite.AzMvPolynomial.MonicMonomialOrder
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux
+public import Azurite.Algorithm.Named
 
 @[expose] public section
 
@@ -35,6 +36,10 @@ structure AzMvPolynomial (n : ℕ) (R : Type _) [Semiring R]
   terms : Array (Monomial n R ord)
   /-- All pairs of monic parts are strictly decreasing (descending order). -/
   sorted : terms.toList.Pairwise (fun a b => a.monic > b.monic)
+
+/-- Malachite's `Named`. -/
+instance {R : Type _} [Semiring R] (n : ℕ) (ord : MonomialOrder) :
+    Named (AzMvPolynomial n R ord) := ⟨"AzMvPolynomial"⟩
 
 instance {R : Type _} [Semiring R] [DecidableEq R] {n : ℕ} {ord : MonomialOrder} :
     DecidableEq (AzMvPolynomial n R ord) :=

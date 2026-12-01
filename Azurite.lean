@@ -15,6 +15,7 @@ This file is part of Azurite.
 Azurite is free software: you can redistribute it and/or modify it under the terms of the Apache
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
+import Azurite.Algorithm.AbsSquared
 import Azurite.Algorithm.BalancedProduct
 import Azurite.Algorithm.DetExpansion
 import Azurite.Algorithm.Equiv.PrimeSieve
@@ -22,6 +23,7 @@ import Azurite.Algorithm.Equiv.SlidingWindowPowAzNat
 import Azurite.Algorithm.Equiv.WindowPowAzNat
 import Azurite.Algorithm.ExactDiv
 import Azurite.Algorithm.FastPow
+import Azurite.Algorithm.Named
 import Azurite.Algorithm.NormalizedGcd
 import Azurite.Algorithm.PrimeSieve
 import Azurite.Algorithm.SlidingWindowPow
@@ -367,6 +369,7 @@ import Azurite.AzFloat.Equiv.Mul
 import Azurite.AzFloat.Equiv.MulAddMul
 import Azurite.AzFloat.Equiv.MulAddMulRat
 import Azurite.AzFloat.Equiv.MulRat
+import Azurite.AzFloat.Equiv.NatPrimitiveFloat
 import Azurite.AzFloat.Equiv.NegRound
 import Azurite.AzFloat.Equiv.OfString
 import Azurite.AzFloat.Equiv.OmegaConstant
@@ -557,6 +560,7 @@ import Azurite.AzFloat.Mul
 import Azurite.AzFloat.MulAddMul
 import Azurite.AzFloat.MulAddMulRat
 import Azurite.AzFloat.MulRat
+import Azurite.AzFloat.NatPrimitiveFloat
 import Azurite.AzFloat.OfString
 import Azurite.AzFloat.OmegaConstant
 import Azurite.AzFloat.OneDivPiBracket
@@ -900,6 +904,7 @@ import Azurite.AzMvRationalFunction.Parse
 import Azurite.AzMvRationalFunction.ToString
 import Azurite.AzNat.Add
 import Azurite.AzNat.AddModPow2
+import Azurite.AzNat.AddMul
 import Azurite.AzNat.AtanhSplit
 import Azurite.AzNat.Basic
 import Azurite.AzNat.BlockRem
@@ -932,6 +937,7 @@ import Azurite.AzNat.DivMod10p19
 import Azurite.AzNat.DivRound
 import Azurite.AzNat.Equiv.Add
 import Azurite.AzNat.Equiv.AddModPow2
+import Azurite.AzNat.Equiv.AddMul
 import Azurite.AzNat.Equiv.AtanhSplit
 import Azurite.AzNat.Equiv.Basic
 import Azurite.AzNat.Equiv.BlockRem
@@ -974,6 +980,7 @@ import Azurite.AzNat.Equiv.Factor.Divisors
 import Azurite.AzNat.Equiv.Factor.InverseTotient
 import Azurite.AzNat.Equiv.Factor.LenstraDivisors
 import Azurite.AzNat.Equiv.Factor.Totient
+import Azurite.AzNat.Equiv.FusedMulAdd
 import Azurite.AzNat.Equiv.Garner
 import Azurite.AzNat.Equiv.Gcd
 import Azurite.AzNat.Equiv.Gcd.Binary
@@ -1004,6 +1011,7 @@ import Azurite.AzNat.Equiv.Mul.ToomCook3
 import Azurite.AzNat.Equiv.Mul.ToomCook4
 import Azurite.AzNat.Equiv.Mul.ToomEval
 import Azurite.AzNat.Equiv.Mul.ToomUnbalanced
+import Azurite.AzNat.Equiv.MulAddMul
 import Azurite.AzNat.Equiv.MulModPow2.Dispatch
 import Azurite.AzNat.Equiv.MulModPow2.Karatsuba
 import Azurite.AzNat.Equiv.MulModPow2.Schoolbook
@@ -1045,6 +1053,7 @@ import Azurite.AzNat.Equiv.SquareModPow2.Karatsuba
 import Azurite.AzNat.Equiv.SquareModPow2.ToomCook3
 import Azurite.AzNat.Equiv.Sub
 import Azurite.AzNat.Equiv.SubModPow2
+import Azurite.AzNat.Equiv.SubMul
 import Azurite.AzNat.Equiv.SumProduct
 import Azurite.AzNat.Equiv.TestBit
 import Azurite.AzNat.Equiv.ToStringBase
@@ -1070,6 +1079,7 @@ import Azurite.AzNat.Factor.QuadraticSieve.Relation
 import Azurite.AzNat.Factor.QuadraticSieve.Sieve
 import Azurite.AzNat.Factor.RhoTwoWord
 import Azurite.AzNat.Factor.Totient
+import Azurite.AzNat.FusedMulAdd
 import Azurite.AzNat.Garner
 import Azurite.AzNat.Gcd
 import Azurite.AzNat.Gcd.Binary
@@ -1101,6 +1111,7 @@ import Azurite.AzNat.Mul.ToomCook3
 import Azurite.AzNat.Mul.ToomCook4
 import Azurite.AzNat.Mul.ToomEval
 import Azurite.AzNat.Mul.ToomUnbalanced
+import Azurite.AzNat.MulAddMul
 import Azurite.AzNat.MulModPow2.Dispatch
 import Azurite.AzNat.MulModPow2.Karatsuba
 import Azurite.AzNat.MulModPow2.Schoolbook
@@ -1144,6 +1155,7 @@ import Azurite.AzNat.SquareModPow2.Schoolbook
 import Azurite.AzNat.SquareModPow2.ToomCook3
 import Azurite.AzNat.Sub
 import Azurite.AzNat.SubModPow2
+import Azurite.AzNat.SubMul
 import Azurite.AzNat.SumProduct
 import Azurite.AzNat.TestBit
 import Azurite.AzNat.ToStringBase

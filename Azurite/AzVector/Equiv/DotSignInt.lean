@@ -16,6 +16,7 @@ public import Azurite.AzInt.Equiv.Mul
 public import Azurite.AzInt.Equiv.Add
 public import Azurite.AzInt.Equiv.RingEquiv
 public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.MulAddMul
 
 @[expose] public section
 
@@ -42,14 +43,14 @@ def mag (p : AzNat × AzNat) : ℕ := p.1.toNat * p.2.toNat
 theorem toNat_sumProducts (l : List (AzNat × AzNat)) :
     (sumProducts l).toNat = (l.map mag).sum := by
   unfold sumProducts
-  suffices h : ∀ acc : AzNat, (l.foldl (fun acc p => acc + p.1 * p.2) acc).toNat
+  suffices h : ∀ acc : AzNat, (l.foldl (fun acc p => AzNat.addMul acc p.1 p.2) acc).toNat
       = acc.toNat + (l.map mag).sum by
     simpa [AzNat.toNat_zero] using h 0
   induction l with
   | nil => intro acc; simp
   | cons p ps ih =>
     intro acc
-    rw [List.foldl_cons, ih, AzNat.toNat_add, AzNat.toNat_mul, List.map_cons, List.sum_cons]
+    rw [List.foldl_cons, ih, AzNat.toNat_addMul, List.map_cons, List.sum_cons]
     unfold mag
     ring
 

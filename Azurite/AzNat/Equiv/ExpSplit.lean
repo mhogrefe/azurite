@@ -85,7 +85,8 @@ theorem expSpec_merge (p : AzNat) {s l m n : ℕ} {x y : SplitState} (hx : ExpSp
         push_cast
         ring
       · exact prod_congr rfl fun i _ => by rw [show l + (m + i) + 1 = l + m + i + 1 by ring]
-    simp only [expMerge, toNat_add, toNat_mul, toNat_hShiftLeft, Nat.shiftLeft_eq]
+    simp only [expMerge, toNat_addMulShl, toNat_mul]
+    rw [Nat.add_comm]
     push_cast
     rw [hsplit, ← hxT, ← hyT, show s * (m + n) = s * m + s * n by ring, pow_add]
     have hB1' := hB1.ne'

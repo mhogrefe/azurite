@@ -28,6 +28,7 @@ module
 public import Azurite.AzNat.Garner
 public import Azurite.AzNat.Equiv.InvMod
 public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.AddMul
 public import Azurite.AzNat.Equiv.Mul.Dispatch
 public import Azurite.AzNat.Equiv.Div.DivMod
 public import Azurite.AzNat.Equiv.RingEquiv
@@ -41,7 +42,7 @@ namespace AzNat
 theorem toNat_garnerStep (mᵢ μ c nᵢ x : AzNat) :
     (garnerStep mᵢ μ c nᵢ x).toNat
       = CP.garnerStep mᵢ.toNat μ.toNat c.toNat nᵢ.toNat x.toNat := by
-  rw [garnerStep, CP.garnerStep, toNat_add, toNat_mul, toNat_mod,
+  rw [garnerStep, CP.garnerStep, toNat_addMul, toNat_mod,
     toNat_mul, toNat_add, toNat_mod, toNat_sub, toNat_mod]
 
 theorem toNat_garnerLoop (μ : AzNat) (ms : List AzNat) :

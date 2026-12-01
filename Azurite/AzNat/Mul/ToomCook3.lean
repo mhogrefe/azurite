@@ -11,6 +11,7 @@ module
 
 public import Azurite.AzNat.Compare
 public import Azurite.AzNat.DivBy6
+public import Azurite.AzNat.FusedMulAdd
 public import Azurite.AzNat.Mul.Karatsuba
 public import Azurite.AzNat.ShiftLeft
 public import Azurite.AzNat.ShiftRight
@@ -86,7 +87,7 @@ def sum124 (a : Array UInt64) (lo k m : Nat) : Array UInt64 :=
   let s0 : AzNat := ofLimbs (a.extract lo (lo + k))
   let s1 : AzNat := ofLimbs (a.extract (lo + k) (lo + k + k))
   let s2 : AzNat := ofLimbs (a.extract (lo + 2 * k) (lo + 2 * k + m))
-  truncatePad (s0 + mulUInt64 s1 2 + mulUInt64 s2 4).limbs (k + 1)
+  truncatePad (addMulUInt64 (addMulUInt64 s0 s1 2) s2 4).limbs (k + 1)
 
 /-- `|a_0 - a_1 + a_2|` in a fresh `(k + 1)`-limb buffer plus a sign bit
     (`true` when the unsigned value is `≥ 0`). -/
@@ -126,12 +127,12 @@ theorem diffM1_size_ge (a : Array UInt64) (lo k m : Nat) :
 def toomCook3Interpolate (v0_az v1_az v2_az vm1_az vinf_az : AzNat)
     (vm1_sign : Bool) (k : Nat) : AzNat :=
   -- (3 v_0 + v_2 + 2 v_-1) / 6  with v_-1 signed.
-  let three_v0_plus_v2 := mulUInt64 v0_az 3 + v2_az
-  let two_vm1 := mulUInt64 vm1_az 2
+  -- (one fused pass each: `addMulUInt64`, `subMulUInt64`)
+  let three_v0_plus_v2 := addMulUInt64 v2_az v0_az 3
   let t1_num : AzNat :=
-    if vm1_sign then three_v0_plus_v2 + two_vm1
-    else three_v0_plus_v2 - two_vm1
-  let t1 := (divBy6 t1_num).1 - mulUInt64 vinf_az 2
+    if vm1_sign then addMulUInt64 three_v0_plus_v2 vm1_az 2
+    else subMulUInt64 three_v0_plus_v2 vm1_az 2
+  let t1 := subMulUInt64 (divBy6 t1_num).1 vinf_az 2
   -- (v_1 + v_-1) / 2  with v_-1 signed.
   let t2_num : AzNat :=
     if vm1_sign then v1_az + vm1_az

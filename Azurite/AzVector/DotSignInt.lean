@@ -15,6 +15,7 @@ public import Azurite.AzInt.Parse
 public import Azurite.AzInt.Add
 public import Azurite.AzInt.Mul
 public import Azurite.AzNat.Sub
+public import Azurite.AzNat.MulAddMul
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux
@@ -61,7 +62,7 @@ def extractMax : List (AzNat × AzNat) → Option ((AzNat × AzNat) × List (AzN
       if q.1.size + q.2.size ≤ p.1.size + p.2.size then some (p, ps) else some (q, p :: rest)
 
 /-- `Σ x · y` over a list of pairs. -/
-def sumProducts (l : List (AzNat × AzNat)) : AzNat := l.foldl (fun acc p => acc + p.1 * p.2) 0
+def sumProducts (l : List (AzNat × AzNat)) : AzNat := l.foldl (fun acc p => AzNat.addMul acc p.1 p.2) 0
 
 /-- The largest `size x + size y` over a list of pairs. -/
 def maxSize (l : List (AzNat × AzNat)) : Nat := l.foldl (fun m p => max m (p.1.size + p.2.size)) 0

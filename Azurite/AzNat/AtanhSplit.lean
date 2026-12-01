@@ -12,6 +12,7 @@ module
 public import Azurite.AzNat.Conversion
 public import Azurite.AzNat.Instances
 public import Azurite.AzNat.Mul
+public import Azurite.AzNat.MulAddMul
 
 @[expose] public section
 
@@ -43,7 +44,7 @@ abbrev SplitState := AzNat × AzNat × AzNat
 
 /-- Merge the states of two adjacent ranges: `(T₁ B₂ Q₂ + B₁ T₂, B₁ B₂, Q₁ Q₂)`. -/
 def splitMerge (x y : SplitState) : SplitState :=
-  (x.1 * y.2.1 * y.2.2 + x.2.1 * y.1, x.2.1 * y.2.1, x.2.2 * y.2.2)
+  (mulAddMul (x.1 * y.2.1) y.2.2 x.2.1 y.1, x.2.1 * y.2.1, x.2.2 * y.2.2)
 
 /-- The single term of index `l`: `1/((2l+1) q²)`, as `(1, 2l+1, q²)`. -/
 def atanhLeaf (q2 : AzNat) (l : Nat) : SplitState := (ofNat 1, ofNat (2 * l + 1), q2)

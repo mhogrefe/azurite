@@ -14,6 +14,7 @@ public import Azurite.AzNat.Equiv.IsMultipleOfPow2
 public import Azurite.AzNat.Equiv.ShiftLeft
 public import Azurite.AzNat.Equiv.Size
 public import Mathlib.Data.Nat.Size
+public import Azurite.Algorithm.Named
 
 @[expose] public section
 
@@ -79,6 +80,9 @@ inductive AzFloat where
   | finite (sign : Bool) (exponent : AzInt) (precision : Nat) (significand : AzNat)
       (valid : AzFloat.FiniteValid precision significand)
   deriving DecidableEq
+
+/-- Malachite's `Named`. -/
+instance : Named AzFloat := ⟨"AzFloat"⟩
 
 namespace AzFloat
 

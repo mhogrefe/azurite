@@ -11,6 +11,7 @@ module
 
 public import Mathlib.Algebra.Polynomial.Basic
 public import Mathlib.Algebra.Algebra.Basic
+public import Azurite.Algorithm.Named
 
 @[expose] public section
 
@@ -39,6 +40,9 @@ structure AzPolynomial (R : Type _) [Semiring R] where
   -- If the array is non-empty, the last element is not 0
   last_ne_zero : coeffs.back? ≠ some 0
 deriving Repr, DecidableEq
+
+/-- Malachite's `Named`. -/
+instance {R : Type _} [Semiring R] : Named (AzPolynomial R) := ⟨"AzPolynomial"⟩
 
 @[ext] lemma AzPolynomial.ext {R : Type _} [Semiring R] {p q : Azurite.AzPolynomial R} (h : p.coeffs = q.coeffs) : p = q := by
   cases p

@@ -9,7 +9,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 module
 
-public import Azurite.AzNat.Mul
+public import Azurite.AzNat.AddMul
 public import Azurite.AzNat.LimbDigits
 public import Azurite.AzNat.OfLimbDigitsPow2
 public import Azurite.UInt64.MaxPow
@@ -34,7 +34,7 @@ def AzNat.ofBase10Digits (digits : Array UInt64) : AzNat :=
     UInt64.ofDigits 10 (digits.extract chunkStart chunkEnd)
   let PNat : AzNat := AzNat.ofLimbs #[P]
   superDigits.foldr (init := (0 : AzNat)) fun d acc =>
-    acc * PNat + AzNat.ofLimbs #[d]
+    AzNat.addMul (AzNat.ofLimbs #[d]) acc PNat
 
 /-- `ofLimbDigits b digits` reconstructs an `AzNat` from its base-`b`
     digit array (LSB-first), the left inverse of `AzNat.limbDigits b`.
@@ -55,7 +55,8 @@ def AzNat.ofBase10Digits (digits : Array UInt64) : AzNat :=
       `E`-digit chunk (each super-digit fits in a `UInt64` because
       every base-`b` digit is `< b` and `b^E < 2^64`), then run
       Horner's scheme over the super-digits to build the `AzNat`:
-      `acc := acc * P + d`, walked MSB-first via `Array.foldr`. -/
+      `acc := acc * P + d` (one fused pass, `AzNat.addMul`, since `P` is one limb), walked
+      MSB-first via `Array.foldr`. -/
 def AzNat.ofLimbDigits (b : UInt64) (digits : Array UInt64) : AzNat :=
   if b < 2 then 0
   else if b.isPowerOfTwo then
@@ -72,6 +73,6 @@ def AzNat.ofLimbDigits (b : UInt64) (digits : Array UInt64) : AzNat :=
       UInt64.ofDigits b (digits.extract chunkStart chunkEnd)
     let PNat : AzNat := AzNat.ofLimbs #[P]
     superDigits.foldr (init := (0 : AzNat)) fun d acc =>
-      acc * PNat + AzNat.ofLimbs #[d]
+      AzNat.addMul (AzNat.ofLimbs #[d]) acc PNat
 
 end Azurite

@@ -10,6 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.AzNat.Factor.QuadraticSieve.Sieve
+public import Azurite.AzNat.AddMul
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux
@@ -205,9 +206,10 @@ def polyValue (P : Poly) (M i : Nat) : Bool × AzNat :=
   let xNeg := decide (i < M)
   let x := ofNat (if xNeg then M - i else i - M)
   let ax2 := P.A * x * x
-  let bx2 := ofNat 2 * P.b * x
-  let pos := if xNeg == P.bNeg then ax2 + bx2 else ax2
-  let neg := if xNeg == P.bNeg then P.C' else P.C' + bx2
+  -- `2 b x` is added in one fused pass (`2x` is one limb), never formed
+  let x2 := ofNat (2 * (if xNeg then M - i else i - M))
+  let pos := if xNeg == P.bNeg then addMul ax2 P.b x2 else ax2
+  let neg := if xNeg == P.bNeg then P.C' else addMul P.C' P.b x2
   if neg ≤ pos then (false, pos - neg) else (true, neg - pos)
 
 /-- `H = A x + b mod n` for `x = i − M`. -/

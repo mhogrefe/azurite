@@ -12,6 +12,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -- Built (and thereby run, since `#guard` checks at elaboration time)
 -- via `lake test`.
 import Azurite.Algorithm.Tests.FastPow
+import Azurite.Algorithm.Tests.Named
 import Azurite.Algorithm.Tests.PrimeSieve
 import Azurite.Algorithm.Tests.SlidingWindowPow
 import Azurite.AzComplexFloat.Tests.Arith
@@ -153,6 +154,7 @@ import Azurite.AzFloat.Tests.Mul
 import Azurite.AzFloat.Tests.MulAddMul
 import Azurite.AzFloat.Tests.MulAddMulRat
 import Azurite.AzFloat.Tests.MulRat
+import Azurite.AzFloat.Tests.NatPrimitiveFloat
 import Azurite.AzFloat.Tests.OfString
 import Azurite.AzFloat.Tests.OmegaConstant
 import Azurite.AzFloat.Tests.Pi
@@ -229,6 +231,7 @@ import Azurite.AzInt.Tests.CompareProducts
 import Azurite.AzInt.Tests.DivMod
 import Azurite.AzInt.Tests.ExtendedGcd
 import Azurite.AzInt.Tests.ExtendedGcd.Binary
+import Azurite.AzInt.Tests.Instances
 import Azurite.AzInt.Tests.NormalizedGcd
 import Azurite.AzInt.Tests.Parse
 import Azurite.AzInt.Tests.Pow
@@ -266,6 +269,7 @@ import Azurite.AzMvRationalFunction.Tests.Eval
 import Azurite.AzMvRationalFunction.Tests.Instances
 import Azurite.AzMvRationalFunction.Tests.OfAzRationalFunction
 import Azurite.AzMvRationalFunction.Tests.Parse
+import Azurite.AzNat.Tests.AddMul
 import Azurite.AzNat.Tests.AtanhSplit
 import Azurite.AzNat.Tests.BlockRem
 import Azurite.AzNat.Tests.Combinatorics.Bell
@@ -286,6 +290,7 @@ import Azurite.AzNat.Tests.Conversion
 import Azurite.AzNat.Tests.Div
 import Azurite.AzNat.Tests.DivNewton
 import Azurite.AzNat.Tests.DivRound
+import Azurite.AzNat.Tests.Equiv.Compare
 import Azurite.AzNat.Tests.Equiv.Prime.Pratt
 import Azurite.AzNat.Tests.ExpSplit
 import Azurite.AzNat.Tests.Factor
@@ -317,6 +322,7 @@ import Azurite.AzNat.Tests.LogBase
 import Azurite.AzNat.Tests.LogBase2
 import Azurite.AzNat.Tests.ModPow2
 import Azurite.AzNat.Tests.Montgomery
+import Azurite.AzNat.Tests.MulAddMul
 import Azurite.AzNat.Tests.MulModPow2.Karatsuba
 import Azurite.AzNat.Tests.MulModPow2.Schoolbook
 import Azurite.AzNat.Tests.MulModPow2.ToomCook3
@@ -346,6 +352,8 @@ import Azurite.AzNat.Tests.SquareModPow2.Dispatch
 import Azurite.AzNat.Tests.SquareModPow2.Karatsuba
 import Azurite.AzNat.Tests.SquareModPow2.Schoolbook
 import Azurite.AzNat.Tests.SquareModPow2.ToomCook3
+import Azurite.AzNat.Tests.Sub
+import Azurite.AzNat.Tests.SubMul
 import Azurite.AzNat.Tests.SumProduct
 import Azurite.AzNat.Tests.ToStringBase
 import Azurite.AzNat.Tests.ToomCook

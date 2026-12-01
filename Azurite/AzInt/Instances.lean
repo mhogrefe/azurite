@@ -12,6 +12,8 @@ module
 public import Azurite.AzInt.Equiv.Mul
 public import Azurite.AzInt.Equiv.Sub
 public import Azurite.AzInt.Equiv.Pow
+public import Azurite.Algorithm.AbsSquared
+public import Azurite.AzNat.Instances
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux
@@ -126,5 +128,24 @@ instance : NoZeroDivisors AzInt where
     · right; exact toInt_injective (by rw [hb]; rfl)
 
 instance : IsDomain AzInt := {}
+
+/-- `|z|²` as an `AzNat`: the square of the magnitude. -/
+instance : AbsSquared AzInt AzNat := ⟨fun z => AzNat.square z.abs⟩
+
+/-- The magnitude of an `AzInt` represents `natAbs` of the represented integer. -/
+theorem toNat_abs (z : AzInt) : z.toInt.natAbs = z.abs.toNat := by
+  unfold toInt
+  split <;> simp
+
+/-- `|z|²` has value `|z|²`. -/
+@[simp] theorem toNat_absSquared (z : AzInt) :
+    (AbsSquared.absSquared z).toNat = z.toInt.natAbs ^ 2 := by
+  show (AzNat.square z.abs).toNat = _
+  rw [AzNat.toNat_square, ← toNat_abs]
+
+/-- `|z|²` is `z²` as an integer. -/
+theorem toNat_absSquared_cast (z : AzInt) :
+    ((AbsSquared.absSquared z).toNat : Int) = z.toInt ^ 2 := by
+  rw [toNat_absSquared, Nat.cast_pow, Int.natCast_natAbs, sq_abs]
 
 end Azurite.AzInt

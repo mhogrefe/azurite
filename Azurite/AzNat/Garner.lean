@@ -32,6 +32,7 @@ public import Azurite.AzNat.InvMod
 public import Azurite.AzNat.Div
 public import Azurite.AzNat.Sub
 public import Azurite.AzNat.Instances
+public import Azurite.AzNat.AddMul
 public import Azurite.AzNat.ParseBase
 public import Azurite.AzNat.ToStringBase
 
@@ -44,7 +45,7 @@ namespace AzNat
 /-- The inner-loop update of step 2 (the book's
 `u := ((nᵢ − n) cᵢ) mod mᵢ; n := n + u μᵢ`, underflow-free). -/
 def garnerStep (mᵢ μ c nᵢ x : AzNat) : AzNat :=
-  x + ((nᵢ % mᵢ + (mᵢ - x % mᵢ)) * c) % mᵢ * μ
+  addMul x (((nᵢ % mᵢ + (mᵢ - x % mᵢ)) * c) % mᵢ) μ
 
 /-- **Step 1 (precomputation)**: the triples `(m_i, μ_i, c_i)` for
 `1 ≤ i < r`, driven by the running product `μ` (initially `m_0`). -/

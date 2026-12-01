@@ -26,6 +26,7 @@ public import Azurite.AzNat.Equiv.Sub
 public import Azurite.AzNat.Equiv.Basic
 public import Mathlib.Data.Nat.Cast.Defs
 public import Mathlib.Tactic.Positivity
+public import Azurite.Algorithm.Named
 
 @[expose] public section
 
@@ -48,6 +49,9 @@ structure AzZModPow2 (k : Nat) where
   /-- Canonicity: `val` is reduced modulo `2^k`. -/
   isLt : val.toNat < 2 ^ k
   deriving DecidableEq
+
+/-- Malachite's `Named`. -/
+instance (k : Nat) : Named (AzZModPow2 k) := ⟨"AzZModPow2"⟩
 
 namespace AzZModPow2
 

@@ -10,6 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.AzNat.Gcd
+public import Azurite.Algorithm.Named
 
 @[expose] public section
 
@@ -43,6 +44,9 @@ structure AzRat where
   /-- The numerator and denominator are coprime (the fraction is reduced). -/
   reduced : AzNat.coprime num den = true
   deriving DecidableEq
+
+/-- Malachite's `Named`. -/
+instance : Named AzRat := ⟨"AzRat"⟩
 
 namespace AzRat
 

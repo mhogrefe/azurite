@@ -26,6 +26,7 @@ public import Azurite.AzNat.Equiv.Compare
 public import Azurite.AzNat.Size
 public import Azurite.AzNat.Equiv.Size
 import all Init.Data.Nat.Power2.Basic
+public import Azurite.Algorithm.Named
 
 @[expose] public section
 
@@ -66,6 +67,9 @@ structure AzFermat (N : Nat) where
   /-- Canonicity. -/
   isLe : val.toNat ≤ 2 ^ N
   deriving DecidableEq
+
+/-- Malachite's `Named`. -/
+instance (N : Nat) : Named (AzFermat N) := ⟨"AzFermat"⟩
 
 namespace AzFermat
 

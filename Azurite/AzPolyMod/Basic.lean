@@ -21,6 +21,7 @@ public import Azurite.AzMvPolynomial.ParsableCoeff.AzZMod
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux
+public import Azurite.Algorithm.Named
 
 @[expose] public section
 
@@ -66,6 +67,9 @@ structure AzPolyMod (f : AzPolynomial R) where
   /-- Canonicity: `val` is reduced modulo `f` (degree below `deg f`), or `f = 0`. -/
   isReduced : val.coeffs.size < f.coeffs.size ∨ f.coeffs.size = 0
 deriving DecidableEq
+
+/-- Malachite's `Named`. -/
+instance (f : AzPolynomial R) : Named (AzPolyMod f) := ⟨"AzPolyMod"⟩
 
 namespace AzPolyMod
 

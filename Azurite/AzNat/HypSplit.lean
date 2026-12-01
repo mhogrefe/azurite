@@ -46,7 +46,7 @@ abbrev HypState := AzNat × AzNat × AzNat
 
 /-- Merge the states of two adjacent ranges: `(P₁ P₂, Q₁ Q₂, T₁ Q₂ + P₁ T₂)`. -/
 def hypMerge (x y : HypState) : HypState :=
-  (x.1 * y.1, x.2.1 * y.2.1, x.2.2 * y.2.1 + x.1 * y.2.2)
+  (x.1 * y.1, x.2.1 * y.2.1, mulAddMul x.2.2 y.2.1 x.1 y.2.2)
 
 /-- The empty range. -/
 def hypEmpty : HypState := (ofNat 1, ofNat 1, ofNat 0)

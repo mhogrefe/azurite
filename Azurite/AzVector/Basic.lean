@@ -12,6 +12,7 @@ module
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux
+public import Azurite.Algorithm.Named
 @[expose] public section
 
 /-
@@ -27,6 +28,9 @@ namespace Azurite
 structure AzVector (R : Type _) (n : Nat) where
   /-- The underlying `Vector`. -/
   data : Vector R n
+
+/-- Malachite's `Named`. -/
+instance {R : Type _} (n : Nat) : Named (AzVector R n) := ⟨"AzVector"⟩
 
 variable {R : Type _} {n : Nat}
 

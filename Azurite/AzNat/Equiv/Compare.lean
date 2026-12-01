@@ -13,6 +13,7 @@ public import Azurite.AzNat.Compare
 public import Azurite.AzNat.Equiv.Basic
 public import Azurite.AzNat.Equiv.Conversion
 public import Mathlib.Tactic.NthRewrite
+public import Mathlib.Order.BoundedOrder.Basic
 
 @[expose] public section
 
@@ -413,6 +414,16 @@ instance : LinearOrder AzNat where
   compare := compare
   compare_eq_compareOfLessAndEq := compare_eq_compareOfLessAndEq
 
+/-- `0` is the least `AzNat`: Malachite's `Natural::MIN` (`Min` trait) is `⊥`. -/
+instance : OrderBot AzNat where
+  bot := 0
+  bot_le a := (le_iff_toNat_le 0 a).mpr (Nat.zero_le _)
+
+/-- `⊥ = 0` (Malachite's `Natural::MIN = 0`). -/
+theorem bot_eq_zero : (⊥ : AzNat) = 0 := rfl
+
+@[simp] theorem toNat_bot : (⊥ : AzNat).toNat = 0 := rfl
+
 theorem compareUInt64_eq (a : AzNat) (u : UInt64) :
     a.compareUInt64 u = Ord.compare a.toNat u.toNat := by
   unfold compareUInt64 toNat
@@ -497,6 +508,16 @@ theorem compareInt64_eq (a : AzNat) (i : Int64) :
         · omega
         · omega
     rw [compare_nat_cast_int, h_eq]
+
+/-- `compareAbsUInt64 a u` compares `a` with `|u| = u`. -/
+theorem compareAbsUInt64_eq (a : AzNat) (u : UInt64) :
+    a.compareAbsUInt64 u = Ord.compare a.toNat u.toNat :=
+  compareUInt64_eq a u
+
+/-- `compareAbsInt64 a i` compares `a` with `|i|`. -/
+theorem compareAbsInt64_eq (a : AzNat) (i : Int64) :
+    a.compareAbsInt64 i = Ord.compare a.toNat i.toInt.natAbs := by
+  rw [compareAbsInt64, compareUInt64_eq, toNat_unsignedAbsInt64]
 
 instance : WellFoundedLT AzNat :=
   Subrelation.wf (fun {a b : AzNat} (hlt : a < b) => (lt_iff_toNat_lt a b).mp hlt)

@@ -18,6 +18,7 @@ public import Azurite.AzRat.Conversion
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux
+public import Azurite.Algorithm.Named
 
 @[expose] public section
 
@@ -72,6 +73,10 @@ structure AzMvRationalFunction (n : ℕ) (ord : MonomialOrder := .Degrevlex) whe
   /-- The zero function is `0 · 1/1` (canonical zero). -/
   zero_norm : factor = 0 → num = 1 ∧ den = 1
   deriving DecidableEq
+
+/-- Malachite's `Named`. -/
+instance (n : ℕ) (ord : MonomialOrder) : Named (AzMvRationalFunction n ord) :=
+  ⟨"AzMvRationalFunction"⟩
 
 namespace AzMvRationalFunction
 

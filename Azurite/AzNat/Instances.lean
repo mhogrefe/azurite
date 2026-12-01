@@ -12,6 +12,7 @@ module
 public import Azurite.AzNat.Equiv.Mul.Dispatch
 public import Azurite.AzNat.Equiv.Square.Dispatch
 public import Azurite.Algorithm.SlidingWindowPow
+public import Azurite.Algorithm.AbsSquared
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux
@@ -26,6 +27,16 @@ multiplication. Overrides the low-priority default `Square` instance. -/
 instance instSquareAzNat : Azurite.Square AzNat where
   square := AzNat.square
   square_eq a := toNat_injective (by rw [toNat_square, toNat_mul, pow_two])
+
+/-- `|n|² = n²`, by the dedicated `square`. -/
+instance : AbsSquared AzNat AzNat := ⟨AzNat.square⟩
+
+/-- `absSquared` is squaring on `AzNat`. -/
+theorem absSquared_eq_square (n : AzNat) : AbsSquared.absSquared n = Square.square n := rfl
+
+/-- `|n|²` has value `n²`. -/
+@[simp] theorem toNat_absSquared (n : AzNat) : (AbsSquared.absSquared n).toNat = n.toNat ^ 2 :=
+  toNat_square n
 
 instance : CommSemiring AzNat where
   add_assoc a b c := toNat_injective (by simp [toNat_add, Nat.add_assoc])

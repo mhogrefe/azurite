@@ -11,6 +11,7 @@ module
 
 public import Azurite.AzNat.Basic
 public import Azurite.AzNat.Compare
+public import Azurite.Algorithm.Named
 
 @[expose] public section
 
@@ -21,6 +22,9 @@ structure AzInt where
   abs : AzNat
   zero_sign : abs = 0 → sign = true
   deriving DecidableEq
+
+/-- Malachite's `Named`. -/
+instance : Named AzInt := ⟨"AzInt"⟩
 
 instance : OfNat AzInt 0 := ⟨{ sign := true, abs := 0, zero_sign := fun _ => rfl}⟩
 instance : OfNat AzInt 1 := ⟨{ sign := true, abs := 1, zero_sign := by intro h; contradiction}⟩

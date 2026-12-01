@@ -11,6 +11,7 @@ module
 
 public import Azurite.AzNat.AtanhSplit
 public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.MulAddMul
 public import Azurite.AzNat.Equiv.Pow
 public import Azurite.Texts.BrentZimmermann.Chapter4.Ln2BinarySplitting
 public import Azurite.Texts.BrentZimmermann.Chapter4.PiBinarySplitting
@@ -92,7 +93,7 @@ theorem spec_splitMerge {s : SplitSeries} {l m n : ℕ} {x y : SplitState} (hx :
       rw [show l + (m + k) = l + m + k by omega, show m + k + 1 = (k + 1) + m by ring, pow_add,
         div_div]
       ring
-    simp only [splitMerge, toNat_add, toNat_mul]
+    simp only [splitMerge, toNat_mulAddMul, toNat_mul]
     push_cast
     rw [hsplit, ← hxT, ← hyT, hxQ]
     push_cast

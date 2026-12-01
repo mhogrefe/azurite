@@ -24,6 +24,7 @@ public import Azurite.AzNat.Equiv.Compare
 public import Azurite.AzNat.Equiv.Basic
 public import Azurite.Algorithm.FastPow
 public import Mathlib.Data.Nat.Cast.Defs
+public import Azurite.Algorithm.Named
 
 @[expose] public section
 
@@ -56,6 +57,9 @@ structure AzZMod (m : AzNat) where
   /-- Canonicity: `val` is reduced modulo `m`. -/
   isLt : val.toNat < m.toNat
   deriving DecidableEq
+
+/-- Malachite's `Named`. -/
+instance (m : AzNat) : Named (AzZMod m) := ⟨"AzZMod"⟩
 
 namespace AzZMod
 

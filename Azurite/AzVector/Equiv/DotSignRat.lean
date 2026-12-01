@@ -36,7 +36,7 @@ instance : AddMonoid Frac where
   add_assoc p q r := by
     ext
     · apply AzNat.toNat_injective
-      simp only [Frac.add_def, AzNat.toNat_add, AzNat.toNat_mul]
+      simp only [Frac.add_def, AzNat.toNat_mulAddMul, AzNat.toNat_mul]
       ring
     · apply AzNat.toNat_injective
       simp only [Frac.add_def, AzNat.toNat_mul]
@@ -44,7 +44,7 @@ instance : AddMonoid Frac where
   zero_add p := by
     ext
     · apply AzNat.toNat_injective
-      simp only [Frac.add_def, Frac.zero_def, AzNat.toNat_add, AzNat.toNat_mul, AzNat.toNat_zero,
+      simp only [Frac.add_def, Frac.zero_def, AzNat.toNat_mulAddMul, AzNat.toNat_zero,
         AzNat.toNat_one]
       ring
     · apply AzNat.toNat_injective
@@ -53,7 +53,7 @@ instance : AddMonoid Frac where
   add_zero p := by
     ext
     · apply AzNat.toNat_injective
-      simp only [Frac.add_def, Frac.zero_def, AzNat.toNat_add, AzNat.toNat_mul, AzNat.toNat_zero,
+      simp only [Frac.add_def, Frac.zero_def, AzNat.toNat_mulAddMul, AzNat.toNat_zero,
         AzNat.toNat_one]
       ring
     · apply AzNat.toNat_injective
@@ -68,7 +68,7 @@ theorem Frac.val_add {p q : Frac} (hp : p.den.toNat ≠ 0) (hq : q.den.toNat ≠
     (p + q).val = p.val + q.val := by
   unfold Frac.val
   rw [Frac.add_def]
-  simp only [AzNat.toNat_add, AzNat.toNat_mul]
+  simp only [AzNat.toNat_mulAddMul, AzNat.toNat_mul]
   push_cast
   rw [div_add_div _ _ (by exact_mod_cast hp) (by exact_mod_cast hq)]
   congr 1

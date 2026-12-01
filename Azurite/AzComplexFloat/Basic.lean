@@ -14,6 +14,7 @@ public import Azurite.AzFloat.Constants
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux
+public import Azurite.Algorithm.Named
 
 @[expose] public section
 
@@ -41,6 +42,9 @@ structure AzComplexFloat where
   /-- The imaginary part. -/
   im : AzFloat
   deriving DecidableEq
+
+/-- Malachite's `Named`. -/
+instance : Named AzComplexFloat := ⟨"AzComplexFloat"⟩
 
 namespace AzComplexFloat
 

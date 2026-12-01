@@ -14,6 +14,7 @@ public import Azurite.AzNat.Equiv.Basic
 public import Azurite.AzNat.Equiv.Add
 public import Azurite.AzNat.Equiv.Compare
 public import Azurite.UInt64.Equiv.SubWithBorrow
+public import Mathlib.Data.Nat.PSub
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux
@@ -887,5 +888,97 @@ theorem ofNat_subUInt64 (n : Nat) (b : UInt64) :
 theorem ofNat_sub (m n : Nat) : ofNat (m - n) = ofNat m - ofNat n := by
   apply toNat_injective
   rw [toNat_ofNat, toNat_sub, toNat_ofNat, toNat_ofNat]
+
+/-- `checkedSub` is `none` when `a < b` and `a - b` otherwise. -/
+theorem checkedSub_eq (a b : AzNat) :
+    a.checkedSub b = if a.toNat < b.toNat then none else some (a - b) := by
+  unfold checkedSub
+  by_cases ha : a.limbs.size = 0
+  · have h0 := (toNat_eq_zero_iff a).mpr ha
+    simp only [ha, ↓reduceDIte]
+    by_cases hb : b.limbs.size = 0
+    · have h1 := (toNat_eq_zero_iff b).mpr hb
+      simp only [hb, ↓reduceIte, h0, h1, lt_irrefl]
+      congr 1; apply toNat_injective; rw [toNat_sub, h0, h1]; rfl
+    · have h1 : b.toNat ≠ 0 := fun h => hb ((toNat_eq_zero_iff b).mp h)
+      simp only [hb, ↓reduceIte, h0]
+      rw [ite_eq_left (Nat.pos_of_ne_zero h1)]
+  · simp only [ha, ↓reduceDIte]
+    by_cases hb : b.limbs.size = 0
+    · have h1 := (toNat_eq_zero_iff b).mpr hb
+      simp only [hb, ↓reduceDIte, h1, Nat.not_lt_zero, ↓reduceIte]
+      congr 1; apply toNat_injective; rw [toNat_sub, h1, Nat.sub_zero]
+    · simp only [hb, ↓reduceDIte]
+      have h_a_eq : a.toNat = toNatLimbsList a.limbs.toList := rfl
+      have h_b_eq : b.toNat = toNatLimbsList b.limbs.toList := rfl
+      by_cases hgt : b.limbs.size > a.limbs.size
+      · simp only [hgt, ↓reduceDIte]
+        have h_alt : a.toNat < b.toNat := by
+          have ha_lt := toNatLimbsList_lt_pow a.limbs.toList
+          rw [Array.length_toList] at ha_lt
+          have hb_not_empty : b.limbs.toList ≠ [] := by
+            intro h_empty
+            have : b.limbs.toList.length = 0 := by rw [h_empty]; rfl
+            rw [Array.length_toList] at this
+            exact hb this
+          have hbl : b.limbs.toList.getLast? ≠ some 0 := by
+            have := b.last_ne_zero
+            rw [← Array.getLast?_toList] at this
+            exact this
+          have hb_ge := pow_le_toNatLimbsList b.limbs.toList hb_not_empty hbl
+          rw [Array.length_toList] at hb_ge
+          have h_pow_le : 2 ^ (64 * a.limbs.size) ≤ 2 ^ (64 * (b.limbs.size - 1)) :=
+            Nat.pow_le_pow_right (by decide) (by omega)
+          rw [h_a_eq, h_b_eq]
+          omega
+        rw [ite_eq_left h_alt]
+      · simp only [hgt, ↓reduceDIte]
+        have h_ge : b.limbs.size ≤ a.limbs.size := Nat.not_lt.mp hgt
+        have h_posA : 0 < a.limbs.size := Nat.pos_of_ne_zero ha
+        have h_posB : 0 < b.limbs.size := Nat.pos_of_ne_zero hb
+        set r := subGeqLimbs a.limbs b.limbs 0 a.limbs.size 0 b.limbs.size
+                  (Nat.zero_add _ ▸ Nat.le_refl _) (Nat.zero_add _ ▸ Nat.le_refl _)
+                  h_ge h_posA h_posB with hr_def
+        have h_main := subGeqLimbs_toNat a.limbs b.limbs 0 a.limbs.size 0 b.limbs.size
+                        (Nat.zero_add _ ▸ Nat.le_refl _) (Nat.zero_add _ ▸ Nat.le_refl _)
+                        h_ge h_posA h_posB
+        rw [← hr_def] at h_main
+        simp only [List.drop_zero] at h_main
+        have h_r_size : r.1.size = a.limbs.size := by
+          rw [hr_def]
+          exact subGeqLimbs_size a.limbs b.limbs 0 a.limbs.size 0 b.limbs.size _ _ _ _ _
+        have h_take_r : r.1.toList.take a.limbs.size = r.1.toList := by
+          rw [List.take_of_length_le]; rw [Array.length_toList, h_r_size]
+        have h_take_a : a.limbs.toList.take a.limbs.size = a.limbs.toList := by
+          rw [List.take_of_length_le]; rw [Array.length_toList]
+        have h_take_b : b.limbs.toList.take b.limbs.size = b.limbs.toList := by
+          rw [List.take_of_length_le]; rw [Array.length_toList]
+        rw [h_take_r, h_take_a, h_take_b] at h_main
+        have h_r_lt : toNatLimbsList r.1.toList < 2 ^ (64 * a.limbs.size) := by
+          have ht := toNatLimbsList_lt_pow r.1.toList
+          rw [Array.length_toList, h_r_size] at ht
+          exact ht
+        rcases hc : r.2 with _ | _
+        · simp only [Bool.false_eq_true, ↓reduceIte]
+          rw [hc] at h_main
+          simp at h_main
+          have h_nlt : ¬ a.toNat < b.toNat := by rw [h_a_eq, h_b_eq]; omega
+          rw [ite_eq_right h_nlt]
+          congr 1; apply toNat_injective
+          rw [toNat_ofLimbs, toNat_sub, h_a_eq, h_b_eq]; omega
+        · simp only [↓reduceIte]
+          rw [hc] at h_main
+          change toNatLimbsList a.limbs.toList + 1 * 2 ^ (64 * a.limbs.size)
+                  = _ + toNatLimbsList b.limbs.toList at h_main
+          have h_lt : a.toNat < b.toNat := by rw [h_a_eq, h_b_eq]; omega
+          rw [ite_eq_left h_lt]
+
+/-- `checkedSub` is partial subtraction on the values (`Nat.psub`). -/
+theorem toNat_checkedSub (a b : AzNat) :
+    (a.checkedSub b).map toNat = Nat.psub a.toNat b.toNat := by
+  rw [checkedSub_eq]
+  by_cases h : a.toNat < b.toNat
+  · rw [ite_eq_left h, Nat.psub_eq_none.mpr h]; rfl
+  · rw [ite_eq_right h, Nat.psub_eq_sub (Nat.not_lt.mp h), Option.map_some, toNat_sub]
 
 end Azurite.AzNat

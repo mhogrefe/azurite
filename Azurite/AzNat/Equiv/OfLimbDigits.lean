@@ -10,6 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.AddMul
 public import Azurite.AzNat.Equiv.LimbDigits
 public import Azurite.AzNat.Equiv.Mul.Dispatch
 public import Azurite.AzNat.Equiv.OfLimbDigitsPow2
@@ -36,7 +37,7 @@ private theorem toNat_ofLimbs_single (u : UInt64) :
 
 private theorem toNat_horner_foldr (P : UInt64) (digits : Array UInt64) :
     (digits.foldr (init := (0 : AzNat))
-        (fun d acc => acc * AzNat.ofLimbs #[P] + AzNat.ofLimbs #[d])).toNat =
+        (fun d acc => AzNat.addMul (AzNat.ofLimbs #[d]) acc (AzNat.ofLimbs #[P]))).toNat =
       Nat.ofDigits (P.toNat : Nat) (digits.toList.map UInt64.toNat) := by
   rw [← Array.foldr_toList]
   induction digits.toList with
@@ -45,7 +46,7 @@ private theorem toNat_horner_foldr (P : UInt64) (digits : Array UInt64) :
     simp [Nat.ofDigits]
   | cons d ds ih =>
     rw [List.foldr_cons]
-    rw [toNat_add, toNat_mul, toNat_ofLimbs_single, toNat_ofLimbs_single, ih]
+    rw [toNat_addMul, toNat_ofLimbs_single, toNat_ofLimbs_single, ih]
     rw [List.map_cons, Nat.ofDigits_cons]
     ring
 
@@ -160,7 +161,7 @@ private theorem toNat_hornerBuild (b : UInt64) (hb : 2 ≤ b.toNat)
         UInt64.ofDigits b
           (digits.extract (i.val * E) (min (i.val * E + E) digits.size))).foldr
         (init := (0 : AzNat))
-        (fun d acc => acc * AzNat.ofLimbs #[P] + AzNat.ofLimbs #[d])).toNat =
+        (fun d acc => AzNat.addMul (AzNat.ofLimbs #[d]) acc (AzNat.ofLimbs #[P]))).toNat =
       Nat.ofDigits (b.toNat : Nat) (digits.toList.map UInt64.toNat) := by
   set numSuperDigits := (digits.size + E - 1) / E with hN_def
   -- For each chunk, the digits are bounded by b.
