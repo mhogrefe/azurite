@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section9PowerSeries
-import Mathlib.Analysis.Analytic.Binomial
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.Analysis.Complex.TaylorSeries
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.Analysis.SpecialFunctions.Exponential
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section9PowerSeries
+public import Mathlib.Analysis.Analytic.Binomial
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+
+@[expose] public section
 
 /-!
 # DLMF §1.10: Functions of a Complex Variable
@@ -59,8 +63,8 @@ theorem dlmf_1_10_1_radius {f : ℂ → ℂ} {z₀ : ℂ} {R : ℝ≥0∞}
     R ≤ pradius fun n => iteratedDeriv n f z₀ / n ! := by
   refine ENNReal.le_of_forall_nnreal_lt fun r hr => ?_
   have hz : z₀ + r ∈ eball z₀ R := by
-    rw [mem_eball, edist_eq_enorm_sub, add_sub_cancel_left]
-    simpa [enorm_eq_nnnorm] using hr
+    rw [mem_eball, eDist_eq_eNorm_sub, add_sub_cancel_left]
+    simpa [eNorm_eq_nnNorm] using hr
   have h0 := (tendsto_norm_zero.comp (dlmf_1_10_1 hf hz).2.tendsto_zero)
   refine le_pradius_of_tendsto (l := 0) ?_
   simpa only [Function.comp_def, add_sub_cancel_left, norm_mul, norm_pow, Complex.norm_real,
@@ -92,7 +96,7 @@ theorem dlmf_1_10_4 (α : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     HasSum (fun n => (ascPochhammer ℂ n).eval α / n ! * z ^ n) ((1 - z) ^ (-α)) ∧
       SeriesConverges (fun n => (ascPochhammer ℂ n).eval α / n ! * z ^ n) ((1 - z) ^ (-α)) := by
   have hmem : z ∈ eball (0 : ℂ) 1 := by
-    rw [mem_eball, edist_eq_enorm_sub, sub_zero, enorm_eq_nnnorm, ENNReal.coe_lt_one_iff,
+    rw [mem_eball, eDist_eq_eNorm_sub, sub_zero, eNorm_eq_nnNorm, ENNReal.coe_lt_one_iff,
       ← NNReal.coe_lt_coe]
     simpa using hz
   have h := (one_div_one_sub_cpow_hasFPowerSeriesOnBall_zero α).hasSum hmem

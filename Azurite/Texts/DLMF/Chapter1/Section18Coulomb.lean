@@ -7,12 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section18Radial
-import Mathlib.Analysis.Calculus.ContDiff.Polynomial
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.MeasureTheory.Integral.ExpDecay
-import Mathlib.MeasureTheory.Function.L2Space
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section18Radial
+public import Mathlib.Analysis.Calculus.ContDiff.Polynomial
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.MeasureTheory.Integral.ExpDecay
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Tactic.Have
+public import Mathlib.Topology.Algebra.Polynomial
+
+@[expose] public section
 
 /-!
 # DLMF §1.18(viii), Example 2: the Schrödinger–Coulomb problem

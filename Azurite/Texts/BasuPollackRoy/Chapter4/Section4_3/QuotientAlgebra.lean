@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.LinearAlgebra.Trace
+module
+
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.LinearAlgebra.Trace
+
+@[expose] public section
 
 /-!
 # BPR §4.3.2: the quotient algebra `A = K[X]/(P)` and the trace `Tr`

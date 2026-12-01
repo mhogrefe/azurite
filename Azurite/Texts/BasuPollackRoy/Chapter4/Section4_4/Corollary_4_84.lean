@@ -7,8 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Theorem_4_83
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Corollary_4_80
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Theorem_4_83
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Corollary_4_80
+public import Mathlib.Tactic.Bound
+
+@[expose] public section
 
 /-!
 # BPR Corollary 4.84: the quantitative homogeneous Hilbert's Nullstellensatz

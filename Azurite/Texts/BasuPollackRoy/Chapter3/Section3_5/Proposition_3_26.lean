@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.OrthogonalProjection
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.SDiffeomorphism
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.InverseSmoothness
-import Mathlib.LinearAlgebra.Matrix.ToLin
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.OrthogonalProjection
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.SDiffeomorphism
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.InverseSmoothness
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+@[expose] public section
 
 /-! # BPR §3.5, Proposition 3.26 — the tangent flat is first-order tangent
 

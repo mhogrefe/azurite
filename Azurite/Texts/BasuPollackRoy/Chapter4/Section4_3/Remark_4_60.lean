@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Theorem_4_59
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Theorem_4_34
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Theorem_4_59
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Theorem_4_34
+
+@[expose] public section
 
 /-!
 # BPR Remark 4.60: the real-root count from subdiscriminant signs

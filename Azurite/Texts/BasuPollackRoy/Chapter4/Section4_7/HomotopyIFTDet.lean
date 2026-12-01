@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.HomotopyIFT
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.JacobianRank
-import Mathlib.Algebra.MvPolynomial.Funext
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.HomotopyIFT
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.JacobianRank
+public import Mathlib.Algebra.MvPolynomial.Funext
+
+@[expose] public section
 
 /-!
 # BPR §4.7: discharging the determinant hypothesis of the homotopy IFT
@@ -235,7 +239,7 @@ theorem isUnit_det_jacobian_dehomAt
   -- `x₀.rep = c • insertNth j₀ 1 (chartInv j₀ x₀)` with `c ≠ 0`
   obtain ⟨c, hc, hrep⟩ :
       ∃ c : Ri R, c ≠ 0 ∧ x₀.rep = c • Fin.insertNth j₀ (1 : Ri R) (chartInv j₀ x₀) := by
-    have h1 : mkLine x₀.rep x₀.rep_nonzero
+    have h1 : mkLine x₀.rep x₀.rep_ne_zero
         = mkLine (Fin.insertNth j₀ (1 : Ri R) (chartInv j₀ x₀)) (insertNth_one_ne_zero j₀ _) := by
       rw [mkLine_rep]
       conv_lhs => rw [← chartMap_chartInv j₀ x₀ hxj]
@@ -566,7 +570,7 @@ theorem homotopy_local_ift' (m : ℕ) (P : Fin k → MvPolynomial (Fin (k + 1)) 
   -- `p₀.rep = cp • insertNth i₀ 1 (chartInv i₀ p₀)` with `cp ≠ 0`
   obtain ⟨cp, hcp, hprep⟩ :
       ∃ c : Ri R, c ≠ 0 ∧ p₀.rep = c • Fin.insertNth i₀ (1 : Ri R) (chartInv i₀ p₀) := by
-    have h1 : mkLine p₀.rep p₀.rep_nonzero
+    have h1 : mkLine p₀.rep p₀.rep_ne_zero
         = mkLine (Fin.insertNth i₀ (1 : Ri R) (chartInv i₀ p₀)) (insertNth_one_ne_zero i₀ _) := by
       rw [mkLine_rep]
       conv_lhs => rw [← chartMap_chartInv i₀ p₀ hpi]

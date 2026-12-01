@@ -14,9 +14,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Finset.Card
-import Azurite.Theory.CatalanIrrational.Determinants.RealColumnDeterminant
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Finset.Card
+public import Azurite.Theory.CatalanIrrational.Determinants.RealColumnDeterminant
+
+@[expose] public section
 
 namespace OAI
 

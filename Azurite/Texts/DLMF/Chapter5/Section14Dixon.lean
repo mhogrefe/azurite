@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section14
-import Mathlib.LinearAlgebra.Lagrange
-import Azurite.Texts.DLMF.Chapter1.Section3
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section14
+public import Mathlib.LinearAlgebra.Lagrange
+public import Azurite.Texts.DLMF.Chapter1.Section3
+
+@[expose] public section
 
 /-!
 # DLMF §5.14: the Dixon–Anderson change of variables
@@ -162,7 +166,7 @@ theorem dixonW_injOn {a : Fin (n + 1) → ℝ} (ha : StrictAnti a) :
     linarith
   have hnum : ∀ i, ∏ j, (a i - t j) = ∏ j, (a i - t' j) := fun i => by
     have := hall i
-    rw [dixonW, dixonW, div_left_inj' (prod_sub_ne_zero ha.injective i)] at this
+    rw [dixonW, dixonW, div_left_inj₀ (prod_sub_ne_zero ha.injective i)] at this
     exact this
   have hpoly : ∏ j, (X - C (t j)) = ∏ j, (X - C (t' j)) := by
     refine Polynomial.eq_of_degree_sub_lt_of_eval_index_eq (s := univ) (v := a)

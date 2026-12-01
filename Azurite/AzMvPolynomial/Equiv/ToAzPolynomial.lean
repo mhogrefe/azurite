@@ -7,10 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvPolynomial.ToAzPolynomial
-import Azurite.AzMvPolynomial.Equiv.Basic
-import Azurite.AzPolynomial.Equiv.Basic
-import Mathlib.Algebra.MvPolynomial.Equiv
+module
+
+public import Azurite.AzMvPolynomial.ToAzPolynomial
+public import Azurite.AzMvPolynomial.Equiv.Basic
+public import Azurite.AzPolynomial.Equiv.Basic
+public import Mathlib.Algebra.MvPolynomial.Equiv
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Equivalence: `AzMvPolynomial.toAzPolynomial` ↔ Mathlib
@@ -260,7 +267,7 @@ theorem toPoly_toAzPolynomial
           (Polynomial.monomial m.monic.degree m.coeff.val).coeff i)) =
         (p.terms.toList.map (fun m =>
           if m.monic.degree = i then m.coeff.val else 0)) from
-      List.map_congr_left (fun m _ => Polynomial.coeff_monomial)]
+      List.map_congr_left (fun m _ => Polynomial.coeff_monomial_apply)]
     rw [sum_ite_eq_find p.terms.toList
       (fun m => m.monic.degree) (fun m => (m.coeff : R))
       (pairwise_degree_ne_of_sorted p.terms p.sorted) i]

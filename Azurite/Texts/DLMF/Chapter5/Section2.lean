@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.RingTheory.Polynomial.Pochhammer
-import Mathlib.Topology.Instances.Nat
-import Azurite.Texts.DLMF.Chapter3.Section12
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.RingTheory.Polynomial.Pochhammer
+public import Mathlib.Topology.Instances.Nat
+public import Azurite.Texts.DLMF.Chapter3.Section12
+
+@[expose] public section
 
 /-!
 # DLMF §5.2: Definitions (gamma and psi functions, Euler's constant, Pochhammer's symbol)
@@ -377,7 +381,7 @@ theorem dlmf_5_2_7 {m n : ℕ} (h : n ≤ m) :
 
 /-- **DLMF 5.2.7**: `(−m)ₙ = 0` for `n > m`. -/
 theorem dlmf_5_2_7_zero {m n : ℕ} (h : m < n) : (ascPochhammer ℂ n).eval (-(m : ℂ)) = 0 :=
-  ascPochhammer_eval_neg_coe_nat_of_lt h
+  ascPochhammer_eval_neg_natCast_of_lt h
 
 /-- **DLMF 5.2.8**: `(a)₂ₙ = 2^{2n} (a/2)ₙ ((a + 1)/2)ₙ`. -/
 theorem dlmf_5_2_8 {K : Type*} [Field K] [CharZero K] (a : K) (n : ℕ) :

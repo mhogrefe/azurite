@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section7Rank
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section7Rank
+
+@[expose] public section
 
 /-!
 # DLMF §2.7(ii): Irregular Singularities of Rank 1 — formal solutions 2.7.8, 2.7.11

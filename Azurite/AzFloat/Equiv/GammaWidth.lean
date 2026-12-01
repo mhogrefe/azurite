@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.GammaBracket
-import Azurite.AzFloat.Equiv.LnGammaEventually
-import Azurite.AzFloat.Equiv.ZivSpec
+module
+
+public import Azurite.AzFloat.Equiv.GammaBracket
+public import Azurite.AzFloat.Equiv.LnGammaEventually
+public import Azurite.AzFloat.Equiv.ZivSpec
+
+@[expose] public section
 
 /-!
 # The bracket of `Γ` converges

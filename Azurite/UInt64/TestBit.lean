@@ -7,6 +7,10 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
+module
+
+@[expose] public section
+
 namespace UInt64
 
 /-- Return the `i`-th bit of `u` (0-indexed, LSB first). Returns `false` for `i ≥ 64`. -/

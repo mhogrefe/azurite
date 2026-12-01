@@ -175,10 +175,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   older tests of [26] — the improvements paper's territory; our
   pipeline has §10 formalized and the cert design will use it.
 -/
-import Azurite.Texts.CohenLenstra.Characters
-import Azurite.Texts.CohenLenstra.Proposition_4_1
-import Azurite.Texts.CohenLenstra.Theorem_8_5
-import Mathlib.NumberTheory.JacobiSum.Basic
+module
+
+public import Azurite.Texts.CohenLenstra.Characters
+public import Azurite.Texts.CohenLenstra.Proposition_4_1
+public import Azurite.Texts.CohenLenstra.Theorem_8_5
+public import Mathlib.NumberTheory.JacobiSum.Basic
+
+@[expose] public section
 
 namespace Azurite
 

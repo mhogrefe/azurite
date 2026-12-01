@@ -8,7 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section4LaplaceMethod
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section4LaplaceMethod
+public import Mathlib.Tactic.DefEqTransformations
+
+@[expose] public section
 
 /-!
 # DLMF §2.4(iv): Saddle points (2.4.14–2.4.16)
@@ -278,9 +283,11 @@ theorem dlmf_2_4_14 (h : SaddlePoint p q γ γ' A B t₀ ω T P ω₀ ρ θ₁ �
   have hFI := h.integrable z h1 h2 h3
   have hsplit : ∫ u in Ioo (-A) B, F u = (∫ u in Ioo (-A) 0, F u) + ∫ u in Ico 0 B, F u := by
     rw [← Ioo_union_Ico_eq_Ioo (neg_lt_zero.mpr h.A_pos) h.B_pos.le,
-      setIntegral_union (Set.disjoint_left.mpr fun x hx hx' => lt_irrefl _ (hx.2.trans_le hx'.1))
-      measurableSet_Ico (hFI.mono_set fun u hu => ⟨hu.1, hu.2.trans h.B_pos⟩)
-      (hFI.mono_set fun u hu => ⟨by linarith [h.A_pos, hu.1], hu.2⟩)]
+      setIntegral_union
+      (Set.disjoint_left.mpr fun x (hx : x ∈ Ioo (-A) 0) (hx' : x ∈ Ico 0 B) =>
+        lt_irrefl _ (hx.2.trans_le hx'.1))
+      measurableSet_Ico (hFI.mono_set fun u (hu : u ∈ Ioo (-A) 0) => ⟨hu.1, hu.2.trans h.B_pos⟩)
+      (hFI.mono_set fun u (hu : u ∈ Ico 0 B) => ⟨by linarith [h.A_pos, hu.1], hu.2⟩)]
   have hIco : ∫ u in Ico 0 B, F u = ∫ u in Ioo 0 B, F u := integral_Ico_eq_integral_Ioo
   have hneg : laplaceContour p q (fun u => γ (-u)) (fun u => -γ' (-u)) A z =
       -∫ u in Ioo (-A) 0, F u := by

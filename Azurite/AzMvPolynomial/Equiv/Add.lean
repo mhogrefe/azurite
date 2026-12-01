@@ -10,8 +10,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Equivalence proofs for `AzMvPolynomial` addition.
 -/
-import Azurite.AzMvPolynomial.Add
-import Azurite.AzMvPolynomial.Equiv.MergeSorted
+module
+
+public import Azurite.AzMvPolynomial.Add
+public import Azurite.AzMvPolynomial.Equiv.MergeSorted
+
+@[expose] public section
 
 namespace Azurite
 open AzMvPolynomial MvPolynomial

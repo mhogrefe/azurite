@@ -14,7 +14,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.CatalanIrrational.Estimates.FixedCompactReversedT0To7
+module
+
+public import Azurite.Theory.CatalanIrrational.Estimates.FixedCompactReversedT0To7
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace OAI
 
@@ -84,7 +91,7 @@ theorem fixed_reversedU_typed_data_32 : reversedRow 63 fixedChebyshevUData_32 = 
 
 theorem fixed_reversedU_typed_coeff_32 (n : ℕ) :
     fixedReversedUData_32.coeff n = fixedReversedUCoeff_32 n := by
-  simp only [fixedReversedUData_32, fixedReversedUCoeff_32, coeff_add, coeff_monomial]
+  simp only [fixedReversedUData_32, fixedReversedUCoeff_32, coeff_add, coeff_monomial_apply]
 
 theorem fixed_reversedU_typed_tail_32 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedUCoeff_32 n = 0 := by
@@ -150,7 +157,7 @@ theorem fixed_reversedU_typed_data_33 : reversedRow 63 fixedChebyshevUData_33 = 
 
 theorem fixed_reversedU_typed_coeff_33 (n : ℕ) :
     fixedReversedUData_33.coeff n = fixedReversedUCoeff_33 n := by
-  simp only [fixedReversedUData_33, fixedReversedUCoeff_33, coeff_add, coeff_monomial]
+  simp only [fixedReversedUData_33, fixedReversedUCoeff_33, coeff_add, coeff_monomial_apply]
 
 theorem fixed_reversedU_typed_tail_33 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedUCoeff_33 n = 0 := by
@@ -219,7 +226,7 @@ theorem fixed_reversedU_typed_data_34 : reversedRow 63 fixedChebyshevUData_34 = 
 
 theorem fixed_reversedU_typed_coeff_34 (n : ℕ) :
     fixedReversedUData_34.coeff n = fixedReversedUCoeff_34 n := by
-  simp only [fixedReversedUData_34, fixedReversedUCoeff_34, coeff_add, coeff_monomial]
+  simp only [fixedReversedUData_34, fixedReversedUCoeff_34, coeff_add, coeff_monomial_apply]
 
 theorem fixed_reversedU_typed_tail_34 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedUCoeff_34 n = 0 := by
@@ -288,7 +295,7 @@ theorem fixed_reversedU_typed_data_35 : reversedRow 63 fixedChebyshevUData_35 = 
 
 theorem fixed_reversedU_typed_coeff_35 (n : ℕ) :
     fixedReversedUData_35.coeff n = fixedReversedUCoeff_35 n := by
-  simp only [fixedReversedUData_35, fixedReversedUCoeff_35, coeff_add, coeff_monomial]
+  simp only [fixedReversedUData_35, fixedReversedUCoeff_35, coeff_add, coeff_monomial_apply]
 
 theorem fixed_reversedU_typed_tail_35 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedUCoeff_35 n = 0 := by
@@ -360,7 +367,7 @@ theorem fixed_reversedU_typed_data_36 : reversedRow 63 fixedChebyshevUData_36 = 
 
 theorem fixed_reversedU_typed_coeff_36 (n : ℕ) :
     fixedReversedUData_36.coeff n = fixedReversedUCoeff_36 n := by
-  simp only [fixedReversedUData_36, fixedReversedUCoeff_36, coeff_add, coeff_monomial]
+  simp only [fixedReversedUData_36, fixedReversedUCoeff_36, coeff_add, coeff_monomial_apply]
 
 theorem fixed_reversedU_typed_tail_36 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedUCoeff_36 n = 0 := by
@@ -432,7 +439,7 @@ theorem fixed_reversedU_typed_data_37 : reversedRow 63 fixedChebyshevUData_37 = 
 
 theorem fixed_reversedU_typed_coeff_37 (n : ℕ) :
     fixedReversedUData_37.coeff n = fixedReversedUCoeff_37 n := by
-  simp only [fixedReversedUData_37, fixedReversedUCoeff_37, coeff_add, coeff_monomial]
+  simp only [fixedReversedUData_37, fixedReversedUCoeff_37, coeff_add, coeff_monomial_apply]
 
 theorem fixed_reversedU_typed_tail_37 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedUCoeff_37 n = 0 := by
@@ -507,7 +514,7 @@ theorem fixed_reversedU_typed_data_38 : reversedRow 63 fixedChebyshevUData_38 = 
 
 theorem fixed_reversedU_typed_coeff_38 (n : ℕ) :
     fixedReversedUData_38.coeff n = fixedReversedUCoeff_38 n := by
-  simp only [fixedReversedUData_38, fixedReversedUCoeff_38, coeff_add, coeff_monomial]
+  simp only [fixedReversedUData_38, fixedReversedUCoeff_38, coeff_add, coeff_monomial_apply]
 
 theorem fixed_reversedU_typed_tail_38 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedUCoeff_38 n = 0 := by
@@ -582,7 +589,7 @@ theorem fixed_reversedU_typed_data_39 : reversedRow 63 fixedChebyshevUData_39 = 
 
 theorem fixed_reversedU_typed_coeff_39 (n : ℕ) :
     fixedReversedUData_39.coeff n = fixedReversedUCoeff_39 n := by
-  simp only [fixedReversedUData_39, fixedReversedUCoeff_39, coeff_add, coeff_monomial]
+  simp only [fixedReversedUData_39, fixedReversedUCoeff_39, coeff_add, coeff_monomial_apply]
 
 theorem fixed_reversedU_typed_tail_39 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedUCoeff_39 n = 0 := by

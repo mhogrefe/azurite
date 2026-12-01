@@ -7,16 +7,21 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Proposition_4_49
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Proposition_4_9
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Theorem_4_34
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Proposition_4_26
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.LinearAlgebra.Eigenspace.Zero
-import Mathlib.Algebra.DirectSum.LinearMap
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Proposition_4_49
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Proposition_4_9
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Theorem_4_34
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Proposition_4_26
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
+public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+public import Mathlib.LinearAlgebra.Eigenspace.Zero
+public import Mathlib.Algebra.DirectSum.LinearMap
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
+public import Mathlib.LinearAlgebra.FreeModule.PID
+
+@[expose] public section
 
 /-!
 # BPR Proposition 4.50: an algebraic proof that a symmetric matrix has real eigenvalues

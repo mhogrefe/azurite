@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.LnGammaBracket
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Azurite.AzFloat.Equiv.LnGammaBracket
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 
 /-!
 # Widths of interval evaluations

@@ -14,14 +14,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.BigOperators.NatAntidiagonal
-import Mathlib.Analysis.Normed.Group.Ultra
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Span.Basic
-import Azurite.Theory.CatalanIrrational.Estimates.ChebyshevContact
-import Azurite.Theory.CatalanIrrational.Estimates.MomentFilter
-import Azurite.Theory.CatalanIrrational.Estimates.TwoAdicConvolution
-import Azurite.Theory.CatalanIrrational.Estimates.TwoAdicSmoothingDecomposition
+module
+
+public import Mathlib.Algebra.BigOperators.NatAntidiagonal
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Azurite.Theory.CatalanIrrational.Estimates.ChebyshevContact
+public import Azurite.Theory.CatalanIrrational.Estimates.MomentFilter
+public import Azurite.Theory.CatalanIrrational.Estimates.TwoAdicConvolution
+public import Azurite.Theory.CatalanIrrational.Estimates.TwoAdicSmoothingDecomposition
+
+@[expose] public section
 
 namespace OAI
 

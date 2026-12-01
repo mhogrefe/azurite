@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.SecWithPeriodBracket
+module
+
+public import Azurite.AzFloat.Equiv.SecWithPeriodBracket
+
+@[expose] public section
 
 /-!
 ## The secant with a period: `sec (2π x / u)`, and the secant of a rational

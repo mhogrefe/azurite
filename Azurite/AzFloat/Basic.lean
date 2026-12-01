@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzInt.Add
-import Azurite.AzNat.Equiv.IsMultipleOfPow2
-import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.AzNat.Equiv.Size
-import Mathlib.Data.Nat.Size
+module
+
+public import Azurite.AzInt.Add
+public import Azurite.AzNat.Equiv.IsMultipleOfPow2
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Azurite.AzNat.Equiv.Size
+public import Mathlib.Data.Nat.Size
+
+@[expose] public section
 
 /-!
 # `AzFloat`: arbitrary-precision binary floating-point numbers

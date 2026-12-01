@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Corollary_4_45
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Remark_2_38
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.FiberFormula
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Corollary_4_45
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Remark_2_38
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.FiberFormula
+
+@[expose] public section
 
 /-!
 # BPR §8.2.4 Proposition 8.24: signature of a quadratic form via Descartes' rule

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.ModByMonicInv
-import Azurite.AzPolynomial.Equiv.DivModByMonic
-import Mathlib.Algebra.Polynomial.Reverse
+module
+
+public import Azurite.AzPolynomial.ModByMonicInv
+public import Azurite.AzPolynomial.Equiv.DivModByMonic
+public import Mathlib.Algebra.Polynomial.Reverse
+
+@[expose] public section
 
 /-!
 # The remainder by a precomputed inverse is the remainder
@@ -168,7 +172,7 @@ theorem invRev_spec (f : AzPolynomial R) (hmon : f.leadingCoeff = 1) :
     Finset.sum_congr rfl fun i hi => by
       rw [ha (i + 1) (by rw [Finset.mem_range] at hi; omega)]]
   rcases Nat.eq_zero_or_pos j with rfl | hjpos
-  · simp only [Finset.range_zero, Finset.sum_empty, zero_add, coeff_one_zero]
+  · simp only [Finset.range_zero, Finset.sum_empty, zero_add, AddMonoidAlgebra.coeff_one_zero]
     exact hinv.1
   · have hj0 : ¬(j = 0) := by omega
     rw [hinv.2 j hjpos (by omega), coeff_one]

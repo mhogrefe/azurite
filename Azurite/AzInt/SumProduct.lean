@@ -7,11 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Algorithm.BalancedProduct
-import Azurite.AzInt.Add
-import Azurite.AzInt.Mul
-import Azurite.AzInt.Parse
-import Azurite.AzInt.ToString
+module
+
+public import Azurite.Algorithm.BalancedProduct
+public import Azurite.AzInt.Add
+public import Azurite.AzInt.Mul
+public import Azurite.AzInt.Parse
+public import Azurite.AzInt.ToString
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 ## Sums and products of lists of integers

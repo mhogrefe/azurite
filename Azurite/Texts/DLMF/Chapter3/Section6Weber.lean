@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section6Examples
-import Azurite.Texts.DLMF.Chapter3.Section6Inhom
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section6Examples
+public import Azurite.Texts.DLMF.Chapter3.Section6Inhom
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+
+@[expose] public section
 
 /-!
 # DLMF §3.6(vi), Example 2: the Weber function

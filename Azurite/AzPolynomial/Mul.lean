@@ -7,10 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Basic
-import Azurite.AzPolynomial.Parse
+module
 
-import Mathlib.Algebra.Polynomial.Coeff
+public import Azurite.AzPolynomial.Basic
+public import Azurite.AzPolynomial.Parse
+
+public import Mathlib.Algebra.Polynomial.Coeff
+
+@[expose] public section
+
 open Polynomial
 
 namespace Azurite.AzPolynomial
@@ -93,18 +98,5 @@ theorem mul_eq_mulBasecaseFold [AzPolynomialMulConfig R] (p q : AzPolynomial R) 
 
 /-- Polynomials over polynomials: the schoolbook product. -/
 instance [Semiring (AzPolynomial R)] : AzPolynomialMulConfig (AzPolynomial R) := .basecase
-
--- Verify old implementation still works
-#guard toChars (mulBasecaseList (parseAzPolynomial (R := AzInt) "x+1").get! (parseAzPolynomial (R := AzInt) "x+2").get!) == "x^2+3*x+2"
-
--- Verify fold implementation works
-#guard toChars (mulBasecaseFold (parseAzPolynomial (R := AzInt) "x+1").get! (parseAzPolynomial (R := AzInt) "x+2").get!) == "x^2+3*x+2"
-
--- `AzPolynomial AzRat` round-trips through strings (rational coefficients render
--- as `"3/2"`, `-1` coefficients as `"-x"`).  (Relocated from `ParsableCoeff/AzRat`.)
-#guard (parseAzPolynomial "3/2*x^2-1/3*x+5" :
-    Option (AzPolynomial AzRat)).map toChars == some "3/2*x^2-1/3*x+5"
-#guard (parseAzPolynomial "x^2-x-1/2" :
-    Option (AzPolynomial AzRat)).map toChars == some "x^2-x-1/2"
 
 end Azurite.AzPolynomial

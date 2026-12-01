@@ -8,9 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section3LaplaceMethod
-import Mathlib.Analysis.Analytic.Binomial
-import Mathlib.RingTheory.PowerSeries.Binomial
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section3LaplaceMethod
+public import Mathlib.Analysis.Analytic.Binomial
+public import Mathlib.RingTheory.PowerSeries.Binomial
+
+@[expose] public section
 
 /-!
 # DLMF §2.3(iii): power-series tools for Laplace's method

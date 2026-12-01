@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Mul
-import Azurite.AzPolynomial.Equiv.Add
-import Mathlib.Algebra.Polynomial.Coeff
+module
+
+public import Azurite.AzPolynomial.Mul
+public import Azurite.AzPolynomial.Equiv.Add
+public import Mathlib.Algebra.Polynomial.Coeff
+
+@[expose] public section
 
 open Polynomial
 
@@ -138,7 +142,7 @@ variable [AzPolynomialMulConfig R]
 @[simp] lemma coeff_mul (p q : AzPolynomial R) (n : ℕ) :
     coeff (p * q) n = ∑ x ∈ Finset.antidiagonal n, coeff p x.1 * coeff q x.2 := by
   have h := toPoly_mul p q
-  have hc := congrArg (fun p => Polynomial.coeff p n) h
+  have hc := congrArg (fun p => AddMonoidAlgebra.coeff p n) h
   rw [Polynomial.coeff_mul] at hc
   simp_rw [coeff_toPoly] at hc
   exact hc

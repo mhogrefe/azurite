@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.AcschBracket
-import Azurite.AzFloat.Equiv.AcotBracket
-import Azurite.AzFloat.Equiv.AsinhBracket
-import Azurite.AzFloat.Equiv.AcscBracket
+module
+
+public import Azurite.AzFloat.AcschBracket
+public import Azurite.AzFloat.Equiv.AcotBracket
+public import Azurite.AzFloat.Equiv.AsinhBracket
+public import Azurite.AzFloat.Equiv.AcscBracket
+
+@[expose] public section
 
 /-!
 # Equivalence: the bracket of `acsch x`

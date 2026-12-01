@@ -16,9 +16,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   imported by `AzPolynomial.Mul` / `AzPolynomial.Add` etc. (which are
   themselves imported transitively by `FinOneAlgEquiv`).
 -/
-import Azurite.AzPolynomial.Parse
-import Azurite.AzMvPolynomial.ParseToString
-import Azurite.AzMvPolynomial.Equiv.FinOneAlgEquiv
+module
+
+public import Azurite.AzPolynomial.Parse
+public import Azurite.AzMvPolynomial.ParseToString
+public import Azurite.AzMvPolynomial.Equiv.FinOneAlgEquiv
+
+@[expose] public section
 
 namespace Azurite.AzPolynomial
 

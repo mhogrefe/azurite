@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.MulModPow2.Dispatch
-import Azurite.AzNat.Equiv.MulModPow2.Schoolbook
-import Azurite.AzNat.Equiv.MulModPow2.Karatsuba
-import Azurite.AzNat.Equiv.MulModPow2.ToomCook3
+module
+
+public import Azurite.AzNat.MulModPow2.Dispatch
+public import Azurite.AzNat.Equiv.MulModPow2.Schoolbook
+public import Azurite.AzNat.Equiv.MulModPow2.Karatsuba
+public import Azurite.AzNat.Equiv.MulModPow2.ToomCook3
+
+@[expose] public section
 
 /-!
 ## Correctness of `AzNat.mulDispatchModPow2`

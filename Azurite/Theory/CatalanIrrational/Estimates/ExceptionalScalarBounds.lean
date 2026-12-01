@@ -14,11 +14,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Polynomial.Degree.Support
-import Mathlib.Analysis.Normed.Group.Ultra
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Azurite.Theory.CatalanIrrational.Determinants.TwoAdicSmoothedMinor
+module
+
+public import Mathlib.Algebra.Polynomial.Degree.Support
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Azurite.Theory.CatalanIrrational.Determinants.TwoAdicSmoothedMinor
+
+@[expose] public section
 
 namespace OAI
 
@@ -52,10 +56,10 @@ theorem harmonicRat_two_adic_lower (d n H : ℕ) (hn : n ≤ H) :
     omega
   · intro k hk
     have hk' : k < n := Finset.mem_range.mp hk
-    have hval : padicValNat 2 (k + 1) ≤ Nat.log 2 H :=
-      (padicValNat_le_nat_log (p := 2) (k + 1)).trans
+    have hval : multiplicity 2 (k + 1) ≤ Nat.log 2 H :=
+      (multiplicity_le_nat_log (p := 2) (k + 1)).trans
         (Nat.log_mono_right (by omega : k + 1 ≤ H))
-    have hval' : (padicValNat 2 (k + 1) : ℤ) ≤ (Nat.log 2 H : ℤ) := by
+    have hval' : (multiplicity 2 (k + 1) : ℤ) ≤ (Nat.log 2 H : ℤ) := by
       exact_mod_cast hval
     simp only [one_div, padicValRat.inv, padicValRat.pow, padicValRat.of_nat]
     exact neg_le_neg (mul_le_mul_of_nonneg_left hval' (by positivity))
@@ -88,8 +92,8 @@ private theorem zetaRat_two_adic_lower_of_le (H i j : ℕ)
       have hnval : -(Nat.log 2 H : ℤ) ≤
           padicValRat 2 (harmonicRat 1 i - harmonicRat 1 j) :=
         (le_min hival hjval).trans hsum
-      have hdval : padicValNat 2 (i - j) ≤ Nat.log 2 H :=
-        (padicValNat_le_nat_log (p := 2) (i - j)).trans
+      have hdval : multiplicity 2 (i - j) ≤ Nat.log 2 H :=
+        (multiplicity_le_nat_log (p := 2) (i - j)).trans
           (Nat.log_mono_right (by omega : i - j ≤ H))
       rw [zetaRat_of_ne hij, heq, padicValRat.div hnum hden, padicValRat.of_nat]
       omega

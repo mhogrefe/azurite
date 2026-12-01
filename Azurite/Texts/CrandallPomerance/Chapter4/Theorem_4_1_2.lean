@@ -27,8 +27,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   The `k ≥ 1` hypothesis is genuinely needed: `F_0 = 3` is prime, but
   `3 ≡ 0 (mod F_0)` so the test power is `0`, not `−1`.
 -/
-import Mathlib.NumberTheory.Fermat
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+module
+
+public import Mathlib.NumberTheory.Fermat
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

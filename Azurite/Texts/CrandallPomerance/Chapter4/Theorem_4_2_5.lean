@@ -29,9 +29,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `F/q` — that is, `r_f(p) = F` exactly — and Theorem 4.2.2 gives
   `F ∣ p − (Δ/p)`.
 -/
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_2_2
-import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
-import Mathlib.Tactic.NormNum.LegendreSymbol
+module
+
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_2_2
+public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+public import Mathlib.Tactic.NormNum.LegendreSymbol
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

@@ -7,14 +7,25 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.AddModPow2
-import Azurite.AzNat.Equiv.Basic
-import Azurite.AzNat.Equiv.Size
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzNat.Equiv.ModPow2
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.UInt64.Equiv.AddWithCarry
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Azurite.AzNat.AddModPow2
+public import Azurite.AzNat.Equiv.Basic
+public import Azurite.AzNat.Equiv.Size
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzNat.Equiv.ModPow2
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.UInt64.Equiv.AddWithCarry
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+public import Mathlib.Tactic.Set
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 ## Correctness of `AzNat.addModPow2`
@@ -25,7 +36,7 @@ import Mathlib.Tactic.LinearCombination
 namespace Azurite.AzNat
 
 /-- Padded chunk: the value of limbs `[i, L)` of `arr`, reading `0` past the end. -/
-private def chunkP (arr : Array UInt64) (i L : Nat) : Nat :=
+def chunkP (arr : Array UInt64) (i L : Nat) : Nat :=
   if i < L then (arr[i]?.getD 0).toNat + chunkP arr (i + 1) L * 2 ^ 64 else 0
 termination_by L - i
 

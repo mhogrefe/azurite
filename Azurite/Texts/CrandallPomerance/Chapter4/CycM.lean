@@ -29,8 +29,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   * `isPrimitiveRoot_zetaM` — the symbol is a genuine primitive
     `m`-th root of unity.
 -/
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
-import Mathlib.RingTheory.AdjoinRoot
+module
+
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+public import Mathlib.RingTheory.AdjoinRoot
+
+@[expose] public section
 
 namespace Azurite
 

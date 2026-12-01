@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Definition_2_14
-import Mathlib.Data.DFinsupp.WellFounded
-import Mathlib.Data.Finsupp.Basic
-import Mathlib.Order.PiLex
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Definition_2_14
+public import Mathlib.Data.DFinsupp.WellFounded
+public import Mathlib.Data.Finsupp.Basic
+public import Mathlib.Order.PiLex
+
+@[expose] public section
 
 /-! # BPR Section 2.1 — Exercise 2.8: Lex ordering is well-founded
 

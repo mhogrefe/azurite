@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.BitsizeMatrixMvListProd
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.BitsizeMatrixMvListProd
+
+@[expose] public section
 
 /-!
 # BPR §8.1: Proposition 8.11 (Substitution)
@@ -73,7 +77,7 @@ theorem substitute_eq_sum
 
 /-- The Z-degree of a polynomial in the nested encoding
     `MvPolynomial (Fin ℓ) (MvPolynomial (Fin m) ℤ)`. -/
-private noncomputable def zDeg
+noncomputable def zDeg
     (p : MvPolynomial (Fin ℓ) (MvPolynomial (Fin m) ℤ)) : ℕ :=
   p.support.sup (fun y => (p.coeff y).totalDegree)
 

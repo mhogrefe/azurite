@@ -34,10 +34,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   (`exists_pow_eq_iff_pow_card_sub_one_div_eq_one`) restates (ii) for
   nonzero field elements without mentioning the unit group.
 -/
-import Mathlib.RingTheory.RootsOfUnity.Basic
-import Mathlib.GroupTheory.Index
-import Mathlib.Algebra.GroupWithZero.Units.Fintype
-import Mathlib.FieldTheory.Finite.Basic
+module
+
+public import Mathlib.RingTheory.RootsOfUnity.Basic
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Algebra.GroupWithZero.Units.Fintype
+public import Mathlib.FieldTheory.Finite.Basic
+
+@[expose] public section
 
 namespace Azurite
 

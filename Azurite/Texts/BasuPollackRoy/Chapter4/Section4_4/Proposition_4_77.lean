@@ -7,10 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.FiniteMappingChain
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Proposition_4_76
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Lemma_4_74
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.FiniteMappingChain
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Proposition_4_76
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Lemma_4_74
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.RingTheory.LocalRing.Basic
+
+@[expose] public section
 
 /-!
 # BPR Proposition 4.77: Noether normalization
@@ -81,12 +86,12 @@ theorem exists_linear_shear [CharZero K] {n : ℕ}
 /-! ### Lifting a `Fin m` automorphism to `Fin (m+1)`, fixing `X₀` -/
 
 /-- The values for the lift: `X 0 ↦ X 0`, `X i.succ ↦ rename Fin.succ (f (X i))`. -/
-private noncomputable def liftMap {m : ℕ} (f : MvPolynomial (Fin m) K →ₐ[K] MvPolynomial (Fin m) K) :
+noncomputable def liftMap {m : ℕ} (f : MvPolynomial (Fin m) K →ₐ[K] MvPolynomial (Fin m) K) :
     Fin (m + 1) → MvPolynomial (Fin (m + 1)) K :=
   Fin.cases (X 0) (fun i => rename Fin.succ (f (X i)))
 
 /-- The algebra hom lifting `f : K[X₁,…,X_m] → K[X₁,…,X_m]` to `K[X₀,…,X_m]`, fixing `X₀`. -/
-private noncomputable def liftHom {m : ℕ}
+noncomputable def liftHom {m : ℕ}
     (f : MvPolynomial (Fin m) K →ₐ[K] MvPolynomial (Fin m) K) :
     MvPolynomial (Fin (m + 1)) K →ₐ[K] MvPolynomial (Fin (m + 1)) K :=
   aeval (liftMap f)
@@ -131,7 +136,7 @@ private theorem liftHom_id {m : ℕ} :
 
 /-- The lift of a `Fin m` algebra automorphism to a `Fin (m+1)` algebra automorphism, fixing
 `X₀` and acting as `σ'` on the embedded `X₁, …, X_m`. -/
-private noncomputable def liftAut {m : ℕ}
+noncomputable def liftAut {m : ℕ}
     (σ' : MvPolynomial (Fin m) K ≃ₐ[K] MvPolynomial (Fin m) K) :
     MvPolynomial (Fin (m + 1)) K ≃ₐ[K] MvPolynomial (Fin (m + 1)) K :=
   AlgEquiv.ofAlgHom (liftHom σ'.toAlgHom) (liftHom σ'.symm.toAlgHom)

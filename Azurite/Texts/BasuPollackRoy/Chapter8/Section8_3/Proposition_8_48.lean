@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_2.Corollary_8_13
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Proposition_8_42
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_2.Corollary_8_13
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Proposition_8_42
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # BPR §8.3.4 Proposition 8.48: size of signed subresultants

@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Proposition_3_16
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Theorem_2_77
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Theorem_2_80
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.OrderedSentences
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Proposition_3_16
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Theorem_2_77
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Theorem_2_80
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.OrderedSentences
+
+@[expose] public section
 
 /-! # BPR §3.3 — Proposition 3.17: truth of an `R[ε]`-sentence in `R⟨ε⟩`
 

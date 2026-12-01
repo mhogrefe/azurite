@@ -8,11 +8,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section8
-import Azurite.Texts.DLMF.Chapter2.Section7Series
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
-import Mathlib.Analysis.Calculus.DSlope
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section8
+public import Azurite.Texts.DLMF.Chapter2.Section7Series
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
+public import Mathlib.Analysis.Calculus.DSlope
+public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+
+@[expose] public section
 
 /-!
 # DLMF §2.8(i): property (a) — `ξ` and `z` are analytic functions of each other
@@ -105,7 +109,7 @@ theorem exists_euler_ode {k : ℂ → ℂ} {z₀ a : ℂ} (hk : AnalyticAt ℂ k
 theorem exists_factor_of_zero {f : ℂ → ℂ} {z₀ : ℂ} (hf : AnalyticAt ℂ f z₀) (h0 : f z₀ = 0) :
     ∃ h : ℂ → ℂ, AnalyticAt ℂ h z₀ ∧ h z₀ = deriv f z₀ ∧ ∀ z, f z = (z - z₀) * h z := by
   obtain ⟨p, hp⟩ := hf
-  refine ⟨dslope f z₀, hp.has_fpower_series_dslope_fslope.analyticAt, dslope_same f z₀,
+  refine ⟨dslope f z₀, hp.dslope_fslope.analyticAt, dslope_same f z₀,
     fun z => ?_⟩
   have := sub_smul_dslope f z₀ z
   rw [h0, sub_zero, smul_eq_mul] at this

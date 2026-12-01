@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Theorem1_22
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_4.Theorem1_23
-import Mathlib.Algebra.MvPolynomial.CommRing
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Theorem1_22
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_4.Theorem1_23
+public import Mathlib.Algebra.MvPolynomial.CommRing
+
+@[expose] public section
 
 /-! # BPR Section 1.4 — Sentence preservation through QE
 

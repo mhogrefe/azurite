@@ -7,10 +7,25 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section10Orth
-import Azurite.Texts.DLMF.Chapter5.Section9BinetArctan
-import Azurite.Texts.DLMF.Chapter3.Section5Romberg
-import Azurite.Texts.DLMF.Chapter1.Section12
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section10Orth
+public import Azurite.Texts.DLMF.Chapter5.Section9BinetArctan
+public import Azurite.Texts.DLMF.Chapter3.Section5Romberg
+public import Azurite.Texts.DLMF.Chapter1.Section12
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+import all Init.Data.Repr
+import all Init.Data.Int.Repr
+import all Init.Data.String.Basic
+import all Init.Data.String.Defs
+import all Init.Data.String.Slice
+import all Init.Data.String.TakeDrop
+import all Init.Data.String.Pattern.Basic
+import all Init.Data.String.Pattern.String
+
+@[expose] public section
 
 /-!
 # DLMF §5.10: Continued Fractions

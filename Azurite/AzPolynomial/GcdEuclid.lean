@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Equiv.Gcd
-import Azurite.AzPolynomial.Equiv.DivModByMonic
-import Azurite.AzPolynomial.FastMul
-import Azurite.AzZMod.Field
-import Azurite.AzMvPolynomial.ParsableCoeff.AzZMod
-import Mathlib.Algebra.Polynomial.FieldDivision
+module
+
+public import Azurite.AzPolynomial.Equiv.Gcd
+public import Azurite.AzPolynomial.Equiv.DivModByMonic
+public import Azurite.AzPolynomial.FastMul
+public import Azurite.AzZMod.Field
+public import Azurite.AzMvPolynomial.ParsableCoeff.AzZMod
+public import Mathlib.Algebra.Polynomial.FieldDivision
+
+@[expose] public section
 
 /-!
 # The monic gcd over a field by Euclid's algorithm
@@ -21,9 +25,10 @@ import Mathlib.Algebra.Polynomial.FieldDivision
 ring but costly over a field.  `gcdMonicEuclid` is Euclid's algorithm with the divisor made
 monic at every step (one inversion and one scalar multiplication) and the remainder taken by
 `modByMonic` (which runs in place).  It has the same value as `gcdMonic` for all inputs
-(`gcdMonic_eq_gcdMonicEuclid`: both are Mathlib's normalized gcd), and the compiler uses it
-in place of `gcdMonic` (`@[csimp]`), so that the theory keeps talking about `gcdMonic`.
-A file that calls `gcdMonic` imports this file.
+(both are Mathlib's normalized gcd), and the compiler uses it in place of `gcdMonic`
+(`gcdMonic_eq_gcdMonicEuclid` in `GcdEuclidCsimp.lean`, a `@[csimp]` theorem), so that the theory
+keeps talking about `gcdMonic`.  A file that calls `gcdMonic` imports `GcdEuclidCsimp.lean`; the
+tests import this file only, so that they compare the two algorithms.
 -/
 
 open Polynomial
@@ -133,42 +138,5 @@ theorem toPoly_gcdMonicEuclid (P Q : AzPolynomial K) :
     AzPolynomial.toPoly (gcdMonicEuclid P Q) =
       GCDMonoid.gcd (AzPolynomial.toPoly P) (AzPolynomial.toPoly Q) :=
   toPoly_euclidMonic _ P Q (Nat.lt_succ_self _)
-
--- ── Tests (before the `@[csimp]` theorem, so that `gcdMonic` here is the subresultant one) ──
-
-section Tests
-
-set_option maxRecDepth 4096 in
-private instance : Fact (Nat.Prime (AzNat.ofNat 1009).toNat) :=
-  ⟨by rw [AzNat.toNat_ofNat]; decide⟩
-
-private def t1009 (s : String) : AzPolynomial (AzZMod (AzNat.ofNat 1009)) :=
-  (parseAzPolynomial s).get!
-
-private def euclidAgrees (a b : String) : Bool :=
-  gcdMonicEuclid (t1009 a) (t1009 b) = gcdMonic (t1009 a) (t1009 b)
-
-#guard euclidAgrees "x^4+3*x^3+2*x+7" "x^3+5*x+1"
-#guard euclidAgrees "x^3+5*x+1" "x^4+3*x^3+2*x+7"
-#guard euclidAgrees "3*x^5+x+1" "7*x^5+2*x^2+9"
-#guard euclidAgrees "x^2+1" "0"
-#guard euclidAgrees "0" "5*x^2+1"
-#guard euclidAgrees "0" "0"
-#guard euclidAgrees "7" "x^3+1"
-#guard euclidAgrees "x^3+1" "7"
-#guard gcdMonicEuclid (t1009 "x+1008" * t1009 "x+1007" * t1009 "x^2+1")
-    (t1009 "5*x+999" * t1009 "x+5")
-  = t1009 "x+1007"
-#guard (List.range 8).all fun k =>
-  let a := t1009 "x^3+2*x+1" * t1009 s!"x^5+{k + 4}*x^2+3" * t1009 s!"x^2+{k + 1}"
-  let b := t1009 "x^3+2*x+1" * t1009 s!"x^6+{k + 2}*x+11"
-  gcdMonicEuclid a b = gcdMonic a b && gcdMonicEuclid b a = gcdMonic b a
-
-end Tests
-
-@[csimp] theorem gcdMonic_eq_gcdMonicEuclid : @gcdMonic = @gcdMonicEuclid := by
-  funext K _ _ P Q
-  have : AzPolynomialMulConfig K := .basecase
-  exact toPoly_inj.mp ((toPoly_gcdMonic P Q).trans (toPoly_gcdMonicEuclid P Q).symm)
 
 end Azurite.AzPolynomial

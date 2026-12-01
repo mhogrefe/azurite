@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section6Reciprocal
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.NumberTheory.LSeries.RiemannZeta
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section6Reciprocal
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.NumberTheory.LSeries.RiemannZeta
+
+@[expose] public section
 
 /-!
 # DLMF §5.7(ii) and 5.7.4: series for `ψ`

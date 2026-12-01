@@ -7,9 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ProjectiveZeroSet
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.RingTheory.Polynomial.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ProjectiveZeroSet
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.RingTheory.Polynomial.Basic
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # BPR §4.7, Lemma 4.102
@@ -40,14 +47,14 @@ theorem vec1t_ne_zero (t : Ri R) : (![1, t] : Fin 2 → Ri R) ≠ 0 := by
 theorem proj_line_chart (p : Projectivization (Ri R) (Fin 2 → Ri R)) :
     p = mkLine ![0, 1] vec01_ne_zero
     ∨ ∃ t : Ri R, p = mkLine ![1, t] (vec1t_ne_zero t) := by
-  have hpr : mkLine p.rep p.rep_nonzero = p := Projectivization.mk_rep p
+  have hpr : mkLine p.rep p.rep_ne_zero = p := Projectivization.mk_rep p
   by_cases h0 : p.rep 0 = 0
   · left
     conv_lhs => rw [← hpr]
     rw [mkLine_eq_mkLine_iff]
     refine ⟨p.rep 1, ?_, ?_⟩
     · intro hc
-      apply p.rep_nonzero
+      apply p.rep_ne_zero
       funext i; fin_cases i
       · exact h0
       · simpa using hc
@@ -221,13 +228,13 @@ theorem lemma_4_102
         intro P hP
         obtain ⟨e, he⟩ := hPs P hP
         have hmk : ∀ i : Fin 1,
-            mkLine ((x i).rep) (x i).rep_nonzero
+            mkLine ((x i).rep) (x i).rep_ne_zero
               = mkLine (![1, t] : Fin 2 → Ri R) (vec1t_ne_zero t) := by
           intro i
-          rw [hx0 i, show mkLine ((x 0).rep) (x 0).rep_nonzero = x 0 from
+          rw [hx0 i, show mkLine ((x 0).rep) (x 0).rep_ne_zero = x 0 from
             Projectivization.mk_rep (x 0), h1t]
         rw [← evalCoords_eq_zero_iff_of_mkLine_eq (d := e) he
-          (fun i => (x i).rep_nonzero) (fun _ => vec1t_ne_zero t) hmk]
+          (fun i => (x i).rep_ne_zero) (fun _ => vec1t_ne_zero t) hmk]
         exact hx P hP
       exact ⟨t, hreduce, by funext i; rw [hx0 i, h1t]⟩
 

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section9BoydFormula
-import Azurite.Texts.DLMF.Chapter5.Section11Bounds
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section9BoydFormula
+public import Azurite.Texts.DLMF.Chapter5.Section11Bounds
+
+@[expose] public section
 
 /-!
 # DLMF §5.11(ii): Boyd's representation of the remainder `R_K(z)`

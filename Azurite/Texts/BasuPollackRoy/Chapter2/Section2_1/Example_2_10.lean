@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Basic.Real.Basic
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.FieldTheory.IsRealClosed.Basic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Analysis.Complex.Polynomial.Basic
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.RingTheory.Algebraic.Basic
+public import Mathlib.FieldTheory.IsRealClosed.Basic
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+
+@[expose] public section
 
 /-! # BPR Section 2.1 — Example 2.10: ℝ and ℝ_alg are real closed
 

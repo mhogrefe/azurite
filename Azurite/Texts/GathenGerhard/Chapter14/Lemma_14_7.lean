@@ -27,7 +27,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   random nonzero element to the `(q−1)/2` lands in `{1, −1}`, each fibre
   having exactly `(q−1)/2` elements — whence the even split.
 -/
-import Azurite.Texts.GathenGerhard.Chapter14.Lemma_14_6
+module
+
+public import Azurite.Texts.GathenGerhard.Chapter14.Lemma_14_6
+
+@[expose] public section
 
 namespace Azurite
 

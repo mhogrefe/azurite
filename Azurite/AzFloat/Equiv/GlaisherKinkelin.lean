@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.GlaisherKinkelin
-import Azurite.AzFloat.Equiv.PochhammerWidth
-import Azurite.AzFloat.Equiv.PolygammaWidth
-import Azurite.Theory.Transcendental.GlaisherKinkelin
+module
+
+public import Azurite.AzFloat.GlaisherKinkelin
+public import Azurite.AzFloat.Equiv.PochhammerWidth
+public import Azurite.AzFloat.Equiv.PolygammaWidth
+public import Azurite.Theory.Transcendental.GlaisherKinkelin
+
+@[expose] public section
 
 /-!
 # Equivalence: the Glaisher–Kinkelin constant

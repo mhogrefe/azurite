@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.JordanCurve.WindingNumber
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Topology.Instances.AddCircle.Defs
+module
+
+public import Azurite.Theory.JordanCurve.WindingNumber
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Topology.Instances.AddCircle.Defs
+
+@[expose] public section
 
 /-!
 # Interior and exterior of a closed curve in `ℂ`
@@ -165,7 +169,7 @@ variable (h : IsJordanCurve c a b)
 include h
 
 theorem image_Ico_eq : c '' Ico a b = c '' Icc a b := by
-  rw [← Ico_insert_right h.lt.le, image_insert_eq, insert_eq_of_mem]
+  rw [← Set.insert_right_Ico h.lt.le, image_insert_eq, insert_eq_of_mem]
   exact ⟨a, left_mem_Ico.mpr h.lt, h.closed⟩
 
 /-- A Jordan curve on `[a, b]` is the image of an injective continuous map from the unit

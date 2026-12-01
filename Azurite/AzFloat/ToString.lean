@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Div
-import Azurite.AzFloat.Conversion
-import Azurite.AzNat.OfLimbDigits
-import Azurite.AzRat.FromSci
-import Azurite.AzRat.Mul
-import Azurite.AzRat.Pow
-import Azurite.AzRat.ToSci
-import Azurite.AzRat.Unary
+module
+
+public import Azurite.AzFloat.Div
+public import Azurite.AzFloat.Conversion
+public import Azurite.AzNat.OfLimbDigits
+public import Azurite.AzRat.FromSci
+public import Azurite.AzRat.Mul
+public import Azurite.AzRat.Pow
+public import Azurite.AzRat.ToSci
+public import Azurite.AzRat.Unary
+
+@[expose] public section
 
 /-!
 # Decimal output of an `AzFloat`
@@ -80,7 +84,7 @@ def searchLeastFromTop (pred : Nat → Bool) (step hi : Nat) : Nat :=
     else searchLeast pred (hi - step) hi
   else searchLeast pred 1 hi
 termination_by hi
-decreasing_by all_goals omega
+decreasing_by omega
 
 /-- Double `p` until `pred p` holds (at most `fuel` times). -/
 def expandUntil (pred : Nat → Bool) (p fuel : Nat) : Nat :=

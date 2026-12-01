@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_84
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.PolynomialIsSemialgebraic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_84
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.PolynomialIsSemialgebraic
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-! # BPR Proposition 2.85: semialgebraic functions form a ring
 
@@ -94,7 +101,8 @@ theorem pair_isSemialgebraicFunction {k : ℕ} {A : Set (Fin k → R)}
   have hgraph : funGraph A (fun (x : Fin k → R) (j : Fin 2) => if j = 0 then f x 0 else g x 0)
       = {z | z ∘ gf ∈ funGraph A f} ∩ {z | z ∘ gg ∈ funGraph A g} := by
     ext z
-    rw [mem_funGraph, Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_ofPred_eq, memf, memg]
+    rw [mem_funGraph, Set.mem_inter_iff, Set.mem_ofPred_eq (p := fun z => z ∘ gf ∈ funGraph A f),
+      Set.mem_ofPred_eq (p := fun z => z ∘ gg ∈ funGraph A g), memf, memg]
     constructor
     · rintro ⟨hA, hfg⟩
       have h0 := congrFun hfg 0

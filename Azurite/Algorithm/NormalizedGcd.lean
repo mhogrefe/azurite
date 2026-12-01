@@ -42,7 +42,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   yet, mirroring how Phase 1 of the ℤ-case shipped `gcdNormalizedInt`
   before `Equiv/GcdInt` proved it.
 -/
-import Azurite.Algorithm.ExactDiv
+module
+
+public import Azurite.Algorithm.ExactDiv
+
+@[expose] public section
 
 namespace Azurite
 

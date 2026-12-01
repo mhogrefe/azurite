@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.StratumB
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.StratumB
+
+@[expose] public section
 
 /-! # BPR Theorem 2.77: Quantifier Elimination over Real Closed Fields
 

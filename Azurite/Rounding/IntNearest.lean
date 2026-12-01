@@ -7,7 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Rounding.Int
+module
+
+public import Azurite.Rounding.Int
+public import Mathlib.Tactic.CancelDenoms
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 /-!
 # Round-to-nearest on the integers, and double rounding with a ternary

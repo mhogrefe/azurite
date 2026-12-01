@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.SingularLocus
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.DiagonalCount
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.Lemma_4_102
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.SingularLocus
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.DiagonalCount
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.Lemma_4_102
+
+@[expose] public section
 
 /-!
 # BPR §4.7, Proposition 4.106: the singular-parameter set `Δ` is finite
@@ -83,8 +87,8 @@ theorem delta_finite (P : Fin k → MvPolynomial (Fin (k + 1)) (Ri R)) (d : Fin 
     -- the parameter `xp 1` is the line `(0 : 1)`, so its representative is `c • ![0,1]`, `c ≠ 0`
     have hxp1 : xp 1 = mkLine (![0, 1] : Fin 2 → Ri R) vec01_ne_zero := congrFun hxpeq 0
     obtain ⟨c, hc, hrep⟩ : ∃ c : Ri R, c ≠ 0 ∧ (xp 1).rep = c • (![0, 1] : Fin 2 → Ri R) := by
-      apply (mkLine_eq_mkLine_iff (xp 1).rep _ (xp 1).rep_nonzero vec01_ne_zero).mp
-      rw [show mkLine (xp 1).rep (xp 1).rep_nonzero = xp 1 from Projectivization.mk_rep (xp 1)]
+      apply (mkLine_eq_mkLine_iff (xp 1).rep _ (xp 1).rep_ne_zero vec01_ne_zero).mp
+      rw [show mkLine (xp 1).rep (xp 1).rep_ne_zero = xp 1 from Projectivization.mk_rep (xp 1)]
       exact hxp1
     have hlam : (xp 1).rep 0 = 0 := by rw [hrep]; simp
     have hmu : (xp 1).rep 1 = c := by rw [hrep]; simp

@@ -7,12 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Nat.Size
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Algebra.Order.Group.Unbundled.Int
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Data.Nat.Size
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Algebra.Order.Group.Unbundled.Int
+public import Mathlib.Tactic
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Perfect powers: the theory behind the 2-adic detector
@@ -155,13 +162,13 @@ theorem pow_eq_two_pow_mul_iff {e m p : ℕ} (hm : Odd m) (hp : 0 < p) :
       rw [Nat.two_dvd_ne_zero]
       exact Nat.odd_iff.1 hr.pow
     rw [mul_pow, ← pow_mul] at hx
-    have hv := congrArg (padicValNat 2) hx
+    have hv := congrArg (multiplicity 2) hx
     have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
     have hr0 : r ^ p ≠ 0 := by rintro h0; rw [h0] at hr2; simp at hr2
-    rw [padicValNat.mul (by positivity) hr0,
-      padicValNat.mul (by positivity) (by rintro rfl; simp at hm2), padicValNat.prime_pow,
-      padicValNat.prime_pow, padicValNat.eq_zero_of_not_dvd hr2,
-      padicValNat.eq_zero_of_not_dvd hm2] at hv
+    rw [Nat.multiplicity_mul (by positivity) hr0,
+      Nat.multiplicity_mul (by positivity) (by rintro rfl; simp at hm2), Nat.multiplicity_prime_pow,
+      Nat.multiplicity_prime_pow, multiplicity_eq_zero_of_not_dvd hr2,
+      multiplicity_eq_zero_of_not_dvd hm2] at hv
     simp only [add_zero] at hv
     refine ⟨⟨a, by rw [← hv, mul_comm]⟩, r, ?_⟩
     rw [hv] at hx

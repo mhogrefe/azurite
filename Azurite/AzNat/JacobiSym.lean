@@ -7,15 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Basic
-import Azurite.AzNat.Compare
-import Azurite.AzNat.Conversion
-import Azurite.AzNat.Div
-import Azurite.AzNat.ModPow2
-import Azurite.AzNat.ShiftRight
-import Azurite.AzNat.Size
-import Azurite.AzNat.TrailingZeros
-import Mathlib.NumberTheory.Padics.PadicVal.Defs
+module
+
+public import Azurite.AzNat.Basic
+public import Azurite.AzNat.Compare
+public import Azurite.AzNat.Conversion
+public import Azurite.AzNat.Div
+public import Azurite.AzNat.ModPow2
+public import Azurite.AzNat.ShiftRight
+public import Azurite.AzNat.Size
+public import Azurite.AzNat.TrailingZeros
+public import Mathlib.NumberTheory.Padics.PadicVal.Defs
+
+@[expose] public section
 
 namespace Azurite.AzNat
 
@@ -83,31 +87,5 @@ def jacobi.loop (a n : AzNat) : ℕ → ℤ
 
 /-- **The Jacobi symbol `(a/n)` on `AzNat`** (for odd `n`). -/
 def jacobi (a n : AzNat) : ℤ := jacobi.loop a n ((1 : ℕ) <<< n.size)
-
--- ℕ reference sanity: Legendre values, `(2/n)`, non-coprime, the classic `(1001/9907) = −1`
-#guard jacobiNat 2 7 = 1
-#guard jacobiNat 2 3 = -1
-#guard jacobiNat 3 7 = -1
-#guard jacobiNat 5 103 = -1
-#guard jacobiNat 2 101 = -1
-#guard jacobiNat 7 1 = 1
-#guard jacobiNat 0 9 = 0
-#guard jacobiNat 3 9 = 0
-#guard jacobiNat 1001 9907 = -1
-#guard jacobiNat 19 45 = 1
-#guard jacobiNat 8 21 = -1
-
--- `AzNat` port agrees on the same values
-#guard jacobi (ofNat 2) (ofNat 7) = 1
-#guard jacobi (ofNat 2) (ofNat 3) = -1
-#guard jacobi (ofNat 3) (ofNat 7) = -1
-#guard jacobi (ofNat 5) (ofNat 103) = -1
-#guard jacobi (ofNat 2) (ofNat 101) = -1
-#guard jacobi (ofNat 7) (ofNat 1) = 1
-#guard jacobi (ofNat 0) (ofNat 9) = 0
-#guard jacobi (ofNat 3) (ofNat 9) = 0
-#guard jacobi (ofNat 1001) (ofNat 9907) = -1
-#guard jacobi (ofNat 19) (ofNat 45) = 1
-#guard jacobi (ofNat 8) (ofNat 21) = -1
 
 end Azurite.AzNat

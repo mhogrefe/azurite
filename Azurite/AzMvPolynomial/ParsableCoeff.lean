@@ -10,10 +10,17 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   `ParsableCoeff` class + canonical instances (`ℕ`/`ℤ`/`ℚ`/`ZMod`).
 -/
-import Azurite.AzMvPolynomial.Var
-import Azurite.AzPolynomial.StringLemmas
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.List.TakeWhile
+module
+
+public import Azurite.AzMvPolynomial.Var
+public import Azurite.AzPolynomial.StringLemmas
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.List.TakeWhile
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 open AzPolynomial

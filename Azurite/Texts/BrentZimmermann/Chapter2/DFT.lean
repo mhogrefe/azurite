@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Group.Fin.Basic
-import Mathlib.Algebra.Ring.Basic
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Group.Fin.Basic
+public import Mathlib.Algebra.Ring.Basic
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Brent–Zimmermann §2.3.1: the discrete Fourier transform over a ring

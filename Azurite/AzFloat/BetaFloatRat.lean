@@ -7,9 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.BetaRat
-import Azurite.AzFloat.LnBetaRat
-import Azurite.AzFloat.Conversion
+module
+
+public import Azurite.AzFloat.BetaRat
+public import Azurite.AzFloat.LnBetaRat
+public import Azurite.AzFloat.Conversion
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 ## The Beta function of a float and a rational

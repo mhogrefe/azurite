@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Algorithm.SlidingWindowPow
-import Azurite.AzMatrix.Equiv.Algebra
-import Azurite.AzMatrix.Parse
-import Azurite.AzZMod.Instances
-import Azurite.AzZMod.Pow
-import Azurite.AzZMod.ParsableElement
+module
+
+public import Azurite.Algorithm.SlidingWindowPow
+public import Azurite.AzMatrix.Equiv.Algebra
+public import Azurite.AzMatrix.Parse
+public import Azurite.AzZMod.Instances
+public import Azurite.AzZMod.Pow
+public import Azurite.AzZMod.ParsableElement
+
+@[expose] public section
 
 /-!
 # Sliding-Window Exponentiation for AzMatrix

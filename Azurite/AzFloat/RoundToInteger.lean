@@ -7,11 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Conversion
-import Azurite.AzFloat.Precision
-import Azurite.AzInt.Compare
-import Azurite.AzInt.ShiftRightRound
-import Azurite.AzNat.IsMultipleOfPow2
+module
+
+public import Azurite.AzFloat.Conversion
+public import Azurite.AzFloat.Precision
+public import Azurite.AzInt.Compare
+public import Azurite.AzInt.ShiftRightRound
+public import Azurite.AzNat.IsMultipleOfPow2
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Rounding to an integer

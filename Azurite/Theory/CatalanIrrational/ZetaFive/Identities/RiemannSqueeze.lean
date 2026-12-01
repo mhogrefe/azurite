@@ -14,10 +14,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Lean.Elab.Tactic.Omega
-import Mathlib.Order.Interval.Set.Union
-import Mathlib.Tactic.Linarith
-import Azurite.Theory.CatalanIrrational.ZetaFive.Identities.WeightedOrder
+module
+
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Order.Interval.Set.Union
+public import Mathlib.Tactic.Linarith
+public import Azurite.Theory.CatalanIrrational.ZetaFive.Identities.WeightedOrder
+
+@[expose] public section
 
 namespace OAI
 

@@ -10,7 +10,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Negation for `AzMvPolynomial`.
 -/
-import Azurite.AzMvPolynomial.Map
+module
+
+public import Azurite.AzMvPolynomial.Map
+
+@[expose] public section
 
 namespace Azurite
 

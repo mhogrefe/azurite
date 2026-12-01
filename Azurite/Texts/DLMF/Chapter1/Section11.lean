@@ -7,12 +7,23 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Polynomial.RuleOfSigns
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Analysis.Polynomial.Basic
-import Mathlib.RingTheory.Polynomial.Resultant.Basic
-import Mathlib.RingTheory.Polynomial.Vieta
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Algebra.Polynomial.RuleOfSigns
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Analysis.Polynomial.Basic
+public import Mathlib.RingTheory.Polynomial.Resultant.Basic
+public import Mathlib.RingTheory.Polynomial.Vieta
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Tactic.ApplyAt
+public import Mathlib.Tactic.Have
+public import Mathlib.Tactic.Set
+import all Mathlib.Algebra.Polynomial.CoeffList
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # DLMF §1.11: Zeros of Polynomials

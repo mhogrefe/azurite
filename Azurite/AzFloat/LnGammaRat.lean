@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.LnGamma
-import Azurite.AzFloat.Conversion
-import Azurite.AzRat.Sub
-import Azurite.AzFloat.GammaRat
-import Azurite.AzNat.Parity
+module
+
+public import Azurite.AzFloat.LnGamma
+public import Azurite.AzFloat.Conversion
+public import Azurite.AzRat.Sub
+public import Azurite.AzFloat.GammaRat
+public import Azurite.AzNat.Parity
+
+@[expose] public section
 
 /-!
 ## `ln Γ(q)` for a rational `q > 0`

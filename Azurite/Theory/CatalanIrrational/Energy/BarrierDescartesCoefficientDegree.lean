@@ -14,17 +14,25 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.Algebra.Polynomial.RuleOfSigns
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Multiset.Filter
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.Algebra.Polynomial.RuleOfSigns
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Multiset.Filter
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.ApplyAt
+public import Mathlib.Tactic.Have
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Add
+
+@[expose] public section
 
 namespace OAI
 
@@ -117,14 +125,14 @@ theorem barrierDescartesTransform_coeff {R : Type*} [CommRing R]
   rw [mul_assoc, coeff_C_mul, coeff_mul]
   have hanti :
       (∑ x ∈ Finset.antidiagonal h,
-        Polynomial.coeff ((C a + C b * X : R[X]) ^ j) x.1 *
-          Polynomial.coeff ((1 + X : R[X]) ^ (d - j)) x.2) =
+        AddMonoidAlgebra.coeff ((C a + C b * X : R[X]) ^ j) x.1 *
+          AddMonoidAlgebra.coeff ((1 + X : R[X]) ^ (d - j)) x.2) =
       ∑ k ∈ Finset.range (h + 1),
-        Polynomial.coeff ((C a + C b * X : R[X]) ^ j) k *
-          Polynomial.coeff ((1 + X : R[X]) ^ (d - j)) (h - k) :=
+        AddMonoidAlgebra.coeff ((C a + C b * X : R[X]) ^ j) k *
+          AddMonoidAlgebra.coeff ((1 + X : R[X]) ^ (d - j)) (h - k) :=
     Finset.Nat.sum_antidiagonal_eq_sum_range_succ
-      (fun (k l : ℕ) => Polynomial.coeff ((C a + C b * X : R[X]) ^ j) k *
-        Polynomial.coeff ((1 + X : R[X]) ^ (d - j)) l) h
+      (fun (k l : ℕ) => AddMonoidAlgebra.coeff ((C a + C b * X : R[X]) ^ j) k *
+        AddMonoidAlgebra.coeff ((1 + X : R[X]) ^ (d - j)) l) h
   rw [hanti]
   simp only [barrier_coeff_affine_pow, coeff_one_add_X_pow]
 
@@ -199,8 +207,7 @@ theorem barrierDescartesTransform_derivative_eval_eq_zero
   have hden : HasDerivAt (fun u : ℝ => 1 + u) 1 t :=
     (hasDerivAt_id t).const_add 1
   have hnum : HasDerivAt (fun u : ℝ => a + b * u) b t := by
-    convert! ((hasDerivAt_id t).const_mul b).const_add a using 1
-    simp only [mul_one]
+    simpa using ((hasDerivAt_id t).const_mul b).const_add a
   have hmob := hnum.fun_div hden ht
   have hcomp : HasDerivAt
       (fun u : ℝ => p.eval ((a + b * u) / (1 + u))) 0 t := by

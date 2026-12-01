@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzInt.Conversion
-import Azurite.AzNat.Equiv.Conversion
-import Azurite.AzInt.Equiv.Basic
+module
+
+public import Azurite.AzInt.Conversion
+public import Azurite.AzNat.Equiv.Conversion
+public import Azurite.AzInt.Equiv.Basic
+
+@[expose] public section
 
 -- Unsigned Equivs
 theorem UInt64.toInt_toAzInt (u : UInt64) : u.toAzInt.toInt = u.toNat := by

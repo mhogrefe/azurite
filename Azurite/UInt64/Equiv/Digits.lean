@@ -7,11 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.UInt64.Digits
-import Azurite.UInt64.Equiv.Pow2
-import Mathlib.Data.Nat.Digits.Defs
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.Data.Nat.MaxPowDiv
+module
+
+public import Azurite.UInt64.Digits
+public import Azurite.UInt64.Equiv.Pow2
+public import Mathlib.Data.Nat.Digits.Defs
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.Data.Nat.MaxPowDiv
+public import Batteries.Data.UInt
+import all Init.Data.Nat.Power2.Basic
+
+@[expose] public section
 
 namespace UInt64
 
@@ -42,7 +48,7 @@ private lemma toNat_and_low_mask (u : UInt64) (k : Nat) (hk : k < 64) :
     (u &&& (((1 : UInt64) <<< UInt64.ofNat k) - 1)).toNat = u.toNat % 2 ^ k := by
   rw [UInt64.toNat_and, toNat_low_mask k hk, Nat.and_two_pow_sub_one_eq_mod]
 
-/-! ### `ctz` agrees with `padicValNat 2` -/
+/-! ### `ctz` agrees with `multiplicity 2` -/
 
 private lemma dvd_of_testBit_false (n k : Nat) (h : ∀ i < k, n.testBit i = false) :
     2 ^ k ∣ n := by
@@ -63,18 +69,18 @@ private lemma not_dvd_of_testBit_true (n k : Nat) (h : n.testBit k = true) :
         Nat.mul_div_cancel_left _ (Nat.two_pow_pos k)] at h
 
 private lemma ctz_eq_padicValNat (x : UInt64) (hx : x ≠ 0) :
-    x.toBitVec.ctz.toNat = padicValNat 2 x.toNat := by
+    x.toBitVec.ctz.toNat = multiplicity 2 x.toNat := by
   have hbv : x.toBitVec ≠ 0#64 := by
     intro h; apply hx; exact UInt64.eq_of_toBitVec_eq h
   have hnat : x.toNat ≠ 0 := by
     intro h; apply hx; ext; exact h
   apply le_antisymm
-  · rw [← Nat.pow_dvd_iff_le_padicValNat (by omega) hnat]
+  · rw [← Nat.pow_dvd_iff_le_multiplicity (by omega) hnat]
     exact dvd_of_testBit_false _ _ (fun i hi => BitVec.getLsbD_false_of_lt_ctz hi)
   · by_contra hc
     push Not at hc
     have h_dvd : 2 ^ (x.toBitVec.ctz.toNat + 1) ∣ x.toNat := by
-      rw [Nat.pow_dvd_iff_le_padicValNat (by omega) hnat]; omega
+      rw [Nat.pow_dvd_iff_le_multiplicity (by omega) hnat]; omega
     exact not_dvd_of_testBit_true _ _ (BitVec.getLsbD_true_ctz_of_ne_zero hbv) h_dvd
 
 /-- For a power-of-two `UInt64` `u`, `u.toNat = 2 ^ ctz`. -/
@@ -87,7 +93,7 @@ lemma toNat_eq_two_pow_ctz (u : UInt64) (hu : u.isPowerOfTwo = true) :
   rw [UInt64.isPowerOfTwo_iff] at hu
   obtain ⟨k, hk⟩ := hu
   have h_ctz : u.toBitVec.ctz.toNat = k := by
-    rw [ctz_eq_padicValNat u hu_ne, hk, padicValNat_base_pow (by omega) k]
+    rw [ctz_eq_padicValNat u hu_ne, hk, multiplicity_base_pow (by omega) k]
   rw [h_ctz, hk]
 
 /-- A `UInt64` that is a power of two and at least `2` has `ctz ≥ 1`. -/

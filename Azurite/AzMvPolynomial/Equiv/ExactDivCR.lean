@@ -23,12 +23,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   * Each step shrinks the cofactor's support by one.
   * `(p.totalDegree + 1)^n` steps suffice; the remainder reaches zero.
 -/
-import Azurite.AzMvPolynomial.ExactDivCommRing
-import Azurite.AzMvPolynomial.Equiv.Algebra
-import Azurite.AzMvPolynomial.Equiv.MonomialOrder
-import Azurite.AzMvPolynomial.Equiv.ExactDiv
-import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
-import Mathlib.RingTheory.MvPolynomial.MonomialOrder
+module
+
+public import Azurite.AzMvPolynomial.ExactDivCommRing
+public import Azurite.AzMvPolynomial.Equiv.Algebra
+public import Azurite.AzMvPolynomial.Equiv.MonomialOrder
+public import Azurite.AzMvPolynomial.Equiv.ExactDiv
+public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 
@@ -132,7 +136,7 @@ private theorem cr_toMvPoly_ofMonomial (m : Monomial n R ord) :
 /-! ### `remainderCR`: running remainder for the loop -/
 
 /-- The remainder polynomial after `fuel` steps of the CR division loop. -/
-private def remainderCR
+def remainderCR
     (q : AzMvPolynomial n R ord) (hq : q.terms.size > 0) :
     ℕ → AzMvPolynomial n R ord → AzMvPolynomial n R ord
   | 0, r => r

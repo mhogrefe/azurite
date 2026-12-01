@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzZModPow2.Equiv.Basic
-import Azurite.AzZModPow2.Equiv.Conversion
-import Azurite.AzZModPow2.Equiv.Pow
+module
+
+public import Azurite.AzZModPow2.Equiv.Basic
+public import Azurite.AzZModPow2.Equiv.Conversion
+public import Azurite.AzZModPow2.Equiv.Pow
+
+@[expose] public section
 
 /-!
 ## `CommRing (AzZModPow2 k)`

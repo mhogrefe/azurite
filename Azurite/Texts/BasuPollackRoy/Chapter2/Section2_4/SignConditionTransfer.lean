@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.Lemma_2_74
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.SturmTarskiTransfer
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.Lemma_2_74
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.SturmTarskiTransfer
+
+@[expose] public section
 
 /-! # Sign-condition root counts transfer along order-preserving embeddings
 

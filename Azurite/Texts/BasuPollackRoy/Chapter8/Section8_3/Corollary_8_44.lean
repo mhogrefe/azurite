@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Lemma_8_43
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Corollary_8_38
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Lemma_8_43
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Corollary_8_38
+
+@[expose] public section
 
 /-!
 # BPR Corollary 8.44: the inverse of `B_{j,i}`

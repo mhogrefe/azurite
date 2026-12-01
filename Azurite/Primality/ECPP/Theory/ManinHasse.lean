@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Primality.ECPP.Theory.ManinCount
-import Azurite.Primality.ECPP.Theory.Manin
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import Azurite.Primality.ECPP.Theory.ManinCount
+public import Azurite.Primality.ECPP.Theory.Manin
+public import Mathlib.Algebra.Field.ZMod
+
+@[expose] public section
 
 /-!
 # The Hasse bound over the prime fields
@@ -95,7 +99,7 @@ theorem ptHeight_startPt_sub :
       simp only [map_sub, map_pow, RatFunc.algebraMap_X]
     rw [this]
     exact RatFunc.algebraMap_ne_zero
-      (FiniteField.X_pow_card_sub_X_ne_zero _ (Fact.out : p.Prime).one_lt)
+      (X_pow_sub_X_ne_zero (Fact.out : p.Prime).one_lt)
   have hx : lam a b * RatFunc.X ^ p ≠ lam a b * RatFunc.X := fun h =>
     hXne (by rw [mul_left_cancel₀ hl0 h, sub_self])
   have hnum : algebraMap (ZMod p)[X] (RatFunc (ZMod p)) (countNum a b)

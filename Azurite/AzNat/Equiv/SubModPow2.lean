@@ -7,14 +7,26 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.SubModPow2
-import Azurite.AzNat.Equiv.Basic
-import Azurite.AzNat.Equiv.Size
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzNat.Equiv.ModPow2
-import Azurite.UInt64.Equiv.SubWithBorrow
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Data.Nat.GCD.Basic
+module
+
+public import Azurite.AzNat.SubModPow2
+public import Azurite.AzNat.Equiv.Basic
+public import Azurite.AzNat.Equiv.Size
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzNat.Equiv.ModPow2
+public import Azurite.UInt64.Equiv.SubWithBorrow
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Data.Nat.GCD.Basic
+public import Mathlib.Data.Nat.ModEq
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+public import Mathlib.Tactic.Set
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 ## Correctness of `AzNat.subModPow2`
@@ -26,7 +38,7 @@ namespace Azurite.AzNat
 
 /-- Padded chunk: the value of limbs `[i, L)` of `arr`, reading `0` past the end.
     (Mirror of the local definition used for `addModPow2`.) -/
-private def chunkPSub (arr : Array UInt64) (i L : Nat) : Nat :=
+def chunkPSub (arr : Array UInt64) (i L : Nat) : Nat :=
   if i < L then (arr[i]?.getD 0).toNat + chunkPSub arr (i + 1) L * 2 ^ 64 else 0
 termination_by L - i
 

@@ -8,10 +8,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.Analysis.Calculus.LocalExtr.Rolle
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
+module
+
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.Analysis.Calculus.LocalExtr.Rolle
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+
+@[expose] public section
 
 /-!
 # DLMF §3.3(i): Lagrange interpolation
@@ -105,7 +109,7 @@ theorem dlmf_3_3_1_barycentric (hz : Function.Injective z) (f : Fin (n + 1) → 
     (hw : ∀ k, w ≠ z k) :
     (interpolate univ z f).eval w =
       (∑ k, nodalWeight univ z k * f k / (w - z k)) / ∑ k, nodalWeight univ z k / (w - z k) := by
-  rw [eval_interpolate_not_at_node' f (fun _ _ _ _ h => hz h) univ_nonempty fun k _ => hw k]
+  rw [eval_interpolate_not_at_node' (r := f) (fun _ _ _ _ h => hz h) fun k _ => hw k]
   congr 1 <;> exact sum_congr rfl fun k _ => by ring
 
 /-- **DLMF 3.3.3_2**: `1 = ∑ ℓ_k(z) = ω_{n+1}(z) ∑ ω̃_k/(z − z_k)` (`z` not a node in the second

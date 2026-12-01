@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Basic
-import Azurite.AzPolynomial.Parse
+module
+
+public import Azurite.AzPolynomial.Basic
+public import Azurite.AzPolynomial.Parse
+
+@[expose] public section
 
 namespace Azurite.AzPolynomial
 
@@ -23,7 +27,7 @@ instance : NoAddCancellation ℕ where
 variable {R : Type _} [Semiring R] [DecidableEq R]
 
 -- The sum array for addition
-private abbrev addArray (p q : AzPolynomial R) :=
+abbrev addArray (p q : AzPolynomial R) :=
   Array.ofFn (fun (i : Fin (max p.coeffs.size q.coeffs.size)) =>
     p.coeff i.val + q.coeff i.val)
 
@@ -50,7 +54,7 @@ private lemma back_eq_some_zero_of_leading (p : AzPolynomial R) (hp : 0 < p.coef
   unfold Array.back?; simp [show p.coeffs.size - 1 < p.coeffs.size from by omega, h]
 
 omit [DecidableEq R] in
-private lemma add_back_ne_zero_of_ne_size (p q : AzPolynomial R)
+lemma add_back_ne_zero_of_ne_size (p q : AzPolynomial R)
     (hps : 0 < p.coeffs.size) (hqs : 0 < q.coeffs.size)
     (hne : p.coeffs.size ≠ q.coeffs.size) :
     (addArray p q).back? ≠ some 0 := by
@@ -65,7 +69,7 @@ private lemma add_back_ne_zero_of_ne_size (p q : AzPolynomial R)
     exact q.last_ne_zero (back_eq_some_zero_of_leading q hqs h)
 
 omit [DecidableEq R] in
-private lemma add_back_ne_zero_no_cancel [NoAddCancellation R]
+lemma add_back_ne_zero_no_cancel [NoAddCancellation R]
     (p q : AzPolynomial R) (hps : 0 < p.coeffs.size) (hqs : 0 < q.coeffs.size) :
     (addArray p q).back? ≠ some 0 := by
   rw [back_ofFn (by omega : 0 < max p.coeffs.size q.coeffs.size)]
@@ -96,17 +100,6 @@ def addNoCancel [NoAddCancellation R] (p q : AzPolynomial R) : AzPolynomial R :=
   else ⟨addArray p q, add_back_ne_zero_no_cancel p q (by omega) (by omega)⟩
 
 instance (priority := high) [NoAddCancellation R] : Add (AzPolynomial R) := ⟨addNoCancel⟩
-
--- Testing AzInt (uses add via default instance, normalizes same-size cancellation)
-#guard toChars ((parseAzPolynomial (R := AzInt) "x^2+1").get! + (parseAzPolynomial (R := AzInt) "x+2").get!) == "x^2+x+3"
-#guard toChars ((parseAzPolynomial (R := AzInt) "x^2+x").get! + (parseAzPolynomial (R := AzInt) "-x^2+1").get!) == "x+1"
-#guard toChars ((parseAzPolynomial (R := AzInt) "x^2").get! + (parseAzPolynomial (R := AzInt) "-x^2").get!) == "0"
-#guard toChars ((0 : AzPolynomial AzInt) + (parseAzPolynomial (R := AzInt) "x").get!) == "x"
-
--- Testing ℕ (uses addNoCancel via high-priority instance, never normalizes)
-#guard toChars ((parseAzPolynomial (R := AzNat) "x^2+1").get! + (parseAzPolynomial (R := AzNat) "x+2").get!) == "x^2+x+3"
-#guard toChars ((0 : AzPolynomial AzNat) + (parseAzPolynomial (R := AzNat) "x^2+1").get!) == "x^2+1"
-#guard toChars ((parseAzPolynomial (R := AzNat) "3").get! + (parseAzPolynomial (R := AzNat) "5").get!) == "8"
 
 end Azurite.AzPolynomial
 

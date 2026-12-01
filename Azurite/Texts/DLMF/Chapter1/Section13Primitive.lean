@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section9
-import Azurite.Texts.DLMF.Chapter1.Section9Integration
-import Mathlib.Analysis.Complex.HasPrimitives
-import Mathlib.Topology.Compactification.OnePoint.Basic
-import Mathlib.Analysis.ODE.Gronwall
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section9
+public import Azurite.Texts.DLMF.Chapter1.Section9Integration
+public import Mathlib.Analysis.Complex.HasPrimitives
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+public import Mathlib.Analysis.ODE.Gronwall
+
+@[expose] public section
 
 /-!
 # DLMF §1.13(i): simply-connected domains and primitives

@@ -7,12 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Cbrt
-import Azurite.AzFloat.Equiv.NegRound
-import Azurite.AzFloat.Equiv.Sqrt
-import Azurite.AzInt.Equiv.DivMod
-import Azurite.AzNat.Equiv.Pow
-import Azurite.AzNat.Equiv.RootInt
+module
+
+public import Azurite.AzFloat.Cbrt
+public import Azurite.AzFloat.Equiv.NegRound
+public import Azurite.AzFloat.Equiv.Sqrt
+public import Azurite.AzInt.Equiv.DivMod
+public import Azurite.AzNat.Equiv.Pow
+public import Azurite.AzNat.Equiv.RootInt
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Correctness of the cube root

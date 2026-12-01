@@ -7,17 +7,24 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.LnBracket
-import Azurite.AzFloat.Equiv.DirectedRounding
-import Azurite.AzFloat.Equiv.PiBracket
-import Azurite.AzFloat.Equiv.Ln2Bracket
-import Azurite.AzFloat.Equiv.Conversion
-import Azurite.AzFloat.Equiv.AddSubRat
-import Azurite.AzRat.Equiv.Order
-import Azurite.AzRat.Equiv.Conversion
-import Azurite.AzRat.Equiv.Mul
-import Azurite.Texts.BrentZimmermann.Chapter4.AGMLogBound
-import Azurite.Theory.Transcendental.Exp
+module
+
+public import Azurite.AzFloat.LnBracket
+public import Azurite.AzFloat.Equiv.DirectedRounding
+public import Azurite.AzFloat.Equiv.PiBracket
+public import Azurite.AzFloat.Equiv.Ln2Bracket
+public import Azurite.AzFloat.Equiv.Conversion
+public import Azurite.AzFloat.Equiv.AddSubRat
+public import Azurite.AzRat.Equiv.Order
+public import Azurite.AzRat.Equiv.Conversion
+public import Azurite.AzRat.Equiv.Mul
+public import Azurite.Texts.BrentZimmermann.Chapter4.AGMLogBound
+public import Azurite.Theory.Transcendental.Exp
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Equivalence: the bracket of `ln x`

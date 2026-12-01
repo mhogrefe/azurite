@@ -17,12 +17,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   isomorphism, so injectivity, divisibility reflection, and surjectivity —
   needed by `NormalizedGcdBridge.step` — are all immediate).
 -/
-import Azurite.AzInt.NormalizedGcd
-import Azurite.AzInt.Equiv.RingEquiv
-import Azurite.AzNat.Equiv.Gcd
-import Azurite.AzPolynomial.Equiv.Content
-import Azurite.AzPolynomial.Equiv.GcdTower
-import Mathlib.Algebra.GCDMonoid.Nat
+module
+
+public import Azurite.AzInt.NormalizedGcd
+public import Azurite.AzInt.Equiv.RingEquiv
+public import Azurite.AzNat.Equiv.Gcd
+public import Azurite.AzPolynomial.Equiv.Content
+public import Azurite.AzPolynomial.Equiv.GcdTower
+public import Mathlib.Algebra.GCDMonoid.Nat
+
+@[expose] public section
 
 namespace Azurite.AzInt
 

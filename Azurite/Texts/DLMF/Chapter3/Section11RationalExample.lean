@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section11RationalAchieser
-import Azurite.Texts.DLMF.Chapter3.Section11RationalExampleData
-import Azurite.Texts.DLMF.Chapter3.Section5ComplexGaussExample
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section11RationalAchieser
+public import Azurite.Texts.DLMF.Chapter3.Section11RationalExampleData
+public import Azurite.Texts.DLMF.Chapter3.Section5ComplexGaussExample
+
+@[expose] public section
 
 /-!
 # DLMF §3.11(iii), Example: Table 3.11.1

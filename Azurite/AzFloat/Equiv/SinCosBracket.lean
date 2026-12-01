@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.SinCosBracket
-import Azurite.AzFloat.Equiv.SinBracket
-import Azurite.AzFloat.Equiv.ZivPair
-import Azurite.AzInt.Equiv.SinCosSplit
-import Azurite.AzNat.Equiv.ModPow2
-import Azurite.AzNat.Equiv.ShiftRight
+module
+
+public import Azurite.AzFloat.SinCosBracket
+public import Azurite.AzFloat.Equiv.SinBracket
+public import Azurite.AzFloat.Equiv.ZivPair
+public import Azurite.AzInt.Equiv.SinCosSplit
+public import Azurite.AzNat.Equiv.ModPow2
+public import Azurite.AzNat.Equiv.ShiftRight
+
+@[expose] public section
 
 /-!
 # Equivalence: the joint bracket of `sin x` and `cos x`

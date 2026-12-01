@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Prime.IsPrimeLucas
-import Azurite.AzNat.Equiv.Conversion
-import Azurite.AzNat.Equiv.Div.DivMod
-import Azurite.AzNat.Equiv.Prime.IsPrimeWord
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Azurite.AzNat.Equiv.Size
-import Azurite.AzNat.Equiv.Sub
-import Mathlib.NumberTheory.LucasPrimality
+module
+
+public import Azurite.AzNat.Prime.IsPrimeLucas
+public import Azurite.AzNat.Equiv.Conversion
+public import Azurite.AzNat.Equiv.Div.DivMod
+public import Azurite.AzNat.Equiv.Prime.IsPrimeWord
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Azurite.AzNat.Equiv.Size
+public import Azurite.AzNat.Equiv.Sub
+public import Mathlib.NumberTheory.LucasPrimality
+
+@[expose] public section
 
 /-!
 # Soundness of the primality certificates by the factorization of `n − 1`

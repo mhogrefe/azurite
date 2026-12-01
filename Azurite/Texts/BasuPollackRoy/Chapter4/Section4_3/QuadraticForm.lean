@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.LinearAlgebra.QuadraticForm.Basic
-import Mathlib.LinearAlgebra.QuadraticForm.Signature
-import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.LinearAlgebra.Determinant
+module
+
+public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
+public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.Determinant
+
+@[expose] public section
 
 /-!
 # BPR §4.3.1: Quadratic forms
@@ -68,7 +72,7 @@ glued onto Mathlib's inertia machinery (`sigPos`/`sigNeg`,
 
 /-- The linear forms `f ↦ (e f) i` for a linear automorphism `e` of `Fin n → K`,
 realized as `e.dualMap` applied to the standard dual basis (the projections). -/
-private noncomputable def equivForm (e : (Fin n → K) ≃ₗ[K] (Fin n → K)) (i : Fin n) :
+noncomputable def equivForm (e : (Fin n → K) ≃ₗ[K] (Fin n → K)) (i : Fin n) :
     (Fin n → K) →ₗ[K] K :=
   e.dualMap ((Pi.basisFun K (Fin n)).dualBasis i)
 
@@ -332,7 +336,7 @@ private theorem toMatrix'_weightedSumSquares {K : Type*} [Field K] [Invertible (
 
 /-- The isometry reindexing a weighted sum of squares by a bijection `φ : Fin n ≃ Fin m`,
 giving `weightedSumSquares K w ≃ weightedSumSquares K (w ∘ φ)`. -/
-private noncomputable def weightedSumSquaresReindex {K : Type*} [Field K] [Invertible (2 : K)]
+noncomputable def weightedSumSquaresReindex {K : Type*} [Field K] [Invertible (2 : K)]
     {n m : ℕ} (w : Fin m → K) (φ : Fin n ≃ Fin m) :
     QuadraticMap.IsometryEquiv (QuadraticMap.weightedSumSquares K w)
       (QuadraticMap.weightedSumSquares K (w ∘ φ)) where

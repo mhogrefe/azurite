@@ -10,8 +10,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Cross product for 3-dimensional AzVectors.
 -/
-import Azurite.AzVector.Basic
-import Mathlib.Algebra.Ring.Defs
+module
+
+public import Azurite.AzVector.Basic
+public import Mathlib.Algebra.Ring.Defs
+
+@[expose] public section
 
 namespace Azurite
 

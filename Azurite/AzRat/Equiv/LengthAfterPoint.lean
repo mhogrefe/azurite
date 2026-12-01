@@ -7,12 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.LengthAfterPoint
-import Azurite.AzRat.Equiv.Basic
-import Azurite.AzNat.Equiv.Div.DivModLimb
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.NormNum.Prime
+module
+
+public import Azurite.AzRat.LengthAfterPoint
+public import Azurite.AzRat.Equiv.Basic
+public import Azurite.AzNat.Equiv.Div.DivModLimb
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.NormNum.Prime
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Correctness of `AzRat.lengthAfterPoint`

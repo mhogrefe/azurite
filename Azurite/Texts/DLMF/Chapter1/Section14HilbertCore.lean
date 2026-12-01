@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14HilbertSubharmonic
-import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14HilbertSubharmonic
+public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
+
+@[expose] public section
 
 /-!
 # DLMF 1.14.45: the sharp bound for boundary values of holomorphic functions

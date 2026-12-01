@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.GdInv
-import Azurite.AzFloat.GdInvRat
-import Azurite.AzFloat.Equiv.ZivPair
+module
+
+public import Azurite.AzFloat.GdInv
+public import Azurite.AzFloat.GdInvRat
+public import Azurite.AzFloat.Equiv.ZivPair
+
+@[expose] public section
 
 /-!
 # Equivalence: the inverse Gudermannian `gd⁻¹ x`

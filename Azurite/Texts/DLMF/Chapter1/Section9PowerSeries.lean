@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section9Series
-import Mathlib.Analysis.Analytic.OfScalars
-import Mathlib.Analysis.Analytic.RadiusLiminf
-import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section9Series
+public import Mathlib.Analysis.Analytic.OfScalars
+public import Mathlib.Analysis.Analytic.RadiusLiminf
+public import Mathlib.Analysis.Calculus.SmoothSeries
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.Normed.Ring.InfiniteSum
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+
+@[expose] public section
 
 /-!
 # DLMF §1.9(vi): Power Series
@@ -70,7 +74,7 @@ theorem summable_norm_mul_pow_of_lt {a : ℕ → ℂ} {r : ℝ≥0} (h : (r : �
 
 theorem summable_norm_term {a : ℕ → ℂ} {z₀ z : ℂ} (h : (‖z - z₀‖₊ : ℝ≥0∞) < pradius a) :
     Summable fun n => ‖a n * (z - z₀) ^ n‖ := by
-  simpa only [norm_mul, norm_pow, coe_nnnorm] using summable_norm_mul_pow_of_lt h
+  simpa only [norm_mul, norm_pow, coe_nnNorm] using summable_norm_mul_pow_of_lt h
 
 theorem le_pradius_of_tendsto {a : ℕ → ℂ} {r : ℝ≥0} {l : ℝ}
     (h : Tendsto (fun n => ‖a n‖ * (r : ℝ) ^ n) atTop (𝓝 l)) : (r : ℝ≥0∞) ≤ pradius a :=
@@ -99,7 +103,7 @@ theorem dlmf_1_9_vi_diverges {a : ℕ → ℂ} {z₀ z : ℂ} (h : pradius a < (
   rintro ⟨s, hs⟩
   have h0 := (tendsto_norm_zero.comp hs.tendsto_zero)
   have : (‖z - z₀‖₊ : ℝ≥0∞) ≤ pradius a := le_pradius_of_tendsto (l := 0) (by
-    simpa only [Function.comp_def, norm_mul, norm_pow, coe_nnnorm] using h0)
+    simpa only [Function.comp_def, norm_mul, norm_pow, coe_nnNorm] using h0)
   exact absurd h (not_lt.mpr this)
 
 /-- DLMF §1.9(vi): for `|z − z₀| ≤ ρ < R` the convergence is uniform (and absolute). -/
@@ -120,7 +124,7 @@ theorem dlmf_1_9_49 (a : ℕ → ℂ) :
   congr 1
   funext n
   have h : ‖FormalMultilinearSeries.ofScalars ℂ a n‖₊ = ‖a n‖₊ :=
-    NNReal.eq (by simpa only [coe_nnnorm] using norm_ofScalars a n)
+    NNReal.eq (by simpa only [coe_nnNorm] using norm_ofScalars a n)
   rw [h, one_div]
 
 /-! ### Differentiation -/
@@ -173,7 +177,7 @@ theorem le_pradius_iterate_dcoeff (a : ℕ → ℂ) (m : ℕ) : pradius a ≤ pr
 
 theorem mem_ball_of_nnnorm_lt {z₀ z : ℂ} {ρ : ℝ≥0} (h : (‖z - z₀‖₊ : ℝ≥0∞) < ρ) :
     z ∈ ball z₀ ρ := by
-  rw [mem_ball, dist_eq_norm, ← coe_nnnorm]
+  rw [mem_ball, dist_eq_norm, ← coe_nnNorm]
   exact_mod_cast h
 
 /-- Term-by-term differentiation inside the circle of convergence. -/
@@ -214,7 +218,7 @@ theorem hasDerivAt_psum {a : ℕ → ℂ} {z₀ z : ℂ} (h : (‖z - z₀‖₊
 theorem differentiableOn_psum (a : ℕ → ℂ) (z₀ : ℂ) :
     DifferentiableOn ℂ (psum a z₀) (Metric.eball z₀ (pradius a)) := fun z hz => by
   have h : (‖z - z₀‖₊ : ℝ≥0∞) < pradius a := by
-    rwa [Metric.mem_eball, edist_eq_enorm_sub] at hz
+    rwa [Metric.mem_eball, eDist_eq_eNorm_sub] at hz
   exact (hasDerivAt_psum h).differentiableAt.differentiableWithinAt
 
 /-- DLMF §1.9(vi): inside the circle of convergence the sum is analytic. -/
@@ -245,9 +249,9 @@ theorem dlmf_1_9_63 (a : ℕ → ℂ) (z₀ : ℂ) (m : ℕ) {z : ℂ}
     | succ m ih =>
       intro z hz
       have hU : Metric.eball z₀ (pradius a) ∈ 𝓝 z :=
-        Metric.isOpen_eball.mem_nhds (by rwa [Metric.mem_eball, edist_eq_enorm_sub])
+        Metric.isOpen_eball.mem_nhds (by rwa [Metric.mem_eball, eDist_eq_eNorm_sub])
       have hev : iteratedDeriv m (psum a z₀) =ᶠ[𝓝 z] psum (dcoeff^[m] a) z₀ :=
-        eventually_of_mem hU fun w hw => ih w (by rwa [Metric.mem_eball, edist_eq_enorm_sub] at hw)
+        eventually_of_mem hU fun w hw => ih w (by rwa [Metric.mem_eball, eDist_eq_eNorm_sub] at hw)
       rw [iteratedDeriv_succ, hev.deriv_eq, Function.iterate_succ_apply']
       exact (hasDerivAt_psum (hz.trans_le (le_pradius_iterate_dcoeff a m))).deriv
   rw [key m z h, psum]

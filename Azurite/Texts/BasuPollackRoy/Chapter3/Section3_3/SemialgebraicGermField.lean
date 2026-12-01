@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.SemialgebraicGerm
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Proposition_3_3
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.SemialgebraicHomeomorphism
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.RecipIsSemialgebraic
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Corollary_2_79
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.SemialgebraicGerm
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Proposition_3_3
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.SemialgebraicHomeomorphism
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.RecipIsSemialgebraic
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Corollary_2_79
+
+@[expose] public section
 
 /-! # BPR §3.3 — the germs at the right of the origin form a field
 

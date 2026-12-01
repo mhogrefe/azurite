@@ -7,9 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Lemma_4_35
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Lemma_4_36
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_58
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Lemma_4_35
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Lemma_4_36
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_58
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # BPR Theorem 4.32: `PmV(sRes(P, Q)) = Ind(Q/P)`

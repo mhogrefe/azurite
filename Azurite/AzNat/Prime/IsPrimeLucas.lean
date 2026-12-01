@@ -7,17 +7,24 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Conversion
-import Azurite.AzNat.Div
-import Azurite.AzNat.Factor.FactorWord
-import Azurite.AzNat.Prime.IsPrimeWord
-import Azurite.AzNat.Prime.MillerRabin
-import Azurite.AzNat.Factor.PollardRho
-import Azurite.AzNat.Factor.QuadraticSieve
-import Azurite.AzNat.Size
-import Azurite.AzNat.Sub
-import Azurite.AzZMod.Instances
-import Mathlib.Data.List.Dedup
+module
+
+public import Azurite.AzNat.Conversion
+public import Azurite.AzNat.Div
+public import Azurite.AzNat.Factor.FactorWord
+public import Azurite.AzNat.Prime.IsPrimeWord
+public import Azurite.AzNat.Prime.MillerRabin
+public import Azurite.AzNat.Factor.PollardRho
+public import Azurite.AzNat.Factor.QuadraticSieve
+public import Azurite.AzNat.Size
+public import Azurite.AzNat.Sub
+public import Azurite.AzZMod.Instances
+public import Mathlib.Data.List.Dedup
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Primality of a number of up to 128 bits by the factorization of `n − 1`

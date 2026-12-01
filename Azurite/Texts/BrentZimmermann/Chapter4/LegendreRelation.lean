@@ -7,7 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BrentZimmermann.Chapter4.AGMLogBound
+module
+
+public import Azurite.Texts.BrentZimmermann.Chapter4.AGMLogBound
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Tactic.CancelDenoms
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 /-!
 # Brent–Zimmermann §4.8.2 (continued): the Legendre relation (4.72)

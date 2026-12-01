@@ -12,11 +12,18 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `natToChars` / `parseNatChars` from `Azurite.AzPolynomial.CoeffChars`
   and routes through the `Nat ↔ AzNat` round-trip.
 -/
-import Azurite.AzNat.Basic
-import Azurite.AzNat.Conversion
-import Azurite.AzNat.Equiv.Basic
-import Azurite.AzVector.ParsableElement
-import Azurite.AzPolynomial.StringLemmas
+module
+
+public import Azurite.AzNat.Basic
+public import Azurite.AzNat.Conversion
+public import Azurite.AzNat.Equiv.Basic
+public import Azurite.AzVector.ParsableElement
+public import Azurite.AzPolynomial.StringLemmas
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

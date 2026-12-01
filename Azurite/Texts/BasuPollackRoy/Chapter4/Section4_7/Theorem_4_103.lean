@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.Elimination
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ProjectiveZeroSet
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.Proposition_2_68
-import Mathlib.Algebra.MvPolynomial.Equiv
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.Elimination
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ProjectiveZeroSet
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.Proposition_2_68
+public import Mathlib.Algebra.MvPolynomial.Equiv
+
+@[expose] public section
 
 /-!
 # BPR §4.7, Theorem 4.103 (projective weak Bézout / projection of an algebraic set)
@@ -342,7 +346,7 @@ theorem exists_line_iff_exists_nonzero {k : Fin 2 → ℕ}
           ∀ P ∈ Ps, eval z (map (eval y₁.rep) (split k P)) = 0) := by
   constructor
   · rintro ⟨x₀, hx₀⟩
-    exact ⟨x₀.rep, x₀.rep_nonzero, hx₀⟩
+    exact ⟨x₀.rep, x₀.rep_ne_zero, hx₀⟩
   · rintro ⟨z, hz, hzvan⟩
     refine ⟨mkLine z hz, fun P hP => ?_⟩
     obtain ⟨dd, hdd⟩ := hPs P hP
@@ -353,9 +357,9 @@ theorem exists_line_iff_exists_nonzero {k : Fin 2 → ℕ}
     -- the two block vectors agree on block 1 and span the same line on block 0.
     have hmk : ∀ i : Fin 2,
         mkLine (blockVec k (mkLine z hz).rep y₁.rep i)
-          (blockVec_ne_zero k _ y₁.rep i (mkLine z hz).rep_nonzero y₁.rep_nonzero)
+          (blockVec_ne_zero k _ y₁.rep i (mkLine z hz).rep_ne_zero y₁.rep_ne_zero)
         = mkLine (blockVec k z y₁.rep i)
-          (blockVec_ne_zero k z y₁.rep i hz y₁.rep_nonzero) := by
+          (blockVec_ne_zero k z y₁.rep i hz y₁.rep_ne_zero) := by
       refine Fin.cases ?_ (fun i' => ?_)
       · exact Projectivization.mk_rep (mkLine z hz)
       · obtain rfl : i' = 0 := Fin.eq_zero i'
@@ -434,7 +438,7 @@ theorem projection_isAlgebraic {k : Fin 2 → ℕ}
       -- the core spec at `y₁ = (x 1).rep`: a common nonzero zero exists (namely `(x 0).rep`)
       have hexists : ∃ z : Fin (k 0 + 1) → Ri R, z ≠ 0 ∧
           ∀ i, eval z (map (eval (x 1).rep) (p i)) = 0 := by
-        refine ⟨(x 0).rep, (x 0).rep_nonzero, fun i => ?_⟩
+        refine ⟨(x 0).rep, (x 0).rep_ne_zero, fun i => ?_⟩
         have := hxvan (enum i).1 (enum i).2
         rw [projVanishes_iff_eval_split] at this
         exact this

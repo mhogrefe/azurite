@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzInt.TrailingZeros
-import Azurite.AzInt.Equiv.Conversion
-import Azurite.AzNat.Equiv.TrailingZeros
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
+module
+
+public import Azurite.AzInt.TrailingZeros
+public import Azurite.AzInt.Equiv.Conversion
+public import Azurite.AzNat.Equiv.TrailingZeros
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+
+@[expose] public section
 
 namespace Azurite.AzInt
 
@@ -32,7 +36,7 @@ theorem trailingZeros_eq_padicValInt (z : AzInt) (hz : z ≠ 0) :
   rw [AzNat.trailingZeros_eq_padicValNat z.abs h_abs_ne]
   congr 1
   have h1 : z.abs = z.natAbs := rfl
-  have h2 : padicValInt 2 z.toInt = padicValNat 2 z.toInt.natAbs := by
+  have h2 : padicValInt 2 z.toInt = multiplicity 2 z.toInt.natAbs := by
     unfold padicValInt; rfl
   rw [h1, h2, toNat_natAbs z]
 

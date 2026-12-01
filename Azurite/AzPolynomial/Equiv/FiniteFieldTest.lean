@@ -17,8 +17,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `CP.exists_lenstra_witness` provides — is deferred, as for the
   `n − 1` test.)
 -/
-import Azurite.AzPolynomial.FiniteFieldTest
-import Azurite.AzPolynomial.Equiv.LenstraTest
+module
+
+public import Azurite.AzPolynomial.FiniteFieldTest
+public import Azurite.AzPolynomial.Equiv.LenstraTest
+
+@[expose] public section
 
 namespace Azurite.AzPolynomial
 
@@ -73,7 +77,7 @@ open Polynomial
 
 /-- Invert `toZModPoly`: transport a `ZMod`-level polynomial to the
 `Az` level. -/
-private noncomputable def ofZModPoly (m : AzNat) [NeZero m.toNat]
+noncomputable def ofZModPoly (m : AzNat) [NeZero m.toNat]
     (w : Polynomial (ZMod m.toNat)) : AzPolynomial (AzZMod m) :=
   AzPolynomial.ofPoly (w.map
     ((AzZMod.ringEquivZMod (m := m)).symm : ZMod m.toNat →+* AzZMod m))

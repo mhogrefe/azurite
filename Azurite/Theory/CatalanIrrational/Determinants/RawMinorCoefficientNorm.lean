@@ -14,9 +14,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Azurite.Theory.CatalanIrrational.Estimates.TwoAdicSelectorExponent
-import Azurite.Theory.CatalanIrrational.Polynomial.RawCoefficientEntryBound
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Azurite.Theory.CatalanIrrational.Estimates.TwoAdicSelectorExponent
+public import Azurite.Theory.CatalanIrrational.Polynomial.RawCoefficientEntryBound
+
+@[expose] public section
 
 namespace OAI
 

@@ -32,8 +32,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   The computable `Option Bool` wrapper (performing these checks and
   the arithmetic side conditions) is the next layer.
 -/
-import Azurite.AzPolyMod.Equiv.TowerContent
-import Azurite.Texts.CrandallPomerance.Chapter4.Algorithm_4_4_5
+module
+
+public import Azurite.AzPolyMod.Equiv.TowerContent
+public import Azurite.Texts.CrandallPomerance.Chapter4.Algorithm_4_4_5
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

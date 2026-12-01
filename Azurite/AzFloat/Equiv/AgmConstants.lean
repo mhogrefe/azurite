@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.AgmConstants
-import Azurite.AzFloat.Equiv.EnclConv
-import Azurite.Texts.BrentZimmermann.Chapter4.Lemniscate
-import Azurite.Theory.Chudnovsky.GammaValues
+module
+
+public import Azurite.AzFloat.AgmConstants
+public import Azurite.AzFloat.Equiv.EnclConv
+public import Azurite.Texts.BrentZimmermann.Chapter4.Lemniscate
+public import Azurite.Theory.Chudnovsky.GammaValues
+
+@[expose] public section
 
 /-!
 # The constants computed with the AGM: convergence, irrationality, Ziv certificates

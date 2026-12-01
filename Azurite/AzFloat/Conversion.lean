@@ -7,15 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Basic
-import Azurite.AzInt.Conversion
-import Azurite.AzInt.Equiv.Basic
-import Azurite.AzInt.Sub
-import Azurite.AzNat.ShiftRight
-import Azurite.AzRat.Conversion
-import Azurite.AzRat.LogBase
-import Azurite.AzRat.Shift
-import Azurite.AzRat.ToSci
+module
+
+public import Azurite.AzFloat.Basic
+public import Azurite.AzInt.Conversion
+public import Azurite.AzInt.Equiv.Basic
+public import Azurite.AzInt.Sub
+public import Azurite.AzNat.ShiftRight
+public import Azurite.AzRat.Conversion
+public import Azurite.AzRat.LogBase
+public import Azurite.AzRat.Shift
+public import Azurite.AzRat.ToSci
+
+@[expose] public section
 
 /-!
 # Conversions between `AzFloat` and the exact types

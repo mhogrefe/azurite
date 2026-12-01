@@ -35,7 +35,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   The range hypotheses are stated in natural numbers: `n^(1/3) ≤ F` as
   `n ≤ F³` and `F < n^(1/2)` as `F² < n` — the exact integer forms.
 -/
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_1_3
+module
+
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_1_3
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

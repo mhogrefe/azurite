@@ -8,8 +8,23 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section11Euler
-import Azurite.Texts.DLMF.Chapter1.Section9Series
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section11Euler
+public import Azurite.Texts.DLMF.Chapter1.Section9Series
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+import all Init.Data.Repr
+import all Init.Data.Int.Repr
+import all Init.Data.String.Basic
+import all Init.Data.String.Defs
+import all Init.Data.String.Slice
+import all Init.Data.String.TakeDrop
+import all Init.Data.String.Pattern.Basic
+import all Init.Data.String.Pattern.String
+
+@[expose] public section
 
 /-!
 # DLMF §2.11(vi): Levin's transformation of the expansion of `W_{κ,μ}(z)`

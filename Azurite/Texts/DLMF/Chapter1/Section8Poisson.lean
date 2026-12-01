@@ -7,14 +7,25 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section8
-import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import Mathlib.Analysis.Fourier.PoissonSummation
-import Mathlib.Analysis.Normed.Group.Tannery
-import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.MeanValue
-import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
-import Mathlib.Topology.EMetricSpace.VariationOnFromTo
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section8
+public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+public import Mathlib.Analysis.Fourier.PoissonSummation
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.MeanValue
+public import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
+public import Mathlib.Topology.EMetricSpace.VariationOnFromTo
+public import Mathlib.Algebra.Order.Interval.Set.Group
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Tactic.CancelDenoms
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 /-!
 # DLMF §1.8(iv): Poisson's Summation Formula
@@ -795,7 +806,7 @@ theorem bv_Icc_nat (n : ℕ) : BoundedVariationOn f (Icc (n : ℝ) (n + 1)) :=
 include hi in
 theorem intervalIntegrable_of_Ici {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     IntervalIntegrable f volume a b :=
-  (hi.mono_set fun _ hx => (le_min ha hb).trans hx.1).intervalIntegrable
+  (hi.mono_set fun x (hx : x ∈ uIcc a b) => (le_min ha hb).trans hx.1).intervalIntegrable
 
 include hbv in
 /-- The variations over `[n, n+1]` are summable. -/

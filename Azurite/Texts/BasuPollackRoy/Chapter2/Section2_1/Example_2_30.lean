@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Order.Ring.Defs
-import Mathlib.Basic.Sign.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Algebra.Order.Ring.Defs
+public import Mathlib.Basic.Sign.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-!
 # BPR Example 2.30: Thom encoding of the roots of `X² − 2`

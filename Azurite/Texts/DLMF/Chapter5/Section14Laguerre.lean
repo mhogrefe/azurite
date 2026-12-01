@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section14Range
-import Azurite.Texts.DLMF.Chapter5.Section11Ratio
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section14Range
+public import Azurite.Texts.DLMF.Chapter5.Section11Ratio
+
+@[expose] public section
 
 /-!
 # DLMF 5.14.5: the Laguerre form of Selberg's integral
@@ -316,7 +320,8 @@ theorem tendsto_laguerreBox (m : ℕ) (a c : ℂ) (s : Fin n → ℝ) :
     rw [laguerreBox, Set.indicator_of_mem hbox]
   · rw [laguerreTarget, Set.indicator_of_notMem hs]
     refine tendsto_const_nhds.congr fun N => ?_
-    rw [laguerreBox, Set.indicator_of_notMem fun h => hs h.1]
+    rw [laguerreBox, Set.indicator_of_notMem
+      fun h : s ∈ Set.Icc (0 : Fin n → ℝ) (fun _ => (N : ℝ)) => hs h.1]
 
 theorem norm_laguerreApprox_le {N : ℕ} (a c : ℂ) {s : Fin n → ℝ}
     (hs : s ∈ Set.Icc (0 : Fin n → ℝ) (fun _ => (N : ℝ))) :
@@ -426,15 +431,15 @@ theorem integrable_laguerre_real {m : ℕ} (hm : m ≤ n) {a c : ℝ} (ha : 0 < 
     rw [Function.comp_apply, Function.comp_apply, ← hI,
       show (∫ s, laguerreBox (n := n) N m (a : ℂ) (c : ℂ) s).re =
         ∫ s, (laguerreBox (n := n) N m (a : ℂ) (c : ℂ) s).re from (integral_re hi).symm,
-      ← ofReal_integral_norm_eq_lintegral_enorm hi]
+      ← MeasureTheory.ofReal_integral_norm_eq_lintegral_eNorm hi]
     congr 1
     exact integral_congr_ae (ae_of_all _ fun s =>
       Complex.re_eq_norm.mpr (laguerreBox_nonneg N m a c s))
   calc ∫⁻ s, ‖laguerreTarget (n := n) m (a : ℂ) (c : ℂ) s‖ₑ
       = ∫⁻ s, liminf (fun N => ‖laguerreBox (n := n) N m (a : ℂ) (c : ℂ) s‖ₑ) atTop :=
-        lintegral_congr fun s => ((tendsto_laguerreBox m _ _ s).enorm.liminf_eq).symm
+        lintegral_congr fun s => ((tendsto_laguerreBox m _ _ s).eNorm.liminf_eq).symm
     _ ≤ liminf (fun N => ∫⁻ s, ‖laguerreBox (n := n) N m (a : ℂ) (c : ℂ) s‖ₑ) atTop :=
-        lintegral_liminf_le fun N => (measurable_laguerreBox N m _ _).enorm
+        lintegral_liminf_le fun N => (measurable_laguerreBox N m _ _).eNorm
     _ = _ := hint.liminf_eq
     _ < ⊤ := ENNReal.ofReal_lt_top
 

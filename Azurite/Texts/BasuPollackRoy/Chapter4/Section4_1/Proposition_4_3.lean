@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Notation_4_1
-import Mathlib.FieldTheory.Separable
-import Mathlib.RingTheory.EuclideanDomain
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.Algebra.BigOperators.Ring.Multiset
-import Mathlib.Tactic.Ring
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Notation_4_1
+public import Mathlib.FieldTheory.Separable
+public import Mathlib.RingTheory.EuclideanDomain
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.Algebra.BigOperators.Ring.Multiset
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # BPR Proposition 4.3: Discriminant vanishing criterion

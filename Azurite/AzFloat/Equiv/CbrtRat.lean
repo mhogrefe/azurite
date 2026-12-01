@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.CbrtRat
-import Azurite.AzFloat.Equiv.Cbrt
-import Azurite.AzFloat.Equiv.SqrtRat
-import Azurite.AzInt.Equiv.DivMod
+module
+
+public import Azurite.AzFloat.CbrtRat
+public import Azurite.AzFloat.Equiv.Cbrt
+public import Azurite.AzFloat.Equiv.SqrtRat
+public import Azurite.AzInt.Equiv.DivMod
+
+@[expose] public section
 
 /-!
 # Correctness of the cube root of a rational

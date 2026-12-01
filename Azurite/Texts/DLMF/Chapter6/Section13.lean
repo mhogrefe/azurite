@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter6.Section12Sine
-import Azurite.Texts.DLMF.Chapter6.Section3
-import Azurite.Texts.DLMF.Chapter6.Section13Poly
-import Azurite.Texts.DLMF.Chapter2.Section10Contour
+module
+
+public import Azurite.Texts.DLMF.Chapter6.Section12Sine
+public import Azurite.Texts.DLMF.Chapter6.Section3
+public import Azurite.Texts.DLMF.Chapter6.Section13Poly
+public import Azurite.Texts.DLMF.Chapter2.Section10Contour
+
+@[expose] public section
 
 /-!
 # DLMF §6.13: zeros

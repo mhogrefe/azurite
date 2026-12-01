@@ -10,8 +10,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Coefficient substitution (bind₂) for `AzMvPolynomial`.
 -/
-import Azurite.AzMvPolynomial.Mul
-import Azurite.AzMvPolynomial.Add
+module
+
+public import Azurite.AzMvPolynomial.Mul
+public import Azurite.AzMvPolynomial.Add
+
+@[expose] public section
 
 namespace Azurite
 

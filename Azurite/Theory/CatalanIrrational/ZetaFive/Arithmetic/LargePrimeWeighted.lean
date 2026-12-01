@@ -14,9 +14,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.CatalanIrrational.ZetaFive.Arithmetic.LargePrimeIntegral
-import Azurite.Theory.CatalanIrrational.ZetaFive.Identities.Endpoints
-import Azurite.Theory.CatalanIrrational.ZetaFive.Identities.RiemannSqueeze
+module
+
+public import Azurite.Theory.CatalanIrrational.ZetaFive.Arithmetic.LargePrimeIntegral
+public import Azurite.Theory.CatalanIrrational.ZetaFive.Identities.Endpoints
+public import Azurite.Theory.CatalanIrrational.ZetaFive.Identities.RiemannSqueeze
+
+@[expose] public section
 
 namespace OAI
 

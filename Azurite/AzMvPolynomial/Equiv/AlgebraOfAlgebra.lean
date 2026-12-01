@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvPolynomial.Equiv.Algebra
-import Mathlib.Algebra.MvPolynomial.Basic
+module
+
+public import Azurite.AzMvPolynomial.Equiv.Algebra
+public import Mathlib.Algebra.MvPolynomial.Basic
+
+@[expose] public section
 
 /-!
 # `Algebra R (AzMvPolynomial n S ord)` when `S` is an `R`-algebra

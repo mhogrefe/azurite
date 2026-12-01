@@ -31,8 +31,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Condition (2.3) is replaced by `n^(t') ≡ 1 (mod s)`
   (`pow_modEq_one_s1_mul_s2`).
 -/
-import Azurite.Texts.CohenLenstra.Theorem_6_3
-import Azurite.Texts.CohenLenstra.Impl_5_2
+module
+
+public import Azurite.Texts.CohenLenstra.Theorem_6_3
+public import Azurite.Texts.CohenLenstra.Impl_5_2
+
+@[expose] public section
 
 namespace Azurite
 

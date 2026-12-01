@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Chudnovsky.Schwarz
-import Azurite.Theory.Chudnovsky.Bounds
+module
+
+public import Azurite.Theory.Chudnovsky.Schwarz
+public import Azurite.Theory.Chudnovsky.Bounds
+
+@[expose] public section
 
 /-!
 # The auxiliary function and its analytic estimates

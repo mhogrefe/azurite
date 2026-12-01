@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Sci
-import Azurite.AzFloat.Equiv.Conversion
-import Azurite.AzFloat.Equiv.Rounding
-import Azurite.AzRat.Equiv.ToSci
+module
+
+public import Azurite.AzFloat.Sci
+public import Azurite.AzFloat.Equiv.Conversion
+public import Azurite.AzFloat.Equiv.Rounding
+public import Azurite.AzRat.Equiv.ToSci
+
+@[expose] public section
 
 /-!
 # Correctness of `toSci` for floats

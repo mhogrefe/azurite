@@ -17,9 +17,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Each nonzero coefficient `aₖ` at position `k` becomes a monomial with
   coefficient `aₖ` and monic part `xᵢ^k`.
 -/
-import Azurite.AzMvPolynomial.Basic
-import Azurite.AzPolynomial.Basic
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import Azurite.AzMvPolynomial.Basic
+public import Azurite.AzPolynomial.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 namespace Azurite
 open AzMvPolynomial MonomialOrder
@@ -137,7 +141,7 @@ private theorem pairwise_push {l : List (Monomial n R ord)} {m : Monomial n R or
 
 /-- The sorted invariant: `buildTermsDesc` produces terms in strictly
     descending monomial order. -/
-private theorem buildTermsDesc_sorted (i : Fin n) (coeffs : Array R)
+theorem buildTermsDesc_sorted (i : Fin n) (coeffs : Array R)
     (fuel idx : ℕ) (acc : Array (Monomial n R ord))
     (hacc_sorted : acc.toList.Pairwise (fun a b => a.monic > b.monic))
     (hacc_bound : ∀ m ∈ acc.toList, m.monic > MonicMonomial.ofVarPow i idx) :

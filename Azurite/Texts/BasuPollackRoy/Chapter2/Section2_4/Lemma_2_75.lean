@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.Lemma_2_74
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.SignAtPoint
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.IntermediateValueProperty
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_20
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_22
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.Lemma_2_74
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.SignAtPoint
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.IntermediateValueProperty
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_20
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_22
+
+@[expose] public section
 
 /-!
 # BPR Lemma 2.75

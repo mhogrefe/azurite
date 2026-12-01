@@ -7,7 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Rounding.Symmetric
+module
+
+public import Azurite.Rounding.Symmetric
+public import Mathlib.Tactic.ApplyAt
+public import Mathlib.Tactic.Have
+
+@[expose] public section
 
 /-!
 # `RoundingTarget` and `SymmetricRoundingTarget` instances for `ℝ`
@@ -39,7 +45,7 @@ lemma toReal_eq_of_val {a : ↥realSet} {x : ℝ} (h : ((x : ℝ) : EReal) = a.v
   have heq : ((toReal a : ℝ) : EReal) = ((x : ℝ) : EReal) := hsp.trans h.symm
   exact_mod_cast heq
 
-private lemma realSet_neg_mem {s : EReal} (h : s ∈ realSet) : -s ∈ realSet := by
+lemma realSet_neg_mem {s : EReal} (h : s ∈ realSet) : -s ∈ realSet := by
   obtain ⟨x, rfl⟩ := h
   exact ⟨-x, by push_cast; rfl⟩
 

@@ -7,7 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Lemma1_14
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Lemma1_14
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Two corollaries of Lemma 1.14

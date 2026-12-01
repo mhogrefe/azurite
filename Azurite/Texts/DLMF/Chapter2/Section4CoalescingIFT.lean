@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section4CoalescingLinear
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section4CoalescingLinear
+
+@[expose] public section
 
 /-!
 # The normal-form map and its local inverse

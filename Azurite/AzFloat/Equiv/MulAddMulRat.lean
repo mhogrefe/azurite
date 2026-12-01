@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.MulAddMulRat
-import Azurite.AzFloat.Equiv.AddMulRat
-import Azurite.AzFloat.Equiv.MulAddMul
+module
+
+public import Azurite.AzFloat.MulAddMulRat
+public import Azurite.AzFloat.Equiv.AddMulRat
+public import Azurite.AzFloat.Equiv.MulAddMul
+
+@[expose] public section
 
 /-!
 # Equivalence: a product plus or minus a product with a rational factor

@@ -7,11 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.QGamma
-import Azurite.AzFloat.LnBeta
-import Azurite.AzFloat.LnGamma
-import Azurite.AzFloat.LnGammaRat
-import Azurite.AzFloat.LnRat
+module
+
+public import Azurite.AzFloat.QGamma
+public import Azurite.AzFloat.LnBeta
+public import Azurite.AzFloat.LnGamma
+public import Azurite.AzFloat.LnGammaRat
+public import Azurite.AzFloat.LnRat
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 ## `ln Γ_q(x)`, and `ln |Γ_q(x)|` with the sign of `Γ_q(x)`

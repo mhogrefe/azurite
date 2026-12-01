@@ -10,10 +10,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Variable substitution (bind₁) for `AzMvPolynomial`.
 -/
-import Azurite.AzMvPolynomial.Pow
-import Azurite.AzMvPolynomial.Mul
-import Azurite.AzMvPolynomial.SMul
-import Azurite.AzMvPolynomial.Add
+module
+
+public import Azurite.AzMvPolynomial.Pow
+public import Azurite.AzMvPolynomial.Mul
+public import Azurite.AzMvPolynomial.SMul
+public import Azurite.AzMvPolynomial.Add
+
+@[expose] public section
 
 namespace Azurite
 

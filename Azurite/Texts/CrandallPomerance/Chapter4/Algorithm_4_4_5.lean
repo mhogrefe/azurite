@@ -34,7 +34,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `G^(p^w u) ≡ ζ_p^l (mod n)` IS `n ∣ c(G^(p^w u) − ζ_p^l)`), and
   the step-6 table checks are decidable arithmetic.
 -/
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_4_6_Tower
+module
+
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_4_6_Tower
+
+@[expose] public section
 
 namespace Azurite
 
@@ -69,8 +73,7 @@ theorem forall_mem_zpowers_of_pow_div_prime {q : ℕ} [Fact q.Prime]
     rw [← hcard]
     exact pow_card_eq_one
   have hord : orderOf g = q - 1 := by
-    refine orderOf_eq_of_pow_and_pow_div_prime
-      (by have := hq.two_le; omega) hpow ?_
+    refine orderOf_eq_of_pow_and_pow_div_prime hpow ?_
     intro r hr hdvd
     exact h r (Nat.mem_primeFactors.mpr
       ⟨hr, hdvd, by have := hq.two_le; omega⟩)

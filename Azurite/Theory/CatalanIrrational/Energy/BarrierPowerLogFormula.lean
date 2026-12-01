@@ -14,8 +14,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Azurite.Theory.CatalanIrrational.Energy.BarrierFinitePotentialRat
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Azurite.Theory.CatalanIrrational.Energy.BarrierFinitePotentialRat
+
+@[expose] public section
 
 namespace OAI
 

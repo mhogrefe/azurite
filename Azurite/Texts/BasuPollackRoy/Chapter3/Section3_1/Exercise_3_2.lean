@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.SemialgebraicHomeomorphism
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Exercise_3_1
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.SemialgebraicHomeomorphism
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Exercise_3_1
+
+@[expose] public section
 
 /-! # BPR §3.1, Exercise 3.2 — `Ext` preserves semialgebraic homeomorphisms
 

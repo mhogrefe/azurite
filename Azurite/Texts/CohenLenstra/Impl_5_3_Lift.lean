@@ -26,9 +26,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   * `pow_sub_one_modEq_of_modEq`: the (6.4) shape
     `r^(p−1) ≡ (n^(p−1))^l` from `r ≡ n^l`.
 -/
-import Azurite.Texts.CohenLenstra.Impl_5_3
-import Azurite.Texts.CohenLenstra.Impl_4_5
-import Azurite.Texts.CohenLenstra.Theorem_6_3_LL
+module
+
+public import Azurite.Texts.CohenLenstra.Impl_5_3
+public import Azurite.Texts.CohenLenstra.Impl_4_5
+public import Azurite.Texts.CohenLenstra.Theorem_6_3_LL
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

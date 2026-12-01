@@ -16,13 +16,17 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   the determinant is the signed product of the diagonal entries, where the
   sign is `(-1)^s` with `s` = the number of column swaps performed.
 -/
-import Azurite.AzMatrix.RowEchelon
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Rat.Defs
-import Azurite.AzRat.Instances
-import Azurite.AzRat.ParsableElement
-import Azurite.AzRat.ToString
+module
+
+public import Azurite.AzMatrix.RowEchelon
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.Rat.Defs
+public import Azurite.AzRat.Instances
+public import Azurite.AzRat.ParsableElement
+public import Azurite.AzRat.ToString
+
+@[expose] public section
 
 namespace Azurite
 

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section18ODE
-import Azurite.Texts.DLMF.Chapter1.Section14HilbertDense
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section18ODE
+public import Azurite.Texts.DLMF.Chapter1.Section14HilbertDense
+
+@[expose] public section
 
 /-!
 # DLMF §1.18(viii), Example 1: a bound state for every attractive well

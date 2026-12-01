@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.SinCosPi
-import Azurite.AzFloat.Equiv.SinPi
-import Azurite.AzFloat.Equiv.CosPi
-import Azurite.AzFloat.Equiv.SinCosWithPeriod
-import Azurite.AzFloat.Equiv.SinCosRatWithPeriod
+module
+
+public import Azurite.AzFloat.SinCosPi
+public import Azurite.AzFloat.Equiv.SinPi
+public import Azurite.AzFloat.Equiv.CosPi
+public import Azurite.AzFloat.Equiv.SinCosWithPeriod
+public import Azurite.AzFloat.Equiv.SinCosRatWithPeriod
+
+@[expose] public section
 
 /-!
 # Equivalence: `sin (π x)` and `cos (π x)` together

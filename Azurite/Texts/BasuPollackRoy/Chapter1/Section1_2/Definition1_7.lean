@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Polynomial.FieldDivision
+module
+
+public import Mathlib.Algebra.Polynomial.FieldDivision
+
+@[expose] public section
 
 /-!
 # Definition 1.7: Signed Remainder Sequence

@@ -14,12 +14,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Nat.Choose.Cast
-import Mathlib.Tactic.Linarith
-import Azurite.Theory.CatalanIrrational.Analysis.RealEnergyLogMajorants
-import Azurite.Theory.CatalanIrrational.Estimates.RealEnergyDampedDual
-import Azurite.Theory.CatalanIrrational.Estimates.RealEnergyDiagonalSums
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Nat.Choose.Cast
+public import Mathlib.Tactic.Linarith
+public import Azurite.Theory.CatalanIrrational.Analysis.RealEnergyLogMajorants
+public import Azurite.Theory.CatalanIrrational.Estimates.RealEnergyDampedDual
+public import Azurite.Theory.CatalanIrrational.Estimates.RealEnergyDiagonalSums
+
+@[expose] public section
 
 namespace OAI
 

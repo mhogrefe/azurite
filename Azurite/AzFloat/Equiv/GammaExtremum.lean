@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.GammaExtremum
-import Azurite.AzFloat.Equiv.GammaWidth
-import Azurite.AzFloat.Equiv.BetaWidth
-import Azurite.AzFloat.Equiv.PochhammerWidth
+module
+
+public import Azurite.AzFloat.GammaExtremum
+public import Azurite.AzFloat.Equiv.GammaWidth
+public import Azurite.AzFloat.Equiv.BetaWidth
+public import Azurite.AzFloat.Equiv.PochhammerWidth
+
+@[expose] public section
 
 /-!
 # Equivalence: the local extrema of the Gamma function

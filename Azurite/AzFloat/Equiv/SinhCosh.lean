@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.SinhCosh
-import Azurite.AzFloat.SinhCoshRat
-import Azurite.AzFloat.Equiv.Sinh
-import Azurite.AzFloat.Equiv.SinhRat
-import Azurite.AzFloat.Equiv.Cosh
+module
+
+public import Azurite.AzFloat.SinhCosh
+public import Azurite.AzFloat.SinhCoshRat
+public import Azurite.AzFloat.Equiv.Sinh
+public import Azurite.AzFloat.Equiv.SinhRat
+public import Azurite.AzFloat.Equiv.Cosh
+
+@[expose] public section
 
 /-!
 # Equivalence: `sinh` and `cosh` together

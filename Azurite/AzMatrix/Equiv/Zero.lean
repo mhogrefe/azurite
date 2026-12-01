@@ -10,7 +10,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Equivalence proofs for AzMatrix zero.
 -/
-import Azurite.AzMatrix.Operations
+module
+
+public import Azurite.AzMatrix.Operations
+
+@[expose] public section
 
 namespace Azurite
 variable {R : Type _} [Zero R] {m n : Nat}

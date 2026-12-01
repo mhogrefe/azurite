@@ -14,8 +14,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.CatalanIrrational.Estimates.FixedCompactReversedT24To31
-import Azurite.Theory.CatalanIrrational.Estimates.FixedCompactReversedU16To23
+module
+
+public import Azurite.Theory.CatalanIrrational.Estimates.FixedCompactReversedT24To31
+public import Azurite.Theory.CatalanIrrational.Estimates.FixedCompactReversedU16To23
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace OAI
 
@@ -85,7 +92,7 @@ def fixedRowPCoeff_28 (n : ℕ) : ℤ :=
 
 theorem fixed_rowP_typed_coeff_28 (n : ℕ) :
     fixedRowPData_28.coeff n = fixedRowPCoeff_28 n := by
-  simp only [fixedRowPData_28, fixedRowPCoeff_28, coeff_add, coeff_monomial]
+  simp only [fixedRowPData_28, fixedRowPCoeff_28, coeff_add, coeff_monomial_apply]
 
 theorem fixed_rowP_typed_tail_28 (n : ℕ) (hn : 65 ≤ n) :
     fixedRowPCoeff_28 n = 0 := by
@@ -185,7 +192,7 @@ def fixedRowDCoeff_28 (n : ℕ) : ℤ :=
 
 theorem fixed_rowD_typed_coeff_28 (n : ℕ) :
     fixedRowDData_28.coeff n = fixedRowDCoeff_28 n := by
-  simp only [fixedRowDData_28, fixedRowDCoeff_28, coeff_add, coeff_monomial]
+  simp only [fixedRowDData_28, fixedRowDCoeff_28, coeff_add, coeff_monomial_apply]
 
 theorem fixed_rowD_typed_tail_28 (n : ℕ) (hn : 65 ≤ n) :
     fixedRowDCoeff_28 n = 0 := by

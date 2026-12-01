@@ -7,11 +7,22 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.TrailingZeros
-import Azurite.AzNat.Equiv.Basic
-import Azurite.UInt64.Equiv.TrailingZeros
-import Mathlib.Data.Nat.MaxPowDiv
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
+module
+
+public import Azurite.AzNat.TrailingZeros
+public import Azurite.AzNat.Equiv.Basic
+public import Azurite.UInt64.Equiv.TrailingZeros
+public import Mathlib.Data.Nat.MaxPowDiv
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Batteries.Data.UInt
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring.Common
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite.AzNat
 
@@ -47,20 +58,20 @@ private lemma toNatLimbsList_all_zero (l : List UInt64) (h : ∀ x ∈ l, x = 0)
     have hxs : ∀ y ∈ xs, y = 0 := fun y hy => h y (List.mem_cons.mpr (Or.inr hy))
     rw [ih hxs, hx]; simp
 
--- Bridge: ctz of nonzero UInt64 = padicValNat 2
+-- Bridge: ctz of nonzero UInt64 = multiplicity 2
 private lemma ctz_eq_padicValNat (x : UInt64) (hx : x ≠ 0) :
-    x.toBitVec.ctz.toNat = padicValNat 2 x.toNat := by
+    x.toBitVec.ctz.toNat = multiplicity 2 x.toNat := by
   have hbv : x.toBitVec ≠ 0#64 := by
     intro h; apply hx; exact UInt64.eq_of_toBitVec_eq h
   have hnat : x.toNat ≠ 0 := by
     intro h; apply hx; ext; exact h
   apply le_antisymm
-  · rw [← Nat.pow_dvd_iff_le_padicValNat (by omega) hnat]
+  · rw [← Nat.pow_dvd_iff_le_multiplicity (by omega) hnat]
     exact dvd_of_testBit_false _ _ (fun i hi => BitVec.getLsbD_false_of_lt_ctz hi)
   · by_contra hc
     push Not at hc
     have h_dvd : 2 ^ (x.toBitVec.ctz.toNat + 1) ∣ x.toNat := by
-      rw [Nat.pow_dvd_iff_le_padicValNat (by omega) hnat]; omega
+      rw [Nat.pow_dvd_iff_le_multiplicity (by omega) hnat]; omega
     exact not_dvd_of_testBit_true _ _ (BitVec.getLsbD_true_ctz_of_ne_zero hbv) h_dvd
 
 -- Non-divisibility for cons: if ¬ 2^(k+1) | x.toNat and k < 64,
@@ -84,25 +95,25 @@ private lemma ctz_lt_64 (x : UInt64) (hx : x ≠ 0) : x.toBitVec.ctz.toNat < 64 
   simp [BitVec.lt_def] at h
   exact h
 
--- padicValNat 2 of toNatLimbsList (x :: rest) = padicValNat 2 x.toNat when x ≠ 0
+-- multiplicity 2 of toNatLimbsList (x :: rest) = multiplicity 2 x.toNat when x ≠ 0
 private lemma padicValNat_toNatLimbsList_cons (x : UInt64) (rest : List UInt64) (hx : x ≠ 0) :
-    padicValNat 2 (toNatLimbsList (x :: rest)) = padicValNat 2 x.toNat := by
+    multiplicity 2 (toNatLimbsList (x :: rest)) = multiplicity 2 x.toNat := by
   have hxnat : x.toNat ≠ 0 := by intro h; apply hx; ext; exact h
   have hcons_ne : toNatLimbsList (x :: rest) ≠ 0 := by
     rw [toNatLimbsList_cons]; omega
   apply le_antisymm
   · rw [← not_lt]
     intro hlt
-    have h_dvd : 2 ^ (padicValNat 2 x.toNat + 1) ∣ toNatLimbsList (x :: rest) :=
-      (Nat.pow_dvd_iff_le_padicValNat (by omega) hcons_ne).mpr (by omega)
-    have h_ctz_lt : padicValNat 2 x.toNat < 64 := by
+    have h_dvd : 2 ^ (multiplicity 2 x.toNat + 1) ∣ toNatLimbsList (x :: rest) :=
+      (Nat.pow_dvd_iff_le_multiplicity (by omega) hcons_ne).mpr (by omega)
+    have h_ctz_lt : multiplicity 2 x.toNat < 64 := by
       rw [← ctz_eq_padicValNat x hx]; exact ctz_lt_64 x hx
-    have h_not : ¬ 2 ^ (padicValNat 2 x.toNat + 1) ∣ x.toNat := by
-      rw [Nat.pow_dvd_iff_le_padicValNat (by omega) hxnat]; omega
+    have h_not : ¬ 2 ^ (multiplicity 2 x.toNat + 1) ∣ x.toNat := by
+      rw [Nat.pow_dvd_iff_le_multiplicity (by omega) hxnat]; omega
     exact not_dvd_toNatLimbsList_cons x rest _ h_ctz_lt h_not h_dvd
-  · rw [← Nat.pow_dvd_iff_le_padicValNat (by omega) hcons_ne]
-    have h_dvd_x : 2 ^ padicValNat 2 x.toNat ∣ x.toNat := pow_padicValNat_dvd
-    have h_le_64 : padicValNat 2 x.toNat ≤ 64 := by
+  · rw [← Nat.pow_dvd_iff_le_multiplicity (by omega) hcons_ne]
+    have h_dvd_x : 2 ^ multiplicity 2 x.toNat ∣ x.toNat := pow_multiplicity_dvd _ _
+    have h_le_64 : multiplicity 2 x.toNat ≤ 64 := by
       rw [← ctz_eq_padicValNat x hx]; exact Nat.le_of_lt (ctz_lt_64 x hx)
     rw [toNatLimbsList_cons]
     exact Nat.dvd_add (Dvd.dvd.mul_left (Nat.pow_dvd_pow 2 h_le_64) _) h_dvd_x
@@ -111,7 +122,7 @@ private lemma padicValNat_toNatLimbsList_cons (x : UInt64) (rest : List UInt64) 
 private lemma trailingZerosLimbsAux_eq (a : AzNat) (start : Nat) (hstart : start < a.limbs.size)
     (h_zeros : ∀ k (hk : k < start),
       a.limbs.toList[k]'(by rw [Array.length_toList]; omega) = 0) :
-    trailingZerosLimbsAux a.limbs start hstart = padicValNat 2 a.toNat := by
+    trailingZerosLimbsAux a.limbs start hstart = multiplicity 2 a.toNat := by
   have h_len : a.limbs.toList.length = a.limbs.size := Array.length_toList
   unfold trailingZerosLimbsAux
   split
@@ -169,28 +180,28 @@ private lemma trailingZerosLimbsAux_eq (a : AzNat) (start : Nat) (hstart : start
       rw [h_drop_cons, toNatLimbsList_cons]; intro hc
       have : ((a.limbs.toList.drop start).head h_drop_ne).toNat = 0 := by omega
       exact h_head_ne (by ext; exact this)
-    -- padicValNat decomposition via mul
-    have h_pv : padicValNat 2 a.toNat =
-        padicValNat 2 (toNatLimbsList (a.limbs.toList.drop start)) + 64 * start := by
-      rw [h_toNat, padicValNat.mul h_inner_ne (by positivity), padicValNat.prime_pow]
-    -- padicValNat of inner = padicValNat of head limb
-    have h_inner_pv : padicValNat 2 (toNatLimbsList (a.limbs.toList.drop start)) =
-        padicValNat 2 ((a.limbs.toList.drop start).head h_drop_ne).toNat := by
+    -- multiplicity decomposition via mul
+    have h_pv : multiplicity 2 a.toNat =
+        multiplicity 2 (toNatLimbsList (a.limbs.toList.drop start)) + 64 * start := by
+      rw [h_toNat, Nat.multiplicity_mul h_inner_ne (by positivity), Nat.multiplicity_prime_pow]
+    -- multiplicity of inner = multiplicity of head limb
+    have h_inner_pv : multiplicity 2 (toNatLimbsList (a.limbs.toList.drop start)) =
+        multiplicity 2 ((a.limbs.toList.drop start).head h_drop_ne).toNat := by
       have : toNatLimbsList (a.limbs.toList.drop start) =
           toNatLimbsList ((a.limbs.toList.drop start).head h_drop_ne ::
             (a.limbs.toList.drop start).tail) := by
         rw [List.cons_head_tail h_drop_ne]
       rw [this]; exact padicValNat_toNatLimbsList_cons _ _ h_head_ne
-    -- ctz = padicValNat 2 of head limb
+    -- ctz = multiplicity 2 of head limb
     have h_ctz : a.limbs[start].trailingZeros =
-        padicValNat 2 ((a.limbs.toList.drop start).head h_drop_ne).toNat := by
+        multiplicity 2 ((a.limbs.toList.drop start).head h_drop_ne).toNat := by
       rw [← h_drop_head, UInt64.trailingZeros_eq_ctz _ h_head_ne]
       exact ctz_eq_padicValNat _ h_head_ne
     rw [h_pv, h_inner_pv, ← h_ctz]; ring
 
 -- Main theorem
 theorem trailingZeros_eq_padicValNat (n : AzNat) (hn : n ≠ 0) :
-    n.trailingZeros = some (padicValNat 2 n.toNat) := by
+    n.trailingZeros = some (multiplicity 2 n.toNat) := by
   unfold trailingZeros
   have h_ne : n.limbs.size ≠ 0 := by
     intro h
@@ -208,7 +219,7 @@ theorem trailingZeros_eq_padicValNat (n : AzNat) (hn : n ≠ 0) :
   exact trailingZerosLimbsAux_eq n 0 (by omega) (fun _ hk => absurd hk (Nat.not_lt_zero _))
 
 theorem trailingZeros_ofNat (n : Nat) (hn : n ≠ 0) :
-    (ofNat n).trailingZeros = some (padicValNat 2 n) := by
+    (ofNat n).trailingZeros = some (multiplicity 2 n) := by
   have h : ofNat n ≠ 0 := by
     intro h
     apply hn

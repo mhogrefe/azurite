@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.FieldTheory.IntermediateField.Basic
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.FieldTheory.IntermediateField.Basic
+
+@[expose] public section
 
 /-! # BPR Section 2.1 — Archimedean ordered fields
 

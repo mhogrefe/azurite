@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.NormalPolynomial
-import Mathlib.Algebra.Polynomial.Degree.Operations
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.NormalPolynomial
+public import Mathlib.Algebra.Polynomial.Degree.Operations
+
+@[expose] public section
 
 /-!
 # BPR Lemma 2.43
@@ -33,7 +37,7 @@ variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- Padded coefficient: returns `P.coeff i.toNat` for `i ≥ 0` and `0` otherwise.
     Allows stating BPR's identity as a sum over `ℤ × ℤ`. -/
-private def padCoeff (P : R[X]) (i : ℤ) : R :=
+def padCoeff (P : R[X]) (i : ℤ) : R :=
   if 0 ≤ i then P.coeff i.toNat else 0
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in
@@ -297,7 +301,7 @@ by the interchange inequality. -/
 
 /-- BPR's summand for the log-concavity identity (Lemma 2.43).
     Uses ℤ-indexed `padCoeff` so indices can go negative cleanly. -/
-private noncomputable def bprSummand (A B : R[X]) (h j : ℤ) (k : ℕ) : R :=
+noncomputable def bprSummand (A B : R[X]) (h j : ℤ) (k : ℕ) : R :=
   (padCoeff A h * padCoeff A j - padCoeff A (h - 1) * padCoeff A (j + 1)) *
   (padCoeff B (↑k + 1 - j) * padCoeff B (↑k + 1 - h) -
     padCoeff B (↑k - j) * padCoeff B (↑k + 2 - h))
@@ -316,7 +320,7 @@ private lemma bprSummand_nonneg {A B : R[X]} (hA : IsNormal A) (hB : IsNormal B)
     linarith
 
 /-- BPR sum for the log-concavity identity: sum of `bprSummand` over `0 ≤ h ≤ j ≤ k+1`. -/
-private noncomputable def bprSum (A B : R[X]) (k : ℕ) : R :=
+noncomputable def bprSum (A B : R[X]) (k : ℕ) : R :=
   ∑ j ∈ Finset.range (k + 2), ∑ h ∈ Finset.range (j + 1),
     bprSummand A B (h : ℤ) (j : ℤ) k
 
@@ -331,7 +335,7 @@ private lemma bprSum_nonneg {A B : R[X]} (hA : IsNormal A) (hB : IsNormal B) (k 
 /-! ### The algebraic identity `c_{k+1}² − c_k · c_{k+2} = bprSum` -/
 
 /-- The "F-kernel": the symmetric B-part used in expanding LHS as a double sum. -/
-private noncomputable def fkern (B : R[X]) (k : ℕ) (h j : ℤ) : R :=
+noncomputable def fkern (B : R[X]) (k : ℕ) (h j : ℤ) : R :=
   padCoeff B (↑k + 1 - h) * padCoeff B (↑k + 1 - j) -
     padCoeff B (↑k - h) * padCoeff B (↑k + 2 - j)
 
@@ -389,7 +393,7 @@ private lemma coeff_mul_eq_padSum (A B : R[X]) (m N : ℕ) (hN : m < N) :
   exact Int.toNat_natCast _
 
 /-- The double sum expressing `c_{k+1}² − c_k · c_{k+2}`. -/
-private noncomputable def fsum (A B : R[X]) (k N : ℕ) : R :=
+noncomputable def fsum (A B : R[X]) (k N : ℕ) : R :=
   ∑ h ∈ Finset.range N, ∑ j ∈ Finset.range N,
     A.coeff h * A.coeff j * fkern B k (h : ℤ) (j : ℤ)
 

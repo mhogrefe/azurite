@@ -14,17 +14,21 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Lean.Elab.Tactic.Omega
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.NumberTheory.Chebyshev
-import Mathlib.Order.Filter.AtTopBot.Field
-import Mathlib.Order.Interval.Set.Union
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Azurite.Theory.CatalanIrrational.ZetaFive.Arithmetic.LargePrimeWeighted
+module
+
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.Order.Filter.AtTopBot.Field
+public import Mathlib.Order.Interval.Set.Union
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Azurite.Theory.CatalanIrrational.ZetaFive.Arithmetic.LargePrimeWeighted
+
+@[expose] public section
 
 namespace OAI
 

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzZMod.Instances
-import Azurite.AzNat.TestBit
-import Azurite.AzNat.ShiftRight
+module
+
+public import Azurite.AzZMod.Instances
+public import Azurite.AzNat.TestBit
+public import Azurite.AzNat.ShiftRight
+
+@[expose] public section
 
 /-!
 # Arithmetic on `y² = x³ + ax + b` over `ℤ/n`, in Jacobian coordinates

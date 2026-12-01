@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Discriminant
-import Azurite.AzPolynomial.Equiv.NewtonMatrix
-import Azurite.AzPolynomial.Equiv.Basic
-import Azurite.AzPolynomial.Equiv.Map
+module
+
+public import Azurite.AzPolynomial.Discriminant
+public import Azurite.AzPolynomial.Equiv.NewtonMatrix
+public import Azurite.AzPolynomial.Equiv.Basic
+public import Azurite.AzPolynomial.Equiv.Map
+
+@[expose] public section
 
 /-!
 # `discriminantMonic` commutes with ring homomorphisms (CommRing-level)

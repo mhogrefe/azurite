@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Theorem_3_14
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Proposition_2_99
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Theorem_3_14
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Proposition_2_99
+
+@[expose] public section
 
 /-! # BPR §3.3 — bounded germs and the valuation ring `R⟨ε⟩_b`
 

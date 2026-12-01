@@ -7,8 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Chudnovsky.QuasiPeriod
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
+module
+
+public import Azurite.Theory.Chudnovsky.QuasiPeriod
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
+public import Mathlib.Tactic.Set
+
+@[expose] public section
 
 /-!
 # The quasi-period `η₁` of the lattice `ℤ + ℤτ` is the Eisenstein series `G₂(τ)`

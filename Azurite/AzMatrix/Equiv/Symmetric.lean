@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMatrix.Operations
-import Azurite.AzMatrix.Equiv.Algebra
-import Azurite.AzMatrix.Parse
-import Mathlib.LinearAlgebra.Matrix.Symmetric
+module
+
+public import Azurite.AzMatrix.Operations
+public import Azurite.AzMatrix.Equiv.Algebra
+public import Azurite.AzMatrix.Parse
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+
+@[expose] public section
 
 /-!
 # Correctness of `AzMatrix.isSymmetricB`

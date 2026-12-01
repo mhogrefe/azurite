@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Combinatorics.Factorial
-import Azurite.AzNat.Conversion
-import Azurite.AzNat.Compare
-import Azurite.AzNat.Sub
+module
+
+public import Azurite.AzNat.Combinatorics.Factorial
+public import Azurite.AzNat.Conversion
+public import Azurite.AzNat.Compare
+public import Azurite.AzNat.Sub
+
+@[expose] public section
 
 /-!
 ## Rising and falling factorials

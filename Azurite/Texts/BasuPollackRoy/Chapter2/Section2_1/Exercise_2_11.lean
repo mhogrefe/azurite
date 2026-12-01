@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Archimedean
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Example_2_10
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.RealClosedField
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.RealClosureEmbedding
-import Mathlib.FieldTheory.AlgebraicClosure
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.RingTheory.Algebraic.Integral
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Archimedean
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Example_2_10
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.RealClosedField
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.RealClosureEmbedding
+public import Mathlib.FieldTheory.AlgebraicClosure
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.RingTheory.Algebraic.Integral
+
+@[expose] public section
 
 /-!
 # BPR Exercise 2.11: The real algebraic numbers are real closed

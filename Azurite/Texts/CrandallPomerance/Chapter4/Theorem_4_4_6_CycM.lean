@@ -26,8 +26,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   (The checker's per-pair computations live in the `CycPQ` tower;
   the tower-to-`CycM` transfer hom is the remaining bridge.)
 -/
-import Azurite.Texts.CrandallPomerance.Chapter4.CycM
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_4_6
+module
+
+public import Azurite.Texts.CrandallPomerance.Chapter4.CycM
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_4_6
+
+@[expose] public section
 
 namespace Azurite
 

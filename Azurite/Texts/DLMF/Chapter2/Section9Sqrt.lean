@@ -8,8 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section9SeriesExp
-import Azurite.Texts.DLMF.Chapter2.Section9Coincident
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section9SeriesExp
+public import Azurite.Texts.DLMF.Chapter2.Section9Coincident
+public import Mathlib.Tactic.ApplyAt
+
+@[expose] public section
 
 /-!
 # DLMF §2.9(ii): Coincident Characteristic Values — the case `2g₁ ≠ f₀f₁`, 2.9.9–2.9.10

@@ -7,10 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.ResEqResultant
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_22
-import Mathlib.GroupTheory.Perm.Fin
-import Mathlib.Algebra.BigOperators.Intervals
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.ResEqResultant
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_22
+public import Mathlib.GroupTheory.Perm.Fin
+public import Mathlib.Algebra.BigOperators.Intervals
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # BPR Notation 4.27: reversing-rows signature `ε`

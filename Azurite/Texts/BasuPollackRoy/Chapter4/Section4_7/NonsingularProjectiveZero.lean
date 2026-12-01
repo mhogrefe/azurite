@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ProjectiveSpace
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.NonsingularZero
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.RingTheory.MvPolynomial.EulerIdentity
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ProjectiveSpace
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.NonsingularZero
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.RingTheory.MvPolynomial.EulerIdentity
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+
+@[expose] public section
 
 /-!
 # BPR §4.7: non-singular projective zeros
@@ -158,7 +162,7 @@ theorem isNonsingularZero_dehom_iff_isNonsingularProjectiveZero
   set xp := mkLine v (cons_one_ne_zero x) with hxp
   -- (A) The representative `xp.rep` is a nonzero scalar multiple of `v`.
   obtain ⟨c, hc, hrep⟩ : ∃ c : Ri R, c ≠ 0 ∧ xp.rep = c • v := by
-    have hmk : mkLine xp.rep (Projectivization.rep_nonzero xp) = mkLine v (cons_one_ne_zero x) := by
+    have hmk : mkLine xp.rep (Projectivization.rep_ne_zero xp) = mkLine v (cons_one_ne_zero x) := by
       rw [hxp, mkLine, Projectivization.mk_rep]
     exact (mkLine_eq_mkLine_iff _ _ _ _).mp hmk
   -- The `k × (k+1)` matrix `M` of partials evaluated at `v`.

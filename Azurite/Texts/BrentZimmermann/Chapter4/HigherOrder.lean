@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BrentZimmermann.Chapter4.FormalPowerSeries
-import Azurite.Texts.BrentZimmermann.Chapter4.FunctionalInverse
-import Azurite.Texts.BrentZimmermann.Chapter4.InverseRoot
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import Azurite.Texts.BrentZimmermann.Chapter4.FormalPowerSeries
+public import Azurite.Texts.BrentZimmermann.Chapter4.FunctionalInverse
+public import Azurite.Texts.BrentZimmermann.Chapter4.InverseRoot
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Analysis.SpecificLimits.Normed
+
+@[expose] public section
 
 /-!
 # Brent–Zimmermann §4.2.6: Higher-order Newton-like methods

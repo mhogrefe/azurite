@@ -7,10 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Precision
-import Azurite.AzInt.Compare
-import Azurite.AzInt.ShiftLeft
-import Azurite.AzInt.ShiftRightRound
+module
+
+public import Azurite.AzFloat.Precision
+public import Azurite.AzInt.Compare
+public import Azurite.AzInt.ShiftLeft
+public import Azurite.AzInt.ShiftRightRound
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Conversions with Lean's `Float` (IEEE binary64)

@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.TanWithPeriodBracket
-import Azurite.AzFloat.Equiv.SinCosWithPeriodBracket
-import Azurite.AzFloat.Equiv.TanBracket
-import Azurite.Theory.Transcendental.NivenTan
+module
+
+public import Azurite.AzFloat.TanWithPeriodBracket
+public import Azurite.AzFloat.Equiv.SinCosWithPeriodBracket
+public import Azurite.AzFloat.Equiv.TanBracket
+public import Azurite.Theory.Transcendental.NivenTan
+
+@[expose] public section
 
 /-!
 # Equivalence: the brackets of `tan (2π x / u)`

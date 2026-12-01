@@ -7,17 +7,21 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.FastMul
-import Azurite.AzPolynomial.Equiv.Monomial
-import Azurite.AzPolynomial.Equiv.Sub
-import Azurite.AzPolynomial.Basic
-import Azurite.AzPolynomial.Add
-import Azurite.AzPolynomial.Sub
-import Azurite.AzPolynomial.Mul
-import Azurite.AzPolynomial.Monomial
-import Azurite.AzPolynomial.Parse
+module
 
-import Mathlib.Algebra.Ring.Defs
+public import Azurite.AzPolynomial.FastMul
+public import Azurite.AzPolynomial.Equiv.Monomial
+public import Azurite.AzPolynomial.Equiv.Sub
+public import Azurite.AzPolynomial.Basic
+public import Azurite.AzPolynomial.Add
+public import Azurite.AzPolynomial.Sub
+public import Azurite.AzPolynomial.Mul
+public import Azurite.AzPolynomial.Monomial
+public import Azurite.AzPolynomial.Parse
+
+public import Mathlib.Algebra.Ring.Defs
+
+@[expose] public section
 
 /-!
 # Division by a Monic Polynomial over an arbitrary `CommRing`

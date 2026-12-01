@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Compare
-import Azurite.AzFloat.RoundScaled
-import Azurite.AzInt.DivRound
-import Azurite.AzNat.Div
-import Azurite.AzNat.IsMultipleOfPow2
-import Azurite.AzNat.ShiftLeft
+module
+
+public import Azurite.AzFloat.Compare
+public import Azurite.AzFloat.RoundScaled
+public import Azurite.AzInt.DivRound
+public import Azurite.AzNat.Div
+public import Azurite.AzNat.IsMultipleOfPow2
+public import Azurite.AzNat.ShiftLeft
+
+@[expose] public section
 
 /-!
 # Division

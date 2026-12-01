@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.MvPolynomial.Equiv
-import Mathlib.Algebra.MvPolynomial.Polynomial
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.FieldFormula
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Formula
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Realization
+module
+
+public import Mathlib.Algebra.MvPolynomial.Equiv
+public import Mathlib.Algebra.MvPolynomial.Polynomial
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.FieldFormula
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Formula
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Realization
+
+@[expose] public section
 
 /-! # BPR Section 1.3 — Notation 1.18: Degree as a formula
 
@@ -105,7 +109,7 @@ private theorem map_eq_zero_iff
     Q.map f = 0 ↔ ∀ n ≤ Q.natDegree, f (Q.coeff n) = 0 := by
   constructor
   · intro h n _
-    have := congr_arg (fun p => Polynomial.coeff p n) h
+    have := congr_arg (fun p => AddMonoidAlgebra.coeff p n) h
     simp [Polynomial.coeff_map] at this
     exact this
   · intro h

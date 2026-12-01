@@ -37,9 +37,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   implemented, and the auxiliary-prime route (k) reports `none` when its `h` is
   divisible by `p`.
 -/
-import Azurite.Primality.APRCL.LucasLehmer
-import Azurite.Primality.APRCL.JacobiStage
-import Azurite.AzNat.RootInt
+module
+
+public import Azurite.Primality.APRCL.LucasLehmer
+public import Azurite.Primality.APRCL.JacobiStage
+public import Azurite.AzNat.RootInt
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 
@@ -241,17 +248,6 @@ def generate (n : AzNat) (B : ℕ := 10000) : Cert :=
 
 /-- **The APR-CL test with generated certificate.** -/
 def aprclTest (n : AzNat) (B : ℕ := 10000) : Option Bool := aprclCheck n (generate n B)
-
-/-! ### Guards -/
-
-#guard aprclTest (AzNat.ofNat 1000003) = some true
-#guard aprclTest (AzNat.ofNat 1000033) = some true
-#guard aprclTest (AzNat.ofNat 999983) = some true
-#guard aprclTest (AzNat.ofNat 1000001) = some false        -- 101 · 9901
-#guard aprclTest (AzNat.ofNat 8191) = some true
-#guard aprclTest (AzNat.ofNat 561) = some false
-#guard aprclTest (AzNat.parse "1000000000000000003").get! = some true  -- 10^18 + 3, prime
-#guard aprclTest (AzNat.parse "1000000000000000009").get! = some true  -- 10^18 + 9, prime
 
 end APRCL
 

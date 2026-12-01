@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMatrix.DetDispatch
-import Azurite.AzPolynomial.NewtonMatrix
-import Azurite.AzInt.ExactDiv
+module
+
+public import Azurite.AzMatrix.DetDispatch
+public import Azurite.AzPolynomial.NewtonMatrix
+public import Azurite.AzInt.ExactDiv
+
+@[expose] public section
 
 /-!
 # Discriminant of a monic polynomial (computable)

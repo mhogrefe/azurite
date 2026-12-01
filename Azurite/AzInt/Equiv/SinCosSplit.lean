@@ -7,16 +7,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzInt.SinCosSplit
-import Azurite.AzInt.Equiv.Add
-import Azurite.AzInt.Equiv.Sub
-import Azurite.AzInt.Equiv.Mul
-import Azurite.AzInt.Equiv.ShiftLeft
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Mathlib.Data.Nat.Factorial.BigOperators
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Azurite.AzInt.SinCosSplit
+public import Azurite.AzInt.Equiv.Add
+public import Azurite.AzInt.Equiv.Sub
+public import Azurite.AzInt.Equiv.Mul
+public import Azurite.AzInt.Equiv.ShiftLeft
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Mathlib.Data.Nat.Factorial.BigOperators
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Correctness of the binary splitting for the sine and cosine series

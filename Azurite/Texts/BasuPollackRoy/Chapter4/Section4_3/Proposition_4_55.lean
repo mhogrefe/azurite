@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.QuotientAlgebra
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Proposition_4_50
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
-import Mathlib.RingTheory.Trace.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.QuotientAlgebra
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Proposition_4_50
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
+public import Mathlib.RingTheory.Trace.Basic
+
+@[expose] public section
 
 /-!
 # BPR Proposition 4.55: the trace of the multiplication map as a sum over roots

@@ -8,11 +8,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section1Ritt
-import Mathlib.RingTheory.PowerSeries.Trunc
-import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Topology.Algebra.Polynomial
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section1Ritt
+public import Mathlib.RingTheory.PowerSeries.Trunc
+public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Topology.Algebra.Polynomial
+
+@[expose] public section
 
 /-!
 # DLMF §2.1(iii): asymptotic expansions
@@ -501,9 +505,9 @@ theorem dlmf_2_1_iii_deriv {θ ω θ' ω' : ℝ} (hω : ω ≤ Real.pi) (hsub : 
     (hasDerivAt_sum_inv_pow a m hz).differentiableAt.differentiableWithinAt
   have hFd : DifferentiableOn ℂ (fun z => f z - P z)
       (sectorDLMF θ ω ∩ {z | max R 0 < ‖z‖}) :=
-    (hR.mono fun z hz =>
+    (hR.mono fun z (hz : z ∈ sectorDLMF θ ω ∩ {z | max R 0 < ‖z‖}) =>
       ⟨hz.1, lt_of_le_of_lt (le_max_left _ _) (show max R 0 < ‖z‖ from hz.2)⟩).sub
-      (hPd.mono fun z hz => hz.1.1)
+      (hPd.mono fun z (hz : z ∈ sectorDLMF θ ω ∩ {z | max R 0 < ‖z‖}) => hz.1.1)
   have hRitt := dlmf_2_1_ii_ritt hω hsub ⟨_, hFd⟩ hFO
   refine hRitt.congr' ?_ (Eventually.of_forall fun z => cpow_neg_natCast_real_sub_one z m)
   -- `deriv (f − P) = f′ − ∑ bₛ z^{−s}` far out in the closed sector

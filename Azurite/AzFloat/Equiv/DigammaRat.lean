@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.DigammaRat
-import Azurite.AzFloat.Equiv.Digamma
-import Azurite.AzFloat.Equiv.GammaRat
+module
+
+public import Azurite.AzFloat.DigammaRat
+public import Azurite.AzFloat.Equiv.Digamma
+public import Azurite.AzFloat.Equiv.GammaRat
+
+@[expose] public section
 
 /-!
 # Equivalence: the digamma function of a rational

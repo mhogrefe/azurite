@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Theorem_2_80
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.OrderedSentences
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.RealClosure
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.RealClosureEmbedding
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Theorem_2_80
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.OrderedSentences
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.RealClosure
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.RealClosureEmbedding
+
+@[expose] public section
 
 /-! # BPR Theorem 2.81: truth of `ℚ`-sentences is independent of the real closed field
 

@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ProjectiveSpace
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ProjectiveSpace
+
+@[expose] public section
 
 /-!
 # BPR §4.7: the affine charts of projective space
@@ -41,7 +45,7 @@ noncomputable def chartMap (i : Fin (k + 1)) (x : Fin k → Ri R) : complexProje
   mkLine (Fin.insertNth i 1 x) (insertNth_one_ne_zero i x)
 
 /-- **BPR §4.7 (chart domain `𝒰ᵢ`).** The image `φᵢ(Cᵏ)` of the `i`-th affine chart. -/
-def chartSet (i : Fin (k + 1)) : Set (complexProjectiveSpace R k) :=
+noncomputable def chartSet (i : Fin (k + 1)) : Set (complexProjectiveSpace R k) :=
   Set.range (chartMap i)
 
 /-- **BPR §4.7 (chart inverse `φᵢ⁻¹`).** On `𝒰ᵢ`, `φᵢ⁻¹(x₀ : ⋯ : x_k) =
@@ -52,7 +56,7 @@ noncomputable def chartInv (i : Fin (k + 1)) (p : complexProjectiveSpace R k) : 
 set_option linter.unusedSectionVars false in
 /-- The canonical representative gives back the point. -/
 theorem mkLine_rep (p : complexProjectiveSpace R k) :
-    mkLine p.rep p.rep_nonzero = p :=
+    mkLine p.rep p.rep_ne_zero = p :=
   Projectivization.mk_rep p
 
 set_option linter.unusedSectionVars false in
@@ -111,7 +115,7 @@ theorem iUnion_chartSet :
   obtain ⟨i, hi⟩ : ∃ i, p.rep i ≠ 0 := by
     by_contra hcon
     push Not at hcon
-    apply p.rep_nonzero
+    apply p.rep_ne_zero
     funext i
     exact hcon i
   exact ⟨i, by rw [chartSet_eq]; exact hi⟩

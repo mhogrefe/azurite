@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section11Ratio
-import Azurite.Texts.DLMF.Chapter5.Section11BoydRem
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section11Ratio
+public import Azurite.Texts.DLMF.Chapter5.Section11BoydRem
+
+@[expose] public section
 
 /-!
 # DLMF 5.11.19: `Γ(z + a)Γ(z + b)/Γ(z + c)`
@@ -114,7 +118,7 @@ theorem invFacCoeff_neg_nat (α : ℂ) (m k : ℕ) :
 
 theorem invFacCoeff_neg_nat_of_lt (α : ℂ) {m k : ℕ} (h : m < k) :
     invFacCoeff α (-(m : ℂ)) k = 0 := by
-  rw [invFacCoeff, ascPochhammer_eval_neg_coe_nat_of_lt h]; simp
+  rw [invFacCoeff, ascPochhammer_eval_neg_natCast_of_lt h]; simp
 
 /-- At `β = −m`: `∑_{k≤m} tₖ/(w − 1)^{↓k} = (w + α − 1)^{↓m}/(w − 1)^{↓m}`. -/
 theorem sum_invFacCoeff_div (α w : ℂ) (m : ℕ) (hD : (descPochhammer ℂ m).eval (w - 1) ≠ 0) :

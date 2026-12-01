@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Combinatorics.Primorial
-import Azurite.AzNat.Equiv.SumProduct
-import Azurite.Algorithm.Equiv.PrimeSieve
-import Mathlib.NumberTheory.Primorial
-import Mathlib.NumberTheory.Bertrand
-import Mathlib.NumberTheory.PrimeCounting
+module
+
+public import Azurite.AzNat.Combinatorics.Primorial
+public import Azurite.AzNat.Equiv.SumProduct
+public import Azurite.Algorithm.Equiv.PrimeSieve
+public import Mathlib.NumberTheory.Primorial
+public import Mathlib.NumberTheory.Bertrand
+public import Mathlib.NumberTheory.PrimeCounting
+
+@[expose] public section
 
 /-!
 ## Correctness of `AzNat.primorial`, `firstPrimes` and `productOfFirstNPrimes`

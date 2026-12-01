@@ -7,21 +7,28 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.PerfectPower
-import Azurite.Theory.PerfectPower
-import Azurite.Algorithm.Equiv.PrimeSieve
-import Azurite.AzNat.Equiv.Conversion
-import Azurite.AzNat.Equiv.IsSquare
-import Azurite.AzNat.Equiv.ModPow2
-import Azurite.AzNat.Equiv.MulModPow2.Dispatch
-import Azurite.AzNat.Equiv.Pow
-import Azurite.AzNat.Equiv.RootInt
-import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.Size
-import Azurite.AzNat.Equiv.SqrtRem
-import Azurite.AzNat.Equiv.SquareModPow2.Dispatch
-import Azurite.AzNat.Equiv.TrailingZeros
+module
+
+public import Azurite.AzNat.PerfectPower
+public import Azurite.Theory.PerfectPower
+public import Azurite.Algorithm.Equiv.PrimeSieve
+public import Azurite.AzNat.Equiv.Conversion
+public import Azurite.AzNat.Equiv.IsSquare
+public import Azurite.AzNat.Equiv.ModPow2
+public import Azurite.AzNat.Equiv.MulModPow2.Dispatch
+public import Azurite.AzNat.Equiv.Pow
+public import Azurite.AzNat.Equiv.RootInt
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.Size
+public import Azurite.AzNat.Equiv.SqrtRem
+public import Azurite.AzNat.Equiv.SquareModPow2.Dispatch
+public import Azurite.AzNat.Equiv.TrailingZeros
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Correctness of the perfect-power functions
@@ -234,8 +241,8 @@ theorem primeRoot?_spec (m y : AzNat) {p : ℕ} (hm : Odd m.toNat) (hp : 0 < p) 
 /-- The odd part: `n = 2 ^ e * (n / 2 ^ e)` with an odd cofactor, `e` the number of trailing
 zeros. -/
 private theorem odd_part {N : ℕ} (hN : N ≠ 0) :
-    N = 2 ^ padicValNat 2 N * (N / 2 ^ padicValNat 2 N) ∧ Odd (N / 2 ^ padicValNat 2 N) := by
-  have hdvd : 2 ^ padicValNat 2 N ∣ N := pow_padicValNat_dvd
+    N = 2 ^ multiplicity 2 N * (N / 2 ^ multiplicity 2 N) ∧ Odd (N / 2 ^ multiplicity 2 N) := by
+  have hdvd : 2 ^ multiplicity 2 N ∣ N := pow_multiplicity_dvd _ _
   refine ⟨(Nat.mul_div_cancel' hdvd).symm, ?_⟩
   have := Nat.not_dvd_ordCompl Nat.prime_two hN
   rw [Nat.factorization_def N Nat.prime_two] at this
@@ -245,7 +252,7 @@ private theorem odd_part {N : ℕ} (hN : N ≠ 0) :
 /-- What `perfectPowerStep` computes with, for `n ≠ 0`. -/
 private theorem step_eq {n : AzNat} (hn : n.toNat ≠ 0) :
     perfectPowerStep n =
-      (let e := padicValNat 2 n.toNat
+      (let e := multiplicity 2 n.toNat
        let m := n >>> e
        let cands := if e = 0 then primesUpTo m.size else (primesUpTo e).filter (e % · = 0)
        cands.toList.findSome? fun p =>
@@ -279,7 +286,7 @@ theorem perfectPowerStep_eq_some {n x : AzNat} {p : ℕ} (h : perfectPowerStep n
   obtain ⟨hN, hodd⟩ := odd_part hn
   rw [← toNat_shr] at hN hodd
   -- `q` is a prime dividing `e`
-  have hq' : q.Prime ∧ q ∣ padicValNat 2 n.toNat := by
+  have hq' : q.Prime ∧ q ∣ multiplicity 2 n.toNat := by
     rw [Array.mem_toList_iff] at hq
     split_ifs at hq with he
     · exact ⟨(mem_primesUpTo.1 hq).1, by rw [he]; exact dvd_zero q⟩
@@ -304,16 +311,16 @@ theorem perfectPowerStep_eq_none {n : AzNat} (hn : 2 ≤ n.toNat)
   have hx' := hx
   rw [hN] at hx'
   obtain ⟨hpe, r, hr⟩ := (pow_eq_two_pow_mul_iff hodd hp.pos).1 ⟨x, hx'⟩
-  have hmem : p ∈ (if padicValNat 2 n.toNat = 0 then
-      primesUpTo (n >>> padicValNat 2 n.toNat).size
-      else (primesUpTo (padicValNat 2 n.toNat)).filter
-        (padicValNat 2 n.toNat % · = 0)).toList := by
+  have hmem : p ∈ (if multiplicity 2 n.toNat = 0 then
+      primesUpTo (n >>> multiplicity 2 n.toNat).size
+      else (primesUpTo (multiplicity 2 n.toNat)).filter
+        (multiplicity 2 n.toNat % · = 0)).toList := by
     rw [Array.mem_toList_iff]
     split_ifs with he
     · rw [mem_primesUpTo]
       refine ⟨hp, ?_⟩
       have hlt := exponent_lt_size hn hx
-      have : (n >>> padicValNat 2 n.toNat).toNat = n.toNat := by
+      have : (n >>> multiplicity 2 n.toNat).toNat = n.toNat := by
         rw [toNat_shr, he, pow_zero, Nat.div_one]
       rw [← size_toNat, this]
       omega

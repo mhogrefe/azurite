@@ -7,11 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzInt.Parity
-import Azurite.AzInt.Equiv.Basic
-import Azurite.AzInt.Equiv.Conversion
-import Azurite.AzNat.Equiv.Parity
-import Mathlib.Algebra.Ring.Parity
+module
+
+public import Azurite.AzInt.Parity
+public import Azurite.AzInt.Equiv.Basic
+public import Azurite.AzInt.Equiv.Conversion
+public import Azurite.AzNat.Equiv.Parity
+public import Mathlib.Algebra.Ring.Parity
+public import Mathlib.Algebra.Ring.Int.Parity
+
+@[expose] public section
 
 namespace Azurite.AzInt
 

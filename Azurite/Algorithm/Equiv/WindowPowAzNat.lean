@@ -11,9 +11,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   **Correctness of the fixed-window `AzNat` exponentiation**:
   `windowPowAzNat a e = a ^ e.toNat` in any monoid with a lawful `Square`.
 -/
-import Azurite.Algorithm.WindowPowAzNat
-import Azurite.AzNat.Equiv.GetBits
-import Azurite.AzNat.Equiv.Size
+module
+
+public import Azurite.Algorithm.WindowPowAzNat
+public import Azurite.AzNat.Equiv.GetBits
+public import Azurite.AzNat.Equiv.Size
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.SemialgebraicQF
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.BasicSemialgebraicSetsOver
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.Theorem_2_62
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.SemialgebraicQF
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.BasicSemialgebraicSetsOver
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.Theorem_2_62
+
+@[expose] public section
 
 /-! # BPR Theorem 2.76: Projection theorem for semialgebraic sets
 

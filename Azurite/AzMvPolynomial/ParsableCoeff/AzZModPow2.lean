@@ -15,10 +15,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Needs `NeZero (1 : AzZModPow2 k)` (part of the `ParsableCoeff` signature), which
   holds exactly when `2^k > 1`, i.e. `k ≠ 0`; we provide it from `[NeZero k]`.
 -/
-import Azurite.AzMvPolynomial.ParsableCoeff
-import Azurite.AzZModPow2.ParsableElement
-import Azurite.AzZModPow2.Instances
-import Azurite.AzZModPow2.Equiv.Basic
+module
+
+public import Azurite.AzMvPolynomial.ParsableCoeff
+public import Azurite.AzZModPow2.ParsableElement
+public import Azurite.AzZModPow2.Instances
+public import Azurite.AzZModPow2.Equiv.Basic
+
+@[expose] public section
 
 namespace Azurite
 

@@ -7,19 +7,25 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.FieldTheory.IsRealClosed.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.FieldTheory.Separable
-import Mathlib.FieldTheory.SplittingField.Construction
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
-import Mathlib.Algebra.Polynomial.SpecificDegree
-import Mathlib.LinearAlgebra.Lagrange
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Notation_2_18
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.SymmetricPolynomials
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Lemma_2_12
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_13
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_16
+module
+
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.FieldTheory.IsRealClosed.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.FieldTheory.Separable
+public import Mathlib.FieldTheory.SplittingField.Construction
+public import Mathlib.RingTheory.Polynomial.UniqueFactorization
+public import Mathlib.Algebra.Polynomial.SpecificDegree
+public import Mathlib.LinearAlgebra.Lagrange
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Notation_2_18
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.SymmetricPolynomials
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Lemma_2_12
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_13
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_16
+public import Mathlib.RingTheory.LocalRing.Basic
+public import Mathlib.Tactic.CancelDenoms
+
+@[expose] public section
 
 /-!
 # BPR Theorem 2.11 a) ⇒ b): Real Closed ⟹ R[i] Algebraically Closed
@@ -1015,10 +1021,10 @@ theorem discPoly_ne_zero (x : Fin p → L)
   simp only [gammaPoly]
   intro heq
   have hcoeff0 : x a.1 + x a.2 - (x b.1 + x b.2) = 0 := by
-    have := congr_arg (fun p => Polynomial.coeff p 0) heq
+    have := congr_arg (fun p => AddMonoidAlgebra.coeff p 0) heq
     simp at this; exact this
   have hcoeff1 : x a.1 * x a.2 - x b.1 * x b.2 = 0 := by
-    have := congr_arg (fun p => Polynomial.coeff p 1) heq
+    have := congr_arg (fun p => AddMonoidAlgebra.coeff p 1) heq
     simp at this; exact this
   have hsum : x a.1 + x a.2 = x b.1 + x b.2 := sub_eq_zero.mp hcoeff0
   have hprod : x a.1 * x a.2 = x b.1 * x b.2 := sub_eq_zero.mp hcoeff1

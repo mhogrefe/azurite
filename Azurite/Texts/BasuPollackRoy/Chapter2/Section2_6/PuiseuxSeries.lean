@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.Algebra.Field.Subfield.Basic
-import Mathlib.RingTheory.HahnSeries.Lex
-import Mathlib.Algebra.Order.Field.Subfield
+module
+
+public import Mathlib.RingTheory.LaurentSeries
+public import Mathlib.Algebra.Field.Subfield.Basic
+public import Mathlib.RingTheory.HahnSeries.Lex
+public import Mathlib.Algebra.Order.Field.Subfield
+
+@[expose] public section
 
 /-! # BPR §2.6 — the field of Puiseux series `K⟨⟨ε⟩⟩`
 

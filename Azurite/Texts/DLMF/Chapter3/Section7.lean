@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section13Inhomogeneous
-import Mathlib.Analysis.Complex.TaylorSeries
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section13Inhomogeneous
+public import Mathlib.Analysis.Complex.TaylorSeries
+
+@[expose] public section
 
 /-!
 # DLMF §3.7(i)–(ii): ordinary differential equations, the Taylor-series method

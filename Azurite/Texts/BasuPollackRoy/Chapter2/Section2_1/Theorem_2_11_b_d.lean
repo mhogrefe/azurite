@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.HasNoNontrivialRealAlgebraicExtension
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_b_c
-import Mathlib.FieldTheory.Minpoly.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.HasNoNontrivialRealAlgebraicExtension
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_b_c
+public import Mathlib.FieldTheory.Minpoly.Basic
+
+@[expose] public section
 
 /-!
 # BPR Theorem 2.11 b) => d): R[i] Algebraically Closed => No Non-trivial Real Algebraic Extension

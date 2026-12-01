@@ -11,7 +11,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   LinearOrder instance for `MonicMonomial`, plus the vector-level
   `compareExponents_*` lemmas (`refl`, `swap`, `eq`, `trans_lt`).
 -/
-import Azurite.AzMvPolynomial.MonicMonomial
+module
+
+public import Azurite.AzMvPolynomial.MonicMonomial
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 open MonomialOrder
@@ -277,7 +284,7 @@ variable {ord : MonomialOrder}
 namespace MonicMonomial
 
 /-- Compare two monic monomials using the specified monomial ordering. -/
-private def cmpM (a b : MonicMonomial n ord) : Ordering :=
+def cmpM (a b : MonicMonomial n ord) : Ordering :=
   compareExponents ord a.exponents b.exponents
 
 private theorem cmpM_refl (a : MonicMonomial n ord) : cmpM a a = .eq :=

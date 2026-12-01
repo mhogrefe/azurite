@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.ExpApprox
-import Azurite.AzRat.LogBase
-import Azurite.AzRat.Unary
+module
+
+public import Azurite.AzFloat.ExpApprox
+public import Azurite.AzRat.LogBase
+public import Azurite.AzRat.Unary
+
+@[expose] public section
 
 /-!
 ## The brackets of `2^x`, `2^q`, `2^x − 1` and `2^q − 1`

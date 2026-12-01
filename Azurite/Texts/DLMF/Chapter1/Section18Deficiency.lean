@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section18OpSpectrum
-import Mathlib.Analysis.Convex.Basic
-import Mathlib.Topology.LocallyConstant.Basic
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section18OpSpectrum
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Topology.LocallyConstant.Basic
+
+@[expose] public section
 
 /-!
 # DLMF §1.18(ix): deficiency spaces of a symmetric operator

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section17
-import Azurite.Texts.DLMF.Chapter1.Section14CosSin
-import Azurite.Texts.DLMF.Chapter1.Section16FourierSpecial
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section17
+public import Azurite.Texts.DLMF.Chapter1.Section14CosSin
+public import Azurite.Texts.DLMF.Chapter1.Section16FourierSpecial
+
+@[expose] public section
 
 /-!
 # DLMF §1.17(ii): Integral representations of the Dirac delta

@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Primality.ECPP.Check
-import Azurite.Primality.ECPP.Equiv.Curve
-import Azurite.Primality.ECPP.Theory.Soundness
-import Azurite.AzNat.Equiv.Prime.IsPrimeAprcl
-import Azurite.AzNat.Equiv.Gcd
-import Azurite.AzNat.Equiv.SqrtRem
-import Azurite.AzNat.Equiv.Sub
-import Azurite.AzNat.Equiv.Compare
+module
+
+public import Azurite.Primality.ECPP.Check
+public import Azurite.Primality.ECPP.Equiv.Curve
+public import Azurite.Primality.ECPP.Theory.Soundness
+public import Azurite.AzNat.Equiv.Prime.IsPrimeAprcl
+public import Azurite.AzNat.Equiv.Gcd
+public import Azurite.AzNat.Equiv.SqrtRem
+public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.Compare
+
+@[expose] public section
 
 /-!
 # Soundness of the checker of elliptic curve primality certificates

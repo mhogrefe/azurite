@@ -10,7 +10,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Dot product, squared norm for AzVector.
 -/
-import Azurite.AzVector.Operations
+module
+
+public import Azurite.AzVector.Operations
+
+@[expose] public section
 
 namespace Azurite
 variable {R : Type _} {n : Nat}

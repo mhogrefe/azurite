@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Equiv.Gcd
-import Azurite.AzPolynomial.Equiv.Content
-import Azurite.AzPolynomial.Equiv.SignedSubresultantBoundary
-import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Proposition_10_14
-import Azurite.AzPolynomial.Equiv.Neg
-import Azurite.AzInt.Equiv.RingEquiv
-import Mathlib.RingTheory.Polynomial.GaussLemma
-import Mathlib.RingTheory.Localization.FractionRing
+module
+
+public import Azurite.AzPolynomial.Equiv.Gcd
+public import Azurite.AzPolynomial.Equiv.Content
+public import Azurite.AzPolynomial.Equiv.SignedSubresultantBoundary
+public import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Proposition_10_14
+public import Azurite.AzPolynomial.Equiv.Neg
+public import Azurite.AzInt.Equiv.RingEquiv
+public import Mathlib.RingTheory.Polynomial.GaussLemma
+public import Mathlib.RingTheory.Localization.FractionRing
+
+@[expose] public section
 
 /-!
 # Correctness of `gcdNormalizedInt`: equivalence with the `ℤ[X]` gcd
@@ -56,7 +60,7 @@ private theorem toInt_pos_iff_sign {z : AzInt} (hz : z ≠ 0) :
   have h0 := toInt_ne_zero hz
   rw [Azurite.AzInt.toInt] at h0 ⊢
   rcases hs : z.sign with _ | _ <;> rw [hs] at h0 <;> simp at h0 ⊢
-  all_goals omega
+  omega
 
 /-- `AzInt` divisibility along the ring equivalence. -/
 private theorem azInt_dvd_of_toInt_dvd {a b : AzInt} (h : a.toInt ∣ b.toInt) :

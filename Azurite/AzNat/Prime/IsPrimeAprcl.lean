@@ -33,10 +33,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `aprclTestSel_false`), and the trial-division verdict is an iff
   (`isPrimeNaive_eq_true_iff`).
 -/
-import Azurite.AzNat.Prime.Primality
-import Azurite.AzNat.Prime.MillerRabin
-import Azurite.AzNat.Size
-import Azurite.Primality.APRCL.Select
+module
+
+public import Azurite.AzNat.Prime.Primality
+public import Azurite.AzNat.Prime.MillerRabin
+public import Azurite.AzNat.Size
+public import Azurite.Primality.APRCL.Select
+
+@[expose] public section
 
 namespace Azurite
 

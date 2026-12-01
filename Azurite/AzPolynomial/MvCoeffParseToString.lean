@@ -18,11 +18,18 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   matching closing paren, and the top-level `+` splitter correctly distinguishes
   outer term-separating `+`s from inner coefficient `+`s.
 -/
-import Azurite.AzPolynomial.MvCoeffParse
-import Azurite.AzMvPolynomial.ParenFree
-import Azurite.AzMvPolynomial.ParsableElement
-import Azurite.AzPolynomial.Equiv.Add
-import Azurite.AzPolynomial.Equiv.Monomial
+module
+
+public import Azurite.AzPolynomial.MvCoeffParse
+public import Azurite.AzMvPolynomial.ParenFree
+public import Azurite.AzMvPolynomial.ParsableElement
+public import Azurite.AzPolynomial.Equiv.Add
+public import Azurite.AzPolynomial.Equiv.Monomial
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 
@@ -184,7 +191,7 @@ private theorem AzPolynomial.splitTermsAux_consume_paren_wrapped
     `splitTermsAux`, consuming it simply prepends the reversed chars to
     `curRev`, without splitting.  This is the abstract property that makes a
     character list a valid top-level "term" for the splitter. -/
-private def AzPolynomial.IsTerm (t : List Char) : Prop :=
+def AzPolynomial.IsTerm (t : List Char) : Prop :=
   ∀ cs curRev accRev,
     AzPolynomial.splitTermsAux (t ++ cs) 0 curRev accRev =
     AzPolynomial.splitTermsAux cs 0 (t.reverse ++ curRev) accRev

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.WeakBezoutCount
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Theorem_3_19
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.WeakBezoutCount
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Theorem_3_19
+
+@[expose] public section
 
 /-!
 # BPR §4.7, Proposition 4.106: the analytic inputs and final assembly
@@ -38,9 +42,9 @@ set_option linter.unusedSectionVars false in
 /-- The representative of `(1 : 0)` is a nonzero scalar multiple `c • ![1,0]`. -/
 theorem pencilPt10_rep :
     ∃ c : Ri R, c ≠ 0 ∧ (pencilPt10 (R := R)).rep = c • (![1, 0] : Fin 2 → Ri R) := by
-  apply (mkLine_eq_mkLine_iff (pencilPt10 (R := R)).rep _ (pencilPt10 (R := R)).rep_nonzero
+  apply (mkLine_eq_mkLine_iff (pencilPt10 (R := R)).rep _ (pencilPt10 (R := R)).rep_ne_zero
     (vec1t_ne_zero 0)).mp
-  rw [show mkLine (pencilPt10 (R := R)).rep (pencilPt10 (R := R)).rep_nonzero = pencilPt10 from
+  rw [show mkLine (pencilPt10 (R := R)).rep (pencilPt10 (R := R)).rep_ne_zero = pencilPt10 from
     Projectivization.mk_rep _]
   rfl
 
@@ -151,7 +155,7 @@ theorem exists_mem_chartSet {n : ℕ} (p : complexProjectiveSpace R n) :
   obtain ⟨i, hi⟩ : ∃ i : Fin (n + 1), p.rep i ≠ 0 := by
     by_contra hcon
     push Not at hcon
-    exact p.rep_nonzero (funext fun i => hcon i)
+    exact p.rep_ne_zero (funext fun i => hcon i)
   exact ⟨i, by rw [chartSet_eq]; exact hi⟩
 
 /-! ### A strengthened Theorem 4.104: the target neighborhood lies in the chart `j₀` -/
@@ -711,7 +715,7 @@ theorem homotopy_local_ift_chartV (m : ℕ) (P : Fin k → MvPolynomial (Fin (k 
     rw [pcoordsR, hzparam, Equiv.symm_apply_apply]
   obtain ⟨cp, hcp, hprep⟩ :
       ∃ c : Ri R, c ≠ 0 ∧ p₀.rep = c • Fin.insertNth i₀ (1 : Ri R) (chartInv i₀ p₀) := by
-    have h1 : mkLine p₀.rep p₀.rep_nonzero
+    have h1 : mkLine p₀.rep p₀.rep_ne_zero
         = mkLine (Fin.insertNth i₀ (1 : Ri R) (chartInv i₀ p₀)) (insertNth_one_ne_zero i₀ _) := by
       rw [mkLine_rep]
       conv_lhs => rw [← chartMap_chartInv i₀ p₀ hpi]

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section4
-import Mathlib.NumberTheory.Harmonic.EulerMascheroni
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section4
+public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
+
+@[expose] public section
 
 /-!
 # The psi function on the real line: recurrence, reflection, bounds, and its limit formula

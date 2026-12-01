@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.NormLengthMeasure
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_a_b
-import Mathlib.RingTheory.Polynomial.Vieta
-import Mathlib.Data.Nat.Choose.Sum
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.NormLengthMeasure
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_a_b
+public import Mathlib.RingTheory.Polynomial.Vieta
+public import Mathlib.Data.Nat.Choose.Sum
+
+@[expose] public section
 
 /-!
 # BPR Proposition 10.8: the length is bounded by the measure

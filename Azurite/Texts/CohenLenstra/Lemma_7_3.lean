@@ -43,8 +43,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Lemma 4.4.2 (which is the `k = 1` congruence for the exponent
   `n^(p−1) − 1`); the character here need not have prime-power order.
 -/
-import Mathlib.NumberTheory.GaussSum
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Mathlib.NumberTheory.GaussSum
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 namespace Azurite
 

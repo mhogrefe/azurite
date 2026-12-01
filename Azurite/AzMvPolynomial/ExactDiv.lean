@@ -10,10 +10,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Exact division for `AzMvPolynomial` (Algorithm 8.6, BPR §8.1).
 -/
-import Azurite.AzMvPolynomial.Add
-import Azurite.AzMvPolynomial.Sub
-import Azurite.AzMvPolynomial.Mul
-import Azurite.AzMvPolynomial.CompareEmbed
+module
+
+public import Azurite.AzMvPolynomial.Add
+public import Azurite.AzMvPolynomial.Sub
+public import Azurite.AzMvPolynomial.Mul
+public import Azurite.AzMvPolynomial.CompareEmbed
+
+@[expose] public section
 
 namespace Azurite
 

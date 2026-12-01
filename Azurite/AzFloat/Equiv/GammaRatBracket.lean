@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.GammaRatBracket
-import Azurite.AzFloat.Equiv.GammaWidth
-import Azurite.AzRat.Equiv.Conversion
-import Azurite.AzRat.Equiv.Unary
-import Azurite.AzRat.Equiv.Sub
-import Azurite.AzRat.Equiv.Round
-import Azurite.Rounding.Int
+module
+
+public import Azurite.AzFloat.GammaRatBracket
+public import Azurite.AzFloat.Equiv.GammaWidth
+public import Azurite.AzRat.Equiv.Conversion
+public import Azurite.AzRat.Equiv.Unary
+public import Azurite.AzRat.Equiv.Sub
+public import Azurite.AzRat.Equiv.Round
+public import Azurite.Rounding.Int
+
+@[expose] public section
 
 /-!
 # Equivalence: the brackets of `Γ` and `1/Γ` of a rational

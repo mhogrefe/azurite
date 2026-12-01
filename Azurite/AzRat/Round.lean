@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.Basic
-import Azurite.AzInt.DivRound
-import Azurite.AzInt.Conversion
+module
+
+public import Azurite.AzRat.Basic
+public import Azurite.AzInt.DivRound
+public import Azurite.AzInt.Conversion
+
+@[expose] public section
 
 /-!
 # Rounding `AzRat` to `AzInt`

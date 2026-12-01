@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Mul.SchonhageStrassen
-import Azurite.AzFermat.Equiv.FFT
-import Azurite.AzNat.Equiv.Mul.ToomEval
-import Azurite.AzNat.Equiv.Mul.ToomUnbalanced
-import Azurite.AzNat.Equiv.Pow2
+module
+
+public import Azurite.AzNat.Mul.SchonhageStrassen
+public import Azurite.AzFermat.Equiv.FFT
+public import Azurite.AzNat.Equiv.Mul.ToomEval
+public import Azurite.AzNat.Equiv.Mul.ToomUnbalanced
+public import Azurite.AzNat.Equiv.Pow2
+
+@[expose] public section
 
 /-!
 # Correctness of `fftMulModWith` (MCA Theorem 2.3)
@@ -204,8 +208,7 @@ theorem toZMod_ssProducts_getElem (k : Nat) (eθ : Nat) (mulFn : AzNat → AzNat
     toZMod ((ssProducts k N eθ mulFn a b ha hb)[r]'(by rw [ssProducts_size]; exact hr))
       = BZ.forwardFFT ((2 : ZMod (2 ^ N + 1)) ^ (2 * eθ)) (k + 1) (toZModFun a) r
         * BZ.forwardFFT ((2 : ZMod (2 ^ N + 1)) ^ (2 * eθ)) (k + 1) (toZModFun b) r := by
-  unfold ssProducts
-  simp only [Array.getElem_ofFn]
+  simp only [ssProducts, Array.getElem_ofFn]
   rw [toZMod_mulWith _ _ _ (hmul _ _), toZMod_forwardFFT _ _ _ _ r hr,
     toZMod_forwardFFT _ _ _ _ r hr]
 
@@ -215,8 +218,7 @@ theorem toZMod_ssSquares_getElem (k : Nat) (eθ : Nat) (sqFn : AzNat → AzNat)
     toZMod ((ssSquares k N eθ sqFn a ha)[r]'(by rw [ssSquares_size]; exact hr))
       = BZ.forwardFFT ((2 : ZMod (2 ^ N + 1)) ^ (2 * eθ)) (k + 1) (toZModFun a) r
         * BZ.forwardFFT ((2 : ZMod (2 ^ N + 1)) ^ (2 * eθ)) (k + 1) (toZModFun a) r := by
-  unfold ssSquares
-  simp only [Array.getElem_ofFn]
+  simp only [ssSquares, Array.getElem_ofFn]
   rw [toZMod_reduceAny, hsq, Nat.cast_mul, ← toZMod_forwardFFT _ _ _ _ r hr]
   rfl
 
@@ -321,8 +323,7 @@ theorem toInt_ssCoefficients_getElem (k w : Nat) (hN : 2 * (64 * w) + (k + 1) �
     (fun i : Fin (2 ^ (k + 1)) => ((block A.limbs 0 A.limbs.size w i.val).toNat : Int))
     (fun i : Fin (2 ^ (k + 1)) => ((block B.limbs 0 B.limbs.size w i.val).toNat : Int)) ⟨j, hj⟩
     with hcZ
-  unfold ssCoefficients
-  rw [Array.getElem_ofFn]
+  simp only [ssCoefficients, Array.getElem_ofFn]
   -- the window
   have hbounds := BZ.negacyclicConv_bounds (K := 2 ^ (k + 1)) ((2 : Int) ^ (64 * w)) (by positivity)
     (fun i => ((block A.limbs 0 A.limbs.size w i.val).toNat : Int))
@@ -391,8 +392,7 @@ theorem ssFinish_toNat (k w : Nat) (hw0 : 0 < w) (hN : 2 * (64 * w) + (k + 1) �
     rw [toZMod_ssAssemble]
     refine Finset.sum_congr rfl fun j _ => ?_
     have := toInt_ssCoefficients_getElem k w hN hK A B c hc hcr j.val j.isLt
-    unfold ssCoefficients at this
-    rw [Array.getElem_ofFn] at this
+    simp only [ssCoefficients, Array.getElem_ofFn] at this
     rw [this]
   -- the value modulo `2^n + 1`, in `ZMod (2^n + 1)`
   have hAB : (∑ j : Fin (2 ^ (k + 1)),

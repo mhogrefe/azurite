@@ -14,8 +14,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeExtractionIndices
-import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeWeight
+module
+
+public import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeExtractionIndices
+public import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeWeight
+
+@[expose] public section
 
 namespace OAI
 

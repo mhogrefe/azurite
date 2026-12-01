@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.CosWithPeriodBracket
-import Azurite.AzFloat.Equiv.CosRatBracket
-import Azurite.AzRat.Equiv.Construct
-import Azurite.Theory.Transcendental.Niven
-import Azurite.AzFloat.Equiv.RatPow
+module
+
+public import Azurite.AzFloat.CosWithPeriodBracket
+public import Azurite.AzFloat.Equiv.CosRatBracket
+public import Azurite.AzRat.Equiv.Construct
+public import Azurite.Theory.Transcendental.Niven
+public import Azurite.AzFloat.Equiv.RatPow
+
+@[expose] public section
 
 /-!
 # Equivalence: the bracket of `cos (2πr)`

@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section12Pochhammer
-import Azurite.Texts.DLMF.Chapter5.Section6Stirling
-import Azurite.Texts.DLMF.Chapter1.Section14Mellin
-import Azurite.Texts.DLMF.Chapter2.Section1Ritt
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section12Pochhammer
+public import Azurite.Texts.DLMF.Chapter5.Section6Stirling
+public import Azurite.Texts.DLMF.Chapter1.Section14Mellin
+public import Azurite.Texts.DLMF.Chapter2.Section1Ritt
+
+@[expose] public section
 
 /-!
 # DLMF §5.13: Integrals — the Mellin–Barnes pair

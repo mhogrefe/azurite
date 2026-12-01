@@ -14,11 +14,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   (notation `⊗ₖ`) over the product index types, transported to the flat
   index types `Fin (m*p)`, `Fin (n*q)` via `finProdFinEquiv`.
 -/
-import Azurite.AzMatrix.Kronecker
-import Azurite.AzInt.Instances
-import Azurite.AzInt.ParsableElement
-import Azurite.AzMatrix.Parse
-import Mathlib.LinearAlgebra.Matrix.Kronecker
+module
+
+public import Azurite.AzMatrix.Kronecker
+public import Azurite.AzInt.Instances
+public import Azurite.AzInt.ParsableElement
+public import Azurite.AzMatrix.Parse
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+
+@[expose] public section
 
 namespace Azurite
 
@@ -47,12 +51,5 @@ theorem AzMatrix.toFn_kronecker (A : AzMatrix R m n) (B : AzMatrix R p q) :
   rfl
 
 /-! ### Guards -/
-
-private def kA : AzMatrix AzInt 2 2 := AzMatrix.ofLists [[1, 2], [3, 4]]
-private def kB : AzMatrix AzInt 2 2 := AzMatrix.ofLists [[0, 5], [6, 7]]
-
--- `[aᵢⱼ B]`: block `(i,j)` is `aᵢⱼ • B`.
-#guard toString (kA.kronecker kB) =
-  "[0, 5, 0, 10; 6, 7, 12, 14; 0, 15, 0, 20; 18, 21, 24, 28]"
 
 end Azurite

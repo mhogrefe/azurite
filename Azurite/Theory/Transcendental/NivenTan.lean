@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Transcendental.NivenSin
-import Mathlib.NumberTheory.Real.Irrational
+module
+
+public import Azurite.Theory.Transcendental.NivenSin
+public import Mathlib.NumberTheory.Real.Irrational
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Niven's theorem for the tangent

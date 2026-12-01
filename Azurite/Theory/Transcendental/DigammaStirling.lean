@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Transcendental.LogGammaStirling
-import Azurite.Texts.DLMF.Chapter5.Section4Series
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Azurite.Theory.Transcendental.LogGammaStirling
+public import Azurite.Texts.DLMF.Chapter5.Section4Series
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 
 /-!
 # The asymptotic series of `ψ` with its remainder, in tangent numbers

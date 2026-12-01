@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Corollary_2_79
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.SemialgebraicFunction
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Corollary_2_79
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.SemialgebraicFunction
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-! # BPR Proposition 2.86
 

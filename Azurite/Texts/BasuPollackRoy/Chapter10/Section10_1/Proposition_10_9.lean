@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Lemma_10_10
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Lemma_10_10
+
+@[expose] public section
 
 /-!
 # BPR Proposition 10.9 (Landau's inequality): the measure is bounded by the norm
@@ -109,7 +113,7 @@ theorem landau_aux : ∀ (k : ℕ) (P : Polynomial (Ri R)), P ≠ 0 →
     have hX0 : (X - C α : (Ri R)[X]) ≠ 0 := (Polynomial.monic_X_sub_C α).ne_zero
     have hL0 : (C (Ri.conj R α) * X - 1 : (Ri R)[X]) ≠ 0 := by
       intro h
-      have h1 := congrArg (fun q => Polynomial.coeff q 1) h
+      have h1 := congrArg (fun q => AddMonoidAlgebra.coeff q 1) h
       simp [Polynomial.coeff_one] at h1
       exact hα0 h1
     set P' := (C (Ri.conj R α) * X - 1) * Q with hP'

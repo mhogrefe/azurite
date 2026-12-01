@@ -7,11 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section12VanVleck
-import Azurite.Texts.DLMF.Chapter3.Section5GaussLegendre
-import Azurite.Texts.DLMF.Chapter4.Section9Exp
-import Azurite.Texts.DLMF.Chapter4.Section9Markov
-import Mathlib.Analysis.Complex.Convex
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section12VanVleck
+public import Azurite.Texts.DLMF.Chapter3.Section5GaussLegendre
+public import Azurite.Texts.DLMF.Chapter4.Section9Exp
+public import Azurite.Texts.DLMF.Chapter4.Section9Markov
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+
+@[expose] public section
 
 /-!
 # DLMF §4.9(i): Continued fractions for logarithms

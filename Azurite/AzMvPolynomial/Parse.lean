@@ -14,7 +14,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   sorts via `AzMvPolynomial.ofMonomials?`.  Display is parameterized over
   a `ParsableVar F n` naming scheme; math core stays Fin-only.
 -/
-import Azurite.AzMvPolynomial.Basic
+module
+
+public import Azurite.AzMvPolynomial.Basic
+
+@[expose] public section
 
 namespace Azurite
 

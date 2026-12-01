@@ -14,10 +14,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-import Azurite.Theory.CatalanIrrational.Analysis.MixedSeries
-import Azurite.Theory.CatalanIrrational.Analysis.ZetaIntegral
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+public import Azurite.Theory.CatalanIrrational.Analysis.MixedSeries
+public import Azurite.Theory.CatalanIrrational.Analysis.ZetaIntegral
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace OAI
 

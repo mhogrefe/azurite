@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.LnSmooth
-import Azurite.AzFloat.Equiv.Ln2Bracket
-import Azurite.AzFloat.Equiv.Interval
+module
+
+public import Azurite.AzFloat.LnSmooth
+public import Azurite.AzFloat.Equiv.Ln2Bracket
+public import Azurite.AzFloat.Equiv.Interval
+
+@[expose] public section
 
 /-!
 # Equivalence: the logarithm of an integer with no prime factor above `7`

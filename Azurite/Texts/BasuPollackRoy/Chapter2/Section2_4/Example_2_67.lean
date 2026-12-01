@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.Definition_2_66
-import Mathlib.LinearAlgebra.Matrix.Notation
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.Definition_2_66
+public import Mathlib.LinearAlgebra.Matrix.Notation
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # BPR Example 2.67: the `9 × 9` matrix of signs for two polynomials

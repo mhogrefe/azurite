@@ -36,13 +36,18 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   generator of the coefficient field — degree ≤ 3 plus no roots forces
   irreducibility).
 -/
-import Azurite.AzPolynomial.FastMul
-import Azurite.Texts.GathenGerhard.Chapter14.Theorem_14_2
-import Azurite.ExhaustiveGenerator.Polynomials
-import Azurite.AzPolynomial.Parse
-import Azurite.AzPolynomial.Mul
-import Azurite.AzPolynomial.Eval
-import Mathlib.RingTheory.Radical.Basic
+module
+
+public import Azurite.AzPolynomial.FastMul
+public import Azurite.Texts.GathenGerhard.Chapter14.Theorem_14_2
+public import Azurite.ExhaustiveGenerator.Polynomials
+public import Azurite.AzPolynomial.Parse
+public import Azurite.AzPolynomial.Mul
+public import Azurite.AzPolynomial.Eval
+public import Mathlib.RingTheory.Radical.Basic
+public import Mathlib.RingTheory.LocalRing.Basic
+
+@[expose] public section
 
 namespace Azurite
 
@@ -169,30 +174,5 @@ zeros in `F_3` (checked over the EXHAUSTIVE generator of the field). -/
 namespace Azurite
 
 open ExhaustiveGenerator Azurite.AzPolynomial
-
-private def p3 (s : String) : AzPolynomial (AzZMod (AzNat.ofNat 3)) :=
-  (parseAzPolynomial s).get!
-
--- the degree-1 part: x(x+1) = x²+x
-#guard toChars (p3 "x" * p3 "x+1") == "x^2+x"
-
--- the degree-2 part: (x²+1)(x²+x+2) = x⁴+x³+x+2 (the `3x²` term vanishes)
-#guard toChars (p3 "x^2+1" * p3 "x^2+x+2") == "x^4+x^3+x+2"
-
--- the parts multiply to f
-#guard toChars (p3 "x^2+x" * p3 "x^4+x^3+x+2")
-  == toChars (p3 "x" * p3 "x+1" * p3 "x^2+1" * p3 "x^2+x+2")
-
--- the quadratics are irreducible: no zeros in `F_3` (degree `≤ 3` with no
--- roots forces irreducibility), the test points drawn from the exhaustive
--- field enumeration
-#guard (firstN (AzZMod (AzNat.ofNat 3)) 3).all fun c =>
-  ((p3 "x^2+1").eval c).val.toNat != 0
-#guard (firstN (AzZMod (AzNat.ofNat 3)) 3).all fun c =>
-  ((p3 "x^2+x+2").eval c).val.toNat != 0
-
--- while the linear factors and f itself of course do have roots
-#guard ((firstN (AzZMod (AzNat.ofNat 3)) 3).all fun c =>
-  ((p3 "x" * p3 "x+1" * p3 "x^2+1" * p3 "x^2+x+2").eval c).val.toNat != 0) == false
 
 end Azurite

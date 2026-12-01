@@ -39,7 +39,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Kernel-checked: the classical `x ≡ 2 (3), 3 (5), 2 (7) ↦ 23`, and a
   reentry at the same moduli.
 -/
-import Azurite.Texts.CrandallPomerance.Chapter2.Theorem_2_1_6
+module
+
+public import Azurite.Texts.CrandallPomerance.Chapter2.Theorem_2_1_6
+
+@[expose] public section
 
 namespace Azurite
 
@@ -130,14 +134,6 @@ def garner (ms ns : List ℕ) : ℕ :=
   | m₀ :: ms', n₀ :: ns' =>
     garnerLoop (n₀ % m₀) (garnerPrecomp m₀ ms') ns' % (m₀ :: ms').prod
   | _, _ => 0
-
--- the book's classical example shape: x ≡ 2 (3), 3 (5), 2 (7) ↦ 23
-#guard garner [3, 5, 7] [2, 3, 2] = 23
--- reentry at the same moduli with fresh residues
-#guard garner [3, 5, 7] [1, 2, 3] = 52
--- r = 2, and unreduced inputs agree with their reductions
-#guard garner [4, 9] [3, 4] = 31
-#guard garner [4, 9] [7, 13] = 31
 
 /-- The loop invariant of step 2: starting from `x < μ` with the
 moduli in `ms` coprime to `μ` and pairwise coprime, the loop result

@@ -7,12 +7,21 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.RoundScaled
-import Azurite.AzFloat.Rsqrt
-import Azurite.AzNat.Equiv.Div.DivMod
-import Azurite.AzNat.Equiv.Square.Dispatch
-import Azurite.AzNat.Equiv.SqrtRem
-import Mathlib.Analysis.Real.Sqrt
+module
+
+public import Azurite.AzFloat.Equiv.RoundScaled
+public import Azurite.AzFloat.Rsqrt
+public import Azurite.AzNat.Equiv.Div.DivMod
+public import Azurite.AzNat.Equiv.Square.Dispatch
+public import Azurite.AzNat.Equiv.SqrtRem
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Algebra.EuclideanDomain.Basic
+public import Mathlib.Algebra.EuclideanDomain.Field
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Correctness of the reciprocal square root

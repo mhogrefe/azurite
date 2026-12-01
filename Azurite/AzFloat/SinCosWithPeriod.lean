@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.CosWithPeriod
-import Azurite.AzFloat.SinWithPeriod
-import Azurite.AzFloat.Equiv.SinCosWithPeriodBracket
+module
+
+public import Azurite.AzFloat.CosWithPeriod
+public import Azurite.AzFloat.SinWithPeriod
+public import Azurite.AzFloat.Equiv.SinCosWithPeriodBracket
+
+@[expose] public section
 
 /-!
 ## The sine and the cosine with a period together: `sin (2π x / u)`, `cos (2π x / u)`

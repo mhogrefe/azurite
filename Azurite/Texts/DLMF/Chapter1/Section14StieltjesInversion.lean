@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14Stieltjes
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14Stieltjes
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+
+@[expose] public section
 
 /-!
 # DLMF §1.14(vi): inversion of the Stieltjes transform (1.14.49)

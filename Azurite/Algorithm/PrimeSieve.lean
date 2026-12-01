@@ -33,10 +33,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   as trial-division bases, Miller–Rabin bases, and Pratt certificate
   leaves without re-sieving.
 -/
-import Azurite.AzNat.TestBit
-import Azurite.AzNat.ClearBit
-import Azurite.AzNat.LowMask
-import Azurite.AzNat.Conversion
+module
+
+public import Azurite.AzNat.TestBit
+public import Azurite.AzNat.ClearBit
+public import Azurite.AzNat.LowMask
+public import Azurite.AzNat.Conversion
+
+@[expose] public section
 
 namespace Azurite
 

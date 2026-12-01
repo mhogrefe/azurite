@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.CosRat
-import Azurite.AzFloat.LnEncl
-import Azurite.AzFloat.PiConstants
-import Azurite.AzFloat.SinCosRatBracket
-import Azurite.AzFloat.TanBracket
+module
+
+public import Azurite.AzFloat.CosRat
+public import Azurite.AzFloat.LnEncl
+public import Azurite.AzFloat.PiConstants
+public import Azurite.AzFloat.SinCosRatBracket
+public import Azurite.AzFloat.TanBracket
+
+@[expose] public section
 
 /-!
 ## The bracket of the inverse Gudermannian `gd⁻¹ x`

@@ -47,7 +47,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   The two composite-verdict claims of step (e) are deferred by the
   paper to Remark (11.4), formalized with the next piece.
 -/
-import Azurite.Texts.CohenLenstra.Proposition_7_18
+module
+
+public import Azurite.Texts.CohenLenstra.Proposition_7_18
+
+@[expose] public section
 
 namespace Azurite
 

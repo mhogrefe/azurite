@@ -7,19 +7,23 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Div.Newton
-import Azurite.AzNat.Equiv.Div.Classic
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.Sub
-import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.ModPow2
-import Azurite.AzNat.Equiv.Pow2
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzNat.Equiv.Size
-import Azurite.AzNat.Equiv.Mul.SSCached
-import Azurite.AzNat.Equiv.Mul.ShortProduct
+module
+
+public import Azurite.AzNat.Div.Newton
+public import Azurite.AzNat.Equiv.Div.Classic
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.ModPow2
+public import Azurite.AzNat.Equiv.Pow2
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzNat.Equiv.Size
+public import Azurite.AzNat.Equiv.Mul.SSCached
+public import Azurite.AzNat.Equiv.Mul.ShortProduct
+
+@[expose] public section
 
 /-!
 # Correctness of Newton–Barrett division

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Corollary_8_35
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Lemma1_11
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Corollary_8_35
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Lemma1_11
+
+@[expose] public section
 
 /-!
 # BPR Corollary 8.38

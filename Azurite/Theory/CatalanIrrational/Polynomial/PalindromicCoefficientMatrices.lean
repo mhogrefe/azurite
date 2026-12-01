@@ -14,13 +14,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Lean.Elab.Tactic.Omega
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Algebra.Polynomial.Basic
-import Mathlib.Algebra.Polynomial.Coeff
-import Mathlib.Data.ZMod.Basic
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.Tactic.NormNum
+module
+
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Polynomial.Basic
+public import Mathlib.Algebra.Polynomial.Coeff
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 namespace OAI
 

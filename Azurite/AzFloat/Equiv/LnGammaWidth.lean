@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.EnclWidth
-import Azurite.Theory.Transcendental.StirlingTermBound
+module
+
+public import Azurite.AzFloat.Equiv.EnclWidth
+public import Azurite.Theory.Transcendental.StirlingTermBound
+
+@[expose] public section
 
 /-!
 # The width of the bracket of `ln Γ`

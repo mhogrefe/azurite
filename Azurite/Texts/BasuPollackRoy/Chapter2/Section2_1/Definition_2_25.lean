@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Basic.Sign.Basic
+module
+
+public import Mathlib.Basic.Sign.Basic
+
+@[expose] public section
 
 /-!
 # BPR Definition 2.25: Sign Conditions

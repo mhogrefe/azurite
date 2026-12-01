@@ -7,15 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Kronecker2
-import Azurite.AzNat.Equiv.Kronecker
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.Sub
-import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.AzInt.Equiv.Add
-import Azurite.AzInt.Equiv.Sub
-import Azurite.Theory.Kronecker
+module
+
+public import Azurite.AzNat.Kronecker2
+public import Azurite.AzNat.Equiv.Kronecker
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.AzInt.Equiv.Add
+public import Azurite.AzInt.Equiv.Sub
+public import Azurite.Theory.Kronecker
+
+@[expose] public section
 
 /-!
 # Kronecker substitution at two points: the values

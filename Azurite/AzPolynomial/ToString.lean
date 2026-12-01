@@ -14,9 +14,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   via `AzPolynomial.toAzMvPolynomial` and rendered using the `XyzVar 1`
   naming scheme (so the variable is printed as `x`).
 -/
-import Azurite.AzPolynomial.CoeffChars
-import Azurite.AzMvPolynomial.ToString
-import Azurite.AzMvPolynomial.OfAzPolynomial
+module
+
+public import Azurite.AzPolynomial.CoeffChars
+public import Azurite.AzMvPolynomial.ToString
+public import Azurite.AzMvPolynomial.OfAzPolynomial
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

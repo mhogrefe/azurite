@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Sci.Options
-import Azurite.AzNat.ToStringBase
-import Mathlib.Algebra.Field.Rat
+module
+
+public import Azurite.Sci.Options
+public import Azurite.AzNat.ToStringBase
+public import Mathlib.Algebra.Field.Rat
+
+@[expose] public section
 
 /-!
 # `SciNumber`: a rounded value in positional form, and its rendering

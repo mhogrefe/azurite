@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter6.Section2Aux
+module
+
+public import Azurite.Texts.DLMF.Chapter6.Section2Aux
+
+@[expose] public section
 
 /-!
 # DLMF §6.3: graphics
@@ -154,7 +158,8 @@ theorem dlmf_6_3_F1_Ei_zero_unique : ∃! x₀, 0 < x₀ ∧ Ei x₀ = 0 ∧ x�
     ((dlmf_6_3_F1_Ei_zero.eventually (eventually_lt_atBot 0)).and
       (Ioo_mem_nhdsGT one_pos)).exists.imp fun a h => ⟨h.2, h.1⟩
   have hcont : ContinuousOn Ei (Icc a 1) := by
-    refine (continuousOn_EiEin.mono fun x hx => ha0.trans_le hx.1).congr fun x hx => ?_
+    refine (continuousOn_EiEin.mono fun x (hx : x ∈ Icc a 1) => ha0.trans_le hx.1).congr
+      fun x hx => ?_
     exact Ei_eq_EiEin (ha0.trans_le hx.1)
   obtain ⟨x₀, hx₀, hval⟩ := intermediate_value_Ioo ha1.le hcont ⟨hneg, h1⟩
   refine ⟨x₀, ⟨ha0.trans hx₀.1, hval, hx₀.2⟩, fun y hy => ?_⟩

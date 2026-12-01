@@ -31,9 +31,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   at the hybrid stream, whose elements all have degree `< deg f` by
   `natDegree_hybridPolyCandidate_lt`.
 -/
-import Azurite.Texts.GathenGerhard.Chapter14.Lemma_14_7
-import Azurite.AzPolynomial.EqualDegreeSplitting
-import Azurite.AzPolynomial.Equiv.Gcd
+module
+
+public import Azurite.Texts.GathenGerhard.Chapter14.Lemma_14_7
+public import Azurite.AzPolynomial.EqualDegreeSplitting
+public import Azurite.AzPolynomial.Equiv.Gcd
+
+@[expose] public section
 
 namespace Azurite
 

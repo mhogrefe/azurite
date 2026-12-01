@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section11ExpintAsymp
-import Azurite.Texts.DLMF.Chapter2.Section4Watson
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section11ExpintAsymp
+public import Azurite.Texts.DLMF.Chapter2.Section4Watson
+
+@[expose] public section
 
 /-!
 # DLMF 2.11.5: the integral representation of `E_p(z)`

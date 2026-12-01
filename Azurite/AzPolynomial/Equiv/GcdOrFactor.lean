@@ -33,17 +33,21 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `gcdOrFactor_ne_inl_of_prime` (over a prime modulus the algorithm
   never fails).
 -/
-import Azurite.AzPolynomial.GcdOrFactor
-import Azurite.AzPolynomial.EqualDegreeSplitting
-import Azurite.AzPolynomial.Equiv.DivModByMonic
-import Azurite.AzPolynomial.Equiv.SMul
-import Azurite.AzPolynomial.Equiv.Sub
-import Azurite.AzPolynomial.Equiv.Mul
-import Azurite.AzPolynomial.Equiv.Monomial
-import Azurite.AzZMod.Equiv.RingEquiv
-import Azurite.AzZMod.Equiv.Inv
-import Azurite.AzInt.Equiv.ExtendedGcd
-import Azurite.Texts.CrandallPomerance.Chapter4.Algorithm_4_3_2
+module
+
+public import Azurite.AzPolynomial.GcdOrFactor
+public import Azurite.AzPolynomial.EqualDegreeSplitting
+public import Azurite.AzPolynomial.Equiv.DivModByMonic
+public import Azurite.AzPolynomial.Equiv.SMul
+public import Azurite.AzPolynomial.Equiv.Sub
+public import Azurite.AzPolynomial.Equiv.Mul
+public import Azurite.AzPolynomial.Equiv.Monomial
+public import Azurite.AzZMod.Equiv.RingEquiv
+public import Azurite.AzZMod.Equiv.Inv
+public import Azurite.AzInt.Equiv.ExtendedGcd
+public import Azurite.Texts.CrandallPomerance.Chapter4.Algorithm_4_3_2
+
+@[expose] public section
 
 namespace Azurite.AzPolynomial
 

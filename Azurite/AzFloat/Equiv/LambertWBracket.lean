@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.LambertWBracket
-import Azurite.Theory.Transcendental.LambertW
-import Azurite.AzFloat.Equiv.RatPowBracket
-import Azurite.AzFloat.Equiv.Interval
-import Azurite.AzFloat.Equiv.Ln
-import Azurite.AzFloat.Equiv.Sqrt
-import Azurite.AzFloat.Equiv.Pow
+module
+
+public import Azurite.AzFloat.LambertWBracket
+public import Azurite.Theory.Transcendental.LambertW
+public import Azurite.AzFloat.Equiv.RatPowBracket
+public import Azurite.AzFloat.Equiv.Interval
+public import Azurite.AzFloat.Equiv.Ln
+public import Azurite.AzFloat.Equiv.Sqrt
+public import Azurite.AzFloat.Equiv.Pow
+
+@[expose] public section
 
 /-!
 # Equivalence: the brackets of the real Lambert `W` function
@@ -249,6 +253,7 @@ theorem exp_one_encl {P : ℕ} (hP : 64 ≤ P) :
   rw [hceq hc₀0] at hc
   exact ⟨c₀, d, hc, hd, hc₀0, hc1, hd1, hcd⟩
 
+set_option maxHeartbeats 400000 in
 /-- `qBounds xAt P` encloses `1 + e x` for `x < 0`, within `(177|x| + 2)(expEps 1 P + 2^(−P))`
 on each side. -/
 theorem qBounds_spec {xAt : ℕ → AzFloat × AzFloat} {xv : ℝ} (hX : XEncl xAt xv) (hx0 : xv < 0)
@@ -937,7 +942,7 @@ theorem gridBisectStep_spec (branch0 : Bool) {xAt : ℕ → AzFloat × AzFloat} 
         linarith
       refine ⟨⟨hmW.le, hWB, fun _ => hWm1 rfl, fun h => (Bool.false_ne_true h.symm).elim⟩, ?_⟩
       unfold gridWidth
-      try simp only
+      simp only
       linarith [hwidth.1]
     | false =>
       -- decreasing branch: `g(m) < g(W)` gives `W < m`
@@ -951,7 +956,7 @@ theorem gridBisectStep_spec (branch0 : Bool) {xAt : ℕ → AzFloat × AzFloat} 
         linarith
       refine ⟨⟨hAW, hWm.le, fun h => (Bool.false_ne_true h).elim, fun _ => hWm1' rfl⟩, ?_⟩
       unfold gridWidth
-      try simp only
+      simp only
       linarith [hwidth.2]
   | false =>
     have hgt := sideOf_false hX hm (hs M e') hside
@@ -967,7 +972,7 @@ theorem gridBisectStep_spec (branch0 : Bool) {xAt : ℕ → AzFloat × AzFloat} 
         linarith
       refine ⟨⟨hAW, hWm.le, fun _ => hreg0 rfl, fun h => (Bool.false_ne_true h.symm).elim⟩, ?_⟩
       unfold gridWidth
-      try simp only
+      simp only
       linarith [hwidth.2]
     | false =>
       simp only [beq_iff_eq, ↓reduceIte]
@@ -980,7 +985,7 @@ theorem gridBisectStep_spec (branch0 : Bool) {xAt : ℕ → AzFloat × AzFloat} 
         linarith
       refine ⟨⟨hmW.le, hWB, fun h => (Bool.false_ne_true h).elim, fun _ => hreg1 rfl⟩, ?_⟩
       unfold gridWidth
-      try simp only
+      simp only
       linarith [hwidth.1]
 
 /-- `k` bisection steps keep the invariant and shrink the width by `(3/4)^k`. -/

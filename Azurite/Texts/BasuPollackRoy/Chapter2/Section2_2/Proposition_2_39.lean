@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Factorization
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_34
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Factorization
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_34
+
+@[expose] public section
 
 /-!
 # BPR Proposition 2.39: monic with non-positive real part roots ⇒ `Var(P) = 0`

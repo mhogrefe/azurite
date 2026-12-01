@@ -16,22 +16,26 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   ring `D`. Requires `[Azurite.ExactDiv D]` (bundled with lawfulness) to
   perform the exact divisions of BPR equation (8.9).
 -/
-import Azurite.AzMatrix.BareissDet
-import Azurite.AzMatrix.RowEchelon
-import Azurite.Algorithm.ExactDiv
-import Azurite.AzInt.ExactDiv
-import Azurite.AzInt.Instances
-import Azurite.AzInt.Conversion
-import Azurite.AzInt.ParsableElement
-import Azurite.AzPolynomial.ExactDiv
-import Azurite.AzPolynomial.Equiv.ExactDiv
-import Azurite.AzPolynomial.Equiv.Algebra
-import Azurite.AzPolynomial.ParsableElement
-import Azurite.AzMvPolynomial.ExactDivCommRing
-import Azurite.AzMvPolynomial.Equiv.ExactDivCR
-import Azurite.AzMvPolynomial.Equiv.Algebra
-import Azurite.AzMvPolynomial.ParsableElement
-import Azurite.AzMvPolynomial.ParsableCoeff.AzInt
+module
+
+public import Azurite.AzMatrix.BareissDet
+public import Azurite.AzMatrix.RowEchelon
+public import Azurite.Algorithm.ExactDiv
+public import Azurite.AzInt.ExactDiv
+public import Azurite.AzInt.Instances
+public import Azurite.AzInt.Conversion
+public import Azurite.AzInt.ParsableElement
+public import Azurite.AzPolynomial.ExactDiv
+public import Azurite.AzPolynomial.Equiv.ExactDiv
+public import Azurite.AzPolynomial.Equiv.Algebra
+public import Azurite.AzPolynomial.ParsableElement
+public import Azurite.AzMvPolynomial.ExactDivCommRing
+public import Azurite.AzMvPolynomial.Equiv.ExactDivCR
+public import Azurite.AzMvPolynomial.Equiv.Algebra
+public import Azurite.AzMvPolynomial.ParsableElement
+public import Azurite.AzMvPolynomial.ParsableCoeff.AzInt
+
+@[expose] public section
 
 namespace Azurite
 

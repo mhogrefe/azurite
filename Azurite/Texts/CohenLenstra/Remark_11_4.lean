@@ -36,7 +36,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `p²s`), and for probable primes the search in (d) may be
   restricted to `q ∤ s`.  Prose.
 -/
-import Azurite.Texts.CohenLenstra.Characters
+module
+
+public import Azurite.Texts.CohenLenstra.Characters
+
+@[expose] public section
 
 namespace Azurite
 

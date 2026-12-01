@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Data.Nat.Cast.Field
+module
+
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Data.Nat.Cast.Field
+
+@[expose] public section
 
 /-!
 # Brent–Zimmermann §4.9.1 (applied): `ln 2` by a Machin-like `atanh` formula

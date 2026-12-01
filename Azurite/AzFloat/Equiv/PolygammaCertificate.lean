@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.PolygammaWidth
-import Azurite.AzFloat.Equiv.RoundToInteger
-import Azurite.AzFloat.Equiv.BetaCertificate
-import Azurite.Theory.Transcendental.PolygammaValues
+module
+
+public import Azurite.AzFloat.Equiv.PolygammaWidth
+public import Azurite.AzFloat.Equiv.RoundToInteger
+public import Azurite.AzFloat.Equiv.BetaCertificate
+public import Azurite.Theory.Transcendental.PolygammaValues
+
+@[expose] public section
 
 /-!
 # The Ziv certificate of the polygamma functions at arguments with irrational values

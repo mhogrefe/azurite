@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.PolygammaBracket
-import Azurite.AzFloat.Equiv.DigammaBracket
-import Azurite.AzFloat.Equiv.Beta
-import Azurite.AzNat.Equiv.Combinatorics.RisingFallingFactorial
-import Azurite.AzNat.Equiv.Combinatorics.Factorial
-import Azurite.Theory.Transcendental.PolygammaStirling
+module
+
+public import Azurite.AzFloat.PolygammaBracket
+public import Azurite.AzFloat.Equiv.DigammaBracket
+public import Azurite.AzFloat.Equiv.Beta
+public import Azurite.AzNat.Equiv.Combinatorics.RisingFallingFactorial
+public import Azurite.AzNat.Equiv.Combinatorics.Factorial
+public import Azurite.Theory.Transcendental.PolygammaStirling
+
+@[expose] public section
 
 /-!
 # Equivalence: the bracket of the polygamma functions

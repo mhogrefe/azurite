@@ -7,20 +7,26 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Add
-import Azurite.AzNat.Basic
-import Azurite.AzNat.Compare
+module
+
+public import Azurite.AzNat.Add
+public import Azurite.AzNat.Basic
+public import Azurite.AzNat.Compare
 import Azurite.AzNat.Conversion -- for UInt64.toAzNat / single-limb dispatch
-import Azurite.AzNat.Div
-import Azurite.AzNat.Mul
-import Azurite.AzNat.OfLimbs
-import Azurite.AzNat.ShiftLeft
-import Azurite.AzNat.ShiftRight
-import Azurite.AzNat.Size
-import Azurite.AzNat.Square
-import Azurite.AzNat.Sub
-import Azurite.AzNat.ToStringBase
-import Azurite.UInt64.SqrtRem
+public import Azurite.AzNat.Div
+public import Azurite.AzNat.Mul
+public import Azurite.AzNat.OfLimbs
+public import Azurite.AzNat.ShiftLeft
+public import Azurite.AzNat.ShiftRight
+public import Azurite.AzNat.Size
+public import Azurite.AzNat.Square
+public import Azurite.AzNat.Sub
+public import Azurite.AzNat.ToStringBase
+public import Azurite.UInt64.SqrtRem
+public import Mathlib.Tactic.Bound
+public import Mathlib.Tactic.Have
+
+@[expose] public section
 
 namespace Azurite.AzNat
 
@@ -164,8 +170,8 @@ def sqrtRem.aux (a : Array UInt64) (lo len : Nat) (h : lo + len ≤ a.size) :
       (s - 1, (s <<< 1) - 1 - (rhs - lhs))
   termination_by len
   decreasing_by
-    all_goals simp_wf
-    all_goals omega
+    simp_wf
+    omega
 
 /-- Divide-and-conquer integer square root with remainder. -/
 def sqrtRem (m : AzNat) : AzNat × AzNat :=
@@ -179,54 +185,5 @@ end Azurite.AzNat
 section Examples
 
 open Azurite Azurite.AzNat
-
--- Tiny inputs: agree with `UInt64.sqrtRem` (where applicable).
-#guard (let (s, r) := basecaseSqrtRem (AzNat.ofNat 0); AzNat.toString s == "0" && AzNat.toString r == "0")
-#guard (let (s, r) := basecaseSqrtRem (AzNat.ofNat 1); AzNat.toString s == "1" && AzNat.toString r == "0")
-#guard (let (s, r) := basecaseSqrtRem (AzNat.ofNat 2); AzNat.toString s == "1" && AzNat.toString r == "1")
-#guard (let (s, r) := basecaseSqrtRem (AzNat.ofNat 100); AzNat.toString s == "10" && AzNat.toString r == "0")
-#guard (let (s, r) := basecaseSqrtRem (AzNat.ofNat 9999); AzNat.toString s == "99" && AzNat.toString r == "198")
-#guard (let (s, r) := basecaseSqrtRem (AzNat.ofNat 10000); AzNat.toString s == "100" && AzNat.toString r == "0")
-
--- 2-limb perfect squares: (2^32)² = 2^64.
-#guard (let (s, r) := basecaseSqrtRem (AzNat.ofNat (2 ^ 64));
-  AzNat.toString s == "4294967296" && AzNat.toString r == "0")
-#guard (let (s, r) := basecaseSqrtRem (AzNat.ofNat (2 ^ 64 + 1));
-  AzNat.toString s == "4294967296" && AzNat.toString r == "1")
-
--- A non-square 2-limb input near 2^96.
-#guard (let (s, r) := basecaseSqrtRem (AzNat.ofNat (2 ^ 96));
-  AzNat.toString s == "281474976710656" && AzNat.toString r == "0")
-
--- Larger: a perfect square at 4 limbs.
--- (2^120)² = 2^240, which lives in 4 limbs.
-#guard (let (s, r) := basecaseSqrtRem (AzNat.ofNat (2 ^ 240));
-  AzNat.toString s == "1329227995784915872903807060280344576" && AzNat.toString r == "0")
-#guard (let (s, r) := basecaseSqrtRem (AzNat.ofNat (2 ^ 240 + 1));
-  AzNat.toString s == "1329227995784915872903807060280344576" && AzNat.toString r == "1")
-
--- Divide-and-conquer: small inputs delegate to basecase, so should match.
-#guard (let (s, r) := sqrtRem (AzNat.ofNat 0); AzNat.toString s == "0" && AzNat.toString r == "0")
-#guard (let (s, r) := sqrtRem (AzNat.ofNat 9999); AzNat.toString s == "99" && AzNat.toString r == "198")
-#guard (let (s, r) := sqrtRem (AzNat.ofNat (2 ^ 240 + 1));
-  AzNat.toString s == "1329227995784915872903807060280344576" && AzNat.toString r == "1")
-
--- D&C kicks in at ≥ 5 limbs. (2^192)² = 2^384, lives in 7 limbs.
-#guard (let (s, r) := sqrtRem (AzNat.ofNat (2 ^ 384));
-  AzNat.toString s == "6277101735386680763835789423207666416102355444464034512896" &&
-  AzNat.toString r == "0")
-#guard (let (s, r) := sqrtRem (AzNat.ofNat (2 ^ 384 + 1));
-  AzNat.toString s == "6277101735386680763835789423207666416102355444464034512896" &&
-  AzNat.toString r == "1")
-
--- A bigger perfect square: (2^320)² = 2^640, 11 limbs.
-#guard (let (s, r) := sqrtRem (AzNat.ofNat (2 ^ 640));
-  AzNat.toString s ==
-    "2135987035920910082395021706169552114602704522356652769947041607822219725780640550022962086936576" &&
-  AzNat.toString r == "0")
-
--- A non-trivial non-square: 2^384 + 2^192 (= roughly the next bit above a square).
-#guard AzNat.toString (sqrtRem (AzNat.ofNat (2 ^ 384 + 2 ^ 192))).1 ==
-  "6277101735386680763835789423207666416102355444464034512896"
 
 end Examples

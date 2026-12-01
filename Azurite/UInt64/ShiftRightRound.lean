@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.UInt64.IsMultipleOfPow2
-import Azurite.UInt64.TestBit
-import Azurite.Rounding.Basic
+module
+
+public import Azurite.UInt64.IsMultipleOfPow2
+public import Azurite.UInt64.TestBit
+public import Azurite.Rounding.Basic
+
+@[expose] public section
 
 namespace UInt64
 

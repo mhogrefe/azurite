@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Tactic.LinearCombination
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.SignedPseudoRemainder
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Tru
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Truncate
+module
+
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.Tactic.LinearCombination
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.SignedPseudoRemainder
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Tru
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Truncate
+
+@[expose] public section
 
 /-! # BPR Section 1.3 — Tree of possible signed pseudo-remainder sequences `TRems(P, Q)`
 

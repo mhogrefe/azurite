@@ -7,8 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Theorem_4_43
-import Mathlib.Algebra.Polynomial.Roots
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Theorem_4_43
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+@[expose] public section
 
 /-!
 # BPR Corollary 4.45: rank and signature from the eigenvalues

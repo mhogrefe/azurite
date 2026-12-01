@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section5Cubature
-import Azurite.Texts.DLMF.Chapter1.Section18ODE
-import Mathlib.Topology.Algebra.Polynomial
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section5Cubature
+public import Azurite.Texts.DLMF.Chapter1.Section18ODE
+public import Mathlib.Topology.Algebra.Polynomial
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+
+@[expose] public section
 
 /-!
 # DLMF §3.7(v): the Runge–Kutta method
@@ -859,7 +863,7 @@ theorem nystrom_isBigO {f : ℝ × ℝ × ℝ → ℝ} (hf : ContDiff ℝ 4 f) {
   have hFe : ∀ h, f (p + (1 * h, w (z + h) - w0, w1 (z + h) - d0)) = F h := fun h => by
     simp only [p, F, Prod.mk_add_mk, one_mul]
     congr 2
-    (try congr 1) <;> ring
+    (congr 1) <;> ring
   have hG : ∀ {m : ℕ} {cv : ℕ → ℝ}, IsJet m (fun h => w1 (z + h) - d0) cv →
       IsJet (m + 1) (fun h => w (z + h) - w0) (jinteg (jconst d0 + cv)) := fun hV =>
     (IsJet.integral hGc ((IsJet.const d0).add hV)).congr_fun fun h => (hWG h).symm
@@ -891,25 +895,25 @@ theorem nystrom_isBigO {f : ℝ × ℝ × ℝ → ℝ} (hf : ContDiff ℝ 4 f) {
     (g' := nysK2 f z w0 d0) fun h => by
       simp only [nysK2, p, Prod.mk_add_mk]
       congr 2
-      (try congr 1) <;> ring_nf
+      (congr 1) <;> ring_nf
   have J3 := ((IsJet.comp_taylor3 hf p (1 / 2) (by norm_num) le_rfl (hYjet (d0 / 2) (1 / 8) J2)
     ((J2.mono (by norm_num : 4 ≤ 5)).const_mul (1 / 2)) (c0 _ _ _) (c0' _ _)).mul_id).congr_fun
     (g' := nysK3 f z w0 d0) fun h => by
       simp only [nysK3, p, Prod.mk_add_mk]
       congr 2
-      (try congr 1) <;> ring_nf
+      (congr 1) <;> ring_nf
   have J3' := ((IsJet.comp_taylor3 hf p (1 / 2) (by norm_num) le_rfl (hYjet (d0 / 2) (1 / 8) J1)
     ((J2.mono (by norm_num : 4 ≤ 5)).const_mul (1 / 2)) (c0 _ _ _) (c0' _ _)).mul_id).congr_fun
     (g' := nysK3' f z w0 d0) fun h => by
       simp only [nysK3', p, Prod.mk_add_mk]
       congr 2
-      (try congr 1) <;> ring_nf
+      (congr 1) <;> ring_nf
   have J4' := ((IsJet.comp_taylor3 hf p 1 (by norm_num) le_rfl (hYjet d0 (1 / 2) J3')
     ((J3'.mono (by norm_num : 4 ≤ 5)).const_mul 1) (c0 _ _ _) (c0' _ _)).mul_id).congr_fun
     (g' := fun h => nysK4 f z w0 d0 h (nysK3' f z w0 d0 h)) fun h => by
       simp only [nysK4, p, Prod.mk_add_mk]
       congr 2
-      (try congr 1) <;> ring_nf
+      (congr 1) <;> ring_nf
   have upd : ∀ {K : ℝ → ℝ} {c : ℕ → ℝ}, IsJet 5 K c →
       IsJet 5 (fun h => h * (d0 + (1 / 6) * (nysK1 f z w0 d0 h + nysK2 f z w0 d0 h + K h)))
         (jshift (jconst d0 + (1 / 6 : ℝ) • (jshift (jconst (f p)) + jshift (compC3 κ (1 / 2)

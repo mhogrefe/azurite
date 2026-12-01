@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section29
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section29
+
+@[expose] public section
 
 /-!
 # DLMF §4.37 Inverse Hyperbolic Functions
@@ -95,13 +99,13 @@ def arctanhGen (z : ℂ) : Set ℂ :=
     w = ∫ s in (0 : ℝ)..1, γ' s / (1 - γ s ^ 2)}
 
 /-- **DLMF 4.37.4**: `Arccsch z = Arcsinh(1/z)`. -/
-def arccschGen (z : ℂ) : Set ℂ := arcsinhGen (1 / z)
+noncomputable def arccschGen (z : ℂ) : Set ℂ := arcsinhGen (1 / z)
 
 /-- **DLMF 4.37.5**: `Arcsech z = Arccosh(1/z)`. -/
-def arcsechGen (z : ℂ) : Set ℂ := arccoshGen (1 / z)
+noncomputable def arcsechGen (z : ℂ) : Set ℂ := arccoshGen (1 / z)
 
 /-- **DLMF 4.37.6**: `Arccoth z = Arctanh(1/z)`. -/
-def arccothGen (z : ℂ) : Set ℂ := arctanhGen (1 / z)
+noncomputable def arccothGen (z : ℂ) : Set ℂ := arctanhGen (1 / z)
 
 theorem I_mul_eq_one_iff {a : ℂ} : I * a = 1 ↔ a = -I := by
   constructor

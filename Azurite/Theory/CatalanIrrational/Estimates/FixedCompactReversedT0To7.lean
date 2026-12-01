@@ -14,9 +14,24 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.NormNum
-import Azurite.Theory.CatalanIrrational.Estimates.FixedTypedChebyshevT39To41
+module
+
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.NormNum
+public import Azurite.Theory.CatalanIrrational.Estimates.FixedTypedChebyshevT39To41
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+import all Init.Data.Repr
+import all Init.Data.Int.Repr
+import all Init.Data.String.Basic
+import all Init.Data.String.Defs
+import all Init.Data.String.Slice
+import all Init.Data.String.TakeDrop
+import all Init.Data.String.Pattern.Basic
+import all Init.Data.String.Pattern.String
+
+@[expose] public section
 
 namespace OAI
 
@@ -38,11 +53,11 @@ theorem fixed_chebyshevU_typed_29 :
       cases k with
       | zero =>
           simp only [fixedChebyshevUData_28, fixedChebyshevUData_27, fixedChebyshevUData_29, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial_apply]
           decide
       | succ k =>
           simp only [fixedChebyshevUData_28, fixedChebyshevUData_27, fixedChebyshevUData_29, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial_apply]
           by_cases hk : k < 29
           · obtain ⟨i, rfl⟩ : ∃ i : Fin 29, (i : ℕ) = k := ⟨⟨k, hk⟩, rfl⟩
             clear hk
@@ -64,11 +79,11 @@ theorem fixed_chebyshevU_typed_30 :
       cases k with
       | zero =>
           simp only [fixedChebyshevUData_29, fixedChebyshevUData_28, fixedChebyshevUData_30, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial_apply]
           decide
       | succ k =>
           simp only [fixedChebyshevUData_29, fixedChebyshevUData_28, fixedChebyshevUData_30, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial_apply]
           by_cases hk : k < 30
           · obtain ⟨i, rfl⟩ : ∃ i : Fin 30, (i : ℕ) = k := ⟨⟨k, hk⟩, rfl⟩
             clear hk
@@ -90,11 +105,11 @@ theorem fixed_chebyshevU_typed_31 :
       cases k with
       | zero =>
           simp only [fixedChebyshevUData_30, fixedChebyshevUData_29, fixedChebyshevUData_31, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial_apply]
           decide
       | succ k =>
           simp only [fixedChebyshevUData_30, fixedChebyshevUData_29, fixedChebyshevUData_31, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial_apply]
           by_cases hk : k < 31
           · obtain ⟨i, rfl⟩ : ∃ i : Fin 31, (i : ℕ) = k := ⟨⟨k, hk⟩, rfl⟩
             clear hk
@@ -116,11 +131,11 @@ theorem fixed_chebyshevU_typed_32 :
       cases k with
       | zero =>
           simp only [fixedChebyshevUData_31, fixedChebyshevUData_30, fixedChebyshevUData_32, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial_apply]
           decide
       | succ k =>
           simp only [fixedChebyshevUData_31, fixedChebyshevUData_30, fixedChebyshevUData_32, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial_apply]
           by_cases hk : k < 32
           · obtain ⟨i, rfl⟩ : ∃ i : Fin 32, (i : ℕ) = k := ⟨⟨k, hk⟩, rfl⟩
             clear hk
@@ -152,11 +167,11 @@ theorem fixed_chebyshevU_typed_33 :
       cases k with
       | zero =>
           simp only [fixedChebyshevUData_32, fixedChebyshevUData_31, fixedChebyshevUData_33, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial_apply]
           decide
       | succ k =>
           simp only [fixedChebyshevUData_32, fixedChebyshevUData_31, fixedChebyshevUData_33, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial_apply]
           by_cases hk : k < 33
           · obtain ⟨i, rfl⟩ : ∃ i : Fin 33, (i : ℕ) = k := ⟨⟨k, hk⟩, rfl⟩
             clear hk
@@ -178,11 +193,11 @@ theorem fixed_chebyshevU_typed_34 :
       cases k with
       | zero =>
           simp only [fixedChebyshevUData_33, fixedChebyshevUData_32, fixedChebyshevUData_34, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial_apply]
           decide
       | succ k =>
           simp only [fixedChebyshevUData_33, fixedChebyshevUData_32, fixedChebyshevUData_34, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial_apply]
           by_cases hk : k < 34
           · obtain ⟨i, rfl⟩ : ∃ i : Fin 34, (i : ℕ) = k := ⟨⟨k, hk⟩, rfl⟩
             clear hk
@@ -204,11 +219,11 @@ theorem fixed_chebyshevU_typed_35 :
       cases k with
       | zero =>
           simp only [fixedChebyshevUData_34, fixedChebyshevUData_33, fixedChebyshevUData_35, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial_apply]
           decide
       | succ k =>
           simp only [fixedChebyshevUData_34, fixedChebyshevUData_33, fixedChebyshevUData_35, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial_apply]
           by_cases hk : k < 35
           · obtain ⟨i, rfl⟩ : ∃ i : Fin 35, (i : ℕ) = k := ⟨⟨k, hk⟩, rfl⟩
             clear hk
@@ -240,11 +255,11 @@ theorem fixed_chebyshevU_typed_36 :
       cases k with
       | zero =>
           simp only [fixedChebyshevUData_35, fixedChebyshevUData_34, fixedChebyshevUData_36, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial_apply]
           decide
       | succ k =>
           simp only [fixedChebyshevUData_35, fixedChebyshevUData_34, fixedChebyshevUData_36, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial_apply]
           by_cases hk : k < 36
           · obtain ⟨i, rfl⟩ : ∃ i : Fin 36, (i : ℕ) = k := ⟨⟨k, hk⟩, rfl⟩
             clear hk
@@ -266,11 +281,11 @@ theorem fixed_chebyshevU_typed_37 :
       cases k with
       | zero =>
           simp only [fixedChebyshevUData_36, fixedChebyshevUData_35, fixedChebyshevUData_37, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial_apply]
           decide
       | succ k =>
           simp only [fixedChebyshevUData_36, fixedChebyshevUData_35, fixedChebyshevUData_37, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial_apply]
           by_cases hk : k < 37
           · obtain ⟨i, rfl⟩ : ∃ i : Fin 37, (i : ℕ) = k := ⟨⟨k, hk⟩, rfl⟩
             clear hk
@@ -292,11 +307,11 @@ theorem fixed_chebyshevU_typed_38 :
       cases k with
       | zero =>
           simp only [fixedChebyshevUData_37, fixedChebyshevUData_36, fixedChebyshevUData_38, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial_apply]
           decide
       | succ k =>
           simp only [fixedChebyshevUData_37, fixedChebyshevUData_36, fixedChebyshevUData_38, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial_apply]
           by_cases hk : k < 38
           · obtain ⟨i, rfl⟩ : ∃ i : Fin 38, (i : ℕ) = k := ⟨⟨k, hk⟩, rfl⟩
             clear hk
@@ -328,11 +343,11 @@ theorem fixed_chebyshevU_typed_39 :
       cases k with
       | zero =>
           simp only [fixedChebyshevUData_38, fixedChebyshevUData_37, fixedChebyshevUData_39, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial_apply]
           decide
       | succ k =>
           simp only [fixedChebyshevUData_38, fixedChebyshevUData_37, fixedChebyshevUData_39, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial_apply]
           by_cases hk : k < 39
           · obtain ⟨i, rfl⟩ : ∃ i : Fin 39, (i : ℕ) = k := ⟨⟨k, hk⟩, rfl⟩
             clear hk
@@ -354,11 +369,11 @@ theorem fixed_chebyshevU_typed_40 :
       cases k with
       | zero =>
           simp only [fixedChebyshevUData_39, fixedChebyshevUData_38, fixedChebyshevUData_40, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial_apply]
           decide
       | succ k =>
           simp only [fixedChebyshevUData_39, fixedChebyshevUData_38, fixedChebyshevUData_40, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial_apply]
           by_cases hk : k < 40
           · obtain ⟨i, rfl⟩ : ∃ i : Fin 40, (i : ℕ) = k := ⟨⟨k, hk⟩, rfl⟩
             clear hk
@@ -380,11 +395,11 @@ theorem fixed_chebyshevU_typed_41 :
       cases k with
       | zero =>
           simp only [fixedChebyshevUData_40, fixedChebyshevUData_39, fixedChebyshevUData_41, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial_apply]
           decide
       | succ k =>
           simp only [fixedChebyshevUData_40, fixedChebyshevUData_39, fixedChebyshevUData_41, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial_apply]
           by_cases hk : k < 41
           · obtain ⟨i, rfl⟩ : ∃ i : Fin 41, (i : ℕ) = k := ⟨⟨k, hk⟩, rfl⟩
             clear hk
@@ -416,11 +431,11 @@ theorem fixed_chebyshevT_typed_42 :
       cases k with
       | zero =>
           simp only [fixedChebyshevTData_41, fixedChebyshevTData_40, fixedChebyshevTData_42, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial_apply]
           decide
       | succ k =>
           simp only [fixedChebyshevTData_41, fixedChebyshevTData_40, fixedChebyshevTData_42, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial_apply]
           by_cases hk : k < 42
           · obtain ⟨i, rfl⟩ : ∃ i : Fin 42, (i : ℕ) = k := ⟨⟨k, hk⟩, rfl⟩
             clear hk
@@ -442,11 +457,11 @@ theorem fixed_chebyshevT_typed_43 :
       cases k with
       | zero =>
           simp only [fixedChebyshevTData_42, fixedChebyshevTData_41, fixedChebyshevTData_43, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial_apply]
           decide
       | succ k =>
           simp only [fixedChebyshevTData_42, fixedChebyshevTData_41, fixedChebyshevTData_43, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial_apply]
           by_cases hk : k < 43
           · obtain ⟨i, rfl⟩ : ∃ i : Fin 43, (i : ℕ) = k := ⟨⟨k, hk⟩, rfl⟩
             clear hk
@@ -468,11 +483,11 @@ theorem fixed_chebyshevT_typed_44 :
       cases k with
       | zero =>
           simp only [fixedChebyshevTData_43, fixedChebyshevTData_42, fixedChebyshevTData_44, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial_apply]
           decide
       | succ k =>
           simp only [fixedChebyshevTData_43, fixedChebyshevTData_42, fixedChebyshevTData_44, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial_apply]
           by_cases hk : k < 44
           · obtain ⟨i, rfl⟩ : ∃ i : Fin 44, (i : ℕ) = k := ⟨⟨k, hk⟩, rfl⟩
             clear hk
@@ -504,11 +519,11 @@ theorem fixed_chebyshevU_typed_42 :
       cases k with
       | zero =>
           simp only [fixedChebyshevUData_41, fixedChebyshevUData_40, fixedChebyshevUData_42, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial_apply]
           decide
       | succ k =>
           simp only [fixedChebyshevUData_41, fixedChebyshevUData_40, fixedChebyshevUData_42, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial_apply]
           by_cases hk : k < 42
           · obtain ⟨i, rfl⟩ : ∃ i : Fin 42, (i : ℕ) = k := ⟨⟨k, hk⟩, rfl⟩
             clear hk
@@ -530,11 +545,11 @@ theorem fixed_chebyshevU_typed_43 :
       cases k with
       | zero =>
           simp only [fixedChebyshevUData_42, fixedChebyshevUData_41, fixedChebyshevUData_43, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul_zero, coeff_add, coeff_monomial_apply]
           decide
       | succ k =>
           simp only [fixedChebyshevUData_42, fixedChebyshevUData_41, fixedChebyshevUData_43, coeff_sub,
-            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial]
+            coeff_ofNat_mul, coeff_X_mul, coeff_add, coeff_monomial_apply]
           by_cases hk : k < 43
           · obtain ⟨i, rfl⟩ : ∃ i : Fin 43, (i : ℕ) = k := ⟨⟨k, hk⟩, rfl⟩
             clear hk
@@ -566,7 +581,7 @@ theorem fixed_reversedT_typed_data_0 : reversedRow 63 fixedChebyshevTData_0 = fi
 
 theorem fixed_reversedT_typed_coeff_0 (n : ℕ) :
     fixedReversedTData_0.coeff n = fixedReversedTCoeff_0 n := by
-  simp only [fixedReversedTData_0, fixedReversedTCoeff_0, coeff_monomial]
+  simp only [fixedReversedTData_0, fixedReversedTCoeff_0, coeff_monomial_apply]
 
 theorem fixed_reversedT_typed_tail_0 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedTCoeff_0 n = 0 := by
@@ -584,7 +599,7 @@ theorem fixed_reversedT_typed_data_1 : reversedRow 63 fixedChebyshevTData_1 = fi
 
 theorem fixed_reversedT_typed_coeff_1 (n : ℕ) :
     fixedReversedTData_1.coeff n = fixedReversedTCoeff_1 n := by
-  simp only [fixedReversedTData_1, fixedReversedTCoeff_1, coeff_monomial]
+  simp only [fixedReversedTData_1, fixedReversedTCoeff_1, coeff_monomial_apply]
 
 theorem fixed_reversedT_typed_tail_1 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedTCoeff_1 n = 0 := by
@@ -605,7 +620,7 @@ theorem fixed_reversedT_typed_data_2 : reversedRow 63 fixedChebyshevTData_2 = fi
 
 theorem fixed_reversedT_typed_coeff_2 (n : ℕ) :
     fixedReversedTData_2.coeff n = fixedReversedTCoeff_2 n := by
-  simp only [fixedReversedTData_2, fixedReversedTCoeff_2, coeff_add, coeff_monomial]
+  simp only [fixedReversedTData_2, fixedReversedTCoeff_2, coeff_add, coeff_monomial_apply]
 
 theorem fixed_reversedT_typed_tail_2 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedTCoeff_2 n = 0 := by
@@ -626,7 +641,7 @@ theorem fixed_reversedT_typed_data_3 : reversedRow 63 fixedChebyshevTData_3 = fi
 
 theorem fixed_reversedT_typed_coeff_3 (n : ℕ) :
     fixedReversedTData_3.coeff n = fixedReversedTCoeff_3 n := by
-  simp only [fixedReversedTData_3, fixedReversedTCoeff_3, coeff_add, coeff_monomial]
+  simp only [fixedReversedTData_3, fixedReversedTCoeff_3, coeff_add, coeff_monomial_apply]
 
 theorem fixed_reversedT_typed_tail_3 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedTCoeff_3 n = 0 := by
@@ -650,7 +665,7 @@ theorem fixed_reversedT_typed_data_4 : reversedRow 63 fixedChebyshevTData_4 = fi
 
 theorem fixed_reversedT_typed_coeff_4 (n : ℕ) :
     fixedReversedTData_4.coeff n = fixedReversedTCoeff_4 n := by
-  simp only [fixedReversedTData_4, fixedReversedTCoeff_4, coeff_add, coeff_monomial]
+  simp only [fixedReversedTData_4, fixedReversedTCoeff_4, coeff_add, coeff_monomial_apply]
 
 theorem fixed_reversedT_typed_tail_4 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedTCoeff_4 n = 0 := by
@@ -674,7 +689,7 @@ theorem fixed_reversedT_typed_data_5 : reversedRow 63 fixedChebyshevTData_5 = fi
 
 theorem fixed_reversedT_typed_coeff_5 (n : ℕ) :
     fixedReversedTData_5.coeff n = fixedReversedTCoeff_5 n := by
-  simp only [fixedReversedTData_5, fixedReversedTCoeff_5, coeff_add, coeff_monomial]
+  simp only [fixedReversedTData_5, fixedReversedTCoeff_5, coeff_add, coeff_monomial_apply]
 
 theorem fixed_reversedT_typed_tail_5 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedTCoeff_5 n = 0 := by
@@ -701,7 +716,7 @@ theorem fixed_reversedT_typed_data_6 : reversedRow 63 fixedChebyshevTData_6 = fi
 
 theorem fixed_reversedT_typed_coeff_6 (n : ℕ) :
     fixedReversedTData_6.coeff n = fixedReversedTCoeff_6 n := by
-  simp only [fixedReversedTData_6, fixedReversedTCoeff_6, coeff_add, coeff_monomial]
+  simp only [fixedReversedTData_6, fixedReversedTCoeff_6, coeff_add, coeff_monomial_apply]
 
 theorem fixed_reversedT_typed_tail_6 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedTCoeff_6 n = 0 := by
@@ -728,7 +743,7 @@ theorem fixed_reversedT_typed_data_7 : reversedRow 63 fixedChebyshevTData_7 = fi
 
 theorem fixed_reversedT_typed_coeff_7 (n : ℕ) :
     fixedReversedTData_7.coeff n = fixedReversedTCoeff_7 n := by
-  simp only [fixedReversedTData_7, fixedReversedTCoeff_7, coeff_add, coeff_monomial]
+  simp only [fixedReversedTData_7, fixedReversedTCoeff_7, coeff_add, coeff_monomial_apply]
 
 theorem fixed_reversedT_typed_tail_7 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedTCoeff_7 n = 0 := by

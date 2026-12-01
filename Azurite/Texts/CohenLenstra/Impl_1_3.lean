@@ -79,7 +79,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   (i3) `h ≢ 0 (mod p)` with `p` odd sets `λ_p` true — the
       Theorem (7.19) primitive-root route.
 -/
-import Azurite.Texts.CohenLenstra.Impl_1_1
+module
+
+public import Azurite.Texts.CohenLenstra.Impl_1_1
+
+@[expose] public section
 
 namespace Azurite
 

@@ -8,12 +8,20 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section1
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section1
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Tactic.Have
+public import Mathlib.Tactic.Set
+public import Mathlib.Tactic.WLOG
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+
+@[expose] public section
 
 /-!
 # DLMF §2.7(iii): the Volterra equation behind the Liouville–Green theorem
@@ -165,7 +173,7 @@ theorem tendsto_setIntegral_ioLowerEnd (hI : IsOpen I) (hIc : I.OrdConnected) (h
     _ ≤ ∫ v in I ∩ Iic (y N), |q v| :=
         setIntegral_mono_set (hint _ (hyI N)).abs (ae_of_all _ fun v => abs_nonneg _)
           (show I ∩ Iic x ⊆ I ∩ Iic (y N) from
-            inter_subset_inter_right _ (Iic_subset_Iic.mpr hxy)).eventuallyLE
+            inter_subset_inter_right _ (Iic_subset_Iic.mpr hxy)).eventuallySubset
     _ < δ := hNN
 
 /-- `d/dx ∫_{a₁}^{x} q = q(x)`. -/
@@ -196,8 +204,9 @@ theorem hasDerivAt_setIntegral_Iic (hI : IsOpen I) (hIc : I.OrdConnected) {q : �
     · rintro (⟨hv, h⟩ | ⟨h1, h2⟩)
       · exact ⟨hv, h.trans hxy.le⟩
       · exact ⟨hIc.out hx₀I hyI ⟨h1.le, h2⟩, h2⟩
-  rw [hsplit, setIntegral_union (disjoint_left.mpr fun v hv hv' => not_lt.mpr hv.2 hv'.1)
-    measurableSet_Ioc (hint _ hx₀I) ((hint _ hyI).mono_set (fun v hv =>
+  rw [hsplit, setIntegral_union
+    (disjoint_left.mpr fun v (hv : v ∈ I ∩ Iic x₀) (hv' : v ∈ Ioc x₀ y) => not_lt.mpr hv.2 hv'.1)
+    measurableSet_Ioc (hint _ hx₀I) ((hint _ hyI).mono_set (fun v (hv : v ∈ Ioc x₀ y) =>
       ⟨hIc.out hx₀I hyI ⟨hv.1.le, hv.2⟩, hv.2⟩)),
     intervalIntegral.integral_of_le hxy.le]
 
@@ -304,7 +313,7 @@ theorem V_nonneg (x : ℝ) : 0 ≤ volterraV I q x :=
 theorem V_mono {v x : ℝ} (hx : x ∈ I) (hvx : v ≤ x) : volterraV I q v ≤ volterraV I q x :=
   setIntegral_mono_set (H.q_int x hx).abs (ae_of_all _ fun _ => abs_nonneg _)
     (show I ∩ Iic v ⊆ I ∩ Iic x from
-      inter_subset_inter_right _ (Iic_subset_Iic.mpr hvx)).eventuallyLE
+      inter_subset_inter_right _ (Iic_subset_Iic.mpr hvx)).eventuallySubset
 
 theorem V_tendsto : Tendsto (volterraV I q) (ioLowerEnd I) (𝓝 0) :=
   tendsto_setIntegral_ioLowerEnd H.isOpen H.ordConnected H.nonempty fun y hy => (H.q_int y hy).abs

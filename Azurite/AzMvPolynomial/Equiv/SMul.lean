@@ -10,9 +10,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Equivalence proofs for `AzMvPolynomial` scalar multiplication.
 -/
-import Azurite.AzMvPolynomial.SMul
-import Azurite.AzMvPolynomial.Equiv.Basic
-import Mathlib.Algebra.MvPolynomial.Basic
+module
+
+public import Azurite.AzMvPolynomial.SMul
+public import Azurite.AzMvPolynomial.Equiv.Basic
+public import Mathlib.Algebra.MvPolynomial.Basic
+
+@[expose] public section
 
 namespace Azurite
 open AzMvPolynomial MvPolynomial

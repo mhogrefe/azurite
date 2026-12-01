@@ -21,13 +21,17 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   embedding `φ : ℤ[ζ_{p^k}] → R`, `ζ ↦ ζ_P`, under which the table character
   `chiT` becomes `χ_R` (`chiT_ringHomComp`).
 -/
-import Azurite.Primality.APRCL.Equiv.JacobiStage
-import Azurite.Texts.CohenLenstra.Theorem_7_8
-import Azurite.Texts.CohenLenstra.Theorem_8_5
-import Azurite.Texts.CohenLenstra.Theorem_9_1
-import Azurite.Texts.CohenLenstra.Theorem_9_19
-import Azurite.Texts.CohenLenstra.Method_10_2
-import Azurite.Texts.CohenLenstra.Algorithm_11_1
+module
+
+public import Azurite.Primality.APRCL.Equiv.JacobiStage
+public import Azurite.Texts.CohenLenstra.Theorem_7_8
+public import Azurite.Texts.CohenLenstra.Theorem_8_5
+public import Azurite.Texts.CohenLenstra.Theorem_9_1
+public import Azurite.Texts.CohenLenstra.Theorem_9_19
+public import Azurite.Texts.CohenLenstra.Method_10_2
+public import Azurite.Texts.CohenLenstra.Algorithm_11_1
+
+@[expose] public section
 
 namespace Azurite
 

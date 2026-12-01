@@ -24,11 +24,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
     `Matrix.det_eq_zero_of_row_eq_zero` when the algorithm aborts on a zero
     pivot row).
 -/
-import Azurite.AzMatrix.Det
-import Azurite.AzMatrix.Equiv.RowEchelon
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Azurite.AzMatrix.Det
+public import Azurite.AzMatrix.Equiv.RowEchelon
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 namespace Azurite
 

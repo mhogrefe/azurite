@@ -7,22 +7,28 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_8
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.RealField
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.SumOfSquares
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.TFAE
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_8
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.RealField
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.SumOfSquares
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.TFAE
+public import Mathlib.Algebra.Field.IsField
+public import Mathlib.Tactic.Set
+
+@[expose] public section
 
 /-! # BPR Section 2.1 — Theorem 2.7: Equivalent characterizations of real fields
 
 > Let `F` be a field. The following are equivalent:
 > - **(a)** `F` is a real field (`IsRealField F`).
 > - **(b)** `F` has a proper cone (`∃ C : Subsemiring F, IsProperCone C`).
-> - **(c)** `F` can be ordered (`∃ T : RingCone F, HasMemOrNegMem T`).
->     A `RingCone` with totality is exactly the data of a linear field
+> - **(c)** `F` can be ordered (`∃ T : Subsemiring F, T.IsPointed ∧ T.IsSpanning`).
+>     A pointed spanning subsemiring is exactly the data of a linear field
 >     ordering (positive cone = elements of T; `IsCone` holds automatically
->     since `HasMemOrNegMem` implies every square is in T).
+>     since `IsSpanning` implies every square is in T).
 > - **(d)** For every finite family `x : Fin n → F`, `∑ i, x i ^ 2 = 0 →
 >     ∀ i, x i = 0`.
 
@@ -54,19 +60,19 @@ lemma isSumSq_exists_vector {s : F} (h : IsSumSq s) :
 theorem theorem_2_7_a_of_b (ha : IsRealField F) : ∃ C : Subsemiring F, IsProperCone C :=
   ⟨sumOfSquares F, isCone_sumOfSquares F, (isRealField_iff_neg_one_notMem F).mp ha⟩
 
-/-- **Theorem 2.7 b) ⇒ c).** A proper cone extends to a `RingCone` with totality
+/-- **Theorem 2.7 b) ⇒ c).** A proper cone extends to a pointed spanning subsemiring
     (Proposition 2.8). -/
 theorem theorem_2_7_b_of_c (hb : ∃ C : Subsemiring F, IsProperCone C) :
-    ∃ T : RingCone F, HasMemOrNegMem T := by
+    ∃ T : Subsemiring F, T.IsPointed ∧ T.IsSpanning := by
   obtain ⟨C, hC⟩ := hb
   obtain ⟨T, _, hT⟩ := prop_2_8 hC
   exact ⟨T, hT⟩
 
-/-- **Theorem 2.7 c) ⇒ d).** If F has a total RingCone, then every
+/-- **Theorem 2.7 c) ⇒ d).** If F has a pointed spanning subsemiring, then every
     finite sum of squares that equals 0 forces all summands to be 0. -/
-theorem theorem_2_7_c_of_d (hc : ∃ T : RingCone F, HasMemOrNegMem T) :
+theorem theorem_2_7_c_of_d (hc : ∃ T : Subsemiring F, T.IsPointed ∧ T.IsSpanning) :
     ∀ (n : ℕ) (x : Fin n → F), (∑ i, x i ^ 2 = 0) → ∀ k, x k = 0 := by
-  obtain ⟨T, hT⟩ := hc
+  obtain ⟨T, hTp, hT⟩ := hc
   intro n x hsum k
   -- S := ∑_{i ≠ k} xᵢ²
   set S := ∑ i ∈ Finset.univ.erase k, x i ^ 2 with hS_def
@@ -75,21 +81,21 @@ theorem theorem_2_7_c_of_d (hc : ∃ T : RingCone F, HasMemOrNegMem T) :
     have hera : ∑ i ∈ Finset.univ.erase k, x i ^ 2 + x k ^ 2 = ∑ i : Fin n, x i ^ 2 :=
       Finset.sum_erase_add Finset.univ _ (Finset.mem_univ k)
     linear_combination hera.trans hsum
-  -- Each xᵢ² is in T: by HasMemOrNegMem, xᵢ ∈ T or -xᵢ ∈ T; in either case xᵢ² = xᵢ·xᵢ ∈ T
-  have hmem : ∀ i : Fin n, x i ^ 2 ∈ T.toSubsemiring := fun i => by
+  -- Each xᵢ² is in T: T is spanning, xᵢ ∈ T or -xᵢ ∈ T; in either case xᵢ² = xᵢ·xᵢ ∈ T
+  have hmem : ∀ i : Fin n, x i ^ 2 ∈ T := fun i => by
     rw [sq]
-    rcases hT.mem_or_neg_mem (x i) with h | h
-    · exact T.toSubsemiring.mul_mem h h
-    · have := T.toSubsemiring.mul_mem h h
+    rcases Subsemiring.isSpanning_def.mp hT (x i) with h | h
+    · exact T.mul_mem h h
+    · have := T.mul_mem h h
       rwa [neg_mul_neg] at this
   -- S ∈ T (sum of elements in a subsemiring)
-  have hS_mem : S ∈ T.toSubsemiring :=
-    T.toSubsemiring.sum_mem fun i _ => hmem i
+  have hS_mem : S ∈ T :=
+    T.sum_mem fun i _ => hmem i
   -- -S = xk² ∈ T
   have hneg_eq : -S = x k ^ 2 := by linear_combination -hSk
-  have hneg_mem : -S ∈ T.toSubsemiring := hneg_eq ▸ hmem k
-  -- By RingCone antisymmetry: S = 0
-  have hS0 : S = 0 := T.eq_zero_of_mem_of_neg_mem' hS_mem hneg_mem
+  have hneg_mem : -S ∈ T := hneg_eq ▸ hmem k
+  -- T is pointed: S = 0
+  have hS0 : S = 0 := Subsemiring.isPointed_def.mp hTp hS_mem hneg_mem
   -- xk² = 0 hence xk = 0
   have hk2 : x k ^ 2 = 0 := by rw [hS0, zero_add] at hSk; exact hSk
   exact pow_eq_zero_iff (by norm_num) |>.mp hk2
@@ -119,7 +125,7 @@ The `List.TFAE` structure lets us extract any pairwise implication via `theorem_
 theorem theorem_2_7 {F : Type*} [Field F] : List.TFAE
     [ IsRealField F,
       ∃ C : Subsemiring F, IsProperCone C,
-      ∃ T : RingCone F, HasMemOrNegMem T,
+      ∃ T : Subsemiring F, T.IsPointed ∧ T.IsSpanning,
       ∀ (n : ℕ) (x : Fin n → F), (∑ i, x i ^ 2 = 0) → ∀ k, x k = 0] := by
   tfae_have 1 → 2 := theorem_2_7_a_of_b
   tfae_have 2 → 3 := theorem_2_7_b_of_c

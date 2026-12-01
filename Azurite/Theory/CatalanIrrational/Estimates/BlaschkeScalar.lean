@@ -14,13 +14,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 namespace OAI
 
@@ -31,7 +35,7 @@ namespace InternalCatalan
 
 def blaschkeWeight (x : ℝ) : ℝ := (1 - x ^ 2) / (1 + x ^ 2)
 
-private def blaschkeLogDefect (a t : ℝ) : ℝ :=
+def blaschkeLogDefect (a t : ℝ) : ℝ :=
   Real.log (t + a) - Real.log (1 + a * t) -
     (1 - a) / (1 + a) * Real.log t
 

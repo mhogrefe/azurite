@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Primality.ECPP.Gen.Search
-import Azurite.Primality.ECPP.Equiv.Check
-import Azurite.Primality.ECPP.Equiv.Export
+module
+
+public import Azurite.Primality.ECPP.Gen.Search
+public import Azurite.Primality.ECPP.Equiv.Check
+public import Azurite.Primality.ECPP.Equiv.Export
+
+@[expose] public section
 
 /-!
 # Soundness of primality proving by elliptic curves

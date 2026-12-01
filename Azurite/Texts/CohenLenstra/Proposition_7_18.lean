@@ -38,10 +38,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `p ∣ n^(p−1) − 1` and `p ∣ r^(p−1) − 1`, and the hypothesis says
   `v_p(n^(p−1) − 1) = 1` exactly.
 -/
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Nat.Choose.Dvd
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.FieldTheory.Finite.Basic
+module
+
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Nat.Choose.Dvd
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.FieldTheory.Finite.Basic
+
+@[expose] public section
 
 namespace Azurite
 

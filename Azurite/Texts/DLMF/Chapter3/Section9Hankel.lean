@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Group.ForwardDiff
-import Mathlib.LinearAlgebra.Matrix.SchurComplement
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.GroupTheory.Perm.Fin
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Mathlib.Algebra.Group.ForwardDiff
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.GroupTheory.Perm.Fin
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-!
 # Hankel determinants and the Desnanot–Jacobi identity (for DLMF §3.9(iv))
@@ -126,7 +130,7 @@ theorem det_rowDiff (u : ℕ → 𝕜) (m a : ℕ) :
   have hmul : bordMat m (fun i j => fwdDiff 1 u (a + i + j)) (fun j => u (a + m + j)) =
       T * Matrix.of fun i j : Fin (m + 1) => u (a + i + j) := by
     ext i j
-    simp only [bordMat, T, of_apply, mul_apply]
+    simp only [bordMat, T, of_apply, Matrix.mul_apply]
     split_ifs with hi
     · simp only [sub_mul, Finset.sum_sub_distrib, ite_mul, one_mul, zero_mul]
       rw [sum_fin_ite_val (fun l : Fin (m + 1) => u (a + l + j)) (by omega),
@@ -157,7 +161,7 @@ theorem det_onesRow (m : ℕ) (g : ℕ → ℕ → 𝕜) :
   have hmul : ∀ i j, (B * U) i j =
       B i j - (if h : (j : ℕ) = 0 then 0 else B i ⟨(j : ℕ) - 1, by omega⟩) := by
     intro i j
-    simp only [U, of_apply, mul_apply, mul_sub, Finset.sum_sub_distrib, mul_ite, mul_one,
+    simp only [U, of_apply, Matrix.mul_apply, mul_sub, Finset.sum_sub_distrib, mul_ite, mul_one,
       mul_zero]
     rw [sum_fin_ite_val (fun l => B i l) j.isLt]
     congr 1

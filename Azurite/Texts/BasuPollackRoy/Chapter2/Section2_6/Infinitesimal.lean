@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.PuiseuxSeries
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.InfinitesimalUnbounded
-import Mathlib.Algebra.Order.Archimedean.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.PuiseuxSeries
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.InfinitesimalUnbounded
+public import Mathlib.Algebra.Order.Archimedean.Basic
+
+@[expose] public section
 
 /-! # BPR §2.6 — `ε` is infinitesimal; `K⟨⟨ε⟩⟩` is non-archimedean
 

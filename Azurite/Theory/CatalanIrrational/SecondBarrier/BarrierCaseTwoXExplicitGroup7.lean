@@ -14,12 +14,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Data.List.GetD
-import Mathlib.Tactic.ComputeDegree
-import Mathlib.Tactic.IntervalCases
-import Azurite.Theory.CatalanIrrational.Energy.BarrierRationalSumNumerator
-import Azurite.Theory.CatalanIrrational.FirstBarrier.BarrierCaseOneDescartesX0
+module
+
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Data.List.GetD
+public import Mathlib.Tactic.ComputeDegree
+public import Mathlib.Tactic.IntervalCases
+public import Azurite.Theory.CatalanIrrational.Energy.BarrierRationalSumNumerator
+public import Azurite.Theory.CatalanIrrational.FirstBarrier.BarrierCaseOneDescartesX0
+
+@[expose] public section
 
 namespace OAI
 

@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14TableCos
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14TableCos
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+
+@[expose] public section
 
 /-!
 # DLMF Table 1.14.2: Fourier cosine transforms of logarithms (rows 9–10)

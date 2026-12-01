@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section6GaussOrientation
-import Azurite.Texts.DLMF.Chapter1.Section6JordanBrouwer
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section6GaussOrientation
+public import Azurite.Texts.DLMF.Chapter1.Section6JordanBrouwer
+
+@[expose] public section
 
 /-!
 # The Jordan–Brouwer separation theorem for closed surfaces
@@ -356,7 +360,7 @@ theorem contDiff_levelFn : ContDiff ℝ 1 Sp.levelFn := by
 /-- The sphere is locally a graph (a regular level set). -/
 theorem isLocallyGraph : IsLocallyGraph Sp.surface.image := by
   refine isLocallyGraph_of_regular fun p hp => ⟨Sp.levelFn, fderiv ℝ Sp.levelFn p,
-    (Sp.contDiff_levelFn.contDiffAt).hasStrictFDerivAt one_ne_zero, ?_, univ, univ_mem,
+    (Sp.contDiff_levelFn.contDiffAt).hasStrictFDerivAt_fderiv one_ne_zero, ?_, univ, univ_mem,
     (fun y _ => by rw [mem_image_iff, levelFn, sub_eq_zero])⟩
   intro h0
   have hpK := (Sp.mem_image_iff p).mp hp

@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section14Good
-import Azurite.Texts.DLMF.Chapter5.Section14Carlson
-import Azurite.Texts.DLMF.Chapter5.Section14Mehta
-import Azurite.Texts.DLMF.Chapter5.Section6Stirling
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section14Good
+public import Azurite.Texts.DLMF.Chapter5.Section14Carlson
+public import Azurite.Texts.DLMF.Chapter5.Section14Mehta
+public import Azurite.Texts.DLMF.Chapter5.Section6Stirling
+
+@[expose] public section
 
 /-!
 # DLMF 5.14.7: Dyson's integral

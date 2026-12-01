@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Mul.ToomCook4
+module
+
+public import Azurite.AzNat.Mul.ToomCook4
+
+@[expose] public section
 
 /-!
 # Unbalanced multiplication: Toom-(3,2), Toom-(4,2), and the chunk loop

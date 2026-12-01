@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Order.Ring.Defs
-import Mathlib.Analysis.Complex.Basic
+module
+
+public import Mathlib.Algebra.Order.Ring.Defs
+public import Mathlib.Analysis.Complex.Basic
+
+@[expose] public section
 
 /-! # BPR Section 2.1 — Exercise 2.3: ℂ cannot be ordered
 

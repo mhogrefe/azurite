@@ -57,9 +57,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `k = v₂(q−1)`) are prose-level observations recorded in the
   blueprint.
 -/
-import Azurite.Texts.CohenLenstra.Theorem_9_1
-import Azurite.Texts.CohenLenstra.Theorem_9_10
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
+module
+
+public import Azurite.Texts.CohenLenstra.Theorem_9_1
+public import Azurite.Texts.CohenLenstra.Theorem_9_10
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

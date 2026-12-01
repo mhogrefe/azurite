@@ -7,18 +7,22 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzInt.Equiv.NormalizedGcd
-import Azurite.AzMvPolynomial.Gcd
-import Azurite.AzMvPolynomial.Equiv.FinSuccEquiv
-import Azurite.AzMvPolynomial.Equiv.FinZeroAlgEquiv
-import Azurite.AzPolynomial.Equiv.Map
-import Azurite.AzPolynomial.Equiv.Predicates
-import Azurite.AzMvPolynomial.Equiv.OfAzPolynomial
-import Azurite.AzMvPolynomial.Equiv.CompareEmbed
-import Azurite.AzMvPolynomial.Equiv.Derivative
-import Mathlib.Algebra.MvPolynomial.Nilpotent
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
+module
+
+public import Azurite.AzInt.Equiv.NormalizedGcd
+public import Azurite.AzMvPolynomial.Gcd
+public import Azurite.AzMvPolynomial.Equiv.FinSuccEquiv
+public import Azurite.AzMvPolynomial.Equiv.FinZeroAlgEquiv
+public import Azurite.AzPolynomial.Equiv.Map
+public import Azurite.AzPolynomial.Equiv.Predicates
+public import Azurite.AzMvPolynomial.Equiv.OfAzPolynomial
+public import Azurite.AzMvPolynomial.Equiv.CompareEmbed
+public import Azurite.AzMvPolynomial.Equiv.Derivative
+public import Mathlib.Algebra.MvPolynomial.Nilpotent
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.RingTheory.Polynomial.UniqueFactorization
+
+@[expose] public section
 
 /-!
 # Correctness of `AzMvPolynomial.gcd`

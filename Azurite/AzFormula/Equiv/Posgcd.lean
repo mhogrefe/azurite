@@ -15,14 +15,18 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   computable `azPosgcd` corresponds to an element of BPR's `posgcd`
   with the same lifted polynomial and the same realization.
 -/
-import Azurite.AzFormula.Posgcd
-import Azurite.AzFormula.Equiv.LeafFormula
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.LeafFormula
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Lemma1_19
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Lemma1_20
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Posgcd
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.TRems
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Tru
+module
+
+public import Azurite.AzFormula.Posgcd
+public import Azurite.AzFormula.Equiv.LeafFormula
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.LeafFormula
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Lemma1_19
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Lemma1_20
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Posgcd
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.TRems
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Tru
+
+@[expose] public section
 
 namespace Azurite
 

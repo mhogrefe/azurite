@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.NewtonPolygonExists
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.CharacteristicPolynomial
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.NewtonPolygonExists
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.CharacteristicPolynomial
+
+@[expose] public section
 
 /-! # BPR §2.6 — edge data of a Newton polygon
 

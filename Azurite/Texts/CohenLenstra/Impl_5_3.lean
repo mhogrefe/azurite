@@ -29,8 +29,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   it into the confinement `r ≡ n^(ε(r)) (mod p^(v_p(n+1)))` for odd
   `p ∣ f⁺`, with `ε(r) = [Δ inert mod r]` the same for every `p`.
 -/
-import Azurite.Texts.CohenLenstra.Impl_4_9
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_3_3
+module
+
+public import Azurite.Texts.CohenLenstra.Impl_4_9
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_3_3
+
+@[expose] public section
 
 namespace Azurite
 

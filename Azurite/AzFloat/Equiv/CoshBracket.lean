@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.CoshBracket
-import Azurite.AzFloat.Equiv.Atan2Bracket
-import Azurite.AzFloat.Equiv.PowRatBracket
-import Azurite.Theory.Transcendental.Sinh
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+module
+
+public import Azurite.AzFloat.CoshBracket
+public import Azurite.AzFloat.Equiv.Atan2Bracket
+public import Azurite.AzFloat.Equiv.PowRatBracket
+public import Azurite.Theory.Transcendental.Sinh
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+
+@[expose] public section
 
 /-!
 # Equivalence: the brackets of `cosh x` and `cosh q`

@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Algorithm.DetExpansion
-import Azurite.AzPolynomial.Gcd
-import Azurite.AzPolynomial.Monomial
-import Azurite.AzPolynomial.Equiv.Algebra
-import Azurite.AzPolynomial.Equiv.Monomial
+module
+
+public import Azurite.Algorithm.DetExpansion
+public import Azurite.AzPolynomial.Gcd
+public import Azurite.AzPolynomial.Monomial
+public import Azurite.AzPolynomial.Equiv.Algebra
+public import Azurite.AzPolynomial.Equiv.Monomial
+
+@[expose] public section
 
 /-!
 # Determinant-route signed subresultants: the general-ring fallback

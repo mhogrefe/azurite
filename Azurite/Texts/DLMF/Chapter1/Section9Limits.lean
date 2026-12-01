@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section7
-import Azurite.Texts.DLMF.Chapter1.Section9Integration
-import Azurite.Texts.DLMF.Chapter1.Section9Series
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section7
+public import Azurite.Texts.DLMF.Chapter1.Section9Integration
+public import Azurite.Texts.DLMF.Chapter1.Section9Series
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+@[expose] public section
 
 /-!
 # DLMF §1.9(vii): Inversion of Limits
@@ -231,7 +235,7 @@ theorem dlmf_1_9_69_iff_70 {a b : EReal} {f : ℕ → ℝ → ℂ}
     (hf : ∀ n, ContinuousOn (f n) (eIoo a b)) :
     (∫⁻ t in eIoo a b, ∑' n, ‖f n t‖ₑ) < ⊤ ↔ ∑' n, ∫⁻ t in eIoo a b, ‖f n t‖ₑ < ⊤ := by
   rw [lintegral_tsum fun n =>
-    ((hf n).aestronglyMeasurable (isOpen_eIoo a b).measurableSet).enorm]
+    ((hf n).aestronglyMeasurable (isOpen_eIoo a b).measurableSet).eNorm]
 
 /-- **DLMF 1.9.71** (dominated convergence for series): if the `fₙ` are continuous on `(a, b)`,
 `∑ fₙ` converges uniformly on compact subintervals to `g`, and 1.9.69 or 1.9.70 holds, then
@@ -250,14 +254,14 @@ theorem dlmf_1_9_71 {a b : EReal} {f : ℕ → ℝ → ℂ} {g : ℝ → ℂ}
     · exact ((dlmf_1_9_69_iff_70 hf).mp h).ne
     · exact h.ne
   have h69 : (∫⁻ t in I, ∑' n, ‖f n t‖ₑ) ≠ ⊤ := by
-    rw [lintegral_tsum fun n => (hmeas n).enorm]
+    rw [lintegral_tsum fun n => (hmeas n).eNorm]
     exact h70
   -- `g = ∑' fₙ` almost everywhere on `(a, b)`
   have hae : ∀ᵐ t ∂(volume.restrict I), g t = ∑' n, f n t := by
-    have hfin := ae_lt_top' (AEMeasurable.tsum fun n => (hmeas n).enorm) h69
+    have hfin := ae_lt_top' (AEMeasurable.tsum fun n => (hmeas n).eNorm) h69
     filter_upwards [hfin, ae_restrict_mem hIm] with t ht htI
     have hsum : Summable fun n => f n t := by
-      refine Summable.of_nnnorm ?_
+      refine Summable.of_nnNorm ?_
       exact ENNReal.tsum_coe_ne_top_iff_summable.mp ht.ne
     have hpt : Tendsto (fun n => partialSum (fun k => f k t) n) atTop (𝓝 (g t)) :=
       (hu t t (by rw [Set.Icc_self]; exact singleton_subset_iff.mpr htI)).tendsto_at

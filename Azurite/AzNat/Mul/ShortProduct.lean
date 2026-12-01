@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Mul
-import Azurite.AzNat.Add
-import Azurite.AzNat.ShiftLeft
-import Azurite.AzNat.ShiftRight
-import Azurite.AzNat.ModPow2
+module
+
+public import Azurite.AzNat.Mul
+public import Azurite.AzNat.Add
+public import Azurite.AzNat.ShiftLeft
+public import Azurite.AzNat.ShiftRight
+public import Azurite.AzNat.ModPow2
+
+@[expose] public section
 
 /-!
 ## Short products (MCA §3.3, Mulders)

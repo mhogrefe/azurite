@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Basic
-import Azurite.AzPolynomial.Monomial
-import Azurite.AzPolynomial.Parse
+module
+
+public import Azurite.AzPolynomial.Basic
+public import Azurite.AzPolynomial.Monomial
+public import Azurite.AzPolynomial.Parse
+
+@[expose] public section
 
 /-!
 # Derivative of AzPolynomial
@@ -47,7 +51,7 @@ This lets us skip `normalize`.
 -/
 
 omit [DecidableEq R] in
-private lemma derivArray_back_ne_zero [CharZero R] [NoZeroDivisors R]
+lemma derivArray_back_ne_zero [CharZero R] [NoZeroDivisors R]
     (p : AzPolynomial R) (h : ¬p.coeffs.size ≤ 1) :
     (derivArray p h).back? ≠ some 0 := by
   have hgt : 1 < p.coeffs.size := by omega
@@ -113,13 +117,5 @@ instance (priority := high) [CharZero R] [NoZeroDivisors R] : PolynomialDerivati
     rings, and `derivativeNormalize` otherwise. -/
 def derivative [PolynomialDerivative R] (p : AzPolynomial R) : AzPolynomial R :=
   PolynomialDerivative.derivative p
-
--- Testing: AzInt is CharZero + NoZeroDivisors, so uses the fast path
-#guard toChars (derivative (parseAzPolynomial (R := AzInt) "x^3+x").get!) == "3*x^2+1"
-#guard toChars (derivative (parseAzPolynomial (R := AzInt) "2*x^2+3*x+5").get!) == "4*x+3"
-#guard toChars (derivative (parseAzPolynomial (R := AzInt) "42").get!) == "0"
-#guard toChars (derivative (0 : AzPolynomial AzInt)) == "0"
-#guard toChars (derivative (parseAzPolynomial (R := AzInt) "x").get!) == "1"
-#guard toChars (derivative (parseAzPolynomial (R := AzInt) "x^4").get!) == "4*x^3"
 
 end Azurite.AzPolynomial

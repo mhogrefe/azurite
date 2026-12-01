@@ -40,11 +40,18 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   guarantees the divisor exactly divides the numerator, so the algorithm
   stays in `D`.
 -/
-import Azurite.AzMatrix.BareissDet
-import Azurite.AzMatrix.Equiv.Bareiss
-import Azurite.AzMatrix.Equiv.Det
-import Azurite.Algorithm.ExactDiv
-import Mathlib.RingTheory.Localization.FractionRing
+module
+
+public import Azurite.AzMatrix.BareissDet
+public import Azurite.AzMatrix.Equiv.Bareiss
+public import Azurite.AzMatrix.Equiv.Det
+public import Azurite.Algorithm.ExactDiv
+public import Mathlib.RingTheory.Localization.FractionRing
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

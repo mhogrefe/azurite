@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.UInt64.Equiv.DivMod
-import Azurite.UInt64.DivRound
-import Azurite.Rounding.NatDivPow
+module
+
+public import Azurite.UInt64.Equiv.DivMod
+public import Azurite.UInt64.DivRound
+public import Azurite.Rounding.NatDivPow
+
+@[expose] public section
 
 namespace UInt64
 open Azurite Azurite.RoundingTarget

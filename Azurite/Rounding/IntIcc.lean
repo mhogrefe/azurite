@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Rounding.Basic
-import Mathlib.Algebra.Order.Floor.Defs
+module
+
+public import Azurite.Rounding.Basic
+public import Mathlib.Algebra.Order.Floor.Defs
+
+@[expose] public section
 
 /-!
 # `RoundingTarget` instance for a bounded range of integers together with `±∞`

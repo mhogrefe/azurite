@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BrentZimmermann.Chapter4.Exercises
-import Azurite.Texts.DLMF.Chapter1.Section4
-import Azurite.Texts.DLMF.Chapter1.Section9Integration
-import Azurite.Texts.DLMF.Chapter2.Section5LaplaceExampleExpansion
-import Azurite.Texts.DLMF.Chapter4.Section10
-import Azurite.Texts.DLMF.Chapter5.Section9PsiEuler
+module
+
+public import Azurite.Texts.BrentZimmermann.Chapter4.Exercises
+public import Azurite.Texts.DLMF.Chapter1.Section4
+public import Azurite.Texts.DLMF.Chapter1.Section9Integration
+public import Azurite.Texts.DLMF.Chapter2.Section5LaplaceExampleExpansion
+public import Azurite.Texts.DLMF.Chapter4.Section10
+public import Azurite.Texts.DLMF.Chapter5.Section9PsiEuler
+
+@[expose] public section
 
 /-!
 # DLMF §6.2(i): exponential and logarithmic integrals
@@ -451,7 +455,7 @@ theorem dlmf_6_2_1_cut {x : ℝ} (hx : x < 0) :
   have him : (x : ℂ).im = 0 := ofReal_im x
   constructor
   · have hlog := (tendsto_log_nhdsWithin_im_nonneg_of_re_neg_of_im_zero hre him).mono_left
-      (nhdsWithin_mono _ fun z (hz : 0 < z.im) => le_of_lt hz)
+      (nhdsWithin_mono _ fun z (hz : z ∈ {z : ℂ | 0 < z.im}) => show 0 ≤ z.im from le_of_lt hz)
     rw [hnorm] at hlog
     refine (((hein.mono_left nhdsWithin_le_nhds).sub hlog).sub_const (γ : ℂ)).congr' ?_
     filter_upwards [self_mem_nhdsWithin] with z (hz : 0 < z.im)

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.Lemma_2_74
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.SplitLast
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.Theorem_2_76
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.Lemma_2_74
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.SplitLast
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.Theorem_2_76
+
+@[expose] public section
 
 /-! # The basic-cell projection kernel of Theorem 2.76 (in progress)
 

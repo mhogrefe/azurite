@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.InnerProductSpace.l2Space
+module
+
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+
+@[expose] public section
 
 /-!
 # DLMF §1.18(i): Hilbert spaces
@@ -278,7 +282,7 @@ theorem dlmf_1_18_10 [CompleteSpace V] [SeparableSpace V] (hinf : ¬ FiniteDimen
     have : FiniteDimensional ℂ (Submodule.span ℂ (Set.range b)) :=
       FiniteDimensional.span_of_finite ℂ (Set.finite_range b)
     have htop : Submodule.span ℂ (Set.range b) = ⊤ := by
-      rw [← (Submodule.closed_of_finiteDimensional
+      rw [← (Submodule.isClosed_of_finiteDimensional
         (Submodule.span ℂ (Set.range b))).submodule_topologicalClosure_eq,
         b.dense_span]
     exact hinf (Module.finite_def.mpr (htop ▸ hfg))

@@ -14,8 +14,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Format: `"(e₀, e₁, …, e_{n-1})"` — outer parentheses (as Malachite's `Vector`), elements
   joined by `", "` (comma + space). For `n = 0`, the representation is `"()"`.
 -/
-import Azurite.AzVector.ParsableElement
-import Azurite.AzVector.Basic
+module
+
+public import Azurite.AzVector.ParsableElement
+public import Azurite.AzVector.Basic
+public import Mathlib.Tactic.Set
+
+@[expose] public section
 
 namespace Azurite
 

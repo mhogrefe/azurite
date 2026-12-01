@@ -17,9 +17,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Topology.ContinuousMap.Bounded.Basic
-import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import Azurite.Theory.CatalanIrrational.PNT.ZetaFive.Sobolev
+module
+
+public import Mathlib.Topology.ContinuousMap.Bounded.Basic
+public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+public import Azurite.Theory.CatalanIrrational.PNT.ZetaFive.Sobolev
+
+@[expose] public section
 
 namespace ZetaFivePNT
 

@@ -7,8 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Conversion
-import Azurite.AzNat.Equiv.Basic
+module
+
+public import Azurite.AzNat.Conversion
+public import Azurite.AzNat.Equiv.Basic
+public import Mathlib.Tactic.ApplyAt
+public import Mathlib.Tactic.Have
+public import Batteries.Data.UInt
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 theorem UInt64.toNat_toAzNat (u : UInt64) : Azurite.AzNat.toNat u.toAzNat = u.toNat := by
   unfold UInt64.toAzNat

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.Realification
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.SemialgebraicSets
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_83
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.Realification
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.SemialgebraicSets
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_83
+
+@[expose] public section
 
 /-!
 # BPR §4.7: semialgebraic subsets of `Cᵏ`

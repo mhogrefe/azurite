@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.RingTheory.MvPolynomial.MonomialOrder
-import Mathlib.Logic.Relation
+module
+
+public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
+public import Mathlib.Logic.Relation
+
+@[expose] public section
 
 /-!
 # BPR §4.4.1: reduction of polynomials

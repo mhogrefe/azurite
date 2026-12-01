@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Equiv.Div.Schoolbook2
-import Azurite.AzNat.Div.Schoolbook
-import Azurite.AzNat.Mul
-import Azurite.AzNat.ShiftLeft
-import Azurite.AzNat.ShiftRight
-import Azurite.UInt64.LeadingZeros
+module
+
+public import Azurite.AzNat.Equiv.Div.Schoolbook2
+public import Azurite.AzNat.Div.Schoolbook
+public import Azurite.AzNat.Mul
+public import Azurite.AzNat.ShiftLeft
+public import Azurite.AzNat.ShiftRight
+public import Azurite.UInt64.LeadingZeros
+
+@[expose] public section
 
 namespace Azurite.AzNat
 
@@ -359,8 +363,7 @@ theorem recursiveDivModLimbs.afterFirstRec_size
     (h_m_le_n : m ≤ n) (h_m_ge_2 : 2 ≤ m) :
     (recursiveDivModLimbs.afterFirstRec a b q_top_1 loA loB n m
       h_n_pos hA hB h_m_le_n h_m_ge_2).1.size = a.size := by
-  unfold recursiveDivModLimbs.afterFirstRec
-  simp only
+  simp only [recursiveDivModLimbs.afterFirstRec]
   set k := m / 2
   set a2 := zeroFill a (loA + n + k) (loA + n + m)
   have h_a2 : a2.size = a.size := zeroFill_size a (loA + n + k) (loA + n + m)
@@ -376,8 +379,7 @@ theorem recursiveDivModLimbs.afterFirstRec_get_outside
     (recursiveDivModLimbs.afterFirstRec a b q_top_1 loA loB n m
       h_n_pos hA hB h_m_le_n h_m_ge_2).1[j]'(by
       rw [recursiveDivModLimbs.afterFirstRec_size]; exact h_j_size) = a[j] := by
-  unfold recursiveDivModLimbs.afterFirstRec
-  simp only
+  simp only [recursiveDivModLimbs.afterFirstRec]
   set k := m / 2
   set a2 := zeroFill a (loA + n + k) (loA + n + m) with h_a2_def
   set q1_b0 := mulLimbs (a.extract (loA + n + k) (loA + n + m) |>.push q_top_1)
@@ -406,8 +408,7 @@ theorem recursiveDivModLimbs.afterFirstRec_q1size
     (h_m_le_n : m ≤ n) (h_m_ge_2 : 2 ≤ m) :
     (recursiveDivModLimbs.afterFirstRec a b q_top_1 loA loB n m
       h_n_pos hA hB h_m_le_n h_m_ge_2).2.1.size = m - m / 2 + 1 := by
-  unfold recursiveDivModLimbs.afterFirstRec
-  simp only
+  simp only [recursiveDivModLimbs.afterFirstRec]
   rw [decrementSlice_size, Array.size_push, Array.size_extract]
   omega
 
@@ -485,8 +486,7 @@ theorem recursiveDivModLimbs.afterSecondRec_size
     (h_q1_arr'_size : q1_arr'.size = m - m / 2 + 1) :
     (recursiveDivModLimbs.afterSecondRec a b q1_arr' q_top_0 loA loB n m
       h_n_pos hA hB h_m_le_n h_m_ge_2 h_q1_arr'_size).1.size = a.size := by
-  unfold recursiveDivModLimbs.afterSecondRec
-  simp only
+  simp only [recursiveDivModLimbs.afterSecondRec]
   set k := m / 2
   set a6 := zeroFill a (loA + n) (loA + n + k)
   have h_a6 : a6.size = a.size := zeroFill_size a (loA + n) (loA + n + k)
@@ -503,8 +503,7 @@ theorem recursiveDivModLimbs.afterSecondRec_get_outside
     (recursiveDivModLimbs.afterSecondRec a b q1_arr' q_top_0 loA loB n m
       h_n_pos hA hB h_m_le_n h_m_ge_2 h_q1_arr'_size).1[j]'(by
       rw [recursiveDivModLimbs.afterSecondRec_size]; exact h_j_size) = a[j] := by
-  unfold recursiveDivModLimbs.afterSecondRec
-  simp only
+  simp only [recursiveDivModLimbs.afterSecondRec]
   set k := m / 2
   set a6 := zeroFill a (loA + n) (loA + n + k) with h_a6_def
   have h_a6_size : a6.size = a.size := zeroFill_size _ _ _

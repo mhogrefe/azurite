@@ -33,8 +33,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `q^e ∣ d`, and running over all `q` yields `F ∣ d`.  Fermat gives
   `d ∣ p − 1`, hence `F ∣ p − 1`.
 -/
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.FieldTheory.Finite.Basic
+module
+
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.FieldTheory.Finite.Basic
+
+@[expose] public section
 
 namespace Azurite
 

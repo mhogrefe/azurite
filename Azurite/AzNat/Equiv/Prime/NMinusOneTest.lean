@@ -26,14 +26,21 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   lemmas transport the arithmetic, and `certProduct` ties the factor
   list to `F`.
 -/
-import Azurite.AzNat.Prime.NMinusOneTest
-import Azurite.AzNat.Equiv.Prime.Pratt
-import Azurite.AzNat.Equiv.IsSquare
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzNat.Equiv.Gcd
-import Azurite.Texts.CrandallPomerance.Chapter4.Corollary_4_1_4
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_1_5
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_1_6
+module
+
+public import Azurite.AzNat.Prime.NMinusOneTest
+public import Azurite.AzNat.Equiv.Prime.Pratt
+public import Azurite.AzNat.Equiv.IsSquare
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzNat.Equiv.Gcd
+public import Azurite.Texts.CrandallPomerance.Chapter4.Corollary_4_1_4
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_1_5
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_1_6
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite.AzNat
 

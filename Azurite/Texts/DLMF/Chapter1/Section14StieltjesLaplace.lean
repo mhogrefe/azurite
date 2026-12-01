@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14Stieltjes
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14Stieltjes
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+
+@[expose] public section
 
 /-!
 # DLMF §1.14(vi): the Stieltjes transform as an iterated Laplace transform (1.14.50)

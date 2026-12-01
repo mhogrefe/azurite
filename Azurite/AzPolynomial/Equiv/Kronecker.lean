@@ -7,18 +7,25 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Kronecker
-import Azurite.AzPolynomial.Equiv.Mul
-import Azurite.AzNat.Equiv.Kronecker
-import Azurite.AzNat.Equiv.Kronecker2
-import Azurite.AzNat.Equiv.BlockRem
-import Azurite.AzNat.Equiv.Square.Dispatch
-import Azurite.AzInt.Equiv.Mul
-import Azurite.AzNat.Equiv.LogBase2
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Azurite.AzZMod.Equiv.RingEquiv
-import Azurite.AzNat.Equiv.RingEquiv
-import Mathlib.Algebra.Polynomial.Eval.Defs
+module
+
+public import Azurite.AzPolynomial.Kronecker
+public import Azurite.AzPolynomial.Equiv.Mul
+public import Azurite.AzNat.Equiv.Kronecker
+public import Azurite.AzNat.Equiv.Kronecker2
+public import Azurite.AzNat.Equiv.BlockRem
+public import Azurite.AzNat.Equiv.Square.Dispatch
+public import Azurite.AzInt.Equiv.Mul
+public import Azurite.AzNat.Equiv.LogBase2
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Azurite.AzZMod.Equiv.RingEquiv
+public import Azurite.AzNat.Equiv.RingEquiv
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Kronecker multiplication over `ℤ/m` is multiplication

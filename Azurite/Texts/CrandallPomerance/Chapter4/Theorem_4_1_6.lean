@@ -50,8 +50,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `n³ ≤ F¹⁰` and `214³ > 5¹⁰` force `F ≥ 6 > t`, and `c₄ ≥ F > t`),
   contradicting primality.
 -/
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_1_3
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_1_3
+public import Mathlib.Tactic.LinearCombination
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

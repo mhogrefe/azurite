@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.SinWithPeriod
-import Azurite.AzFloat.SinRatWithPeriod
+module
+
+public import Azurite.AzFloat.SinWithPeriod
+public import Azurite.AzFloat.SinRatWithPeriod
+
+@[expose] public section
 
 /-!
 ## `sin (π x)`

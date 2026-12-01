@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.Logic.Equiv.Basic
+module
+
+public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.Logic.Equiv.Basic
+
+@[expose] public section
 
 /-!
 # BPR §8.3.2.1: multilinear, alternating, and antisymmetric mappings

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.SechBracket
-import Azurite.AzFloat.Equiv.CoshBracket
+module
+
+public import Azurite.AzFloat.SechBracket
+public import Azurite.AzFloat.Equiv.CoshBracket
+
+@[expose] public section
 
 /-!
 # Equivalence: the bracket of `sech x`

@@ -14,9 +14,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `Fin n → R` to `AzVector R n` via the injective `toFn` map.
   Provides a `LinearEquiv` between `AzVector R n` and `Fin n → R`.
 -/
-import Azurite.AzVector.Operations
-import Mathlib.Algebra.Module.Pi
-import Mathlib.Algebra.Module.Equiv.Defs
+module
+
+public import Azurite.AzVector.Operations
+public import Mathlib.Algebra.Module.Pi
+public import Mathlib.Algebra.Module.Equiv.Defs
+
+@[expose] public section
 
 namespace Azurite
 variable {R : Type _} {n : Nat}
@@ -29,12 +33,12 @@ def nsmulAz [AddMonoid R] (k : Nat) (v : AzVector R n) : AzVector R n :=
 def zsmulAz [SubNegMonoid R] (k : Int) (v : AzVector R n) : AzVector R n :=
   AzVector.ofFn (k • v.toFn)
 
-private theorem toFn_nsmulAz [AddMonoid R] (v : AzVector R n) (k : Nat) :
+theorem toFn_nsmulAz [AddMonoid R] (v : AzVector R n) (k : Nat) :
     (nsmulAz k v).toFn = k • v.toFn := by
   ext i; simp [nsmulAz, AzVector.toFn, AzVector.ofFn, Vector.get]
   rfl
 
-private theorem toFn_zsmulAz [SubNegMonoid R] (v : AzVector R n) (k : Int) :
+theorem toFn_zsmulAz [SubNegMonoid R] (v : AzVector R n) (k : Int) :
     (zsmulAz k v).toFn = k • v.toFn := by
   ext i; simp [zsmulAz, AzVector.toFn, AzVector.ofFn, Vector.get]
   rfl

@@ -7,8 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.LogBasePow2Bracket
-import Azurite.AzRat.Construct
+module
+
+public import Azurite.AzFloat.Equiv.LogBasePow2Bracket
+public import Azurite.AzRat.Construct
+import all Init.Data.Nat.Power2.Basic
+
+@[expose] public section
 
 /-!
 ## The logarithm in a power-of-two base

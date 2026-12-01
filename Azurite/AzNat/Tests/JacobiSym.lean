@@ -30,3 +30,33 @@ namespace Azurite.AzNat
   jacobi (ofNat a) (ofNat (2 * k + 1)) = jacobiNat a (2 * k + 1)
 
 end Azurite.AzNat
+
+namespace Azurite.AzNat
+
+-- ℕ reference sanity: Legendre values, `(2/n)`, non-coprime, the classic `(1001/9907) = −1`
+#guard jacobiNat 2 7 = 1
+#guard jacobiNat 2 3 = -1
+#guard jacobiNat 3 7 = -1
+#guard jacobiNat 5 103 = -1
+#guard jacobiNat 2 101 = -1
+#guard jacobiNat 7 1 = 1
+#guard jacobiNat 0 9 = 0
+#guard jacobiNat 3 9 = 0
+#guard jacobiNat 1001 9907 = -1
+#guard jacobiNat 19 45 = 1
+#guard jacobiNat 8 21 = -1
+
+-- `AzNat` port agrees on the same values
+#guard jacobi (ofNat 2) (ofNat 7) = 1
+#guard jacobi (ofNat 2) (ofNat 3) = -1
+#guard jacobi (ofNat 3) (ofNat 7) = -1
+#guard jacobi (ofNat 5) (ofNat 103) = -1
+#guard jacobi (ofNat 2) (ofNat 101) = -1
+#guard jacobi (ofNat 7) (ofNat 1) = 1
+#guard jacobi (ofNat 0) (ofNat 9) = 0
+#guard jacobi (ofNat 3) (ofNat 9) = 0
+#guard jacobi (ofNat 1001) (ofNat 9907) = -1
+#guard jacobi (ofNat 19) (ofNat 45) = 1
+#guard jacobi (ofNat 8) (ofNat 21) = -1
+
+end Azurite.AzNat

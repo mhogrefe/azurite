@@ -39,8 +39,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   numbers) and `a = 3, b = 2` (roots `2, 1`, where `U_k = 2^k − 1`)
   serve as test instances.
 -/
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.Order.Lattice.Nat
+module
+
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.Order.Lattice.Nat
+
+@[expose] public section
 
 namespace Azurite
 
@@ -188,7 +192,7 @@ and `n ∣ U_{r_f(n)}`. -/
 theorem rankApp_mem {a b : ℤ} {n : ℕ}
     (h : ∃ r : ℕ, 0 < r ∧ (n : ℤ) ∣ lucasU a b r) :
     0 < rankApp a b n ∧ (n : ℤ) ∣ lucasU a b (rankApp a b n) :=
-  Nat.sInf_mem h
+  Nat.sInf_mem (s := {r : ℕ | 0 < r ∧ (n : ℤ) ∣ lucasU a b r}) h
 
 /-- Minimality: no smaller positive index works. -/
 theorem rankApp_min {a b : ℤ} {n r : ℕ} (hr : 0 < r)

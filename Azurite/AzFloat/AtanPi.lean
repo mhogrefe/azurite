@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.AtanWithPeriod
-import Azurite.AzFloat.AtanRatWithPeriod
+module
+
+public import Azurite.AzFloat.AtanWithPeriod
+public import Azurite.AzFloat.AtanRatWithPeriod
+
+@[expose] public section
 
 /-!
 ## `arctan (x) / π`

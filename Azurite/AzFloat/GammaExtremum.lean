@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.GammaBracket
-import Azurite.AzFloat.LnGammaBracket
-import Azurite.AzFloat.Equiv.GammaExtremumCertificate
+module
+
+public import Azurite.AzFloat.GammaBracket
+public import Azurite.AzFloat.LnGammaBracket
+public import Azurite.AzFloat.Equiv.GammaExtremumCertificate
+
+@[expose] public section
 
 /-!
 ## The local extrema of the Gamma function

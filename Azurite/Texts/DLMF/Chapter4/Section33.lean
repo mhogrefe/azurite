@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section19Log
-import Azurite.Texts.DLMF.Chapter4.Section19Sec
-import Azurite.Texts.DLMF.Chapter4.Section28
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section19Log
+public import Azurite.Texts.DLMF.Chapter4.Section19Sec
+public import Azurite.Texts.DLMF.Chapter4.Section28
+
+@[expose] public section
 
 /-!
 # DLMF §4.33 Maclaurin Series and Laurent Series (hyperbolic functions)

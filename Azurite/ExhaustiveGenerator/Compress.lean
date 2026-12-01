@@ -49,9 +49,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   (with the `∞ * 0 = 0` convention for an infinite component paired with an
   empty one). `FairCapped.lean` instantiates all of this per slot spec.
 -/
-import Azurite.ExhaustiveGenerator.Count
-import Mathlib.Data.Nat.Find
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import Azurite.ExhaustiveGenerator.Count
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Logic.Equiv.Fin.Basic
+
+@[expose] public section
 
 namespace Azurite
 

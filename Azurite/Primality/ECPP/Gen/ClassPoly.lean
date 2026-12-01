@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Primality.ECPP.Gen.Forms
-import Azurite.AzComplexFloat.Arith
-import Azurite.AzFloat.Pi
-import Azurite.AzFloat.Exp
-import Azurite.AzFloat.Sqrt
-import Azurite.AzFloat.RoundToInteger
-import Azurite.AzFloat.Conversion
-import Azurite.AzFloat.Compare
+module
+
+public import Azurite.Primality.ECPP.Gen.Forms
+public import Azurite.AzComplexFloat.Arith
+public import Azurite.AzFloat.Pi
+public import Azurite.AzFloat.Exp
+public import Azurite.AzFloat.Sqrt
+public import Azurite.AzFloat.RoundToInteger
+public import Azurite.AzFloat.Conversion
+public import Azurite.AzFloat.Compare
+
+@[expose] public section
 
 /-!
 # Hilbert class polynomials by complex floating point (generator side)
@@ -41,19 +45,19 @@ namespace Azurite.ECPP
 
 open AzComplexFloat
 
-private def N' : RoundingMode := .Nearest
+def N' : RoundingMode := .Nearest
 
-private def fmul (x y : AzFloat) (p : Nat) : AzFloat := (AzFloat.mulPrecRound x y p N').1
-private def fadd (x y : AzFloat) (p : Nat) : AzFloat := (AzFloat.addPrecRound x y p N').1
-private def fsub (x y : AzFloat) (p : Nat) : AzFloat := (AzFloat.subPrecRound x y p N').1
-private def fdiv (x y : AzFloat) (p : Nat) : AzFloat := (AzFloat.divPrecRound x y p N').1
-private def fnat (n : Nat) : AzFloat := AzFloat.ofAzNat (AzNat.ofNat n)
+def fmul (x y : AzFloat) (p : Nat) : AzFloat := (AzFloat.mulPrecRound x y p N').1
+def fadd (x y : AzFloat) (p : Nat) : AzFloat := (AzFloat.addPrecRound x y p N').1
+def fsub (x y : AzFloat) (p : Nat) : AzFloat := (AzFloat.subPrecRound x y p N').1
+def fdiv (x y : AzFloat) (p : Nat) : AzFloat := (AzFloat.divPrecRound x y p N').1
+def fnat (n : Nat) : AzFloat := AzFloat.ofAzNat (AzNat.ofNat n)
 
-private def cmul (z w : AzComplexFloat) (p : Nat) : AzComplexFloat := (mulPrecRound z w p p N' N').1
-private def csqr (z : AzComplexFloat) (p : Nat) : AzComplexFloat := (sqrPrecRound z p p N' N').1
-private def cadd (z w : AzComplexFloat) (p : Nat) : AzComplexFloat := (addPrecRound z w p p N' N').1
-private def csub (z w : AzComplexFloat) (p : Nat) : AzComplexFloat := (subPrecRound z w p p N' N').1
-private def cdiv (z w : AzComplexFloat) (p : Nat) : AzComplexFloat := (divPrecRound z w p p N' N').1
+def cmul (z w : AzComplexFloat) (p : Nat) : AzComplexFloat := (mulPrecRound z w p p N' N').1
+def csqr (z : AzComplexFloat) (p : Nat) : AzComplexFloat := (sqrPrecRound z p p N' N').1
+def cadd (z w : AzComplexFloat) (p : Nat) : AzComplexFloat := (addPrecRound z w p p N' N').1
+def csub (z w : AzComplexFloat) (p : Nat) : AzComplexFloat := (subPrecRound z w p p N' N').1
+def cdiv (z w : AzComplexFloat) (p : Nat) : AzComplexFloat := (divPrecRound z w p p N' N').1
 
 /-- `z^n` by binary powering at precision `p`. -/
 def cpow (z : AzComplexFloat) (n p : Nat) : AzComplexFloat := Id.run do

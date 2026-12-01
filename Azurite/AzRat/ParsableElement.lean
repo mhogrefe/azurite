@@ -13,8 +13,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `AzRat.toChars` / `AzRat.parse` pipeline; the char-set facts are shared
   with the `ParsableCoeff AzRat` instance.
 -/
-import Azurite.AzMvPolynomial.ParsableCoeff.AzRat
-import Azurite.AzVector.ParsableElement
+module
+
+public import Azurite.AzMvPolynomial.ParsableCoeff.AzRat
+public import Azurite.AzVector.ParsableElement
+
+@[expose] public section
 
 namespace Azurite
 

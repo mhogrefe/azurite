@@ -7,14 +7,21 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvRationalFunction.Basic
-import Azurite.AzMvPolynomial.Equiv.GcdCofactor
-import Azurite.AzMvPolynomial.Equiv.ContentDescent
-import Azurite.AzRat.Equiv.Basic
-import Azurite.AzRat.Equiv.Construct
-import Azurite.AzRat.Equiv.Conversion
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.Localization.Integral
+module
+
+public import Azurite.AzMvRationalFunction.Basic
+public import Azurite.AzMvPolynomial.Equiv.GcdCofactor
+public import Azurite.AzMvPolynomial.Equiv.ContentDescent
+public import Azurite.AzRat.Equiv.Basic
+public import Azurite.AzRat.Equiv.Construct
+public import Azurite.AzRat.Equiv.Conversion
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.Localization.Integral
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # The multivariate rational function represented by an `AzMvRationalFunction`
@@ -109,7 +116,7 @@ section Guard
 variable {num den : AzMvPolynomial n AzInt ord}
 
 /-- The cofactor gcd, sign-normalized (as used by `ofNumDen`). -/
-private noncomputable abbrev gNum (num den : AzMvPolynomial n AzInt ord) :=
+noncomputable abbrev gNum (num den : AzMvPolynomial n AzInt ord) :=
   signNorm (AzMvPolynomial.gcd (primPos num) (primPos den))
 
 /-- **Canonicity guard**: for nonzero inputs all six `ofNumDen` invariant

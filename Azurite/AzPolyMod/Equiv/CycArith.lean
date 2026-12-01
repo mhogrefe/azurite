@@ -14,12 +14,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   the wrapper `CycF` is a monoid transported from `CycT`, and the fixed-window
   power `cycPow a u = a ^ u.toNat` (`cycPow_eq`).
 -/
-import Azurite.AzPolyMod.CycArith
-import Azurite.AzPolyMod.Equiv.Cyclotomic
-import Azurite.Algorithm.Equiv.SlidingWindowPowAzNat
-import Azurite.Algorithm.Equiv.WindowPowAzNat
-import Azurite.AzZMod.CastHom
-import Azurite.Texts.CohenLenstra.Tables
+module
+
+public import Azurite.AzPolyMod.CycArith
+public import Azurite.AzPolyMod.Equiv.Cyclotomic
+public import Azurite.Algorithm.Equiv.SlidingWindowPowAzNat
+public import Azurite.Algorithm.Equiv.WindowPowAzNat
+public import Azurite.AzZMod.CastHom
+public import Azurite.Texts.CohenLenstra.Tables
+
+@[expose] public section
 
 namespace Azurite
 

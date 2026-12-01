@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Factorization
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Lemma_2_41
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Lemma_2_42
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Lemma_2_43
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Factorization
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Lemma_2_41
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Lemma_2_42
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Lemma_2_43
+
+@[expose] public section
 
 /-!
 # BPR Proposition 2.40: monic with all roots in `ConeB` ⇒ `P` is normal

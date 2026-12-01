@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section14Dixon
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section14Dixon
+
+@[expose] public section
 
 /-!
 # DLMF §5.14: Anderson's double counting
@@ -384,8 +388,10 @@ theorem andersonK_slice_x {α β γ : ℂ} (x : Fin (n + 1) → ℝ) (y : Fin n 
   · rw [Set.indicator_of_mem hx]
     by_cases hy : y ∈ dixonRegion x
     · rw [Set.indicator_of_mem hy, Set.indicator_of_mem (show (x, y) ∈ kRegion n from ⟨hx, hy⟩)]
-    · rw [Set.indicator_of_notMem hy, Set.indicator_of_notMem (fun h => hy h.2)]
-  · rw [Set.indicator_of_notMem hx, Set.indicator_of_notMem (fun h => hx h.1)]
+    · rw [Set.indicator_of_notMem hy,
+        Set.indicator_of_notMem (fun h : (x, y) ∈ kRegion n => hy h.2)]
+  · rw [Set.indicator_of_notMem hx,
+      Set.indicator_of_notMem (fun h : (x, y) ∈ kRegion n => hx h.1)]
 
 theorem andersonK_slice_y {α β γ : ℂ} (x : Fin (n + 1) → ℝ) (y : Fin n → ℝ) :
     (kRegion n).indicator (andersonK n α β γ) (x, y) =

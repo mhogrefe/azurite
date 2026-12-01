@@ -8,8 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section7Series
-import Mathlib.Algebra.Order.Field.GeomSum
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section7Series
+public import Mathlib.Algebra.Order.Field.GeomSum
+public import Mathlib.Tactic.ApplyAt
+
+@[expose] public section
 
 /-!
 # DLMF §2.7(i): Regular Singularities: Fuchs–Frobenius Theory — the solutions 2.7.4

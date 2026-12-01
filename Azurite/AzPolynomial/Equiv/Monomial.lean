@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Monomial
-import Azurite.AzPolynomial.Equiv.Basic
+module
+
+public import Azurite.AzPolynomial.Monomial
+public import Azurite.AzPolynomial.Equiv.Basic
+
+@[expose] public section
 
 namespace Azurite.AzPolynomial
 
@@ -57,7 +61,7 @@ variable {R : Type _} [Semiring R] [DecidableEq R]
     rw [hw, coeff_toPoly]
     by_cases h_i : i = n
     · rw [h_i]
-      rw [Polynomial.coeff_monomial]
+      rw [Polynomial.coeff_monomial_apply]
       simp
       dsimp [List.getCoeff]
       have ht : (List.replicate n (0 : R) ++ [a])[n]? = some a := by
@@ -67,7 +71,7 @@ variable {R : Type _} [Semiring R] [DecidableEq R]
         simp
       rw [ht]
       rfl
-    · rw [Polynomial.coeff_monomial]
+    · rw [Polynomial.coeff_monomial_apply]
       have hn : ¬(n = i) := by intro h; exact h_i h.symm
       simp [hn]
       dsimp [List.getCoeff]
@@ -96,7 +100,7 @@ variable {R : Type _} [Semiring R] [DecidableEq R]
   exact (toPoly_monomial n a).symm
 
 @[simp] lemma toPoly_erase (n : ℕ) (p : AzPolynomial R) :
-  AzPolynomial.toPoly (erase n p) = Polynomial.erase n (AzPolynomial.toPoly p) := by
+  AzPolynomial.toPoly (erase n p) = (AzPolynomial.toPoly p).erase n := by
   ext i
   rw [coeff_toPoly_eq]
   rw [Polynomial.coeff_erase]
@@ -132,7 +136,7 @@ variable {R : Type _} [Semiring R] [DecidableEq R]
       rw [coeff_toPoly_eq]
 
 @[simp] lemma ofPoly_erase (n : ℕ) (p : Polynomial R) :
-  AzPolynomial.ofPoly (Polynomial.erase n p) = erase n (AzPolynomial.ofPoly p) := by
+  AzPolynomial.ofPoly (p.erase n) = erase n (AzPolynomial.ofPoly p) := by
   rw [← toPoly_inj]
   have h := toPoly_erase n (AzPolynomial.ofPoly p)
   rw [toPoly_ofPoly p] at h
@@ -144,7 +148,7 @@ variable {R : Type _} [Semiring R] [DecidableEq R]
 @[simp] lemma coeff_monomial' (n : ℕ) (c : R) (k : ℕ) :
     coeff (monomial n c) k = if k = n then c else 0 := by
   have h := coeff_toPoly_eq (monomial n c) k
-  rw [toPoly_monomial, Polynomial.coeff_monomial] at h
+  rw [toPoly_monomial, Polynomial.coeff_monomial_apply] at h
   rw [← h]; simp [eq_comm]
 
 end Azurite.AzPolynomial

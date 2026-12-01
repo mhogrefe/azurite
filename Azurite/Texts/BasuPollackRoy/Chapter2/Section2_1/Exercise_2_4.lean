@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Field.Defs
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Algebra.Order.Ring.Defs
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Algebra.Polynomial.SpecificDegree
-import Mathlib.Algebra.Polynomial.Div
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Algebra.Order.Ring.Defs
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+public import Mathlib.Algebra.Polynomial.SpecificDegree
+public import Mathlib.Algebra.Polynomial.Div
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! # BPR Section 2.1 — Exercise 2.4: Uniqueness of the 0₊ order
 
@@ -131,8 +135,8 @@ theorem exercise_2_4
     have := coeff_X_pow_mul Q P.natTrailingDegree 0; simp at this; exact this
   have hQ0 : Q.coeff 0 = P.trailingCoeff := by
     rw [trailingCoeff]; rw [← hcm]
-    exact congrArg (fun p => Polynomial.coeff p P.natTrailingDegree) hQ.symm
-  have hQ0ne : Q.coeff 0 ≠ 0 := hQ0 ▸ trailingCoeff_nonzero_iff_nonzero.mpr hP
+    exact congrArg (fun p => AddMonoidAlgebra.coeff p P.natTrailingDegree) hQ.symm
+  have hQ0ne : Q.coeff 0 ≠ 0 := hQ0 ▸ trailingCoeff_ne_zero.mpr hP
   -- Step 2: pos P ↔ pos Q
   have hfactor : pos P ↔ pos Q := by
     rw [hQ]

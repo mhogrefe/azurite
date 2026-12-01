@@ -7,12 +7,22 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.CoeffChars
-import Mathlib.Data.String.Basic
-import Mathlib.Data.List.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Data.Rat.Defs
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Azurite.AzPolynomial.CoeffChars
+public import Mathlib.Data.String.Basic
+public import Mathlib.Data.List.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Data.Rat.Defs
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.ApplyAt
+public import Mathlib.Tactic.Have
+import all Init.Data.List.SplitOn.Basic
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite.AzPolynomial
 
@@ -168,7 +178,7 @@ lemma intToChars_natAbs (z : ℤ) :
   dsimp only
   split_ifs
   any_goals rfl
-  any_goals omega
+  omega
 
 lemma parseIntChars_intToChars (z : ℤ) : parseIntChars (intToChars z) = some z := by
   rw [intToChars_natAbs]

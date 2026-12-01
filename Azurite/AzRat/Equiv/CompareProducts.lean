@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.CompareProducts
-import Azurite.AzRat.Equiv.CompareProduct
+module
+
+public import Azurite.AzRat.CompareProducts
+public import Azurite.AzRat.Equiv.CompareProduct
+
+@[expose] public section
 
 /-!
 ## Correctness of `AzRat.compareProducts`

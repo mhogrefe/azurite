@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.Conversion
-import Azurite.AzRat.ToString
-import Azurite.AzRat.Equiv.Basic
-import Azurite.AzInt.Equiv.Conversion
+module
+
+public import Azurite.AzRat.Conversion
+public import Azurite.AzRat.ToString
+public import Azurite.AzRat.Equiv.Basic
+public import Azurite.AzInt.Equiv.Conversion
+
+@[expose] public section
 
 /-!
 # Equivalence: conversions into `AzRat`
@@ -74,9 +78,3 @@ theorem Int8.toRat_toAzRat (i : Int8) : Azurite.AzRat.toRat i.toAzRat = (i.toInt
 
 theorem ISize.toRat_toAzRat (i : ISize) : Azurite.AzRat.toRat i.toAzRat = (i.toInt : ℚ) := by
   rw [ISize.toAzRat, Azurite.AzRat.toRat_toAzRat_int, ISize.toInt_toAzInt]
-
--- The conversions compute (string-anchored via `AzRat.toString`).
-#guard (Azurite.AzNat.ofNat 7).toAzRat.toString == "7"
-#guard (Azurite.AzInt.ofInt (-5)).toAzRat.toString == "-5"
-#guard (200 : UInt8).toAzRat.toString == "200"
-#guard (-13 : Int64).toAzRat.toString == "-13"

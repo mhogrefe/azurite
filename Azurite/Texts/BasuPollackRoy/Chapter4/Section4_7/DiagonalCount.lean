@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.HomotopyFamily
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.AffineCharts
-import Mathlib.Algebra.CharP.Algebra
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.HomotopyFamily
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.AffineCharts
+public import Mathlib.Algebra.CharP.Algebra
+
+@[expose] public section
 
 /-!
 # BPR §4.7, Proposition 4.106: the diagonal-system count
@@ -71,7 +75,7 @@ theorem diagSystem_rep_zero_ne_zero (d : Fin k → ℕ) (hd : ∀ i, 1 ≤ d i)
     (x : complexProjectiveSpace R k)
     (hx : ∀ i, aeval x.rep (diagSystem (R := R) d i) = 0) : x.rep 0 ≠ 0 := by
   intro h0
-  apply Projectivization.rep_nonzero x
+  apply Projectivization.rep_ne_zero x
   funext m
   refine Fin.cases ?_ (fun i => ?_) m
   · exact h0
@@ -207,7 +211,7 @@ theorem affineSystem_common_zero_of_projective (d : Fin k → ℕ)
   have hxeq : x = mkLine (Fin.cons (1 : Ri R) g) (cons_one_ne_zero g) := by
     rw [← hchart, hg, chartMap_chartInv 0 x hx0]
   obtain ⟨c, hc, hrep⟩ : ∃ c : Ri R, c ≠ 0 ∧ x.rep = c • (Fin.cons (1 : Ri R) g) := by
-    have hmk : mkLine x.rep (Projectivization.rep_nonzero x)
+    have hmk : mkLine x.rep (Projectivization.rep_ne_zero x)
         = mkLine (Fin.cons (1 : Ri R) g) (cons_one_ne_zero g) := by
       rw [mkLine, Projectivization.mk_rep, ← hxeq]
     exact (mkLine_eq_mkLine_iff _ _ _ _).mp hmk

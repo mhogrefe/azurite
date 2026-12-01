@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Proposition_3_1
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Proposition_3_3
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_89
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Exercise_2_17
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Proposition_3_1
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Proposition_3_3
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_89
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Exercise_2_17
+
+@[expose] public section
 
 /-! # BPR §3.1, Exercise 3.1 — topology transfers along a real closed field extension
 
@@ -305,9 +309,8 @@ theorem mem_inner {G : Set (Fin (k + ℓ) → C)} (x : Fin k → C) (u : Fin ℓ
         ∈ graphBlockSet G ∩ ball1Set ∩ ball2Set ↔
       (yv ∈ G ∧ euclideanNormSq (yv ∘ Fin.castAdd ℓ - x) < (dlt 0) ^ 2
         ∧ (rr 0) ^ 2 ≤ euclideanNormSq (yv ∘ Fin.natAdd k - u)) := by
-  rw [Set.mem_inter_iff, Set.mem_inter_iff, graphBlockSet, Set.mem_ofPred_eq, ball1Set,
-    Set.mem_ofPred_eq, ball2Set, Set.mem_ofPred_eq, eval_distSqPoly, eval_distSqPoly,
-    append_comp_natAdd]
+  simp only [Set.mem_inter_iff, graphBlockSet, ball1Set, ball2Set, Set.mem_ofPred_eq,
+    eval_distSqPoly, append_comp_natAdd]
   simp only [xIdx, uIdx, rIdx, dltIdx, yIdx, vIdx, Fin.append_left, Fin.append_right]
   rw [show (∑ i, (yv (Fin.castAdd ℓ i) - x i) ^ 2) = euclideanNormSq (yv ∘ Fin.castAdd ℓ - x) from by
         simp only [euclideanNormSq, Pi.sub_apply, Function.comp_apply],

@@ -31,13 +31,17 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   specification (factor verdicts are nontrivial divisors of `m`; gcd
   verdicts are monic and generate the pair ideal) transfers verbatim.
 -/
-import Azurite.AzPolynomial.DivModByMonic
-import Azurite.AzPolynomial.SMul
-import Azurite.AzZMod.Conversion
-import Azurite.AzZMod.Instances
-import Azurite.AzMvPolynomial.ParsableCoeff.AzZMod
-import Azurite.AzZMod.ToString
-import Azurite.AzInt.ExtendedGcd
+module
+
+public import Azurite.AzPolynomial.DivModByMonic
+public import Azurite.AzPolynomial.SMul
+public import Azurite.AzZMod.Conversion
+public import Azurite.AzZMod.Instances
+public import Azurite.AzMvPolynomial.ParsableCoeff.AzZMod
+public import Azurite.AzZMod.ToString
+public import Azurite.AzInt.ExtendedGcd
+
+@[expose] public section
 
 namespace Azurite.AzPolynomial
 

@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section13Taylor
-import Mathlib.Combinatorics.Enumerative.Stirling
-import Mathlib.Analysis.Complex.RemovableSingularity
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section13Taylor
+public import Mathlib.Combinatorics.Enumerative.Stirling
+public import Mathlib.Analysis.Complex.RemovableSingularity
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Data.Nat.Choose.Bounds
+
+@[expose] public section
 
 /-!
 # DLMF §4.13: the Stirling generating function and a Lagrange reversion

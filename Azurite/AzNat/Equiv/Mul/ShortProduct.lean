@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Mul.ShortProduct
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.ModPow2
+module
+
+public import Azurite.AzNat.Mul.ShortProduct
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.ModPow2
+
+@[expose] public section
 
 /-!
 # Correctness of the short products

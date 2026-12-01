@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Equiv.CauchyIndexSubres
-import Azurite.AzPolynomial.Equiv.Map
-import Azurite.AzPolynomial.Equiv.TarskiQuerySubres
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Theorem_4_33
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Theorem_8_51
-import Azurite.AzInt.Equiv.RingEquiv
+module
+
+public import Azurite.AzPolynomial.Equiv.CauchyIndexSubres
+public import Azurite.AzPolynomial.Equiv.Map
+public import Azurite.AzPolynomial.Equiv.TarskiQuerySubres
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Theorem_4_33
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Theorem_8_51
+public import Azurite.AzInt.Equiv.RingEquiv
+
+@[expose] public section
 
 /-!
 # Transport of `cauchyIndex` across an order-preserving ring homomorphism

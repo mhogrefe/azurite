@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter6.Section14
+module
+
+public import Azurite.Texts.DLMF.Chapter6.Section14
+
+@[expose] public section
 
 /-!
 # DLMF §6.14(ii): other integrals
@@ -485,7 +489,8 @@ theorem intervalIntegrable_of_log_bound {h : ℝ → ℝ} (hc : ContinuousOn h (
     refine hlog.mono' ((hc.mono Ioc_subset_Ioi_self).aestronglyMeasurable measurableSet_Ioc)
       ((ae_restrict_iff' measurableSet_Ioc).2 (Eventually.of_forall fun t ht => ?_))
     rw [Real.norm_eq_abs]; exact h01 t ht
-  · exact ((hc.mono fun t ht => lt_of_lt_of_le one_pos ht.1).integrableOn_Icc).mono_set
+  · exact ((hc.mono fun t (ht : t ∈ Icc (1 : ℝ) _) =>
+      lt_of_lt_of_le one_pos ht.1).integrableOn_Icc).mono_set
       Ioc_subset_Icc_self
 
 /-- **6.14.5** (real form, improper): `∫_0^∞ cos t Ci(t) dt = −π/4`. -/

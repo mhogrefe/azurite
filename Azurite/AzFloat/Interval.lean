@@ -7,9 +7,24 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.ExpApprox
-import Azurite.AzFloat.PiBracket
-import Azurite.AzFloat.ToString
+module
+
+public import Azurite.AzFloat.ExpApprox
+public import Azurite.AzFloat.PiBracket
+public import Azurite.AzFloat.ToString
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+import all Init.Data.Repr
+import all Init.Data.Int.Repr
+import all Init.Data.String.Basic
+import all Init.Data.String.Defs
+import all Init.Data.String.Slice
+import all Init.Data.String.TakeDrop
+import all Init.Data.String.Pattern.Basic
+import all Init.Data.String.Pattern.String
+
+@[expose] public section
 
 /-!
 # Interval evaluation with directed rounding

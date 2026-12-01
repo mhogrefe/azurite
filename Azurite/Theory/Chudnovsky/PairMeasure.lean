@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Chudnovsky.Transfer
-import Azurite.Theory.Feldman.Theorem4
-import Mathlib.NumberTheory.Real.Irrational
-import Mathlib.RingTheory.Localization.Integral
+module
+
+public import Azurite.Theory.Chudnovsky.Transfer
+public import Azurite.Theory.Feldman.Theorem4
+public import Mathlib.NumberTheory.Real.Irrational
+public import Mathlib.RingTheory.Localization.Integral
+
+@[expose] public section
 
 /-!
 # Transcendence measures for a pair of numbers

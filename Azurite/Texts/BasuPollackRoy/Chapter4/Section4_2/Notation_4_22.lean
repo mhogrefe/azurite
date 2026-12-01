@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_13
-import Mathlib.Algebra.Polynomial.Degree.Defs
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_13
+public import Mathlib.Algebra.Polynomial.Degree.Defs
+
+@[expose] public section
 
 /-!
 # BPR Notation 4.22: Sylvester-Habicht matrix `SyHa_j(P, Q)`

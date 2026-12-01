@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.BoundedGerms
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.PuiseuxLimit
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.BoundedGerms
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.PuiseuxLimit
+
+@[expose] public section
 
 /-! # BPR §3.3 — Proposition 3.18: continuous extension of a bounded semialgebraic function
 

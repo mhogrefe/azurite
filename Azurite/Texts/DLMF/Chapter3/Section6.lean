@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter2.Section9Recessive
-import Mathlib.Algebra.Group.ForwardDiff
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section9Recessive
+public import Mathlib.Algebra.Group.ForwardDiff
+
+@[expose] public section
 
 /-!
 # DLMF §3.6(i)–(ii): linear difference equations, homogeneous equations

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Rounding.Int
-import Azurite.Rounding.NatDivPow
-import Mathlib.Algebra.Order.Floor.Ring
+module
+
+public import Azurite.Rounding.Int
+public import Azurite.Rounding.NatDivPow
+public import Mathlib.Algebra.Order.Floor.Ring
+
+@[expose] public section
 
 /-!
 # Bridge between `natBotSet` and `intSet` rounding
@@ -76,10 +80,10 @@ private lemma natBot_int_tiebreak_value_agree {x : ℝ} (hx : 0 ≤ x)
   -- Parity equivalences.
   have hF_parity : Even (natBotToNat Fn) ↔ Even (toInt Fi) := by
     rw [hFn_natBot, hFi_int]
-    rw [← Int.even_coe_nat ⌊x⌋.toNat, Int.toNat_of_nonneg hxf]
+    rw [← Int.even_natCast ⌊x⌋.toNat, Int.toNat_of_nonneg hxf]
   have hC_parity : Even (natBotToNat Cn) ↔ Even (toInt Ci) := by
     rw [hCn_natBot, hCi_int]
-    rw [← Int.even_coe_nat ⌈x⌉.toNat, Int.toNat_of_nonneg hxc]
+    rw [← Int.even_natCast ⌈x⌉.toNat, Int.toNat_of_nonneg hxc]
   show (natBotTiebreak Fn Cn).val = (intTiebreak Fi Ci).val
   unfold natBotTiebreak intTiebreak
   by_cases hFE : Even (toInt Fi)

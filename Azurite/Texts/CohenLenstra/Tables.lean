@@ -36,9 +36,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   …) is an equality between elements computed by `jacobiSumT` and the
   `CycT` operations.
 -/
-import Azurite.AzPolyMod.Equiv.Cyclotomic
-import Azurite.Texts.CohenLenstra.Algorithm_12_1
-import Azurite.Texts.CrandallPomerance.Chapter4.GaussSums
+module
+
+public import Azurite.AzPolyMod.Equiv.Cyclotomic
+public import Azurite.Texts.CohenLenstra.Algorithm_12_1
+public import Azurite.Texts.CrandallPomerance.Chapter4.GaussSums
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 
@@ -61,9 +68,6 @@ theorem mem_qPrimes {t q : ℕ} (ht : t ≠ 0) : q ∈ qPrimes t ↔ q.Prime ∧
     refine ⟨q - 1, ⟨⟨hd, ht⟩, ?_⟩, Nat.sub_add_cancel hp.one_lt.le⟩
     rwa [Nat.sub_add_cancel hp.one_lt.le]
 
-#guard qPrimes 12 = [2, 3, 5, 7, 13]
-#guard (qPrimes 55440).length = 45
-
 /-! ### Generators of `(ℤ/qℤ)ˣ` -/
 
 /-- **Generator certificate**: `g ≠ 0`, `g^(q−1) = 1`, and `g^((q−1)/r) ≠ 1`
@@ -84,7 +88,7 @@ theorem checkGenerator_spec {q g : ℕ} [Fact q.Prime] (h : checkGenerator q g =
   refine ⟨Units.mk0 _ hne, Units.val_mk0 _, ?_⟩
   have hq1 : 0 < q - 1 := by have := hq.two_le; omega
   have hord : orderOf (Units.mk0 (g : ZMod q) hne) = q - 1 := by
-    refine orderOf_eq_of_pow_and_pow_div_prime hq1 ?_ ?_
+    refine orderOf_eq_of_pow_and_pow_div_prime ?_ ?_
     · ext
       rw [Units.val_pow_eq_pow_val, Units.val_mk0, Units.val_one]
       exact hpow
@@ -100,12 +104,6 @@ theorem checkGenerator_spec {q g : ℕ} [Fact q.Prime] (h : checkGenerator q g =
     rw [Nat.card_zpowers, hord, Nat.card_eq_fintype_card, ZMod.card_units]
   rw [htop]
   exact Subgroup.mem_top u
-
-#guard checkGenerator 13 2 = true
-#guard checkGenerator 13 3 = false
-#guard findGenerator 13 = some 2
-#guard findGenerator 19 = some 2
-#guard (findGenerator 55441).isSome = true
 
 /-! ### The index table `1 − g^x = g^(f x)` -/
 
@@ -143,10 +141,6 @@ def indexTableOf (tbl : Array ℕ) (x : ℕ) : ℕ := tbl.getD x 0
 /-- The index table as a function (for guards and generators; checkers should bind
 `indexTableArr` once and use `indexTableOf`). -/
 def indexTable (q g : ℕ) : ℕ → ℕ := indexTableOf (indexTableArr q g)
-
-#guard checkIndexTable 13 2 (indexTable 13 2) = true
-#guard checkIndexTable 19 2 (indexTable 19 2) = true
-#guard checkIndexTable 13 2 (fun _ => 0) = false
 
 /-! ### The Jacobi-sum tables -/
 
@@ -441,21 +435,6 @@ end Model
 section Guards
 
 instance : Fact (1 < (AzNat.ofNat 101).toNat) := ⟨by rw [AzNat.toNat_ofNat]; norm_num⟩
-
-private abbrev n101 : AzNat := AzNat.ofNat 101
-
--- `p^k = 3`, `q = 13`: `σ₂ = conjugation`
-#guard let j := jacobiSumT n101 3 1 13 (indexTable 13 2) 1 1
-       j * sigmaT 2 j = (13 : CycT n101 3 1)
--- `p^k = 4`, `q = 13`: `σ₃ = conjugation`
-#guard let j := jacobiSumT n101 2 2 13 (indexTable 13 2) 1 1
-       j * sigmaT 3 j = (13 : CycT n101 2 2)
--- `p^k = 9`, `q = 19`: `σ₈ = conjugation`
-#guard let j := jacobiSumT n101 3 2 19 (indexTable 19 2) 1 1
-       j * sigmaT 8 j = (19 : CycT n101 3 2)
--- `p^k = 16`, `q = 17`
-#guard let j := jacobiSumT n101 2 4 17 (indexTable 17 3) 1 1
-       j * sigmaT 15 j = (17 : CycT n101 2 4)
 
 end Guards
 

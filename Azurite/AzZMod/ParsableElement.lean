@@ -16,9 +16,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `parse` round-trip reused from `Equiv/Parse.lean` and `NeZero m.toNat` carried
   wherever `parse` is involved.
 -/
-import Azurite.AzZMod.Equiv.Parse
-import Azurite.AzVector.ParsableElement
-import Azurite.AzNat.Equiv.ToStringBase
+module
+
+public import Azurite.AzZMod.Equiv.Parse
+public import Azurite.AzVector.ParsableElement
+public import Azurite.AzNat.Equiv.ToStringBase
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

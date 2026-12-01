@@ -10,8 +10,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Equivalence proofs for AzMatrix negation.
 -/
-import Azurite.AzMatrix.Operations
-import Mathlib.Algebra.Group.Pi.Basic
+module
+
+public import Azurite.AzMatrix.Operations
+public import Mathlib.Algebra.Group.Pi.Basic
+
+@[expose] public section
 
 namespace Azurite
 variable {R : Type _} [Neg R] {m n : Nat}

@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Combinatorics.Landau
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Azurite.Algorithm.Equiv.PrimeSieve
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Nat.PrimeFin
-import Mathlib.Data.Nat.Find
+module
+
+public import Azurite.AzNat.Combinatorics.Landau
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Azurite.Algorithm.Equiv.PrimeSieve
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Data.Nat.PrimeFin
+public import Mathlib.Data.Nat.Find
+
+@[expose] public section
 
 /-!
 ## Correctness of `AzNat.landauFunctionPrefix`

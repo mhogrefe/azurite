@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section5GaussLegendre
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section5GaussLegendre
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # DLMF §3.5(v): the Gauss formula for a logarithmic weight function

@@ -14,11 +14,27 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Algebra.Polynomial.RuleOfSigns
-import Azurite.Theory.CatalanIrrational.Energy.BarrierBracketRootSimplicity
-import Azurite.Theory.CatalanIrrational.Energy.BarrierGlobalMaxReduction
-import Azurite.Theory.CatalanIrrational.FirstBarrier.BarrierCaseOnePointY1
+module
+
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+public import Mathlib.Algebra.Polynomial.RuleOfSigns
+public import Azurite.Theory.CatalanIrrational.Energy.BarrierBracketRootSimplicity
+public import Azurite.Theory.CatalanIrrational.Energy.BarrierGlobalMaxReduction
+public import Azurite.Theory.CatalanIrrational.FirstBarrier.BarrierCaseOnePointY1
+import all Mathlib.Algebra.Polynomial.CoeffList
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+import all Init.Data.Repr
+import all Init.Data.Int.Repr
+import all Init.Data.String.Basic
+import all Init.Data.String.Defs
+import all Init.Data.String.Slice
+import all Init.Data.String.TakeDrop
+import all Init.Data.String.Pattern.Basic
+import all Init.Data.String.Pattern.String
+
+@[expose] public section
 
 namespace OAI
 
@@ -286,7 +302,7 @@ private theorem barrierCase1X_brackets_disjoint {m n : ℤ}
   all_goals norm_num [barrierBracketLeft, barrierBracketRight] at hx0 hx1 hy0 hy1
   all_goals linarith
 
-private def barrierCase1XChosenRoot (m : ℤ) : ℝ :=
+def barrierCase1XChosenRoot (m : ℤ) : ℝ :=
   if hm : m ∈ barrierCase1XBrackets then
     Classical.choose (barrierCase1AX_root_in_each_bracket m hm)
   else 0
@@ -299,7 +315,7 @@ private theorem barrierCase1XChosenRoot_spec (m : ℤ)
   simpa only [barrierCase1XChosenRoot, dite_eq_left hm] using
     Classical.choose_spec (barrierCase1AX_root_in_each_bracket m hm)
 
-private def barrierCase1XChosenRoots : Finset ℝ := by
+def barrierCase1XChosenRoots : Finset ℝ := by
   classical
   exact barrierCase1XBrackets.toFinset.image barrierCase1XChosenRoot
 

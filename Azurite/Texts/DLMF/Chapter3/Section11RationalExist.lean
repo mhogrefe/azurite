@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section11Rational
-import Azurite.Texts.DLMF.Chapter3.Section11Remez
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section11Rational
+public import Azurite.Texts.DLMF.Chapter3.Section11Remez
+
+@[expose] public section
 
 /-!
 # DLMF §3.11(iii): existence of minimax rational approximations
@@ -284,7 +288,7 @@ theorem dlmf_3_11_iii_exists (hab : a < b) {f w : ℝ → ℝ} (hf : ContinuousO
     simp only [t] at h
     have hba : b - a ≠ 0 := (sub_pos.mpr hab).ne'
     have h2 := add_left_cancel h
-    rw [div_left_inj' (by positivity), mul_right_inj' hba] at h2
+    rw [div_left_inj₀ (by positivity), mul_right_inj' hba] at h2
     have : ((i : ℕ) : ℝ) = j := h2
     exact Fin.ext (by exact_mod_cast this)
   have htI : ∀ i, t i ∈ Icc a b := fun i => by

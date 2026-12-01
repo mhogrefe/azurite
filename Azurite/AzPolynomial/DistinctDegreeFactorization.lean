@@ -47,10 +47,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `Azurite/Texts/GathenGerhard/Chapter14/Algorithm_14_3.lean` by transporting GG
   Theorem 14.4 along `toPoly`.
 -/
-import Azurite.AzPolynomial.GcdEuclid
-import Azurite.AzPolyMod.Basic
-import Azurite.AzPolynomial.Gcd
-import Azurite.AzZMod.Field
+module
+
+public import Azurite.AzPolynomial.GcdEuclidCsimp
+public import Azurite.AzPolyMod.Basic
+public import Azurite.AzPolynomial.Gcd
+public import Azurite.AzZMod.Field
+
+@[expose] public section
 
 namespace Azurite.AzPolynomial
 

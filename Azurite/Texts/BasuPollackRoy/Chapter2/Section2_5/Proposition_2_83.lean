@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Theorem_2_77
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.SemialgebraicFunction
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Theorem_2_77
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.SemialgebraicFunction
+
+@[expose] public section
 
 /-! # BPR Proposition 2.83: image and inverse image under a semialgebraic function
 

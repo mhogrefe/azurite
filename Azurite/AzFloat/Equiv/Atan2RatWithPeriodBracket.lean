@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Atan2RatWithPeriodBracket
-import Azurite.AzFloat.Equiv.Atan2RatBracket
-import Azurite.AzFloat.Equiv.Atan2WithPeriodBracket
+module
+
+public import Azurite.AzFloat.Atan2RatWithPeriodBracket
+public import Azurite.AzFloat.Equiv.Atan2RatBracket
+public import Azurite.AzFloat.Equiv.Atan2WithPeriodBracket
+
+@[expose] public section
 
 /-!
 # Equivalence: the bracket of `atan2 (y, x) u / (2π)` for rationals

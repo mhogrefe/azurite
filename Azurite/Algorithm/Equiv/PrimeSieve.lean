@@ -29,12 +29,19 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Bit accesses transport along `testBit_eq_toNat_testBit` and
   `toNat_clearBit`/`toNat_lowMask` to `Nat.testBit` arithmetic.
 -/
-import Azurite.Algorithm.PrimeSieve
-import Azurite.AzNat.Equiv.TestBit
-import Azurite.AzNat.Equiv.ClearBit
-import Azurite.AzNat.Equiv.LowMask
-import Mathlib.Data.Nat.Bitwise
-import Mathlib.Data.Nat.Prime.Basic
+module
+
+public import Azurite.Algorithm.PrimeSieve
+public import Azurite.AzNat.Equiv.TestBit
+public import Azurite.AzNat.Equiv.ClearBit
+public import Azurite.AzNat.Equiv.LowMask
+public import Mathlib.Data.Nat.Bitwise
+public import Mathlib.Data.Nat.Prime.Basic
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

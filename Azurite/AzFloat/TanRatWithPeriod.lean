@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.TanWithPeriod
+module
+
+public import Azurite.AzFloat.TanWithPeriod
+
+@[expose] public section
 
 /-!
 ## The tangent with a period of a rational: `tan (2π q / u)`

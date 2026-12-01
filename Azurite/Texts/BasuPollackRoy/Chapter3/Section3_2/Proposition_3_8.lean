@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.ConvexProduct
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.Proposition_3_7
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.ConvexProduct
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.Proposition_3_7
+
+@[expose] public section
 
 /-! # BPR §3.2, Proposition 3.8 — the open cube is semialgebraically connected
 

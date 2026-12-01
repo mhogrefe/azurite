@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section3LaplaceCoeff
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section3LaplaceCoeff
+
+@[expose] public section
 
 /-!
 # DLMF §2.3(iv): differentiable asymptotic expansions at an endpoint

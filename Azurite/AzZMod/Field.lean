@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzZMod.Inv
-import Azurite.AzZMod.Equiv.Inv
-import Azurite.AzZMod.Instances
-import Azurite.AzZMod.ToString
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Algebra.Field.Basic
+module
+
+public import Azurite.AzZMod.Inv
+public import Azurite.AzZMod.Equiv.Inv
+public import Azurite.AzZMod.Instances
+public import Azurite.AzZMod.ToString
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Algebra.Field.Basic
+
+@[expose] public section
 
 /-!
 ## `ℤ / p` is a field for prime `p`

@@ -7,11 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section6Miller
-import Azurite.Texts.DLMF.Chapter3.Section6Olver
-import Azurite.Texts.BrentZimmermann.Chapter4.BesselRecurrence
-import Azurite.Texts.BrentZimmermann.Chapter4.PowerSeriesEval
-import Mathlib.Analysis.SpecialFunctions.Stirling
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section6Miller
+public import Azurite.Texts.DLMF.Chapter3.Section6Olver
+public import Azurite.Texts.BrentZimmermann.Chapter4.BesselRecurrence
+public import Azurite.Texts.BrentZimmermann.Chapter4.PowerSeriesEval
+public import Mathlib.Analysis.SpecialFunctions.Stirling
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # DLMF §3.6(vi), Example 1: Bessel functions

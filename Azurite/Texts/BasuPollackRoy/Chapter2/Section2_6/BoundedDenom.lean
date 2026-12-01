@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.ConstPuiseux
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Lemma_2_95
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.OddMultiplicityRoot
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.RootSequence
-import Mathlib.Algebra.Polynomial.Monic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.ConstPuiseux
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Lemma_2_95
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.OddMultiplicityRoot
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.RootSequence
+public import Mathlib.Algebra.Polynomial.Monic
+
+@[expose] public section
 
 /-! # BPR §2.6 — bounded denominators and the stabilized step
 

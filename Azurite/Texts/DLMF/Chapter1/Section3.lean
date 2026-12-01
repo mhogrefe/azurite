@@ -7,36 +7,40 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Basic.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.IsDiag
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.Basis
-import Mathlib.LinearAlgebra.Vandermonde
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Algebra.Polynomial.Monic
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Analysis.Normed.Group.InfiniteSum
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.LinearAlgebra.Multilinear.Basic
-import Mathlib.Order.Interval.Finset.Fin
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.Topology.Algebra.InfiniteSum.Constructions
-import Mathlib.Topology.Algebra.InfiniteSum.Order
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Analysis.InnerProductSpace.JointEigenspace
-import Mathlib.Analysis.Matrix.Spectrum
-import Azurite.Texts.DLMF.Chapter1.Section2
+module
+
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.IsDiag
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Matrix.Basis
+public import Mathlib.LinearAlgebra.Vandermonde
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Algebra.Polynomial.BigOperators
+public import Mathlib.Algebra.Polynomial.Monic
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Analysis.Normed.Group.InfiniteSum
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.LinearAlgebra.Multilinear.Basic
+public import Mathlib.Order.Interval.Finset.Fin
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.Topology.Algebra.InfiniteSum.Constructions
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.Analysis.InnerProductSpace.JointEigenspace
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Azurite.Texts.DLMF.Chapter1.Section2
+
+@[expose] public section
 
 /-!
 # DLMF §1.3: Determinants, Linear Operators, and Spectral Expansions
@@ -403,7 +407,7 @@ theorem dlmf_1_3_10 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
   · rintro (horth | ⟨j, hj⟩)
     · have hAA : A * Aᵀ = diagonal fun j => ∑ k, A j k ^ 2 := by
         ext j k
-        rw [mul_apply, diagonal_apply]
+        rw [Matrix.mul_apply, diagonal_apply]
         by_cases hjk : j = k
         · subst hjk
           simp [sq]
@@ -988,7 +992,7 @@ theorem det_eq_det_submatrix_compl {ι : Type*} [Fintype ι] [DecidableEq ι]
     congr 1
     ext ⟨i, hi⟩ ⟨j, hj⟩
     have hi' : i ∈ T := by simpa [b] using hi
-    rw [toSquareBlock_def, of_apply, hT i hi', one_apply]
+    rw [toSquareBlock_def, of_apply, hT i hi', Matrix.one_apply]
     simp only [Subtype.mk.injEq]
   rw [h1, mul_one]
   let e : {a // b a = 0} ≃ {i // i ∉ T} :=
@@ -1008,7 +1012,7 @@ theorem det_one_add_eq_sum_compl {ι : Type*} [Fintype ι] [DecidableEq ι] (B :
   refine sum_congr rfl fun T _ => ?_
   change (Matrix.of (T.piecewise (1 : Matrix ι ι ℂ) B)).det = _
   rw [det_eq_det_submatrix_compl (Matrix.of (T.piecewise (1 : Matrix ι ι ℂ) B)) T
-    fun i hi j => by simp [Finset.piecewise, hi, one_apply]]
+    fun i hi j => by simp [Finset.piecewise, hi, Matrix.one_apply]]
   congr 1
   ext ⟨i, hi⟩ ⟨j, hj⟩
   simp [Finset.piecewise, hi]
@@ -1089,7 +1093,7 @@ theorem infDet_eq_sum_hillMinor (a : ℤ → ℤ → ℂ) (n : ℕ) :
   have h1 : (Matrix.of fun j k : Fin (2 * n + 1) => a ((j : ℕ) - n : ℤ) ((k : ℕ) - n : ℤ)) =
       1 + Matrix.of fun j k : Fin (2 * n + 1) => b (shiftZ n j) (shiftZ n k) := by
     ext j k
-    simp only [Matrix.add_apply, Matrix.of_apply, one_apply, hb, shiftZ]
+    simp only [Matrix.add_apply, Matrix.of_apply, hb, shiftZ]
     by_cases hjk : j = k
     · subst hjk
       simp
@@ -1267,7 +1271,7 @@ theorem dlmf_1_3_iv_spectral {n : ℕ} {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.
       Sᴴ * A * S = diagonal fun i => (ev i : ℂ) := by
   obtain ⟨S, ev, hS, hcol, hdiag⟩ := exists_unitary_diagonalization hA
   refine ⟨S, ev, fun i j => ?_, hcol, mem_unitaryGroup_iff'.mpr hS, inv_eq_left_inv hS, hdiag⟩
-  rw [scalarProduct_col, hS, one_apply]
+  rw [scalarProduct_col, hS, Matrix.one_apply]
   exact if_congr eq_comm rfl rfl
 
 /-- **DLMF §1.3(iv)**, the real symmetric case: `S` is an orthogonal transformation,

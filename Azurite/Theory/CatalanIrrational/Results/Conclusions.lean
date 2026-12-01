@@ -14,9 +14,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.CatalanIrrational.Arithmetic.FinitePlaceAssembly
-import Azurite.Theory.CatalanIrrational.Arithmetic.PrimeNonvanishing
-import Azurite.Theory.CatalanIrrational.Determinants.RealDeterminantUpper
+module
+
+public import Azurite.Theory.CatalanIrrational.Arithmetic.FinitePlaceAssembly
+public import Azurite.Theory.CatalanIrrational.Arithmetic.PrimeNonvanishing
+public import Azurite.Theory.CatalanIrrational.Determinants.RealDeterminantUpper
+
+@[expose] public section
 
 namespace OAI
 

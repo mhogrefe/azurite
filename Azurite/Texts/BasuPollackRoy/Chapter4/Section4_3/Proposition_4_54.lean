@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Hermite
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Proposition_4_55
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Hermite
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Proposition_4_55
+
+@[expose] public section
 
 /-!
 # BPR Proposition 4.54: Hermite's quadratic form as a trace

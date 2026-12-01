@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.NonsingularProjectiveZero
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.NonsingularProjectiveZero
+
+@[expose] public section
 
 /-!
 # BPR §4.7, Proposition 4.106: rank of the projective Jacobian and maximal minors
@@ -144,7 +148,7 @@ theorem projJacobian_rank_lt_iff_forall_det_eq_zero
     obtain ⟨c, hc⟩ : ∃ c, x.rep c ≠ 0 := by
       by_contra h
       push Not at h
-      exact x.rep_nonzero (funext h)
+      exact x.rep_ne_zero (funext h)
     have hcol := projJacobian_col_mem_span_of_common_zero hP hx c hc
     rw [← hM] at hcol
     have hiff := rank_eq_iff_det_submatrix_succAbove_ne_zero M c hcol

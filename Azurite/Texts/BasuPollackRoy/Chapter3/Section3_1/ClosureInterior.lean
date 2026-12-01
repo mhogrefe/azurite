@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Topology
-import Mathlib.Topology.Closure
-import Mathlib.Topology.Order
-import Mathlib.Topology.Constructions
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Topology
+public import Mathlib.Topology.Closure
+public import Mathlib.Topology.Order
+public import Mathlib.Topology.Constructions
+
+@[expose] public section
 
 /-! # BPR §3.1 — closure, interior, and the relative topology on `R^k`
 

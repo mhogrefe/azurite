@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.RealizationInvariance
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.RealizationInvariance
+
+@[expose] public section
 
 /-!
 # Prenex Normal Form
@@ -295,7 +299,7 @@ theorem prenex_normal_form [Infinite σ] [DecidableEq σ]
     -- Use De Morgan: A ∪ B = (Aᶜ ∩ Bᶜ)ᶜ
     rw [show Ψ₁.realization (C := C) ∪ Ψ₂.realization (C := C) =
         ((Ψ₁.realization (C := C))ᶜ ∩ (Ψ₂.realization (C := C))ᶜ)ᶜ from by
-          simp [Set.compl_inter, compl_compl]]
+          simp [compl_compl]]
     rw [hE₁', hE₂', hE_and, hE_final]
   | exists_ x Φ ih =>
     obtain ⟨Ψ, hP, hE⟩ := ih
@@ -325,7 +329,7 @@ theorem prenex_normal_form [Infinite σ] [DecidableEq σ]
     -- Aᶜ ∪ B = (A ∩ Bᶜ)ᶜ
     rw [show (Ψ₁.realization (C := C))ᶜ ∪ Ψ₂.realization (C := C) =
         (Ψ₁.realization (C := C) ∩ (Ψ₂.realization (C := C))ᶜ)ᶜ from by
-      simp [Set.compl_inter, compl_compl]]
+      simp [compl_compl]]
     rw [hE₂', hE_and, hE_final]
 
 end Formula

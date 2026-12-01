@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.AtanhBracket
-import Azurite.AzFloat.LnP1
+module
+
+public import Azurite.AzFloat.Equiv.AtanhBracket
+public import Azurite.AzFloat.LnP1
+
+@[expose] public section
 
 /-!
 ## The inverse hyperbolic tangent of a rational

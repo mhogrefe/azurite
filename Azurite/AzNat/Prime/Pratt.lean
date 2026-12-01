@@ -38,10 +38,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
   All arithmetic is limb-level (`AzZMod.powAzNat`, `AzNat` mul/div/pow).
 -/
-import Azurite.AzNat.Prime.MillerRabin
-import Azurite.AzNat.Prime.IsPrime
-import Azurite.AzNat.Pow
-import Azurite.AzNat.Pow2
+module
+
+public import Azurite.AzNat.Prime.MillerRabin
+public import Azurite.AzNat.Prime.IsPrime
+public import Azurite.AzNat.Pow
+public import Azurite.AzNat.Pow2
+
+@[expose] public section
 
 namespace Azurite
 

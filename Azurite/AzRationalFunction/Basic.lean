@@ -7,15 +7,22 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Gcd
-import Azurite.AzPolynomial.Compare
-import Azurite.AzPolynomial.Content
-import Azurite.AzPolynomial.Neg
-import Azurite.AzPolynomial.Monomial
-import Azurite.AzNat.Equiv.Gcd
-import Azurite.AzInt.Equiv.Compare
-import Azurite.AzRat.Construct
-import Azurite.AzRat.Conversion
+module
+
+public import Azurite.AzPolynomial.Gcd
+public import Azurite.AzPolynomial.Compare
+public import Azurite.AzPolynomial.Content
+public import Azurite.AzPolynomial.Neg
+public import Azurite.AzPolynomial.Monomial
+public import Azurite.AzNat.Equiv.Gcd
+public import Azurite.AzInt.Equiv.Compare
+public import Azurite.AzRat.Construct
+public import Azurite.AzRat.Conversion
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # `AzRationalFunction`: computable rational functions over `ℤ`
@@ -74,12 +81,12 @@ structure AzRationalFunction where
 
 namespace AzRationalFunction
 
-private theorem one_content : (1 : AzPolynomial AzInt).content = 1 := by decide
+theorem one_content : (1 : AzPolynomial AzInt).content = 1 := by decide
 
-private theorem one_lc_pos : (0 : AzInt) < (1 : AzPolynomial AzInt).leadingCoeff := by
+theorem one_lc_pos : (0 : AzInt) < (1 : AzPolynomial AzInt).leadingCoeff := by
   decide
 
-private theorem coprime_one_one :
+theorem coprime_one_one :
     AzPolynomial.coprime (1 : AzPolynomial AzInt) 1 = true := by decide
 
 instance : Zero AzRationalFunction :=

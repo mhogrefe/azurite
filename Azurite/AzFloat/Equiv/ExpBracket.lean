@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.ExpBracket
-import Azurite.AzFloat.Equiv.Ln2Bracket
-import Azurite.AzFloat.Equiv.DirectedRounding
-import Azurite.AzNat.Equiv.ExpSplit
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.Sub
+module
+
+public import Azurite.AzFloat.ExpBracket
+public import Azurite.AzFloat.Equiv.Ln2Bracket
+public import Azurite.AzFloat.Equiv.DirectedRounding
+public import Azurite.AzNat.Equiv.ExpSplit
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.Sub
+
+@[expose] public section
 
 /-!
 # Equivalence: brackets of `exp` at dyadic rationals

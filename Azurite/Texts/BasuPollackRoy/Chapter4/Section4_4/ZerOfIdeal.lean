@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Theorem_4_61
-import Mathlib.RingTheory.Nullstellensatz
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Theorem_4_61
+public import Mathlib.RingTheory.Nullstellensatz
+
+@[expose] public section
 
 /-!
 # BPR §4.4: zero set of an ideal over an extension field

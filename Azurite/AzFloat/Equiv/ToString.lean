@@ -7,19 +7,26 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.ToString
-import Azurite.AzFloat.Equiv.Div
-import Azurite.AzFloat.Equiv.Precision
-import Azurite.AzFloat.Equiv.Rounding
-import Azurite.AzNat.Equiv.Conversion
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Azurite.AzNat.Equiv.OfLimbDigits
-import Azurite.AzNat.Equiv.Pow
-import Azurite.AzRat.Equiv.Mul
-import Azurite.AzRat.Equiv.FromSci
-import Azurite.AzRat.Equiv.Pow
-import Azurite.AzRat.Equiv.Unary
-import Azurite.AzRat.Equiv.ToSci
+module
+
+public import Azurite.AzFloat.ToString
+public import Azurite.AzFloat.Equiv.Div
+public import Azurite.AzFloat.Equiv.Precision
+public import Azurite.AzFloat.Equiv.Rounding
+public import Azurite.AzNat.Equiv.Conversion
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Azurite.AzNat.Equiv.OfLimbDigits
+public import Azurite.AzNat.Equiv.Pow
+public import Azurite.AzRat.Equiv.Mul
+public import Azurite.AzRat.Equiv.FromSci
+public import Azurite.AzRat.Equiv.Pow
+public import Azurite.AzRat.Equiv.Unary
+public import Azurite.AzRat.Equiv.ToSci
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Correctness of the decimal output

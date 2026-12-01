@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Square.Schoolbook
-import Azurite.AzNat.Equiv.Square
-import Azurite.AzNat.ModPow2
-import Azurite.AzNat.Equiv.ModPow2
-import Azurite.AzNat.OfLimbs
-import Azurite.AzNat.ParseBase
+module
+
+public import Azurite.AzNat.Square.Schoolbook
+public import Azurite.AzNat.Equiv.Square
+public import Azurite.AzNat.ModPow2
+public import Azurite.AzNat.Equiv.ModPow2
+public import Azurite.AzNat.OfLimbs
+public import Azurite.AzNat.ParseBase
+
+@[expose] public section
 
 /-!
 ## `AzNat.squareSchoolbookModPow2` — low (mod `2 ^ k`) schoolbook squaring

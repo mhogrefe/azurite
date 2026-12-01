@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Subdiscriminant
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Proposition_4_9
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Proposition_4_8
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_22
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Subdiscriminant
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Proposition_4_9
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Proposition_4_8
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_22
+
+@[expose] public section
 
 /-!
 # BPR Proposition 4.28: `a_p · sDisc_{p-k}(P) = sRes_{p-k}(P, P')`
@@ -54,7 +58,7 @@ variable {C : Type*} [Field C] [Algebra K C] [IsAlgClosed C]
     equals `(algebraMap K C) (P.coeff (p + i - j))`, and `0` outside
     that range (in particular `0` below the diagonal). The upper bound
     `j ≤ i + p` enforces BPR's `a_l = 0` convention for `l < 0`. -/
-private noncomputable def DkPrime (P : K[X]) (k : ℕ) :
+noncomputable def DkPrime (P : K[X]) (k : ℕ) :
     Matrix (Fin (2 * k - 1)) (Fin (2 * k - 1)) C :=
   Matrix.of fun i j =>
     if i.val ≤ j.val ∧ j.val ≤ i.val + P.natDegree then
@@ -64,7 +68,7 @@ private noncomputable def DkPrime (P : K[X]) (k : ℕ) :
 /-- `D_k` is the `(2k-1) × (2k-1)` matrix from BPR's proof of
     Proposition 4.28: identity rows for `0 ≤ i ≤ k-2`, Newton-sum rows
     for `k-1 ≤ i ≤ 2k-2`. -/
-private noncomputable def Dk (P : K[X]) (k : ℕ) :
+noncomputable def Dk (P : K[X]) (k : ℕ) :
     Matrix (Fin (2 * k - 1)) (Fin (2 * k - 1)) C :=
   Matrix.of fun i l =>
     if i.val < k - 1 then
@@ -102,7 +106,7 @@ private theorem DkPrime_det (P : K[X]) (k : ℕ) :
 
 /-! ### `det(D_k) = det(newtMat P k)` -/
 
-private noncomputable def splitFin (k : ℕ) (h : 1 ≤ k) :
+noncomputable def splitFin (k : ℕ) (h : 1 ≤ k) :
     Fin (k - 1) ⊕ Fin k ≃ Fin (2 * k - 1) :=
   finSumFinEquiv.trans (finCongr (show k - 1 + k = 2 * k - 1 from by omega))
 
@@ -197,7 +201,7 @@ private theorem Dk_det (P : K[X]) (k : ℕ) (h : 1 ≤ k) :
 
 /-- The reindex equiv used to align `SyHaSquare`'s natural dimension
     `Fin (p + q - 2 (p - k))` with the cleaner `Fin (2 k - 1)`. -/
-private noncomputable def syHaReindex (P : K[X]) (k : ℕ)
+noncomputable def syHaReindex (P : K[X]) (k : ℕ)
     (h_size : 2 * k - 1 =
       P.natDegree + P.derivative.natDegree - 2 * (P.natDegree - k)) :
     Fin (2 * k - 1) ≃

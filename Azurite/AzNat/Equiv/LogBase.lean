@@ -7,15 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.LogBase
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzNat.Equiv.LogBase2
-import Azurite.AzNat.Equiv.Pow
-import Mathlib.Data.Nat.Log
-import Azurite.AzNat.Equiv.TwoAdicPow
-import Azurite.AzNat.Equiv.TrailingZeros
-import Azurite.AzNat.Equiv.Sub
-import Azurite.AzNat.Equiv.Size
+module
+
+public import Azurite.AzNat.LogBase
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzNat.Equiv.LogBase2
+public import Azurite.AzNat.Equiv.Pow
+public import Mathlib.Data.Nat.Log
+public import Azurite.AzNat.Equiv.TwoAdicPow
+public import Azurite.AzNat.Equiv.TrailingZeros
+public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.Size
+
+@[expose] public section
 
 /-!
 # Equivalence: logarithms of naturals in a general base

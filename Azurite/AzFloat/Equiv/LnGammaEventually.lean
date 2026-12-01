@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.LnGammaWidth
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import Azurite.AzFloat.Equiv.LnGammaWidth
+public import Mathlib.Analysis.SpecificLimits.Normed
+
+@[expose] public section
 
 /-!
 # The bracket of `ln Γ` converges

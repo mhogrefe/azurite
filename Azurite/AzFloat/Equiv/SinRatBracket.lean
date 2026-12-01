@@ -7,10 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.SinRatBracket
-import Azurite.AzFloat.Equiv.SinCosBracket
-import Azurite.AzFloat.Equiv.PowRatBracket
-import Azurite.AzFloat.Equiv.RatPowRat
+module
+
+public import Azurite.AzFloat.SinRatBracket
+public import Azurite.AzFloat.Equiv.SinCosBracket
+public import Azurite.AzFloat.Equiv.PowRatBracket
+public import Azurite.AzFloat.Equiv.RatPowRat
+public import Mathlib.Tactic.Replace
+
+@[expose] public section
 
 /-!
 # Equivalence: the bracket of `sin q` for a rational `q`

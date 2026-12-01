@@ -14,10 +14,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Data.Rat.Lemmas
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Azurite.Theory.CatalanIrrational.Estimates.BoundaryFormulas
+module
+
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Data.Rat.Lemmas
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Azurite.Theory.CatalanIrrational.Estimates.BoundaryFormulas
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace OAI
 
@@ -25,21 +32,21 @@ namespace OAI
 namespace InternalCatalan
 
 theorem factorial_valuation_below_prime_sq {p n : ℕ} (hp : p.Prime)
-    (hn : n < p ^ 2) : padicValNat p n.factorial = n / p := by
+    (hn : n < p ^ 2) : multiplicity p n.factorial = n / p := by
   have : Fact p.Prime := ⟨hp⟩
-  rw [padicValNat_factorial (Nat.log_lt_of_lt_pow' (by decide : 2 ≠ 0) hn)]
+  rw [multiplicity_factorial (Nat.log_lt_of_lt_pow' (by decide : 2 ≠ 0) hn)]
   have hI : Finset.Ico 1 2 = {1} := by decide
   simp [hI]
 
 theorem centralBinom_valuation_floor {p l : ℕ} (hp : p.Prime)
     (hl : 2 * l < p ^ 2) :
-    padicValNat p ((2 * l).choose l) = (2 * l) / p - 2 * (l / p) := by
+    multiplicity p ((2 * l).choose l) = (2 * l) / p - 2 * (l / p) := by
   have : Fact p.Prime := ⟨hp⟩
   have hle : l ≤ 2 * l := by omega
   have hsmall : l < p ^ 2 := by omega
   rw [Nat.choose_eq_factorial_div_factorial hle,
-    padicValNat.div_of_dvd (Nat.factorial_mul_factorial_dvd_factorial hle),
-    padicValNat.mul (Nat.factorial_ne_zero _) (Nat.factorial_ne_zero _),
+    Nat.multiplicity_div_of_dvd (Nat.factorial_mul_factorial_dvd_factorial hle),
+    Nat.multiplicity_mul (Nat.factorial_ne_zero _) (Nat.factorial_ne_zero _),
     show 2 * l - l = l by omega,
     factorial_valuation_below_prime_sq hp hl,
     factorial_valuation_below_prime_sq hp hsmall]
@@ -47,26 +54,26 @@ theorem centralBinom_valuation_floor {p l : ℕ} (hp : p.Prime)
 
 theorem centralBinom_valuation_single_carry {p l : ℕ} (hp : p.Prime)
     (hl : 2 * l < p ^ 2) :
-    padicValNat p ((2 * l).choose l) = if p ≤ 2 * (l % p) then 1 else 0 := by
+    multiplicity p ((2 * l).choose l) = if p ≤ 2 * (l % p) then 1 else 0 := by
   have : Fact p.Prime := ⟨hp⟩
-  rw [padicValNat_choose (by omega : l ≤ 2 * l)
+  rw [multiplicity_choose (by omega : l ≤ 2 * l)
     (Nat.log_lt_of_lt_pow' (by decide : 2 ≠ 0) hl)]
   have hI : Finset.Ico 1 2 = {1} := by decide
   simp [hI, Finset.filter_singleton, two_mul]
   split_ifs <;> simp
 
 theorem centralBinom_valuation_le_one {p l : ℕ} (hp : p.Prime)
-    (hl : 2 * l < p ^ 2) : padicValNat p ((2 * l).choose l) ≤ 1 := by
+    (hl : 2 * l < p ^ 2) : multiplicity p ((2 * l).choose l) ≤ 1 := by
   rw [centralBinom_valuation_single_carry hp hl]
   split_ifs <;> omega
 
 theorem centralCoeff_odd_prime_valuation (p l : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) :
-    padicValRat p (centralCoeff l) = (padicValNat p ((2 * l).choose l) : ℤ) := by
+    padicValRat p (centralCoeff l) = (multiplicity p ((2 * l).choose l) : ℤ) := by
   have : Fact p.Prime := ⟨hp⟩
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have htwo : padicValRat p (2 : ℚ) = 0 := by
     rw [show (2 : ℚ) = ((2 : ℕ) : ℚ) by norm_num,
-      padicValRat.of_nat, padicValNat_primes hp2]
+      padicValRat.of_nat, multiplicity_primes hp2]
     norm_num
   have hfour : padicValRat p (4 : ℚ) = 0 := by
     rw [show (4 : ℚ) = (2 : ℚ) ^ 2 by norm_num, padicValRat.pow, htwo]
@@ -92,16 +99,16 @@ theorem centralCoeff_odd_prime_nonneg (p l : ℕ) (hp : p.Prime) (hp2 : p ≠ 2)
 
 theorem nat_valuation_below_prime_sq {p z : ℕ} (hp : p.Prime)
     (hz0 : z ≠ 0) (hz : z < p ^ 2) :
-    padicValNat p z = if z % p = 0 then 1 else 0 := by
+    multiplicity p z = if z % p = 0 then 1 else 0 := by
   have : Fact p.Prime := ⟨hp⟩
   by_cases hd : z % p = 0
   · rw [ite_eq_left hd]
-    have hle := padicValNat_le_nat_log (p := p) z
+    have hle := multiplicity_le_nat_log (p := p) z
     have hlog := Nat.log_lt_of_lt_pow' (by decide : 2 ≠ 0) hz
-    have hge := one_le_padicValNat_of_dvd hz0 (Nat.dvd_of_mod_eq_zero hd)
+    have hge := one_le_multiplicity_of_dvd hz0 (Nat.dvd_of_mod_eq_zero hd)
     omega
   · rw [ite_eq_right hd]
-    exact padicValNat.eq_zero_of_not_dvd (fun h ↦ hd (Nat.mod_eq_zero_of_dvd h))
+    exact multiplicity_eq_zero_of_not_dvd (fun h ↦ hd (Nat.mod_eq_zero_of_dvd h))
 
 theorem double_carry_iff_remainder_odd (p l : ℕ) (hp : p % 2 = 1) :
     p ≤ 2 * (l % p) ↔ ((2 * l) % p) % 2 = 1 := by
@@ -206,10 +213,10 @@ theorem harmonicRat_prime_sq_lower {p n : ℕ} (hp : p.Prime)
   · omega
   · intro k hk
     have hk' : k < n := Finset.mem_range.mp hk
-    have hval : padicValNat p (k + 1) ≤ 1 := by
+    have hval : multiplicity p (k + 1) ≤ 1 := by
       rw [nat_valuation_below_prime_sq hp (by omega) (by omega)]
       split_ifs <;> omega
-    have hval' : (padicValNat p (k + 1) : ℤ) ≤ 1 := by exact_mod_cast hval
+    have hval' : (multiplicity p (k + 1) : ℤ) ≤ 1 := by exact_mod_cast hval
     simp only [one_div, padicValRat.inv, padicValRat.pow, padicValRat.of_nat]
     have hmul := mul_le_mul_of_nonneg_left hval' (by positivity : 0 ≤ (d : ℤ))
     simpa only [mul_one] using neg_le_neg hmul
@@ -226,13 +233,13 @@ theorem sub_natCast_valuation_of_mod_ne {p i j : ℕ}
     (hres : i % p ≠ j % p) : padicValRat p ((i : ℚ) - (j : ℚ)) = 0 := by
   rcases le_total j i with hji | hij
   · rw [← Nat.cast_sub hji, padicValRat.of_nat,
-      padicValNat.eq_zero_of_not_dvd (nat_sub_not_dvd_of_mod_ne hji hres)]
+      multiplicity_eq_zero_of_not_dvd (nat_sub_not_dvd_of_mod_ne hji hres)]
     norm_num
   · have heq : (i : ℚ) - (j : ℚ) = -((j - i : ℕ) : ℚ) := by
       rw [Nat.cast_sub hij]
       ring
     rw [heq, padicValRat.neg, padicValRat.of_nat,
-      padicValNat.eq_zero_of_not_dvd (nat_sub_not_dvd_of_mod_ne hij (Ne.symm hres))]
+      multiplicity_eq_zero_of_not_dvd (nat_sub_not_dvd_of_mod_ne hij (Ne.symm hres))]
     norm_num
 
 theorem zetaRat_distinct_residue_valuation_lower {p i j : ℕ} (hp : p.Prime)
@@ -274,11 +281,11 @@ theorem rational_residue_zero_of_positive_valuation {p : ℕ} [hp : Fact p.Prime
   have hnumval : padicValInt p q.num ≠ 0 := by
     rw [padicValRat_def] at hv
     omega
-  have hdenval : padicValNat p q.den = 0 :=
+  have hdenval : multiplicity p q.den = 0 :=
     (Rat.num_or_den_zero_padicVal q hp.out).resolve_left hnumval
   have hdnot : ¬p ∣ q.den := by
     intro hdiv
-    have hge := one_le_padicValNat_of_dvd q.den_ne_zero hdiv
+    have hge := one_le_multiplicity_of_dvd q.den_ne_zero hdiv
     omega
   have hnDiv : (p : ℤ) ∣ q.num := by
     by_contra hn
@@ -355,14 +362,14 @@ theorem prime_div_nat_valuation_lower {p : ℕ} [Fact p.Prime]
   · simp only [hzz, Nat.cast_zero, div_zero, padicValRat.zero]
     have : 0 ≤ (Nat.log p H : ℤ) := by positivity
     omega
-  have hval := (padicValNat_le_nat_log (p := p) z).trans (Nat.log_mono_right hz)
+  have hval := (multiplicity_le_nat_log (p := p) z).trans (Nat.log_mono_right hz)
   have hzq : (z : ℚ) ≠ 0 := by exact_mod_cast hzz
   rw [padicValRat.div haz hzq, padicValRat.of_nat]
   omega
 
 theorem centralBinom_prime_valuation_le_log {p : ℕ} [Fact p.Prime] (l : ℕ) :
-    padicValNat p ((2 * l).choose l) ≤ Nat.log p (2 * l) := by
-  rw [padicValNat_choose (p := p) (by omega : l ≤ 2 * l)
+    multiplicity p ((2 * l).choose l) ≤ Nat.log p (2 * l) := by
+  rw [multiplicity_choose (p := p) (by omega : l ≤ 2 * l)
     (by omega : Nat.log p (2 * l) < Nat.log p (2 * l) + 1)]
   calc
     _ ≤ (Finset.Ico 1 (Nat.log p (2 * l) + 1)).card := Finset.card_filter_le _ _
@@ -459,7 +466,7 @@ theorem harmonicRat_prime_digit_error_valuation {p n d : ℕ}
     have hkq : ((k + 1 : ℕ) : ℚ) ≠ 0 := by positivity
     rw [padicValRat.div (pow_ne_zero d hpq) (pow_ne_zero d hkq),
       padicValRat.pow, padicValRat.pow, padicValRat.self hp.one_lt,
-      padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd hk]
+      padicValRat.of_nat, multiplicity_eq_zero_of_not_dvd hk]
     simpa using (show 1 ≤ (d : ℤ) by omega)
 
 end InternalCatalan
@@ -472,7 +479,7 @@ theorem two_odd_prime_valuation {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2) :
     padicValRat p (2 : ℚ) = 0 := by
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   rw [show (2 : ℚ) = ((2 : ℕ) : ℚ) by norm_num,
-    padicValRat.of_nat, padicValNat_primes hp2]
+    padicValRat.of_nat, multiplicity_primes hp2]
   norm_num
 
 theorem boundaryFactor_odd_prime_log_bounds {p : ℕ} [hp : Fact p.Prime]
@@ -487,8 +494,8 @@ theorem boundaryFactor_odd_prime_log_bounds {p : ℕ} [hp : Fact p.Prime]
     constructor <;> omega
   · have hz0 : (z : ℚ) ≠ 0 := by exact_mod_cast (show z ≠ 0 by omega)
     have hc := centralCoeff_odd_prime_log_bounds hp2 ((z - 1) / 2) H (by omega)
-    have hzval : (padicValNat p z : ℤ) ≤ (Nat.log p H : ℤ) := by
-      exact_mod_cast (padicValNat_le_nat_log (p := p) z).trans (Nat.log_mono_right hz)
+    have hzval : (multiplicity p z : ℤ) ≤ (Nat.log p H : ℤ) := by
+      exact_mod_cast (multiplicity_le_nat_log (p := p) z).trans (Nat.log_mono_right hz)
     rw [boundaryFactor, ite_eq_right he, one_div, padicValRat.inv,
       padicValRat.mul hz0 (centralCoeff_ne_zero _), padicValRat.of_nat]
     constructor <;> omega
@@ -500,8 +507,8 @@ theorem momentScalar_odd_prime_log_lower {p : ℕ} [Fact p.Prime]
   by_cases he : i % 2 = 0
   · have hi0 : ((i + 1 : ℕ) : ℚ) ≠ 0 := by positivity
     have hc := centralCoeff_odd_prime_log_bounds hp2 (i / 2) H (by omega)
-    have hiv : (padicValNat p (i + 1) : ℤ) ≤ (Nat.log p H : ℤ) := by
-      exact_mod_cast (padicValNat_le_nat_log (p := p) (i + 1)).trans
+    have hiv : (multiplicity p (i + 1) : ℤ) ≤ (Nat.log p H : ℤ) := by
+      exact_mod_cast (multiplicity_le_nat_log (p := p) (i + 1)).trans
         (Nat.log_mono_right (by omega : i + 1 ≤ H))
     rw [momentScalar, ite_eq_left he,
       padicValRat.div (by norm_num) (mul_ne_zero hi0 (centralCoeff_ne_zero _)),
@@ -516,8 +523,8 @@ theorem boundaryPlusWeight_odd_prime_log_lower {p : ℕ} [Fact p.Prime]
     -3 * (Nat.log p H : ℤ) ≤ padicValRat p (boundaryPlusWeight z) := by
   have hzq : (z : ℚ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hz0)
   have hfv := (boundaryFactor_odd_prime_log_bounds hp2 z H hz).2
-  have hzv : (padicValNat p z : ℤ) ≤ (Nat.log p H : ℤ) := by
-    exact_mod_cast (padicValNat_le_nat_log (p := p) z).trans (Nat.log_mono_right hz)
+  have hzv : (multiplicity p z : ℤ) ≤ (Nat.log p H : ℤ) := by
+    exact_mod_cast (multiplicity_le_nat_log (p := p) z).trans (Nat.log_mono_right hz)
   rw [boundaryPlusWeight,
     padicValRat.div (by norm_num) (mul_ne_zero (pow_ne_zero _ hzq) (boundaryFactor_ne_zero _)),
     padicValRat.mul (pow_ne_zero _ hzq) (boundaryFactor_ne_zero _),
@@ -531,8 +538,8 @@ theorem boundaryMinusWeight_odd_prime_log_lower {p : ℕ} [Fact p.Prime]
   have hzq : (z : ℚ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hz0)
   have hlog : 0 ≤ (Nat.log p H : ℤ) := by positivity
   have hfv := (boundaryFactor_odd_prime_log_bounds hp2 z H hz).2
-  have hzv : (padicValNat p z : ℤ) ≤ (Nat.log p H : ℤ) := by
-    exact_mod_cast (padicValNat_le_nat_log (p := p) z).trans (Nat.log_mono_right hz)
+  have hzv : (multiplicity p z : ℤ) ≤ (Nat.log p H : ℤ) := by
+    exact_mod_cast (multiplicity_le_nat_log (p := p) z).trans (Nat.log_mono_right hz)
   unfold boundaryMinusWeight
   split_ifs
   · rw [padicValRat.div (by norm_num)
@@ -558,10 +565,10 @@ theorem harmonicRat_prime_log_lower {p : ℕ} [Fact p.Prime] (d n H : ℕ) (hn :
     omega
   · intro k hk
     have hk' : k < n := Finset.mem_range.mp hk
-    have hval : padicValNat p (k + 1) ≤ Nat.log p H :=
-      (padicValNat_le_nat_log (p := p) (k + 1)).trans
+    have hval : multiplicity p (k + 1) ≤ Nat.log p H :=
+      (multiplicity_le_nat_log (p := p) (k + 1)).trans
         (Nat.log_mono_right (by omega : k + 1 ≤ H))
-    have hval' : (padicValNat p (k + 1) : ℤ) ≤ (Nat.log p H : ℤ) := by
+    have hval' : (multiplicity p (k + 1) : ℤ) ≤ (Nat.log p H : ℤ) := by
       exact_mod_cast hval
     simp only [one_div, padicValRat.inv, padicValRat.pow, padicValRat.of_nat]
     exact neg_le_neg (mul_le_mul_of_nonneg_left hval' (by positivity))
@@ -593,8 +600,8 @@ private theorem zetaRat_prime_log_lower_of_le {p : ℕ} [Fact p.Prime] (H i j : 
       have hnval : -(Nat.log p H : ℤ) ≤
           padicValRat p (harmonicRat 1 i - harmonicRat 1 j) :=
         (le_min hival hjval).trans hsum
-      have hdval : padicValNat p (i - j) ≤ Nat.log p H :=
-        (padicValNat_le_nat_log (p := p) (i - j)).trans
+      have hdval : multiplicity p (i - j) ≤ Nat.log p H :=
+        (multiplicity_le_nat_log (p := p) (i - j)).trans
           (Nat.log_mono_right (by omega : i - j ≤ H))
       rw [zetaRat_of_ne hij, heq, padicValRat.div hnum hden, padicValRat.of_nat]
       omega
@@ -639,14 +646,14 @@ private theorem prime_sub_valuation_pos_or_zero {p : ℕ} [Fact p.Prime] {a b : 
 
 theorem rational_den_ne_zero_of_valuation_nonneg {p : ℕ} [hp : Fact p.Prime]
     {q : ℚ} (hv : 0 ≤ padicValRat p q) : (q.den : ZMod p) ≠ 0 := by
-  have hdval : padicValNat p q.den = 0 := by
+  have hdval : multiplicity p q.den = 0 := by
     rcases Rat.num_or_den_zero_padicVal q hp.out with hn | hd
     · rw [padicValRat_def, hn] at hv
       omega
     · exact hd
   intro hden
   have hdiv := (ZMod.natCast_eq_zero_iff q.den p).mp hden
-  have hge := one_le_padicValNat_of_dvd q.den_ne_zero hdiv
+  have hge := one_le_multiplicity_of_dvd q.den_ne_zero hdiv
   omega
 
 private theorem zero_residue_of_zero_or_positive {p : ℕ} [Fact p.Prime] {q : ℚ}
@@ -691,7 +698,7 @@ private theorem zetaRat_prime_sq_lower_of_le {p i j : ℕ} (hp : p.Prime)
       (by simpa only [sub_eq_add_neg] using hnum)
     rw [← sub_eq_add_neg, padicValRat.neg] at hsum
     have hnumval := (le_min hival hjval).trans hsum
-    have hdenval : padicValNat p (i - j) ≤ 1 := by
+    have hdenval : multiplicity p (i - j) ≤ 1 := by
       rw [nat_valuation_below_prime_sq hp (by omega) (by omega)]
       split_ifs <;> omega
     rw [zetaRat_of_ne hij, ← Nat.cast_sub hji, padicValRat.div hnum hden,

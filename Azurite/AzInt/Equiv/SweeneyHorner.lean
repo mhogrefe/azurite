@@ -7,17 +7,21 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzInt.SweeneyHorner
-import Azurite.Theory.Transcendental.EulerGamma
-import Azurite.AzInt.Equiv.Add
-import Azurite.AzInt.Equiv.Sub
-import Azurite.AzInt.Equiv.Mul
-import Azurite.AzInt.Equiv.MulSmall
-import Azurite.AzInt.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.Size
-import Azurite.AzNat.Equiv.MulNat
+module
+
+public import Azurite.AzInt.SweeneyHorner
+public import Azurite.Theory.Transcendental.EulerGamma
+public import Azurite.AzInt.Equiv.Add
+public import Azurite.AzInt.Equiv.Sub
+public import Azurite.AzInt.Equiv.Mul
+public import Azurite.AzInt.Equiv.MulSmall
+public import Azurite.AzInt.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.Size
+public import Azurite.AzNat.Equiv.MulNat
+
+@[expose] public section
 
 /-!
 ## The truncated backward recurrence encloses Sweeney's partial sum

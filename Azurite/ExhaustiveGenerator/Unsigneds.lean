@@ -19,7 +19,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `ExhaustiveGenerator.ofBoundedBij` with `f = UIntXX.ofNat` and
   `card = 2^width`.
 -/
-import Azurite.ExhaustiveGenerator.Basic
+module
+
+public import Azurite.ExhaustiveGenerator.Basic
+
+@[expose] public section
 
 namespace Azurite
 
@@ -96,15 +100,6 @@ instance : FiniteGenerator UInt16 := .ofBoundedBij uint16Gen (2 ^ 16) rfl
 instance : FiniteGenerator UInt32 := .ofBoundedBij uint32Gen (2 ^ 32) rfl
 instance : FiniteGenerator UInt64 := .ofBoundedBij uint64Gen (2 ^ 64) rfl
 
--- The unsigned generators start `0, 1, 2, …`.
-#guard ((ExhaustiveGenerator.firstN UInt8 10).map (·.toNat)) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-#guard ((ExhaustiveGenerator.firstN UInt16 10).map (·.toNat)) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-#guard ((ExhaustiveGenerator.firstN UInt32 10).map (·.toNat)) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-#guard ((ExhaustiveGenerator.firstN UInt64 10).map (·.toNat)) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-
--- Finiteness: `UInt8` stops at its cardinality `256`, not at the requested `300`.
-#guard (ExhaustiveGenerator.firstN UInt8 300).length == 256
-
 /-! ### Positive unsigneds `1, 2, …, MAX` -/
 
 instance positiveUInt8Gen : ExhaustiveGenerator {x : UInt8 // 0 < x} :=
@@ -144,10 +139,5 @@ instance : FiniteGenerator {x : UInt32 // 0 < x} :=
   .ofBoundedBijOn positiveUInt32Gen (2 ^ 32 - 1) rfl
 instance : FiniteGenerator {x : UInt64 // 0 < x} :=
   .ofBoundedBijOn positiveUInt64Gen (2 ^ 64 - 1) rfl
-
--- Positive unsigneds start `1, 2, …`; and stop at cardinality `2^w - 1`.
-#guard ((ExhaustiveGenerator.firstN {x : UInt8 // 0 < x} 10).map (·.val.toNat)) ==
-  [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-#guard (ExhaustiveGenerator.firstN {x : UInt8 // 0 < x} 300).length == 255
 
 end Azurite

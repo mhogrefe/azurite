@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_6.Theorem_4_97
-import Mathlib.LinearAlgebra.Eigenspace.Charpoly
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_6.Theorem_4_97
+public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
+
+@[expose] public section
 
 /-!
 # BPR §4.6, Theorem 4.98 (Stickelberger)

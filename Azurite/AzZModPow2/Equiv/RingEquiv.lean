@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzZModPow2.Instances
-import Mathlib.Algebra.Ring.Equiv
+module
+
+public import Azurite.AzZModPow2.Instances
+public import Mathlib.Algebra.Ring.Equiv
+
+@[expose] public section
 
 /-!
 # Bundled ring equivalence `AzZModPow2 k ≃+* ZMod (2^k)`

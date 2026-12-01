@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.BasicSemialgebraicSets
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.OrderedFieldFormula
-import Mathlib.Basic.Sign.Defs
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.BasicSemialgebraicSets
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.OrderedFieldFormula
+public import Mathlib.Basic.Sign.Defs
+
+@[expose] public section
 
 /-!
 # BPR Section 2.3 — Semialgebraic ↔ QF-Realizable

@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvPolynomial.Equiv.IntContentMul
-import Azurite.AzMvPolynomial.Equiv.GcdCofactor
-import Azurite.AzNat.Equiv.RingEquiv
-import Mathlib.RingTheory.Localization.Integer
-import Mathlib.RingTheory.Localization.FractionRing
+module
+
+public import Azurite.AzMvPolynomial.Equiv.IntContentMul
+public import Azurite.AzMvPolynomial.Equiv.GcdCofactor
+public import Azurite.AzNat.Equiv.RingEquiv
+public import Mathlib.RingTheory.Localization.Integer
+public import Mathlib.RingTheory.Localization.FractionRing
+
+@[expose] public section
 
 /-!
 # Multivariate Gauss content-descent

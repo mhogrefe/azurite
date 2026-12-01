@@ -7,6 +7,10 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
+module
+
+@[expose] public section
+
 namespace UInt64
 
 /-- Subtracts two 64-bit unsigned integers along with a boolean borrow, returning the difference

@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.PdetSpecialCases
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.PdetSpecialCases
+
+@[expose] public section
 
 /-!
 # BPR §8.3.2.1: the polynomial determinant over a ring

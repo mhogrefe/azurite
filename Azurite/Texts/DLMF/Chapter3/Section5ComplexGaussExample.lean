@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section5ComplexGauss
-import Azurite.Texts.DLMF.Chapter1.Section14TableLaplace
-import Azurite.Texts.BrentZimmermann.Chapter4.Bessel
-import Mathlib.Analysis.Analytic.Binomial
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section5ComplexGauss
+public import Azurite.Texts.DLMF.Chapter1.Section14TableLaplace
+public import Azurite.Texts.BrentZimmermann.Chapter4.Bessel
+public import Mathlib.Analysis.Analytic.Binomial
+
+@[expose] public section
 
 /-!
 # DLMF §3.5(viii), Example: Laplace transform inversion
@@ -441,7 +445,7 @@ theorem lapApprox_zero {n : ℕ} (hn : 1 ≤ n) (hre : ∀ ζ ∈ cgNodes 1 n, 0
     have hζ0 : ζ ≠ 0 := by rintro rfl; simp at hr
     have harg := Complex.abs_arg_lt_pi_div_two_iff.mpr (Or.inl hr)
     have hsq : (ζ ^ 2) ^ (1 / 2 : ℂ) = ζ := by
-      have := Complex.pow_cpow_nat_inv (n := 2) (x := ζ) two_ne_zero (by
+      have := Complex.pow_cpow_nat_inv (n := 2) (x := ζ) (by
         rw [abs_lt] at harg; push_cast; linarith [harg.1]) (by
         rw [abs_lt] at harg; push_cast; linarith [harg.2])
       simpa [one_div] using this

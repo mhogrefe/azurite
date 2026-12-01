@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.FieldFormula
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Formula
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Realization
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Projection
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.FieldFormula
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Formula
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Realization
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Projection
+
+@[expose] public section
 
 /-!
 # BPR Section 1.3 — Fibers `S_y`

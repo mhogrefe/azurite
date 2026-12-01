@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section11ChebSeries
-import Azurite.Texts.DLMF.Chapter1.Section10Laurent
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Analysis.InnerProductSpace.Basic
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section11ChebSeries
+public import Azurite.Texts.DLMF.Chapter1.Section10Laurent
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+
+@[expose] public section
 
 /-!
 # DLMF §3.11(ii): Chebyshev series in the complex plane

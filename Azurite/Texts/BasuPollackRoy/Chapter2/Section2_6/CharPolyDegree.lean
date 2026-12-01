@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Lemma_2_97
-import Mathlib.Algebra.Polynomial.Degree.TrailingDegree
-import Mathlib.Algebra.Polynomial.Div
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Lemma_2_97
+public import Mathlib.Algebra.Polynomial.Degree.TrailingDegree
+public import Mathlib.Algebra.Polynomial.Div
+
+@[expose] public section
 
 /-! # BPR §2.6 — degrees of the characteristic polynomial
 

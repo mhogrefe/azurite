@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_22
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_27
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_22
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_27
+
+@[expose] public section
 
 /-!
 # BPR Proposition 4.37: subresultants under a Euclidean step (in progress)

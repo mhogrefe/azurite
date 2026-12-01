@@ -14,52 +14,59 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow0
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow1
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow10
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow11
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow12
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow13
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow14
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow15
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow16
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow17
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow18
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow2
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow21
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow22
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow23
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow24
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow25
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow26
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow27
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow28
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow29
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow3
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow30
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow31
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow32
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow33
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow34
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow35
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow36
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow37
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow38
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow39
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow40
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow41
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow42
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow43
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow44
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow45
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow46
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow47
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow48
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow5
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow6
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow7
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow8
-import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow9
+module
+
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow0
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow1
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow10
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow11
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow12
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow13
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow14
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow15
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow16
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow17
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow18
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow2
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow21
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow22
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow23
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow24
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow25
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow26
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow27
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow28
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow29
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow3
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow30
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow31
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow32
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow33
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow34
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow35
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow36
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow37
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow38
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow39
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow40
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow41
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow42
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow43
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow44
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow45
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow46
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow47
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow48
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow5
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow6
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow7
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow8
+public import Azurite.Theory.CatalanIrrational.Determinants.FixedCompactRow9
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace OAI
 
@@ -81,7 +88,7 @@ def fixedRowPCoeff_4 (n : ℕ) : ℤ :=
 
 theorem fixed_rowP_typed_coeff_4 (n : ℕ) :
     fixedRowPData_4.coeff n = fixedRowPCoeff_4 n := by
-  simp only [fixedRowPData_4, fixedRowPCoeff_4, coeff_add, coeff_monomial]
+  simp only [fixedRowPData_4, fixedRowPCoeff_4, coeff_add, coeff_monomial_apply]
 
 theorem fixed_rowP_typed_tail_4 (n : ℕ) (hn : 65 ≤ n) :
     fixedRowPCoeff_4 n = 0 := by
@@ -195,7 +202,7 @@ def fixedRowPCoeff_19 (n : ℕ) : ℤ :=
 
 theorem fixed_rowP_typed_coeff_19 (n : ℕ) :
     fixedRowPData_19.coeff n = fixedRowPCoeff_19 n := by
-  simp only [fixedRowPData_19, fixedRowPCoeff_19, coeff_add, coeff_monomial]
+  simp only [fixedRowPData_19, fixedRowPCoeff_19, coeff_add, coeff_monomial_apply]
 
 theorem fixed_rowP_typed_tail_19 (n : ℕ) (hn : 65 ≤ n) :
     fixedRowPCoeff_19 n = 0 := by
@@ -279,7 +286,7 @@ def fixedRowDCoeff_19 (n : ℕ) : ℤ :=
 
 theorem fixed_rowD_typed_coeff_19 (n : ℕ) :
     fixedRowDData_19.coeff n = fixedRowDCoeff_19 n := by
-  simp only [fixedRowDData_19, fixedRowDCoeff_19, coeff_add, coeff_monomial]
+  simp only [fixedRowDData_19, fixedRowDCoeff_19, coeff_add, coeff_monomial_apply]
 
 theorem fixed_rowD_typed_tail_19 (n : ℕ) (hn : 65 ≤ n) :
     fixedRowDCoeff_19 n = 0 := by
@@ -381,7 +388,7 @@ def fixedRowPCoeff_20 (n : ℕ) : ℤ :=
 
 theorem fixed_rowP_typed_coeff_20 (n : ℕ) :
     fixedRowPData_20.coeff n = fixedRowPCoeff_20 n := by
-  simp only [fixedRowPData_20, fixedRowPCoeff_20, coeff_add, coeff_monomial]
+  simp only [fixedRowPData_20, fixedRowPCoeff_20, coeff_add, coeff_monomial_apply]
 
 theorem fixed_rowP_typed_tail_20 (n : ℕ) (hn : 65 ≤ n) :
     fixedRowPCoeff_20 n = 0 := by
@@ -465,7 +472,7 @@ def fixedRowDCoeff_20 (n : ℕ) : ℤ :=
 
 theorem fixed_rowD_typed_coeff_20 (n : ℕ) :
     fixedRowDData_20.coeff n = fixedRowDCoeff_20 n := by
-  simp only [fixedRowDData_20, fixedRowDCoeff_20, coeff_add, coeff_monomial]
+  simp only [fixedRowDData_20, fixedRowDCoeff_20, coeff_add, coeff_monomial_apply]
 
 theorem fixed_rowD_typed_tail_20 (n : ℕ) (hn : 65 ≤ n) :
     fixedRowDCoeff_20 n = 0 := by

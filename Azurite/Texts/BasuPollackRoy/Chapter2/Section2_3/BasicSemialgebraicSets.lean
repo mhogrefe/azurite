@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.ConstructibleSets
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.SemialgebraicSets
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.SumOfSquaresZer
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.ConstructibleSets
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.SemialgebraicSets
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.SumOfSquaresZer
+
+@[expose] public section
 
 /-!
 # BPR Section 2.3 — Basic Semialgebraic Sets

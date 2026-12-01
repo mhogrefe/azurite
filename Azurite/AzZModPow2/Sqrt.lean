@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzZModPow2.Instances
-import Azurite.AzZModPow2.ToString
-import Azurite.AzNat.TrailingZeros
-import Azurite.AzNat.ShiftLeft
-import Azurite.AzNat.ShiftRight
-import Azurite.AzNat.Mul
-import Mathlib.Data.Nat.Log
+module
+
+public import Azurite.AzZModPow2.Instances
+public import Azurite.AzZModPow2.ToString
+public import Azurite.AzNat.TrailingZeros
+public import Azurite.AzNat.ShiftLeft
+public import Azurite.AzNat.ShiftRight
+public import Azurite.AzNat.Mul
+public import Mathlib.Data.Nat.Log
+
+@[expose] public section
 
 /-!
 ## Square roots in `ℤ / 2^k`

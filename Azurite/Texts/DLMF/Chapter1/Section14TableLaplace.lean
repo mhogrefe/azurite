@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14Laplace
-import Azurite.Texts.DLMF.Chapter1.Section14TableSinImproper
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14Laplace
+public import Azurite.Texts.DLMF.Chapter1.Section14TableSinImproper
+
+@[expose] public section
 
 /-!
 # DLMF Table 1.14.4: Laplace transforms

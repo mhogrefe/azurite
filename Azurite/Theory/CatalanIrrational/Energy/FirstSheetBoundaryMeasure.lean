@@ -14,11 +14,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.MeasureTheory.Group.Circle
-import Mathlib.MeasureTheory.Integral.CircleAverage
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.MeasureTheory.Group.Circle
+public import Mathlib.MeasureTheory.Integral.CircleAverage
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 namespace OAI
 

@@ -7,10 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.Parse
-import Azurite.AzRat.Equiv.Construct
-import Azurite.AzInt.Equiv.Parse
-import Azurite.AzNat.Equiv.ToStringBase
+module
+
+public import Azurite.AzRat.Parse
+public import Azurite.AzRat.Equiv.Construct
+public import Azurite.AzInt.Equiv.Parse
+public import Azurite.AzNat.Equiv.ToStringBase
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Round-trip: `AzRat → String → AzRat`

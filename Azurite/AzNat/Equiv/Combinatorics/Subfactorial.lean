@@ -7,15 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Combinatorics.Subfactorial
-import Azurite.AzNat.Equiv.Basic
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Azurite.AzInt.Equiv.Add
-import Azurite.AzInt.Equiv.Mul
-import Azurite.AzInt.Equiv.Conversion
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Combinatorics.Derangements.Finite
-import Mathlib.Data.Nat.Factorial.BigOperators
+module
+
+public import Azurite.AzNat.Combinatorics.Subfactorial
+public import Azurite.AzNat.Equiv.Basic
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Azurite.AzInt.Equiv.Add
+public import Azurite.AzInt.Equiv.Mul
+public import Azurite.AzInt.Equiv.Conversion
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Combinatorics.Derangements.Finite
+public import Mathlib.Data.Nat.Factorial.BigOperators
+
+@[expose] public section
 
 /-!
 ## Correctness of `AzNat.subfactorial`

@@ -21,13 +21,17 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `(2^p − 1 : ℤ) ∣ s (p − 2)`, and `Azurite.CP.theorem_4_2_6` supplies
   the equivalence with primality.
 -/
-import Azurite.AzNat.Prime.LucasLehmerTest
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.Sub
-import Azurite.AzNat.Equiv.Pow2
-import Azurite.AzNat.Equiv.Square.Dispatch
-import Azurite.AzNat.Equiv.Div.DivMod
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_2_6
+module
+
+public import Azurite.AzNat.Prime.LucasLehmerTest
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.Pow2
+public import Azurite.AzNat.Equiv.Square.Dispatch
+public import Azurite.AzNat.Equiv.Div.DivMod
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_2_6
+
+@[expose] public section
 
 namespace Azurite
 

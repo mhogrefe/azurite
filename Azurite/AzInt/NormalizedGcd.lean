@@ -16,10 +16,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   The canonical-form convention is documented in
   `Azurite/Algorithm/NormalizedGcd.lean`.
 -/
-import Azurite.Algorithm.NormalizedGcd
-import Azurite.AzInt.ExactDiv
-import Azurite.AzInt.Instances
-import Azurite.AzNat.Gcd
+module
+
+public import Azurite.Algorithm.NormalizedGcd
+public import Azurite.AzInt.ExactDiv
+public import Azurite.AzInt.Instances
+public import Azurite.AzNat.Gcd
+
+@[expose] public section
 
 namespace Azurite.AzInt
 

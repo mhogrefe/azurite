@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Sentences
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_4.SentencePreservation
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_4.Theorem1_23
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.Algebra.Algebra.ZMod
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Sentences
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_4.SentencePreservation
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_4.Theorem1_23
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.Algebra.Algebra.ZMod
+public import Mathlib.Algebra.Field.ZMod
+
+@[expose] public section
 
 /-! # BPR Section 1.4 — Theorem 1.26: Lefschetz principle
 

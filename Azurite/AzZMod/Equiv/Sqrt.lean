@@ -7,18 +7,22 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzZMod.Sqrt
-import Azurite.AzZMod.Field
-import Azurite.AzZMod.Equiv.Field
-import Azurite.AzZMod.Equiv.Pow
-import Azurite.AzZMod.Equiv.RingEquiv
-import Azurite.AzNat.Equiv.JacobiSym
-import Azurite.AzNat.Equiv.ModPow2
-import Azurite.AzNat.Equiv.Parity
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.Sub
-import Azurite.AzNat.Equiv.TrailingZeros
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+module
+
+public import Azurite.AzZMod.Sqrt
+public import Azurite.AzZMod.Field
+public import Azurite.AzZMod.Equiv.Field
+public import Azurite.AzZMod.Equiv.Pow
+public import Azurite.AzZMod.Equiv.RingEquiv
+public import Azurite.AzNat.Equiv.JacobiSym
+public import Azurite.AzNat.Equiv.ModPow2
+public import Azurite.AzNat.Equiv.Parity
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.TrailingZeros
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+
+@[expose] public section
 
 /-!
 ## Correctness of `AzZMod.sqrt?`
@@ -368,15 +372,15 @@ theorem sqrtCandidate_spec [Fact (Nat.Prime m.toNat)] (a : AzZMod m) (ha : a ≠
     have hzns : ¬ IsSquare (toZMod (ofAzNat m z)) := by
       rw [toZMod_ofAzNat]; exact (jacobi_eq_neg_one_iff hp2' z).mp hzj
     -- the arithmetic of `p − 1 = 2^s q`
-    set s := padicValNat 2 (m - 1).toNat with hs
+    set s := multiplicity 2 (m - 1).toNat with hs
     have hpm1 : (m - 1).toNat = m.toNat - 1 := by
       rw [AzNat.toNat_sub]; rfl
     have hq : ((m - 1) >>> s).toNat = (m.toNat - 1) / 2 ^ s := by
       rw [AzNat.toNat_hShiftRight, Nat.shiftRight_eq_div_pow, hpm1]
-    have hdvd : 2 ^ s ∣ m.toNat - 1 := by rw [hs, hpm1]; exact pow_padicValNat_dvd
+    have hdvd : 2 ^ s ∣ m.toNat - 1 := by rw [hs, hpm1]; exact pow_multiplicity_dvd _ _
     have hs1 : 1 ≤ s := by
       rw [hs]
-      apply one_le_padicValNat_of_dvd
+      apply one_le_multiplicity_of_dvd
       · rw [hpm1]; omega
       · rw [hpm1]; exact ⟨m.toNat / 2, by omega⟩
     have hqodd : Odd ((m.toNat - 1) / 2 ^ s) := by

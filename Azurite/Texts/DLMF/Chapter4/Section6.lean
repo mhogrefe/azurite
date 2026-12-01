@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section2Exp
-import Mathlib.Analysis.Analytic.Binomial
-import Mathlib.Analysis.Complex.AbelLimit
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section2Exp
+public import Mathlib.Analysis.Analytic.Binomial
+public import Mathlib.Analysis.Complex.AbelLimit
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+
+@[expose] public section
 
 /-!
 # DLMF §4.6: Power series

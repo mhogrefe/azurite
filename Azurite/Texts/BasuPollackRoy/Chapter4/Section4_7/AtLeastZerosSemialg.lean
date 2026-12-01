@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.WeakBezoutCount
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.WeakBezoutCount
+
+@[expose] public section
 
 /-!
 # BPR §4.7, Proposition 4.106: `atLeastZerosRP` is semialgebraic (step 1)
@@ -127,7 +131,7 @@ theorem atLeastZeros_chartMap_iff_exists_rep
               ((Fin.insertNth i 1 z : Fin 2 → Ri R) 1) i') = 0) := by
   constructor
   · rintro ⟨ys, hinj, hzero⟩
-    refine ⟨fun a => (ys a).rep, fun a => (ys a).rep_nonzero, ?_, ?_⟩
+    refine ⟨fun a => (ys a).rep, fun a => (ys a).rep_ne_zero, ?_, ?_⟩
     · intro a b hab
       -- the lines differ, so not all minors vanish
       by_contra hcon

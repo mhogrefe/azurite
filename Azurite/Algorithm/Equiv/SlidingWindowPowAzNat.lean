@@ -7,10 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Algorithm.SlidingWindowPowAzNat
-import Azurite.AzNat.Equiv.TestBit
-import Azurite.AzNat.Equiv.Size
-import Mathlib.Data.Nat.Size
+module
+
+public import Azurite.Algorithm.SlidingWindowPowAzNat
+public import Azurite.AzNat.Equiv.TestBit
+public import Azurite.AzNat.Equiv.Size
+public import Mathlib.Data.Nat.Size
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 /-!
 # Correctness of `slidingWindowPowAzNat`

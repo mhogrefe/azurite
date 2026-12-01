@@ -7,7 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.IsRealClosedOrder
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.IsRealClosedOrder
+public import Mathlib.Algebra.Field.IsField
+public import Mathlib.Tactic.Set
+
+@[expose] public section
 
 /-! # BPR Section 2.1 — Exercise 2.9: Quadratic constant-sign criterion
 

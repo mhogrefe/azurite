@@ -42,10 +42,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   (`Nk ≡ c (mod h)` solvable when `gcd(N, h) ∣ c`, by Bézout) is
   general-purpose.
 -/
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Int.GCD
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 namespace Azurite
 

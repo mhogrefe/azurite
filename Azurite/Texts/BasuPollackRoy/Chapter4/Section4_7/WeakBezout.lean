@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.DiagonalCount
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.HomotopyIFTDet
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ProjectiveComplete
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.Lemma_4_105
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.DeltaFinite
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.DiagonalCount
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.HomotopyIFTDet
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ProjectiveComplete
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.Lemma_4_105
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.DeltaFinite
+
+@[expose] public section
 
 /-!
 # BPR §4.7, Proposition 4.106: the homotopy-continuation pieces
@@ -67,9 +71,9 @@ set_option linter.unusedSectionVars false in
 /-- The representative of `(0 : 1)` is a nonzero scalar multiple `c • ![0,1]`. -/
 theorem pencilPt01_rep :
     ∃ c : Ri R, c ≠ 0 ∧ (pencilPt01 (R := R)).rep = c • (![0, 1] : Fin 2 → Ri R) := by
-  apply (mkLine_eq_mkLine_iff (pencilPt01 (R := R)).rep _ (pencilPt01 (R := R)).rep_nonzero
+  apply (mkLine_eq_mkLine_iff (pencilPt01 (R := R)).rep _ (pencilPt01 (R := R)).rep_ne_zero
     vec01_ne_zero).mp
-  rw [show mkLine (pencilPt01 (R := R)).rep (pencilPt01 (R := R)).rep_nonzero = pencilPt01 from
+  rw [show mkLine (pencilPt01 (R := R)).rep (pencilPt01 (R := R)).rep_ne_zero = pencilPt01 from
     Projectivization.mk_rep _]
   rfl
 

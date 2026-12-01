@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Ramanujan
-import Azurite.AzFloat.Equiv.Gelfond
-import Azurite.AzFloat.Equiv.SqrtPiBracket
+module
+
+public import Azurite.AzFloat.Ramanujan
+public import Azurite.AzFloat.Equiv.Gelfond
+public import Azurite.AzFloat.Equiv.SqrtPiBracket
+
+@[expose] public section
 
 /-!
 # Equivalence: Ramanujan's constant

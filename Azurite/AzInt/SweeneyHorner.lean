@@ -7,15 +7,22 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzInt.Add
-import Azurite.AzInt.Sub
-import Azurite.AzInt.MulSmall
-import Azurite.AzInt.Mul
-import Azurite.AzInt.ShiftRight
-import Azurite.AzInt.Conversion
-import Azurite.AzNat.ShiftLeft
-import Azurite.AzNat.ShiftRight
-import Azurite.AzNat.MulNat
+module
+
+public import Azurite.AzInt.Add
+public import Azurite.AzInt.Sub
+public import Azurite.AzInt.MulSmall
+public import Azurite.AzInt.Mul
+public import Azurite.AzInt.ShiftRight
+public import Azurite.AzInt.Conversion
+public import Azurite.AzNat.ShiftLeft
+public import Azurite.AzNat.ShiftRight
+public import Azurite.AzNat.MulNat
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 ## Sweeney's series by a truncated backward recurrence

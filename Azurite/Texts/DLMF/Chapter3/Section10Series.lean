@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section10
-import Mathlib.RingTheory.PowerSeries.Inverse
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section10
+public import Mathlib.RingTheory.PowerSeries.Inverse
+
+@[expose] public section
 
 /-!
 # DLMF §3.10(ii): Relations to power series
@@ -188,7 +192,7 @@ theorem sDen_coeff_zero (a : ℕ → 𝕜) (n : ℕ) : (sDen a n).coeff 0 = 1 :=
     | succ k ih =>
       refine ⟨ih.2, ?_⟩
       rw [show k + 1 + 2 = (k + 1) + 2 from rfl, pcfQ]
-      simp [sfA, sfB, ih.2, coeff_add, coeff_neg]
+      simp [sfA, sfB, ih.2]
   exact (this n).1
 
 /-- **DLMF 3.10.7**: the `S`-fraction corresponds to the formal power series `f` if the expansion

@@ -7,11 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.NewtonSum
-import Azurite.AzPolynomial.Equiv.Basic
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Proposition_4_8
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+module
+
+public import Azurite.AzPolynomial.NewtonSum
+public import Azurite.AzPolynomial.Equiv.Basic
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Proposition_4_8
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.RingTheory.LocalRing.Basic
+
+@[expose] public section
 
 /-!
 # Correctness of `AzPolynomial.newtonSumMonic` and the inverse algorithm

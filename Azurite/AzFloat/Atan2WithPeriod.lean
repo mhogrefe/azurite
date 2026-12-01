@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.Atan2WithPeriodBracket
-import Azurite.AzFloat.Compare
+module
+
+public import Azurite.AzFloat.Equiv.Atan2WithPeriodBracket
+public import Azurite.AzFloat.Compare
+
+@[expose] public section
 
 /-!
 ## `atan2 (y, x)` with a period: `atan2 (y, x) u / (2π)`

@@ -18,8 +18,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   coefficients), and through them canonical factor lists in
   `AzPolynomial.factorization`.
 -/
-import Azurite.AzZMod.Basic
-import Azurite.AzNat.Equiv.Compare
+module
+
+public import Azurite.AzZMod.Basic
+public import Azurite.AzNat.Equiv.Compare
+
+@[expose] public section
 
 namespace Azurite
 

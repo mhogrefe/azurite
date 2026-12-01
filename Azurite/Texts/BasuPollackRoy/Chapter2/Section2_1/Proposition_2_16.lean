@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Lemma_2_12
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_13
-import Mathlib.Algebra.MvPolynomial.Monad
-import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Lemma_2_12
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_13
+public import Mathlib.Algebra.MvPolynomial.Monad
+public import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
+
+@[expose] public section
 
 /-! # BPR Section 2.1 — Proposition 2.16: Symmetric polynomials in roots stay in `K`
 

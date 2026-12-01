@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzInt.ExtendedGcd.Binary
-import Azurite.AzInt.ExtendedGcd.HalfBinary
+module
+
+public import Azurite.AzInt.ExtendedGcd.Binary
+public import Azurite.AzInt.ExtendedGcd.HalfBinary
+
+@[expose] public section
 
 /-!
 ## Extended GCD

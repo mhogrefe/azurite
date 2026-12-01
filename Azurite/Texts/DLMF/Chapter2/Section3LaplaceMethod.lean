@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section3Watson
-import Mathlib.MeasureTheory.Function.JacobianOneDim
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section3Watson
+public import Mathlib.MeasureTheory.Function.JacobianOneDim
+
+@[expose] public section
 
 /-!
 # DLMF §2.3(iii): Laplace's method, core form (2.3.13–2.3.15)
@@ -121,7 +125,7 @@ theorem laplace_method_core {p p' : ℝ → ℝ} {q : ℝ → ℂ} {b : ℕ → 
         ⟨hac.le, hcδ⟩ ht.2) _⟩
     · rintro ⟨hw0, hwV⟩
       have hvc : ContinuousOn v (Icc a c) :=
-        (hpc.mono fun t ht => ⟨ht.1, ht.2.trans_lt hcδ⟩).sub continuousOn_const
+        (hpc.mono fun t (ht : t ∈ Icc a c) => ⟨ht.1, ht.2.trans_lt hcδ⟩).sub continuousOn_const
       obtain ⟨t, ht, htw⟩ := intermediate_value_Icc hac.le hvc
         ⟨by simp only [hvdef, sub_self]; exact hw0.le, hwV⟩
       refine ⟨t, ⟨lt_of_le_of_ne ht.1 ?_, ht.2⟩, htw⟩
@@ -205,7 +209,7 @@ theorem laplace_method_core {p p' : ℝ → ℝ} {q : ℝ → ℂ} {b : ℕ → 
         _ ≤ ∫ w in Ioi 0, h w := setIntegral_mono_set (hh.const_mul C)
             (ae_restrict_of_forall_mem measurableSet_Ioi fun w hw =>
               mul_nonneg hC (mul_nonneg (Real.rpow_nonneg (le_of_lt hw) _)
-                (Real.exp_pos _).le)) Ioc_subset_Ioi_self.eventuallyLE
+                (Real.exp_pos _).le)) Ioc_subset_Ioi_self.eventuallySubset
         _ = _ := by rw [hhdef, integral_const_mul, hhint]; ring
     -- the formal terms
     set g : ℝ → ℂ := fun w => f0 (x * w) * P w with hgdef
@@ -250,7 +254,7 @@ theorem laplace_method_core {p p' : ℝ → ℝ} {q : ℝ → ℂ} {b : ℕ → 
         _ ≤ ∫ t in S, Real.exp (-((x - x₀) * (p a + η))) *
             ‖(Real.exp (-(x₀ * p t)) : ℂ) * q t‖ :=
             setIntegral_mono_set hg0 (ae_of_all _ fun t => by positivity)
-              sdiff_subset.eventuallyLE
+              sdiff_subset.eventuallySubset
         _ = _ := integral_const_mul _ _
     -- assemble
     have hsplit := integral_inter_add_sdiff (μ := volume) (s := S) (t := Ioc a c)

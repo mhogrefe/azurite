@@ -74,3 +74,19 @@ private def big : AzNat := ofNat 1234567890123456789
   (rootInt (ofNat n) k).toNat = rootIntNat n k
 
 end Azurite.AzNat
+
+namespace Azurite.AzNat
+
+-- ℕ reference sanity
+#guard rootIntNat 1000000 3 = 100
+#guard rootIntNat 999999 3 = 99
+#guard rootIntNat 1000001 3 = 100
+#guard rootIntNat (2 ^ 200) 5 = 2 ^ 40
+#guard rootIntNat (2 ^ 200 - 1) 5 = 2 ^ 40 - 1
+#guard rootIntNat 0 7 = 0
+#guard rootIntNat 1 7 = 1
+#guard rootIntNat 127 7 = 1
+#guard rootIntNat 128 7 = 2
+#guard rootIntNat 12345 1 = 12345
+
+end Azurite.AzNat

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section13Branch
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.Complex.CauchyIntegral
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section13Branch
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.Complex.CauchyIntegral
+
+@[expose] public section
 
 /-!
 # DLMF §4.13: the Lambert `W`-function near the negative real axis

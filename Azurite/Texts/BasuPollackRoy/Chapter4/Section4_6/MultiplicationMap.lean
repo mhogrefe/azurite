@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Lemma_4_87
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Multiplicity
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Lemma_4_87
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Multiplicity
+
+@[expose] public section
 
 /-!
 # BPR §4.6, Notation 4.96: the multiplication map `L_f`

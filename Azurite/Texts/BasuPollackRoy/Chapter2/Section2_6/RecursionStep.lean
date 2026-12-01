@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Lemma_2_95
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Lemma_2_97
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.NewtonPolygonStrict
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.NewtonPolygonOddEdge
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.NewtonPolygonEdge
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.OddMultiplicityRoot
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Lemma_2_95
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Lemma_2_97
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.NewtonPolygonStrict
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.NewtonPolygonOddEdge
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.NewtonPolygonEdge
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.OddMultiplicityRoot
+
+@[expose] public section
 
 /-! # BPR §2.6 — one step of the Puiseux root construction
 

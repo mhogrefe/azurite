@@ -10,7 +10,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Equivalence proofs: boundVarsOf agrees with BPR boundVars.
 -/
-import Azurite.AzFormula.Equiv.Basic
+module
+
+public import Azurite.AzFormula.Equiv.Basic
+
+@[expose] public section
 
 namespace Azurite
 

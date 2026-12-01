@@ -7,7 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.Notation_2_71
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.Notation_2_71
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # BPR Proposition 2.72: `Mat(A, Σ) = Mₛ`

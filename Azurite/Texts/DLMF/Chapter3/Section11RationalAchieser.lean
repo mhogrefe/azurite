@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section11RationalExist
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.RingTheory.EuclideanDomain
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section11RationalExist
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.RingTheory.EuclideanDomain
+
+@[expose] public section
 
 /-!
 # DLMF §3.11(iii): Achieser's theorem — characterization and uniqueness

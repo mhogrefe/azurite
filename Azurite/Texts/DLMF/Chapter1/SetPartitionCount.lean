@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import Mathlib.Combinatorics.Enumerative.Bell
-import Mathlib.Combinatorics.Enumerative.Partition.Basic
-import Mathlib.Data.Multiset.Bind
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Combinatorics.Enumerative.Bell
+public import Mathlib.Combinatorics.Enumerative.Partition.Basic
+public import Mathlib.Data.Multiset.Bind
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Counting ordered set partitions by block sizes

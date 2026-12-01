@@ -7,9 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Chudnovsky.GammaThird
-import Azurite.Theory.Chudnovsky.PeriodI
-import Mathlib.Analysis.Real.Pi.Irrational
+module
+
+public import Azurite.Theory.Chudnovsky.GammaThird
+public import Azurite.Theory.Chudnovsky.PeriodI
+public import Mathlib.Analysis.Real.Pi.Irrational
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Irrationality of the Gamma function at rationals with denominator 2, 3, 4, 6

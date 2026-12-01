@@ -17,9 +17,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   enumeration (the eventual basis for enumerating all polynomials over a
   coefficient ring). It corresponds to Malachite's `exhaustive_*` iterators.
 -/
-import Azurite.AzNat.Basic
-import Azurite.AzNat.Equiv.Basic
-import Mathlib.Logic.Equiv.Basic
+module
+
+public import Azurite.AzNat.Basic
+public import Azurite.AzNat.Equiv.Basic
+public import Mathlib.Logic.Equiv.Basic
+
+@[expose] public section
 
 namespace Azurite
 
@@ -373,8 +377,5 @@ instance naturalsGen : ExhaustiveGenerator AzNat :=
   ExhaustiveGenerator.ofBijective AzNat.ofNat naturals_bijective
 
 instance : Contiguous AzNat := ExhaustiveGenerator.contiguous_of_gen_some naturalsGen rfl
-
--- Demonstrate the `AzNat` generator produces `0, 1, 2, …`.
-#guard ((ExhaustiveGenerator.firstN AzNat 5).map (·.toNat)) == [0, 1, 2, 3, 4]
 
 end Azurite

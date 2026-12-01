@@ -14,15 +14,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Tactic.Convert
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Azurite.Theory.CatalanIrrational.Analysis.BlaschkeAnalytic
-import Azurite.Theory.CatalanIrrational.Estimates.BlaschkeScalar
-import Azurite.Theory.CatalanIrrational.Estimates.CauchyNumerics
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Tactic.Convert
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Azurite.Theory.CatalanIrrational.Analysis.BlaschkeAnalytic
+public import Azurite.Theory.CatalanIrrational.Estimates.BlaschkeScalar
+public import Azurite.Theory.CatalanIrrational.Estimates.CauchyNumerics
+
+@[expose] public section
 
 namespace OAI
 

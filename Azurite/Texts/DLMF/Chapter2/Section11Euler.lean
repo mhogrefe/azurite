@@ -8,8 +8,23 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section11Numerics
-import Azurite.AzRat.Equiv.RingEquiv
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section11Numerics
+public import Azurite.AzRat.Equiv.RingEquiv
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+import all Init.Data.Repr
+import all Init.Data.Int.Repr
+import all Init.Data.String.Basic
+import all Init.Data.String.Defs
+import all Init.Data.String.Slice
+import all Init.Data.String.TakeDrop
+import all Init.Data.String.Pattern.Basic
+import all Init.Data.String.Pattern.String
+
+@[expose] public section
 
 /-!
 # DLMF §2.11(vi): Euler's transformation of the expansion of `e^x E₁(x)`

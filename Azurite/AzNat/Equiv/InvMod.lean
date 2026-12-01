@@ -20,11 +20,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
     classical extended Euclid), but the inverse below the modulus is
     unique (`CP.invMod_unique`).
 -/
-import Azurite.AzNat.InvMod
-import Azurite.AzInt.Equiv.ExtendedGcd
-import Azurite.AzInt.Equiv.DivMod
-import Azurite.AzInt.Equiv.Conversion
-import Azurite.Texts.CrandallPomerance.Chapter2.Algorithm_2_1_7
+module
+
+public import Azurite.AzNat.InvMod
+public import Azurite.AzInt.Equiv.ExtendedGcd
+public import Azurite.AzInt.Equiv.DivMod
+public import Azurite.AzInt.Equiv.Conversion
+public import Azurite.Texts.CrandallPomerance.Chapter2.Algorithm_2_1_7
+
+@[expose] public section
 
 namespace Azurite
 

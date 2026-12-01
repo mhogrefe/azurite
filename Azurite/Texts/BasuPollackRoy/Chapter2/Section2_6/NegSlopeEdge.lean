@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.NewtonPolygonStrict
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.NewtonPolygonOddEdge
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.NewtonPolygonEdge
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.NewtonPolygonStrict
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.NewtonPolygonOddEdge
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.NewtonPolygonEdge
+
+@[expose] public section
 
 /-! # BPR §2.6 — a negative-slope odd edge over `[0, r]`
 
@@ -47,7 +51,7 @@ theorem exists_neg_slope_odd_edge {P₁ : Polynomial (PuiseuxSeries R)} {r : ℕ
   have hgcoeff : ∀ j, g.coeff j = if j < r + 1 then P₁.coeff j else 0 := by
     intro j
     rw [hgdef, finsetSum_coeff]
-    simp only [coeff_monomial, Finset.sum_ite_eq', Finset.mem_range]
+    simp only [coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range]
   have hgcoeff_le : ∀ j, j ≤ r → g.coeff j = P₁.coeff j :=
     fun j hj => by rw [hgcoeff, ite_eq_left (by omega)]
   have hbr_ne : P₁.coeff r ≠ 0 := by

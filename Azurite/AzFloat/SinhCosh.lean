@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.SinhCoshBracket
-import Azurite.AzFloat.Sinh
-import Azurite.AzFloat.Cosh
+module
+
+public import Azurite.AzFloat.Equiv.SinhCoshBracket
+public import Azurite.AzFloat.Sinh
+public import Azurite.AzFloat.Cosh
+
+@[expose] public section
 
 /-!
 ## The hyperbolic sine and cosine together

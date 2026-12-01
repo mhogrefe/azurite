@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.MulXPow
-import Azurite.AzPolynomial.Equiv.Basic
-import Mathlib.Algebra.Polynomial.Coeff
+module
+
+public import Azurite.AzPolynomial.MulXPow
+public import Azurite.AzPolynomial.Equiv.Basic
+public import Mathlib.Algebra.Polynomial.Coeff
+
+@[expose] public section
 
 /-!
 # Equivalence: `AzPolynomial.mulXPow` ↔ `p * Polynomial.X ^ n`

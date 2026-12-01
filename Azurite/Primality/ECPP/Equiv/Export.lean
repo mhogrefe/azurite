@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Primality.ECPP.Export
-import Azurite.Primality.ECPP.Equiv.Check
-import Azurite.AzNat.Equiv.Prime.IsPrimeAprcl
+module
+
+public import Azurite.Primality.ECPP.Export
+public import Azurite.Primality.ECPP.Equiv.Check
+public import Azurite.AzNat.Equiv.Prime.IsPrimeAprcl
+
+@[expose] public section
 
 /-!
 # Soundness of the checker of certificates for exchange

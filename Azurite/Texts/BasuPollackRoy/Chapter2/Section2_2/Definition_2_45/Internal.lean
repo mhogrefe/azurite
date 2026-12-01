@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_27
-import Mathlib.Data.List.Sort
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_27
+public import Mathlib.Data.List.Sort
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # BPR Definition 2.45: Virtual Roots

@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzComplexFloat.Basic
-import Azurite.AzFloat.MulAddMul
-import Azurite.AzFloat.Div
-import Azurite.AzFloat.Sum
-import Azurite.AzFloat.Shift
-import Azurite.AzFloat.SinCos
+module
+
+public import Azurite.AzComplexFloat.Basic
+public import Azurite.AzFloat.MulAddMul
+public import Azurite.AzFloat.Div
+public import Azurite.AzFloat.Sum
+public import Azurite.AzFloat.Shift
+public import Azurite.AzFloat.SinCos
+
+@[expose] public section
 
 /-!
 # Rounded arithmetic on `AzComplexFloat`

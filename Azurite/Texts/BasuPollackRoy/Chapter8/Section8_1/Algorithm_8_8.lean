@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.Definition_8_4
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.BitsizeBounds
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.BitsizeMvMul
-import Mathlib.Algebra.Polynomial.Coeff
-import Mathlib.Algebra.Polynomial.Degree.Support
-import Mathlib.Algebra.Polynomial.Eval.Degree
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.Definition_8_4
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.BitsizeBounds
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.BitsizeMvMul
+public import Mathlib.Algebra.Polynomial.Coeff
+public import Mathlib.Algebra.Polynomial.Degree.Support
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+
+@[expose] public section
 
 /-!
 # BPR §8.1 Algorithm 8.8: Special evaluation of a univariate polynomial

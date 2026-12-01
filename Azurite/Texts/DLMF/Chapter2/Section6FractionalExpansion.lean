@@ -8,9 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section2
-import Azurite.Texts.DLMF.Chapter2.Section6Fractional
-import Azurite.Texts.DLMF.Chapter2.Section6StieltjesOne
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section2
+public import Azurite.Texts.DLMF.Chapter2.Section6Fractional
+public import Azurite.Texts.DLMF.Chapter2.Section6StieltjesOne
+
+@[expose] public section
 
 /-!
 # DLMF §2.6(iii): the expansion 2.6.45 of `I^μ f(x)`, `0 < α < 1`
@@ -665,7 +669,7 @@ theorem fracRem_isBigO (hμ : 0 < μ) (hα : α < 1) (n : ℕ) :
         _ ≤ ∫ t in Ioo 0 x,
               x ^ (μ - 1 - n) * C * ((C₁ + C₂ * (1 - t / x) ^ (μ - 1)) * t ^ (-α)) := by
             refine setIntegral_mono_set (hGint.const_mul _) ?_
-              (show Ioo T x ⊆ Ioo 0 x from fun t ht => ⟨by linarith [ht.1], ht.2⟩).eventuallyLE
+              (show Ioo T x ⊆ Ioo 0 x from fun t ht => ⟨by linarith [ht.1], ht.2⟩).eventuallySubset
             filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
             exact mul_nonneg (mul_nonneg hxp.le hC0) (mul_nonneg (add_nonneg hC₁ (mul_nonneg hC₂
               (Real.rpow_nonneg (by rw [sub_nonneg, div_le_one hx0]; exact ht.2.le) _)))

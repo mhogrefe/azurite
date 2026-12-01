@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.GammaBracket
-import Azurite.AzFloat.PolygammaBracket
-import Azurite.AzFloat.LnEncl
-import Azurite.AzFloat.Equiv.AltSeriesWidth
+module
+
+public import Azurite.AzFloat.GammaBracket
+public import Azurite.AzFloat.PolygammaBracket
+public import Azurite.AzFloat.LnEncl
+public import Azurite.AzFloat.Equiv.AltSeriesWidth
+
+@[expose] public section
 
 /-!
 ## The Glaisher–Kinkelin constant

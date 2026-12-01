@@ -7,11 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Feldman.Auxiliary
-import Azurite.Theory.Feldman.Extrapolation
-import Azurite.Theory.Feldman.Dirichlet
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.SpecialFunctions.Exponential
+module
+
+public import Azurite.Theory.Feldman.Auxiliary
+public import Azurite.Theory.Feldman.Extrapolation
+public import Azurite.Theory.Feldman.Dirichlet
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Tactic.CancelDenoms
+
+@[expose] public section
 
 /-!
 # Fel'dman's Theorem 3: `π` is not well approximated by algebraic numbers

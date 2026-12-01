@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Precision
-import Azurite.AzInt.Parity
-import Azurite.AzInt.ShiftRight
-import Azurite.AzInt.ShiftRightRound
-import Azurite.AzNat.Add
-import Azurite.AzNat.ShiftRight
+module
+
+public import Azurite.AzFloat.Precision
+public import Azurite.AzInt.Parity
+public import Azurite.AzInt.ShiftRight
+public import Azurite.AzInt.ShiftRightRound
+public import Azurite.AzNat.Add
+public import Azurite.AzNat.ShiftRight
+
+@[expose] public section
 
 /-!
 # Rounding primitives shared by the `AzFloat` operations

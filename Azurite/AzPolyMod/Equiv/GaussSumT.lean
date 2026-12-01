@@ -31,8 +31,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   constant times a power of the class of `x`
   (`ofPoly_monomial_eq`) — generic `AzPolyMod` facts.
 -/
-import Azurite.AzPolyMod.Equiv.GaussTower
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_4_6_Tower
+module
+
+public import Azurite.AzPolyMod.Equiv.GaussTower
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_4_6_Tower
+
+@[expose] public section
 
 namespace Azurite
 

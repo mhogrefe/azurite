@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Order.Interval.Set.Defs
-import Mathlib.Basic.Real.Basic
+module
+
+public import Mathlib.Order.Interval.Set.Defs
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 /-! # BPR Section 2.1 — Notation: Intervals
 

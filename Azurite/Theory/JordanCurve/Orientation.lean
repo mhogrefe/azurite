@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.JordanCurve.Green
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+module
+
+public import Azurite.Theory.JordanCurve.Green
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+
+@[expose] public section
 
 /-!
 # Orientation of Jordan curves
@@ -217,7 +221,7 @@ theorem tendsto_integral_jump {G : ℝ → ℂ} (hG : ContDiff ℝ 1 G) {α β s
           exact h3
         rw [hG1] at hφ
         have := (hasDerivAt_iff_tendsto_slope_zero.mp hφ).mono_left
-          (nhdsWithin_mono _ fun x (hx : 0 < x) => hx.ne')
+          (nhdsWithin_mono _ fun x (hx : x ∈ Ioi (0 : ℝ)) => (mem_Ioi.mp hx).ne')
         rw [show (τ • (1 : ℂ)) = (τ : ℂ) by simp] at this
         refine this.congr fun ε => ?_
         simp [hG0, Complex.real_smul]

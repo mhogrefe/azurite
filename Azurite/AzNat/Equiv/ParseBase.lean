@@ -7,9 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Equiv.OfLimbDigits
-import Azurite.AzNat.Equiv.ToStringBase
-import Azurite.AzNat.ParseBase
+module
+
+public import Azurite.AzNat.Equiv.OfLimbDigits
+public import Azurite.AzNat.Equiv.ToStringBase
+public import Azurite.AzNat.ParseBase
+import all Init.Data.Nat.ToString
+import all Init.Data.String.Search
+import all Init.Data.String.Slice
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 
@@ -193,7 +203,7 @@ private theorem stripPrefix_toStringBase (b : UInt64) (hb : 2 ≤ b.toNat) (hb' 
       unfold AzNat.toStringBase AzNat.toStringBaseWith
       rw [ite_eq_right h_b_in]; simp [h_size]
     rw [h_str]
-    decide
+    simp
   · have h_head := toStringBase_head_ne_zero b hb hb' n h_size
     have h_b := startsWith_eq_false_of_head_ne (n.toStringBase b) "0b" '0' rfl h_head
     have h_o := startsWith_eq_false_of_head_ne (n.toStringBase b) "0o" '0' rfl h_head

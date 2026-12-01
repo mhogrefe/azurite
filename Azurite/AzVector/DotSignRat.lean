@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzVector.DotSignInt
-import Azurite.AzRat.CompareProducts
-import Azurite.AzRat.Add
-import Azurite.Algorithm.BalancedProduct
+module
+
+public import Azurite.AzVector.DotSignInt
+public import Azurite.AzRat.CompareProducts
+public import Azurite.AzRat.Add
+public import Azurite.Algorithm.BalancedProduct
+
+@[expose] public section
 
 /-!
 ## The sign of a dot product of rational vectors

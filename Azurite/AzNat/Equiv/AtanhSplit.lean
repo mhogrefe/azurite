@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.AtanhSplit
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.Pow
-import Azurite.Texts.BrentZimmermann.Chapter4.Ln2BinarySplitting
-import Azurite.Texts.BrentZimmermann.Chapter4.PiBinarySplitting
+module
+
+public import Azurite.AzNat.AtanhSplit
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.Pow
+public import Azurite.Texts.BrentZimmermann.Chapter4.Ln2BinarySplitting
+public import Azurite.Texts.BrentZimmermann.Chapter4.PiBinarySplitting
+
+@[expose] public section
 
 /-!
 # Equivalence: the binary splitting computes the exact partial sums

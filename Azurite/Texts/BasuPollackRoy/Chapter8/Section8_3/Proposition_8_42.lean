@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Notation_8_41
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.SignedSubresultant
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Theorem_8_34
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Lemma_8_29
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Notation_8_41
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.SignedSubresultant
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Theorem_8_34
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Lemma_8_29
+
+@[expose] public section
 
 /-!
 # BPR Proposition 8.42 (a): the cofactor (Bézout) identity

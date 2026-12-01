@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section2
-import Azurite.Texts.DLMF.Chapter2.Section2Lagrange
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section2
+public import Azurite.Texts.DLMF.Chapter2.Section2Lagrange
+
+@[expose] public section
 
 /-!
 # DLMF §2.2: reversion of asymptotic expansions (2.2.7–2.2.8)
@@ -115,7 +119,7 @@ theorem X_pow_dvd_sub_trunc (n : ℕ) (A : K⟦X⟧) : X ^ n ∣ A - (trunc n A 
 /-- `Ψ · G(Ψ) ≡ Q · Gₙ(Q) (mod Xⁿ)` for `Q = truncₙ Ψ`, `Gₙ = truncₙ G` (`Ψ(0) = 0`). -/
 theorem coeff_mul_subst_trunc {G Ψ : K⟦X⟧} (hΨ0 : constantCoeff Ψ = 0) (n : ℕ) :
     ∀ d < n, coeff d (Ψ * G.subst Ψ) =
-      Polynomial.coeff (trunc n Ψ * (trunc n G).comp (trunc n Ψ)) d := by
+      AddMonoidAlgebra.coeff (trunc n Ψ * (trunc n G).comp (trunc n Ψ)) d := by
   have hs : HasSubst Ψ := HasSubst.of_constantCoeff_zero' hΨ0
   set Q := trunc n Ψ
   set T := trunc n G

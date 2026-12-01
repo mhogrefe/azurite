@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.MonomialOrder
-import Mathlib.Data.Finsupp.PWO
-import Mathlib.Order.WellFoundedSet
-import Mathlib.Order.Minimal
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.MonomialOrder
+public import Mathlib.Data.Finsupp.PWO
+public import Mathlib.Order.WellFoundedSet
+public import Mathlib.Order.Minimal
+
+@[expose] public section
 
 /-!
 # BPR Lemma 4.62: Dickson's lemma

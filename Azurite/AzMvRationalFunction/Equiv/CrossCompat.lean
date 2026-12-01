@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvRationalFunction.Equiv.Parse
-import Azurite.AzMvRationalFunction.Equiv.OfAzRationalFunction
-import Azurite.AzMvPolynomial.Equiv.ToCharsAlign
-import Azurite.AzRationalFunction.ToString
-import Azurite.AzRationalFunction.Parse
-import Azurite.AzRationalFunction.Equiv.Parse
+module
+
+public import Azurite.AzMvRationalFunction.Equiv.Parse
+public import Azurite.AzMvRationalFunction.Equiv.OfAzRationalFunction
+public import Azurite.AzMvPolynomial.Equiv.ToCharsAlign
+public import Azurite.AzRationalFunction.ToString
+public import Azurite.AzRationalFunction.Parse
+public import Azurite.AzRationalFunction.Equiv.Parse
+
+@[expose] public section
 
 /-!
 # Cross-compatibility: the univariate printer feeds the multivariate parser

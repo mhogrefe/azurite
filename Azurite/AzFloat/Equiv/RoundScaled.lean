@@ -7,15 +7,22 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.Compare
-import Azurite.AzFloat.Equiv.Precision
-import Azurite.AzFloat.Equiv.Shift
-import Azurite.AzFloat.RoundScaled
-import Azurite.AzInt.Equiv.Parity
-import Azurite.AzInt.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.Parity
-import Azurite.AzNat.Equiv.ShiftRight
+module
+
+public import Azurite.AzFloat.Equiv.Compare
+public import Azurite.AzFloat.Equiv.Precision
+public import Azurite.AzFloat.Equiv.Shift
+public import Azurite.AzFloat.RoundScaled
+public import Azurite.AzInt.Equiv.Parity
+public import Azurite.AzInt.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.Parity
+public import Azurite.AzNat.Equiv.ShiftRight
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Correctness of the shared rounding primitives
@@ -530,7 +537,7 @@ theorem roundFromFloor_spec (y : ℝ) (s : AzNat) (exact : Bool) (cmpMid : Order
         unfold intTiebreak
         rw [hF, hC, hfl, hce]
         by_cases hodd : s.isOdd = true
-        · have ho : Odd (s.toNat : ℤ) := (Int.odd_coe_nat _).mpr ((AzNat.isOdd_iff s).mp hodd)
+        · have ho : Odd (s.toNat : ℤ) := (Int.odd_natCast _).mpr ((AzNat.isOdd_iff s).mp hodd)
           have hno : ¬ Even (s.toNat : ℤ) := Int.not_even_iff_odd.mpr ho
           have he1 : Even ((s.toNat : ℤ) + 1) := Int.even_add_one.mpr hno
           rw [ite_eq_right (fun h => hno h.1), ite_eq_left ⟨he1, hno⟩, ite_eq_left hodd]
@@ -538,7 +545,7 @@ theorem roundFromFloor_spec (y : ℝ) (s : AzNat) (exact : Bool) (cmpMid : Order
         · have hev : Even (s.toNat : ℤ) := by
             rcases Int.even_or_odd (s.toNat : ℤ) with h | h
             · exact h
-            · exact absurd ((AzNat.isOdd_iff s).mpr ((Int.odd_coe_nat _).mp h)) hodd
+            · exact absurd ((AzNat.isOdd_iff s).mpr ((Int.odd_natCast _).mp h)) hodd
           have hno1 : ¬ Even ((s.toNat : ℤ) + 1) := fun h => Int.even_add_one.mp h hev
           rw [ite_eq_left ⟨hev, hno1⟩, ite_eq_right hodd]
           exact ⟨by rw [hF, hfl], htagF⟩

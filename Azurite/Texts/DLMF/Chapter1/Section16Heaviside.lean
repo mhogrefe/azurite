@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section16Derivatives
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section16Derivatives
+
+@[expose] public section
 
 /-!
 # DLMF §1.16(iv): The Heaviside function
@@ -551,8 +555,8 @@ theorem derivDist_negPowDist (hI : IsOpen I) (n : ℕ) :
 
 theorem contDiffOn_lnPos : ContDiffOn ℝ 1 lnPos (Ioi 0) :=
   (Complex.ofRealCLM.contDiff.comp_contDiffOn
-    (Real.contDiffOn_log.mono fun x (hx : 0 < x) => hx.ne')).congr fun x (hx : 0 < x) => by
-    simp [lnPos, posPart, hx]
+    (Real.contDiffOn_log.mono fun x (hx : x ∈ Ioi (0 : ℝ)) => (mem_Ioi.mp hx).ne')).congr
+    fun x (hx : 0 < x) => by simp [lnPos, posPart, hx]
 
 theorem deriv_lnPos {x : ℝ} (hx : 0 < x) : deriv lnPos x = ((x⁻¹ : ℝ) : ℂ) := by
   have hev : lnPos =ᶠ[𝓝 x] fun y => ((Real.log y : ℝ) : ℂ) := by

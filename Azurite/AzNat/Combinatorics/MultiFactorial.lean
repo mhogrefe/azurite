@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Combinatorics.DoubleFactorial
-import Azurite.AzNat.Pow
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import Azurite.AzNat.Combinatorics.DoubleFactorial
+public import Azurite.AzNat.Pow
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+@[expose] public section
 
 /-!
 ## Multifactorial

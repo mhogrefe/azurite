@@ -29,10 +29,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   * `AzMvPolynomial n R ord` over a domain with `ExactDiv R`
     (in `Azurite.AzMvPolynomial.Equiv.ExactDivCR`).
 -/
-import Mathlib.Algebra.Field.Defs
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.Ring.Defs
-import Mathlib.Algebra.Divisibility.Basic
+module
+
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Algebra.Field.Basic
+public import Mathlib.Algebra.Ring.Defs
+public import Mathlib.Algebra.Divisibility.Basic
+
+@[expose] public section
 
 namespace Azurite
 

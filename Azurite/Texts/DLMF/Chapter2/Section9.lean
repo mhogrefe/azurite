@@ -8,10 +8,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section1
-import Azurite.Texts.DLMF.Chapter2.Section7Formal
-import Mathlib.Algebra.Group.ForwardDiff
-import Mathlib.Analysis.Analytic.Binomial
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section1
+public import Azurite.Texts.DLMF.Chapter2.Section7Formal
+public import Mathlib.Algebra.Group.ForwardDiff
+public import Mathlib.Analysis.Analytic.Binomial
+
+@[expose] public section
 
 /-!
 # DLMF §2.9(i): Distinct Characteristic Values — 2.9.1–2.9.3

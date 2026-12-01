@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Basic
-import Azurite.AzPolynomial.Neg
-import Azurite.AzPolynomial.QuoRem
-import Azurite.AzPolynomial.Derivative
-import Azurite.AzPolynomial.Parse
-import Azurite.AzPolynomial.ToString
+module
+
+public import Azurite.AzPolynomial.Basic
+public import Azurite.AzPolynomial.Neg
+public import Azurite.AzPolynomial.QuoRem
+public import Azurite.AzPolynomial.Derivative
+public import Azurite.AzPolynomial.Parse
+public import Azurite.AzPolynomial.ToString
+
+@[expose] public section
 
 /-!
 # Sturm sequence on `AzPolynomial`

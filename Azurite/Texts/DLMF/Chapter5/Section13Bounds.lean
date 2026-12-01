@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section13Barnes
-import Azurite.Texts.DLMF.Chapter5.Section6Ratio
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section13Barnes
+public import Azurite.Texts.DLMF.Chapter5.Section6Ratio
+
+@[expose] public section
 
 /-!
 # DLMF §5.13: uniform bounds for `1/(Γ(a + t)Γ(c − t))`, `t ∈ ℝ`

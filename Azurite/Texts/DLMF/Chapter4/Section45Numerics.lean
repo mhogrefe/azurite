@@ -7,10 +7,26 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section45
-import Azurite.AzFloat.Equiv.Interval
-import Azurite.AzFloat.Equiv.SqrtPiBracket
-import Azurite.AzFloat.Equiv.Ln10Bracket
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section45
+public import Azurite.AzFloat.Equiv.Interval
+public import Azurite.AzFloat.Equiv.SqrtPiBracket
+public import Azurite.AzFloat.Equiv.Ln10Bracket
+public import Mathlib.Analysis.CStarAlgebra.Classes
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+import all Init.Data.Repr
+import all Init.Data.Int.Repr
+import all Init.Data.String.Basic
+import all Init.Data.String.Defs
+import all Init.Data.String.Slice
+import all Init.Data.String.TakeDrop
+import all Init.Data.String.Pattern.Basic
+import all Init.Data.String.Pattern.String
+
+@[expose] public section
 
 /-!
 # DLMF §4.45(i): the numerical claims, computed by `AzFloat`

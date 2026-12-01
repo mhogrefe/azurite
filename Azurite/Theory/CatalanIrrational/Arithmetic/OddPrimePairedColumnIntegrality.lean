@@ -14,7 +14,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeCentralZetaContraction
+module
+
+public import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeCentralZetaContraction
+
+@[expose] public section
 
 namespace OAI
 
@@ -25,7 +29,7 @@ theorem rational_valuation_nonneg_of_den_ne_zero {p : ℕ} [Fact p.Prime]
     {q : ℚ} (hd : (q.den : ZMod p) ≠ 0) : 0 ≤ padicValRat p q := by
   have hnot : ¬p ∣ q.den := fun h =>
     hd ((ZMod.natCast_eq_zero_iff q.den p).mpr h)
-  rw [padicValRat_def, padicValNat.eq_zero_of_not_dvd hnot]
+  rw [padicValRat_def, multiplicity_eq_zero_of_not_dvd hnot]
   simp only [Nat.cast_zero, sub_zero]
   exact_mod_cast (Nat.zero_le (padicValInt p q.num))
 
@@ -49,7 +53,7 @@ theorem rational_zero_or_valuation_pos_of_residue_zero {p : ℕ} [hp : Fact p.Pr
       · exact hnot hdiv
     have hden : ¬p ∣ q.den := fun h =>
       hd ((ZMod.natCast_eq_zero_iff q.den p).mpr h)
-    rw [padicValRat_def, padicValNat.eq_zero_of_not_dvd hden]
+    rw [padicValRat_def, multiplicity_eq_zero_of_not_dvd hden]
     simp only [Nat.cast_zero, sub_zero]
     exact_mod_cast (Nat.one_le_iff_ne_zero.mpr hnval)
 

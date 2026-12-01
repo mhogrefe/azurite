@@ -8,9 +8,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section7LG
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section7LG
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
 
 /-!
 # DLMF §2.7(iii): Liouville–Green (WKBJ) Approximation — Example, 2.7.31–2.7.33
@@ -155,7 +160,8 @@ noncomputable def exXi (x : ℝ) : ℝ := exMain x - ∫ t in Ioi x, exR t
 theorem integral_Ioi_exR_eq {x : ℝ} (hx : 1 ≤ x) :
     ∫ t in Ioi x, exR t = (∫ t in Ioi 1, exR t) - ∫ t in (1 : ℝ)..x, exR t := by
   rw [intervalIntegral.integral_of_le hx, eq_sub_iff_add_eq,
-    ← setIntegral_union (disjoint_left.mpr fun t (h1 : t ∈ Ioi x) h2 => not_le.mpr h1 h2.2)
+    ← setIntegral_union (disjoint_left.mpr fun t (h1 : t ∈ Ioi x) (h2 : t ∈ Ioc 1 x) =>
+        not_le.mpr h1 h2.2)
       measurableSet_Ioc
       (integrableOn_exR.mono_set (Ioi_subset_Ioi hx))
       (integrableOn_exR.mono_set Ioc_subset_Ioi_self), union_comm, Ioc_union_Ioi_eq_Ioi hx]
@@ -179,7 +185,7 @@ theorem exXi_hasDerivAt {x : ℝ} (hx : 1 < x) : HasDerivAt exXi (Real.sqrt (exF
     have hFTC := intervalIntegral.integral_hasDerivAt_right
       (ContinuousOn.intervalIntegrable_of_Icc hx.le
         (exR_cont.mono fun t ht => show (0 : ℝ) < t from lt_of_lt_of_le one_pos ht.1))
-      ((exR_cont.mono fun t (ht : 1 < t) => show (0 : ℝ) < t from lt_trans one_pos ht
+      ((exR_cont.mono fun t (ht : t ∈ Ioi (1 : ℝ)) => show (0 : ℝ) < t from lt_trans one_pos ht
         ).stronglyMeasurableAtFilter isOpen_Ioi x hx)
       (exR_cont.continuousAt (Ioi_mem_nhds hx0))
     refine (hFTC.const_sub (∫ t in Ioi 1, exR t)).congr_of_eventuallyEq ?_

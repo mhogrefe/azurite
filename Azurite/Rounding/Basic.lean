@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Data.EReal.Basic
-import Mathlib.Data.EReal.Operations
-import Mathlib.Order.Bounds.Basic
-import Azurite.Rounding.Mode
+module
+
+public import Mathlib.Data.EReal.Basic
+public import Mathlib.Data.EReal.Operations
+public import Mathlib.Order.Bounds.Basic
+public import Azurite.Rounding.Mode
+
+@[expose] public section
 
 /-!
 # Rounding Targets

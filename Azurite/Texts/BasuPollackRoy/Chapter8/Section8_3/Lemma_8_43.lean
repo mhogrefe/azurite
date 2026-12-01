@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Proposition_8_42
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Corollary_8_35
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Proposition_8_42
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Corollary_8_35
+
+@[expose] public section
 
 /-!
 # BPR Lemma 8.43: `det(B_{j,i}) = s_j · t_{i-1}`

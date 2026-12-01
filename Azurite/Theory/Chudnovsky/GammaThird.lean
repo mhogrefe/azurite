@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Chudnovsky.AlgOver
-import Azurite.Theory.Chudnovsky.PeriodRho
+module
+
+public import Azurite.Theory.Chudnovsky.AlgOver
+public import Azurite.Theory.Chudnovsky.PeriodRho
+
+@[expose] public section
 
 /-!
 # `Γ(1/3)` is transcendental over `ℚ(π)`

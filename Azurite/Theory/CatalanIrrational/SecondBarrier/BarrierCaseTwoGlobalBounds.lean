@@ -14,42 +14,57 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoBracketHeight
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX1
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX10
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX11
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX12
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX13
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX14
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX15
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX16
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX17
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX18
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX2
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX3
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX4
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX5
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX6
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX7
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX8
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX9
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY0
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY1
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY10
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY11
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY12
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY13
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY14
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY15
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY16
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY17
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY2
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY3
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY4
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY5
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY6
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY7
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY8
+module
+
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoBracketHeight
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX1
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX10
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX11
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX12
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX13
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX14
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX15
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX16
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX17
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX18
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX2
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX3
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX4
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX5
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX6
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX7
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX8
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointX9
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY0
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY1
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY10
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY11
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY12
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY13
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY14
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY15
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY16
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY17
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY2
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY3
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY4
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY5
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY6
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY7
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoPointY8
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+import all Init.Data.Repr
+import all Init.Data.Int.Repr
+import all Init.Data.String.Basic
+import all Init.Data.String.Defs
+import all Init.Data.String.Slice
+import all Init.Data.String.TakeDrop
+import all Init.Data.String.Pattern.Basic
+import all Init.Data.String.Pattern.String
+
+@[expose] public section
 
 namespace OAI
 

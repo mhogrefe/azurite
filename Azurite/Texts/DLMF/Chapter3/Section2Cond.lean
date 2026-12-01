@@ -8,10 +8,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Mathlib.Analysis.Normed.Lp.Matrix
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Analysis.InnerProductSpace.Rayleigh
-import Mathlib.LinearAlgebra.Eigenspace.Matrix
+module
+
+public import Mathlib.Analysis.Normed.Lp.Matrix
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.InnerProductSpace.Rayleigh
+public import Mathlib.LinearAlgebra.Eigenspace.Matrix
+
+@[expose] public section
 
 /-!
 # DLMF §3.2(iii): condition of linear systems
@@ -283,7 +287,7 @@ theorem dlmf_3_2_15_two (A : Matrix (Fin n) (Fin n) 𝕜) :
     have : IsSelfAdjoint H := by
       simpa [H, Matrix.star_eq_conjTranspose] using IsSelfAdjoint.star_mul_self Aᴴ
     exact this.map _
-  have hrad := T.spectralRadius_eq_nnnorm hsa
+  have hrad := T.spectralRadius_eq_nnNorm hsa
   have hspec : spectrum 𝕜 T = spectrum 𝕜 H := AlgEquiv.spectrum_eq
     (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := 𝕜)) H
   have hT : ‖T‖ = ‖A‖ * ‖A‖ := by
@@ -309,7 +313,7 @@ theorem dlmf_3_2_15_two (A : Matrix (Fin n) (Fin n) 𝕜) :
     · have : (‖T‖₊ : ℝ≥0∞) ≤ ENNReal.ofReal (sSup S) := by
         rw [← hrad]
         refine iSup₂_le fun k hk => ?_
-        rw [← enorm_eq_nnnorm, ← ofReal_norm]
+        rw [← eNorm_eq_nnNorm, ← ofReal_norm]
         rcases (quasispectrum_eq_spectrum_union_zero 𝕜 T ▸ hk) with hk | hk
         · exact ENNReal.ofReal_le_ofReal (le_csSup hbdd ⟨k, (hmem k).mp hk, rfl⟩)
         · rw [Set.mem_singleton_iff.mp hk, norm_zero]; exact ENNReal.ofReal_le_ofReal hS0

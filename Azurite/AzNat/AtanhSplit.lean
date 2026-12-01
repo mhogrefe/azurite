@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Conversion
-import Azurite.AzNat.Instances
-import Azurite.AzNat.Mul
+module
+
+public import Azurite.AzNat.Conversion
+public import Azurite.AzNat.Instances
+public import Azurite.AzNat.Mul
+
+@[expose] public section
 
 /-!
 ## Binary splitting for `atanh(1/q) = ∑_k 1/((2k+1) q^(2k+1))` and `arctan(1/q)`

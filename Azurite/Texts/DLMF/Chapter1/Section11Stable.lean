@@ -7,9 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.Topology.UnitInterval
+module
+
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.Topology.UnitInterval
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # DLMF §1.11(v): Stable Polynomials
@@ -657,7 +664,7 @@ theorem hz_routh {c : ℕ → ℝ} (hc1 : c 1 ≠ 0) :
       field_simp
       ring
     · have h1 : ¬ (0 ≤ m + 1) := by omega
-      split_ifs with ho h2 <;> try simp
+      split_ifs with ho h2 <;> simp
       · exfalso
         rw [Int.odd_iff] at ho
         omega

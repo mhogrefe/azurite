@@ -7,21 +7,28 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzInt.ExtendedGcd.Binary
-import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.Sub
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzNat.Equiv.Parity
-import Azurite.AzNat.Equiv.TrailingZeros
-import Azurite.AzNat.Equiv.Basic
-import Azurite.AzInt.Equiv.Add
-import Azurite.AzInt.Equiv.Sub
-import Azurite.AzInt.Equiv.Mul
-import Azurite.AzInt.Equiv.ShiftRight
-import Azurite.AzInt.Equiv.Parity
-import Azurite.AzInt.Equiv.Basic
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Azurite.AzInt.ExtendedGcd.Binary
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzNat.Equiv.Parity
+public import Azurite.AzNat.Equiv.TrailingZeros
+public import Azurite.AzNat.Equiv.Basic
+public import Azurite.AzInt.Equiv.Add
+public import Azurite.AzInt.Equiv.Sub
+public import Azurite.AzInt.Equiv.Mul
+public import Azurite.AzInt.Equiv.ShiftRight
+public import Azurite.AzInt.Equiv.Parity
+public import Azurite.AzInt.Equiv.Basic
+public import Mathlib.Data.ZMod.Basic
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 ## Bézout identity for the extended binary GCD (`egcdBinary`)
@@ -232,8 +239,8 @@ theorem egcdBinary_bezout (a b : AzNat) :
       have hb_ne : b.toNat ≠ 0 := fun h => hb0 ((AzNat.toNat_eq_zero_iff b).mp h)
       have ha_ne' : a ≠ 0 := fun h => ha_ne (by rw [h]; rfl)
       have hb_ne' : b ≠ 0 := fun h => hb_ne (by rw [h]; rfl)
-      set va := padicValNat 2 a.toNat with hva
-      set vb := padicValNat 2 b.toNat with hvb
+      set va := multiplicity 2 a.toNat with hva
+      set vb := multiplicity 2 b.toNat with hvb
       have htza : a.trailingZeros = some va :=
         AzNat.trailingZeros_eq_padicValNat a ha_ne'
       have htzb : b.trailingZeros = some vb :=
@@ -244,9 +251,9 @@ theorem egcdBinary_bezout (a b : AzNat) :
       have hkb : k ≤ vb := by rw [hkeq]; exact Nat.min_le_right _ _
       -- divisibility
       have hdvd_a : 2 ^ k ∣ a.toNat :=
-        Nat.dvd_trans (Nat.pow_dvd_pow 2 hka) pow_padicValNat_dvd
+        Nat.dvd_trans (Nat.pow_dvd_pow 2 hka) (pow_multiplicity_dvd _ _)
       have hdvd_b : 2 ^ k ∣ b.toNat :=
-        Nat.dvd_trans (Nat.pow_dvd_pow 2 hkb) pow_padicValNat_dvd
+        Nat.dvd_trans (Nat.pow_dvd_pow 2 hkb) (pow_multiplicity_dvd _ _)
       set x := a >>> k with hxdef
       set y := b >>> k with hydef
       have hxval : x.toNat = a.toNat / 2 ^ k := AzNat.toNat_shiftRight a k
@@ -261,7 +268,7 @@ theorem egcdBinary_bezout (a b : AzNat) :
         rintro ⟨hxe, hye⟩
         have hxe' : Even x.toNat := by exact_mod_cast hxe
         have hye' : Even y.toNat := by exact_mod_cast hye
-        -- one of va, vb equals k; that odd part has padicValNat = 0, hence odd
+        -- one of va, vb equals k; that odd part has multiplicity = 0, hence odd
         have hx_ne : x.toNat ≠ 0 := by
           rw [hxval]; intro h
           have := Nat.div_pos (Nat.le_of_dvd (Nat.pos_of_ne_zero ha_ne) hdvd_a)
@@ -273,38 +280,38 @@ theorem egcdBinary_bezout (a b : AzNat) :
         rcases Nat.le_total va vb with hle | hle
         · -- k = va; x is the odd part of a
           have hkva : k = va := by rw [hkeq]; omega
-          have hpx : padicValNat 2 x.toNat = 0 := by
+          have hpx : multiplicity 2 x.toNat = 0 := by
             rw [hxval, hkva]
             have h_factor : a.toNat = 2 ^ va * (a.toNat / 2 ^ va) :=
               (Nat.mul_div_cancel' (hkva ▸ hdvd_a)).symm
             have hxne' : a.toNat / 2 ^ va ≠ 0 := by
               have := hx_ne; rw [hxval, hkva] at this; exact this
-            have hkey : padicValNat 2 a.toNat
-                = va + padicValNat 2 (a.toNat / 2 ^ va) := by
+            have hkey : multiplicity 2 a.toNat
+                = va + multiplicity 2 (a.toNat / 2 ^ va) := by
               conv_lhs => rw [h_factor]
-              rw [padicValNat.mul (by positivity) hxne', padicValNat.prime_pow]
+              rw [Nat.multiplicity_mul (by positivity) hxne', Nat.multiplicity_prime_pow]
             omega
           have : ¬ (2 ∣ x.toNat) := by
             intro hdvd
-            have := one_le_padicValNat_of_dvd hx_ne hdvd
+            have := one_le_multiplicity_of_dvd hx_ne hdvd
             omega
           exact this hxe'.two_dvd
         · -- k = vb; y is the odd part of b
           have hkvb : k = vb := by rw [hkeq]; omega
-          have hpy : padicValNat 2 y.toNat = 0 := by
+          have hpy : multiplicity 2 y.toNat = 0 := by
             rw [hyval, hkvb]
             have h_factor : b.toNat = 2 ^ vb * (b.toNat / 2 ^ vb) :=
               (Nat.mul_div_cancel' (hkvb ▸ hdvd_b)).symm
             have hyne' : b.toNat / 2 ^ vb ≠ 0 := by
               have := hy_ne; rw [hyval, hkvb] at this; exact this
-            have hkey : padicValNat 2 b.toNat
-                = vb + padicValNat 2 (b.toNat / 2 ^ vb) := by
+            have hkey : multiplicity 2 b.toNat
+                = vb + multiplicity 2 (b.toNat / 2 ^ vb) := by
               conv_lhs => rw [h_factor]
-              rw [padicValNat.mul (by positivity) hyne', padicValNat.prime_pow]
+              rw [Nat.multiplicity_mul (by positivity) hyne', Nat.multiplicity_prime_pow]
             omega
           have : ¬ (2 ∣ y.toNat) := by
             intro hdvd
-            have := one_le_padicValNat_of_dvd hy_ne hdvd
+            have := one_le_multiplicity_of_dvd hy_ne hdvd
             omega
           exact this hye'.two_dvd
       -- apply the loop invariant
@@ -336,16 +343,16 @@ value-sum bound through *odd parts*.
 -/
 
 /-- The odd part of `n`: `n` divided by its largest power-of-two divisor. -/
-private def oddpart (n : Nat) : Nat := n / 2 ^ padicValNat 2 n
+noncomputable def oddpart (n : Nat) : Nat := n / 2 ^ multiplicity 2 n
 
 private lemma odd_oddpart (n : Nat) (hn : n ≠ 0) : Odd (oddpart n) := by
   unfold oddpart
   obtain ⟨k, m, hm_odd, h_eq⟩ := Nat.exists_eq_two_pow_mul_odd hn
   have hm_pos : m ≠ 0 := Odd.pos hm_odd |>.ne'
-  have hk_eq : k = padicValNat 2 n := by
-    rw [h_eq, padicValNat.mul (by positivity) hm_pos, padicValNat.prime_pow]
-    have : padicValNat 2 m = 0 := by
-      rw [padicValNat.eq_zero_of_not_dvd]
+  have hk_eq : k = multiplicity 2 n := by
+    rw [h_eq, Nat.multiplicity_mul (by positivity) hm_pos, Nat.multiplicity_prime_pow]
+    have : multiplicity 2 m = 0 := by
+      rw [multiplicity_eq_zero_of_not_dvd]
       intro h; have := hm_odd; rw [Nat.odd_iff] at this; omega
     omega
   rw [← hk_eq, h_eq, Nat.mul_div_cancel_left _ (by positivity)]
@@ -356,37 +363,37 @@ private lemma oddpart_pos (n : Nat) (hn : 0 < n) : 0 < oddpart n :=
 
 private lemma oddpart_eq_self_of_odd (n : Nat) (hn : Odd n) : oddpart n = n := by
   unfold oddpart
-  have hpv : padicValNat 2 n = 0 := by
-    rw [padicValNat.eq_zero_of_not_dvd]
+  have hpv : multiplicity 2 n = 0 := by
+    rw [multiplicity_eq_zero_of_not_dvd]
     intro h; rw [Nat.odd_iff] at hn; omega
   rw [hpv]; simp
 
 private lemma oddpart_mul_pow (n : Nat) :
-    2 ^ padicValNat 2 n * oddpart n = n := by
+    2 ^ multiplicity 2 n * oddpart n = n := by
   unfold oddpart
-  exact Nat.mul_div_cancel' pow_padicValNat_dvd
+  exact Nat.mul_div_cancel' (pow_multiplicity_dvd _ _)
 
 private lemma oddpart_le_or_self (n : Nat) (hpos : 0 < n) : oddpart n ≤ n := by
-  have hmul : 2 ^ padicValNat 2 n * oddpart n = n := oddpart_mul_pow n
-  have hge : 1 ≤ 2 ^ padicValNat 2 n := Nat.one_le_two_pow
+  have hmul : 2 ^ multiplicity 2 n * oddpart n = n := oddpart_mul_pow n
+  have hge : 1 ≤ 2 ^ multiplicity 2 n := Nat.one_le_two_pow
   have hopos : 0 < oddpart n := oddpart_pos n hpos
   nlinarith [hmul, hge, hopos]
 
 private lemma oddpart_le_half_of_even (n : Nat) (hpos : 0 < n) (hev : Even n) :
     2 * oddpart n ≤ n := by
-  have h1 : 1 ≤ padicValNat 2 n :=
-    one_le_padicValNat_of_dvd hpos.ne' hev.two_dvd
-  have hmul : 2 ^ padicValNat 2 n * oddpart n = n := oddpart_mul_pow n
-  have hfac : 2 ^ padicValNat 2 n = 2 * 2 ^ (padicValNat 2 n - 1) := by
+  have h1 : 1 ≤ multiplicity 2 n :=
+    one_le_multiplicity_of_dvd hpos.ne' hev.two_dvd
+  have hmul : 2 ^ multiplicity 2 n * oddpart n = n := oddpart_mul_pow n
+  have hfac : 2 ^ multiplicity 2 n = 2 * 2 ^ (multiplicity 2 n - 1) := by
     rw [← pow_succ']; congr 1; omega
-  have hge : 1 ≤ 2 ^ (padicValNat 2 n - 1) := Nat.one_le_two_pow
+  have hge : 1 ≤ 2 ^ (multiplicity 2 n - 1) := Nat.one_le_two_pow
   nlinarith [hmul, hfac, hge, oddpart_pos n hpos]
 
 private lemma oddpart_two_mul (m : Nat) (hm : 0 < m) :
     oddpart (2 * m) = oddpart m := by
   unfold oddpart
-  have hpv : padicValNat 2 (2 * m) = 1 + padicValNat 2 m := by
-    rw [padicValNat.mul (by norm_num) hm.ne', padicValNat.self (by norm_num)]
+  have hpv : multiplicity 2 (2 * m) = 1 + multiplicity 2 m := by
+    rw [Nat.multiplicity_mul (by norm_num) hm.ne', Nat.multiplicity_self (by norm_num)]
   rw [hpv, pow_add, pow_one, Nat.mul_div_mul_left _ _ (by norm_num)]
 
 private lemma oddpart_div_two_of_even (n : Nat) (hpos : 0 < n) (hev : Even n) :
@@ -403,8 +410,8 @@ private lemma gcd_oddpart_left (n m : Nat) (_hpos : 0 < n)
   · rw [oddpart_eq_self_of_odd n hodd]
   · have hev : Even n := Nat.not_odd_iff_even.mp hodd
     have hmodd : Odd m := hcond hev
-    set v := padicValNat 2 n with hv
-    have hdvd : 2 ^ v ∣ n := pow_padicValNat_dvd
+    set v := multiplicity 2 n with hv
+    have hdvd : 2 ^ v ∣ n := pow_multiplicity_dvd _ _
     have hcop : Nat.Coprime (2 ^ v) m :=
       Nat.Coprime.pow_left v (Odd.coprime_two_left hmodd)
     have hfac : n = 2 ^ v * oddpart n := by
@@ -415,17 +422,17 @@ private lemma gcd_oddpart_left (n m : Nat) (_hpos : 0 < n)
 /-! ### Lemma A — `egcdMakeOdd` reaches the odd part -/
 
 private lemma egcdMakeOdd_value (x y : AzNat) (fuel : Nat) (u : AzNat) (A B : AzInt)
-    (hu : u.toNat ≠ 0) (hfuel : padicValNat 2 u.toNat ≤ fuel) :
+    (hu : u.toNat ≠ 0) (hfuel : multiplicity 2 u.toNat ≤ fuel) :
     (egcdMakeOdd x y fuel u A B).1.toNat = oddpart u.toNat := by
   induction fuel generalizing u A B with
   | zero =>
-    -- padicValNat 2 u.toNat = 0, so u is odd
+    -- multiplicity 2 u.toNat = 0, so u is odd
     simp only [Nat.le_zero] at hfuel
     have hodd : Odd u.toNat := by
       rw [Nat.odd_iff]
       by_contra h
       have hev : Even u.toNat := by rw [Nat.even_iff]; omega
-      have := one_le_padicValNat_of_dvd hu hev.two_dvd
+      have := one_le_multiplicity_of_dvd hu hev.two_dvd
       omega
     simp only [egcdMakeOdd]
     rw [oddpart_eq_self_of_odd _ hodd]
@@ -445,14 +452,14 @@ private lemma egcdMakeOdd_value (x y : AzNat) (fuel : Nat) (u : AzNat) (A B : Az
         obtain ⟨m, hm⟩ := hev
         have : u.toNat / 2 = m := by omega
         rw [this]; omega
-      have hpv' : padicValNat 2 (u >>> 1).toNat ≤ fuel := by
+      have hpv' : multiplicity 2 (u >>> 1).toNat ≤ fuel := by
         rw [hu'val]
-        have hkey : padicValNat 2 u.toNat = 1 + padicValNat 2 (u.toNat / 2) := by
+        have hkey : multiplicity 2 u.toNat = 1 + multiplicity 2 (u.toNat / 2) := by
           obtain ⟨m, hm⟩ := hev
           have hm' : u.toNat = 2 * m := by omega
           have hmpos : 0 < m := by omega
           rw [hm', Nat.mul_div_cancel_left _ (by norm_num)]
-          rw [padicValNat.mul (by norm_num) hmpos.ne', padicValNat.self (by norm_num)]
+          rw [Nat.multiplicity_mul (by norm_num) hmpos.ne', Nat.multiplicity_self (by norm_num)]
         omega
       have hoddeq : oddpart (u >>> 1).toNat = oddpart u.toNat := by
         rw [hu'val, oddpart_div_two_of_even u.toNat hpos hev]
@@ -488,7 +495,7 @@ private lemma egcdLoop_gcd (x y : AzNat) (G : Nat) (hG_odd : Odd G)
     (hgcd : Nat.gcd u.toNat v.toNat = G)
     (hbound : oddpart u.toNat + oddpart v.toNat ≤ 2 ^ fuel)
     (hinner : ∀ (w : AzNat), w.toNat ≤ u.toNat + v.toNat →
-        padicValNat 2 w.toNat ≤ innerFuel) :
+        multiplicity 2 w.toNat ≤ innerFuel) :
     (egcdLoop x y innerFuel fuel u v A B C D).1.toNat = G := by
   induction fuel generalizing u v A B C D with
   | zero =>
@@ -571,7 +578,7 @@ private lemma egcdLoop_gcd (x y : AzNat) (G : Nat) (hG_odd : Odd G)
         omega
       -- inner bound preserved
       have hinnernew : ∀ (w : AzNat), w.toNat ≤ u₁.toNat + (v₁ - u₁).toNat →
-          padicValNat 2 w.toNat ≤ innerFuel := by
+          multiplicity 2 w.toNat ≤ innerFuel := by
         intro w hw
         apply hinner w
         rw [hsub] at hw; omega
@@ -615,7 +622,7 @@ private lemma egcdLoop_gcd (x y : AzNat) (G : Nat) (hG_odd : Odd G)
           rw [hov]
           omega
         have hinnernew : ∀ (w : AzNat), w.toNat ≤ (u₁ - v₁).toNat + v₁.toNat →
-            padicValNat 2 w.toNat ≤ innerFuel := by
+            multiplicity 2 w.toNat ≤ innerFuel := by
           intro w hw
           apply hinner w
           rw [hsub] at hw; omega
@@ -643,8 +650,8 @@ theorem egcdBinary_gcd (a b : AzNat) :
       have hb_ne' : b ≠ 0 := fun h => hb_ne (by rw [h]; rfl)
       have ha_pos : 0 < a.toNat := Nat.pos_of_ne_zero ha_ne
       have hb_pos : 0 < b.toNat := Nat.pos_of_ne_zero hb_ne
-      set va := padicValNat 2 a.toNat with hva
-      set vb := padicValNat 2 b.toNat with hvb
+      set va := multiplicity 2 a.toNat with hva
+      set vb := multiplicity 2 b.toNat with hvb
       have htza : a.trailingZeros = some va :=
         AzNat.trailingZeros_eq_padicValNat a ha_ne'
       have htzb : b.trailingZeros = some vb :=
@@ -654,9 +661,9 @@ theorem egcdBinary_gcd (a b : AzNat) :
       have hka : k ≤ va := by rw [hkeq]; exact Nat.min_le_left _ _
       have hkb : k ≤ vb := by rw [hkeq]; exact Nat.min_le_right _ _
       have hdvd_a : 2 ^ k ∣ a.toNat :=
-        Nat.dvd_trans (Nat.pow_dvd_pow 2 hka) pow_padicValNat_dvd
+        Nat.dvd_trans (Nat.pow_dvd_pow 2 hka) (pow_multiplicity_dvd _ _)
       have hdvd_b : 2 ^ k ∣ b.toNat :=
-        Nat.dvd_trans (Nat.pow_dvd_pow 2 hkb) pow_padicValNat_dvd
+        Nat.dvd_trans (Nat.pow_dvd_pow 2 hkb) (pow_multiplicity_dvd _ _)
       set x := a >>> k with hxdef
       set y := b >>> k with hydef
       have hxval : x.toNat = a.toNat / 2 ^ k := by
@@ -715,13 +722,13 @@ theorem egcdBinary_gcd (a b : AzNat) :
                 rw [← two_mul, ← pow_succ', Nat.sub_add_cancel hf1]
         omega
       have hinner : ∀ (w : AzNat), w.toNat ≤ x.toNat + y.toNat →
-          padicValNat 2 w.toNat ≤ fuel := by
+          multiplicity 2 w.toNat ≤ fuel := by
         intro w hw
         by_cases hw0 : w.toNat = 0
         · rw [hw0]; simp
         · have hwpos : 0 < w.toNat := Nat.pos_of_ne_zero hw0
-          have hle : 2 ^ padicValNat 2 w.toNat ≤ w.toNat :=
-            Nat.le_of_dvd hwpos pow_padicValNat_dvd
+          have hle : 2 ^ multiplicity 2 w.toNat ≤ w.toNat :=
+            Nat.le_of_dvd hwpos (pow_multiplicity_dvd _ _)
           have hsumlt : x.toNat + y.toNat < 2 ^ fuel := by
             have hox : oddpart x.toNat ≤ x.toNat := oddpart_le_or_self _ hx_pos
             -- reuse hbig-style bound: x + y < 2^(...) ≤ 2^fuel; strict
@@ -736,7 +743,7 @@ theorem egcdBinary_gcd (a b : AzNat) :
                 _ = 2 ^ fuel := by rw [← two_mul, ← pow_succ', Nat.sub_add_cancel hf1]
             omega
           have hwlt : w.toNat < 2 ^ fuel := lt_of_le_of_lt hw hsumlt
-          have : 2 ^ padicValNat 2 w.toNat < 2 ^ fuel :=
+          have : 2 ^ multiplicity 2 w.toNat < 2 ^ fuel :=
             lt_of_le_of_lt hle hwlt
           have := (Nat.pow_lt_pow_iff_right (by norm_num : 1 < 2)).mp this
           omega

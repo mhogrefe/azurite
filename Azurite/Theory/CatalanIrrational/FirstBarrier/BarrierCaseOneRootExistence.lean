@@ -14,10 +14,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Tactic.NormNum
-import Mathlib.Topology.Algebra.Polynomial
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Topology.Algebra.Polynomial
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 namespace OAI
 

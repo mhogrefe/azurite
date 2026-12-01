@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Rem
-import Azurite.AzFloat.Equiv.Precision
-import Azurite.AzFloat.Equiv.Sum
-import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.AzZMod.Equiv.Pow
+module
+
+public import Azurite.AzFloat.Rem
+public import Azurite.AzFloat.Equiv.Precision
+public import Azurite.AzFloat.Equiv.Sum
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Azurite.AzZMod.Equiv.Pow
+
+@[expose] public section
 
 /-!
 # Equivalence: the remainder

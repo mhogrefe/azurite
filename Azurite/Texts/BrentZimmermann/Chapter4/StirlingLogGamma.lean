@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BrentZimmermann.Chapter4.ErrorFunction
-import Mathlib.NumberTheory.ZetaValues
+module
+
+public import Azurite.Texts.BrentZimmermann.Chapter4.ErrorFunction
+public import Mathlib.NumberTheory.ZetaValues
+
+@[expose] public section
 
 /-!
 # Brent–Zimmermann §4.5: Stirling's asymptotic expansion of `ln Γ`

@@ -33,10 +33,17 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   elementary two-adic upper bound `a^(2^(k−2)) ≡ 1 (mod 2^k)` for odd
   `a`.  Table 1 spot-checks appear as guards.
 -/
-import Mathlib.RingTheory.ZMod.UnitsCyclic
-import Mathlib.Data.Nat.Factorization.Induction
-import Mathlib.Data.ZMod.Units
-import Mathlib.Data.Nat.Totient
+module
+
+public import Mathlib.RingTheory.ZMod.UnitsCyclic
+public import Mathlib.Data.Nat.Factorization.Induction
+public import Mathlib.Data.ZMod.Units
+public import Mathlib.Data.Nat.Totient
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

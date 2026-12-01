@@ -38,9 +38,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   mod `7`, and the step-3-style exponent search finding
   `G^((7^1−1)/2·…)`-shaped powers as `ζ_p`-powers.
 -/
-import Azurite.AzPolyMod.Equiv.AdjoinRoot
-import Azurite.AzZMod.Equiv.RingEquiv
-import Azurite.AzNat.Gcd
+module
+
+public import Azurite.AzPolyMod.Equiv.AdjoinRoot
+public import Azurite.AzZMod.Equiv.RingEquiv
+public import Azurite.AzNat.Gcd
+
+@[expose] public section
 
 namespace Azurite
 

@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.SymmetricPolynomials
-import Mathlib.Algebra.MvPolynomial.Equiv
-import Mathlib.GroupTheory.Perm.Fin
-import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.SymmetricPolynomials
+public import Mathlib.Algebra.MvPolynomial.Equiv
+public import Mathlib.GroupTheory.Perm.Fin
+public import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
+
+@[expose] public section
 
 /-! # BPR Section 2.1 — Exercise 2.7: Orbit sums span symmetric polynomials
 

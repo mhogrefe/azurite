@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.CompareDouble
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzNat.Equiv.Gcd.HalfBinary
+module
+
+public import Azurite.AzNat.CompareDouble
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzNat.Equiv.Gcd.HalfBinary
+
+@[expose] public section
 
 /-!
 ## Correctness of `cmpDouble`

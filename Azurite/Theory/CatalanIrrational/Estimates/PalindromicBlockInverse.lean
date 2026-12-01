@@ -14,12 +14,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.LinearAlgebra.Matrix.Kronecker
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeEvenStartingZero
-import Azurite.Theory.CatalanIrrational.Estimates.PalindromicReversalMultiplicities
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeEvenStartingZero
+public import Azurite.Theory.CatalanIrrational.Estimates.PalindromicReversalMultiplicities
+
+@[expose] public section
 
 namespace OAI
 
@@ -271,7 +275,7 @@ private theorem fixed_nat_inverse_pow_den {p n : ℕ} [Fact p.Prime]
     ((1 / (n : ℚ) ^ d).den : ZMod p) ≠ 0 := by
   have hv : padicValRat p ((n : ℚ) ^ d) = 0 := by
     rw [padicValRat.pow, padicValRat.of_nat,
-      padicValNat.eq_zero_of_not_dvd (Nat.not_dvd_of_pos_of_lt hn0 hn)]
+      multiplicity_eq_zero_of_not_dvd (Nat.not_dvd_of_pos_of_lt hn0 hn)]
     simp
   have hnq : (n : ℚ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn0)
   simpa only [one_div] using (rational_residue_inv (pow_ne_zero d hnq) hv).1

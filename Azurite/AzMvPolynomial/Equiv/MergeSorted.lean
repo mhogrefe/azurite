@@ -12,9 +12,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
   Shows that `mergeSorted f hf` preserves the MvPolynomial semantics.
 -/
-import Azurite.AzMvPolynomial.MergeSorted
-import Azurite.AzMvPolynomial.Equiv.Basic
-import Mathlib.Algebra.MvPolynomial.CommRing
+module
+
+public import Azurite.AzMvPolynomial.MergeSorted
+public import Azurite.AzMvPolynomial.Equiv.Basic
+public import Mathlib.Algebra.MvPolynomial.CommRing
+
+@[expose] public section
 
 namespace Azurite
 open AzMvPolynomial MvPolynomial

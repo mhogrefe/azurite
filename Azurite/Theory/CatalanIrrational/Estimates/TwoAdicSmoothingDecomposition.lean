@@ -14,11 +14,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.NumberTheory.Padics.PadicNumbers
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.Tactic.LinearCombination
-import Azurite.Theory.CatalanIrrational.Analysis.ContactSeries
+module
+
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.NumberTheory.Padics.PadicNumbers
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.Tactic.LinearCombination
+public import Azurite.Theory.CatalanIrrational.Analysis.ContactSeries
+
+@[expose] public section
 
 namespace OAI
 
@@ -27,7 +31,7 @@ namespace InternalCatalan
 
 theorem centralCoeff_two_adic_eq (l : ℕ) :
     padicValRat 2 (centralCoeff l) =
-      (padicValNat 2 ((2 * l).choose l) : ℤ) - 2 * (l : ℤ) := by
+      (multiplicity 2 ((2 * l).choose l) : ℤ) - 2 * (l : ℤ) := by
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have hnum : (((2 * l).choose l : ℕ) : ℚ) ≠ 0 := by
     exact_mod_cast (ne_of_gt (Nat.centralBinom_pos l))
@@ -48,12 +52,12 @@ theorem centralCoeff_two_adic_lower (l : ℕ) :
 theorem odd_nat_two_adic_eq_zero (l : ℕ) :
     padicValRat 2 ((2 * l + 1 : ℕ) : ℚ) = 0 := by
   have hn : ¬2 ∣ 2 * l + 1 := by omega
-  rw [padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd hn]
+  rw [padicValRat.of_nat, multiplicity_eq_zero_of_not_dvd hn]
   norm_num
 
 theorem momentScalar_even_two_adic_eq (l : ℕ) :
     padicValRat 2 (momentScalar (2 * l)) =
-      1 + 2 * (l : ℤ) - (padicValNat 2 ((2 * l).choose l) : ℤ) := by
+      1 + 2 * (l : ℤ) - (multiplicity 2 ((2 * l).choose l) : ℤ) := by
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have hodd : ((2 * l + 1 : ℕ) : ℚ) ≠ 0 := by positivity
   have htwo : padicValRat 2 (2 : ℚ) = 1 := padicValRat.self (by norm_num)
@@ -64,9 +68,9 @@ theorem momentScalar_even_two_adic_eq (l : ℕ) :
   ring
 
 theorem centralBinom_two_adic_le_log (l : ℕ) :
-    padicValNat 2 ((2 * l).choose l) ≤ Nat.log 2 (2 * l) := by
+    multiplicity 2 ((2 * l).choose l) ≤ Nat.log 2 (2 * l) := by
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-  rw [padicValNat_choose (p := 2) (by omega : l ≤ 2 * l)
+  rw [multiplicity_choose (p := 2) (by omega : l ≤ 2 * l)
     (by omega : Nat.log 2 (2 * l) < Nat.log 2 (2 * l) + 1)]
   calc
     _ ≤ (Finset.Ico 1 (Nat.log 2 (2 * l) + 1)).card := Finset.card_filter_le _ _
@@ -76,7 +80,7 @@ theorem momentScalar_even_two_adic_lower (l : ℕ) :
     1 + 2 * (l : ℤ) - (Nat.log 2 (2 * l) : ℤ) ≤
       padicValRat 2 (momentScalar (2 * l)) := by
   rw [momentScalar_even_two_adic_eq]
-  have hb : (padicValNat 2 ((2 * l).choose l) : ℤ) ≤ (Nat.log 2 (2 * l) : ℤ) := by
+  have hb : (multiplicity 2 ((2 * l).choose l) : ℤ) ≤ (Nat.log 2 (2 * l) : ℤ) := by
     exact_mod_cast centralBinom_two_adic_le_log l
   omega
 
@@ -91,8 +95,8 @@ theorem momentScalar_even_div_two_adic_lower (l j : ℕ) :
   have hj : ((j + 1 : ℕ) : ℚ) ≠ 0 := by positivity
   rw [padicValRat.div hm hj, padicValRat.of_nat]
   have hmval := momentScalar_even_two_adic_lower l
-  have hjval : (padicValNat 2 (j + 1) : ℤ) ≤ (Nat.log 2 (j + 1) : ℤ) := by
-    exact_mod_cast padicValNat_le_nat_log (p := 2) (j + 1)
+  have hjval : (multiplicity 2 (j + 1) : ℤ) ≤ (Nat.log 2 (j + 1) : ℤ) := by
+    exact_mod_cast multiplicity_le_nat_log (p := 2) (j + 1)
   omega
 
 
@@ -463,7 +467,7 @@ theorem smoothingMoment_minus_decomposition (d : ℕ) :
     smoothingMoment (d) (0) = (boundaryMinus d : ℚ_[2]) +
       smoothingMoment 0 0 * (centralCoeffKernel (d : ℤ) : ℚ_[2]) := by
   induction d using Nat.strong_induction_on with
-  | h d ih =>
+  | ind d ih =>
     cases d with
     | zero => simp
     | succ d =>
@@ -493,7 +497,7 @@ theorem smoothingMoment_plus_succ_decomposition (u : ℕ) :
     smoothingMoment (0) ((u + 1)) = (boundaryPlus (u + 1) : ℚ_[2]) +
       smoothingMoment 0 1 * (centralCoeffKernel (u : ℤ) : ℚ_[2]) := by
   induction u using Nat.strong_induction_on with
-  | h u ih =>
+  | ind u ih =>
     cases u with
     | zero => simp
     | succ u =>

@@ -289,6 +289,11 @@ def exactPrecision (x y : AzFloat) : Nat :=
   plainPrecision := exactPrecision
   typeName := "BigExponentFloat"
 
+-- The checks below take the dialect as an instance argument on purpose: `Float`'s is the global
+-- default, and `AzBigExponentFloat.lean` reuses them under a local instance of higher priority.
+-- The linter would have the argument removed because a global instance exists.
+set_option linter.concreteInstances false
+
 variable [FloatDialect]
 
 /-- An associated function's name as the dialect's demos print it, `Float::name`. -/

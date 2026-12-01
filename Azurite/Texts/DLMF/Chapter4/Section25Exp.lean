@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section25Arcsin
-import Mathlib.Analysis.Complex.LocallyUniformLimit
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section25Arcsin
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+
+@[expose] public section
 
 /-!
 # DLMF 4.25.5 and 4.25.2
@@ -1015,7 +1019,8 @@ theorem differentiableOn_arctanInt : DifferentiableOn ℂ arctanInt (Metric.ball
         Real.norm_eq_abs, abs_of_nonneg (by nlinarith [hσ.1, hσ.2])]
       nlinarith [hσ.1])
   have hc : HasDerivAt (fun τ : ℂ => τ ^ 2) (2 * τ) τ := by simpa using hasDerivAt_pow 2 τ
-  exact ((hasDerivAt_id τ).mul (hH.comp τ hc)).differentiableAt.differentiableWithinAt
+  have hHc := hH.comp (h := fun τ : ℂ => τ ^ 2) τ hc
+  exact ((hasDerivAt_id τ).mul hHc).differentiableAt.differentiableWithinAt
 
 theorem arctanInt_ofReal {x : ℝ} (hx : x ∈ Ioo (0 : ℝ) 1) : arctanInt x = Real.arctan x := by
   have h1x : 0 < 1 + x ^ 2 := by positivity

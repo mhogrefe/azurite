@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BrentZimmermann.Chapter4.Holonomic
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-import Mathlib.Data.Matrix.Mul
-import Mathlib.RingTheory.PowerSeries.Derivative
+module
+
+public import Azurite.Texts.BrentZimmermann.Chapter4.Holonomic
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.RingTheory.PowerSeries.Derivative
+
+@[expose] public section
 
 /-!
 # Brent–Zimmermann §4.9.2: Theorem 4.2 (the bit-burst algorithm)

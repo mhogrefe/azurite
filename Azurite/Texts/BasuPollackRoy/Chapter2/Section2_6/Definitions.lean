@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.RingTheory.LaurentSeries
+module
+
+public import Mathlib.RingTheory.PowerSeries.Basic
+public import Mathlib.RingTheory.LaurentSeries
+
+@[expose] public section
 
 /-! # BPR §2.6 — Puiseux series: formal power series and Laurent series
 

@@ -7,19 +7,23 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.TrailingZeros
-import Azurite.AzNat.ShiftLeft
-import Azurite.AzNat.ShiftRight
-import Azurite.AzNat.Sub
-import Azurite.AzNat.Compare
-import Azurite.AzNat.Parity
-import Azurite.AzNat.ParseBase
-import Azurite.AzInt.Add
-import Azurite.AzInt.Sub
-import Azurite.AzInt.Mul
-import Azurite.AzInt.ShiftRight
-import Azurite.AzInt.Parity
-import Azurite.AzInt.Compare
+module
+
+public import Azurite.AzNat.TrailingZeros
+public import Azurite.AzNat.ShiftLeft
+public import Azurite.AzNat.ShiftRight
+public import Azurite.AzNat.Sub
+public import Azurite.AzNat.Compare
+public import Azurite.AzNat.Parity
+public import Azurite.AzNat.ParseBase
+public import Azurite.AzInt.Add
+public import Azurite.AzInt.Sub
+public import Azurite.AzInt.Mul
+public import Azurite.AzInt.ShiftRight
+public import Azurite.AzInt.Parity
+public import Azurite.AzInt.Compare
+
+@[expose] public section
 
 namespace Azurite.AzInt
 

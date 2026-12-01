@@ -7,11 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.LogBaseBracket
-import Azurite.AzFloat.Equiv.LogBaseExact
-import Azurite.AzFloat.Equiv.Pow2Bracket
-import Azurite.AzFloat.Equiv.Pow2Rat
-import Azurite.AzFloat.PowBaseBracket
+module
+
+public import Azurite.AzFloat.Equiv.LogBaseBracket
+public import Azurite.AzFloat.Equiv.LogBaseExact
+public import Azurite.AzFloat.Equiv.Pow2Bracket
+public import Azurite.AzFloat.Equiv.Pow2Rat
+public import Azurite.AzFloat.PowBaseBracket
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Equivalence: the brackets of `u^x` and `u^q`

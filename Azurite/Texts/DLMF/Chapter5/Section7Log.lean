@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section7Zeta
-import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.NumberTheory.ZetaValues
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section7Zeta
+public import Mathlib.Analysis.Calculus.SmoothSeries
+public import Mathlib.NumberTheory.ZetaValues
+
+@[expose] public section
 
 /-!
 # DLMF 5.7.3: the Maclaurin series of `ln Γ(1 + z)`

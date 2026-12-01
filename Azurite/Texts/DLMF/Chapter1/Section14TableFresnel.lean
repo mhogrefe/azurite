@@ -8,9 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14TableFourier
-import Azurite.Texts.DLMF.Chapter1.Section14StieltjesAbel
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14TableFourier
+public import Azurite.Texts.DLMF.Chapter1.Section14StieltjesAbel
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+
+@[expose] public section
 
 /-!
 # DLMF Table 1.14.1: Fourier transforms of `sin(at²)` and `cos(at²)`

@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.PolygammaRatBracket
-import Azurite.AzFloat.Equiv.PolygammaCertificate
-import Azurite.AzFloat.Equiv.GammaRatBracket
-import Azurite.AzFloat.Equiv.GammaRat
-import Azurite.AzFloat.Equiv.PowRat
-import Azurite.AzFloat.Equiv.RatPowRat
-import Azurite.AzRat.Equiv.Round
-import Azurite.Rounding.Int
+module
+
+public import Azurite.AzFloat.PolygammaRatBracket
+public import Azurite.AzFloat.Equiv.PolygammaCertificate
+public import Azurite.AzFloat.Equiv.GammaRatBracket
+public import Azurite.AzFloat.Equiv.GammaRat
+public import Azurite.AzFloat.Equiv.PowRat
+public import Azurite.AzFloat.Equiv.RatPowRat
+public import Azurite.AzRat.Equiv.Round
+public import Azurite.Rounding.Int
+
+@[expose] public section
 
 /-!
 # The polygamma functions of a rational: convergence and the Ziv certificate

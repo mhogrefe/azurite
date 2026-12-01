@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14TableMellin
-import Azurite.Texts.DLMF.Chapter2.Section5Residues
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14TableMellin
+public import Azurite.Texts.DLMF.Chapter2.Section5Residues
+
+@[expose] public section
 
 /-!
 # DLMF §2.5(i), Example (2.5.8–2.5.16): what can be done without Bessel functions

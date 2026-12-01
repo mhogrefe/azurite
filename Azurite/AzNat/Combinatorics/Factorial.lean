@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Algorithm.PrimeSieve
-import Azurite.AzNat.Mul
-import Azurite.AzNat.SumProduct
-import Azurite.AzNat.Square
-import Azurite.AzNat.ShiftLeft
-import Azurite.AzNat.Conversion
-import Azurite.AzNat.ToStringBase
-import Mathlib.Data.Nat.Log
+module
+
+public import Azurite.Algorithm.PrimeSieve
+public import Azurite.AzNat.Mul
+public import Azurite.AzNat.SumProduct
+public import Azurite.AzNat.Square
+public import Azurite.AzNat.ShiftLeft
+public import Azurite.AzNat.Conversion
+public import Azurite.AzNat.ToStringBase
+public import Mathlib.Data.Nat.Log
+
+@[expose] public section
 
 /-!
 ## Factorial

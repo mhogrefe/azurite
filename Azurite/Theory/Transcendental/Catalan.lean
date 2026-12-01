@@ -7,14 +7,21 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Transcendental.EulerGamma
-import Mathlib.Analysis.SpecialFunctions.Integrability.Log
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.PSeries
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
-import Mathlib.Data.Nat.Choose.Central
-import Mathlib.MeasureTheory.Function.JacobianOneDim
+module
+
+public import Azurite.Theory.Transcendental.EulerGamma
+public import Mathlib.Analysis.SpecialFunctions.Integrability.Log
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
+public import Mathlib.Data.Nat.Choose.Central
+public import Mathlib.MeasureTheory.Function.JacobianOneDim
+public import Mathlib.Tactic.CancelDenoms
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 /-!
 # Catalan's constant

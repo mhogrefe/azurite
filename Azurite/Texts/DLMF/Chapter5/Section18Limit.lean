@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section18Gamma
-import Azurite.Texts.DLMF.Chapter5.Section16
-import Azurite.Texts.DLMF.Chapter2.Section5Laplace
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.Normed.Group.Tannery
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section18Gamma
+public import Azurite.Texts.DLMF.Chapter5.Section16
+public import Azurite.Texts.DLMF.Chapter2.Section5Laplace
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.Normed.Group.Tannery
+
+@[expose] public section
 
 /-!
 # DLMF 5.18.10: `lim_{q→1⁻} Γ_q(z) = Γ(z)`
@@ -462,7 +466,8 @@ theorem tendsto_one_sub_cpow_div (w : ℂ) :
     have := (Complex.hasStrictDerivAt_cpow_const (c := w) (x := ((1 : ℝ) : ℂ))
       (by simp)).hasDerivAt.comp_ofReal
     simpa using this
-  have := hd.tendsto_slope.mono_left (nhdsWithin_mono _ fun q (hq : q < 1) => hq.ne)
+  have := hd.tendsto_slope.mono_left
+    (nhdsWithin_mono _ fun q (hq : q ∈ Set.Iio (1 : ℝ)) => (Set.mem_Iio.mp hq).ne)
   refine this.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with q hq
   have hq1 : (1 : ℂ) - q ≠ 0 := by

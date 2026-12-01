@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.AgmWidth
-import Azurite.AzFloat.Equiv.GammaConstantsEncl
-import Azurite.AzFloat.Equiv.GammaWidth
-import Azurite.AzFloat.Equiv.LnGammaCertificate
+module
+
+public import Azurite.AzFloat.Equiv.AgmWidth
+public import Azurite.AzFloat.Equiv.GammaConstantsEncl
+public import Azurite.AzFloat.Equiv.GammaWidth
+public import Azurite.AzFloat.Equiv.LnGammaCertificate
+
+@[expose] public section
 
 /-!
 # Convergent enclosures

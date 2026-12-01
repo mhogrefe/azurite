@@ -7,19 +7,26 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.LogBaseExact
-import Azurite.AzFloat.Equiv.Conversion
-import Azurite.AzFloat.Equiv.RoundToInteger
-import Azurite.AzNat.Equiv.LogBase
-import Azurite.AzNat.Equiv.RootInt
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.TrailingZeros
-import Azurite.AzRat.Equiv.Construct
-import Azurite.AzRat.Equiv.LogBase
-import Azurite.AzRat.Equiv.LogBase2
-import Azurite.AzRat.Equiv.Unary
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.NumberTheory.Real.Irrational
+module
+
+public import Azurite.AzFloat.LogBaseExact
+public import Azurite.AzFloat.Equiv.Conversion
+public import Azurite.AzFloat.Equiv.RoundToInteger
+public import Azurite.AzNat.Equiv.LogBase
+public import Azurite.AzNat.Equiv.RootInt
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.TrailingZeros
+public import Azurite.AzRat.Equiv.Construct
+public import Azurite.AzRat.Equiv.LogBase
+public import Azurite.AzRat.Equiv.LogBase2
+public import Azurite.AzRat.Equiv.Unary
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.NumberTheory.Real.Irrational
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # When `log_b x` is rational: correctness
@@ -2309,7 +2316,7 @@ theorem irrational_logBaseRatRat_of_none (q : AzRat) (hs : q.sign = true) (h0 : 
 
 /-! ### The tests on the exponent and the significand -/
 
-theorem twoAdic_eq_padicValNat (m : AzNat) (hm : m ≠ 0) : twoAdic m = padicValNat 2 m.toNat := by
+theorem twoAdic_eq_padicValNat (m : AzNat) (hm : m ≠ 0) : twoAdic m = multiplicity 2 m.toNat := by
   unfold twoAdic
   rw [AzNat.trailingZeros_eq_padicValNat m hm, Option.getD_some]
 
@@ -2320,7 +2327,7 @@ theorem finiteVal_big_int (e : AzInt) {q : ℕ} {m : AzNat} (hv : FiniteValid q 
     finiteVal true e m = (((coreSignificand q m).toNat * 2 ^ (e.abs.toNat - q) : ℕ) : ℝ) ∧
       1 ≤ e.abs.toNat - q ∧
       ((coreSignificand q m).toNat * 2 ^ (e.abs.toNat - q)).size = e.abs.toNat ∧
-      padicValNat 2 ((coreSignificand q m).toNat * 2 ^ (e.abs.toNat - q))
+      multiplicity 2 ((coreSignificand q m).toNat * 2 ^ (e.abs.toNat - q))
         = twoAdic (coreSignificand q m) + (e.abs.toNat - q) := by
   rw [AzInt.le_iff_toInt_le, toInt_toAzInt, AzNat.toNat_ofNat] at hqe
   push Not at hqe
@@ -2355,7 +2362,8 @@ theorem finiteVal_big_int (e : AzInt) {q : ℕ} {m : AzNat} (hv : FiniteValid q 
     have h2 : en - 1 < (c.toNat * 2 ^ (en - q)).size := Nat.lt_size.mpr hdn
     omega
   · have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-    rw [padicValNat.mul (toNat_ne_zero_of_ne_zero hc0) (by positivity), padicValNat.prime_pow,
+    rw [Nat.multiplicity_mul (toNat_ne_zero_of_ne_zero hc0) (by positivity),
+        Nat.multiplicity_prime_pow,
       twoAdic_eq_padicValNat c hc0]
 
 /-- **The exponent test is sound**: when `logBaseExactSkip` answers, the float is not an
@@ -2622,10 +2630,11 @@ theorem logBaseFloatExact?_int_none (I : AzInt) {o : AzNat} (ho : Odd o.toNat) {
       have h1 : (o.toNat * 2 ^ t + 1).size ≤ o.size + t := Nat.size_le.mpr hup
       have h2 : o.size + t - 1 < (o.toNat * 2 ^ t + 1).size := Nat.lt_size.mpr hdn
       omega
-    have hpad : padicValNat 2 (o.toNat * 2 ^ t + 1 - 1) = t := by
+    have hpad : multiplicity 2 (o.toNat * 2 ^ t + 1 - 1) = t := by
       have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-      rw [Nat.add_sub_cancel, padicValNat.mul ho.pos.ne' (by positivity), padicValNat.prime_pow,
-        padicValNat.eq_zero_of_not_dvd (fun h => (Nat.not_even_iff_odd.mpr ho)
+      rw [Nat.add_sub_cancel, Nat.multiplicity_mul ho.pos.ne' (by positivity),
+          Nat.multiplicity_prime_pow,
+        multiplicity_eq_zero_of_not_dvd (fun h => (Nat.not_even_iff_odd.mpr ho)
           (even_iff_two_dvd.mpr h)), zero_add]
     rw [hsize, hpad]
     omega

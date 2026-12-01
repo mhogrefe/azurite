@@ -35,9 +35,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   model to the abstract-`R` lemmas; they amount to the irreducibility
   of `Φ_q` over `ℤ[ζ_p]` for distinct primes.
 -/
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.RingTheory.AlgebraTower
+module
+
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.RingTheory.AlgebraTower
+
+@[expose] public section
 
 namespace Azurite
 

@@ -40,9 +40,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   attempts exhausted.  All arithmetic is limb-level: `AzZMod.powAzNat`
   powering, binary `gcd`, `sqrtRem`-backed `isSquare`.
 -/
-import Azurite.AzNat.Prime.Pratt
-import Azurite.AzNat.IsSquare
-import Azurite.AzNat.Gcd
+module
+
+public import Azurite.AzNat.Prime.Pratt
+public import Azurite.AzNat.IsSquare
+public import Azurite.AzNat.Gcd
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

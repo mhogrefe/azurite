@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.LnEncl
-import Azurite.AzFloat.Ziv
-import Azurite.AzFloat.Conversion
-import Azurite.AzNat.Combinatorics.TangentNumbers
+module
+
+public import Azurite.AzFloat.LnEncl
+public import Azurite.AzFloat.Ziv
+public import Azurite.AzFloat.Conversion
+public import Azurite.AzNat.Combinatorics.TangentNumbers
+
+@[expose] public section
 
 /-!
 ## The bracket of `ln Γ(x)` for `x > 0`

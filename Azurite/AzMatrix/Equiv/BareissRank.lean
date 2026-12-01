@@ -21,16 +21,20 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   The Domain version lifts through `algebraMap D (FractionRing D)`,
   parallel to `AzMatrix.Equiv.BareissDet`.
 -/
-import Azurite.AzMatrix.BareissRank
-import Azurite.AzMatrix.Equiv.GaussRank
-import Azurite.AzMatrix.Equiv.BareissDet
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.LinearAlgebra.Dimension.Localization
-import Mathlib.RingTheory.Localization.Module
-import Mathlib.Algebra.Module.LocalizedModule.Basic
-import Mathlib.Algebra.Module.LocalizedModule.IsLocalization
-import Mathlib.Algebra.Module.LocalizedModule.Submodule
-import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
+module
+
+public import Azurite.AzMatrix.BareissRank
+public import Azurite.AzMatrix.Equiv.GaussRank
+public import Azurite.AzMatrix.Equiv.BareissDet
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.LinearAlgebra.Dimension.Localization
+public import Mathlib.RingTheory.Localization.Module
+public import Mathlib.Algebra.Module.LocalizedModule.Basic
+public import Mathlib.Algebra.Module.LocalizedModule.IsLocalization
+public import Mathlib.Algebra.Module.LocalizedModule.Submodule
+public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

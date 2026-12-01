@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.DivModByMonic
-import Azurite.AzPolynomial.Equiv.Basic
-import Azurite.AzPolynomial.Equiv.Add
-import Azurite.AzPolynomial.Equiv.Sub
-import Azurite.AzPolynomial.Equiv.Mul
-import Azurite.AzPolynomial.Equiv.Monomial
-import Mathlib.Algebra.Polynomial.Div
+module
+
+public import Azurite.AzPolynomial.DivModByMonic
+public import Azurite.AzPolynomial.Equiv.Basic
+public import Azurite.AzPolynomial.Equiv.Add
+public import Azurite.AzPolynomial.Equiv.Sub
+public import Azurite.AzPolynomial.Equiv.Mul
+public import Azurite.AzPolynomial.Equiv.Monomial
+public import Mathlib.Algebra.Polynomial.Div
+
+@[expose] public section
 
 /-!
 # Correctness of `AzPolynomial.divModByMonic` (division by a monic polynomial)

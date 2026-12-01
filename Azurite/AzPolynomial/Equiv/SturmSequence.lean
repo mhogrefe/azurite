@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.SturmSequence
-import Azurite.AzPolynomial.SRemS
-import Azurite.AzPolynomial.Equiv.Basic
-import Azurite.AzPolynomial.Equiv.Neg
-import Azurite.AzPolynomial.Equiv.QuoRem
-import Azurite.AzPolynomial.Equiv.Derivative
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.SturmSequence
+module
+
+public import Azurite.AzPolynomial.SturmSequence
+public import Azurite.AzPolynomial.SRemS
+public import Azurite.AzPolynomial.Equiv.Basic
+public import Azurite.AzPolynomial.Equiv.Neg
+public import Azurite.AzPolynomial.Equiv.QuoRem
+public import Azurite.AzPolynomial.Equiv.Derivative
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.SturmSequence
+
+@[expose] public section
 
 /-!
 # Equivalence: AzPolynomial Sturm sequence ↔ Polynomial Sturm sequence

@@ -12,10 +12,14 @@ Copyright (c) 2025 Azurite contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Azurite contributors
 -/
-import Mathlib.Algebra.Polynomial.Degree.TrailingDegree
-import Mathlib.Algebra.Polynomial.RingDivision
-import Mathlib.Algebra.Order.Ring.Defs
-import Mathlib.FieldTheory.RatFunc.Basic
+module
+
+public import Mathlib.Algebra.Polynomial.Degree.TrailingDegree
+public import Mathlib.Algebra.Polynomial.RingDivision
+public import Mathlib.Algebra.Order.Ring.Defs
+public import Mathlib.FieldTheory.RatFunc.Basic
+
+@[expose] public section
 
 /-!
 # The 0₊ Order on F[ε]
@@ -68,13 +72,13 @@ lemma natTrailingDegree_eq_of {P : F[X]} {m : ℕ}
   apply le_antisymm
   · exact natTrailingDegree_le_of_ne_zero hcoeff
   · by_contra h; push Not at h
-    exact (trailingCoeff_nonzero_iff_nonzero.mpr
+    exact (trailingCoeff_ne_zero.mpr
       (fun hP => hcoeff (by simp [hP]))) (hbelow _ h)
 
 omit [LinearOrder F] [IsStrictOrderedRing F] in
 /-- The trailing coefficient of `-P` is `-P.trailingCoeff`. -/
 lemma neg_trailingCoeff (P : F[X]) : (-P).trailingCoeff = -P.trailingCoeff := by
-  simp [Polynomial.trailingCoeff, natTrailingDegree_neg, coeff_neg]
+  simp [Polynomial.trailingCoeff, natTrailingDegree_neg]
 
 /-! #### Positive cone properties -/
 
@@ -221,7 +225,7 @@ noncomputable instance : ZeroLEOneClass F[X] where
     right
     constructor
     · simp
-    · simp [Polynomial.trailingCoeff, natTrailingDegree_one, coeff_one_zero]
+    · simp [Polynomial.trailingCoeff, natTrailingDegree_one]
 
 instance : Nontrivial F[X] := inferInstance
 
@@ -305,7 +309,7 @@ lemma polyPos_sq {b : F[X]} (hb : b ≠ 0) : polyPos (b ^ 2) :=
     rw [sq, Polynomial.trailingCoeff]
     rw [Polynomial.natTrailingDegree_mul hb hb]
     rw [Polynomial.coeff_mul_natTrailingDegree_add_natTrailingDegree]
-    exact mul_self_pos.mpr (Polynomial.trailingCoeff_nonzero_iff_nonzero.mpr hb)⟩
+    exact mul_self_pos.mpr (Polynomial.trailingCoeff_ne_zero.mpr hb)⟩
 
 omit [IsStrictOrderedRing F] in
 /-- `polyPos a` is equivalent to `0 < a` in the custom F[X] order. -/
@@ -497,7 +501,7 @@ noncomputable instance : ZeroLEOneClass (RatFunc F) where
       show (1 : RatFunc F) = algebraMap F[X] (RatFunc F) 1 / algebraMap F[X] (RatFunc F) 1 from by
         rw [map_one, div_one],
       rfPos_div one_ne_zero, mul_one]
-    exact ⟨one_ne_zero, by simp [Polynomial.trailingCoeff, natTrailingDegree_one, coeff_one_zero]⟩
+    exact ⟨one_ne_zero, by simp [Polynomial.trailingCoeff, natTrailingDegree_one]⟩
 
 noncomputable instance : PosMulStrictMono (RatFunc F) where
   mul_lt_mul_of_pos_left {a} ha {b c} hbc := by
@@ -551,7 +555,7 @@ lemma εR_inv_gt_ιR (a : F) : ιR a < εR_inv := by
   exact ⟨mul_ne_zero h1 X_ne_zero, by
     rw [trailingCoeff, natTrailingDegree_mul h1 X_ne_zero,
         natTrailingDegree_eq_zero_of_constantCoeff_ne_zero (by simp [constantCoeff_apply])]
-    simp [natTrailingDegree_X, coeff_sub, coeff_one, coeff_X]⟩
+    simp [natTrailingDegree_X, coeff_X]⟩
 
 /-- 1/ε is unbounded over F: for every positive a ∈ F, ι(a) < 1/ε in the 0₊ order. -/
 lemma εR_inv_unbounded {a : F} (_ha : 0 < a) : ιR a < εR_inv :=

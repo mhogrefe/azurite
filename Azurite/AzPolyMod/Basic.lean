@@ -7,15 +7,22 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.DivModByMonic
-import Azurite.AzPolynomial.FastMul
-import Azurite.AzPolynomial.Equiv.ModByMonicInv
-import Azurite.AzPolynomial.Monomial
-import Azurite.AzPolynomial.ToString
-import Azurite.Algorithm.SlidingWindowPow
-import Azurite.Algorithm.SlidingWindowPowAzNat
-import Azurite.AzZMod.Instances
-import Azurite.AzMvPolynomial.ParsableCoeff.AzZMod
+module
+
+public import Azurite.AzPolynomial.DivModByMonic
+public import Azurite.AzPolynomial.FastMul
+public import Azurite.AzPolynomial.Equiv.ModByMonicInv
+public import Azurite.AzPolynomial.Monomial
+public import Azurite.AzPolynomial.ToString
+public import Azurite.Algorithm.SlidingWindowPow
+public import Azurite.Algorithm.SlidingWindowPowAzNat
+public import Azurite.AzZMod.Instances
+public import Azurite.AzMvPolynomial.ParsableCoeff.AzZMod
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # `AzPolyMod f` — the quotient ring `R[x] / (f)` for a monic `f`

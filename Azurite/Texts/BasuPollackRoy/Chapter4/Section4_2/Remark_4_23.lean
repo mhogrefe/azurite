@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_22
-import Mathlib.Algebra.Polynomial.Coeff
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_22
+public import Mathlib.Algebra.Polynomial.Coeff
+
+@[expose] public section
 
 /-!
 # BPR Remark 4.23: Sylvester-Habicht matrix as transposed multiplication map
@@ -81,7 +85,7 @@ theorem SyHa.transpose_mulVec_apply (P Q : D[X]) (j : ℕ)
   apply Finset.sum_congr rfl
   intro k _
   rw [Matrix.transpose_apply, Polynomial.coeff_C_mul,
-      apply_ite (Polynomial.coeff ·
+      apply_ite (AddMonoidAlgebra.coeff ·
         (P.natDegree + Q.natDegree - j - 1 - i.val))]
   show (SyHa P Q j) k i * uv k = _
   unfold SyHa

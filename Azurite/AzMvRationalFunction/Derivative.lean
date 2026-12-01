@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvRationalFunction.Parse
-import Azurite.AzMvPolynomial.Derivative
+module
+
+public import Azurite.AzMvRationalFunction.Parse
+public import Azurite.AzMvPolynomial.Derivative
+
+@[expose] public section
 
 /-!
 # Partial derivatives of multivariate rational functions

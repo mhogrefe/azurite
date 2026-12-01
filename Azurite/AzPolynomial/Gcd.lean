@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Derivative
-import Azurite.AzPolynomial.SignedSubresultant
-import Azurite.AzPolynomial.Content
-import Azurite.AzPolynomial.Parse
-import Azurite.AzInt.ParsableElement
-import Azurite.AzRat.Instances
-import Azurite.AzRat.ParsableElement
+module
+
+public import Azurite.AzPolynomial.Derivative
+public import Azurite.AzPolynomial.SignedSubresultant
+public import Azurite.AzPolynomial.Content
+public import Azurite.AzPolynomial.Parse
+public import Azurite.AzInt.ParsableElement
+public import Azurite.AzRat.Instances
+public import Azurite.AzRat.ParsableElement
+
+@[expose] public section
 
 /-!
 # BPR Algorithm 10.1: Gcd and Gcd-free Part

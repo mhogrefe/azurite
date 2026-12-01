@@ -14,22 +14,28 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Analysis.InnerProductSpace.Projection.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Data.Fin.Rev
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.LinearAlgebra.Vandermonde
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
-import Mathlib.MeasureTheory.Integral.CircleAverage
-import Azurite.Theory.CatalanIrrational.Energy.FirstSheetBoundaryMeasure
-import Azurite.Theory.CatalanIrrational.Energy.FirstSheetHilbertDeterminant
-import Azurite.Theory.CatalanIrrational.Energy.FirstSheetReproducingKernel
-import Azurite.Theory.CatalanIrrational.Energy.RealSheetIntegralBound
-import Azurite.Theory.CatalanIrrational.Estimates.BlaschkeUniformInterpolation
+module
+
+public import Mathlib.Algebra.Polynomial.BigOperators
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Data.Fin.Rev
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Mathlib.LinearAlgebra.Vandermonde
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
+public import Mathlib.MeasureTheory.Integral.CircleAverage
+public import Azurite.Theory.CatalanIrrational.Energy.FirstSheetBoundaryMeasure
+public import Azurite.Theory.CatalanIrrational.Energy.FirstSheetHilbertDeterminant
+public import Azurite.Theory.CatalanIrrational.Energy.FirstSheetReproducingKernel
+public import Azurite.Theory.CatalanIrrational.Energy.RealSheetIntegralBound
+public import Azurite.Theory.CatalanIrrational.Estimates.BlaschkeUniformInterpolation
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 namespace OAI
 

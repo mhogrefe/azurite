@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.BetaBracket
-import Azurite.AzFloat.Equiv.GammaBracket
-import Azurite.Texts.BrentZimmermann.Chapter4.StirlingLogGamma
+module
+
+public import Azurite.AzFloat.BetaBracket
+public import Azurite.AzFloat.Equiv.GammaBracket
+public import Azurite.Texts.BrentZimmermann.Chapter4.StirlingLogGamma
+
+@[expose] public section
 
 /-!
 # Equivalence: the bracket of the Beta function

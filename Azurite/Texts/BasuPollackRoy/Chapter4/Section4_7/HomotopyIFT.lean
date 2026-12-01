@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.Theorem_4_104
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.JacobianRealify
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.HomotopyFamily
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.Theorem_4_104
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.JacobianRealify
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.HomotopyFamily
+
+@[expose] public section
 
 /-!
 # BPR §4.7: a local implicit function theorem for the homotopy system
@@ -290,7 +294,7 @@ theorem homotopyF_eq_zero_iff (P : Fin k → MvPolynomial (Fin (k + 1)) (Ri R)) 
   obtain ⟨cx, hcx, hxrep⟩ :
       ∃ c : Ri R, c ≠ 0 ∧ Fin.insertNth j₀ (1 : Ri R) (chartInv j₀ x) = c • x.rep := by
     have h1 : mkLine (Fin.insertNth j₀ (1 : Ri R) (chartInv j₀ x)) (insertNth_one_ne_zero j₀ _)
-        = mkLine x.rep x.rep_nonzero := by
+        = mkLine x.rep x.rep_ne_zero := by
       rw [mkLine_rep]
       conv_rhs => rw [← chartMap_chartInv j₀ x hxj, chartMap]
     exact (mkLine_eq_mkLine_iff _ _ _ _).mp h1
@@ -298,7 +302,7 @@ theorem homotopyF_eq_zero_iff (P : Fin k → MvPolynomial (Fin (k + 1)) (Ri R)) 
   have hpi : p.rep i₀ ≠ 0 := by rw [chartSet_eq] at hp; exact hp
   obtain ⟨cp, hcp, hprep⟩ :
       ∃ c : Ri R, c ≠ 0 ∧ p.rep = c • Fin.insertNth i₀ (1 : Ri R) (chartInv i₀ p) := by
-    have h1 : mkLine p.rep p.rep_nonzero
+    have h1 : mkLine p.rep p.rep_ne_zero
         = mkLine (Fin.insertNth i₀ (1 : Ri R) (chartInv i₀ p)) (insertNth_one_ne_zero i₀ _) := by
       rw [mkLine_rep]
       conv_lhs => rw [← chartMap_chartInv i₀ p hpi]

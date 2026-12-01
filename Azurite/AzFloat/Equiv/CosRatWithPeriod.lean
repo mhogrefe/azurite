@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.CosRatWithPeriod
-import Azurite.AzFloat.Equiv.CosWithPeriod
-import Azurite.AzFloat.Equiv.CosRat
+module
+
+public import Azurite.AzFloat.CosRatWithPeriod
+public import Azurite.AzFloat.Equiv.CosWithPeriod
+public import Azurite.AzFloat.Equiv.CosRat
+
+@[expose] public section
 
 /-!
 # Equivalence: `cos (2π q / u)` for a rational `q`

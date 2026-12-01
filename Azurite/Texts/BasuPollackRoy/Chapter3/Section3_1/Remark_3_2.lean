@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Proposition_3_1
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Proposition_3_1
+
+@[expose] public section
 
 /-! # BPR §3.1, Remark 3.2 — the closure is *not* obtained by relaxing strict inequalities
 

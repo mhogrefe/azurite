@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzVector.GramSchmidt
-import Azurite.AzVector.Equiv.Dot
-import Azurite.AzVector.Equiv.Sub
-import Azurite.AzVector.Equiv.SMul
-import Mathlib.LinearAlgebra.Matrix.DotProduct
+module
+
+public import Azurite.AzVector.GramSchmidt
+public import Azurite.AzVector.Equiv.Dot
+public import Azurite.AzVector.Equiv.Sub
+public import Azurite.AzVector.Equiv.SMul
+public import Mathlib.LinearAlgebra.Matrix.DotProduct
+
+@[expose] public section
 
 /-!
 # Correctness of `AzVector.gramSchmidt`
@@ -34,7 +38,7 @@ variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] {n : Nat}
 
 /-- One Gram–Schmidt step: the projection of `v` orthogonal to the accumulated
 family `acc`. -/
-private def gsProj (acc : List (AzVector R n)) (v : AzVector R n) : AzVector R n :=
+def gsProj (acc : List (AzVector R n)) (v : AzVector R n) : AzVector R n :=
   acc.foldl (fun u w => u - ((v.dot w / w.normSq : R) • w)) v
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in

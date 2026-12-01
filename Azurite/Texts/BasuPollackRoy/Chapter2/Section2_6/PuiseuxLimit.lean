@@ -7,8 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Notation_2_100
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Corollary_2_98
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Notation_2_100
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Corollary_2_98
+public import Mathlib.Tactic.ApplyAt
+public import Mathlib.Tactic.CancelDenoms
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+public import Mathlib.Tactic.Set
+
+@[expose] public section
 
 /-! # BPR §2.6 — the base-field embedding `R ↪ R⟨ε⟩` and `lim_ε` foundations
 

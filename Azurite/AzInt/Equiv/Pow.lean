@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzInt.Pow
-import Azurite.AzInt.Equiv.Add
-import Azurite.AzNat.Equiv.Pow
+module
+
+public import Azurite.AzInt.Pow
+public import Azurite.AzInt.Equiv.Add
+public import Azurite.AzNat.Equiv.Pow
+
+@[expose] public section
 
 /-!
 # Equivalence: `AzInt.pow` ↔ `ℤ` power

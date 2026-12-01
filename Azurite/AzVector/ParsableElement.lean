@@ -15,7 +15,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   so element representations must not contain either character, and must
   be nonempty (so the parser can reliably detect element boundaries).
 -/
-import Azurite.AzPolynomial.StringLemmas
+module
+
+public import Azurite.AzPolynomial.StringLemmas
+
+@[expose] public section
 
 namespace Azurite
 

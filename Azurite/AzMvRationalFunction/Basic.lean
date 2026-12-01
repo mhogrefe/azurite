@@ -7,12 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvPolynomial.IntContent
-import Azurite.AzMvPolynomial.Equiv.Gcd
-import Azurite.AzMvPolynomial.Parse
-import Azurite.AzMvPolynomial.ToString
-import Azurite.AzRat.Construct
-import Azurite.AzRat.Conversion
+module
+
+public import Azurite.AzMvPolynomial.IntContent
+public import Azurite.AzMvPolynomial.Equiv.Gcd
+public import Azurite.AzMvPolynomial.Parse
+public import Azurite.AzMvPolynomial.ToString
+public import Azurite.AzRat.Construct
+public import Azurite.AzRat.Conversion
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # `AzMvRationalFunction`: computable multivariate rational functions over `ℤ`
@@ -72,10 +79,10 @@ variable {n : ℕ} {ord : MonomialOrder}
 
 /-! ### Invariants of the constant `1` -/
 
-private theorem one_intContent :
-    (1 : AzMvPolynomial n AzInt ord).intContent = 1 := rfl
+theorem one_intContent :
+    (1 : AzMvPolynomial n AzInt ord).intContent = 1 := by rfl
 
-private theorem one_lc_pos :
+theorem one_lc_pos :
     (0 : AzInt) < (1 : AzMvPolynomial n AzInt ord).leadingCoeff := by
   rw [show (1 : AzMvPolynomial n AzInt ord).leadingCoeff = 1 from rfl]; decide
 
@@ -92,7 +99,7 @@ private theorem one_totalDegree :
     show toMvPoly (1 : AzMvPolynomial n AzInt ord) = 1 from map_one toMvPolyHom,
     MvPolynomial.totalDegree_one]
 
-private theorem coprime_one_one :
+theorem coprime_one_one :
     AzMvPolynomial.coprime (1 : AzMvPolynomial n AzInt ord) 1 = true := by
   rw [AzMvPolynomial.coprime, gcd_one_one, Bool.and_eq_true, bne_iff_ne, beq_iff_eq]
   exact ⟨one_ne_zero, one_totalDegree⟩

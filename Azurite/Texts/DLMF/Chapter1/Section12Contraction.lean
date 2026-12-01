@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section12
-import Mathlib.Topology.Compactification.OnePoint.Basic
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section12
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+
+@[expose] public section
 
 /-!
 # DLMF §1.12(iii)–(iv): Existence of Convergents; Contraction and Extension

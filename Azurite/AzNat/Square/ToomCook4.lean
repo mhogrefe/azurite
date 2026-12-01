@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Mul.ToomCook4
-import Azurite.AzNat.Square.ToomCook3
+module
+
+public import Azurite.AzNat.Mul.ToomCook4
+public import Azurite.AzNat.Square.ToomCook3
+
+@[expose] public section
 
 /-!
 # Toom–Cook 4-way squaring for AzNat
@@ -46,7 +50,7 @@ def toomCook4SquareLimbsRec (toom4Threshold toom3Threshold karaThreshold : Nat)
     ⟨truncatePad (assemble k (cs.map AzInt.abs)).limbs (2 * len), truncatePad_size _ _⟩
   termination_by len
   decreasing_by
-    all_goals omega
+    omega
 
 /-- Toom-4 squaring of a slice, in `2 · len` limbs. -/
 def toomCook4SquareLimbs (toom4Threshold toom3Threshold karaThreshold : Nat)

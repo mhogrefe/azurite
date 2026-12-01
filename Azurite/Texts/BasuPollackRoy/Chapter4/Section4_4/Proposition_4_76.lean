@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.FiniteMapping
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.IdealOfPolynomials
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Proposition_4_16
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Proposition_4_19
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Proposition_4_21
-import Mathlib.FieldTheory.IsAlgClosed.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.FiniteMapping
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.IdealOfPolynomials
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Proposition_4_16
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Proposition_4_19
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Proposition_4_21
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+
+@[expose] public section
 
 /-!
 # BPR Proposition 4.76: the resultant projection
@@ -452,7 +456,7 @@ theorem clause_one (P₁ : MvPolynomial (Fin (n + 1)) K)
       (gHom U₀ * Polynomial.C P₁ +
         gHom V₀ *
           ∑ j ∈ Finset.range rest.length, Polynomial.C (rest.getD j 0) * Polynomial.X ^ j).coeff i :=
-    congrArg (fun p => Polynomial.coeff p i) hgUV
+    congrArg (fun p => AddMonoidAlgebra.coeff p i) hgUV
   rw [gHom_C_resXk_coeff] at hcoeff
   rw [hcoeff]
   -- The RHS coefficient is a combination lying in the ideal.

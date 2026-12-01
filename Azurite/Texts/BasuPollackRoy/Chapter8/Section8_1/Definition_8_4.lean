@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Data.Nat.Size
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+
+public import Mathlib.Data.Nat.Size
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+@[expose] public section
 
 /-!
 # BPR §8.1 Definition 8.4: Bitsize of an integer

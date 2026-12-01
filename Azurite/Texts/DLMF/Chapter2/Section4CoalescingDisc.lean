@@ -8,9 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.Complex.AbsMax
-import Azurite.Texts.DLMF.Chapter2.Section4CoalescingPrep
+module
+
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.AbsMax
+public import Azurite.Texts.DLMF.Chapter2.Section4CoalescingPrep
+
+@[expose] public section
 
 /-!
 # The disc algebra

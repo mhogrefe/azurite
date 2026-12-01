@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Factor.EcmFourWord
+module
+
+public import Azurite.AzNat.Factor.EcmFourWord
+
+@[expose] public section
 
 /-!
 # The elliptic curve method for numbers of five and six machine words

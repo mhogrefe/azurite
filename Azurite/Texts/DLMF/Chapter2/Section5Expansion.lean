@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section5Residues
-import Azurite.Texts.DLMF.Chapter2.Section5Truncation
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section5Residues
+public import Azurite.Texts.DLMF.Chapter2.Section5Truncation
+
+@[expose] public section
 
 /-!
 # DLMF §2.5(ii), 2.5.32–2.5.36: the expansion of `I_{jk}(x)` as `x → +∞`

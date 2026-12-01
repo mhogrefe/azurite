@@ -14,9 +14,24 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoDescartesY0Group0
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoXConvolutionGroup6
+module
+
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoDescartesY0Group0
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoXConvolutionGroup6
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+import all Init.Data.Repr
+import all Init.Data.Int.Repr
+import all Init.Data.String.Basic
+import all Init.Data.String.Defs
+import all Init.Data.String.Slice
+import all Init.Data.String.TakeDrop
+import all Init.Data.String.Pattern.Basic
+import all Init.Data.String.Pattern.String
+
+@[expose] public section
 
 namespace OAI
 
@@ -131,8 +146,7 @@ private theorem barrierCase2AX_natDegree_le : barrierCase2AX.natDegree ≤ 36 :=
   exact (natDegree_sub_le _ _).trans (max_le h1 (h2.trans (by omega)))
 
 theorem barrierCase2AX_eq_explicit : barrierCase2AX = barrierCase2AXExplicit := by
-  apply Polynomial.ext
-  intro k
+  ext k
   by_cases hk : k < 37
   · rw [barrierCase2AX_coeff_computed, barrierCase2AX_computed_coeff_small k hk,
       barrierCase2AXExplicit_coeff]

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.BitsizeMvAdd
-import Mathlib.Data.Matrix.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.BitsizeMvAdd
+public import Mathlib.Data.Matrix.Basic
+
+@[expose] public section
 
 /-!
 # BPR §8.1: Bitsize of a sum of two matrices

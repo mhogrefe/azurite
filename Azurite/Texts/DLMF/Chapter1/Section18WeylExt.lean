@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section18WeylLC
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section18WeylLC
+
+@[expose] public section
 
 /-!
 # DLMF §1.18(ix): self-adjoint extensions by boundary conditions

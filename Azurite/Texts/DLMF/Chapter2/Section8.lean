@@ -8,8 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section13Change
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section13Change
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Tactic.Set
+
+@[expose] public section
 
 /-!
 # DLMF §2.8(i): Differential Equations with a Parameter — Classification of Cases, 2.8.1–2.8.9

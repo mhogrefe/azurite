@@ -8,9 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section4Watson
-import Azurite.Texts.DLMF.Chapter2.Section3LaplaceCoeff
-import Mathlib.Analysis.Complex.CauchyIntegral
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section4Watson
+public import Azurite.Texts.DLMF.Chapter2.Section3LaplaceCoeff
+public import Mathlib.Analysis.Complex.CauchyIntegral
+
+@[expose] public section
 
 /-!
 # DLMF §2.4(i): Watson's lemma in a larger sector, by rotation of the path

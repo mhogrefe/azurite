@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.BasicCellStratumA
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.SignAtPoint
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.BasicCellStratumA
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.SignAtPoint
+
+@[expose] public section
 
 /-! # Stratum B of the Theorem 2.76 kernel: foundational sign-at-∞ loci
 

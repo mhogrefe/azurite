@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Corollary_8_35
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Corollary_8_35
+
+@[expose] public section
 
 /-!
 # BPR Proposition 8.46: defective-block structure (proportionality core)
@@ -92,7 +96,7 @@ private theorem star_base (P Q : K[X]) (hQ : Q ≠ 0)
         * (-(P % Q).leadingCoeff) ^ (Q.natDegree - (P % Q).natDegree) := by
     rw [← coeff_sResP P Q hpq (show (P % Q).natDegree ≤ P.natDegree by omega),
       sResP_propto_le_r P Q hQ hR0 hpq (le_refl _),
-      ← Int.cast_smul_eq_zsmul K, smul_smul, Polynomial.coeff_smul, smul_eq_mul,
+      ← Int.cast_smul_eq_zsmul K, smul_smul, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul,
       coeff_sResP Q (-(P % Q)) (by rw [natDegree_neg]; omega) (by omega),
       show (P % Q).natDegree = (-(P % Q)).natDegree from (natDegree_neg _).symm,
       sRes_natDegree Q (-(P % Q)) (by rw [natDegree_neg]; omega) (neg_ne_zero.mpr hR0),
@@ -119,7 +123,7 @@ private theorem sRes_scale (P Q : K[X]) (hQ : Q ≠ 0) (hR0 : P % Q ≠ 0)
   have hrq : (P % Q).natDegree < Q.natDegree := natDegree_lt_natDegree hR0 (degree_mod_lt P hQ)
   rw [← coeff_sResP P Q hpq (show i ≤ P.natDegree by omega),
     sResP_propto_le_r P Q hQ hR0 hpq hi,
-    ← Int.cast_smul_eq_zsmul K, smul_smul, Polynomial.coeff_smul, smul_eq_mul,
+    ← Int.cast_smul_eq_zsmul K, smul_smul, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul,
     coeff_sResP Q (-(P % Q)) (by rw [natDegree_neg]; omega) (by omega)]
 
 /-- Reduction scaling for `lcof(sResP)` at indices `≤ r`. -/

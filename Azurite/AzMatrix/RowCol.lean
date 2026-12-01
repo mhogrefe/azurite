@@ -10,8 +10,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Row and column access for AzMatrix.
 -/
-import Azurite.AzMatrix.Basic
-import Azurite.AzVector.Basic
+module
+
+public import Azurite.AzMatrix.Basic
+public import Azurite.AzVector.Basic
+
+@[expose] public section
 
 namespace Azurite
 variable {R : Type _} {m n : Nat}

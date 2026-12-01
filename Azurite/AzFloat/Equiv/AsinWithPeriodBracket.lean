@@ -7,10 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.AsinWithPeriodBracket
-import Azurite.AzFloat.Equiv.AsinBracket
-import Azurite.AzFloat.Equiv.AtanWithPeriodBracket
-import Azurite.Theory.Transcendental.NivenSin
+module
+
+public import Azurite.AzFloat.AsinWithPeriodBracket
+public import Azurite.AzFloat.Equiv.AsinBracket
+public import Azurite.AzFloat.Equiv.AtanWithPeriodBracket
+public import Azurite.Theory.Transcendental.NivenSin
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Equivalence: the bracket of `arcsin (x) u / (2π)`

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section11BoydBound
-import Mathlib.Analysis.Complex.PhragmenLindelof
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section11BoydBound
+public import Mathlib.Analysis.Complex.PhragmenLindelof
+
+@[expose] public section
 
 /-!
 # DLMF 5.11.11: tools for the `2K^{1/2}` branch

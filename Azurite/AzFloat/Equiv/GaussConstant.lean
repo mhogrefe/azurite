@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.GaussConstant
-import Azurite.AzFloat.Equiv.Agm
-import Azurite.AzFloat.Equiv.Constants
-import Azurite.AzFloat.Equiv.Div
-import Azurite.AzFloat.Equiv.FloorGe
-import Azurite.Texts.BrentZimmermann.Chapter4.BrentSalamin
+module
+
+public import Azurite.AzFloat.GaussConstant
+public import Azurite.AzFloat.Equiv.Agm
+public import Azurite.AzFloat.Equiv.Constants
+public import Azurite.AzFloat.Equiv.Div
+public import Azurite.AzFloat.Equiv.FloorGe
+public import Azurite.Texts.BrentZimmermann.Chapter4.BrentSalamin
+
+@[expose] public section
 
 /-!
 # Equivalence: Gauss's constant

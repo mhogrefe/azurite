@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Equiv.Gcd
-import Azurite.AzPolynomial.Equiv.SignedSubresultant
-import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Proposition_10_14
+module
+
+public import Azurite.AzPolynomial.Equiv.Gcd
+public import Azurite.AzPolynomial.Equiv.SignedSubresultant
+public import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Proposition_10_14
+
+@[expose] public section
 
 /-!
 # Boundary cofactors of `extendedSignedSubresultant` (BPR Algorithm 8.22)

@@ -7,16 +7,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Add
-import Azurite.AzFloat.AddSubRat
-import Azurite.AzFloat.Compare
-import Azurite.AzFloat.Conversion
-import Azurite.AzFloat.Mul
-import Azurite.AzFloat.Precision
-import Azurite.AzFloat.Shift
-import Azurite.AzFloat.Sqrt
-import Azurite.AzFloat.Ziv
-import Azurite.AzRat.Compare
+module
+
+public import Azurite.AzFloat.Add
+public import Azurite.AzFloat.AddSubRat
+public import Azurite.AzFloat.Compare
+public import Azurite.AzFloat.Conversion
+public import Azurite.AzFloat.Mul
+public import Azurite.AzFloat.Precision
+public import Azurite.AzFloat.Shift
+public import Azurite.AzFloat.Sqrt
+public import Azurite.AzFloat.Ziv
+public import Azurite.AzRat.Compare
+
+@[expose] public section
 
 /-!
 ## The arithmetic–geometric mean

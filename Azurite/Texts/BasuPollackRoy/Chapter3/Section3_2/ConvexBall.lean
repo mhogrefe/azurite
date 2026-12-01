@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.Convex
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.EuclideanBall
-import Mathlib.Tactic.Linarith
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.Convex
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.EuclideanBall
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! # BPR §3.2 — balls are convex
 

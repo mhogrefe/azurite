@@ -7,17 +7,21 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.LnGammaBracket
-import Azurite.AzFloat.Equiv.DirectedRounding
-import Azurite.AzFloat.Equiv.LnEncl
-import Azurite.AzFloat.Equiv.PiBracket
-import Azurite.AzFloat.Equiv.Compare
-import Azurite.AzFloat.Equiv.Constants
-import Azurite.AzNat.Equiv.Combinatorics.TangentNumbers
-import Azurite.AzNat.Equiv.Sub
-import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.Theory.Transcendental.LogGammaStirling
-import Azurite.Texts.BrentZimmermann.Chapter4.StirlingLogGamma
+module
+
+public import Azurite.AzFloat.LnGammaBracket
+public import Azurite.AzFloat.Equiv.DirectedRounding
+public import Azurite.AzFloat.Equiv.LnEncl
+public import Azurite.AzFloat.Equiv.PiBracket
+public import Azurite.AzFloat.Equiv.Compare
+public import Azurite.AzFloat.Equiv.Constants
+public import Azurite.AzNat.Equiv.Combinatorics.TangentNumbers
+public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Azurite.Theory.Transcendental.LogGammaStirling
+public import Azurite.Texts.BrentZimmermann.Chapter4.StirlingLogGamma
+
+@[expose] public section
 
 /-!
 # Equivalence: the bracket of `ln Γ`

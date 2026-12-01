@@ -8,7 +8,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section10Example
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section10Example
+public import Mathlib.Tactic.ApplyAt
+public import Mathlib.Tactic.Have
+public import Mathlib.Tactic.Set
+public import Mathlib.Analysis.PSeries
+
+@[expose] public section
 
 /-!
 # DLMF §2.10(ii): Summation by Parts, 2.10.9–2.10.18

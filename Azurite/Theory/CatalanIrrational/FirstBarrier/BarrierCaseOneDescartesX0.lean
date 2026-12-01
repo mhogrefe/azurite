@@ -14,17 +14,25 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Polynomial.RuleOfSigns
-import Mathlib.RingTheory.Polynomial.Chebyshev
-import Mathlib.Tactic.ComputeDegree
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Ring
-import Azurite.Theory.CatalanIrrational.Energy.BarrierDescartesCoefficientDegree
-import Azurite.Theory.CatalanIrrational.Energy.BarrierTailPairRational
-import Azurite.Theory.CatalanIrrational.FirstBarrier.BarrierCaseOneRootExistence
+module
+
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.Polynomial.RuleOfSigns
+public import Mathlib.RingTheory.Polynomial.Chebyshev
+public import Mathlib.Tactic.ComputeDegree
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Ring
+public import Azurite.Theory.CatalanIrrational.Energy.BarrierDescartesCoefficientDegree
+public import Azurite.Theory.CatalanIrrational.Energy.BarrierTailPairRational
+public import Azurite.Theory.CatalanIrrational.FirstBarrier.BarrierCaseOneRootExistence
+public import Mathlib.Tactic.CancelDenoms
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+import all Mathlib.Algebra.Polynomial.CoeffList
+
+@[expose] public section
 
 namespace OAI
 
@@ -475,7 +483,7 @@ private theorem barrierCase1Y_brackets_disjoint {m n : ℤ}
   all_goals norm_num [barrierBracketLeft, barrierBracketRight] at hx0 hx1 hy0 hy1
   all_goals linarith
 
-private def barrierCase1YChosenRoot (m : ℤ) : ℝ :=
+def barrierCase1YChosenRoot (m : ℤ) : ℝ :=
   if hm : m ∈ barrierCase1YBrackets then
     Classical.choose (barrierCase1AY_root_in_each_bracket m hm)
   else 0
@@ -488,7 +496,7 @@ private theorem barrierCase1YChosenRoot_spec (m : ℤ)
   simpa only [barrierCase1YChosenRoot, dite_eq_left hm] using
     Classical.choose_spec (barrierCase1AY_root_in_each_bracket m hm)
 
-private def barrierCase1YChosenRoots : Finset ℝ := by
+def barrierCase1YChosenRoots : Finset ℝ := by
   classical
   exact barrierCase1YBrackets.toFinset.image barrierCase1YChosenRoot
 

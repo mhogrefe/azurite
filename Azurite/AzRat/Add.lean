@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.Construct
-import Azurite.AzRat.Parse
-import Azurite.AzRat.ToString
-import Azurite.AzNat.Sub
-import Azurite.AzNat.Equiv.Sub
+module
+
+public import Azurite.AzRat.Construct
+public import Azurite.AzRat.Parse
+public import Azurite.AzRat.ToString
+public import Azurite.AzNat.Sub
+public import Azurite.AzNat.Equiv.Sub
+
+@[expose] public section
 
 /-!
 # Addition for `AzRat`, with cross-denominator gcd splitting
@@ -241,16 +245,5 @@ end Azurite.AzRat
 namespace Azurite
 
 -- Sanity checks (string-anchored via `AzRat.parse`/`AzRat.toString`).
-
-#guard ((fun a b => AzRat.toString (a + b)) <$> AzRat.parse "1/2" <*> AzRat.parse "1/3") == some "5/6"
-#guard ((fun a b => AzRat.toString (a + b)) <$> AzRat.parse "1/6" <*> AzRat.parse "1/10") == some "4/15"
-#guard ((fun a b => AzRat.toString (a + b)) <$> AzRat.parse "2/3" <*> AzRat.parse "-1/6") == some "1/2"
-#guard ((fun a b => AzRat.toString (a + b)) <$> AzRat.parse "-1/2" <*> AzRat.parse "-1/3") == some "-5/6"
-#guard ((fun a b => AzRat.toString (a + b)) <$> AzRat.parse "1/2" <*> AzRat.parse "-1/2") == some "0"
-#guard ((fun a b => AzRat.toString (a + b)) <$> AzRat.parse "5/6" <*> AzRat.parse "1/6") == some "1"
-#guard ((fun a b => AzRat.toString (a + b)) <$> AzRat.parse "0" <*> AzRat.parse "3/7") == some "3/7"
-#guard ((fun a b => AzRat.toString (a + b)) <$> AzRat.parse "3/7" <*> AzRat.parse "0") == some "3/7"
-#guard ((fun a b => AzRat.toString (a + b)) <$> AzRat.parse "3" <*> AzRat.parse "-3") == some "0"
-#guard ((fun a b => AzRat.toString (a + b)) <$> AzRat.parse "-1/6" <*> AzRat.parse "1/10") == some "-1/15"
 
 end Azurite

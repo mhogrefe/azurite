@@ -7,10 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.FiberFormula
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_61
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_56
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.RealizationOverZeroSet
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.FiberFormula
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_61
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_56
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.RealizationOverZeroSet
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-! # Parametrized Tarski queries (Theorem 2.76 kernel)
 
@@ -101,7 +108,7 @@ theorem sturmCount_eq_tarskiQuery
   have hPy : Ptil.map (MvPolynomial.aeval y).toRingHom ≠ 0 := by
     intro h
     apply hlc
-    have hc := congrArg (fun p => Polynomial.coeff p Ptil.natDegree) h
+    have hc := congrArg (fun p => AddMonoidAlgebra.coeff p Ptil.natDegree) h
     simpa [Polynomial.coeff_map] using hc
   have hgen := sturmCount_eq_actual_varAt_diff_gen Ptil S path sigPat h_path h_sigPat
     y h_leaf h_sign hlc
@@ -282,7 +289,7 @@ theorem tarski_eq_iff_some_disjunct
     obtain ⟨hP_y_eq, hlc⟩ := degFormula_Tru_spec P_split Ptil hPtil_mem hPtil_ne y h_deg
     have hPtily_ne : Ptil.map (MvPolynomial.aeval y).toRingHom ≠ 0 := by
       intro h; apply hlc
-      have hc := congrArg (fun p => Polynomial.coeff p Ptil.natDegree) h
+      have hc := congrArg (fun p => AddMonoidAlgebra.coeff p Ptil.natDegree) h
       simpa [Polynomial.coeff_map] using hc
     refine ⟨by rw [hP_y_eq]; exact hPtily_ne, ?_⟩
     rw [hP_y_eq,
@@ -300,7 +307,8 @@ theorem tarskiFormula_realization
         tarskiQuery (familyPow (fun i => (Q i).map (MvPolynomial.aeval y).toRingHom) α)
           (P_split.map (MvPolynomial.aeval y).toRingHom) = c} := by
   ext y
-  rw [Set.mem_ofPred_eq, tarski_eq_iff_some_disjunct P_split Q α c hinj y]
+  change y ∈ (tarskiFormula P_split Q α c).realization ↔ (_ ≠ 0 ∧ _ = c)
+  rw [tarski_eq_iff_some_disjunct P_split Q α c hinj y]
   unfold tarskiFormula
   rw [Formula.realization_disjListO, Set.mem_ofPred_eq]
   simp only [List.mem_map]

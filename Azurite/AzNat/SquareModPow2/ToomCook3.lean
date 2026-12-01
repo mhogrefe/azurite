@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Square.ToomCook3
-import Azurite.AzNat.Square.Schoolbook
-import Azurite.AzNat.SquareModPow2.Schoolbook
-import Azurite.AzNat.MulModPow2.ToomCook3
-import Azurite.AzNat.AddModPow2
-import Azurite.AzNat.OfLimbs
+module
+
+public import Azurite.AzNat.Square.ToomCook3
+public import Azurite.AzNat.Square.Schoolbook
+public import Azurite.AzNat.SquareModPow2.Schoolbook
+public import Azurite.AzNat.MulModPow2.ToomCook3
+public import Azurite.AzNat.AddModPow2
+public import Azurite.AzNat.OfLimbs
+
+@[expose] public section
 
 /-!
 ## `AzNat.squareToomCook3ModPow2` — low (mod `2 ^ k`) Toom-Cook-3 squaring

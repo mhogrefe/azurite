@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Agm
-import Azurite.AzFloat.Constants
-import Azurite.AzFloat.Div
-import Azurite.AzFloat.Equiv.Agm
-import Azurite.AzFloat.Equiv.Constants
-import Azurite.AzFloat.Equiv.Div
-import Azurite.Texts.BrentZimmermann.Chapter4.BrentSalamin
+module
+
+public import Azurite.AzFloat.Agm
+public import Azurite.AzFloat.Constants
+public import Azurite.AzFloat.Div
+public import Azurite.AzFloat.Equiv.Agm
+public import Azurite.AzFloat.Equiv.Constants
+public import Azurite.AzFloat.Equiv.Div
+public import Azurite.Texts.BrentZimmermann.Chapter4.BrentSalamin
+
+@[expose] public section
 
 /-!
 # Directed rounding above a float

@@ -15,8 +15,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   columns are flattened with `finProdFinEquiv` (`(i, i') ↦ i' + p*i`), so
   block `i` occupies rows `[p*i, p*i + p)`.
 -/
-import Azurite.AzMatrix.Basic
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import Azurite.AzMatrix.Basic
+public import Mathlib.Logic.Equiv.Fin.Basic
+
+@[expose] public section
 
 namespace Azurite
 variable {R : Type _} {m n p q : Nat}

@@ -58,8 +58,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   (10.8) from Lucas-function identities; the assumptions forcing
   `((u²+4)/n) = −1`) are prose-level remarks.
 -/
-import Azurite.Texts.CohenLenstra.Proposition_7_18
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_3_3
+module
+
+public import Azurite.Texts.CohenLenstra.Proposition_7_18
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_3_3
+
+@[expose] public section
 
 namespace Azurite
 
@@ -198,7 +202,7 @@ theorem proposition_10_8 {n : ℕ} {u : ZMod n} (hn3 : n % 4 = 3)
       refine le_natDegree_of_ne_zero ?_
       have hc : fq.coeff 2 = 1 := by
         rw [hfq]
-        simp [coeff_sub, coeff_X_pow, coeff_one]
+        simp [coeff_X_pow, coeff_one]
       rw [hc]
       exact one_ne_zero
     omega

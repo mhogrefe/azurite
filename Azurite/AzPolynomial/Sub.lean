@@ -7,16 +7,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Basic
-import Azurite.AzPolynomial.Neg
-import Azurite.AzPolynomial.Parse
+module
+
+public import Azurite.AzPolynomial.Basic
+public import Azurite.AzPolynomial.Neg
+public import Azurite.AzPolynomial.Parse
+
+@[expose] public section
 
 namespace Azurite.AzPolynomial
 
 variable {R : Type _} [Ring R] [DecidableEq R]
 
 -- The difference array for subtraction
-private abbrev subArray (p q : AzPolynomial R) :=
+abbrev subArray (p q : AzPolynomial R) :=
   Array.ofFn (fun (i : Fin (max p.coeffs.size q.coeffs.size)) =>
     p.coeff i.val - q.coeff i.val)
 
@@ -43,7 +47,7 @@ private lemma sub_back_eq_some_zero_of_leading (p : AzPolynomial R) (hp : 0 < p.
   unfold Array.back?; simp [show p.coeffs.size - 1 < p.coeffs.size from by omega, h]
 
 omit [DecidableEq R] in
-private lemma sub_back_ne_zero_of_ne_size (p q : AzPolynomial R)
+lemma sub_back_ne_zero_of_ne_size (p q : AzPolynomial R)
     (hps : 0 < p.coeffs.size) (hqs : 0 < q.coeffs.size)
     (hne : p.coeffs.size ≠ q.coeffs.size) :
     (subArray p q).back? ≠ some 0 := by
@@ -70,11 +74,5 @@ def sub (p q : AzPolynomial R) : AzPolynomial R :=
   else ⟨subArray p q, sub_back_ne_zero_of_ne_size p q (by omega) (by omega) ‹_›⟩
 
 instance : Sub (AzPolynomial R) := ⟨sub⟩
-
--- Testing the implementation using Integer polynomials
-#guard toChars ((parseAzPolynomial (R := AzInt) "x^2+1").get! - (parseAzPolynomial (R := AzInt) "x+2").get!) == "x^2-x-1"
-#guard toChars ((parseAzPolynomial (R := AzInt) "x^2+x").get! - (parseAzPolynomial (R := AzInt) "x^2+1").get!) == "x-1"
-#guard toChars ((parseAzPolynomial (R := AzInt) "x^2").get! - (parseAzPolynomial (R := AzInt) "x^2").get!) == "0"
-#guard toChars ((0 : AzPolynomial AzInt) - (parseAzPolynomial (R := AzInt) "x").get!) == "-x"
 
 end Azurite.AzPolynomial

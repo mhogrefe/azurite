@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.GcdFreePart
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Proposition_8_42
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Theorem_8_34
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.GcdFreePart
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Proposition_8_42
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Theorem_8_34
+
+@[expose] public section
 
 /-!
 # BPR Proposition 10.14: subresultants compute the gcd and the gcd-free part

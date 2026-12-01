@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzZMod.Instances
-import Azurite.AzNat.Instances
-import Azurite.AzInt.Instances
-import Azurite.AzInt.Equiv.Add
-import Azurite.AzInt.Equiv.Mul
+module
+
+public import Azurite.AzZMod.Instances
+public import Azurite.AzNat.Instances
+public import Azurite.AzInt.Instances
+public import Azurite.AzInt.Equiv.Add
+public import Azurite.AzInt.Equiv.Mul
+
+@[expose] public section
 
 /-!
 ## Reduction ring homomorphisms into `AzZMod m`

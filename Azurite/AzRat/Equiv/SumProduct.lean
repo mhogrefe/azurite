@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.SumProduct
-import Azurite.AzRat.Instances
-import Azurite.AzRat.Equiv.Add
-import Azurite.AzRat.Equiv.Mul
-import Azurite.AzRat.Equiv.Construct
+module
+
+public import Azurite.AzRat.SumProduct
+public import Azurite.AzRat.Instances
+public import Azurite.AzRat.Equiv.Add
+public import Azurite.AzRat.Equiv.Mul
+public import Azurite.AzRat.Equiv.Construct
+
+@[expose] public section
 
 /-!
 ## Correctness of `AzRat.sum` and `AzRat.product`

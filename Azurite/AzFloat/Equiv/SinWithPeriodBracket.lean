@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.SinWithPeriodBracket
-import Azurite.AzFloat.Equiv.CosWithPeriodBracket
-import Azurite.AzFloat.Equiv.SinRatBracket
-import Azurite.Theory.Transcendental.NivenSin
+module
+
+public import Azurite.AzFloat.SinWithPeriodBracket
+public import Azurite.AzFloat.Equiv.CosWithPeriodBracket
+public import Azurite.AzFloat.Equiv.SinRatBracket
+public import Azurite.Theory.Transcendental.NivenSin
+
+@[expose] public section
 
 /-!
 # Equivalence: the brackets of `sin (2π x / u)`

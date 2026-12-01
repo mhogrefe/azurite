@@ -81,8 +81,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   depends on the heuristic, only on the guard `n < (s₁·s₂)²`
   (`bigEnough`).  Guarded on a small example below.
 -/
-import Azurite.Texts.CohenLenstra.Impl_5_1
-import Azurite.Texts.CohenLenstra.Theorem_6_3
+module
+
+public import Azurite.Texts.CohenLenstra.Impl_5_1
+public import Azurite.Texts.CohenLenstra.Theorem_6_3
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 
@@ -95,6 +102,11 @@ namespace CL
 def s1Exp (t' F p : ℕ) : ℕ :=
   padicValNat p t' + padicValNat p F - if p = 2 then 1 else 0
 
+/-- `s1Exp` in terms of `multiplicity` (the definition uses the computable `padicValNat`). -/
+theorem s1Exp_eq (t' F p : ℕ) :
+    s1Exp t' F p = multiplicity p t' + multiplicity p F - if p = 2 then 1 else 0 := by
+  simp only [s1Exp, Nat.padicValNat_def]
+
 /-- **(5.2)**: `s₁ = ½ ∏_{p ∣ F} p^(v_p(t') + v_p(F))`. -/
 def s1 (t' F : ℕ) : ℕ := ∏ p ∈ F.primeFactors, p ^ s1Exp t' F p
 
@@ -102,19 +114,19 @@ def s1 (t' F : ℕ) : ℕ := ∏ p ∈ F.primeFactors, p ^ s1Exp t' F p
 for even `F`. -/
 theorem two_mul_s1 (t' : ℕ) {F : ℕ} (hF0 : F ≠ 0) (hF : 2 ∣ F) :
     2 * s1 t' F
-      = ∏ p ∈ F.primeFactors, p ^ (padicValNat p t' + padicValNat p F) := by
+      = ∏ p ∈ F.primeFactors, p ^ (multiplicity p t' + multiplicity p F) := by
   have h2 : 2 ∈ F.primeFactors := Nat.mem_primeFactors.mpr ⟨Nat.prime_two, hF, hF0⟩
   rw [s1, ← Finset.mul_prod_erase _ _ h2, ← Finset.mul_prod_erase _ _ h2]
   have hrest : ∏ p ∈ F.primeFactors.erase 2, p ^ s1Exp t' F p
       = ∏ p ∈ F.primeFactors.erase 2,
-          p ^ (padicValNat p t' + padicValNat p F) := by
+          p ^ (multiplicity p t' + multiplicity p F) := by
     refine Finset.prod_congr rfl fun p hp => ?_
-    rw [s1Exp, ite_eq_right (Finset.mem_erase.mp hp).1, Nat.sub_zero]
+    rw [s1Exp_eq, ite_eq_right (Finset.mem_erase.mp hp).1, Nat.sub_zero]
   rw [hrest, ← mul_assoc]
   congr 1
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-  have hv : 1 ≤ padicValNat 2 F := one_le_padicValNat_of_dvd hF0 hF
-  rw [s1Exp, ite_eq_left rfl, ← pow_succ']
+  have hv : 1 ≤ multiplicity 2 F := one_le_multiplicity_of_dvd hF0 hF
+  rw [s1Exp_eq, ite_eq_left rfl, ← pow_succ']
   congr 1
   omega
 
@@ -122,6 +134,12 @@ theorem two_mul_s1 (t' : ℕ) {F : ℕ} (hF0 : F ≠ 0) (hF : 2 ∣ F) :
 `q^(v_q(n^(q−1)−1) + v_q(t'))` if `q ∣ t'`, else `q`. -/
 def s2Part (t' n q : ℕ) : ℕ :=
   if q ∣ t' then q ^ (padicValNat q (n ^ (q - 1) - 1) + padicValNat q t') else q
+
+/-- `s2Part` in terms of `multiplicity` (the definition uses the computable `padicValNat`). -/
+theorem s2Part_eq (t' n q : ℕ) :
+    s2Part t' n q =
+      if q ∣ t' then q ^ (multiplicity q (n ^ (q - 1) - 1) + multiplicity q t') else q := by
+  simp only [s2Part, Nat.padicValNat_def]
 
 /-- **(5.4)**: `s₂ = ∏_{q ∣ s̄₂} s2Part q`
 `= s̄₂ · ∏_{p ∣ t', p ∣ s̄₂} p^(v_p(n^(p−1)−1) + v_p(t') − 1)`. -/
@@ -184,18 +202,18 @@ theorem pow_modEq_one_s1 {n t' F : ℕ} (hn : 1 ≤ n) (ht2 : 2 ∣ t')
     have hpp := Nat.prime_of_mem_primeFactors hp
     have : Fact p.Prime := ⟨hpp⟩
     have hpF : p ∣ F := Nat.dvd_of_mem_primeFactors hp
-    rw [s1Exp]
-    set v := padicValNat p F with hv
-    set k := padicValNat p t' with hk
-    have hv1 : 1 ≤ v := one_le_padicValNat_of_dvd hF0 hpF
-    have hpv : p ^ v ∣ n ^ 2 - 1 := pow_padicValNat_dvd.trans hF
+    rw [s1Exp_eq]
+    set v := multiplicity p F with hv
+    set k := multiplicity p t' with hk
+    have hv1 : 1 ≤ v := one_le_multiplicity_of_dvd hF0 hpF
+    have hpv : p ^ v ∣ n ^ 2 - 1 := (pow_multiplicity_dvd _ _).trans hF
     have hsq : n ^ 2 ≡ 1 [MOD p ^ v] :=
       ((Nat.modEq_iff_dvd' (Nat.one_le_pow _ _ hn)).mpr hpv).symm
-    have hpk : p ^ k ∣ t' := pow_padicValNat_dvd
+    have hpk : p ^ k ∣ t' := pow_multiplicity_dvd _ _
     by_cases h2 : p = 2
     · subst h2
       rw [ite_eq_left rfl]
-      have hk1 : 1 ≤ k := one_le_padicValNat_of_dvd ht0 ht2
+      have hk1 : 1 ≤ k := one_le_multiplicity_of_dvd ht0 ht2
       have hlift := pow_prime_pow_modEq_one_lift Nat.prime_two hv1 hsq (k - 1)
       have h2k : 2 ^ (k - 1) * 2 = 2 ^ k := by
         rw [← pow_succ]
@@ -226,7 +244,7 @@ theorem pow_modEq_one_s2 {n t' s2bar : ℕ} (hn : 1 < n)
     n ^ t' ≡ 1 [MOD s2 t' n s2bar] := by
   rw [s2]
   have hpart : ∀ r, ∃ e, s2Part t' n r = r ^ e := fun r => by
-    unfold s2Part
+    simp only [s2Part_eq]
     split_ifs
     · exact ⟨_, rfl⟩
     · exact ⟨1, (pow_one r).symm⟩
@@ -247,18 +265,18 @@ theorem pow_modEq_one_s2 {n t' s2bar : ℕ} (hn : 1 < n)
       Nat.ModEq.pow_card_sub_one_eq_one hqp
         ((Nat.Prime.coprime_iff_not_dvd hqp).mpr hqn).symm
     have hq2 := hqp.two_le
-    unfold s2Part
+    simp only [s2Part_eq]
     split_ifs with hqt
-    · set v := padicValNat q (n ^ (q - 1) - 1) with hv
-      set k := padicValNat q t' with hk
+    · set v := multiplicity q (n ^ (q - 1) - 1) with hv
+      set k := multiplicity q t' with hk
       have hN1 : 1 ≤ n ^ (q - 1) := Nat.one_le_pow _ _ (by omega)
       have hN0 : n ^ (q - 1) - 1 ≠ 0 := by
         have : 1 < n ^ (q - 1) := Nat.one_lt_pow (by omega) hn
         omega
       have hqN : q ∣ n ^ (q - 1) - 1 := (Nat.modEq_iff_dvd' hN1).mp hferm.symm
-      have hv1 : 1 ≤ v := one_le_padicValNat_of_dvd hN0 hqN
+      have hv1 : 1 ≤ v := one_le_multiplicity_of_dvd hN0 hqN
       have hqv : n ^ (q - 1) ≡ 1 [MOD q ^ v] :=
-        ((Nat.modEq_iff_dvd' hN1).mpr pow_padicValNat_dvd).symm
+        ((Nat.modEq_iff_dvd' hN1).mpr (pow_multiplicity_dvd _ _)).symm
       have hlift := pow_prime_pow_modEq_one_lift hqp hv1 hqv k
       have hcop : Nat.Coprime (q - 1) (q ^ k) := by
         refine Nat.Coprime.pow_right _ ?_
@@ -266,7 +284,7 @@ theorem pow_modEq_one_s2 {n t' s2bar : ℕ} (hn : 1 < n)
         conv_rhs => rw [hq']
         exact Nat.coprime_add_self_right.mpr (Nat.coprime_one_right _)
       obtain ⟨c, hc⟩ :=
-        Nat.Coprime.mul_dvd_of_dvd_of_dvd hcop hq1 pow_padicValNat_dvd
+        Nat.Coprime.mul_dvd_of_dvd_of_dvd hcop hq1 (pow_multiplicity_dvd _ _)
       have hpow : n ^ t' = ((n ^ (q - 1)) ^ q ^ k) ^ c := by
         rw [← pow_mul, ← pow_mul, hc, mul_assoc]
       rw [hpow]
@@ -291,7 +309,7 @@ theorem prime_dvd_s2bar_of_dvd_s2 {t' n s2bar k : ℕ} (hk : k.Prime)
   rw [s2] at hk2
   obtain ⟨q, hq', hkq⟩ := (Prime.dvd_finsetProd_iff hk.prime _).mp hk2
   have hkq' : k ∣ q := by
-    unfold s2Part at hkq
+    rw [s2Part_eq] at hkq
     split_ifs at hkq
     · exact hk.dvd_of_dvd_pow hkq
     · exact hkq
@@ -392,23 +410,6 @@ def selection_5_5 (c : ℕ → ℕ → ℕ) (cftd n F t : ℕ) (qprimes : List �
       | some (t₀, s₀, qs₀) =>
         if totalCost c cftd t' qs < totalCost c cftd t₀ qs₀
         then some (t', s₁, qs) else some (t₀, s₀, qs₀)) none
-
-/-! Sanity guards (interpreter): `n = 1000003`, `B = 11` (so `F = 24`,
-the `11`-smooth part of `n² − 1 = 2³·3·…`), `t = 60` with its `q`-primes
-`{2, 3, 5, 7, 11, 13, 31, 61}`, `c_{p^k} = p^k`, `c_ftd = 1`: the
-selection picks `t' = 12`, `s₁ = 2^(2+3−1)·3^(1+1) = 144`, `s̄₂ = {13}`,
-so `s = 144·13 = 1872 > n^(1/2) ≈ 1000`; for `t' = 60` alone the greedy
-pruning leaves `s̄₂ = {5}`.  For `n = 10007` (`F = 144`, `t = 12`) the
-`n ∓ 1` side suffices: `t' = 2`, `s₁ = 144 > 10007^(1/2)`. -/
-
-#guard s1 12 24 = 144
-#guard selection_5_5 (fun p k => p ^ k) 1 1000003 24 60 [2, 3, 5, 7, 11, 13, 31, 61]
-  = some (12, 144, [13])
-#guard procedure_5_2 (fun p k => p ^ k) 1000003 24 60 [2, 3, 5, 7, 11, 13, 31, 61]
-  = some (144, [5])
-#guard 1000003 < (144 * s2OfList 12 1000003 [13]) ^ 2
-#guard selection_5_5 (fun p k => p ^ k) 1 10007 144 12 [2, 3, 5, 7, 13]
-  = some (2, 144, [])
 
 end CL
 

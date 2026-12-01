@@ -17,16 +17,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.Fourier.RiemannLebesgueLemma
-import Mathlib.Analysis.Normed.Group.Tannery
-import Mathlib.Analysis.SumIntegralComparisons
-import Mathlib.NumberTheory.Chebyshev
-import Azurite.Theory.CatalanIrrational.PNT.Catalan.OrdinaryZetaContinuation
-import Mathlib.NumberTheory.MulChar.Lemmas
-import Azurite.Theory.CatalanIrrational.PNT.ZetaFive.Fourier
-import Azurite.Theory.CatalanIrrational.PNT.ZetaFive.SmoothExistence
-import Mathlib.Analysis.Convolution
-import Mathlib.MeasureTheory.Group.Circle
+module
+
+public import Mathlib.Analysis.Fourier.RiemannLebesgueLemma
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.SumIntegralComparisons
+public import Mathlib.NumberTheory.Chebyshev
+public import Azurite.Theory.CatalanIrrational.PNT.Catalan.OrdinaryZetaContinuation
+public import Mathlib.NumberTheory.MulChar.Lemmas
+public import Azurite.Theory.CatalanIrrational.PNT.ZetaFive.Fourier
+public import Azurite.Theory.CatalanIrrational.PNT.ZetaFive.SmoothExistence
+public import Mathlib.Analysis.Convolution
+public import Mathlib.MeasureTheory.Group.Circle
+
+@[expose] public section
 
 namespace CatalanPNT
 
@@ -118,11 +122,11 @@ theorem first_fourier (hf : ∀ (σ' : ℝ), 1 < σ' → Summable (nterm f σ'))
       · refine fun _ ↦ AEMeasurable.aestronglyMeasurable ?_
         have := hsupp.aemeasurable
         fun_prop
-      · simp only [enorm_mul]
+      · simp only [eNorm_mul]
         simp_rw [lintegral_const_mul'' _ (first_fourier_aux1 hsupp.aemeasurable _)]
         calc
           _ = (∑' (i : ℕ), ‖term f σ' i‖ₑ) * ∫⁻ (a : ℝ), ‖ψ a‖ₑ ∂volume := by
-            simp [ENNReal.tsum_mul_right, enorm_eq_nnnorm]
+            simp [ENNReal.tsum_mul_right, eNorm_eq_nnNorm]
           _ ≠ ⊤ := ENNReal.mul_ne_top (hf_coe1 hf hσ)
             (ne_top_of_lt hsupp.2)
     _ = _ := by
@@ -163,7 +167,7 @@ theorem second_fourier_integrable_aux1 (hcont : Measurable ψ) (hsupp : Integrab
   · let f1 : ℝ → ENNReal := fun a1 ↦ ‖cexp (-(↑a1 * (↑σ' - 1)))‖ₑ
     let f2 : ℝ → ENNReal := fun a2 ↦ ‖ψ a2‖ₑ
     suffices ∫⁻ (a : ℝ × ℝ), f1 a.1 * f2 a.2 ∂ν < ⊤ by
-      simpa [hasFiniteIntegral_iff_enorm, enorm_eq_nnnorm, Function.uncurry]
+      simpa [MeasureTheory.hasFiniteIntegral_iff_eNorm, eNorm_eq_nnNorm, Function.uncurry]
     refine (lintegral_prod_mul ?_ ?_).trans_lt ?_ <;> try fun_prop
     exact ENNReal.mul_lt_top (second_fourier_integrable_aux1a hσ).2 hsupp.2
 

@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section6GaussExamples
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section6GaussExamples
+
+@[expose] public section
 
 /-!
 # Orientation for Gauss's theorem

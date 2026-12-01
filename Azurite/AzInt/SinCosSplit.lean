@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzInt.Add
-import Azurite.AzInt.Sub
-import Azurite.AzInt.Mul
-import Azurite.AzInt.ShiftLeft
-import Azurite.AzNat.Mul
+module
+
+public import Azurite.AzInt.Add
+public import Azurite.AzInt.Sub
+public import Azurite.AzInt.Mul
+public import Azurite.AzInt.ShiftLeft
+public import Azurite.AzNat.Mul
+
+@[expose] public section
 
 /-!
 ## Binary splitting for the sine and cosine series at a dyadic rational

@@ -8,7 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section4WatsonRotation
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section4WatsonRotation
+public import Mathlib.Tactic.Have
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+
+@[expose] public section
 
 /-!
 # DLMF §2.4(iii): branches of `log` and of powers along a direction

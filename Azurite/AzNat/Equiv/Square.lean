@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Square
-import Azurite.AzNat.Equiv.Mul.Basic
-import Azurite.UInt64.Equiv.AddWithCarry
-import Azurite.UInt64.Equiv.WideMul
+module
+
+public import Azurite.AzNat.Square
+public import Azurite.AzNat.Equiv.Mul.Basic
+public import Azurite.UInt64.Equiv.AddWithCarry
+public import Azurite.UInt64.Equiv.WideMul
+
+@[expose] public section
 
 /-!
 # Correctness of `schoolbookSquareLimbs`
@@ -743,7 +747,7 @@ theorem addDiagonalLimbs_toNat (a : Array UInt64) (lo len : Nat) (acc : Array UI
 
 /-- The off-diagonal "row sum" starting from iter `i`: a recursive sum
     matching the structure of `schoolbookSquareLimbs.offDiag.go`. -/
-private def partialOffDiagSum (a : Array UInt64) (lo len : Nat) (i : Nat) : Nat :=
+def partialOffDiagSum (a : Array UInt64) (lo len : Nat) (i : Nat) : Nat :=
   if i + 1 < len then
     ((a.toList.drop (lo + i)).headD 0).toNat
       * toNatLimbsList ((a.toList.drop (lo + i + 1)).take (len - i - 1))

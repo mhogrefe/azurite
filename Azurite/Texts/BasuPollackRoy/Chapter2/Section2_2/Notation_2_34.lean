@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_32
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Algebra.Polynomial.Degree.Defs
-import Mathlib.Algebra.Polynomial.Roots
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_32
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Algebra.Polynomial.Degree.Defs
+public import Mathlib.Algebra.Polynomial.Roots
+
+@[expose] public section
 
 /-! # BPR Section 2.2 — Notation 2.34: Sign variations of a polynomial sequence at a point
 

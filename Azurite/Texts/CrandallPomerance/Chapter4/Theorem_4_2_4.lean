@@ -31,9 +31,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   (`(α−β)^{p−1} = −1`), and `u ↦ (trace, norm)` is exactly 2-to-1 onto
   the counted pairs (the two preimages being the two roots `α, α^p`).
 -/
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_2_2
-import Azurite.Texts.GathenGerhard.Chapter14.Theorem_14_2
-import Mathlib.Data.Nat.Totient
+module
+
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_2_2
+public import Azurite.Texts.GathenGerhard.Chapter14.Theorem_14_2
+public import Mathlib.Data.Nat.Totient
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 
@@ -426,7 +433,7 @@ theorem theorem_4_2_4 (hp2 : p ≠ 2) :
   set g₀ : (ZMod p)[X] := X ^ 2 - C c with hg₀
   have hg₀deg : g₀.natDegree = 2 := by
     rw [hg₀]
-    exact natDegree_X_pow_sub_C
+    exact natDegree_X_pow_sub_C c
   have hg₀irr : Irreducible g₀ := by
     refine irreducible_of_degree_le_three_of_not_isRoot
       (by rw [hg₀deg]; decide) ?_

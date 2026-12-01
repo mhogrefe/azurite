@@ -44,7 +44,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `Φ_{p^l}` in `ℤ/n` — as a *verbatim instance* of the (10.3)
   root lemma: `beta_zero_of_cyclotomic` below.
 -/
-import Azurite.Texts.CohenLenstra.Method_10_3
+module
+
+public import Azurite.Texts.CohenLenstra.Method_10_3
+
+@[expose] public section
 
 namespace Azurite
 

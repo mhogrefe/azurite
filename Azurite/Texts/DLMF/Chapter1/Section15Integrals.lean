@@ -8,10 +8,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14StieltjesAbel
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.MeasureTheory.Integral.ExpDecay
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14StieltjesAbel
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.MeasureTheory.Integral.ExpDecay
+
+@[expose] public section
 
 /-!
 # DLMF §1.15(iv): Definitions for integrals
@@ -287,7 +291,7 @@ theorem tendsto_abel_weight (hg : ∀ a b, IntervalIntegrable g volume a b)
     have hw' : ∫ u in Ioi S, ε * Real.exp (-(ε * u)) ≤ 1 := by
       rw [← hw]
       exact setIntegral_mono_set hwI (ae_of_all _ fun u => by positivity)
-        (Ioi_subset_Ioi hS0).eventuallyLE
+        (Ioi_subset_Ioi hS0).eventuallySubset
     nlinarith
   refine (norm_integral_le_integral_norm _).trans_lt ?_
   show ∫ u in Ioi (0 : ℝ), F u < η

@@ -7,7 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.StructureTheorem
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.StructureTheorem
+public import Mathlib.Tactic.ApplyAt
+public import Mathlib.Tactic.Have
+public import Mathlib.Tactic.Set
+
+@[expose] public section
 
 /-!
 # BPR Proposition 8.39 (Structure Theorem) — euclidean-division foundations
@@ -87,7 +94,7 @@ theorem rem_C_mul (c : K) (P Q : K[X]) : (C c * P) % Q = C c * (P % Q) := by
 /-- The `sResP`-sequence with the first `k` of the `P`-block rows replaced by the
     corresponding `R`-block rows (`R = P % Q`). `k = 0` is the `(P,Q)`-sequence,
     `k = q-j` is the `(R,Q)`-sequence. -/
-private noncomputable def replaceUpTo (P Q : K[X]) (j k : ℕ) :
+noncomputable def replaceUpTo (P Q : K[X]) (j k : ℕ) :
     Fin (P.natDegree + Q.natDegree - 2 * j) → K[X] := fun r =>
   if (r : ℕ) < Q.natDegree - j then
     (if (r : ℕ) < k then X ^ (Q.natDegree - j - 1 - (r : ℕ)) * (P % Q)
@@ -169,7 +176,7 @@ private theorem aux_card (p q j : ℕ) (hjq : j < q) (hqp : q < p) :
     p + q - 2 * j - (p - j) = q - j := by omega
 
 /-- The `A_j` sequence `X^{p-j-1}Q, …, Q, -R, …, -X^{q-j-1}R` (with `R = P % Q`). -/
-private noncomputable def Aseq (P Q : K[X]) (j : ℕ) :
+noncomputable def Aseq (P Q : K[X]) (j : ℕ) :
     Fin (P.natDegree + Q.natDegree - 2 * j) → K[X] := fun r =>
   if (r : ℕ) < P.natDegree - j then X ^ (P.natDegree - j - 1 - (r : ℕ)) * Q
   else -(X ^ ((r : ℕ) - (P.natDegree - j)) * (P % Q))

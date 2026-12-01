@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Rounding.Nat
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Algebra.Order.Floor.Semifield
-import Mathlib.Data.Nat.Bitwise
+module
+
+public import Azurite.Rounding.Nat
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Algebra.Order.Floor.Semifield
+public import Mathlib.Data.Nat.Bitwise
+
+@[expose] public section
 
 /-!
 # Shared helpers for rounding `v / 2^sh`

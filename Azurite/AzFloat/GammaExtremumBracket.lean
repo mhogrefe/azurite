@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.PsiZero
+module
+
+public import Azurite.AzFloat.PsiZero
+
+@[expose] public section
 
 /-!
 ## A search with a certificate, and the tight enclosures of the zeros of `ψ`

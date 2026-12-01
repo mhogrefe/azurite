@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_6.MultiplicationMap
-import Mathlib.RingTheory.Trace.Defs
-import Mathlib.LinearAlgebra.QuadraticForm.Basic
-import Mathlib.Algebra.Algebra.Bilinear
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_6.MultiplicationMap
+public import Mathlib.RingTheory.Trace.Defs
+public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+public import Mathlib.Algebra.Algebra.Bilinear
+
+@[expose] public section
 
 /-!
 # BPR §4.6: Hermite's bilinear map and quadratic form

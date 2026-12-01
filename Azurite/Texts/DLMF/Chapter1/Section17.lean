@@ -7,10 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section16Derivatives
-import Mathlib.MeasureTheory.Integral.PeakFunction
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section16Derivatives
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.MeasureTheory.Integral.Asymptotics
+
+@[expose] public section
 
 /-!
 # DLMF §1.17(i): Delta sequences

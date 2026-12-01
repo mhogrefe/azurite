@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.InvertRoots
-import Azurite.AzPolynomial.Equiv.Add
-import Mathlib.Algebra.Polynomial.Reverse
+module
+
+public import Azurite.AzPolynomial.InvertRoots
+public import Azurite.AzPolynomial.Equiv.Add
+public import Mathlib.Algebra.Polynomial.Reverse
+
+@[expose] public section
 
 /-!
 # Equivalence: AzPolynomial.invertRoots ↔ Polynomial.reverse

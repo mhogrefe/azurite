@@ -8,9 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section3Watson
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.MeasureTheory.Integral.Gamma
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section3Watson
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Mathlib.MeasureTheory.Integral.Gamma
+
+@[expose] public section
 
 /-!
 # DLMF §2.3(v): Bleistein's method, the uniform expansion (2.3.32–2.3.33)

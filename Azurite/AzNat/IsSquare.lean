@@ -24,9 +24,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `Azurite.AzNat.isSquare_eq_true_iff` in
   `Azurite/AzNat/Equiv/IsSquare.lean`.
 -/
-import Azurite.AzNat.SqrtRem
-import Azurite.AzNat.Square
-import Azurite.AzNat.ParseBase
+module
+
+public import Azurite.AzNat.SqrtRem
+public import Azurite.AzNat.Square
+public import Azurite.AzNat.ParseBase
+
+@[expose] public section
 
 namespace Azurite
 

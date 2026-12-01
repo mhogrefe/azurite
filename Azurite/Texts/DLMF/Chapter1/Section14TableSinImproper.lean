@@ -8,8 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14TableSin
-import Azurite.Texts.DLMF.Chapter1.Section14Inversion
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14TableSin
+public import Azurite.Texts.DLMF.Chapter1.Section14Inversion
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+@[expose] public section
 
 /-!
 # DLMF Table 1.14.3: improper Fourier sine transforms
@@ -365,8 +370,8 @@ theorem integral_inv_sqrt_mul_comp {φ : ℝ → ℝ} (hφ : Continuous φ) (hb 
       have := (hasDerivAt_pow 2 u).hasDerivWithinAt (s := Ioi u)
       simpa using this)
     (by
-      refine (((Real.continuous_sqrt.continuousOn.inv₀ fun t (ht : 0 < t) =>
-        (Real.sqrt_pos.mpr ht).ne').mul hφ.continuousOn)).mono ?_
+      refine (((Real.continuous_sqrt.continuousOn.inv₀ fun t (ht : t ∈ Ioi (0 : ℝ)) =>
+        (Real.sqrt_pos.mpr (mem_Ioi.mp ht)).ne').mul hφ.continuousOn)).mono ?_
       rintro _ ⟨u, hu, rfl⟩
       rw [min_eq_left hs] at hu
       exact pow_pos hu.1 2)

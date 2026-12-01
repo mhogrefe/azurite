@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Definition_4_7
-import Mathlib.Algebra.Polynomial.Roots
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Definition_4_7
+public import Mathlib.Algebra.Polynomial.Roots
+
+@[expose] public section
 
 /-!
 # BPR Proposition 4.8: logarithmic derivative and Newton's recurrence
@@ -82,7 +86,7 @@ private lemma finset_Ico_multiset_sum_swap {D : Type*} [AddCommMonoid D]
 private lemma coeff_X_sub_C_mul_zero {D : Type*} [CommRing D]
     (Q : D[X]) (y : D) :
     ((X - Polynomial.C y) * Q).coeff 0 = -(y * Q.coeff 0) := by
-  rw [sub_mul, coeff_sub, coeff_X_mul_zero, Polynomial.C_mul', coeff_smul,
+  rw [sub_mul, coeff_sub, coeff_X_mul_zero, Polynomial.C_mul', AddMonoidAlgebra.coeff_smul_apply,
       smul_eq_mul, zero_sub]
 
 /-- Reindex `∑_{m ∈ Ico a (b+1)} f (m - 1) = ∑_{m ∈ Ico (a-1) b} f m`. -/

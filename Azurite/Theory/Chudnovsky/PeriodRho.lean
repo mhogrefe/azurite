@@ -7,11 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Chudnovsky.AxisODE
-import Azurite.Theory.Chudnovsky.Bounds
-import Azurite.Theory.Chudnovsky.CM
-import Azurite.Theory.Chudnovsky.HalfPeriod
-import Azurite.Theory.Transcendental.GammaAGM
+module
+
+public import Azurite.Theory.Chudnovsky.AxisODE
+public import Azurite.Theory.Chudnovsky.Bounds
+public import Azurite.Theory.Chudnovsky.CM
+public import Azurite.Theory.Chudnovsky.HalfPeriod
+public import Azurite.Theory.Transcendental.GammaAGM
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # The half-period integrals of the lattice `ℤ[ρ]`

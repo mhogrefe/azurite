@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Mul.ToomEval
-import Azurite.AzNat.Equiv.ExactDivOdd
-import Azurite.AzNat.Equiv.Mul.ToomCook3
-import Azurite.AzInt.Equiv.MulSmall
-import Azurite.AzInt.Equiv.Sub
-import Azurite.AzInt.Equiv.Conversion
+module
+
+public import Azurite.AzNat.Mul.ToomEval
+public import Azurite.AzNat.Equiv.ExactDivOdd
+public import Azurite.AzNat.Equiv.Mul.ToomCook3
+public import Azurite.AzInt.Equiv.MulSmall
+public import Azurite.AzInt.Equiv.Sub
+public import Azurite.AzInt.Equiv.Conversion
+
+@[expose] public section
 
 /-!
 # Correctness of the Toom–Cook evaluation framework

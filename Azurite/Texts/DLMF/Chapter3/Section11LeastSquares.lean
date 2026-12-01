@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.Matrix.LDL
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.LinearAlgebra.Matrix.PosDef
+module
+
+public import Mathlib.Analysis.Matrix.LDL
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+@[expose] public section
 
 /-!
 # DLMF §3.11(v): Least squares approximations
@@ -329,7 +333,7 @@ theorem linIndepOn_mono {x : Fin J → ℝ} (hx : Function.Injective x) (hJ : n 
     · simp; exact_mod_cast hJ
     · rw [lsPoly_eval]; exact hc j
   funext k
-  have := congrArg (fun p => Polynomial.coeff p k) hP
+  have := congrArg (fun p : Polynomial ℝ => p.coeff k) hP
   simpa [lsPoly, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Fin.val_inj]
     using this
 

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFermat.Basic
-import Azurite.Texts.BrentZimmermann.Chapter2.FFT
+module
+
+public import Azurite.AzFermat.Basic
+public import Azurite.Texts.BrentZimmermann.Chapter2.FFT
+
+@[expose] public section
 
 /-!
 # The FFT over `AzFermat N`
@@ -30,8 +34,11 @@ namespace Azurite.AzFermat
 
 variable {N : Nat} [NeZero N]
 
+-- `forwardFFTRec` and `backwardFFTRec` are not exposed: with an exposed body the kernel runs out
+-- of stack on them.  `Equiv/FFT.lean` unfolds them through `import all`.
+
 /-- Algorithm 2.2 on `2^k` residues with root `2^e`: the transform in bit-reversed order. -/
-def forwardFFTRec (e : Nat) : (k : Nat) → (a : Array (AzFermat N)) → a.size = 2 ^ k →
+@[no_expose] def forwardFFTRec (e : Nat) : (k : Nat) → (a : Array (AzFermat N)) → a.size = 2 ^ k →
     { b : Array (AzFermat N) // b.size = 2 ^ k }
   | 0, a, ha => ⟨a, ha⟩
   | k + 1, a, ha =>
@@ -53,7 +60,7 @@ def forwardFFTRec (e : Nat) : (k : Nat) → (a : Array (AzFermat N)) → a.size 
 
 /-- Algorithm 2.3 on `2^k` residues in bit-reversed order with root `2^e`: the backward
 transform in natural order (the twiddle `ω^{−j}` is `ω^{K−j} = 2^{e(K−j)}`). -/
-def backwardFFTRec (e : Nat) : (k : Nat) → (a : Array (AzFermat N)) → a.size = 2 ^ k →
+@[no_expose] def backwardFFTRec (e : Nat) : (k : Nat) → (a : Array (AzFermat N)) → a.size = 2 ^ k →
     { b : Array (AzFermat N) // b.size = 2 ^ k }
   | 0, a, ha => ⟨a, ha⟩
   | k + 1, a, ha =>

@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.Proposition_3_27
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.Proposition_3_28
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.TangentSpace
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.StdBasis
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.Proposition_3_27
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.Proposition_3_28
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.TangentSpace
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.StdBasis
+
+@[expose] public section
 
 /-! # BPR §3.5, Proposition 3.28(b) — a submanifold contained in another has no larger dimension
 

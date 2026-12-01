@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section9Psi
-import Azurite.Texts.DLMF.Chapter1.Section14Mellin
-import Mathlib.NumberTheory.Harmonic.GammaDeriv
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section9Psi
+public import Azurite.Texts.DLMF.Chapter1.Section14Mellin
+public import Mathlib.NumberTheory.Harmonic.GammaDeriv
+
+@[expose] public section
 
 /-!
 # DLMF §5.9(ii): Euler's constant and the derivatives of `Γ`

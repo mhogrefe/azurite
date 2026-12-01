@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.IdealOfPolynomials
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.FiniteMapping
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.MvPolynomial.Tower
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.Finsupp.Defs
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.IdealOfPolynomials
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.FiniteMapping
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.RingTheory.MvPolynomial.Tower
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.LinearAlgebra.Finsupp.Defs
+
+@[expose] public section
 
 /-!
 # BPR §4.5: the algebras `A` and `Ā`, and Lemma 4.87 (`A ⊂ Ā`)

@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvPolynomial.FinSuccEquiv
-import Azurite.AzMvPolynomial.Equiv.Eval2
-import Azurite.AzMvPolynomial.Equiv.Rename
-import Azurite.AzPolynomial.Equiv.AlgebraOfAlgebra
-import Mathlib.Algebra.MvPolynomial.Equiv
+module
+
+public import Azurite.AzMvPolynomial.FinSuccEquiv
+public import Azurite.AzMvPolynomial.Equiv.Eval2
+public import Azurite.AzMvPolynomial.Equiv.Rename
+public import Azurite.AzPolynomial.Equiv.AlgebraOfAlgebra
+public import Mathlib.Algebra.MvPolynomial.Equiv
+
+@[expose] public section
 
 /-!
 # Equivalence: `AzMvPolynomial.finSuccEquiv` ↔ `MvPolynomial.finSuccEquiv`
@@ -229,7 +233,7 @@ variable {n : ℕ} {ord : MonomialOrder}
 omit [Azurite.AzPolynomial.AzPolynomialMulConfig R] in
 /-- Injectivity of the composite bridge
     `Polynomial.map toMvPolyHom ∘ AzPolynomial.toPoly`. -/
-private theorem bridge_injective
+theorem bridge_injective
     {q₁ q₂ : AzPolynomial (AzMvPolynomial n R ord)}
     (h : Polynomial.map (AzMvPolynomial.toMvPolyHom (R := R) (n := n) (ord := ord))
           (AzPolynomial.toPoly q₁)

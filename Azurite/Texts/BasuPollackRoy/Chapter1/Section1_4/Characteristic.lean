@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.CharP.Basic
-import Mathlib.Data.Rat.Cast.CharZero
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Mathlib.Algebra.CharP.Basic
+public import Mathlib.Data.Rat.Cast.CharZero
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 /-! # BPR Section 1.4 — Characteristic of a field
 

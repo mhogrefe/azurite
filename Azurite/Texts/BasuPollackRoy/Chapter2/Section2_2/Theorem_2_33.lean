@@ -7,9 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_34
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Definition_2_25
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_35
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_34
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Definition_2_25
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_35
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # BPR Theorem 2.33: Descartes' Rule of Signs

@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.ClosureInterior
-import Mathlib.Topology.ContinuousOn
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.ClosureInterior
+public import Mathlib.Topology.ContinuousOn
+public import Mathlib.Tactic.CancelDenoms
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 /-! # BPR §3.1 — continuity; polynomial maps are continuous
 

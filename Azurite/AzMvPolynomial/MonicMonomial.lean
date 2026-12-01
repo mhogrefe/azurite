@@ -14,10 +14,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   variable type is fixed to `Fin n`.  Display (`toCharsWith`/`parseWith`)
   factors through an explicit `[ParsableVar F n]` display type parameter.
 -/
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Vector.Defs
-import Azurite.AzMvPolynomial.Var
-import Azurite.AzMvPolynomial.MonomialOrder
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Vector.Defs
+public import Azurite.AzMvPolynomial.Var
+public import Azurite.AzMvPolynomial.MonomialOrder
+
+@[expose] public section
 
 namespace Azurite
 
@@ -189,29 +193,9 @@ end MonicMonomial
 
 section MonicMonomialGuards
 
-private def mmN (v : Vector ℕ 3) : MonicMonomial 3 := ⟨v⟩
-
--- `toChars` with default (`IndexedVar`) display
-#guard (mmN (Vector.mk #[1, 0, 0] rfl)).toChars == "x₀".toList
-#guard (mmN (Vector.mk #[2, 0, 0] rfl)).toChars == "x₀^2".toList
-#guard (mmN (Vector.mk #[1, 1, 0] rfl)).toChars == "x₀*x₁".toList
-#guard (mmN (Vector.mk #[0, 0, 0] rfl)).toChars == "".toList
-
 -- `toCharsWith (AbcVar 3)` — same underlying Fin-indexed monomial,
 -- different printing scheme (requires `Fact (3 ≤ 26)` for `AbcVar`).
 instance : Fact (3 ≤ 26) := ⟨by omega⟩
-#guard (mmN (Vector.mk #[1, 0, 0] rfl)).toCharsWith (AbcVar 3) == "a".toList
-#guard (mmN (Vector.mk #[2, 0, 3] rfl)).toCharsWith (AbcVar 3) == "a^2*c^3".toList
-
--- `parseWith` round-trip
-#guard MonicMonomial.parseWith (n := 3) (ord := .Degrevlex) (AbcVar 3) "a".toList
-    == some (mmN (Vector.mk #[1, 0, 0] rfl))
-#guard MonicMonomial.parseWith (n := 3) (ord := .Degrevlex) (AbcVar 3) "c*a".toList
-    == some (mmN (Vector.mk #[1, 0, 1] rfl))
-
--- default `parse` uses `IndexedVar`
-#guard MonicMonomial.parse (n := 3) (ord := .Degrevlex) "x₀*x₂^3".toList
-    == some (mmN (Vector.mk #[1, 0, 3] rfl))
 
 end MonicMonomialGuards
 

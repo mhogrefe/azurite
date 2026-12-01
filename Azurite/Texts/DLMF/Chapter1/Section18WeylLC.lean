@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section18WeylBV2
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section18WeylBV2
+
+@[expose] public section
 
 /-!
 # DLMF §1.18(ix): boundary values at a limit-circle endpoint
@@ -456,7 +460,7 @@ theorem memLp_cutoff_left {χ : ℝ → ℝ} (hχ : Continuous χ) (hχb : ∀ x
     filter_upwards [ae_restrict_mem hX] with x hx
     by_cases h : x < c
     · rw [indicator_of_mem (show x ∈ X ∩ Iio c from ⟨hx, h⟩)]
-    · rw [indicator_of_notMem fun h' => h h'.2, hχ0 x (le_of_not_gt h)]; simp
+    · rw [indicator_of_notMem fun h' : x ∈ X ∩ Iio c => h h'.2, hχ0 x (le_of_not_gt h)]; simp
   refine MemLp.ae_eq heq.symm ?_
   rw [memLp_indicator_iff_restrict hm.nullMeasurableSet,
     Measure.restrict_restrict_of_subset inter_subset_left]

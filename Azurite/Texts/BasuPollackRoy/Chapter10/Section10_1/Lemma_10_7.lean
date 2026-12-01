@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Lemma_10_3
-import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Lemma_10_6
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Lemma_10_3
+public import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Lemma_10_6
+
+@[expose] public section
 
 /-!
 # BPR Lemma 10.7: the lower modified Cauchy bound

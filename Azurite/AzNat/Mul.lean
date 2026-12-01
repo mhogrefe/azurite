@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Mul.Schoolbook
-import Azurite.AzNat.Mul.Karatsuba
-import Azurite.AzNat.Mul.ToomCook3
-import Azurite.AzNat.Mul.ToomCook4
-import Azurite.AzNat.Mul.ToomUnbalanced
-import Azurite.AzNat.Mul.SchonhageStrassen
+module
+
+public import Azurite.AzNat.Mul.Schoolbook
+public import Azurite.AzNat.Mul.Karatsuba
+public import Azurite.AzNat.Mul.ToomCook3
+public import Azurite.AzNat.Mul.ToomCook4
+public import Azurite.AzNat.Mul.ToomUnbalanced
+public import Azurite.AzNat.Mul.SchonhageStrassen
+
+@[expose] public section
 
 namespace Azurite.AzNat
 

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ChartOverlap
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ComplexPolySemialgebraic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ChartOverlap
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ComplexPolySemialgebraic
+
+@[expose] public section
 
 /-!
 # BPR §4.7: chart transition maps are semialgebraic bijections
@@ -84,13 +88,13 @@ theorem isSemialgebraicFunctionC_transitionMap (i j : Fin (k + 1)) :
       intro b
       rw [transPoly, map_sub, map_mul, aeval_X, aeval_hcoord, aeval_hcoord]
       rfl
-    rw [mem_complexFunGraph, Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_ofPred_eq,
-      Set.mem_iInter₂]
+    rw [mem_complexFunGraph, Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_iInter₂]
+    simp only [Set.mem_ofPred_eq]
     constructor
     · rintro ⟨hxS, hfun⟩
       have hd : aeval p (hcoord i j) ≠ 0 := hoverlap.mp hxS
       refine ⟨hd, fun b _ => ?_⟩
-      rw [Set.mem_ofPred_eq, hE b]
+      rw [hE b]
       have hyb : y b = (Fin.insertNth i (1 : Ri R) x : Fin (k + 1) → Ri R) (j.succAbove b)
           / (Fin.insertNth i (1 : Ri R) x : Fin (k + 1) → Ri R) j := by
         have := congrFun hfun b
@@ -105,7 +109,7 @@ theorem isSemialgebraicFunctionC_transitionMap (i j : Fin (k + 1)) :
       funext b
       rw [transitionMap]
       have hEb := (hb b (Finset.mem_univ b))
-      rw [Set.mem_ofPred_eq, hE b, sub_eq_zero] at hEb
+      rw [hE b, sub_eq_zero] at hEb
       rw [eq_div_iff hdne]
       exact hEb
   rw [hgraph]

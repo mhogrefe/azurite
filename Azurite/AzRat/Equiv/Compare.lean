@@ -7,12 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.Compare
-import Azurite.AzRat.Equiv.Basic
-import Azurite.AzRat.Equiv.LogBase2
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Mathlib.Data.Rat.Cast.Lemmas
+module
+
+public import Azurite.AzRat.Compare
+public import Azurite.AzRat.Equiv.Basic
+public import Azurite.AzRat.Equiv.LogBase2
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Mathlib.Data.Rat.Cast.Lemmas
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Correctness of `AzRat.cmp`

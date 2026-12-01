@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section7
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section7
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
+
+@[expose] public section
 
 /-!
 # DLMF 5.7.5: `ψ(1 + z)` through `cot` and odd zeta values

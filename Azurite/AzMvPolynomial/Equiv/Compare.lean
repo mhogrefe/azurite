@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvPolynomial.Compare
-import Mathlib.Order.Compare
+module
+
+public import Azurite.AzMvPolynomial.Compare
+public import Mathlib.Order.Compare
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # The `LinearOrder` on `AzMvPolynomial`
@@ -336,7 +343,7 @@ private theorem eq_of_compare_eq {p q : AzMvPolynomial n R ord}
     subst hpt; rfl
   · rw [compare_of_degreeKey_gt hd] at h; exact absurd h (by decide)
 
-private theorem compare_trans' {p q r : AzMvPolynomial n R ord}
+theorem compare_trans' {p q r : AzMvPolynomial n R ord}
     (h1 : compare p q ≠ .gt) (h2 : compare q r ≠ .gt) : compare p r ≠ .gt := by
   rcases lt_trichotomy (degreeKey p) (degreeKey q) with hpq | hpq | hpq <;>
     rcases lt_trichotomy (degreeKey q) (degreeKey r) with hqr | hqr | hqr

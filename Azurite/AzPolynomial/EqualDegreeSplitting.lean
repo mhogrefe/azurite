@@ -38,14 +38,18 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   is `Azurite.GG.equalDegreeSplitting_correct`, proved in
   `Azurite/Texts/GathenGerhard/Chapter14/Algorithm_14_8.lean`.
 -/
-import Azurite.AzPolynomial.GcdEuclid
-import Azurite.AzPolynomial.DistinctDegreeFactorization
-import Azurite.ExhaustiveGenerator.Polynomials
-import Azurite.Random.Gen
-import Azurite.AzNat.Pow
-import Azurite.AzNat.ShiftRight
-import Azurite.AzNat.Equiv.Pow
-import Azurite.AzNat.Equiv.ShiftRight
+module
+
+public import Azurite.AzPolynomial.GcdEuclidCsimp
+public import Azurite.AzPolynomial.DistinctDegreeFactorization
+public import Azurite.ExhaustiveGenerator.Polynomials
+public import Azurite.Random.Gen
+public import Azurite.AzNat.Pow
+public import Azurite.AzNat.ShiftRight
+public import Azurite.AzNat.Equiv.Pow
+public import Azurite.AzNat.Equiv.ShiftRight
+
+@[expose] public section
 
 namespace Azurite.AzPolynomial
 

@@ -10,8 +10,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Equivalence between `AzMvPolynomial.eval` and `MvPolynomial.eval`.
 -/
-import Azurite.AzMvPolynomial.Eval
-import Azurite.AzMvPolynomial.Equiv.Basic
+module
+
+public import Azurite.AzMvPolynomial.Eval
+public import Azurite.AzMvPolynomial.Equiv.Basic
+
+@[expose] public section
 
 namespace Azurite
 

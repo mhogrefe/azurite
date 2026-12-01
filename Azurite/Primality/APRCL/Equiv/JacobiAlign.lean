@@ -19,9 +19,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
     into a single exponent `l` per prime factor `r` of `n`
     (`clause_odd`, `clause_two`), via the alignment lemma `chi_eq_chi_pow`.
 -/
-import Azurite.Primality.APRCL.Equiv.JacobiChain
-import Azurite.Texts.CohenLenstra.Alignment
-import Mathlib.RingTheory.RootsOfUnity.Complex
+module
+
+public import Azurite.Primality.APRCL.Equiv.JacobiChain
+public import Azurite.Texts.CohenLenstra.Alignment
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+
+@[expose] public section
 
 namespace Azurite
 
@@ -138,7 +142,7 @@ theorem clause_odd {N p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (hn1 : 1 < N) (hpn
       exact ⟨f₀, fun _ => hf₀⟩
     · exact ⟨0, fun h => absurd h hq⟩
   choose f₀ hchain using hchain'
-  set D : ℕ := E + padicValNat p (N ^ (p - 1) - 1)
+  set D : ℕ := E + multiplicity p (N ^ (p - 1) - 1)
     + (Qs.map fun q => (N ^ ((p - 1) * p ^ kq q) - 1).factorization p + kq q).sum with hD
   have hED : E ≤ D := by omega
   have hqS : ∀ q ∈ Qs, (N ^ ((p - 1) * p ^ kq q) - 1).factorization p + kq q
@@ -196,7 +200,7 @@ theorem clause_two {N : ℕ} (hn1 : 1 < N) (hodd : N % 2 = 1)
       exact ⟨f₀, fun _ => hf₀⟩
     · exact ⟨0, fun h => absurd h hq⟩
   choose f₀ hchain using hchain'
-  set D : ℕ := E + (v + 1) + padicValNat 2 (N + 1) + padicValNat 2 (N - 1)
+  set D : ℕ := E + (v + 1) + multiplicity 2 (N + 1) + multiplicity 2 (N - 1)
     + (Qs.map fun q => (N ^ ((2 - 1) * 2 ^ kq q) - 1).factorization 2 + kq q).sum with hD
   have hED : E ≤ D := by omega
   have hvD : v + 1 ≤ D := by omega

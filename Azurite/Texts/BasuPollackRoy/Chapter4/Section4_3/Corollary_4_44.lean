@@ -7,7 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Theorem_4_43
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Theorem_4_43
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+@[expose] public section
 
 /-!
 # BPR Corollary 4.44: signed sum of squares over a real closed field
@@ -32,7 +37,7 @@ variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealCl
   {n : ℕ}
 
 /-- The linear form `f ↦ v ⬝ᵥ f` with coefficient vector `v`, as a *linear* map in `v`. -/
-private def dotLM : (Fin n → R) →ₗ[R] ((Fin n → R) →ₗ[R] R) where
+def dotLM : (Fin n → R) →ₗ[R] ((Fin n → R) →ₗ[R] R) where
   toFun := fun v =>
     { toFun := fun f => v ⬝ᵥ f
       map_add' := dotProduct_add v

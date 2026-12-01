@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.AtanRat
-import Azurite.AzFloat.AtanRatWithPeriod
-import Azurite.AzFloat.AtanWithPeriod
-import Azurite.AzFloat.PiConstants
+module
+
+public import Azurite.AzFloat.AtanRat
+public import Azurite.AzFloat.AtanRatWithPeriod
+public import Azurite.AzFloat.AtanWithPeriod
+public import Azurite.AzFloat.PiConstants
+
+@[expose] public section
 
 /-!
 ## The arccotangent of a rational, plain and with a period

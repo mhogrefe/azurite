@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BrentZimmermann.Chapter4.ComplexAGM
-import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+
+public import Azurite.Texts.BrentZimmermann.Chapter4.ComplexAGM
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+@[expose] public section
 
 /-!
 # Brent–Zimmermann §4.9: Binary splitting (introduction)
@@ -255,7 +259,7 @@ theorem binary_splitting_cost_le {n : ℕ} (hn : 2 ≤ n) (L : ℕ) :
 
 /-- `⌈lg n⌉ ≤ lg n + 1`. -/
 theorem clog_le_logb_add_one {n : ℕ} (hn : 2 ≤ n) : (Nat.clog 2 n : ℝ) ≤ Real.logb 2 n + 1 := by
-  have h := Nat.pow_pred_clog_lt_self (b := 2) one_lt_two (by omega : 1 < n)
+  have h := Nat.pow_pred_clog_lt_self 2 (by omega : 1 < n)
   have hpos : 0 < Nat.clog 2 n := Nat.clog_pos one_lt_two (by omega)
   have h' : ((Nat.clog 2 n).pred : ℝ) < Real.logb 2 n := by
     rw [Real.lt_logb_iff_rpow_lt one_lt_two (by positivity), Real.rpow_natCast]

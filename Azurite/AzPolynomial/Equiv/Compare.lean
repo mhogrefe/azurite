@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Compare
-import Azurite.AzPolynomial.Equiv.Basic
-import Mathlib.Order.Compare
+module
+
+public import Azurite.AzPolynomial.Compare
+public import Azurite.AzPolynomial.Equiv.Basic
+public import Mathlib.Order.Compare
+
+@[expose] public section
 
 /-!
 # The `LinearOrder` on `AzPolynomial`
@@ -136,7 +140,7 @@ private theorem eq_of_compare_eq {p q : AzPolynomial R} (h : compare p q = .eq) 
   · rw [ite_eq_right (by omega), ite_eq_left hs] at h
     exact absurd h (by simp)
 
-private theorem compare_trans' {p q r : AzPolynomial R}
+theorem compare_trans' {p q r : AzPolynomial R}
     (h1 : compare p q ≠ .gt) (h2 : compare q r ≠ .gt) : compare p r ≠ .gt := by
   rcases lt_trichotomy p.coeffs.size q.coeffs.size with hpq | hpq | hpq <;>
     rcases lt_trichotomy q.coeffs.size r.coeffs.size with hqr | hqr | hqr

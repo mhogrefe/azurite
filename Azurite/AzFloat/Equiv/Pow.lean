@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Pow
-import Azurite.AzFloat.Equiv.PowInt
+module
+
+public import Azurite.AzFloat.Pow
+public import Azurite.AzFloat.Equiv.PowInt
+
+@[expose] public section
 
 /-!
 # Equivalence: `x^y`
@@ -56,7 +60,7 @@ theorem pow_one_left (b : Option EReal) : pow (some 1) b = some 1 := by
 theorem pow_none_right {a : Option EReal} (ha : a ≠ some 1) : pow a none = none := by
   unfold pow
   rw [ite_eq_right (by simp), ite_eq_right ha]
-  try (cases a <;> rfl)
+  (cases a <;> rfl)
 
 theorem pow_none_left {b : Option EReal} (hb : b ≠ some 0) : pow none b = none := by
   unfold pow

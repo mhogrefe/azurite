@@ -11,8 +11,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Equivalence proof: `AzMatrix.rowEchelon` produces an upper-triangular
   matrix in the sense of Mathlib's `Matrix.BlockTriangular id`.
 -/
-import Azurite.AzMatrix.RowEchelon
-import Mathlib.LinearAlgebra.Matrix.Block
+module
+
+public import Azurite.AzMatrix.RowEchelon
+public import Mathlib.LinearAlgebra.Matrix.Block
+
+@[expose] public section
 
 namespace Azurite
 

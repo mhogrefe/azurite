@@ -14,8 +14,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Polynomial.Coeff
-import Mathlib.Data.Rat.Cast.Defs
+module
+
+public import Mathlib.Algebra.Polynomial.Coeff
+public import Mathlib.Data.Rat.Cast.Defs
+
+@[expose] public section
 
 namespace OAI
 

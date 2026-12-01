@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
+@[expose] public section
 
 /-!
 # DLMF §1.18(viii), Example 2: radial Schrödinger operators in three dimensions
@@ -227,7 +231,7 @@ theorem tendsto_radialBoundaryForm_of_hasDerivAt {u : ℝ → ℝ} {d : ℝ} (hu
     (hu0 : u 0 = 0) (hd : Tendsto (deriv u) (𝓝[>] 0) (𝓝 d)) :
     Tendsto (fun r => u r * deriv u r - u r ^ 2 / (2 * r)) (𝓝[>] 0) (𝓝 0) := by
   have hs := (hasDerivAt_iff_tendsto_slope.mp hu).mono_left
-    (nhdsWithin_mono _ fun x (hx : 0 < x) => hx.ne')
+    (nhdsWithin_mono _ fun x (hx : x ∈ Ioi (0 : ℝ)) => (mem_Ioi.mp hx).ne')
   have hc : Tendsto u (𝓝[>] 0) (𝓝 0) := by
     have := hu.continuousAt.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi 0))
     rwa [hu0] at this

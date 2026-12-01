@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.LambertW
-import Azurite.AzFloat.Equiv.RatPowRat
+module
+
+public import Azurite.AzFloat.LambertW
+public import Azurite.AzFloat.Equiv.RatPowRat
+
+@[expose] public section
 
 /-!
 # Equivalence: the real branches of the Lambert `W` function

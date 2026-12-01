@@ -8,9 +8,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14TableFourier
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14TableFourier
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Tactic.Have
+public import Mathlib.Tactic.Set
+public import Mathlib.Analysis.PSeries
+
+@[expose] public section
 
 /-!
 # DLMF Table 1.14.1: Fourier transforms (hyperbolic rows)

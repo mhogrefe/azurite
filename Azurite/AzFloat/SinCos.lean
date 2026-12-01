@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Cos
-import Azurite.AzFloat.Sin
-import Azurite.AzFloat.Equiv.SinCosBracket
+module
+
+public import Azurite.AzFloat.Cos
+public import Azurite.AzFloat.Sin
+public import Azurite.AzFloat.Equiv.SinCosBracket
+
+@[expose] public section
 
 /-!
 ## The sine and the cosine together

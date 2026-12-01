@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_b_c
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Orthogonality
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.EuclideanBall
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_b_c
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Orthogonality
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.EuclideanBall
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+@[expose] public section
 
 /-!
 # BPR Theorem 4.43: Spectral theorem over a real closed field

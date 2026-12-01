@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Algorithm.PrimeSieve
-import Azurite.AzNat.Gcd
-import Azurite.AzNat.InvMod
-import Azurite.AzNat.Montgomery
-import Azurite.AzNat.Parity
+module
+
+public import Azurite.Algorithm.PrimeSieve
+public import Azurite.AzNat.Gcd
+public import Azurite.AzNat.InvMod
+public import Azurite.AzNat.Montgomery
+public import Azurite.AzNat.Parity
+
+@[expose] public section
 
 /-!
 # The `p − 1` and `p + 1` methods

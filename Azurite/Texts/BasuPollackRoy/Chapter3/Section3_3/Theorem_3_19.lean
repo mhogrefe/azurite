@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Proposition_3_17
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Notation_3_15
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Proposition_3_1
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Proposition_3_17
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Notation_3_15
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Proposition_3_1
+
+@[expose] public section
 
 /-! # BPR §3.3 — Theorem 3.19: the curve selection lemma
 

@@ -23,15 +23,19 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
     fold, `Rem` has degree below `Q`, and the divisibility relation
     `Q ∣ Rem` (preserved by the algorithm) forces `Rem = 0`.
 -/
-import Azurite.AzPolynomial.ExactDiv
-import Azurite.AzPolynomial.Equiv.QuoRem
-import Azurite.AzPolynomial.Equiv.Basic
-import Azurite.AzPolynomial.Equiv.Mul
-import Azurite.AzPolynomial.Equiv.Sub
-import Azurite.AzPolynomial.Equiv.Add
-import Azurite.AzPolynomial.Equiv.Monomial
-import Azurite.AzPolynomial.Equiv.Algebra
-import Mathlib.Algebra.Polynomial.Div
+module
+
+public import Azurite.AzPolynomial.ExactDiv
+public import Azurite.AzPolynomial.Equiv.QuoRem
+public import Azurite.AzPolynomial.Equiv.Basic
+public import Azurite.AzPolynomial.Equiv.Mul
+public import Azurite.AzPolynomial.Equiv.Sub
+public import Azurite.AzPolynomial.Equiv.Add
+public import Azurite.AzPolynomial.Equiv.Monomial
+public import Azurite.AzPolynomial.Equiv.Algebra
+public import Mathlib.Algebra.Polynomial.Div
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 
@@ -122,10 +126,10 @@ theorem toPoly_exactDivQuoRem_eq (P Q : AzPolynomial R) :
 private theorem coeff_monomial_mul' (Q : AzPolynomial R) (d : ℕ) (c : R) (k : ℕ) :
     coeff ((monomial d c) * Q) (d + k) = c * Q.coeff k := by
   have h := Azurite.AzPolynomial.toPoly_mul (monomial d c) Q
-  have hc := congrArg (fun p => Polynomial.coeff p (d + k)) h
+  have hc := congrArg (fun p => AddMonoidAlgebra.coeff p (d + k)) h
   rw [coeff_toPoly_eq] at hc
   rw [hc, toPoly_monomial, Polynomial.coeff_mul]
-  simp_rw [Polynomial.coeff_monomial]
+  simp_rw [Polynomial.coeff_monomial_apply]
   have hmem : (d, k) ∈ Finset.antidiagonal (d + k) := by simp [Finset.mem_antidiagonal]
   rw [← Finset.add_sum_erase _ _ hmem]
   simp only [ite_true]
@@ -144,10 +148,10 @@ private theorem coeff_monomial_mul_eq_zero (Q : AzPolynomial R) (d : ℕ) (c : R
     (hk : k > d + (Q.coeffs.size - 1)) :
     coeff ((monomial d c) * Q) k = 0 := by
   have h := Azurite.AzPolynomial.toPoly_mul (monomial d c) Q
-  have hc := congrArg (fun p => Polynomial.coeff p k) h
+  have hc := congrArg (fun p => AddMonoidAlgebra.coeff p k) h
   rw [coeff_toPoly_eq] at hc
   rw [hc, toPoly_monomial, Polynomial.coeff_mul]
-  simp_rw [Polynomial.coeff_monomial]
+  simp_rw [Polynomial.coeff_monomial_apply]
   apply Finset.sum_eq_zero
   intro ⟨a, b⟩ hab
   simp only [Finset.mem_antidiagonal] at hab

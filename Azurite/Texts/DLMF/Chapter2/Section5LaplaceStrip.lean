@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section5LaplaceShift
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section5LaplaceShift
+
+@[expose] public section
 
 /-!
 # DLMF §2.5(iii): shifting the line of integration of `x^{−z} Γ(1 − z) G(z)`

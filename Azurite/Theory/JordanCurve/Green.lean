@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.JordanCurve.WindingNumber
-import Azurite.Theory.JordanCurve.CauchyPompeiu
-import Azurite.Theory.JordanCurve.Interior
-import Mathlib.Analysis.SpecialFunctions.Pow.Integral
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+module
+
+public import Azurite.Theory.JordanCurve.WindingNumber
+public import Azurite.Theory.JordanCurve.CauchyPompeiu
+public import Azurite.Theory.JordanCurve.Interior
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+
+@[expose] public section
 
 /-!
 # Green's theorem for the winding number

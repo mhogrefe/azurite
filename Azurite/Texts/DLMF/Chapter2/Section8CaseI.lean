@@ -8,8 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section8Volterra
-import Azurite.Texts.DLMF.Chapter2.Section7LG
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section8Volterra
+public import Azurite.Texts.DLMF.Chapter2.Section7LG
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
 
 /-!
 # DLMF §2.8(ii): Case I: No Transition Points, 2.8.10–2.8.13
@@ -70,7 +75,7 @@ theorem exists_forced_caseI (hI : IsOpen I) (hIc : I.OrdConnected) (hne : I.None
       simp only [hq₀, abs_div, abs_neg, abs_of_pos hu]
     rw [this]
     exact div_le_div_of_nonneg_right (setIntegral_mono_set hFi.abs
-      (ae_of_all _ fun _ => abs_nonneg _) inter_subset_left.eventuallyLE) hu.le
+      (ae_of_all _ fun _ => abs_nonneg _) inter_subset_left.eventuallySubset) hu.le
   set η₀ : ℝ → ℝ := fun x => -(1 / 2) * ∫ v in I ∩ Iic x,
     (1 - Real.exp (2 * ξu v - 2 * ξu x)) * q₀ v * 1 with hη₀
   set B₀ : ℝ → ℝ := fun x => ∫ v in I ∩ Iic x, Real.exp (2 * ξu v) * q₀ v * 1 with hB₀
@@ -147,7 +152,7 @@ theorem exists_forced_caseI (hI : IsOpen I) (hIc : I.OrdConnected) (hne : I.None
       simp only [abs_div, abs_neg, abs_of_pos hu]
     rw [this]
     exact div_le_div_of_nonneg_right (setIntegral_mono_set hψi.abs
-      (ae_of_all _ fun _ => abs_nonneg _) inter_subset_left.eventuallyLE) hu.le
+      (ae_of_all _ fun _ => abs_nonneg _) inter_subset_left.eventuallySubset) hu.le
   have h𝔉 : 0 ≤ 𝔉 := setIntegral_nonneg_of_ae (ae_of_all _ fun _ => abs_nonneg _)
   refine ⟨y, fun x => η₀' x - u * P x, fun x hx => ⟨hy x hx _ (hη₀d x hx), ?_⟩, fun x hx => ?_⟩
   · refine ((hη₀'d x hx).sub ((hP x hx).const_mul u)).congr_deriv ?_

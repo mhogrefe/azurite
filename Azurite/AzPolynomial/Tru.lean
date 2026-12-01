@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Truncate
-import Azurite.AzMvPolynomial.Equiv.Algebra
-import Azurite.AzPolynomial.MvCoeffParse
+module
+
+public import Azurite.AzPolynomial.Truncate
+public import Azurite.AzMvPolynomial.Equiv.Algebra
+public import Azurite.AzPolynomial.MvCoeffParse
+
+@[expose] public section
 
 /-!
 # Set of truncations `tru(p)` for `AzPolynomial`

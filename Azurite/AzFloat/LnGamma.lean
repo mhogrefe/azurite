@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.LnGammaBracket
-import Azurite.AzFloat.Ziv
-import Azurite.AzFloat.Compare
-import Azurite.AzFloat.GammaBracket
-import Azurite.AzFloat.LnEncl
-import Azurite.AzFloat.RoundToInteger
-import Azurite.AzFloat.Equiv.LnGammaCertificate
+module
+
+public import Azurite.AzFloat.LnGammaBracket
+public import Azurite.AzFloat.Ziv
+public import Azurite.AzFloat.Compare
+public import Azurite.AzFloat.GammaBracket
+public import Azurite.AzFloat.LnEncl
+public import Azurite.AzFloat.RoundToInteger
+public import Azurite.AzFloat.Equiv.LnGammaCertificate
+
+@[expose] public section
 
 /-!
 ## The logarithm of the gamma function, `ln Γ(x)` for `x > 0`

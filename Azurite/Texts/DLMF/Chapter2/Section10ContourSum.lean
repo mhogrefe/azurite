@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter2.Section10Contour
-import Azurite.Texts.DLMF.Chapter2.Section10Entire
-import Azurite.Texts.DLMF.Chapter2.Section5LaplaceShift
-import Azurite.Texts.DLMF.Chapter2.Section5LaplaceExample
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section10Contour
+public import Azurite.Texts.DLMF.Chapter2.Section10Entire
+public import Azurite.Texts.DLMF.Chapter2.Section5LaplaceShift
+public import Azurite.Texts.DLMF.Chapter2.Section5LaplaceExample
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+
+@[expose] public section
 
 /-!
 # DLMF §2.10(iii): 2.10.20

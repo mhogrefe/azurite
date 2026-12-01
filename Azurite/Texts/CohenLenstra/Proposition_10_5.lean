@@ -37,10 +37,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   are distinct mod `m` — and the linear system kills the
   coefficients via the adjugate (`Matrix.adjugate_mul`).
 -/
-import Azurite.Texts.CohenLenstra.Method_10_2
-import Mathlib.RingTheory.RootsOfUnity.Lemmas
-import Mathlib.LinearAlgebra.Vandermonde
-import Mathlib.LinearAlgebra.Matrix.Adjugate
+module
+
+public import Azurite.Texts.CohenLenstra.Method_10_2
+public import Mathlib.RingTheory.RootsOfUnity.Lemmas
+public import Mathlib.LinearAlgebra.Vandermonde
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+
+@[expose] public section
 
 namespace Azurite
 

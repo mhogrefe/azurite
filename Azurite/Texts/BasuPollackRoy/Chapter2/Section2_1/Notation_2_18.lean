@@ -7,10 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.IsRealClosedOrder
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.Algebra.Polynomial.SpecificDegree
-import Mathlib.FieldTheory.IsRealClosed.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.IsRealClosedOrder
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.Algebra.Polynomial.SpecificDegree
+public import Mathlib.FieldTheory.IsRealClosed.Basic
+public import Mathlib.Tactic.Set
+
+@[expose] public section
 
 /-! # BPR Section 2.1 — Notation 2.18: `R[i]`, conjugate, and modulus
 

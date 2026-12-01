@@ -8,10 +8,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section18WeylLC
-import Azurite.Texts.DLMF.Chapter2.Section3Fourier
-import Mathlib.MeasureTheory.Integral.ExpDecay
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section18WeylLC
+public import Azurite.Texts.DLMF.Chapter2.Section3Fourier
+public import Mathlib.MeasureTheory.Integral.ExpDecay
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+
+@[expose] public section
 
 /-!
 # DLMF §2.3(i): integration by parts for Laplace transforms (2.3.1–2.3.3)
@@ -273,7 +277,7 @@ theorem norm_intervalIntegral_le_exp {f : ℝ → ℂ} {a b c K : ℝ} (hab : a 
     _ ≤ ∫ t in Ioi a, K * Real.exp (-c * t) :=
         setIntegral_mono_set ((integrableOn_exp_mul_Ioi (by linarith) a).const_mul K)
           (ae_of_all _ fun t => by simp only [Pi.zero_apply]; positivity)
-          Ioc_subset_Ioi_self.eventuallyLE
+          Ioc_subset_Ioi_self.eventuallySubset
     _ = _ := by
         rw [integral_const_mul, integral_exp_mul_Ioi (by linarith) a, neg_div_neg_eq,
           mul_div_assoc]

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Proposition_2_99
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.RiPuiseux
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Theorem_2_91
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Proposition_2_99
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.RiPuiseux
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Theorem_2_91
+
+@[expose] public section
 
 /-! # BPR §2.6 Proposition 2.99 (part 3) — the complex case `C⟨ε⟩_b`
 

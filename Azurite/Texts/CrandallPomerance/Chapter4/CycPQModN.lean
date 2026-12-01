@@ -35,7 +35,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   what turns them into the ring divisibilities of the correctness
   machinery.
 -/
-import Azurite.Texts.CrandallPomerance.Chapter4.Definition_4_4_4
+module
+
+public import Azurite.Texts.CrandallPomerance.Chapter4.Definition_4_4_4
+public import Mathlib.Tactic.Have
+
+@[expose] public section
 
 namespace Azurite
 
@@ -111,7 +116,7 @@ end Basis
 
 /-- An integer cyclotomic vanishes at any root of its mod-`S` image
 (no primitivity needed). -/
-private theorem eval₂_cyclotomic_int_of_eval {S : Type _} [CommRing S]
+theorem eval₂_cyclotomic_int_of_eval {S : Type _} [CommRing S]
     {k : ℕ} {ζ : S} (hζ : eval ζ (cyclotomic k S) = 0) :
     (cyclotomic k ℤ).eval₂ (Int.castRingHom S) ζ = 0 := by
   rw [eval₂_eq_eval_map, map_cyclotomic]
@@ -119,7 +124,7 @@ private theorem eval₂_cyclotomic_int_of_eval {S : Type _} [CommRing S]
 
 /-- The tower root is a root of the corresponding cyclotomic over the
 tower. -/
-private theorem eval_root_cyclotomic {S : Type _} [CommRing S] (k : ℕ) :
+theorem eval_root_cyclotomic {S : Type _} [CommRing S] (k : ℕ) :
     eval (AdjoinRoot.root (cyclotomic k S))
       (cyclotomic k (AdjoinRoot (cyclotomic k S))) = 0 := by
   have h := AdjoinRoot.isRoot_root (cyclotomic k S)

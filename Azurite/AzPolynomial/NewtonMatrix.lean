@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMatrix.Basic
-import Azurite.AzMatrix.Parse
-import Azurite.AzPolynomial.NewtonSum
+module
+
+public import Azurite.AzMatrix.Basic
+public import Azurite.AzMatrix.Parse
+public import Azurite.AzPolynomial.NewtonSum
+
+@[expose] public section
 
 /-!
 # Newton matrix (computable, over a `CommRing`)

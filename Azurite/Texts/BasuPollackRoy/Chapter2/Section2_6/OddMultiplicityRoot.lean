@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.FieldTheory.IsRealClosed.Basic
-import Mathlib.Algebra.Polynomial.Div
-import Mathlib.Algebra.Polynomial.RingDivision
-import Mathlib.Algebra.Polynomial.Degree.TrailingDegree
+module
+
+public import Mathlib.FieldTheory.IsRealClosed.Basic
+public import Mathlib.Algebra.Polynomial.Div
+public import Mathlib.Algebra.Polynomial.RingDivision
+public import Mathlib.Algebra.Polynomial.Degree.TrailingDegree
+
+@[expose] public section
 
 /-! # Over a real closed field, an odd-degree polynomial has a root of odd multiplicity
 
@@ -103,7 +107,7 @@ theorem exists_ne_zero_odd_rootMultiplicity_of_span {g : R[X]} (hg : g ≠ 0)
     have hc : g.coeff t = h.coeff 0 := by
       have hcm := coeff_X_pow_mul h t 0
       rw [zero_add, ← hgh] at hcm; exact hcm
-    rw [← hc]; exact trailingCoeff_nonzero_iff_nonzero.mpr hg
+    rw [← hc]; exact trailingCoeff_ne_zero.mpr hg
   have hdeg : h.natDegree = g.natDegree - t := by
     have hnd := natDegree_mul hXt_ne hhne
     rw [← hgh, natDegree_X_pow] at hnd; omega

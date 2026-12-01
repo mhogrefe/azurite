@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section13Bounds
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section13Bounds
+
+@[expose] public section
 
 /-!
 # DLMF 5.13.4: Ramanujan's beta integral

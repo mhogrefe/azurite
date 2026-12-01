@@ -7,9 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Polygamma
-import Azurite.AzFloat.Equiv.PolygammaRatCertificate
-import Azurite.AzFloat.DigammaRat
+module
+
+public import Azurite.AzFloat.Polygamma
+public import Azurite.AzFloat.Equiv.PolygammaRatCertificate
+public import Azurite.AzFloat.DigammaRat
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 ## The polygamma functions of a rational

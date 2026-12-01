@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.GammaRatBracket
-import Azurite.AzFloat.Equiv.LogBaseExact
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzFloat.Equiv.RoundToInteger
-import Azurite.Theory.Chudnovsky.GammaValues
-import Azurite.AzFloat.Equiv.PowBracket
-import Mathlib.Data.Nat.Multiplicity
+module
+
+public import Azurite.AzFloat.Equiv.GammaRatBracket
+public import Azurite.AzFloat.Equiv.LogBaseExact
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzFloat.Equiv.RoundToInteger
+public import Azurite.Theory.Chudnovsky.GammaValues
+public import Azurite.AzFloat.Equiv.PowBracket
+public import Mathlib.Data.Nat.Multiplicity
+
+@[expose] public section
 
 /-!
 # The Ziv certificates of `Γ` at the rationals with denominator `2, 3, 4, 6`
@@ -73,7 +77,7 @@ theorem gammaSpecial_spec {x : AzFloat} {xv : ℝ} (hx : x.toVal = some (xv : ER
     have hq : (((n : ℚ) / 4 : ℚ) : ℝ) = xv := by rw [hxv]; push_cast; rfl
     have hint : xv = ((((n : ℚ) / 4).num : ℤ) : ℝ) := by
       rw [← hq]
-      have := Rat.coe_int_num_of_den_eq_one h1
+      have := Rat.intCast_num_of_den_eq_one h1
       exact_mod_cast this.symm
     have : isInteger x = true := (isInteger_iff_of_toVal hx).mpr ⟨_, hint⟩
     rw [hni] at this

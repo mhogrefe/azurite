@@ -7,12 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Primality.ECPP.CurveMont
-import Azurite.AzNat.Prime.IsPrimeAprcl
-import Azurite.AzNat.Gcd
-import Azurite.AzNat.SqrtRem
-import Azurite.AzNat.Size
-import Azurite.AzNat.Sub
+module
+
+public import Azurite.Primality.ECPP.CurveMont
+public import Azurite.AzNat.Prime.IsPrimeAprcl
+public import Azurite.AzNat.Gcd
+public import Azurite.AzNat.SqrtRem
+public import Azurite.AzNat.Size
+public import Azurite.AzNat.Sub
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Elliptic curve primality proving: the certificate and its checker

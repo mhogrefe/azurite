@@ -7,11 +7,26 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section8
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.Tactic.ComputeDegree
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section8
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.Tactic.ComputeDegree
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+import all Init.Data.Repr
+import all Init.Data.Int.Repr
+import all Init.Data.String.Basic
+import all Init.Data.String.Defs
+import all Init.Data.String.Slice
+import all Init.Data.String.TakeDrop
+import all Init.Data.String.Pattern.Basic
+import all Init.Data.String.Pattern.String
+
+@[expose] public section
 
 /-!
 # DLMF §3.8(iv): Bairstow's method
@@ -228,8 +243,8 @@ theorem bairF_eq_zero_iff {K : Type*} [Field K] (p : K[X]) (s t : K) :
       hρ ▸ dvd_sub hdvd (dvd_mul_right _ _)
     have h0 := eq_zero_of_dvd_of_natDegree_lt h1 (by
       rw [hD]; exact (natDegree_linear_le).trans_lt (by norm_num))
-    have c1 := congrArg (coeff · 1) h0
-    have c0 := congrArg (coeff · 0) h0
+    have c1 := congrArg (AddMonoidAlgebra.coeff · 1) h0
+    have c0 := congrArg (AddMonoidAlgebra.coeff · 0) h0
     simp at c1 c0
     exact ⟨c1, c0⟩
   · rintro ⟨h1, h0⟩

@@ -7,9 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_31
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_32
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Proposition_4_37
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_31
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_32
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Proposition_4_37
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # BPR Lemma 4.36: `PmV` under a Euclidean step (in progress)

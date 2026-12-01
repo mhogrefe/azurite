@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.GlaisherKinkelin
-import Azurite.AzFloat.BetaBracket
-import Azurite.AzFloat.RoundToInteger
+module
+
+public import Azurite.AzFloat.GlaisherKinkelin
+public import Azurite.AzFloat.BetaBracket
+public import Azurite.AzFloat.RoundToInteger
+
+@[expose] public section
 
 /-!
 ## The bracket of the Barnes `G`-function

@@ -7,7 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Rounding.Int
+module
+
+public import Azurite.Rounding.Int
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-!
 # Rounding targets for scientific-notation output
@@ -57,7 +62,7 @@ lemma toScaled_eq_of_val [NeZero b] {a : ↥(scaleSet b s)} {m : ℤ}
   have heq : (((toScaled a : ℝ) / (b : ℝ) ^ s : ℝ) : EReal)
       = (((m : ℝ) / (b : ℝ) ^ s : ℝ) : EReal) := (toScaled_spec a).trans h.symm
   have heq' : (toScaled a : ℝ) / (b : ℝ) ^ s = (m : ℝ) / (b : ℝ) ^ s := EReal.coe_eq_coe_iff.mp heq
-  have := (div_left_inj' hb.ne').mp heq'
+  have := (div_left_inj₀ hb.ne').mp heq'
   exact_mod_cast this
 
 @[simp] lemma toScaled_ofScaled [NeZero b] (m : ℤ) : toScaled (ofScaled b s m) = m :=

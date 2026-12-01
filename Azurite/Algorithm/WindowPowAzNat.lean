@@ -15,9 +15,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   instead of `s` squarings and `s/2` multiplications.  Correctness
   (`windowPowAzNat_eq_pow`) is in `Azurite/Algorithm/Equiv/WindowPowAzNat.lean`.
 -/
-import Azurite.Algorithm.SlidingWindowPow
-import Azurite.AzNat.GetBits
-import Azurite.AzNat.Size
+module
+
+public import Azurite.Algorithm.SlidingWindowPow
+public import Azurite.AzNat.GetBits
+public import Azurite.AzNat.Size
+
+@[expose] public section
 
 namespace Azurite
 

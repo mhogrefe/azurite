@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Equiv.Content
-import Azurite.AzPolynomial.Equiv.Derivative
-import Azurite.AzPolynomial.Equiv.Gcd
-import Azurite.AzPolynomial.Equiv.GcdInt
+module
+
+public import Azurite.AzPolynomial.Equiv.Content
+public import Azurite.AzPolynomial.Equiv.Derivative
+public import Azurite.AzPolynomial.Equiv.Gcd
+public import Azurite.AzPolynomial.Equiv.GcdInt
+
+@[expose] public section
 
 /-!
 # Correctness of the gcd-based predicates
@@ -489,7 +493,7 @@ private theorem signNorm_eq_zero_iff (p : AzPolynomial AzInt) :
 
 /-- The composite ring isomorphism `AzPolynomial AzInt ≃+* ℤ[X]`, sending
 `a` to `(toPoly a).map toIntRingHom`. -/
-private noncomputable def intPolyEquiv : AzPolynomial AzInt ≃+* Polynomial ℤ :=
+noncomputable def intPolyEquiv : AzPolynomial AzInt ≃+* Polynomial ℤ :=
   (Azurite.AzPolynomial.ringEquivPolynomial).trans
     (Polynomial.mapEquiv Azurite.AzInt.ringEquivInt)
 

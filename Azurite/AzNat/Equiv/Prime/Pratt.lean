@@ -19,14 +19,18 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   carrying a genuine primality proof, ready to instantiate
   `Fact (Nat.Prime q.toNat)` for the modular-factorization pipelines.
 -/
-import Azurite.AzNat.Prime.Pratt
-import Azurite.AzNat.Equiv.Prime.IsPrime
-import Azurite.AzNat.Equiv.Pow
-import Azurite.AzNat.Equiv.Sub
-import Azurite.AzNat.Equiv.Div.DivMod
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Azurite.AzZMod.Instances
-import Mathlib.NumberTheory.LucasPrimality
+module
+
+public import Azurite.AzNat.Prime.Pratt
+public import Azurite.AzNat.Equiv.Prime.IsPrime
+public import Azurite.AzNat.Equiv.Pow
+public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.Div.DivMod
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Azurite.AzZMod.Instances
+public import Mathlib.NumberTheory.LucasPrimality
+
+@[expose] public section
 
 namespace Azurite
 

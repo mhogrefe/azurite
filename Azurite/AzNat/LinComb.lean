@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Gcd.HalfBinary
-import Azurite.AzNat.MulNat
-import Azurite.AzNat.Add
+module
+
+public import Azurite.AzNat.Gcd.HalfBinary
+public import Azurite.AzNat.MulNat
+public import Azurite.AzNat.Add
+
+@[expose] public section
 
 /-!
 ## A linear combination with two machine-sized coefficients

@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.EmbeddingExtension
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.RealClosedField
-import Mathlib.FieldTheory.Extension
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.EmbeddingExtension
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.RealClosedField
+public import Mathlib.FieldTheory.Extension
+
+@[expose] public section
 
 /-! # Artin–Schreier embedding extension (Stage 3 plumbing)
 

@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Subdiscriminant
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.NewtonMatrix
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Proposition_4_10
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Lemma_4_11
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Remark_4_6
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Subdiscriminant
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.NewtonMatrix
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Proposition_4_10
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Lemma_4_11
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Remark_4_6
+
+@[expose] public section
 
 /-!
 # BPR Proposition 4.9: subdiscriminant as determinant of Newton matrix
@@ -38,7 +42,7 @@ open Matrix Polynomial
 variable {K : Type*} [Field K] {C : Type*} [Field C] [Algebra K C] [IsAlgClosed C]
 
 /-- Enumeration `Fin l.length → C` of `P.aroots C` (via `toList.get`). -/
-private noncomputable def arootsEnum (P : K[X]) :
+noncomputable def arootsEnum (P : K[X]) :
     Fin (P.aroots C).toList.length → C :=
   (P.aroots C).toList.get
 
@@ -55,7 +59,7 @@ private lemma sum_aroots_eq_fin_sum (P : K[X]) (f : C → C) :
 
 /-- The `k × p` rectangular Vandermonde matrix `V_k` with entry
     `(arootsEnum P j) ^ i.val` (BPR's V_k matrix). -/
-private noncomputable def vandermondeRect (P : K[X]) (k : ℕ) :
+noncomputable def vandermondeRect (P : K[X]) (k : ℕ) :
     Matrix (Fin k) (Fin (P.aroots C).toList.length) C :=
   Matrix.of fun i j => arootsEnum P j ^ i.val
 
@@ -68,7 +72,7 @@ private lemma vandermondeRect_mul_transpose_eq_newtMat (P : K[X]) (k : ℕ) :
       newtMat P k := by
   ext i j
   unfold vandermondeRect newtMat newtonSum
-  simp [Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply]
+  simp [Matrix.mul_apply, Matrix.of_apply]
   rw [sum_aroots_eq_fin_sum]
   apply Finset.sum_congr rfl
   intro l _

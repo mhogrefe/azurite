@@ -7,17 +7,21 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.SimpleZero
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.NonsingularZero
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Definitions
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Proposition_4_92
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Proposition_4_93
-import Mathlib.RingTheory.Nullstellensatz
-import Mathlib.Data.List.TFAE
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.RingTheory.Localization.Basic
-import Mathlib.RingTheory.Finiteness.Ideal
-import Mathlib.RingTheory.Nilpotent.Lemmas
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.SimpleZero
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.NonsingularZero
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Definitions
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Proposition_4_92
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Proposition_4_93
+public import Mathlib.RingTheory.Nullstellensatz
+public import Mathlib.Data.List.TFAE
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.RingTheory.Localization.Basic
+public import Mathlib.RingTheory.Finiteness.Ideal
+public import Mathlib.RingTheory.Nilpotent.Lemmas
+
+@[expose] public section
 
 /-!
 # BPR §4.5, Proposition 4.95: characterizations of a non-singular / simple zero
@@ -44,7 +48,7 @@ section NonsingularImpCotangent
 variable {R : Type*} [Field R]
 
 /-- The generator `X i - C (x i)` of the maximal ideal `M_x`. -/
-private noncomputable def gen (x : Fin k → R) (i : Fin k) : MvPolynomial (Fin k) R :=
+noncomputable def gen (x : Fin k → R) (i : Fin k) : MvPolynomial (Fin k) R :=
   (X i : MvPolynomial (Fin k) R) - C (x i)
 
 private theorem gen_mem_vanishing (x : Fin k → R) (i : Fin k) :

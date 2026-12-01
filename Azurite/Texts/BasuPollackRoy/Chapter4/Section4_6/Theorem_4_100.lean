@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_6.HermiteForm
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_6.Remark_4_99
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_6.Theorem_4_98
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Definition_4_89
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Lemma_4_90
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Proposition_4_92
-import Mathlib.LinearAlgebra.Vandermonde
-import Mathlib.Algebra.CharP.Algebra
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_6.HermiteForm
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_6.Remark_4_99
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_6.Theorem_4_98
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Definition_4_89
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Lemma_4_90
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Proposition_4_92
+public import Mathlib.LinearAlgebra.Vandermonde
+public import Mathlib.Algebra.CharP.Algebra
+
+@[expose] public section
 
 /-!
 # BPR §4.6, Theorem 4.100: `√(Ideal(𝒫, K)) = Rad(Her(𝒫))`

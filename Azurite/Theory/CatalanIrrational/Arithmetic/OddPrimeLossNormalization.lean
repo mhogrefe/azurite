@@ -14,12 +14,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Analysis.Real.Sqrt
-import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeLoss
-import Azurite.Theory.CatalanIrrational.Estimates.TwoAdicQuadratic
-import Azurite.Theory.CatalanIrrational.PrimeLimits.ContinuousWeightedPNT
-import Azurite.Theory.CatalanIrrational.PrimeLimits.ImportedPNTCoreBridge
+module
+
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Analysis.Real.Sqrt
+public import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeLoss
+public import Azurite.Theory.CatalanIrrational.Estimates.TwoAdicQuadratic
+public import Azurite.Theory.CatalanIrrational.PrimeLimits.ContinuousWeightedPNT
+public import Azurite.Theory.CatalanIrrational.PrimeLimits.ImportedPNTCoreBridge
+
+@[expose] public section
 
 namespace OAI
 

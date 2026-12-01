@@ -20,10 +20,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   This is the field-version variant. The Bareiss-style (fraction-free)
   counterpart is `AzMatrix.bareissRank`.
 -/
-import Azurite.AzMatrix.RowEchelon
-import Mathlib.Data.Rat.Defs
-import Azurite.AzRat.Instances
-import Azurite.AzRat.ParsableElement
+module
+
+public import Azurite.AzMatrix.RowEchelon
+public import Mathlib.Data.Rat.Defs
+public import Azurite.AzRat.Instances
+public import Azurite.AzRat.ParsableElement
+
+@[expose] public section
 
 namespace Azurite
 

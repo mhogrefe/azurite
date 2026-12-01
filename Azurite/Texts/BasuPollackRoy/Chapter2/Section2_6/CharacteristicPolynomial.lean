@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.NewtonPolygon
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.NewtonPolygon
+
+@[expose] public section
 
 /-! # BPR §2.6 — the characteristic polynomial of a Newton-polygon edge
 
@@ -59,7 +63,7 @@ theorem charPoly_coeff (P : Polynomial (PuiseuxSeries R)) (A B : ℕ × ℚ) (k 
       if k ∈ (Finset.Icc A.1 B.1).filter (colOnLine P A B) then puiseuxInitCoeff R (P.coeff k)
       else 0 := by
   rw [charPoly, Polynomial.finsetSum_coeff]
-  simp only [Polynomial.coeff_monomial]
+  simp only [Polynomial.coeff_monomial_apply]
   rw [Finset.sum_ite_eq']
 
 /-- The characteristic polynomial has degree at most `i_j = B.1`. -/

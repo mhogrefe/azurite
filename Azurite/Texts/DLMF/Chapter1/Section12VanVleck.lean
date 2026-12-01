@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section12Convergence
-import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.Complex.TaylorSeries
-import Mathlib.Analysis.Normed.Group.Tannery
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section12Convergence
+public import Mathlib.Analysis.Complex.Liouville
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Normed.Group.Tannery
+
+@[expose] public section
 
 /-!
 # DLMF §1.12(v): Van Vleck's Theorem

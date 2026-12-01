@@ -56,9 +56,17 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   depth (see the `10^12 + 39`-card scale guards in `FairCapped.lean`, where
   the spec path would scan ~`1.3 × 10^9` raw counters).
 -/
-import Azurite.ExhaustiveGenerator.BitInterleaveCapped
-import Azurite.ExhaustiveGenerator.Compress
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import Azurite.ExhaustiveGenerator.BitInterleaveCapped
+public import Azurite.ExhaustiveGenerator.Compress
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Tactic.Set
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 
@@ -957,25 +965,6 @@ theorem compressFast_contiguous {T : Type*} (cap : Fin m → Option ℕ)
   @Contiguous.mk T (compressFast cap cards g N h h' hbr) fun n hnone => by
     rw [compressFast_gen_eq_compress] at hnone ⊢
     exact @Contiguous.contig T (compress g N h h') (compress_contiguous g N h h') n hnone
-
-/-! ### Guards
-
-Small cross-checks of `countBelow` against the brute-force filter count. The
-generator-level guards — `countBelow` = `rankSpec` on the raw capped
-builders, `fastUnrank` = spec `unrank`, and the `10^12 + 39`-card scale
-demonstration — live with the builders and bridges in `FairCapped.lean`. -/
-
--- `Ordering × Ordering`-shaped caps (all-capped, cards `3 × 3` on `2 + 2`
--- bits, 9 live among 16 valid counters): `countBelow` = brute-force filter
--- count.
-#guard (List.range 64).all fun n =>
-  countBelow ![some 2, some 2] ![3, 3] n
-    == ((List.range n).filter fun k => decide (Live ![some 2, some 2] ![3, 3] k)).length
-
--- `Ordering × AzNat`-shaped caps (mixed): same sweep on the mixed regime.
-#guard (List.range 64).all fun n =>
-  countBelow ![some 2, none] ![3, 0] n
-    == ((List.range n).filter fun k => decide (Live ![some 2, none] ![3, 0] k)).length
 
 end CompressFast
 

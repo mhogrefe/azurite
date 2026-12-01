@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section13Omega
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section13Omega
+
+@[expose] public section
 
 /-!
 # DLMF §4.13: the branches `W_k` of the Lambert `W`-function

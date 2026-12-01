@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Subdiscriminant
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Remark_4_4
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Subdiscriminant
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Remark_4_4
+
+@[expose] public section
 
 /-!
 # BPR Remark 4.6: vanishing pattern of subdiscriminants

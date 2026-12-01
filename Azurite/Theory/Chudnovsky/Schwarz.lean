@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Feldman.Hermite
+module
+
+public import Azurite.Theory.Feldman.Hermite
+
+@[expose] public section
 
 /-!
 # Schwarz's lemma with zeros on a bounded open set

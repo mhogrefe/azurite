@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzInt.Equiv.Add
-import Azurite.AzInt.Equiv.Compare
-import Azurite.AzInt.Equiv.Mul
-import Azurite.AzInt.Instances
-import Mathlib.Algebra.Ring.Equiv
-import Mathlib.Order.Hom.Basic
+module
+
+public import Azurite.AzInt.Equiv.Add
+public import Azurite.AzInt.Equiv.Compare
+public import Azurite.AzInt.Equiv.Mul
+public import Azurite.AzInt.Instances
+public import Mathlib.Algebra.Ring.Equiv
+public import Mathlib.Order.Hom.Basic
+
+@[expose] public section
 
 /-!
 # Bundled equivalences between `AzInt` and `ℤ`

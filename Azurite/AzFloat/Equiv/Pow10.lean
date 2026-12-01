@@ -7,11 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Pow10
-import Azurite.AzFloat.Equiv.PowBase
-import Azurite.AzFloat.Equiv.PowBaseM1
-import Azurite.AzFloat.Equiv.PowBaseM1Rat
-import Azurite.AzFloat.Equiv.PowBaseRat
+module
+
+public import Azurite.AzFloat.Pow10
+public import Azurite.AzFloat.Equiv.PowBase
+public import Azurite.AzFloat.Equiv.PowBaseM1
+public import Azurite.AzFloat.Equiv.PowBaseM1Rat
+public import Azurite.AzFloat.Equiv.PowBaseRat
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Equivalence: the base-`10` powers

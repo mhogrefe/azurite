@@ -14,22 +14,37 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.CatalanIrrational.Estimates.FixedCanonicalBaseModAll
-import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows10To11
-import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows12To13
-import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows14To15
-import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows16To17
-import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows18To19
-import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows20To21
-import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows22To23
-import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows24To25
-import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows26To27
-import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows28To29
-import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows2To3
-import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows30To31
-import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedModularMinusRightInverse
-import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedModularPlusRightInverse
-import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedModularZeroRightInverse
+module
+
+public import Azurite.Theory.CatalanIrrational.Estimates.FixedCanonicalBaseModAll
+public import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows10To11
+public import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows12To13
+public import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows14To15
+public import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows16To17
+public import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows18To19
+public import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows20To21
+public import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows22To23
+public import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows24To25
+public import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows26To27
+public import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows28To29
+public import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows2To3
+public import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedLiteralBaseRelationsRows30To31
+public import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedModularMinusRightInverse
+public import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedModularPlusRightInverse
+public import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedModularZeroRightInverse
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+import all Init.Data.Repr
+import all Init.Data.Int.Repr
+import all Init.Data.String.Basic
+import all Init.Data.String.Defs
+import all Init.Data.String.Slice
+import all Init.Data.String.TakeDrop
+import all Init.Data.String.Pattern.Basic
+import all Init.Data.String.Pattern.String
+
+@[expose] public section
 
 namespace OAI
 

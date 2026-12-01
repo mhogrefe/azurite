@@ -8,10 +8,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section4Inverse
-import Azurite.Texts.DLMF.Chapter2.Section4LaplaceUnif
-import Azurite.Texts.DLMF.Chapter2.Section4LaplaceDeform
-import Azurite.Texts.DLMF.Chapter2.Section4WatsonRotation
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section4Inverse
+public import Azurite.Texts.DLMF.Chapter2.Section4LaplaceUnif
+public import Azurite.Texts.DLMF.Chapter2.Section4LaplaceDeform
+public import Azurite.Texts.DLMF.Chapter2.Section4WatsonRotation
+
+@[expose] public section
 
 /-!
 # DLMF §2.4(iii): Laplace's method for contour integrals (2.4.10–2.4.13)
@@ -870,9 +874,11 @@ theorem tail_bound (h : LaplaceContour p q γ γ' B a ω T P Q lam μ φ₀ ρ �
   -- split
   have hsplit : ∫ u in Ico u₁ B, F u = (∫ u in Ico u₁ U, F u) + ∫ u in Ico U B, F u := by
     rw [← setIntegral_union
-      (Set.disjoint_left.mpr fun x hx hx' => lt_irrefl _ (hx.2.trans_le hx'.1))
-      measurableSet_Ico (hFI.mono_set fun u hu => ⟨hu₁.trans_le hu.1, hu.2.trans hUB⟩)
-      (hFI.mono_set fun u hu => ⟨(hu₁.trans hUu₁).trans_le hu.1, hu.2⟩),
+      (Set.disjoint_left.mpr fun x (hx : x ∈ Ico u₁ U) (hx' : x ∈ Ico U B) =>
+        lt_irrefl _ (hx.2.trans_le hx'.1))
+      measurableSet_Ico
+      (hFI.mono_set fun u (hu : u ∈ Ico u₁ U) => ⟨hu₁.trans_le hu.1, hu.2.trans hUB⟩)
+      (hFI.mono_set fun u (hu : u ∈ Ico U B) => ⟨(hu₁.trans hUu₁).trans_le hu.1, hu.2⟩),
       Ico_union_Ico_eq_Ico hUu₁.le hUB.le]
   -- the middle
   have hmid : ‖∫ u in Ico u₁ U, F u‖ ≤ M₂ * (U - u₁) * Real.exp (-(c₂ * ‖z‖)) := by
@@ -936,7 +942,8 @@ theorem tail_bound (h : LaplaceContour p q γ γ' B a ω T P Q lam μ φ₀ ρ �
         _ = _ := by ring
     have hgI : IntegrableOn (fun u => Real.exp (-((‖z‖ - Z) * c)) * Real.exp (Z * ‖p a‖) *
         ‖g u‖) (Ioo U B) :=
-      (IntegrableOn.mono_set hI₀.norm fun u hu => ⟨(hu₁.trans hUu₁).trans hu.1, hu.2⟩).const_mul _
+      (IntegrableOn.mono_set hI₀.norm fun u (hu : u ∈ Ioo U B) =>
+        ⟨(hu₁.trans hUu₁).trans hu.1, hu.2⟩).const_mul _
     calc ‖∫ u in Ioo U B, F u‖
         ≤ ∫ u in Ioo U B, Real.exp (-((‖z‖ - Z) * c)) * Real.exp (Z * ‖p a‖) * ‖g u‖ :=
           norm_integral_le_of_norm_le hgI ((ae_restrict_iff' measurableSet_Ioo).mpr
@@ -948,7 +955,7 @@ theorem tail_bound (h : LaplaceContour p q γ γ' B a ω T P Q lam μ φ₀ ρ �
           calc ∫ u in Ioo U B, ‖g u‖ ≤ ∫ u in Ioo Ub B, ‖g u‖ :=
                 setIntegral_mono_set (IntegrableOn.mono_set hI₀.norm
                   (Ioo_subset_Ioo_left hUb.1.le))
-                  (ae_of_all _ fun u => norm_nonneg _) (Ioo_subset_Ioo_left hUbU).eventuallyLE
+                  (ae_of_all _ fun u => norm_nonneg _) (Ioo_subset_Ioo_left hUbU).eventuallySubset
             _ ≤ 1 := htail₀
       _ = Real.exp (Z * c + Z * ‖p a‖) * Real.exp (-(c * ‖z‖)) := by
           rw [mul_one, ← Real.exp_add, ← Real.exp_add]
@@ -1047,9 +1054,10 @@ theorem dlmf_2_4_12 (h : LaplaceContour p q γ γ' B a ω T P Q lam μ φ₀ ρ 
       exact setIntegral_congr_fun measurableSet_Ioo fun u _ => (hFeq u).symm
     have e2 : ∫ u in Ioo 0 B, F u = (∫ u in Ioo 0 u₁, F u) + Tail z := by
       rw [← Ioo_union_Ico_eq_Ioo hu₁ hu₁B.le, setIntegral_union
-        (Set.disjoint_left.mpr fun x hx hx' => lt_irrefl _ (hx.2.trans_le hx'.1))
-        measurableSet_Ico (hFI.mono_set fun u hu => ⟨hu.1, hu.2.trans hu₁B⟩)
-        (hFI.mono_set fun u hu => ⟨hu₁.trans_le hu.1, hu.2⟩)]
+        (Set.disjoint_left.mpr fun x (hx : x ∈ Ioo 0 u₁) (hx' : x ∈ Ico u₁ B) =>
+          lt_irrefl _ (hx.2.trans_le hx'.1))
+        measurableSet_Ico (hFI.mono_set fun u (hu : u ∈ Ioo 0 u₁) => ⟨hu.1, hu.2.trans hu₁B⟩)
+        (hFI.mono_set fun u (hu : u ∈ Ico u₁ B) => ⟨hu₁.trans_le hu.1, hu.2⟩)]
     have hloc : ∀ u ∈ Ioo 0 u₁, F u = laplaceF ω' μ lam G z (unif a φ₀ μ P (γ u)) *
         (deriv (unif a φ₀ μ P) (γ u) * γ' u) := fun u hu => by
       simp only [hF]

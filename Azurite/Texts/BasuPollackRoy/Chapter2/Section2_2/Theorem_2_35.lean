@@ -7,7 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Lemma_2_36
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Lemma_2_36
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # BPR Theorem 2.35: Budan-Fourier Theorem

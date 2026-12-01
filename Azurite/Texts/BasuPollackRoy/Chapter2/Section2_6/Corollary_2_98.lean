@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.AlgebraicPuiseux
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Theorem_2_91
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Exercise_2_10
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.AlgebraicPuiseux
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Theorem_2_91
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Exercise_2_10
+
+@[expose] public section
 
 /-! # BPR §2.6 Corollary 2.98 — `R⟨ε⟩` is real closed
 

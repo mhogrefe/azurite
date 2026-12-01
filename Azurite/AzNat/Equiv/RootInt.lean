@@ -7,26 +7,30 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.RootInt
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.Basic
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzNat.Equiv.Conversion
-import Azurite.AzNat.Equiv.Div.DivMod
-import Azurite.AzNat.Equiv.Pow
-import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.Size
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Azurite.AzNat.Equiv.SqrtRem
-import Mathlib.Algebra.Order.Ring.Pow
-import Mathlib.Algebra.Order.Field.Rat
-import Mathlib.Data.Nat.Size
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Azurite.AzNat.RootInt
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.Basic
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzNat.Equiv.Conversion
+public import Azurite.AzNat.Equiv.Div.DivMod
+public import Azurite.AzNat.Equiv.Pow
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.Size
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Azurite.AzNat.Equiv.SqrtRem
+public import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.Algebra.Order.Field.Rat
+public import Mathlib.Data.Nat.Size
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 namespace Azurite.AzNat
 

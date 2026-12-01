@@ -14,8 +14,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Data.Fintype.Perm
-import Azurite.Theory.CatalanIrrational.Determinants.RealCauchyDeterminant
+module
+
+public import Mathlib.Data.Fintype.Perm
+public import Azurite.Theory.CatalanIrrational.Determinants.RealCauchyDeterminant
+
+@[expose] public section
 
 namespace OAI
 

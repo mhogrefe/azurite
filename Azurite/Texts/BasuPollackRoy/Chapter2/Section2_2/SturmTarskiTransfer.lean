@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_34
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Lemma_2_59
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_61
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_34
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Lemma_2_59
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_61
+
+@[expose] public section
 
 /-! # Sturm–Tarski machinery transfers along order-preserving embeddings
 

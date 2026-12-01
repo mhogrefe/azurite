@@ -25,8 +25,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `r ∣ n` with `¬ r ∣ M` — for the application, `r` is a prime
   divisor of `n` and `p ∤ n` forces `r ≠ p`, hence `¬ r ∣ p^k`.
 -/
-import Mathlib.RingTheory.RootsOfUnity.Lemmas
-import Mathlib.RingTheory.Ideal.Operations
+module
+
+public import Mathlib.RingTheory.RootsOfUnity.Lemmas
+public import Mathlib.RingTheory.Ideal.Operations
+
+@[expose] public section
 
 namespace Azurite
 

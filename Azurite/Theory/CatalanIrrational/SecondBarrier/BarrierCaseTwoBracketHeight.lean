@@ -14,11 +14,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Azurite.Theory.CatalanIrrational.FirstBarrier.BarrierCaseOneBracketHeight
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoMaxReduction
+module
+
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Azurite.Theory.CatalanIrrational.FirstBarrier.BarrierCaseOneBracketHeight
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoMaxReduction
+
+@[expose] public section
 
 namespace OAI
 

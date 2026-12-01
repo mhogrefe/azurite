@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.Construct
-import Azurite.AzRat.Equiv.Basic
-import Azurite.AzInt.Equiv.Basic
-import Azurite.AzNat.Equiv.Div.DivMod
-import Mathlib.Data.Rat.Lemmas
-import Mathlib.Algebra.GroupWithZero.Units.Basic
-import Mathlib.Tactic.Ring
+module
+
+public import Azurite.AzRat.Construct
+public import Azurite.AzRat.Equiv.Basic
+public import Azurite.AzInt.Equiv.Basic
+public import Azurite.AzNat.Equiv.Div.DivMod
+public import Mathlib.Data.Rat.Lemmas
+public import Mathlib.Algebra.GroupWithZero.Units.Basic
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Correctness of the `AzRat` pair constructors

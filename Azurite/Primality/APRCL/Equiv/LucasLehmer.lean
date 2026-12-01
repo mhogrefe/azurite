@@ -25,20 +25,24 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   The compositeness half is the collection of "computed value contradicts
   a theorem about prime `n`" facts transported through `toZMod`/`toQuad`.
 -/
-import Azurite.Primality.APRCL.LucasLehmer
-import Azurite.AzZMod.Equiv.Quad
-import Azurite.AzNat.Equiv.JacobiSym
-import Azurite.AzNat.Equiv.Gcd
-import Azurite.AzNat.Equiv.Parity
-import Azurite.AzNat.Equiv.Square
-import Azurite.AzNat.Equiv.ModPow2
-import Azurite.AzNat.Equiv.Div.DivMod
-import Azurite.AzNat.Equiv.Compare
-import Azurite.Texts.CohenLenstra.Theorem_6_3_LL
-import Azurite.Texts.CohenLenstra.Algorithm_12_1
-import Azurite.Texts.CohenLenstra.Impl_5_3_Lift
-import Azurite.Texts.CohenLenstra.Impl_4_5
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_1_3
+module
+
+public import Azurite.Primality.APRCL.LucasLehmer
+public import Azurite.AzZMod.Equiv.Quad
+public import Azurite.AzNat.Equiv.JacobiSym
+public import Azurite.AzNat.Equiv.Gcd
+public import Azurite.AzNat.Equiv.Parity
+public import Azurite.AzNat.Equiv.Square
+public import Azurite.AzNat.Equiv.ModPow2
+public import Azurite.AzNat.Equiv.Div.DivMod
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.Texts.CohenLenstra.Theorem_6_3_LL
+public import Azurite.Texts.CohenLenstra.Algorithm_12_1
+public import Azurite.Texts.CohenLenstra.Impl_5_3_Lift
+public import Azurite.Texts.CohenLenstra.Impl_4_5
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_1_3
+
+@[expose] public section
 
 namespace Azurite
 
@@ -722,7 +726,7 @@ theorem llStage_pass {cert : LLCert} {ua : AzZMod n × AzZMod n} (h : llStage n 
   unfold llStage at h
   split at h <;> try cases h
   rename_i ua' hring
-  split at h <;> try cases h
+  split at h <;> cases h
   rename_i hall
   have hall' := Outcome.all_pass hall
   refine ⟨hring, fun t ht => ?_, fun t ht => ?_⟩
@@ -739,7 +743,7 @@ theorem llStage_composite {cert : LLCert} (h : llStage n cert = .composite) :
   · rename_i hring
     exact Or.inl hring
   rename_i ua hring
-  split at h <;> try cases h
+  split at h <;> cases h
   rename_i hall
   obtain ⟨o, ho, rfl⟩ := Outcome.all_composite hall
   refine Or.inr ⟨ua, hring, ?_⟩

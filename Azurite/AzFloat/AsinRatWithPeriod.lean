@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.AsinWithPeriod
-import Azurite.AzFloat.Equiv.AsinRatWithPeriodBracket
+module
+
+public import Azurite.AzFloat.AsinWithPeriod
+public import Azurite.AzFloat.Equiv.AsinRatWithPeriodBracket
+
+@[expose] public section
 
 /-!
 ## The arcsine of a rational with a period: `arcsin (q) u / (2π)`

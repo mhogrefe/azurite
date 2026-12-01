@@ -14,12 +14,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.BigOperators.Intervals
-import Azurite.Theory.CatalanIrrational.Arithmetic.FinitePlaceNumerics
-import Azurite.Theory.CatalanIrrational.Arithmetic.FinitePlacePartialAssembly
-import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeLossNormalization
-import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeUpperPoolEnumeration
-import Azurite.Theory.CatalanIrrational.Determinants.OddLowerMinorTransfer
+module
+
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Azurite.Theory.CatalanIrrational.Arithmetic.FinitePlaceNumerics
+public import Azurite.Theory.CatalanIrrational.Arithmetic.FinitePlacePartialAssembly
+public import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeLossNormalization
+public import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeUpperPoolEnumeration
+public import Azurite.Theory.CatalanIrrational.Determinants.OddLowerMinorTransfer
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace OAI
 

@@ -8,9 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section1
-import Mathlib.NumberTheory.ZetaValues
-import Mathlib.MeasureTheory.Function.Floor
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section1
+public import Mathlib.NumberTheory.ZetaValues
+public import Mathlib.MeasureTheory.Function.Floor
+
+@[expose] public section
 
 /-!
 # DLMF §2.10(i): the Euler–Maclaurin formula 2.10.1

@@ -65,7 +65,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `r⁻`-test of C&P §4.1.  The `n + 1` analogues are Morrison's
   `morrison_test` (`n < (F − 1)²`) and the cube-root test 4.2.8.
 -/
-import Azurite.Texts.CohenLenstra.Impl_4_5
+module
+
+public import Azurite.Texts.CohenLenstra.Impl_4_5
+
+@[expose] public section
 
 namespace Azurite
 

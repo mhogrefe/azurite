@@ -7,17 +7,24 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.PowBracket
-import Azurite.AzFloat.Equiv.PowBaseBracket
-import Azurite.AzFloat.Equiv.PowInt
-import Azurite.AzFloat.Equiv.RoundToInteger
-import Azurite.AzInt.Equiv.DivMod
-import Azurite.AzInt.Equiv.TrailingZeros
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.SqrtRem
-import Azurite.AzNat.Equiv.TrailingZeros
-import Azurite.AzNat.Equiv.TwoAdicPow
-import Mathlib.NumberTheory.Multiplicity
+module
+
+public import Azurite.AzFloat.PowBracket
+public import Azurite.AzFloat.Equiv.PowBaseBracket
+public import Azurite.AzFloat.Equiv.PowInt
+public import Azurite.AzFloat.Equiv.RoundToInteger
+public import Azurite.AzInt.Equiv.DivMod
+public import Azurite.AzInt.Equiv.TrailingZeros
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.SqrtRem
+public import Azurite.AzNat.Equiv.TrailingZeros
+public import Azurite.AzNat.Equiv.TwoAdicPow
+public import Mathlib.NumberTheory.Multiplicity
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Equivalence: the bracket of `x^y` and the exact dyadic powers
@@ -381,14 +388,14 @@ theorem odd_mul_two_pow_inj {a b i j : ℕ} (ha : Odd a) (hb : Odd b) (h : a * 2
     a = b ∧ i = j := by
   have ha0 : a ≠ 0 := by rintro rfl; simp at ha
   have hb0 : b ≠ 0 := by rintro rfl; simp at hb
-  have hva : padicValNat 2 a = 0 :=
-    padicValNat.eq_zero_of_not_dvd (by rwa [← even_iff_two_dvd, Nat.not_even_iff_odd])
-  have hvb : padicValNat 2 b = 0 :=
-    padicValNat.eq_zero_of_not_dvd (by rwa [← even_iff_two_dvd, Nat.not_even_iff_odd])
+  have hva : multiplicity 2 a = 0 :=
+    multiplicity_eq_zero_of_not_dvd (by rwa [← even_iff_two_dvd, Nat.not_even_iff_odd])
+  have hvb : multiplicity 2 b = 0 :=
+    multiplicity_eq_zero_of_not_dvd (by rwa [← even_iff_two_dvd, Nat.not_even_iff_odd])
   have hij : i = j := by
-    have := congrArg (padicValNat 2) h
-    rwa [padicValNat.mul ha0 (by positivity), padicValNat.mul hb0 (by positivity),
-      padicValNat.prime_pow, padicValNat.prime_pow, hva, hvb, zero_add, zero_add] at this
+    have := congrArg (multiplicity 2) h
+    rwa [Nat.multiplicity_mul ha0 (by positivity), Nat.multiplicity_mul hb0 (by positivity),
+      Nat.multiplicity_prime_pow, Nat.multiplicity_prime_pow, hva, hvb, zero_add, zero_add] at this
   subst hij
   exact ⟨Nat.eq_of_mul_eq_mul_right (by positivity) h, rfl⟩
 
@@ -500,21 +507,21 @@ theorem not_mem_floatSet_of_div_odd (p : ℕ) [NeZero p] {a : ℕ} (ha : Odd a) 
 theorem splitOdd_spec (m : AzNat) (hm : m ≠ 0) :
     m.toNat = (splitOdd m).1.toNat * 2 ^ (splitOdd m).2 ∧ Odd (splitOdd m).1.toNat := by
   have hm0 : m.toNat ≠ 0 := fun h => hm (AzNat.toNat_injective (h.trans AzNat.toNat_zero.symm))
-  have htz : m.trailingZeros = some (padicValNat 2 m.toNat) :=
+  have htz : m.trailingZeros = some (multiplicity 2 m.toNat) :=
     AzNat.trailingZeros_eq_padicValNat m hm
   simp only [splitOdd, htz, Option.getD_some, AzNat.toNat_shiftRight]
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-  have hdvd : 2 ^ padicValNat 2 m.toNat ∣ m.toNat := pow_padicValNat_dvd
+  have hdvd : 2 ^ multiplicity 2 m.toNat ∣ m.toNat := pow_multiplicity_dvd _ _
   refine ⟨(Nat.div_mul_cancel hdvd).symm, ?_⟩
   rw [← Nat.not_even_iff_odd, even_iff_two_dvd]
   intro h2
-  apply pow_succ_padicValNat_not_dvd (p := 2) hm0
+  apply pow_succ_multiplicity_not_dvd (p := 2) hm0
   obtain ⟨q, hq⟩ := h2
   refine ⟨q, ?_⟩
-  calc m.toNat = m.toNat / 2 ^ padicValNat 2 m.toNat * 2 ^ padicValNat 2 m.toNat :=
+  calc m.toNat = m.toNat / 2 ^ multiplicity 2 m.toNat * 2 ^ multiplicity 2 m.toNat :=
         (Nat.div_mul_cancel hdvd).symm
-    _ = 2 * q * 2 ^ padicValNat 2 m.toNat := by rw [hq]
-    _ = 2 ^ (padicValNat 2 m.toNat + 1) * q := by ring
+    _ = 2 * q * 2 ^ multiplicity 2 m.toNat := by rw [hq]
+    _ = 2 ^ (multiplicity 2 m.toNat + 1) * q := by ring
 
 theorem iterSqrt_some : ∀ (m : AzNat) (J : ℕ) {r : AzNat}, iterSqrt m J = some r →
     m.toNat = r.toNat ^ (2 ^ J)
@@ -673,11 +680,11 @@ theorem irrational_dyadic_rpow {m : ℕ} (hm : Odd m) (t : ℤ) {N : ℤ} (hN : 
     exact hcore
   rcases le_or_gt 0 N with hN0 | hN0
   · obtain ⟨N', hN'⟩ : ∃ N' : ℕ, (N' : ℤ) = N := ⟨N.toNat, Int.toNat_of_nonneg hN0⟩
-    have hodd : Odd N' := by rw [← Int.odd_coe_nat, hN']; exact hN
+    have hodd : Odd N' := by rw [← Int.odd_natCast, hN']; exact hN
     have := hmain N' hodd
     rwa [show ((N : ℤ) : ℝ) = (N' : ℝ) by rw [← hN']; push_cast; rfl]
   · obtain ⟨N', hN'⟩ : ∃ N' : ℕ, (N' : ℤ) = -N := ⟨(-N).toNat, Int.toNat_of_nonneg (by omega)⟩
-    have hodd : Odd N' := by rw [← Int.odd_coe_nat, hN']; exact hN.neg
+    have hodd : Odd N' := by rw [← Int.odd_natCast, hN']; exact hN.neg
     have := hmain N' hodd
     have e : -(((N : ℤ) : ℝ)) = (N' : ℝ) := by
       have := congrArg (fun z : ℤ => (z : ℝ)) hN'
@@ -1160,9 +1167,9 @@ theorem not_mem_floatSet_natPow_sub_one (p : ℕ) [NeZero p] {r : AzNat} (hr2 : 
       have hrodd : Odd r.toNat := hrm ▸ hodd
       have hv := padicValNat_two_pow_sub_one_le hrodd (hrm ▸ hm'3) ha1
       obtain ⟨v, A, hA, hAeq⟩ := Nat.exists_eq_two_pow_mul_odd hra1
-      have hvle : v ≤ padicValNat 2 (r.toNat ^ a - 1) := by
+      have hvle : v ≤ multiplicity 2 (r.toNat ^ a - 1) := by
         have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-        exact (padicValNat_dvd_iff_le hra1).mp ⟨A, hAeq⟩
+        exact (multiplicity_dvd_iff_le hra1).mp ⟨A, hAeq⟩
       have hsize : r.size = r.toNat.size := (AzNat.size_toNat r).symm
       have hsz' : (splitOdd r).1.size = r.size := by
         rw [← AzNat.size_toNat, ← hm', ← hrm, AzNat.size_toNat]

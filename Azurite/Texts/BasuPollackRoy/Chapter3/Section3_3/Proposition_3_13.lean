@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Proposition_3_11
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.Proposition_3_7
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.OrderZeroPlus
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_86
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.RealClosureEmbedding
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Proposition_3_11
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.Proposition_3_7
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.OrderZeroPlus
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_86
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.RealClosureEmbedding
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+public import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
+
+@[expose] public section
 
 /-! # BPR §3.3 — Proposition 3.13: the germ field is the real closure of `R(ε)`
 

@@ -14,9 +14,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.CatalanIrrational.Determinants.RowMomentExpansion
-import Azurite.Theory.CatalanIrrational.Determinants.TwoAdicSmoothedMinor
-import Azurite.Theory.CatalanIrrational.Estimates.MomentEvaluation
+module
+
+public import Azurite.Theory.CatalanIrrational.Determinants.RowMomentExpansion
+public import Azurite.Theory.CatalanIrrational.Determinants.TwoAdicSmoothedMinor
+public import Azurite.Theory.CatalanIrrational.Estimates.MomentEvaluation
+
+@[expose] public section
 
 namespace OAI
 

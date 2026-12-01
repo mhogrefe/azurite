@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Equiv.CauchyIndexSubres
-import Azurite.AzPolynomial.Equiv.Derivative
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Lemma_2_60
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Proposition_2_57
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.FiberFormula
+module
+
+public import Azurite.AzPolynomial.Equiv.CauchyIndexSubres
+public import Azurite.AzPolynomial.Equiv.Derivative
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Lemma_2_60
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Proposition_2_57
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.FiberFormula
+
+@[expose] public section
 
 /-!
 # Correctness of `tarskiQuery` (BPR Algorithm 9.5)

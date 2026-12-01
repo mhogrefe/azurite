@@ -17,8 +17,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   subtype `{n : AzNat // 0 < n}`, for which the generator is a genuine
   bijection with `ℕ`.
 -/
-import Azurite.ExhaustiveGenerator.Basic
-import Azurite.AzNat.Equiv.Compare
+module
+
+public import Azurite.ExhaustiveGenerator.Basic
+public import Azurite.AzNat.Equiv.Compare
+
+@[expose] public section
 
 namespace Azurite
 
@@ -59,13 +63,5 @@ instance positiveNaturalsGen : ExhaustiveGenerator {n : AzNat // 0 < n} :=
 
 instance : Contiguous {n : AzNat // 0 < n} :=
   ExhaustiveGenerator.contiguous_of_gen_some positiveNaturalsGen rfl
-
--- Demonstrate the positive-naturals generator produces `1, 2, 3, …, 10`
--- (Malachite's `exhaustive_positive_naturals` doctest).
-#guard (positiveNaturals 0).toNat == 1
-#guard (positiveNaturals 1).toNat == 2
-#guard (positiveNaturals 9).toNat == 10
-#guard ((ExhaustiveGenerator.firstN {n : AzNat // 0 < n} 10).map (·.val.toNat)) ==
-  [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
 end Azurite

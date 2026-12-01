@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section8Other
-import Mathlib.NumberTheory.Real.GoldenRatio
-import Mathlib.Analysis.Calculus.LocalExtr.Rolle
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section8Other
+public import Mathlib.NumberTheory.Real.GoldenRatio
+public import Mathlib.Analysis.Calculus.LocalExtr.Rolle
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+@[expose] public section
 
 /-!
 # DLMF §3.8(iii): the secant method

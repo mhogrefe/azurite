@@ -27,14 +27,18 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   under the usual hypotheses, `d ∈ lenstraDivisors n r s rs` iff
   `d.toNat ∣ n.toNat` and `d.toNat ≡ r.toNat (mod s.toNat)`.
 -/
-import Azurite.AzNat.Div
-import Azurite.AzNat.Pow
-import Azurite.AzNat.SqrtRem
-import Azurite.AzInt.DivMod
-import Azurite.AzInt.Pow
-import Azurite.AzInt.Compare
-import Azurite.AzInt.Instances
-import Azurite.AzNat.Equiv.Basic
+module
+
+public import Azurite.AzNat.Div
+public import Azurite.AzNat.Pow
+public import Azurite.AzNat.SqrtRem
+public import Azurite.AzInt.DivMod
+public import Azurite.AzInt.Pow
+public import Azurite.AzInt.Compare
+public import Azurite.AzInt.Instances
+public import Azurite.AzNat.Equiv.Basic
+
+@[expose] public section
 
 namespace Azurite
 

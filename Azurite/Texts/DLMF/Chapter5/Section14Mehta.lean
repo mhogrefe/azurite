@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section14Laguerre
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section14Laguerre
+
+@[expose] public section
 
 /-!
 # DLMF 5.14.6: Mehta's integral
@@ -45,7 +49,7 @@ theorem mehtaH_sq (L : ℕ) : mehtaH L ^ 2 = 2 * L :=
   Real.sq_sqrt (by positivity)
 
 /-- The box `[−h, h]ⁿ`. -/
-def mehtaBoxSet (L : ℕ) : Set (Fin n → ℝ) :=
+noncomputable def mehtaBoxSet (L : ℕ) : Set (Fin n → ℝ) :=
   Set.Icc (fun _ => -mehtaH L) (fun _ => mehtaH L)
 
 /-- The integrand on the box, extended by zero. -/
@@ -320,14 +324,14 @@ theorem integrable_mehta_real {c : ℝ} (hc1 : -1 < (n : ℝ) * c) {M : ℂ}
     rw [Function.comp_apply, Function.comp_apply, mehtaSeq, ← hI,
       show (∫ s, mehtaBox (n := n) L (c : ℂ) s).re =
         ∫ s, (mehtaBox (n := n) L (c : ℂ) s).re from (integral_re hi).symm,
-      ← ofReal_integral_norm_eq_lintegral_enorm hi]
+      ← MeasureTheory.ofReal_integral_norm_eq_lintegral_eNorm hi]
     congr 1
     exact integral_congr_ae (ae_of_all _ fun s => Complex.re_eq_norm.mpr (mehtaBox_nonneg L c s))
   calc ∫⁻ s, ‖mehtaF (n := n) (c : ℂ) s‖ₑ
       = ∫⁻ s, liminf (fun L => ‖mehtaBox (n := n) L (c : ℂ) s‖ₑ) atTop :=
-        lintegral_congr fun s => ((tendsto_mehtaBox _ s).enorm.liminf_eq).symm
+        lintegral_congr fun s => ((tendsto_mehtaBox _ s).eNorm.liminf_eq).symm
     _ ≤ liminf (fun L => ∫⁻ s, ‖mehtaBox (n := n) L (c : ℂ) s‖ₑ) atTop :=
-        lintegral_liminf_le fun L => (measurable_mehtaBox L _).enorm
+        lintegral_liminf_le fun L => (measurable_mehtaBox L _).eNorm
     _ = _ := hint.liminf_eq
     _ < ⊤ := ENNReal.ofReal_lt_top
 

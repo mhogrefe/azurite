@@ -22,18 +22,22 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `@[irreducible]` so that `whnf` does not chase the body through
   typeclass-driven machinery during unification.
 -/
-import Azurite.AzMatrix.Equiv.Add
-import Azurite.AzMatrix.Equiv.Sub
-import Azurite.AzMatrix.Equiv.Neg
-import Azurite.AzMatrix.Equiv.SMul
-import Azurite.AzMatrix.Equiv.Zero
-import Azurite.AzMatrix.Equiv.Mul
-import Azurite.AzMatrix.Equiv.Basis
-import Azurite.Algorithm.SlidingWindowPow
-import Mathlib.Algebra.Module.Pi
-import Mathlib.Algebra.Module.Equiv.Defs
-import Mathlib.Algebra.Ring.InjSurj
-import Mathlib.Tactic.FastInstance
+module
+
+public import Azurite.AzMatrix.Equiv.Add
+public import Azurite.AzMatrix.Equiv.Sub
+public import Azurite.AzMatrix.Equiv.Neg
+public import Azurite.AzMatrix.Equiv.SMul
+public import Azurite.AzMatrix.Equiv.Zero
+public import Azurite.AzMatrix.Equiv.Mul
+public import Azurite.AzMatrix.Equiv.Basis
+public import Azurite.Algorithm.SlidingWindowPow
+public import Mathlib.Algebra.Module.Pi
+public import Mathlib.Algebra.Module.Equiv.Defs
+public import Mathlib.Algebra.Ring.InjSurj
+public import Mathlib.Tactic.FastInstance
+
+@[expose] public section
 
 namespace Azurite
 

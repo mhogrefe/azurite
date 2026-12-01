@@ -23,21 +23,25 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   (square-root test, candidate verification, window enumeration)
   matches the reference definition branch by branch.
 -/
-import Azurite.AzNat.Factor.LenstraDivisors
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_2_12
-import Azurite.AzNat.Equiv.Div.DivMod
-import Azurite.AzNat.Equiv.Sub
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Azurite.AzNat.Equiv.Pow
-import Azurite.AzNat.Equiv.SqrtRem
-import Azurite.AzInt.Equiv.DivMod
-import Azurite.AzInt.Equiv.Mul
-import Azurite.AzInt.Equiv.Sub
-import Azurite.AzInt.Equiv.Add
-import Azurite.AzInt.Equiv.Compare
-import Azurite.AzInt.Equiv.Conversion
-import Azurite.AzInt.Equiv.Pow
-import Azurite.AzInt.Equiv.RingEquiv
+module
+
+public import Azurite.AzNat.Factor.LenstraDivisors
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_2_12
+public import Azurite.AzNat.Equiv.Div.DivMod
+public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Azurite.AzNat.Equiv.Pow
+public import Azurite.AzNat.Equiv.SqrtRem
+public import Azurite.AzInt.Equiv.DivMod
+public import Azurite.AzInt.Equiv.Mul
+public import Azurite.AzInt.Equiv.Sub
+public import Azurite.AzInt.Equiv.Add
+public import Azurite.AzInt.Equiv.Compare
+public import Azurite.AzInt.Equiv.Conversion
+public import Azurite.AzInt.Equiv.Pow
+public import Azurite.AzInt.Equiv.RingEquiv
+
+@[expose] public section
 
 namespace Azurite
 
@@ -80,7 +84,7 @@ private theorem azint_nonneg_iff (a : AzInt) : 0 ≤ a ↔ 0 ≤ a.toInt := by
 /-! ### The chain bridge -/
 
 /-- Transport of the chain state to the reference state. -/
-private def stateBridge (σ : LenstraState) : CP.LenstraState :=
+def stateBridge (σ : LenstraState) : CP.LenstraState :=
   ⟨σ.a0.toNat, σ.a1.toNat, σ.b0.toInt, σ.b1.toInt, σ.c0.toInt, σ.c1.toInt⟩
 
 private theorem stateBridge_lstep (σ : LenstraState) :

@@ -7,13 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Equiv.Div.DivModLimb
-import Azurite.AzNat.Equiv.Div.DivModLimb2
-import Azurite.AzNat.Equiv.Div.Schoolbook
-import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.DivRecursiveLimbs
-import Azurite.UInt64.Equiv.LeadingZeros
+module
+
+public import Azurite.AzNat.Equiv.Div.DivModLimb
+public import Azurite.AzNat.Equiv.Div.DivModLimb2
+public import Azurite.AzNat.Equiv.Div.Schoolbook
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.DivRecursiveLimbs
+public import Azurite.UInt64.Equiv.LeadingZeros
+public import Mathlib.Tactic.Bound
+import all Init.Data.Array.Basic
+
+@[expose] public section
 
 /-!
 # Correctness of the classical division dispatcher
@@ -172,13 +178,23 @@ private theorem toNatLimbsList_take_quotLimbCount (a : Array UInt64) (nU n : Nat
     simp [toNatLimbsList]
   · rw [show n + (nU + 1 - n) = nU + 1 by omega, List.take_of_length_le (by omega)]
 
+private theorem shrinkLimbs_go_eq (k : Nat) (a : Array UInt64) :
+    shrinkLimbs.go k a = Array.shrink.loop k a := by
+  induction k generalizing a with
+  | zero => rfl
+  | succ k ih => exact ih a.pop
+
+/-- `shrinkLimbs` is `Array.shrink`. -/
+theorem shrinkLimbs_eq_shrink (a : Array UInt64) (n : Nat) : shrinkLimbs a n = a.shrink n :=
+  shrinkLimbs_go_eq _ a
+
 /-- **`remInPlace` is the extracted, trimmed and shifted remainder.** -/
 theorem remInPlace_eq (a : Array UInt64) (n k : Nat) (hk : k ≤ 63) :
     remInPlace a n k hk = ofLimbs (a.extract 0 n) >>> k := by
   apply toNat_injective
   rw [hShiftRight_eq, toNat_shiftRight, toNat_ofLimbs]
   unfold remInPlace
-  simp only [Array.shrink_eq_take, Array.take_eq_extract]
+  simp only [shrinkLimbs_eq_shrink, Array.shrink_eq_take, Array.take_eq_extract]
   split
   · rename_i hk0
     rw [toNat_ofLimbs, hk0, Nat.pow_zero, Nat.div_one]

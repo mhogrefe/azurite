@@ -7,11 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.UInt64.TrailingZeros
+module
+
+public import Azurite.UInt64.TrailingZeros
+public import Mathlib.Tactic.ApplyAt
+public import Mathlib.Tactic.Have
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+
+@[expose] public section
 
 namespace UInt64
 
-theorem toNat_log2 (a : UInt64) : a.log2.toNat = a.toNat.log2 := rfl
+theorem toNat_log2 (a : UInt64) : a.log2.toNat = a.toNat.log2 := by rfl
 
 /-- The count of trailing zeros of a nonzero bit vector is below the width. -/
 theorem toNat_ctz_lt (d : UInt64) (hd : d ≠ 0) : d.toBitVec.ctz.toNat < 64 := by

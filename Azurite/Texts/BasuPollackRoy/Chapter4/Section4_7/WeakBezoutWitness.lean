@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.WeakBezoutDeformation
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.AtLeastZerosSemialg
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_4.Theorem_3_20
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Theorem_3_19
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Exercise_3_1
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.WeakBezoutDeformation
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.AtLeastZerosSemialg
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_4.Theorem_3_20
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Theorem_3_19
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Exercise_3_1
+
+@[expose] public section
 
 /-!
 # BPR §4.7, Proposition 4.106: the mixed real–projective witness sets
@@ -508,7 +512,7 @@ theorem mem_Wb_iff (P : Fin k → MvPolynomial (Fin (k + 1)) (Ri R)) (d : Fin k 
       ↔ (witW m z ∈ Set.Icc (0 : Fin 1 → R) 1 ∧
           RepsValidAt m P d (γ (witW m z)) (repsFromY m (z ∘ Fin.natAdd 1)))
         ∧ (∀ a : Fin m, hermNormSq (repsFromY m (z ∘ Fin.natAdd 1) a) = 1) := by
-  rw [Wb, Set.mem_inter_iff, mem_witnessReal_iff, Set.mem_ofPred_eq]
+  simp only [Wb, Set.mem_inter_iff, mem_witnessReal_iff, Set.mem_ofPred_eq]
 
 theorem isSemialgebraicSet_Wb (P : Fin k → MvPolynomial (Fin (k + 1)) (Ri R)) (d : Fin k → ℕ)
     (γ : (Fin 1 → R) → complexProjectiveSpace R 1)

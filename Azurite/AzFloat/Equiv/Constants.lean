@@ -7,14 +7,22 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Constants
-import Azurite.AzFloat.Equiv.Cbrt
-import Azurite.AzFloat.Equiv.Conversion
-import Azurite.AzFloat.Equiv.Rsqrt
-import Azurite.AzFloat.Equiv.Shift
-import Azurite.AzFloat.Equiv.Sqrt
-import Azurite.AzFloat.Equiv.Ziv
-import Mathlib.NumberTheory.Real.Irrational
+module
+
+public import Azurite.AzFloat.Constants
+public import Azurite.AzFloat.Equiv.Cbrt
+public import Azurite.AzFloat.Equiv.Conversion
+public import Azurite.AzFloat.Equiv.Rsqrt
+public import Azurite.AzFloat.Equiv.Shift
+public import Azurite.AzFloat.Equiv.Sqrt
+public import Azurite.AzFloat.Equiv.Ziv
+public import Mathlib.NumberTheory.Real.Irrational
+public import Mathlib.Tactic.DefEqTransformations
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # The constants are lifts
@@ -41,7 +49,7 @@ theorem toVal_two : toVal two = some ((2 : ℝ) : EReal) := by
   unfold finiteVal
   rw [AzInt.toInt_add]
   simp only [↓reduceIte, one_mul, show (1 : AzNat).toNat = 1 from rfl, Nat.cast_one,
-    show (1 : AzNat).size = 1 from rfl, show (1 : AzInt).toInt = 1 from rfl]
+    AzNat.size_one, show (1 : AzInt).toInt = 1 from rfl]
   norm_num
 
 /-- The value of the constant `oneHalf`. -/
@@ -52,7 +60,7 @@ theorem toVal_oneHalf : toVal oneHalf = some ((1 / 2 : ℝ) : EReal) := by
   unfold finiteVal
   rw [AzInt.toInt_add, AzInt.toInt_neg]
   simp only [↓reduceIte, one_mul, show (1 : AzNat).toNat = 1 from rfl, Nat.cast_one,
-    show (1 : AzNat).size = 1 from rfl, show (1 : AzInt).toInt = 1 from rfl]
+    AzNat.size_one, show (1 : AzInt).toInt = 1 from rfl]
   norm_num
 
 /-- The value of `ofAzNat (AzNat.ofNat n)`. -/

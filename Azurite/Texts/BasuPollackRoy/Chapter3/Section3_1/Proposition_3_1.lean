@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.ClosureInterior
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_83
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.ClosureInterior
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_83
+
+@[expose] public section
 
 /-! # BPR §3.1 — open/closure/interior reformulations and Proposition 3.1
 
@@ -139,7 +143,7 @@ theorem isSemialgebraicSet_closure {k : ℕ} {S : Set (Fin k → R)}
   -- closure S = (NotClosure)ᶜ
   have hEq : closure S = NotClosureᶜ := by
     ext x
-    rw [Set.mem_compl_iff, hNC_def, Set.mem_ofPred_eq, mem_closure_iff_ball, not_exists]
+    rw [Set.mem_compl_iff, hNC_def, mem_closure_iff_ball, Set.mem_ofPred_eq, not_exists]
     constructor
     · intro hcl rv hF
       rw [hmem] at hF

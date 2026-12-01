@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_88
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_83
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_88
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_83
+
+@[expose] public section
 
 /-! # BPR Proposition 2.89: extension of the graph of a semialgebraic function
 

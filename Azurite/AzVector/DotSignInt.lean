@@ -7,12 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzVector.DotSign
-import Azurite.AzInt.CompareProducts
-import Azurite.AzInt.Parse
-import Azurite.AzInt.Add
-import Azurite.AzInt.Mul
-import Azurite.AzNat.Sub
+module
+
+public import Azurite.AzVector.DotSign
+public import Azurite.AzInt.CompareProducts
+public import Azurite.AzInt.Parse
+public import Azurite.AzInt.Add
+public import Azurite.AzInt.Mul
+public import Azurite.AzNat.Sub
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 ## The sign of a dot product of integer vectors

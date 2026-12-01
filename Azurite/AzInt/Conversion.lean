@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Conversion
-import Azurite.AzInt.Basic
+module
+
+public import Azurite.AzNat.Conversion
+public import Azurite.AzInt.Basic
+
+@[expose] public section
 
 def UInt64.toAzInt (u : UInt64) : Azurite.AzInt :=
   ⟨true, u.toAzNat, fun _ => rfl⟩

@@ -7,11 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.Polynomial.MahlerMeasure
-import Mathlib.RingTheory.Polynomial.Resultant.Basic
-import Mathlib.RingTheory.Polynomial.GaussLemma
-import Mathlib.FieldTheory.Separable
-import Mathlib.FieldTheory.IsAlgClosed.Basic
+module
+
+public import Mathlib.Analysis.Polynomial.MahlerMeasure
+public import Mathlib.RingTheory.Polynomial.Resultant.Basic
+public import Mathlib.RingTheory.Polynomial.GaussLemma
+public import Mathlib.FieldTheory.Separable
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Tactic.ApplyAt
+public import Mathlib.Tactic.Have
+public import Mathlib.Tactic.Set
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+
+@[expose] public section
 
 /-!
 # Fel'dman, Lemmas 2–5: roots of integer polynomials and Liouville's inequality

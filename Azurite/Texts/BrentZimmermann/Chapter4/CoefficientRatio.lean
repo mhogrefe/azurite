@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BrentZimmermann.Chapter4.PowerSeriesEval
-import Mathlib.Analysis.Polynomial.Basic
-import Mathlib.Analysis.PSeries
+module
+
+public import Azurite.Texts.BrentZimmermann.Chapter4.PowerSeriesEval
+public import Mathlib.Analysis.Polynomial.Basic
+public import Mathlib.Analysis.PSeries
+
+@[expose] public section
 
 /-!
 # Brent–Zimmermann §4.4: the assumption on the coefficients, and the radius of convergence
@@ -90,13 +94,13 @@ theorem eq_mul_prod_one (h : RationalRatio a 1) (j : ℕ) :
 /-- If `deg num < deg den`, the ratio tends to `0` (the entire case). -/
 theorem tendsto_zero_of_degree_lt (h : RationalRatio a δ) (hdeg : h.num.degree < h.den.degree) :
     Tendsto h.R atTop (𝓝 0) :=
-  (div_tendsto_atTop_zero_of_degree_lt h.num h.den hdeg).comp tendsto_natCast_atTop_atTop
+  (div_tendsto_atTop_zero_of_degree_lt hdeg).comp tendsto_natCast_atTop_atTop
 
 /-- If `deg num = deg den`, the ratio tends to the quotient of the leading coefficients. -/
 theorem tendsto_leadingCoeff_div_of_degree_eq (h : RationalRatio a δ)
     (hdeg : h.num.degree = h.den.degree) :
     Tendsto h.R atTop (𝓝 (h.num.leadingCoeff / h.den.leadingCoeff)) :=
-  (div_tendsto_atTop_leadingCoeff_div_of_degree_eq h.num h.den hdeg).comp
+  (div_tendsto_atTop_leadingCoeff_div_of_degree_eq hdeg).comp
     tendsto_natCast_atTop_atTop
 
 end RationalRatio

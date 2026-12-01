@@ -14,12 +14,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   semantics, then proves that `eliminateImplies`, `toNNF`, and `toPrenex`
   preserve realization.
 -/
-import Azurite.AzFormula.Prenex
-import Azurite.AzMvPolynomial.Equiv.Vars
-import Azurite.AzMvPolynomial.Equiv.Rename
-import Mathlib.Logic.Equiv.Basic
-import Mathlib.Algebra.MvPolynomial.Variables
-import Azurite.AzFormula.Realization
+module
+
+public import Azurite.AzFormula.Prenex
+public import Azurite.AzMvPolynomial.Equiv.Vars
+public import Azurite.AzMvPolynomial.Equiv.Rename
+public import Mathlib.Logic.Equiv.Basic
+public import Mathlib.Algebra.MvPolynomial.Variables
+public import Azurite.AzFormula.Realization
+
+@[expose] public section
 
 namespace Azurite
 
@@ -221,7 +225,7 @@ private theorem rename_swap_update_mem
   have h_comp : Function.update y fresh c ∘ ⇑(Equiv.swap x fresh) =
       Function.update (Function.update y fresh (y x)) x c := by
     ext v; simp only [Function.comp, Function.update, Equiv.swap_apply_def]
-    split <;> split <;> try simp_all
+    split <;> split <;> simp_all
     exact eq_rec_constant c _
   rw [h_comp]
   -- Now use update_comm + invariant_update

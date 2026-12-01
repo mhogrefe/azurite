@@ -7,10 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Rounding.Sci
-import Azurite.Rounding.Symmetric
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Data.Int.Log
+module
+
+public import Azurite.Rounding.Sci
+public import Azurite.Rounding.Symmetric
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Data.Int.Log
+public import Mathlib.Tactic.CancelDenoms
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 /-!
 # The precision rounding target
@@ -619,7 +626,7 @@ theorem val_round_precisionSet (mode : RoundingMode) (x : ℝ) (hx : x ≠ 0) :
       have hscale := precScale_min_floor_ceil (b := b) (p := p) x hx
       rw [← hu_def, ← hy] at hscale
       have habs : ∀ n : ℤ, Even |n| ↔ Even n := fun n => by
-        rw [Int.abs_eq_natAbs, Int.even_coe_nat, Int.natAbs_even]
+        rw [Int.abs_eq_natAbs, Int.even_natCast, Int.natAbs_even]
       rw [hscale, abs_mul, abs_mul, abs_of_pos hu, mul_div_cancel_right₀ _ hu.ne',
         mul_div_cancel_right₀ _ hu.ne', ← Int.cast_abs, ← Int.cast_abs, Int.floor_intCast,
         Int.floor_intCast]

@@ -13,9 +13,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Key theorem:
     (p.rename f ord₂).toMvPoly = MvPolynomial.rename f p.toMvPoly
 -/
-import Mathlib.Algebra.MvPolynomial.Rename
-import Azurite.AzMvPolynomial.Equiv.Basic
-import Azurite.AzMvPolynomial.Rename
+module
+
+public import Mathlib.Algebra.MvPolynomial.Rename
+public import Azurite.AzMvPolynomial.Equiv.Basic
+public import Azurite.AzMvPolynomial.Rename
+
+@[expose] public section
 
 namespace Azurite
 

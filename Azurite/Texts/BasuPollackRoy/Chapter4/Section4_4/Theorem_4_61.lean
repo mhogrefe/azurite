@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Proposition_4_70
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Proposition_4_69
-import Mathlib.Data.Finsupp.MonomialOrder.DegLex
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Proposition_4_70
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Proposition_4_69
+public import Mathlib.Data.Finsupp.MonomialOrder.DegLex
+
+@[expose] public section
 
 /-!
 # BPR Theorem 4.61: Hilbert's basis theorem

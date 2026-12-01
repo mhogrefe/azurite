@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.BlockRem
-import Azurite.AzNat.Equiv.Div.Classic
-import Azurite.AzNat.Equiv.DivRecursiveLimbs
-import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.AzNat.Equiv.ModPow2
+module
+
+public import Azurite.AzNat.BlockRem
+public import Azurite.AzNat.Equiv.Div.Classic
+public import Azurite.AzNat.Equiv.DivRecursiveLimbs
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Azurite.AzNat.Equiv.ModPow2
+
+@[expose] public section
 
 /-!
 # The blocks of a number modulo a one-limb modulus: the values

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section25Arcsin
-import Azurite.Texts.DLMF.Chapter4.Section29InvHyp
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section25Arcsin
+public import Azurite.Texts.DLMF.Chapter4.Section29InvHyp
+
+@[expose] public section
 
 /-!
 # DLMF §4.39 Continued Fractions (hyperbolic functions)

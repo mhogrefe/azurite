@@ -8,9 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section8CaseI
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section8CaseI
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+
+@[expose] public section
 
 /-!
 # DLMF §2.8(iii): Case II: Simple Turning Point, 2.8.14–2.8.21
@@ -213,7 +217,7 @@ theorem dlmf_2_8_17_pos (hI : IsOpen I) (hIc : I.OrdConnected) (h0 : (0 : ℝ) �
   set G : ℝ → ℝ := fun y => ∫ v in (0 : ℝ)..y, g v / Real.sqrt v with hG
   set H : ℝ → ℝ := fun y => 2 * Real.sqrt y * regB g y with hH
   have hcJ : ContinuousOn (fun v => g v / Real.sqrt v) J :=
-    (hc.mono fun v hv => hv.1).div Real.continuous_sqrt.continuousOn fun v hv =>
+    (hc.mono fun v (hv : v ∈ J) => hv.1).div Real.continuous_sqrt.continuousOn fun v hv =>
       (Real.sqrt_pos.mpr hv.2).ne'
   have hGd : ∀ y ∈ J, HasDerivAt G (g y / Real.sqrt y) y := fun y hy =>
     integral_hasDerivAt_right (hint y hy) (hcJ.stronglyMeasurableAtFilter hJo y hy)

@@ -29,8 +29,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
     finds it and correctly declares `n` composite.  (`j = 0` is
     impossible: it would force the prime `r` to equal `1`.)
 -/
-import Azurite.Texts.CrandallPomerance.Chapter4.Equation_4_23
-import Mathlib.Data.Nat.ChineseRemainder
+module
+
+public import Azurite.Texts.CrandallPomerance.Chapter4.Equation_4_23
+public import Mathlib.Data.Nat.ChineseRemainder
+
+@[expose] public section
 
 namespace Azurite
 

@@ -36,8 +36,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   by the integer `Σ_x n_x·x`, so (7.6) will materialize as a
   coprimality condition.
 -/
-import Azurite.Texts.CohenLenstra.Lemma_7_3
-import Mathlib.Algebra.Ring.GeomSum
+module
+
+public import Azurite.Texts.CohenLenstra.Lemma_7_3
+public import Mathlib.Algebra.Ring.GeomSum
+
+@[expose] public section
 
 namespace Azurite
 

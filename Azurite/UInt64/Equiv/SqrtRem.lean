@@ -7,11 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.UInt64.Equiv.Basic
-import Azurite.UInt64.SqrtRem
-import Mathlib.Data.Nat.Sqrt
-import Mathlib.Data.UInt
-import Mathlib.Tactic.Ring
+module
+
+public import Azurite.UInt64.Equiv.Basic
+public import Azurite.UInt64.SqrtRem
+public import Mathlib.Data.Nat.Sqrt
+public import Mathlib.Data.UInt
+public import Mathlib.Tactic.Ring
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite.UInt64
 

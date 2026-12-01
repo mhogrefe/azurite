@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section18Spectral
-import Azurite.Texts.DLMF.Chapter1.Section14Mellin
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section18Spectral
+public import Azurite.Texts.DLMF.Chapter1.Section14Mellin
+
+@[expose] public section
 
 /-!
 # DLMF §1.18(v): Hermite's differential equation, `X = (−∞, ∞)`

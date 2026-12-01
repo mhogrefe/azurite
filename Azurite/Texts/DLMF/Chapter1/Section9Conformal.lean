@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section9
-import Mathlib.Analysis.Complex.Conformal
-import Mathlib.Topology.Bornology.BoundedOperation
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Topology.Compactification.OnePoint.Basic
-import Mathlib.Topology.Algebra.Order.Field
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section9
+public import Mathlib.Analysis.Complex.Conformal
+public import Mathlib.Topology.Bornology.BoundedOperation
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+public import Mathlib.Topology.Algebra.Order.Field
+
+@[expose] public section
 
 /-!
 # DLMF §1.9(iv): Conformal Mapping
@@ -320,7 +324,7 @@ theorem dlmf_1_9_44 (hdet : a * d - b * c ≠ 0) {w : ℂ} (hw : -c * w + a ≠ 
     exact div_ne_zero hdet hw'
   refine ⟨hden, ?_⟩
   rw [mobius, div_eq_iff hden, h1, mul_div_assoc', mul_div_assoc', div_add' _ _ _ hw',
-    div_left_inj' hw']
+    div_left_inj₀ hw']
   ring
 
 /-- DLMF 1.9.44, the other composition. -/

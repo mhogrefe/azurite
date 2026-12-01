@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Feldman.Hermite
-import Mathlib.NumberTheory.SiegelsLemma
-import Mathlib.LinearAlgebra.Vandermonde
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.NumberTheory.Real.Irrational
+module
+
+public import Azurite.Theory.Feldman.Hermite
+public import Mathlib.NumberTheory.SiegelsLemma
+public import Mathlib.LinearAlgebra.Vandermonde
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.NumberTheory.Real.Irrational
+
+@[expose] public section
 
 /-!
 # The Gelfond–Schneider theorem for a quadratic exponent and rational values

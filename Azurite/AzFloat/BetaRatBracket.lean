@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.BetaBracket
-import Azurite.AzFloat.GammaRatBracket
+module
+
+public import Azurite.AzFloat.BetaBracket
+public import Azurite.AzFloat.GammaRatBracket
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 ## The bracket of the Beta function of two rationals

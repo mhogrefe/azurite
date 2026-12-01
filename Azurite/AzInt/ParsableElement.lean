@@ -12,11 +12,18 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `intToChars` / `parseIntChars` from `Azurite.AzPolynomial.CoeffChars` and
   routes through the `Int ↔ AzInt` round-trip.
 -/
-import Azurite.AzInt.Basic
-import Azurite.AzInt.Conversion
-import Azurite.AzInt.Equiv.Basic
-import Azurite.AzVector.ParsableElement
-import Azurite.AzPolynomial.StringLemmas
+module
+
+public import Azurite.AzInt.Basic
+public import Azurite.AzInt.Conversion
+public import Azurite.AzInt.Equiv.Basic
+public import Azurite.AzVector.ParsableElement
+public import Azurite.AzPolynomial.StringLemmas
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

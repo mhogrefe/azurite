@@ -13,9 +13,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Proves `toFn (stdBasis i) j = if i = j then 1 else 0`
   and links `stdBasis` to `Pi.single` via `ofFn`.
 -/
-import Azurite.AzVector.Basis
-import Azurite.AzVector.Operations
-import Mathlib.Algebra.Group.Pi.Basic
+module
+
+public import Azurite.AzVector.Basis
+public import Azurite.AzVector.Operations
+public import Mathlib.Algebra.Group.Pi.Basic
+
+@[expose] public section
 
 namespace Azurite
 variable {R : Type _} [Zero R] [One R] {n : Nat}

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Notation_10_5
-import Mathlib.Algebra.Order.Chebyshev
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Notation_10_5
+public import Mathlib.Algebra.Order.Chebyshev
+
+@[expose] public section
 
 /-!
 # BPR Lemma 10.6: the modified Cauchy bound bounds the roots

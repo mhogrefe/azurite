@@ -15,8 +15,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Specializations: `renameInjective` (injective f) and `renameMonotone`
   (strictly monotone f).  Mathlib correspondence lives in the Equiv layer.
 -/
-import Azurite.AzMvPolynomial.Basic
-import Azurite.AzMvPolynomial.CompareEmbed
+module
+
+public import Azurite.AzMvPolynomial.Basic
+public import Azurite.AzMvPolynomial.CompareEmbed
+
+@[expose] public section
 
 namespace Azurite
 

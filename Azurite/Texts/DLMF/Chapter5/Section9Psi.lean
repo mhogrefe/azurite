@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section9BinetArctan
-import Azurite.Texts.DLMF.Chapter1.Section14TableLaplaceLog
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section9BinetArctan
+public import Azurite.Texts.DLMF.Chapter1.Section14TableLaplaceLog
+
+@[expose] public section
 
 /-!
 # DLMF §5.9(ii): the psi function (Binet forms)

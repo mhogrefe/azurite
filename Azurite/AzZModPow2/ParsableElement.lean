@@ -14,11 +14,18 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   decimal of the canonical residue `val`, so it is all digits — the same facade
   feeds the `ParsableCoeff` instance.
 -/
-import Azurite.AzZModPow2.ToString
-import Azurite.AzZModPow2.Parse
-import Azurite.AzVector.ParsableElement
-import Azurite.AzNat.Equiv.ToStringBase
-import Azurite.AzNat.Equiv.ParseBase
+module
+
+public import Azurite.AzZModPow2.ToString
+public import Azurite.AzZModPow2.Parse
+public import Azurite.AzVector.ParsableElement
+public import Azurite.AzNat.Equiv.ToStringBase
+public import Azurite.AzNat.Equiv.ParseBase
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

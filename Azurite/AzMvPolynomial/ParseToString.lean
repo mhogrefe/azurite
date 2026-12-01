@@ -11,10 +11,17 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Round-trip proof: `parseWith F (p.toCharsWith F) = some p`, and its
   default-display specialization `parse (toChars p) = some p`.
 -/
-import Azurite.AzMvPolynomial.Parse
-import Azurite.AzMvPolynomial.ToString
-import Mathlib.Data.List.Sort
-import Mathlib.Data.List.Nodup
+module
+
+public import Azurite.AzMvPolynomial.Parse
+public import Azurite.AzMvPolynomial.ToString
+public import Mathlib.Data.List.Sort
+public import Mathlib.Data.List.Nodup
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

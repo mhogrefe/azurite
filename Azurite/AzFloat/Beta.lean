@@ -7,16 +7,23 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.BetaBracket
-import Azurite.AzFloat.Equiv.BetaCertificate
-import Azurite.AzFloat.RoundToInteger
-import Azurite.AzFloat.Conversion
-import Azurite.AzNat.Combinatorics.Factorial
-import Azurite.AzRat.Instances
-import Azurite.AzRat.Div
-import Azurite.AzInt.Pow
-import Azurite.AzInt.SumProduct
-import Azurite.AzInt.Instances
+module
+
+public import Azurite.AzFloat.BetaBracket
+public import Azurite.AzFloat.Equiv.BetaCertificate
+public import Azurite.AzFloat.RoundToInteger
+public import Azurite.AzFloat.Conversion
+public import Azurite.AzNat.Combinatorics.Factorial
+public import Azurite.AzRat.Instances
+public import Azurite.AzRat.Div
+public import Azurite.AzInt.Pow
+public import Azurite.AzInt.SumProduct
+public import Azurite.AzInt.Instances
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 ## The Beta function `B(a, b) = Γ(a) Γ(b) / Γ(a + b)`

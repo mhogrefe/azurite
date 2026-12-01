@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Mul
-import Azurite.AzNat.Equiv.Mul.ToomCook4
-import Azurite.AzNat.Equiv.Mul.ToomUnbalanced
-import Azurite.AzNat.Equiv.Mul.SchonhageStrassen
+module
+
+public import Azurite.AzNat.Mul
+public import Azurite.AzNat.Equiv.Mul.ToomCook4
+public import Azurite.AzNat.Equiv.Mul.ToomUnbalanced
+public import Azurite.AzNat.Equiv.Mul.SchonhageStrassen
+
+@[expose] public section
 
 /-!
 # Correctness of the multiplication dispatcher

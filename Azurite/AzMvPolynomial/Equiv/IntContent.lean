@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvPolynomial.IntContent
-import Azurite.AzMvPolynomial.Equiv.MonomialOrder
-import Azurite.AzMvPolynomial.Equiv.Algebra
-import Azurite.AzMvPolynomial.Equiv.Gcd
+module
+
+public import Azurite.AzMvPolynomial.IntContent
+public import Azurite.AzMvPolynomial.Equiv.MonomialOrder
+public import Azurite.AzMvPolynomial.Equiv.Algebra
+public import Azurite.AzMvPolynomial.Equiv.Gcd
+
+@[expose] public section
 
 /-!
 # Content and leading-coefficient multiplicativity for `AzMvPolynomial` over `AzInt`

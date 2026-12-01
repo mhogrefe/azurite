@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.Sub
-import Azurite.AzRat.Equiv.Add
-import Azurite.AzRat.Equiv.Unary
+module
+
+public import Azurite.AzRat.Sub
+public import Azurite.AzRat.Equiv.Add
+public import Azurite.AzRat.Equiv.Unary
+
+@[expose] public section
 
 /-!
 # Equivalence of `AzRat` subtraction with `Rat` subtraction

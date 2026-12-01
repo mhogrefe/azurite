@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.LnGammaRat
-import Azurite.AzFloat.Equiv.LnGamma
-import Azurite.AzFloat.Equiv.AcoshBracket
-import Azurite.AzFloat.Equiv.GammaRat
-import Azurite.AzNat.Equiv.Parity
+module
+
+public import Azurite.AzFloat.LnGammaRat
+public import Azurite.AzFloat.Equiv.LnGamma
+public import Azurite.AzFloat.Equiv.AcoshBracket
+public import Azurite.AzFloat.Equiv.GammaRat
+public import Azurite.AzNat.Equiv.Parity
+
+@[expose] public section
 
 /-!
 # Equivalence: `ln Γ` of a rational
@@ -261,7 +265,7 @@ theorem Gamma_pos_iff_floor_odd (q : AzRat) (h0 : q.num ≠ 0) (hs : q.sign = fa
   rw [AzNat.isOdd_iff, AzNat.toNat_div, ← hn]
   have hodd : Odd n ↔ Odd (-(n : ℤ)) := by
     rw [odd_neg]
-    exact (Int.odd_coe_nat n).symm
+    exact (Int.odd_natCast n).symm
   rw [hodd]
   exact Gamma_pos_iff_odd hneg (k := -(n : ℤ)) (by rw [hval]; push_cast; linarith)
     (by rw [hval]; push_cast; linarith)

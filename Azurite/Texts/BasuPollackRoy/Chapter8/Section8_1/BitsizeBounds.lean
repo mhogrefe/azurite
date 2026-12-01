@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.Definition_8_4
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.Definition_8_4
+
+@[expose] public section
 
 /-!
 # BPR §8.1: Bitsize of sums and products of integers

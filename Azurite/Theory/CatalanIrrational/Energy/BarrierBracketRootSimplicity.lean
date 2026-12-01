@@ -14,10 +14,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Polynomial.RuleOfSigns
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Multiset.Filter
-import Azurite.Theory.CatalanIrrational.FirstBarrier.BarrierCaseOneDescartesX0
+module
+
+public import Mathlib.Algebra.Polynomial.RuleOfSigns
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Multiset.Filter
+public import Azurite.Theory.CatalanIrrational.FirstBarrier.BarrierCaseOneDescartesX0
+
+@[expose] public section
 
 namespace OAI
 

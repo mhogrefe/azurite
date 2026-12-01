@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.AlgClosedAlgebraicPuiseux
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Corollary_2_98
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.RiDecomp
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.AlgClosedAlgebraicPuiseux
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Corollary_2_98
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.RiDecomp
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+
+@[expose] public section
 
 /-! # BPR §2.6 — `C⟨ε⟩ = R⟨ε⟩[i]` for `C = R[i]`
 
@@ -78,7 +82,7 @@ theorem isAlgebraic_baseChange : Algebra.IsAlgebraic (RatFunc R) (RatFunc (Ri R)
   have hi : riConst R ∈ AC := by
     rw [mem_algebraicClosure_iff]
     refine ⟨X ^ 2 + 1, ?_, ?_⟩
-    · exact fun h => by simpa using congrArg (Polynomial.coeff · 0) h
+    · exact fun h => by simpa using congrArg (AddMonoidAlgebra.coeff · 0) h
     · rw [map_add, map_pow, aeval_X, map_one, riConst_sq]; ring
   have hX : algebraMap (Ri R)[X] (RatFunc (Ri R)) Polynomial.X ∈ AC := by
     have h1 : algebraMap (Ri R)[X] (RatFunc (Ri R)) Polynomial.X

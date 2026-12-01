@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section9Shanks
-import Azurite.Texts.DLMF.Chapter1.Section14TableLaplace
-import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.RingTheory.PowerSeries.Trunc
-import Mathlib.FieldTheory.RatFunc.Basic
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section9Shanks
+public import Azurite.Texts.DLMF.Chapter1.Section14TableLaplace
+public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.RingTheory.PowerSeries.Trunc
+public import Mathlib.FieldTheory.RatFunc.Basic
+
+@[expose] public section
 
 /-!
 # DLMF §3.11(iv): Padé approximations
@@ -142,7 +146,7 @@ noncomputable def vecPoly {q : ℕ} (b : Fin (q + 1) → K) : K[X] :=
 
 theorem vecPoly_coeff {q : ℕ} (b : Fin (q + 1) → K) (j : Fin (q + 1)) :
     (vecPoly b).coeff j = b j := by
-  simp [vecPoly, Polynomial.finsetSum_coeff, Fin.val_inj]
+  simp [vecPoly, Fin.val_inj]
 
 theorem vecPoly_natDegree {q : ℕ} (b : Fin (q + 1) → K) : (vecPoly b).natDegree ≤ q := by
   refine natDegree_sum_le_of_forall_le _ _ fun j _ => ?_

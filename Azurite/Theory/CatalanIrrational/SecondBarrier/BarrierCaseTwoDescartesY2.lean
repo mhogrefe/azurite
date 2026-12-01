@@ -14,8 +14,24 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Polynomial.RuleOfSigns
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoDescartesY2Group3
+module
+
+public import Mathlib.Algebra.Polynomial.RuleOfSigns
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoDescartesY2Group3
+import all Mathlib.Algebra.Polynomial.CoeffList
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+import all Init.Data.Repr
+import all Init.Data.Int.Repr
+import all Init.Data.String.Basic
+import all Init.Data.String.Defs
+import all Init.Data.String.Slice
+import all Init.Data.String.TakeDrop
+import all Init.Data.String.Pattern.Basic
+import all Init.Data.String.Pattern.String
+
+@[expose] public section
 
 namespace OAI
 
@@ -151,8 +167,7 @@ theorem barrierCase2AYTransform2Explicit_coeff (h : ℕ) (hh : h < 25) :
 theorem barrierCase2AY_transform2_eq_explicit :
     barrierDescartesTransform (barrierCase2AY.map (Rat.castHom ℝ)) 24 (1 / 2) (3 / 4) =
       barrierCase2AYTransform2Explicit := by
-  apply Polynomial.ext
-  intro h
+  ext h
   by_cases hh : h < 25
   · have hc := barrierDescartesTransform_coeff_rat barrierCase2AY
       barrierCase2AYCoefficient 24 (1 / 2) (3 / 4) h barrierCase2AY_coeff_small

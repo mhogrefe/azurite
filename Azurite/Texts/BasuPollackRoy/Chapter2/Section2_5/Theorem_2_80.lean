@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Theorem_2_77
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.InitProjFormula
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.OrderedSentences
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Theorem_2_77
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.InitProjFormula
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.OrderedSentences
+
+@[expose] public section
 
 /-! # BPR Theorem 2.80: Tarski–Seidenberg transfer principle
 

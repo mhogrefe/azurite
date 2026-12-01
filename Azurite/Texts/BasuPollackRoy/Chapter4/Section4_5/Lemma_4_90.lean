@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Definition_4_89
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Algebra.CharP.Algebra
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Definition_4_89
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
+public import Mathlib.Algebra.CharP.Algebra
+
+@[expose] public section
 
 /-!
 # BPR §4.5, Lemma 4.90: a separating linear form of small index exists
@@ -44,7 +48,7 @@ theorem aeval_linearForm (i : ℕ) (x : Fin k → C) :
   rw [map_mul, MvPolynomial.aeval_C, MvPolynomial.aeval_X, map_pow, map_natCast]
 
 /-- The "difference polynomial" `∑_j (x_j − y_j) T^{j−1}` of two points `x, y ∈ Cᵏ`. -/
-private noncomputable def pairPoly (x y : Fin k → C) : Polynomial C :=
+noncomputable def pairPoly (x y : Fin k → C) : Polynomial C :=
   ∑ j : Fin k, Polynomial.C (x j - y j) * Polynomial.X ^ (j : ℕ)
 
 private theorem coeff_pairPoly (x y : Fin k → C) (j : Fin k) :

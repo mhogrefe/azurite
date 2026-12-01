@@ -34,8 +34,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   which `exists_lenstra_witness` provides) is deferred, as for the
   `n − 1` test.
 -/
-import Azurite.AzPolynomial.LenstraTest
-import Azurite.AzPolynomial.EqualDegreeSplitting
+module
+
+public import Azurite.AzPolynomial.LenstraTest
+public import Azurite.AzPolynomial.EqualDegreeSplitting
+
+@[expose] public section
 
 namespace Azurite.AzPolynomial
 

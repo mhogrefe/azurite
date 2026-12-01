@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Theorem_4_33
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.SignedPseudoRemainder
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Theorem_4_33
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.SignedPseudoRemainder
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # BPR Theorem 4.33, non-monic case: exact over an ordered domain

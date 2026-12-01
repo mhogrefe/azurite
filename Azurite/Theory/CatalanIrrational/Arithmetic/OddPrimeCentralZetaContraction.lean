@@ -14,12 +14,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeBlockGathering
-import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeCentralZeta
-import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeGeneralExtraction
-import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeLowerMomentDigits
-import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeResidueGathering
-import Azurite.Theory.CatalanIrrational.Estimates.PalindromicExtractedEntries
+module
+
+public import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeBlockGathering
+public import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeCentralZeta
+public import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeGeneralExtraction
+public import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeLowerMomentDigits
+public import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeResidueGathering
+public import Azurite.Theory.CatalanIrrational.Estimates.PalindromicExtractedEntries
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace OAI
 

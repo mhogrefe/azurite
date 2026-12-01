@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.DigammaBracket
-import Azurite.AzFloat.Equiv.GammaBracket
-import Azurite.AzFloat.Equiv.SinCosBracket
-import Azurite.Theory.Transcendental.DigammaStirling
+module
+
+public import Azurite.AzFloat.DigammaBracket
+public import Azurite.AzFloat.Equiv.GammaBracket
+public import Azurite.AzFloat.Equiv.SinCosBracket
+public import Azurite.Theory.Transcendental.DigammaStirling
+
+@[expose] public section
 
 /-!
 # Equivalence: the bracket of the digamma function

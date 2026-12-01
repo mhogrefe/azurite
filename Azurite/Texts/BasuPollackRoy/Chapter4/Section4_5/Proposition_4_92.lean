@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Lemma_4_90
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Theorem_4_86
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Definition_4_89
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Lemma_4_87
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Theorem_4_72
-import Mathlib.RingTheory.Nullstellensatz
-import Mathlib.RingTheory.Nilpotent.Defs
-import Mathlib.Algebra.CharP.Algebra
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Lemma_4_90
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Theorem_4_86
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Definition_4_89
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Lemma_4_87
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Theorem_4_72
+public import Mathlib.RingTheory.Nullstellensatz
+public import Mathlib.RingTheory.Nilpotent.Defs
+public import Mathlib.Algebra.CharP.Algebra
+
+@[expose] public section
 
 /-!
 # BPR §4.5, Proposition 4.92: a complete set of orthogonal idempotents indexed by the zeros

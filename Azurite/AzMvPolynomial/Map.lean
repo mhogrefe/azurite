@@ -10,8 +10,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Map functions for `AzMvPolynomial` (Fin-indexed).
 -/
-import Azurite.AzMvPolynomial.Basic
-import Mathlib.Algebra.Algebra.Basic
+module
+
+public import Azurite.AzMvPolynomial.Basic
+public import Mathlib.Algebra.Algebra.Basic
+
+@[expose] public section
 
 namespace Azurite
 open AzMvPolynomial

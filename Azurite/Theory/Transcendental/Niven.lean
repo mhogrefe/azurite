@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
-import Mathlib.NumberTheory.Real.Irrational
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
+public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
+public import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
+public import Mathlib.NumberTheory.Real.Irrational
+
+@[expose] public section
 
 /-!
 # Niven's theorem: the rational values of `cos (2πr)`
@@ -211,7 +215,7 @@ theorem not_dvd_num_of_prime_dvd_den {r : ℚ} {p : ℕ} (hp : p.Prime) (h : p �
 
 theorem cos_two_pi_mul_rat_of_den_eq_one {r : ℚ} (h : r.den = 1) :
     Real.cos (2 * Real.pi * r) = 1 := by
-  rw [← Rat.coe_int_num_of_den_eq_one h, Rat.cast_intCast,
+  rw [← Rat.intCast_num_of_den_eq_one h, Rat.cast_intCast,
     show 2 * Real.pi * (r.num : ℝ) = r.num * (2 * Real.pi) by ring]
   exact Real.cos_int_mul_two_pi r.num
 

@@ -7,10 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Feldman.Theorem3
-import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
-import Mathlib.Data.Nat.Size
+module
+
+public import Azurite.Theory.Feldman.Theorem3
+public import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
+public import Mathlib.RingTheory.Polynomial.UniqueFactorization
+public import Mathlib.Data.Nat.Size
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+
+@[expose] public section
 
 /-!
 # Fel'dman's Theorem 4: a transcendence measure of `π`

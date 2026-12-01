@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Basic
-import Azurite.AzPolynomial.Monomial
-import Azurite.AzPolynomial.Eval
-import Azurite.AzPolynomial.Parse
+module
+
+public import Azurite.AzPolynomial.Basic
+public import Azurite.AzPolynomial.Monomial
+public import Azurite.AzPolynomial.Eval
+public import Azurite.AzPolynomial.Parse
+
+@[expose] public section
 
 /-!
 # nth-Root Substitution (Expansion)

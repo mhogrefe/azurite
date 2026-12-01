@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Atanh
-import Azurite.AzFloat.AtanhRat
-import Azurite.AzFloat.Equiv.AsecBracket
-import Azurite.AzFloat.Equiv.AtanRatWithPeriodBracket
-import Azurite.AzFloat.Equiv.RatPowRat
+module
+
+public import Azurite.AzFloat.Atanh
+public import Azurite.AzFloat.AtanhRat
+public import Azurite.AzFloat.Equiv.AsecBracket
+public import Azurite.AzFloat.Equiv.AtanRatWithPeriodBracket
+public import Azurite.AzFloat.Equiv.RatPowRat
+
+@[expose] public section
 
 /-!
 # Equivalence: `atanh x` and `atanh q`

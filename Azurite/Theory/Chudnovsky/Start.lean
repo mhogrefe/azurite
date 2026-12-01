@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Chudnovsky.AuxFunction
-import Azurite.Theory.Chudnovsky.Rep
-import Azurite.Theory.Feldman.Dirichlet
+module
+
+public import Azurite.Theory.Chudnovsky.AuxFunction
+public import Azurite.Theory.Chudnovsky.Rep
+public import Azurite.Theory.Feldman.Dirichlet
+
+@[expose] public section
 
 /-!
 # The arithmetic of the auxiliary function
@@ -94,18 +98,16 @@ theorem pt_wpt (m n : ℤ) : pt D.L D.e D.ϖ (D.wpt m n) = D.ptH m n := by
   have hw : D.wpt m n = D.L.ω₁ / 2 + ((⟨_, D.lat_mem m n⟩ : D.L.lattice) : ℂ) := by
     simp only [wpt, L, pairOf_ω₁]
     ring
-  funext i
-  fin_cases i
-  · show 2 * D.wpt m n = 1 + 2 * m + 2 * n * D.τ
+  have h1 : 2 * D.wpt m n = 1 + 2 * m + 2 * n * D.τ := by
     rw [wpt]
     ring
-  · show D.L.weierstrassP (D.wpt m n) = D.e
+  have h2 : D.L.weierstrassP (D.wpt m n) = D.e := by
     rw [hw, weierstrassP_half_add]
     rfl
-  · show D.L.derivWeierstrassP (D.wpt m n) = 0
+  have h3 : D.L.derivWeierstrassP (D.wpt m n) = 0 := by
     rw [hw, derivWeierstrassP_half_add]
-  · show 2 * weierstrassZeta D.L (D.wpt m n)
-      = D.ϖ * (1 + 2 * m + 2 * n * (D.u + D.v * D.τ))
+  have h4 : 2 * weierstrassZeta D.L (D.wpt m n)
+      = D.ϖ * (1 + 2 * m + 2 * n * (D.u + D.v * D.τ)) := by
     have h := weierstrassZeta_half_add D.L m n
     simp only [L, pairOf_ω₁, pairOf_ω₂, mul_one] at h
     have hw' : D.wpt m n = 1 / 2 + ((m : ℂ) + n * D.τ) := by rw [wpt]; ring
@@ -114,8 +116,7 @@ theorem pt_wpt (m n : ℤ) : pt D.L D.e D.ϖ (D.wpt m n) = D.ptH m n := by
     rw [h, D.hη]
     simp only [ϖ, L]
     ring
-  · rfl
-  · rfl
+  rw [pt, ptH, h1, h2, h3, h4]
 
 theorem norm_wpt_le {m n : ℤ} {H : ℝ} (hm : |(m : ℝ)| ≤ H) (hn : |(n : ℝ)| ≤ H) :
     ‖D.wpt m n‖ ≤ 1 / 2 + 2 * H := by
@@ -378,7 +379,7 @@ theorem iterate_polyQ (c : ℤ) (n Lc J : ℕ) (a : ℕ × ℕ × ℕ × ℕ →
     (dD c)^[n] (polyQ Lc J a) = ∑ x ∈ idx Lc J, a x • (dD c)^[n] (monoQ x) := by
   have h : ∀ P, (dD c)^[n] P
       = (((dD c : MvPolynomial (Fin 6) ℤ →ₗ[ℤ] MvPolynomial (Fin 6) ℤ)) ^ n) P := fun P =>
-    (Module.End.pow_apply _ n P).symm
+    (pow_apply_eq_iterate (dD c : MvPolynomial (Fin 6) ℤ →ₗ[ℤ] MvPolynomial (Fin 6) ℤ) n P).symm
   simp only [h, polyQ, map_sum, map_zsmul]
 
 theorem norm_aeval_le_ml1 {σ : Type*} [Fintype σ] {x : σ → ℂ} {Xb : ℝ} (hX1 : 1 ≤ Xb)

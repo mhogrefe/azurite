@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.Bernoulli
-import Azurite.AzRat.Equiv.Construct
-import Azurite.AzNat.Equiv.Combinatorics.TangentNumbers
-import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.AzNat.Equiv.Sub
+module
+
+public import Azurite.AzRat.Bernoulli
+public import Azurite.AzRat.Equiv.Construct
+public import Azurite.AzNat.Equiv.Combinatorics.TangentNumbers
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Azurite.AzNat.Equiv.Sub
+
+@[expose] public section
 
 /-!
 # Equivalence: Bernoulli numbers

@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvPolynomial.SumAlgEquiv
-import Azurite.AzMvPolynomial.Equiv.Eval2
-import Azurite.AzMvPolynomial.Equiv.Rename
-import Azurite.AzMvPolynomial.Equiv.RenameHom
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.Algebra.MvPolynomial.Rename
+module
+
+public import Azurite.AzMvPolynomial.SumAlgEquiv
+public import Azurite.AzMvPolynomial.Equiv.Eval2
+public import Azurite.AzMvPolynomial.Equiv.Rename
+public import Azurite.AzMvPolynomial.Equiv.RenameHom
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.Algebra.MvPolynomial.Rename
+
+@[expose] public section
 
 /-!
 # Equivalence: `AzMvPolynomial.sumEquiv` ↔ Mathlib `MvPolynomial.eval₂`
@@ -435,21 +439,21 @@ private theorem forward_reverse_eval₂_eq_id
              MvPolynomial.coe_eval₂Hom] at h
   exact h
 
-private lemma left_inv_aux (p : AzMvPolynomial (m+n) R ord) :
+lemma left_inv_aux (p : AzMvPolynomial (m+n) R ord) :
     sumEquivSymm (sumEquiv p) = p :=
   toMvPoly_injective (by
     rw [AzMvPolynomial.toMvPoly_sumEquivSymm,
         AzMvPolynomial.toMvPoly_map_sumEquiv]
     exact reverse_forward_eval₂_eq_id p.toMvPoly)
 
-private lemma right_inv_aux (q : AzMvPolynomial m (AzMvPolynomial n R ord) ord) :
+lemma right_inv_aux (q : AzMvPolynomial m (AzMvPolynomial n R ord) ord) :
     sumEquiv (sumEquivSymm q) = q :=
   map_toMvPoly_bridge_injective (by
     rw [AzMvPolynomial.toMvPoly_map_sumEquiv,
         AzMvPolynomial.toMvPoly_sumEquivSymm]
     apply forward_reverse_eval₂_eq_id)
 
-private lemma map_add_aux (p q : AzMvPolynomial (m+n) R ord) :
+lemma map_add_aux (p q : AzMvPolynomial (m+n) R ord) :
     sumEquiv (p + q) = sumEquiv p + sumEquiv q :=
   map_toMvPoly_bridge_injective (by
     rw [toMvPoly_add, map_add,
@@ -458,7 +462,7 @@ private lemma map_add_aux (p q : AzMvPolynomial (m+n) R ord) :
         AzMvPolynomial.toMvPoly_map_sumEquiv,
         toMvPoly_add, MvPolynomial.eval₂_add])
 
-private lemma map_mul_aux (p q : AzMvPolynomial (m+n) R ord) :
+lemma map_mul_aux (p q : AzMvPolynomial (m+n) R ord) :
     sumEquiv (p * q) = sumEquiv p * sumEquiv q :=
   map_toMvPoly_bridge_injective (by
     rw [toMvPoly_mul, map_mul,
@@ -467,7 +471,7 @@ private lemma map_mul_aux (p q : AzMvPolynomial (m+n) R ord) :
         AzMvPolynomial.toMvPoly_map_sumEquiv,
         toMvPoly_mul, MvPolynomial.eval₂_mul])
 
-private lemma commutes_aux (r : R) :
+lemma commutes_aux (r : R) :
     sumEquiv ((algebraMap R (AzMvPolynomial (m+n) R ord)) r) =
       algebraMap R (AzMvPolynomial m (AzMvPolynomial n R ord) ord) r :=
   map_toMvPoly_bridge_injective (by

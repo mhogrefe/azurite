@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Interval
-import Azurite.AzFloat.Equiv.ExpApprox
-import Azurite.AzFloat.Equiv.PiBracket
-import Azurite.AzFloat.Equiv.Sum
-import Azurite.AzRat.Equiv.LogBase2
+module
+
+public import Azurite.AzFloat.Interval
+public import Azurite.AzFloat.Equiv.ExpApprox
+public import Azurite.AzFloat.Equiv.PiBracket
+public import Azurite.AzFloat.Equiv.Sum
+public import Azurite.AzRat.Equiv.LogBase2
+
+@[expose] public section
 
 /-!
 # Soundness of interval evaluation

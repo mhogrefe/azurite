@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.BetaRatBracket
-import Azurite.AzFloat.Equiv.BetaCertificate
-import Azurite.AzFloat.Equiv.GammaRatBracket
-import Azurite.AzFloat.Equiv.PowRat
-import Azurite.AzFloat.Equiv.RatPowRat
-import Azurite.AzRat.Equiv.Add
+module
+
+public import Azurite.AzFloat.BetaRatBracket
+public import Azurite.AzFloat.Equiv.BetaCertificate
+public import Azurite.AzFloat.Equiv.GammaRatBracket
+public import Azurite.AzFloat.Equiv.PowRat
+public import Azurite.AzFloat.Equiv.RatPowRat
+public import Azurite.AzRat.Equiv.Add
+
+@[expose] public section
 
 /-!
 # The Beta function of two rationals: convergence and the Ziv certificate

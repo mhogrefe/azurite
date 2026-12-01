@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section5LaplaceExpansion
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section5LaplaceExpansion
+
+@[expose] public section
 
 /-!
 # DLMF §2.5(iii), 2.5.44: the explicit expansion for `κ = 0`

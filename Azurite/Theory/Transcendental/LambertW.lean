@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section13Real
-import Azurite.Theory.Transcendental.Exp
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section13Real
+public import Azurite.Theory.Transcendental.Exp
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 
 /-!
 # The real Lambert `W` function: enclosures, Lipschitz bounds, irrationality

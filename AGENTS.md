@@ -35,6 +35,27 @@ Instead:
 2. Import only that specific module (e.g., `import Mathlib.Algebra.Polynomial.Basic` or `import Mathlib.Data.List.Basic`).
 3. If a theorem is available natively in Lean 4 Core (e.g., in `Init.Data`), you do not need to import anything from Mathlib or Batteries at all! Always check if Core has what you need first.
 
+### Library files are modules
+Every library file (everything under `Azurite/` except `Tests/`, `Benchmark/`, `Oracle/`, `*/Tune.lean` and a few example files that nothing imports) is a Lean *module*:
+
+```lean
+module
+
+public import Azurite.AzNat.Basic
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+```
+
+Mathlib hides the bodies of several hundred definitions (real arithmetic, `tsum`, `nhds`, `fderiv`, the Bochner integral, …) from importing modules; a file that is not a module sees them all, and then the elaborator unfolds them and proofs time out. What this means in practice:
+
+1. **Import what you use.** Mathlib files import what they need only for proofs privately, so lemmas, instances and tactics are not inherited through Mathlib's import chains: import `Mathlib.Tactic.Ring` to use `ring`, the file that states a lemma to use the lemma.
+2. **`private` is strict.** A public definition, instance or theorem statement cannot mention a private declaration. Private *lemmas used only inside proofs* are fine.
+3. **No `#guard` in library files.** A module cannot evaluate imported functions at elaboration time. Tests go in the `Tests/` directory of the top-level directory (`Azurite/AzNat/Tests/Foo.lean` for `Azurite/AzNat/Foo.lean`), which are ordinary files.
+4. **Unfolding a definition that its library does not expose** (`UInt64.log2`, `Nat.isPowerOfTwo`, `List.splitOn`, `Polynomial.coeffList`, …) needs `import all <its module>` in the file that unfolds it. The same holds for kernel evaluation: `decide` and `decide +kernel` on `Az*` arithmetic need `import all Init.Data.UInt.Log2`, `Init.Data.Fin.Log2` and `Init.Data.BitVec.BasicAux`, and for decimal output the `Init.Data.Repr` and `Init.Data.String.*` modules (copy the list from a file that does it, e.g. `Azurite/Texts/DLMF/Chapter3/Section12.lean`). Do not `import all Init.Data.Array.Basic` widely: it slows elaboration.
+5. **Proofs inside a statement** (an index bound `a[i]'(by …)`) are stored as separate constants, so `unfold f` followed by `rw` may be rejected; use `simp only [f, …]` instead.
+6. `theorem foo : a = b := rfl` requires everything unfolded to be exposed; write `:= by rfl` when it is not.
+
 # Conventions
 
 Where Azurite has no rule of its own, **follow the Lean core and Mathlib conventions**

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_34
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Jumps
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_34
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Jumps
+
+@[expose] public section
 
 /-!
 # BPR Definition 2.53: Cauchy index

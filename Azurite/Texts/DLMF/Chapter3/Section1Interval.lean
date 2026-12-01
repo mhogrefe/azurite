@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter3.Section1
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section1
+
+@[expose] public section
 
 /-!
 # DLMF §3.1(ii): interval arithmetic

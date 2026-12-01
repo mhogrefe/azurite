@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section4CoalescingDisc
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section4CoalescingDisc
+
+@[expose] public section
 
 /-!
 # The linearized normal-form map on the disc algebra

@@ -7,10 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvRationalFunction.Parse
-import Azurite.AzMvRationalFunction.Equiv.Basic
-import Azurite.AzMvPolynomial.ParseToString
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Azurite.AzMvRationalFunction.Parse
+public import Azurite.AzMvRationalFunction.Equiv.Basic
+public import Azurite.AzMvPolynomial.ParseToString
+public import Batteries.Tactic.OpenPrivate
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Round-trip: `parseStrWith F (toStrWith F r) = some r`
@@ -193,7 +200,6 @@ private theorem h40 : ('(' : Char).toNat = 40 ∨ ('(' : Char).toNat = 41
 private theorem h47 : ('/' : Char).toNat = 40 ∨ ('/' : Char).toNat = 41
     ∨ ('/' : Char).toNat = 47 := by decide
 
-open private splitSlashAux from Azurite.AzMvRationalFunction.Parse
 
 private theorem splitSlash_eq (cs : List Char) : splitSlash cs = splitSlashAux cs [] := rfl
 

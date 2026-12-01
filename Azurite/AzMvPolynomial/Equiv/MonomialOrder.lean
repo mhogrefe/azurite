@@ -15,11 +15,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `Azurite.AzMvPolynomial.Equiv.MonomialOrder`, with proofs re-done on top of
   `MonicMonomial`.
 -/
-import Azurite.AzMvPolynomial.Equiv.Basic
-import Azurite.AzMvPolynomial.CompareEmbed
-import Mathlib.Data.Finsupp.PWO
-import Mathlib.RingTheory.MvPolynomial.MonomialOrder
-import Mathlib.Order.WellFounded
+module
+
+public import Azurite.AzMvPolynomial.Equiv.Basic
+public import Azurite.AzMvPolynomial.CompareEmbed
+public import Mathlib.Data.Finsupp.PWO
+public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
+public import Mathlib.Order.WellFounded
+
+@[expose] public section
 
 namespace Azurite
 

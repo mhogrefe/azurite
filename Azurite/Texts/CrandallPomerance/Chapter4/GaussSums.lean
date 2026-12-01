@@ -55,10 +55,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   polynomial normal form of the tower IS the book's unique
   representation.
 -/
-import Mathlib.NumberTheory.GaussSum
-import Mathlib.RingTheory.RootsOfUnity.Lemmas
-import Mathlib.NumberTheory.MulChar.Lemmas
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Mathlib.NumberTheory.GaussSum
+public import Mathlib.RingTheory.RootsOfUnity.Lemmas
+public import Mathlib.NumberTheory.MulChar.Lemmas
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 namespace Azurite
 

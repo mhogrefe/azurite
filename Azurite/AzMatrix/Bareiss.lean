@@ -23,9 +23,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Setting `i = j = ⟨k, _⟩` selects rows and columns `0, …, k`, recovering
   the principal `(k+1)`-th minor of `M` (`bareissMinor_eq_principalMinor`).
 -/
-import Azurite.AzMatrix.Basic
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import Azurite.AzMatrix.Basic
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+
+@[expose] public section
 
 namespace Azurite
 

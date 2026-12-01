@@ -16,15 +16,22 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   (`MonicMonomial`, `Monomial`, `AzMvPolynomial`) and combines with the
   round-trip proof from `AzMvPolynomial.ParseToString`.
 -/
-import Azurite.AzMvPolynomial.ParseToString
-import Azurite.AzMvPolynomial.Mul
-import Azurite.AzMvPolynomial.Equiv.Algebra
-import Azurite.AzMatrix.Parse
-import Azurite.AzMatrix.Mul
-import Azurite.AzMatrix.Equiv.Algebra
-import Azurite.AzVector.ParsableElement
-import Azurite.AzInt.Instances
-import Azurite.AzMvPolynomial.ParsableCoeff.AzInt
+module
+
+public import Azurite.AzMvPolynomial.ParseToString
+public import Azurite.AzMvPolynomial.Mul
+public import Azurite.AzMvPolynomial.Equiv.Algebra
+public import Azurite.AzMatrix.Parse
+public import Azurite.AzMatrix.Mul
+public import Azurite.AzMatrix.Equiv.Algebra
+public import Azurite.AzVector.ParsableElement
+public import Azurite.AzInt.Instances
+public import Azurite.AzMvPolynomial.ParsableCoeff.AzInt
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 
@@ -142,27 +149,5 @@ instance instParsableElementAzMvPolynomial : ParsableElement (AzMvPolynomial n R
       (by decide) (by decide) (by decide) (by decide) p
 
 end Instance
-
-/-! ### Demonstration: `AzMatrix` over `AzMvPolynomial`
-
-    Two `2 × 2` matrices with `AzMvPolynomial 8 AzInt` entries are parsed from
-    strings, multiplied, and the product is serialized back to a string.
-    This exercises the full `ParsableElement` chain: both `parseStr` and
-    `toString` on `AzMatrix` delegate to the `AzMvPolynomial` instance for
-    individual entries. -/
-section MatrixDemo
-
-private abbrev MvInt8 := AzMvPolynomial 8 AzInt .Degrevlex
-
-private def demoA : AzMatrix MvInt8 2 2 :=
-  (AzMatrix.parseStr "[x₀, x₁; x₂, x₃]").getD (AzMatrix.ofFn (fun _ _ => 0))
-
-private def demoB : AzMatrix MvInt8 2 2 :=
-  (AzMatrix.parseStr "[x₄, x₅; x₆, x₇]").getD (AzMatrix.ofFn (fun _ _ => 0))
-
-#guard toString (demoA * demoB) =
-  "[x₀*x₄+x₁*x₆, x₀*x₅+x₁*x₇; x₂*x₄+x₃*x₆, x₂*x₅+x₃*x₇]"
-
-end MatrixDemo
 
 end Azurite

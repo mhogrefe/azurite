@@ -14,9 +14,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Data.Int.Basic
-import Mathlib.Data.Rat.Defs
-import Azurite.Theory.CatalanIrrational.Polynomial.FixedBaseCertificateTransfer
+module
+
+public import Mathlib.Data.Int.Basic
+public import Mathlib.Data.Rat.Defs
+public import Azurite.Theory.CatalanIrrational.Polynomial.FixedBaseCertificateTransfer
+
+@[expose] public section
 
 namespace OAI
 

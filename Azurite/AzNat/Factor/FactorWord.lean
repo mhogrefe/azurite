@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Algorithm.PrimeSieve
-import Azurite.AzNat.Gcd.Binary
-import Azurite.AzNat.Montgomery
-import Azurite.UInt64.MulWithCarry
+module
+
+public import Azurite.Algorithm.PrimeSieve
+public import Azurite.AzNat.Gcd.Binary
+public import Azurite.AzNat.Montgomery
+public import Azurite.UInt64.MulWithCarry
+
+@[expose] public section
 
 /-!
 # Factoring a number below `2^63` in machine words

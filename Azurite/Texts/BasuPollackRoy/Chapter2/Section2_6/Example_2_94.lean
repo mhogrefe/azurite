@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.CharacteristicPolynomial
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Infinitesimal
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.CharacteristicPolynomial
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Infinitesimal
+
+@[expose] public section
 
 /-! # BPR §2.6 Example 2.94 — a Newton diagram
 
@@ -40,19 +44,19 @@ theorem single_coeff_ne_zero_iff {e r : ℚ} {c : R} (hc : c ≠ 0) :
 
 theorem coe_coeff0 :
     ((exP.coeff 0 : PuiseuxSeries R) : HahnSeries ℚ R) = HahnSeries.single 1 1 := by
-  rw [show (exP (R := R)).coeff 0 = puiseuxEps from by simp [exP, coeff_monomial], puiseuxEps_coe]
+  rw [show (exP (R := R)).coeff 0 = puiseuxEps from by simp [exP], puiseuxEps_coe]
 
 theorem coe_coeff4 :
     ((exP.coeff 4 : PuiseuxSeries R) : HahnSeries ℚ R) = HahnSeries.single 1 1 := by
-  rw [show (exP (R := R)).coeff 4 = puiseuxEps from by simp [exP, coeff_monomial], puiseuxEps_coe]
+  rw [show (exP (R := R)).coeff 4 = puiseuxEps from by simp [exP], puiseuxEps_coe]
 
 theorem coe_coeff5 :
     ((exP.coeff 5 : PuiseuxSeries R) : HahnSeries ℚ R) = HahnSeries.single 1 1 := by
-  rw [show (exP (R := R)).coeff 5 = puiseuxEps from by simp [exP, coeff_monomial], puiseuxEps_coe]
+  rw [show (exP (R := R)).coeff 5 = puiseuxEps from by simp [exP], puiseuxEps_coe]
 
 theorem coe_coeff2 :
     ((exP.coeff 2 : PuiseuxSeries R) : HahnSeries ℚ R) = HahnSeries.single 2 (-2) := by
-  rw [show (exP (R := R)).coeff 2 = -(2 * puiseuxEps ^ 2) from by simp [exP, coeff_monomial],
+  rw [show (exP (R := R)).coeff 2 = -(2 * puiseuxEps ^ 2) from by simp [exP],
     Subfield.coe_neg, Subfield.coe_mul, coe_eps_sq,
     show ((2 : PuiseuxSeries R) : HahnSeries ℚ R) = HahnSeries.single 0 2 from by
       rw [show ((2 : PuiseuxSeries R) : HahnSeries ℚ R) = (2 : HahnSeries ℚ R) from by norm_cast,
@@ -62,7 +66,7 @@ theorem coe_coeff2 :
 
 theorem coe_coeff3 :
     ((exP.coeff 3 : PuiseuxSeries R) : HahnSeries ℚ R) = HahnSeries.single 0 (-1) := by
-  rw [show (exP (R := R)).coeff 3 = -1 from by simp [exP, coeff_monomial],
+  rw [show (exP (R := R)).coeff 3 = -1 from by simp [exP],
     show ((-1 : PuiseuxSeries R) : HahnSeries ℚ R) = (-1 : HahnSeries ℚ R) from by norm_cast,
     ← HahnSeries.C_apply]
   norm_num
@@ -76,13 +80,13 @@ theorem exP_newtonDiagram [CharZero R] :
   rcases Nat.lt_or_ge i 6 with hlt | hge
   · interval_cases i
     · rw [coe_coeff0, single_coeff_ne_zero_iff (one_ne_zero)]; simp
-    · rw [show (exP (R := R)).coeff 1 = 0 from by simp [exP, coeff_monomial]]; simp
+    · rw [show (exP (R := R)).coeff 1 = 0 from by simp [exP]]; simp
     · rw [coe_coeff2, single_coeff_ne_zero_iff (by norm_num : (-2 : R) ≠ 0)]; simp
     · rw [coe_coeff3, single_coeff_ne_zero_iff (by norm_num : (-1 : R) ≠ 0)]; simp
     · rw [coe_coeff4, single_coeff_ne_zero_iff (one_ne_zero)]; simp
     · rw [coe_coeff5, single_coeff_ne_zero_iff (one_ne_zero)]; simp
   · rw [show (exP (R := R)).coeff i = 0 from by
-        simp only [exP, coeff_add, coeff_monomial]
+        simp only [exP, coeff_add, coeff_monomial_apply]
         rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
           ite_eq_right (by omega)]
         ring]
@@ -95,7 +99,7 @@ theorem order0 : puiseuxOrder R (exP.coeff 0 : PuiseuxSeries R) = ((1 : ℚ) : W
   rw [puiseuxOrder, coe_coeff0, HahnSeries.orderTop_single one_ne_zero]
 
 theorem order1 : puiseuxOrder R (exP.coeff 1 : PuiseuxSeries R) = ⊤ := by
-  rw [show (exP (R := R)).coeff 1 = 0 from by simp [exP, coeff_monomial], puiseuxOrder]; simp
+  rw [show (exP (R := R)).coeff 1 = 0 from by simp [exP], puiseuxOrder]; simp
 
 theorem order2 [CharZero R] :
     puiseuxOrder R (exP.coeff 2 : PuiseuxSeries R) = ((2 : ℚ) : WithTop ℚ) := by
@@ -196,12 +200,12 @@ theorem natDegree_exP : (exP (R := R)).natDegree = 5 := by
   apply le_antisymm
   · apply Polynomial.natDegree_le_iff_coeff_eq_zero.mpr
     intro m hm
-    simp only [exP, coeff_add, coeff_monomial]
+    simp only [exP, coeff_add, coeff_monomial_apply]
     rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
       ite_eq_right (by omega)]
     ring
   · apply Polynomial.le_natDegree_of_ne_zero
-    rw [show (exP (R := R)).coeff 5 = puiseuxEps from by simp [exP, coeff_monomial]]
+    rw [show (exP (R := R)).coeff 5 = puiseuxEps from by simp [exP]]
     exact puiseuxEps_ne_zero
 
 /-- Every point of the Newton diagram lies on or above the edge `E = [(0,1), (3,0)]`. -/

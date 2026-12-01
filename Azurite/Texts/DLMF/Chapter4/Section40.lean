@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section24
-import Azurite.Texts.DLMF.Chapter4.Section32
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section24
+public import Azurite.Texts.DLMF.Chapter4.Section32
+
+@[expose] public section
 
 /-!
 # DLMF §4.40 Integrals (hyperbolic functions)

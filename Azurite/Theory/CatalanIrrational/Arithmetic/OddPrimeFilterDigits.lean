@@ -14,11 +14,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Data.Nat.Choose.Lucas
-import Mathlib.FieldTheory.Finite.Basic
-import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeOddBoundaryValuation
-import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeWeight
-import Azurite.Theory.CatalanIrrational.Determinants.RealColumnDeterminant
+module
+
+public import Mathlib.Data.Nat.Choose.Lucas
+public import Mathlib.FieldTheory.Finite.Basic
+public import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeOddBoundaryValuation
+public import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeWeight
+public import Azurite.Theory.CatalanIrrational.Determinants.RealColumnDeterminant
+
+@[expose] public section
 
 namespace OAI
 
@@ -72,7 +76,7 @@ private theorem prime_sum_integral {p : ℕ} [Fact p.Prime] {α : Type*}
 private theorem prime_nat_den_valuation {p k : ℕ} (hk0 : 0 < k) (hk : k < p) :
     padicValRat p (k : ℚ) = 0 := by
   rw [padicValRat.of_nat,
-    padicValNat.eq_zero_of_not_dvd (Nat.not_dvd_of_pos_of_lt hk0 hk)]
+    multiplicity_eq_zero_of_not_dvd (Nat.not_dvd_of_pos_of_lt hk0 hk)]
   norm_num
 
 theorem centralCoeff_odd_prime_valuation_zero_of_lt {p l : ℕ}
@@ -90,7 +94,7 @@ theorem momentScalar_even_odd_prime_valuation_zero_of_lt {p l : ℕ}
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have htwo : padicValRat p (2 : ℚ) = 0 := by
     rw [show (2 : ℚ) = ((2 : ℕ) : ℚ) by norm_num,
-      padicValRat.of_nat, padicValNat_primes hp2]
+      padicValRat.of_nat, multiplicity_primes hp2]
     norm_num
   have hden : ((2 * l + 1 : ℕ) : ℚ) ≠ 0 := by positivity
   have hndvd : ¬p ∣ 2 * l + 1 :=
@@ -98,7 +102,7 @@ theorem momentScalar_even_odd_prime_valuation_zero_of_lt {p l : ℕ}
   rw [momentScalar_even,
     padicValRat.div (by norm_num) (mul_ne_zero hden (centralCoeff_ne_zero l)),
     padicValRat.mul hden (centralCoeff_ne_zero l), htwo,
-    padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd hndvd,
+    padicValRat.of_nat, multiplicity_eq_zero_of_not_dvd hndvd,
     centralCoeff_odd_prime_valuation_zero_of_lt hp hp2 (by omega)]
   norm_num
 
@@ -118,7 +122,7 @@ theorem boundaryMinus_odd_prime_valuation_nonneg {p : ℕ} (hp : p.Prime) (hp2 :
   have : Fact p.Prime := ⟨hp⟩
   revert hn
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro hn
     cases n with
     | zero => simp
@@ -143,11 +147,11 @@ theorem boundaryPlus_odd_prime_valuation_nonneg {p : ℕ} (hp : p.Prime) (hp2 : 
   have htwo : padicValRat p (2 : ℚ) = 0 := by
     have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
     rw [show (2 : ℚ) = ((2 : ℕ) : ℚ) by norm_num,
-      padicValRat.of_nat, padicValNat_primes hp2]
+      padicValRat.of_nat, multiplicity_primes hp2]
     norm_num
   revert hn
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro hn
     cases n with
     | zero => simp
@@ -225,7 +229,7 @@ theorem nat_fraction_reduced_residue {p : ℕ} [hp : Fact p.Prime] (n d : ℕ)
   have hdq : (d : ℚ) ≠ 0 := by exact_mod_cast hd0
   have hdnot : ¬p ∣ d := fun h => hd ((ZMod.natCast_eq_zero_iff d p).mpr h)
   have hdval : padicValRat p (d : ℚ) = 0 := by
-    rw [padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd hdnot]
+    rw [padicValRat.of_nat, multiplicity_eq_zero_of_not_dvd hdnot]
     norm_num
   have hqval : 0 ≤ padicValRat p q := by
     by_cases hn : n = 0

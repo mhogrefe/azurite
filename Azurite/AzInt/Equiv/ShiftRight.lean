@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzInt.ShiftRight
-import Azurite.AzInt.Equiv.ShiftRightRound
-import Mathlib.Algebra.Order.Floor.Ring
+module
+
+public import Azurite.AzInt.ShiftRight
+public import Azurite.AzInt.Equiv.ShiftRightRound
+public import Mathlib.Algebra.Order.Floor.Ring
+
+@[expose] public section
 
 namespace Azurite
 open RoundingTarget

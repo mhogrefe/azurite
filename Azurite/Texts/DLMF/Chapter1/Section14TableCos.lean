@@ -8,10 +8,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14CosSin
-import Azurite.Texts.DLMF.Chapter1.Section14TableFresnel
-import Azurite.Texts.DLMF.Chapter1.Section14TableHyperbolic
-import Azurite.Texts.DLMF.Chapter1.Section14LaplaceInversion
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14CosSin
+public import Azurite.Texts.DLMF.Chapter1.Section14TableFresnel
+public import Azurite.Texts.DLMF.Chapter1.Section14TableHyperbolic
+public import Azurite.Texts.DLMF.Chapter1.Section14LaplaceInversion
+
+@[expose] public section
 
 /-!
 # DLMF Table 1.14.2: Fourier cosine transforms

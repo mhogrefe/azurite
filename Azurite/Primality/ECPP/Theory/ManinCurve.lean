@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Primality.ECPP.Theory.Hasse
-import Azurite.Primality.ECPP.Theory.ManinHeight
+module
+
+public import Azurite.Primality.ECPP.Theory.Hasse
+public import Azurite.Primality.ECPP.Theory.ManinHeight
+
+@[expose] public section
 
 /-!
 # Manin's proof of the Hasse bound: the curve over the function field

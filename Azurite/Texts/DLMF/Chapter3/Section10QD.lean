@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section10Series
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section10Series
+
+@[expose] public section
 
 /-!
 # DLMF §3.10(ii): correctness of the quotient-difference algorithm

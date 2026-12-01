@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Pochhammer
-import Azurite.AzFloat.Equiv.Beta
-import Azurite.Texts.BrentZimmermann.Chapter4.ArgumentReduction
-import Mathlib.RingTheory.Polynomial.Pochhammer
+module
+
+public import Azurite.AzFloat.Pochhammer
+public import Azurite.AzFloat.Equiv.Beta
+public import Azurite.Texts.BrentZimmermann.Chapter4.ArgumentReduction
+public import Mathlib.RingTheory.Polynomial.Pochhammer
+
+@[expose] public section
 
 /-!
 # Equivalence: Pochhammer's symbol

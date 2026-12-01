@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.FieldTheory.AlgebraicClosure
-import Mathlib.FieldTheory.IsRealClosed.Basic
-import Mathlib.Algebra.Ring.SumsOfSquares
+module
+
+public import Mathlib.FieldTheory.AlgebraicClosure
+public import Mathlib.FieldTheory.IsRealClosed.Basic
+public import Mathlib.Algebra.Ring.SumsOfSquares
+
+@[expose] public section
 
 /-! # BPR §2.1 Exercise 2.10 — the real closure as a relative algebraic closure
 

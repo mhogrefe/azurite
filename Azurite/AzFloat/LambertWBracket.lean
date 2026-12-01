@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Exp
-import Azurite.AzFloat.Ln
-import Azurite.AzFloat.Sqrt
-import Azurite.AzFloat.Float64
-import Azurite.AzFloat.PowBracket
-import Azurite.AzFloat.Interval
+module
+
+public import Azurite.AzFloat.Exp
+public import Azurite.AzFloat.Ln
+public import Azurite.AzFloat.Sqrt
+public import Azurite.AzFloat.Float64
+public import Azurite.AzFloat.PowBracket
+public import Azurite.AzFloat.Interval
+
+@[expose] public section
 
 /-!
 ## Brackets of the real Lambert `W` function

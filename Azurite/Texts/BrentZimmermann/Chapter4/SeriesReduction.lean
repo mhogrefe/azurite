@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BrentZimmermann.Chapter4.CoefficientRatio
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+module
+
+public import Azurite.Texts.BrentZimmermann.Chapter4.CoefficientRatio
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+
+@[expose] public section
 
 /-!
 # Brent–Zimmermann §4.4.1–4.4.2: Direct evaluation, and power series with argument reduction

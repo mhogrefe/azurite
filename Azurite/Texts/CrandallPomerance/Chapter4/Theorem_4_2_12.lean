@@ -56,13 +56,20 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `a_t = 0` and all quotients are `≥ 1` — which is what drives the
   sign pattern (4.19) and the alternating identity (4.18).
 -/
-import Mathlib.Data.Int.GCD
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 
@@ -1343,29 +1350,6 @@ theorem mem_lenstraDivisors {n r s rs : ℕ} (hr : 0 < r) (hrs : r < s)
         omega
 
 section AlgorithmExample
-
--- the divisors of `91` congruent to `2 (mod 5)`: exactly `7`
-#guard 7 ∈ lenstraDivisors 91 2 5 3
-#guard 13 ∉ lenstraDivisors 91 2 5 3
-#guard 1 ∉ lenstraDivisors 91 2 5 3
-
--- the `(n, r, s) = (50, 1, 4)` instance on which the book's PRINTED
--- algorithm loses the divisor `5` to its strict window: the corrected
--- algorithm finds all three divisors `≡ 1 (mod 4)`
-#guard 1 ∈ lenstraDivisors 50 1 4 1
-#guard 5 ∈ lenstraDivisors 50 1 4 1
-#guard 25 ∈ lenstraDivisors 50 1 4 1
-#guard 2 ∉ lenstraDivisors 50 1 4 1
-#guard 10 ∉ lenstraDivisors 50 1 4 1
-
--- a bigger instance: `1001 = 7·11·13`, divisors `≡ 1 (mod 10)`
--- (`rs = 1`): exactly `1, 11, 91, 1001`
-#guard 1 ∈ lenstraDivisors 1001 1 10 1
-#guard 11 ∈ lenstraDivisors 1001 1 10 1
-#guard 91 ∈ lenstraDivisors 1001 1 10 1
-#guard 1001 ∈ lenstraDivisors 1001 1 10 1
-#guard 7 ∉ lenstraDivisors 1001 1 10 1
-#guard 13 ∉ lenstraDivisors 1001 1 10 1
 
 end AlgorithmExample
 

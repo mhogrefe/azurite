@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BrentZimmermann.Chapter4.InverseRoot
+module
+
+public import Azurite.Texts.BrentZimmermann.Chapter4.InverseRoot
+
+@[expose] public section
 
 /-!
 # Brent–Zimmermann §4.2.2: Newton's method for reciprocals

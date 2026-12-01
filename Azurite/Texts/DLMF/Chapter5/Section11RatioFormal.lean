@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.RingTheory.PowerSeries.Derivative
-import Mathlib.RingTheory.PowerSeries.WellKnown
-import Mathlib.NumberTheory.Bernoulli
-import Mathlib.Analysis.Complex.Basic
+module
+
+public import Mathlib.RingTheory.PowerSeries.Derivative
+public import Mathlib.RingTheory.PowerSeries.WellKnown
+public import Mathlib.NumberTheory.Bernoulli
+public import Mathlib.Analysis.Complex.Basic
+
+@[expose] public section
 
 /-!
 # DLMF §5.11(iii): formal series for the gamma ratios

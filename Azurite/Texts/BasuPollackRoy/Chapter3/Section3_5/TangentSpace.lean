@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.Proposition_3_26
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.Proposition_3_26
+
+@[expose] public section
 
 /-! # BPR §3.5 — the tangent space `T_x(M)`
 
@@ -55,7 +59,7 @@ noncomputable def tangentSpaceDir (g : Fin k → Fin k → (Fin k → R) → R) 
   Submodule.map (Matrix.mulVecLin (jacobianMatrix g 0)) (coordSubmodule k ℓ)
 
 /-- **BPR definition (tangent space).** `T_x(M) = x + dϕ(0)(R^ℓ × {0})`. -/
-def tangentSpace (x : Fin k → R) (g : Fin k → Fin k → (Fin k → R) → R) (ℓ : ℕ) :
+noncomputable def tangentSpace (x : Fin k → R) (g : Fin k → Fin k → (Fin k → R) → R) (ℓ : ℕ) :
     Set (Fin k → R) :=
   (fun w => x + w) '' (tangentSpaceDir g ℓ : Set (Fin k → R))
 

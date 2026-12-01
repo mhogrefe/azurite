@@ -14,8 +14,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.RingTheory.PowerSeries.Derivative
-import Azurite.Theory.CatalanIrrational.Polynomial.CentralCoefficients
+module
+
+public import Mathlib.RingTheory.PowerSeries.Derivative
+public import Azurite.Theory.CatalanIrrational.Polynomial.CentralCoefficients
+
+@[expose] public section
 
 namespace OAI
 

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Lemma_10_13
-import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Proposition_10_14
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Lemma_10_13
+public import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Proposition_10_14
+
+@[expose] public section
 
 /-!
 # BPR Corollary 10.15: subresultants of `(P, P′)` compute the separable part

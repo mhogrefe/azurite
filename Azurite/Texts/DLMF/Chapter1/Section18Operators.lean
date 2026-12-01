@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section18
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Extend
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section18
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Extend
+
+@[expose] public section
 
 /-!
 # DLMF §1.18(iii): Linear operators on a Hilbert space

@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Lemniscate
-import Azurite.AzFloat.Equiv.GaussConstant
-import Azurite.AzFloat.Equiv.PiBracket
-import Azurite.Texts.BrentZimmermann.Chapter4.Lemniscate
+module
+
+public import Azurite.AzFloat.Lemniscate
+public import Azurite.AzFloat.Equiv.GaussConstant
+public import Azurite.AzFloat.Equiv.PiBracket
+public import Azurite.Texts.BrentZimmermann.Chapter4.Lemniscate
+
+@[expose] public section
 
 /-!
 # Equivalence: the lemniscate constant

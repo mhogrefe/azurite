@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BrentZimmermann.Chapter4.AsymptoticExpansion
-import Mathlib.Analysis.SumIntegralComparisons
-import Mathlib.NumberTheory.Bernoulli
-import Mathlib.NumberTheory.Harmonic.EulerMascheroni
-import Mathlib.NumberTheory.LSeries.RiemannZeta
+module
+
+public import Azurite.Texts.BrentZimmermann.Chapter4.AsymptoticExpansion
+public import Mathlib.Analysis.SumIntegralComparisons
+public import Mathlib.NumberTheory.Bernoulli
+public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
+public import Mathlib.NumberTheory.LSeries.RiemannZeta
+
+@[expose] public section
 
 /-!
 # Brent–Zimmermann §4.5: Euler's constant and the Riemann zeta function

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section20
-import Azurite.Texts.DLMF.Chapter4.Section28
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section20
+public import Azurite.Texts.DLMF.Chapter4.Section28
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+
+@[expose] public section
 
 /-!
 # DLMF §4.34 Derivatives and Differential Equations (hyperbolic functions)

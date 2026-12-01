@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.QGammaBracket
-import Azurite.AzFloat.Equiv.BarnesGBracket
-import Azurite.Theory.Transcendental.QGamma
+module
+
+public import Azurite.AzFloat.QGammaBracket
+public import Azurite.AzFloat.Equiv.BarnesGBracket
+public import Azurite.Theory.Transcendental.QGamma
+
+@[expose] public section
 
 /-!
 # Equivalence: the bracket of the `q`-gamma function

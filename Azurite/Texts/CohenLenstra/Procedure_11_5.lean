@@ -53,11 +53,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   result wants Method (10.3) with Proposition (10.7) — whose
   `k ≥ 2` proviso is harmless (cf. (7.28)).
 -/
-import Azurite.Texts.CohenLenstra.Proposition_10_7
-import Azurite.Texts.CohenLenstra.Procedure_11_2
-import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
-import Mathlib.Algebra.Polynomial.SpecificDegree
-import Mathlib.Algebra.CharP.Algebra
+module
+
+public import Azurite.Texts.CohenLenstra.Proposition_10_7
+public import Azurite.Texts.CohenLenstra.Procedure_11_2
+public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+public import Mathlib.Algebra.Polynomial.SpecificDegree
+public import Mathlib.Algebra.CharP.Algebra
+
+@[expose] public section
 
 namespace Azurite
 

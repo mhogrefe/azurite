@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14TableMellin
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14TableMellin
+
+@[expose] public section
 
 /-!
 # DLMF Table 1.14.5: Mellin transforms by integration by parts (rows 5, 7, 8, 9)

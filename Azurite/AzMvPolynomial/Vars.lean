@@ -10,7 +10,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Variables occurring in `AzMvPolynomial` terms — indexed by `Fin n`.
 -/
-import Azurite.AzMvPolynomial.Basic
+module
+
+public import Azurite.AzMvPolynomial.Basic
+
+@[expose] public section
 
 namespace Azurite
 open AzMvPolynomial

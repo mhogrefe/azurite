@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.IdealOfPolynomials
-import Mathlib.RingTheory.MvPolynomial.MonomialOrder
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.IdealOfPolynomials
+public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
+
+@[expose] public section
 
 /-!
 # BPR Definition 4.67: Gröbner basis

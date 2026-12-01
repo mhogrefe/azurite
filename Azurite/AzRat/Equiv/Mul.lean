@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.Mul
-import Azurite.AzRat.Equiv.Unary
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Azurite.AzRat.Mul
+public import Azurite.AzRat.Equiv.Unary
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-!
 # Correctness of `AzRat` multiplication

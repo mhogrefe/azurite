@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Acsc
-import Azurite.AzFloat.Equiv.Atan2
-import Azurite.AzFloat.Equiv.AcosWithPeriod
+module
+
+public import Azurite.AzFloat.Acsc
+public import Azurite.AzFloat.Equiv.Atan2
+public import Azurite.AzFloat.Equiv.AcosWithPeriod
+
+@[expose] public section
 
 /-!
 # Equivalence: `arccsc x`

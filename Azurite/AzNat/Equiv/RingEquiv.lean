@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Azurite.AzNat.Instances
-import Mathlib.Algebra.Ring.Equiv
-import Mathlib.Order.Hom.Basic
+module
+
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Azurite.AzNat.Instances
+public import Mathlib.Algebra.Ring.Equiv
+public import Mathlib.Order.Hom.Basic
+
+@[expose] public section
 
 /-!
 # Bundled equivalences between `AzNat` and `ℕ`

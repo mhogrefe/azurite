@@ -14,7 +14,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `mul` switches to a more sophisticated algorithm (as long as the new
   algorithm is also proven equivalent).
 -/
-import Azurite.AzMvPolynomial.Equiv.MulNaive
+module
+
+public import Azurite.AzMvPolynomial.Equiv.MulNaive
+
+@[expose] public section
 
 namespace Azurite
 open AzMvPolynomial MvPolynomial

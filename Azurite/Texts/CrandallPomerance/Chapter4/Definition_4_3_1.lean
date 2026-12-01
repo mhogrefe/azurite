@@ -42,17 +42,24 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   prime factor; squarefreeness makes the split coprime, CRT and the
   splitting `(R × S)[X] ≅ R[X] × S[X]` reduce to the field case.
 -/
-import Mathlib.RingTheory.ZMod
-import Mathlib.RingTheory.Ideal.Prod
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.RingTheory.Polynomial.Quotient
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.NormNum.GCD
+module
+
+public import Mathlib.RingTheory.ZMod
+public import Mathlib.RingTheory.Ideal.Prod
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.RingTheory.Polynomial.Quotient
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.NormNum.GCD
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 
@@ -167,7 +174,7 @@ private theorem isPrincipalIdealRing_prod (R S : Type*) [CommRing R]
 
 /-- Polynomials over a product split: the coefficientwise projection
 pair `(R × S)[X] → R[X] × S[X]` is bijective. -/
-private theorem polynomial_prod_bijective (R S : Type*) [CommRing R]
+theorem polynomial_prod_bijective (R S : Type*) [CommRing R]
     [CommRing S] :
     Function.Bijective ⇑((mapRingHom (RingHom.fst R S)).prod
       (mapRingHom (RingHom.snd R S))) := by
@@ -175,7 +182,7 @@ private theorem polynomial_prod_bijective (R S : Type*) [CommRing R]
   · intro p q hpq
     simp only [RingHom.prod_apply, Prod.mk.injEq, coe_mapRingHom] at hpq
     obtain ⟨h1, h2⟩ := hpq
-    refine Polynomial.ext fun k => ?_
+    ext k : 2
     have e1 := congrArg (fun q : Polynomial R => q.coeff k) h1
     have e2 := congrArg (fun q : Polynomial S => q.coeff k) h2
     simp only [coeff_map, RingHom.coe_fst, RingHom.coe_snd] at e1 e2
@@ -209,7 +216,7 @@ private theorem polynomial_prod_bijective (R S : Type*) [CommRing R]
     · rw [Polynomial.map_add, hqsnd, hrsnd, zero_add]
 
 /-- The splitting `(R × S)[X] ≃+* R[X] × S[X]`. -/
-private noncomputable def polynomialProdEquiv (R S : Type*) [CommRing R]
+noncomputable def polynomialProdEquiv (R S : Type*) [CommRing R]
     [CommRing S] : Polynomial (R × S) ≃+* Polynomial R × Polynomial S :=
   RingEquiv.ofBijective _ (polynomial_prod_bijective R S)
 

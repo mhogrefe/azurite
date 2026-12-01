@@ -27,7 +27,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
     degree `d` and whose own degree is `d` IS irreducible (it is its
     single prime factor).
 -/
-import Azurite.Texts.GathenGerhard.Chapter14.Algorithm_14_3
+module
+
+public import Azurite.Texts.GathenGerhard.Chapter14.Algorithm_14_3
+
+@[expose] public section
 
 namespace Azurite
 

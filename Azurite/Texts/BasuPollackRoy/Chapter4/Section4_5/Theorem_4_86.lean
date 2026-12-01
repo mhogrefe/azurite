@@ -7,18 +7,22 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Lemma_4_87
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Lemma_4_88
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Lemma_4_90
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Lemma_4_91
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Definitions
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Definition_4_89
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Theorem_4_72
-import Mathlib.RingTheory.Nullstellensatz
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Lemma_4_87
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Lemma_4_88
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Lemma_4_90
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Lemma_4_91
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Definitions
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Definition_4_89
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Theorem_4_72
+public import Mathlib.RingTheory.Nullstellensatz
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+
+@[expose] public section
 
 /-!
 # BPR §4.5, Theorem 4.86: finiteness characterization of zero-dimensional systems

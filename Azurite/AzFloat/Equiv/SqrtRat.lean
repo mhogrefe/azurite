@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.AddSubRat
-import Azurite.AzFloat.Equiv.Rsqrt
-import Azurite.AzFloat.Equiv.Sqrt
-import Azurite.AzFloat.SqrtRat
-import Azurite.AzNat.Equiv.CompareProduct
-import Azurite.AzNat.Equiv.Div.DivMod
-import Azurite.AzNat.Equiv.NormalizedCompare
-import Azurite.AzRat.Equiv.ToSci
+module
+
+public import Azurite.AzFloat.Equiv.AddSubRat
+public import Azurite.AzFloat.Equiv.Rsqrt
+public import Azurite.AzFloat.Equiv.Sqrt
+public import Azurite.AzFloat.SqrtRat
+public import Azurite.AzNat.Equiv.CompareProduct
+public import Azurite.AzNat.Equiv.Div.DivMod
+public import Azurite.AzNat.Equiv.NormalizedCompare
+public import Azurite.AzRat.Equiv.ToSci
+
+@[expose] public section
 
 /-!
 # Correctness of the square root and reciprocal square root of a rational

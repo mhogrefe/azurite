@@ -17,10 +17,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.Analysis.Complex.Asymptotics
-import Mathlib.Analysis.Asymptotics.Lemmas
-import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Mathlib.Analysis.Complex.Asymptotics
+public import Mathlib.Analysis.Asymptotics.Lemmas
+public import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
+
+@[expose] public section
 
 namespace CatalanPNT
 

@@ -11,10 +11,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `ParsableCoeff AzInt` instance: routes through the limb-level
   `AzInt.toString` / `AzInt.parse` pipeline.
 -/
-import Azurite.AzInt.Equiv.Parse
-import Azurite.AzInt.Instances
-import Azurite.AzMvPolynomial.ParsableCoeff
-import Azurite.AzMvPolynomial.ParsableCoeff.AzNat
+module
+
+public import Azurite.AzInt.Equiv.Parse
+public import Azurite.AzInt.Instances
+public import Azurite.AzMvPolynomial.ParsableCoeff
+public import Azurite.AzMvPolynomial.ParsableCoeff.AzNat
+
+@[expose] public section
 
 namespace Azurite
 
@@ -28,7 +32,7 @@ def AzInt.toChars (z : AzInt) : List Char := (AzInt.toString z).toList
 /-- `AzInt.parseChars cs := AzInt.parse (String.ofList cs)`. -/
 def AzInt.parseChars (cs : List Char) : Option AzInt := AzInt.parse (String.ofList cs)
 
-private theorem AzInt.parseChars_toChars (z : AzInt) :
+theorem AzInt.parseChars_toChars (z : AzInt) :
     AzInt.parseChars (AzInt.toChars z) = some z := by
   unfold AzInt.parseChars AzInt.toChars
   rw [show String.ofList (AzInt.toString z).toList = AzInt.toString z from by
@@ -65,7 +69,7 @@ theorem AzInt.mem_toChars_digit_or_dash (z : AzInt) (c : Char)
     · left; rfl
     · right; exact AzNat.toString_char_digit z.abs c hc'
 
-private theorem AzInt.toChars_no_syntax (z : AzInt) (c : Char) (hc : c ∈ AzInt.toChars z)
+theorem AzInt.toChars_no_syntax (z : AzInt) (c : Char) (hc : c ∈ AzInt.toChars z)
     (hsyn : isCoeffSyntaxChar c) : False := by
   have h_zero : ('0' : Char).toNat = 48 := rfl
   have h_nine : ('9' : Char).toNat = 57 := rfl
@@ -127,7 +131,7 @@ theorem AzInt.toChars_zero : AzInt.toChars (0 : AzInt) = ['0'] := by
   rw [show (0 : AzInt).sign = true from rfl, ite_eq_left rfl]
   exact AzNat.toString_zero
 
-private theorem AzInt.toChars_no_comma (z : AzInt) : ',' ∉ AzInt.toChars z := by
+theorem AzInt.toChars_no_comma (z : AzInt) : ',' ∉ AzInt.toChars z := by
   intro hc
   rcases AzInt.mem_toChars_digit_or_dash z ',' hc with hdash | ⟨h_lo, h_hi⟩
   · cases hdash
@@ -135,7 +139,7 @@ private theorem AzInt.toChars_no_comma (z : AzInt) : ',' ∉ AzInt.toChars z := 
     have h_zero : ('0' : Char).toNat = 48 := rfl
     omega
 
-private theorem AzInt.toChars_no_semicolon (z : AzInt) : ';' ∉ AzInt.toChars z := by
+theorem AzInt.toChars_no_semicolon (z : AzInt) : ';' ∉ AzInt.toChars z := by
   intro hc
   rcases AzInt.mem_toChars_digit_or_dash z ';' hc with hdash | ⟨h_lo, h_hi⟩
   · cases hdash

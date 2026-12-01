@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.AsecPi
-import Azurite.AzFloat.Equiv.AsecWithPeriod
-import Azurite.AzFloat.Equiv.AsecRat
+module
+
+public import Azurite.AzFloat.AsecPi
+public import Azurite.AzFloat.Equiv.AsecWithPeriod
+public import Azurite.AzFloat.Equiv.AsecRat
+
+@[expose] public section
 
 /-!
 # Equivalence: `arcsec (x) / π`

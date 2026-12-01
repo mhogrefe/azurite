@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Proposition_4_55
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Proposition_4_8
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.Algebra.Polynomial.Reverse
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Proposition_4_55
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Proposition_4_8
+public import Mathlib.RingTheory.LaurentSeries
+public import Mathlib.RingTheory.PowerSeries.Basic
+public import Mathlib.Algebra.Polynomial.Reverse
+
+@[expose] public section
 
 /-!
 # BPR Proposition 4.56: the expansion of `P' Q / P` in powers of `1/X`
@@ -93,7 +97,7 @@ section CSide
 variable {C : Type*} [Field C] [Algebra K C] [IsAlgClosed C]
 
 /-- The polynomial part of `(P' X^d) / P`, namely `∑_{i=0}^{d-1} N_i X^{d-1-i}` over `C`. -/
-private noncomputable def polyPart (P : K[X]) (d : ℕ) : C[X] :=
+noncomputable def polyPart (P : K[X]) (d : ℕ) : C[X] :=
   (Finset.range d).sum (fun i => Polynomial.C (newtonSum (C := C) P i) * X ^ (d - 1 - i))
 
 /-- **Core coefficient computation over `C`** for the monomial case `Q = X^d`.
@@ -360,7 +364,7 @@ theorem proposition_4_56_coeff (P Q : K[X]) (hP : P.Monic) (hp : 0 < P.natDegree
     rw [map_smul, Polynomial.modByMonicHom_apply]]
   rw [Polynomial.finsetSum_coeff]
   refine Finset.sum_congr rfl (fun d _ => ?_)
-  rw [Polynomial.coeff_smul, smul_eq_mul]
+  rw [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
 
 section Packaging
 

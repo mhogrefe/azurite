@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
-import Mathlib.Analysis.SpecialFunctions.Arsinh
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Azurite.Texts.DLMF.Chapter4.Section2
-import Azurite.Texts.DLMF.Chapter4.Section14
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Arsinh
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Azurite.Texts.DLMF.Chapter4.Section2
+public import Azurite.Texts.DLMF.Chapter4.Section14
+
+@[expose] public section
 
 /-!
 # DLMF §4.15 Graphics (trigonometric and inverse trigonometric functions)
@@ -1124,10 +1128,10 @@ theorem dlmf_4_15_F4 :
 /-! ### Arccsc and arcsec (DLMF 4.23.4–4.23.5, 4.23.7–4.23.8) -/
 
 /-- **DLMF 4.23.4**: `Arccsc z = Arcsin(1/z)` (general values). -/
-def arccscGen (z : ℂ) : Set ℂ := arcsinGen (1 / z)
+noncomputable def arccscGen (z : ℂ) : Set ℂ := arcsinGen (1 / z)
 
 /-- **DLMF 4.23.5**: `Arcsec z = Arccos(1/z)` (general values). -/
-def arcsecGen (z : ℂ) : Set ℂ := arccosGen (1 / z)
+noncomputable def arcsecGen (z : ℂ) : Set ℂ := arccosGen (1 / z)
 
 /-- **DLMF 4.23.7**: `arccsc z = arcsin(1/z)`. -/
 noncomputable def arccscD (z : ℂ) : ℂ := arcsinD (1 / z)

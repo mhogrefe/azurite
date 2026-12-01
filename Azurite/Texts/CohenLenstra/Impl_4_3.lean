@@ -46,8 +46,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   the field `ℤ/r`), giving `x` order divisible by the `p`-part of
   `n + 1` there and confining `r` modulo it.
 -/
-import Azurite.Texts.CohenLenstra.Impl_4_2
-import Azurite.Texts.CohenLenstra.Procedure_11_5
+module
+
+public import Azurite.Texts.CohenLenstra.Impl_4_2
+public import Azurite.Texts.CohenLenstra.Procedure_11_5
+
+@[expose] public section
 
 namespace Azurite
 

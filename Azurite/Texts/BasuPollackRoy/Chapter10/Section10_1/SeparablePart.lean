@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.NormLengthMeasure
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_a_b
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.NormLengthMeasure
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_a_b
+
+@[expose] public section
 
 /-!
 # BPR §10.1: the separable part

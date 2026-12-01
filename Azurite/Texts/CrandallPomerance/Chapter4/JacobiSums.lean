@@ -52,8 +52,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   algorithmic side — factoring `Φ_p` mod `n` — already has rails in
   our Gathen–Gerhard Chapter 14 layer).
 -/
-import Azurite.Texts.CrandallPomerance.Chapter4.GaussSums
-import Mathlib.NumberTheory.JacobiSum.Basic
+module
+
+public import Azurite.Texts.CrandallPomerance.Chapter4.GaussSums
+public import Mathlib.NumberTheory.JacobiSum.Basic
+
+@[expose] public section
 
 namespace Azurite
 

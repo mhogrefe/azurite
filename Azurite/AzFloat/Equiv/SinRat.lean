@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.SinRat
-import Azurite.AzFloat.Equiv.Sin
+module
+
+public import Azurite.AzFloat.SinRat
+public import Azurite.AzFloat.Equiv.Sin
+
+@[expose] public section
 
 /-!
 # Equivalence: `sin q` for a rational `q`

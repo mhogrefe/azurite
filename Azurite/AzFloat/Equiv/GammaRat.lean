@@ -7,16 +7,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.GammaRat
-import Azurite.AzFloat.Equiv.GammaRatBracket
-import Azurite.AzFloat.Equiv.Gamma
-import Azurite.AzFloat.Equiv.LnGamma
-import Azurite.AzFloat.Equiv.AcoshBracket
-import Azurite.AzFloat.Equiv.PowRat
-import Azurite.AzFloat.Equiv.LogBaseExact
-import Azurite.AzRat.Equiv.Conversion
-import Azurite.AzRat.Equiv.Unary
-import Azurite.AzRat.Equiv.Mul
+module
+
+public import Azurite.AzFloat.GammaRat
+public import Azurite.AzFloat.Equiv.GammaRatBracket
+public import Azurite.AzFloat.Equiv.Gamma
+public import Azurite.AzFloat.Equiv.LnGamma
+public import Azurite.AzFloat.Equiv.AcoshBracket
+public import Azurite.AzFloat.Equiv.PowRat
+public import Azurite.AzFloat.Equiv.LogBaseExact
+public import Azurite.AzRat.Equiv.Conversion
+public import Azurite.AzRat.Equiv.Unary
+public import Azurite.AzRat.Equiv.Mul
+
+@[expose] public section
 
 /-!
 # Equivalence: `Γ` and `1/Γ` of a rational

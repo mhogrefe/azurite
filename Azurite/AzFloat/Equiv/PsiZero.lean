@@ -7,10 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.PsiZero
-import Azurite.AzFloat.Equiv.Digamma
-import Azurite.AzFloat.Equiv.ZivSpec
-import Azurite.Theory.Transcendental.PsiZero
+module
+
+public import Azurite.AzFloat.PsiZero
+public import Azurite.AzFloat.Equiv.Digamma
+public import Azurite.AzFloat.Equiv.ZivSpec
+public import Azurite.Theory.Transcendental.PsiZero
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Equivalence: the real zeros of the digamma function

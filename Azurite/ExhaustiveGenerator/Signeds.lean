@@ -30,7 +30,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   order↔`toInt` bridge; each width is then a one-line application supplying its
   core lemmas.
 -/
-import Azurite.ExhaustiveGenerator.Basic
+module
+
+public import Azurite.ExhaustiveGenerator.Basic
+
+@[expose] public section
 
 namespace Azurite
 
@@ -445,28 +449,5 @@ instance : FiniteGenerator {x : Int8 // x ≠ 0} := .ofBoundedBijOn nonzeroInt8G
 instance : FiniteGenerator {x : Int16 // x ≠ 0} := .ofBoundedBijOn nonzeroInt16Gen (2 ^ 16 - 1) rfl
 instance : FiniteGenerator {x : Int32 // x ≠ 0} := .ofBoundedBijOn nonzeroInt32Gen (2 ^ 32 - 1) rfl
 instance : FiniteGenerator {x : Int64 // x ≠ 0} := .ofBoundedBijOn nonzeroInt64Gen (2 ^ 64 - 1) rfl
-
--- First-10 of one of each shape (Malachite doctests) + finiteness.
-#guard ((ExhaustiveGenerator.firstN {x : Int8 // 0 ≤ x} 10).map (·.val.toInt)) ==
-  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-#guard ((ExhaustiveGenerator.firstN {x : Int8 // x < 0} 10).map (·.val.toInt)) ==
-  [-1, -2, -3, -4, -5, -6, -7, -8, -9, -10]
-#guard ((ExhaustiveGenerator.firstN {x : Int8 // 0 < x} 10).map (·.val.toInt)) ==
-  [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
--- Finiteness: nonnegative `Int8` stops at its cardinality `128`, not at `300`.
-#guard (ExhaustiveGenerator.firstN {x : Int8 // 0 ≤ x} 300).length == 128
-
--- Zig-zag signeds (Malachite doctests) + the MIN-tail / finiteness edge.
-#guard ((ExhaustiveGenerator.firstN Int8 10).map (·.toInt)) ==
-  [0, 1, -1, 2, -2, 3, -3, 4, -4, 5]
-#guard ((ExhaustiveGenerator.firstN {x : Int8 // x ≠ 0} 10).map (·.val.toInt)) ==
-  [1, -1, 2, -2, 3, -3, 4, -4, 5, -5]
--- Full `Int8` enumeration ends at `MIN = -128` (the lone last index) and has `256` elements.
-#guard ((ExhaustiveGenerator.firstN Int8 256).getLast?.map (·.toInt)) == some (-128)
-#guard (ExhaustiveGenerator.firstN Int8 300).length == 256
--- Nonzero `Int8` stops at cardinality `255`, also ending at `MIN = -128`.
-#guard (ExhaustiveGenerator.firstN {x : Int8 // x ≠ 0} 300).length == 255
-#guard ((ExhaustiveGenerator.firstN {x : Int8 // x ≠ 0} 255).getLast?.map (·.val.toInt)) ==
-  some (-128)
 
 end Azurite

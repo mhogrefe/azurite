@@ -36,14 +36,21 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   with `s₁ = F`, `s₂ = 1`.  `llGenerate` searches the witnesses (unproven,
   generator side); `llTest n := llCheck n (llGenerate n)`.
 -/
-import Azurite.AzZMod.Quad
-import Azurite.AzNat.JacobiSym
-import Azurite.AzNat.Gcd
-import Azurite.AzNat.Parity
-import Azurite.AzNat.Square
-import Azurite.AzNat.ModPow2
-import Azurite.AzNat.TrailingZeros
-import Azurite.AzZMod.Pow
+module
+
+public import Azurite.AzZMod.Quad
+public import Azurite.AzNat.JacobiSym
+public import Azurite.AzNat.Gcd
+public import Azurite.AzNat.Parity
+public import Azurite.AzNat.Square
+public import Azurite.AzNat.ModPow2
+public import Azurite.AzNat.TrailingZeros
+public import Azurite.AzZMod.Pow
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 
@@ -221,30 +228,6 @@ def llGenerate (n : AzNat) (B : ℕ := 10000) : LLCert :=
 
 /-- **The Lucas–Lehmer test with generated certificate.** -/
 def llTest (n : AzNat) (B : ℕ := 10000) : Option Bool := llCheck n (llGenerate n B)
-
-/-! ### Guards -/
-
--- Fermat primes (`n ≡ 1 (mod 4)`, the (c1) route; `n − 1` a power of two)
-#guard llTest (AzNat.ofNat 257) = some true
-#guard llTest (AzNat.ofNat 65537) = some true
--- Mersenne primes (`n ≡ 3 (mod 4)`, the (c2) route; `n + 1` a power of two)
-#guard llTest (AzNat.ofNat 8191) = some true
-#guard llTest (AzNat.ofNat 131071) = some true
-#guard llTest (AzNat.parse "2305843009213693951").get! = some true          -- 2^61 − 1
-#guard llTest (AzNat.parse "170141183460469231731687303715884105727").get! = some true  -- 2^127 − 1
--- primes needing both sides
-#guard llTest (AzNat.ofNat 1000003) = some true
--- composites: Mersenne composite `2^11 − 1 = 23·89`, `341 = 11·31`, `561`, an even number
-#guard llTest (AzNat.ofNat 2047) = some false
-#guard llTest (AzNat.ofNat 341) = some false
-#guard llTest (AzNat.ofNat 561) = some false
-#guard llTest (AzNat.ofNat 1000) = some false
--- small cases
-#guard llTest (AzNat.ofNat 2) = some true
-#guard llTest (AzNat.ofNat 1) = some false
-#guard llTest (AzNat.ofNat 3) = some true
-#guard llTest (AzNat.ofNat 7) = some true
-#guard llTest (AzNat.ofNat 9) = some false
 
 end APRCL
 

@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.FiberFormula
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.SemialgebraicGermField
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.SemialgebraicGermOrdered
-import Mathlib.RingTheory.Polynomial.Resultant.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.FiberFormula
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.SemialgebraicGermField
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.SemialgebraicGermOrdered
+public import Mathlib.RingTheory.Polynomial.Resultant.Basic
+
+@[expose] public section
 
 /-! # BPR §3.3 — lifting a polynomial over germs to a bivariate representative
 
@@ -45,7 +49,7 @@ theorem exists_germPoly_rep (P : Polynomial (SemialgGerm R)) :
       if j ∈ P.support then (Quotient.out (P.coeff j)).toFun else 0 := by
     intro j
     rw [hQdef, Polynomial.finsetSum_coeff]
-    simp only [Polynomial.coeff_monomial]
+    simp only [Polynomial.coeff_monomial_apply]
     rw [Finset.sum_ite_eq' P.support j fun i => (Quotient.out (P.coeff i)).toFun]
   -- a positive lower bound for the (finitely many) representative bounds
   have hbound : ∃ t₀ : R, 0 < t₀ ∧ ∀ i ∈ P.support, t₀ ≤ (Quotient.out (P.coeff i)).bound := by

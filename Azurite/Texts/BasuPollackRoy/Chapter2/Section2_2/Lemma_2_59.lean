@@ -7,30 +7,34 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Coprime
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Corollary1_6
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Definition1_7
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Definition1_10
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Definition1_13
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Divisor
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.EuclideanDivision
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Exercise1_5
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Exercise1_6
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Exercise1_7
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Gcd
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Lcm
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Lemma1_11
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Lemma1_14
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Lemma1_14Corollaries
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.PolynomialBasics
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Proposition1_5
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Proposition1_8
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Proposition1_9
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Proposition1_12
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Remark1_4
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.RootCharacterizations
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.SRemSTermination
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_34
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Coprime
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Corollary1_6
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Definition1_7
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Definition1_10
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Definition1_13
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Divisor
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.EuclideanDivision
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Exercise1_5
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Exercise1_6
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Exercise1_7
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Gcd
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Lcm
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Lemma1_11
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Lemma1_14
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Lemma1_14Corollaries
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.PolynomialBasics
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Proposition1_5
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Proposition1_8
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Proposition1_9
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Proposition1_12
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Remark1_4
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.RootCharacterizations
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.SRemSTermination
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_34
+
+@[expose] public section
 
 /-!
 # BPR Lemma 2.59

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Mul.Schoolbook
-import Azurite.AzNat.ModPow2
-import Azurite.AzNat.ParseBase
+module
+
+public import Azurite.AzNat.Mul.Schoolbook
+public import Azurite.AzNat.ModPow2
+public import Azurite.AzNat.ParseBase
+
+@[expose] public section
 
 /-!
 ## `AzNat.mulSchoolbookModPow2` — low (mod `2 ^ k`) schoolbook multiplication

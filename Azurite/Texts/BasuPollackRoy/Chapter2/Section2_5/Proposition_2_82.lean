@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Theorem_2_80
-import Mathlib.FieldTheory.Minpoly.Field
-import Mathlib.Data.Finset.Sort
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Theorem_2_80
+public import Mathlib.FieldTheory.Minpoly.Field
+public import Mathlib.Data.Finset.Sort
+
+@[expose] public section
 
 /-! # BPR Proposition 2.82: semialgebraic sets over a real closure are `F`-definable
 
@@ -693,7 +697,7 @@ theorem proposition_2_82 (halg : Algebra.IsAlgebraic F R) (hmono : StrictMono (a
       ((∀ j, v (Yembed j) = a j) → v ∈ Ψ.realization (C := R)) := by
     intro v
     rw [hbody_def]
-    show v ∈ (_ᶜ ∪ _) ↔ _
+    show v ∈ ((_ : Set (Fin N → R))ᶜ ∪ _) ↔ _
     rw [Set.mem_union, Set.mem_compl_iff, hconj]
     simp only [Set.mem_ofPred_eq]
     tauto

@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Basic
-import Azurite.AzPolynomial.Parse
-import Azurite.AzNat.Gcd
-import Azurite.AzInt.Instances
-import Azurite.AzInt.ParsableElement
-import Azurite.AzNat.ParseBase
+module
+
+public import Azurite.AzPolynomial.Basic
+public import Azurite.AzPolynomial.Parse
+public import Azurite.AzNat.Gcd
+public import Azurite.AzInt.Instances
+public import Azurite.AzInt.ParsableElement
+public import Azurite.AzNat.ParseBase
+
+@[expose] public section
 
 /-!
 # Content of an integer polynomial

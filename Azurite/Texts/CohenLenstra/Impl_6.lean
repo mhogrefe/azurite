@@ -50,9 +50,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   with a dedicated `Φ_{p^k}`-reduction, to be compared against the
   Appendix formulae at benchmark time.
 -/
-import Azurite.Texts.CohenLenstra.Impl_5_6
-import Azurite.Texts.CrandallPomerance.Chapter4.CycM
-import Mathlib.Data.ZMod.QuotientRing
+module
+
+public import Azurite.Texts.CohenLenstra.Impl_5_6
+public import Azurite.Texts.CrandallPomerance.Chapter4.CycM
+public import Mathlib.Data.ZMod.QuotientRing
+
+@[expose] public section
 
 namespace Azurite
 

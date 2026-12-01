@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section1Generalized
-import Azurite.Texts.DLMF.Chapter2.Section5
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section1Generalized
+public import Azurite.Texts.DLMF.Chapter2.Section5
+
+@[expose] public section
 
 /-!
 # DLMF §2.5(ii) Extensions: truncations and Tables 2.5.1–2.5.2 (2.5.17–2.5.24, 2.5.29–2.5.31)
@@ -58,7 +62,7 @@ theorem trunc₁_apply_of_mem {t : ℝ} (ht : 0 < t) (ht1 : t ≤ 1) : trunc₁ 
   indicator_of_mem (show t ∈ Ioc 0 1 from ⟨ht, ht1⟩) f
 
 theorem trunc₁_apply_of_one_lt {t : ℝ} (ht : 1 < t) : trunc₁ f t = 0 :=
-  indicator_of_notMem (fun h => absurd h.2 (not_le.mpr ht)) f
+  indicator_of_notMem (fun h : t ∈ Ioc (0 : ℝ) 1 => absurd h.2 (not_le.mpr ht)) f
 
 theorem trunc₂_apply_of_mem {t : ℝ} (ht : 0 < t) (ht1 : t ≤ 1) : trunc₂ f t = 0 := by
   simp [trunc₂, trunc₁_apply_of_mem ht ht1]

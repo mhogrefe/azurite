@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section13AsympSeries
-import Azurite.Texts.DLMF.Chapter4.Section13BranchPoint
-import Azurite.Texts.DLMF.Chapter4.Section13Figure
-import Mathlib.Analysis.Complex.LocallyUniformLimit
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section13AsympSeries
+public import Azurite.Texts.DLMF.Chapter4.Section13BranchPoint
+public import Azurite.Texts.DLMF.Chapter4.Section13Figure
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+
+@[expose] public section
 
 /-!
 # DLMF §4.13: convergence of 4.13.10 for `k = 0` and real `z ≥ e`

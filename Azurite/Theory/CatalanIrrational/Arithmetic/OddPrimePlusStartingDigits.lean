@@ -14,7 +14,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeEvenStartingZero
+module
+
+public import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeEvenStartingZero
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace OAI
 
@@ -71,7 +78,7 @@ theorem boundaryFactor_odd_multiple_reduction {p P : ℕ} [hp : Fact p.Prime]
   have hpq : (p : ℚ) ≠ 0 := by exact_mod_cast hp.out.ne_zero
   have hPval : padicValRat p (P : ℚ) = 0 := by
     rw [padicValRat.of_nat,
-      padicValNat.eq_zero_of_not_dvd (Nat.not_dvd_of_pos_of_lt hPpos hP)]
+      multiplicity_eq_zero_of_not_dvd (Nat.not_dvd_of_pos_of_lt hPpos hP)]
     norm_num
   have hcAval : padicValRat p (centralCoeff A) = 0 :=
     centralCoeff_odd_prime_valuation_zero_of_lt hp.out hp2 (by omega)
@@ -241,7 +248,7 @@ theorem boundaryPlusWeight_small_den_ne_zero {p z : ℕ} [hp : Fact p.Prime]
   have hzq : (z : ℚ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hz0)
   have hvz : padicValRat p (z : ℚ) = 0 := by
     rw [padicValRat.of_nat,
-      padicValNat.eq_zero_of_not_dvd (Nat.not_dvd_of_pos_of_lt hz0 hz)]
+      multiplicity_eq_zero_of_not_dvd (Nat.not_dvd_of_pos_of_lt hz0 hz)]
     norm_num
   apply rational_den_ne_zero_of_valuation_nonneg
   rw [boundaryPlusWeight,
@@ -263,7 +270,7 @@ theorem boundaryPlusWeight_even_nonmultiple_reduction {p z : ℕ} [hp : Fact p.P
   have hw : boundaryPlusWeight z ≠ 0 :=
     div_ne_zero (by norm_num) (mul_ne_zero (pow_ne_zero 2 hzq) (boundaryFactor_ne_zero z))
   have hvz : padicValRat p (z : ℚ) = 0 := by
-    rw [padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd hnon]
+    rw [padicValRat.of_nat, multiplicity_eq_zero_of_not_dvd hnon]
     norm_num
   have htwo : 0 ≤ padicValRat p (2 : ℚ) := zero_le_padicValRat_of_nat 2
   rw [padicValRat.mul (pow_ne_zero 2 hpq) hw, padicValRat.pow,
@@ -286,7 +293,7 @@ theorem boundaryPlusWeight_odd_nonmultiple_reduction {p z : ℕ} [hp : Fact p.Pr
   have hw : boundaryPlusWeight z ≠ 0 :=
     div_ne_zero (by norm_num) (mul_ne_zero (pow_ne_zero 2 hzq) (boundaryFactor_ne_zero z))
   have hvz : padicValRat p (z : ℚ) = 0 := by
-    rw [padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd hnon]
+    rw [padicValRat.of_nat, multiplicity_eq_zero_of_not_dvd hnon]
     norm_num
   have htwo : 0 ≤ padicValRat p (2 : ℚ) := zero_le_padicValRat_of_nat 2
   rw [padicValRat.mul hpq hw, padicValRat.self hp.out.one_lt, boundaryPlusWeight,
@@ -308,7 +315,7 @@ private theorem two_div_square_mul_residue {p m : ℕ} [hp : Fact p.Prime]
   have hmq : (m : ℚ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hm0)
   have hvm : padicValRat p (m : ℚ) = 0 := by
     rw [padicValRat.of_nat,
-      padicValNat.eq_zero_of_not_dvd (Nat.not_dvd_of_pos_of_lt hm0 hm)]
+      multiplicity_eq_zero_of_not_dvd (Nat.not_dvd_of_pos_of_lt hm0 hm)]
     norm_num
   have ha : ((2 / (m : ℚ) ^ 2).den : ZMod p) ≠ 0 := by
     apply rational_den_ne_zero_of_valuation_nonneg

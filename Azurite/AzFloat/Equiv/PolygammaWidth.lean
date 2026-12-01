@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.PolygammaBracket
-import Azurite.AzFloat.Equiv.AltSeriesWidth
-import Azurite.AzFloat.Equiv.LnGammaEventually
-import Azurite.AzFloat.Equiv.BetaWidth
-import Azurite.AzFloat.Equiv.LnGamma
+module
+
+public import Azurite.AzFloat.Equiv.PolygammaBracket
+public import Azurite.AzFloat.Equiv.AltSeriesWidth
+public import Azurite.AzFloat.Equiv.LnGammaEventually
+public import Azurite.AzFloat.Equiv.BetaWidth
+public import Azurite.AzFloat.Equiv.LnGamma
+
+@[expose] public section
 
 /-!
 # The bracket of the polygamma functions converges
@@ -248,6 +252,7 @@ theorem polyT_pos (n : ℕ) {k : ℕ} (hk : 1 ≤ k) {y : ℝ} (hy : 0 < y) : 0 
   exact div_pos (mul_pos (psiCoeffT_pos hk) h1) (pow_pos hy _)
 
 open Nat in
+set_option maxHeartbeats 400000 in
 /-- **The width of the asymptotic series of `ψ⁽ⁿ⁾` on enclosures**, for `y ≥ 1`: `T` bounds
 the terms, `Lam` their relative widths, `εS` the width of the sum, `C` the magnitudes. -/
 theorem polyStirlingEncl_width {V : ℕ} (hV : 64 ≤ V) {M : ℕ} (hM : 1 ≤ M) {n : ℕ} (hn : 1 ≤ n)

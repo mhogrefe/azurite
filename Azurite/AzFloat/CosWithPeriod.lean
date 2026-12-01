@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.CosWithPeriodBracket
+module
+
+public import Azurite.AzFloat.Equiv.CosWithPeriodBracket
+
+@[expose] public section
 
 /-!
 ## The cosine with a period: `cos (2π x / u)`

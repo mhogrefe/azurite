@@ -14,20 +14,24 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Algebra.Polynomial.Expand
-import Mathlib.Algebra.Polynomial.Reverse
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Azurite.Theory.CatalanIrrational.Determinants.RealColumnDeterminant
-import Azurite.Theory.CatalanIrrational.Polynomial.PalindromicCoefficientMatrices
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
+public import Mathlib.Algebra.Polynomial.Expand
+public import Mathlib.Algebra.Polynomial.Reverse
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Azurite.Theory.CatalanIrrational.Determinants.RealColumnDeterminant
+public import Azurite.Theory.CatalanIrrational.Polynomial.PalindromicCoefficientMatrices
+
+@[expose] public section
 
 namespace OAI
 
@@ -1206,7 +1210,7 @@ private theorem coordinate_zero_off_eigenvalue
     rw [sub_mul, hcoord, sub_self]
   exact (mul_eq_zero.mp hmul).resolve_left (sub_ne_zero.mpr hi)
 
-private def eigenKernelCoordinateEquiv
+def eigenKernelCoordinateEquiv
     (e : (ι → K) ≃ₗ[K] (ι → K)) (f : (ι → K) →ₗ[K] (ι → K))
     (lambda : ι → K)
     (hdiag : ∀ v i, e (f v) i = lambda i * e v i) (mu : K) :
@@ -1334,7 +1338,7 @@ theorem palindromicEigenLambda_eq_neg_one_iff {p : ℕ} [Fact p.Prime]
     · simp [palindromicEigenLambda, hi, hlo, hone, not_lt.mpr hlo]
     · simp [palindromicEigenLambda, hi, hlo, lt_of_not_ge hlo]
 
-private def palindromicZeroEigenIndexEquiv {p : ℕ} [Fact p.Prime] :
+def palindromicZeroEigenIndexEquiv {p : ℕ} [Fact p.Prime] :
     {i : Fin p // palindromicEigenLambda p i = 0} ≃ Fin 1 where
   toFun := fun _ => 0
   invFun := fun _ => ⟨⟨0, (Fact.out : p.Prime).pos⟩, by
@@ -1351,7 +1355,7 @@ private def palindromicZeroEigenIndexEquiv {p : ℕ} [Fact p.Prime] :
     dsimp
     omega
 
-private def palindromicPlusEigenIndexEquiv {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2) :
+def palindromicPlusEigenIndexEquiv {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2) :
     {i : Fin p // palindromicEigenLambda p i = 1} ≃ Fin ((p - 1) / 2) where
   toFun := fun i => ⟨i.val.val - 1, by
     obtain ⟨hpos, hle⟩ := (palindromicEigenLambda_eq_one_iff hp2 i.val).mp i.property
@@ -1375,7 +1379,7 @@ private def palindromicPlusEigenIndexEquiv {p : ℕ} [Fact p.Prime] (hp2 : p ≠
     apply Fin.ext
     dsimp
 
-private def palindromicMinusEigenIndexEquiv {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2) :
+def palindromicMinusEigenIndexEquiv {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2) :
     {i : Fin p // palindromicEigenLambda p i = -1} ≃ Fin ((p - 1) / 2) where
   toFun := fun i => ⟨i.val.val - ((p - 1) / 2 + 1), by
     have := (palindromicEigenLambda_eq_neg_one_iff hp2 i.val).mp i.property

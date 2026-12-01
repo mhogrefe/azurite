@@ -49,10 +49,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
   (the last agreement is exercised by the guards at the bottom).
 -/
-import Azurite.Algorithm.NormalizedGcd
-import Azurite.AzInt.NormalizedGcd
-import Azurite.AzPolynomial.Gcd
-import Azurite.AzPolynomial.Equiv.ExactDiv
+module
+
+public import Azurite.Algorithm.NormalizedGcd
+public import Azurite.AzInt.NormalizedGcd
+public import Azurite.AzPolynomial.Gcd
+public import Azurite.AzPolynomial.Equiv.ExactDiv
+
+@[expose] public section
 
 namespace Azurite.AzPolynomial
 

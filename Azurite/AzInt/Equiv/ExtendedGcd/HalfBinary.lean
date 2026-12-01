@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzInt.Equiv.ExtendedGcd.Binary
-import Azurite.AzInt.ExtendedGcd.HalfBinary
-import Azurite.AzNat.Equiv.Gcd.HalfBinary
-import Azurite.AzZModPow2.Equiv.Conversion
-import Azurite.AzZModPow2.Equiv.Inv
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.RingTheory.Coprime.Lemmas
+module
+
+public import Azurite.AzInt.Equiv.ExtendedGcd.Binary
+public import Azurite.AzInt.ExtendedGcd.HalfBinary
+public import Azurite.AzNat.Equiv.Gcd.HalfBinary
+public import Azurite.AzZModPow2.Equiv.Conversion
+public import Azurite.AzZModPow2.Equiv.Inv
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.RingTheory.Coprime.Lemmas
+
+@[expose] public section
 
 /-!
 ## Correctness of the extended half-binary GCD
@@ -95,7 +99,7 @@ theorem egcdBase_spec (x y : AzInt) :
     · dsimp only
       rw [hsx, hsy, hbez, AzNat.toNat_hShiftRight, Nat.shiftRight_eq_div_pow]
       have := Nat.mul_div_cancel'
-        (pow_padicValNat_dvd (p := 2) (n := (egcdBinary x.abs y.abs).1.toNat))
+        (pow_multiplicity_dvd 2 (egcdBinary x.abs y.abs).1.toNat)
       exact_mod_cast this.symm
     · dsimp only
       rw [AzNat.toNat_hShiftRight, Nat.shiftRight_eq_div_pow, hg]; rfl
@@ -329,28 +333,28 @@ theorem egcdHalfBinaryWith_spec (threshold quadThreshold : ℕ) (a b : AzNat) :
     rw [hshift]; exact_mod_cast Nat.div_mul_cancel hdvd
   split_ifs with hle
   · rw [Nat.min_eq_left hle]
-    have hdb : 2 ^ padicValNat 2 a.toNat ∣ b.toNat := (padicValNat_dvd_iff_le hb').mpr hle
-    obtain ⟨h1, h2⟩ := egcdOddWith_spec threshold quadThreshold (a >>> padicValNat 2 a.toNat)
-      (b >>> padicValNat 2 a.toNat) (by rw [hshift]; exact AzNat.odd_oddPartNat ha')
+    have hdb : 2 ^ multiplicity 2 a.toNat ∣ b.toNat := (multiplicity_dvd_iff_le hb').mpr hle
+    obtain ⟨h1, h2⟩ := egcdOddWith_spec threshold quadThreshold (a >>> multiplicity 2 a.toNat)
+      (b >>> multiplicity 2 a.toNat) (by rw [hshift]; exact AzNat.odd_oddPartNat ha')
     refine ⟨?_, ?_⟩
-    · rw [AzNat.toNat_hShiftLeft, Nat.shiftLeft_eq, ← hcast a _ pow_padicValNat_dvd,
+    · rw [AzNat.toNat_hShiftLeft, Nat.shiftLeft_eq, ← hcast a _ (pow_multiplicity_dvd _ _),
         ← hcast b _ hdb]
       push_cast
-      linear_combination (2 ^ padicValNat 2 a.toNat : ℤ) * h1
+      linear_combination (2 ^ multiplicity 2 a.toNat : ℤ) * h1
     · rw [AzNat.toNat_hShiftLeft, Nat.shiftLeft_eq, h2, hshift, hshift]
-      exact hfin _ _ _ pow_padicValNat_dvd hdb
+      exact hfin _ _ _ (pow_multiplicity_dvd _ _) hdb
   · have hlt := le_of_lt (not_le.mp hle)
     rw [Nat.min_eq_right hlt]
-    have hda : 2 ^ padicValNat 2 b.toNat ∣ a.toNat := (padicValNat_dvd_iff_le ha').mpr hlt
-    obtain ⟨h1, h2⟩ := egcdOddWith_spec threshold quadThreshold (b >>> padicValNat 2 b.toNat)
-      (a >>> padicValNat 2 b.toNat) (by rw [hshift]; exact AzNat.odd_oddPartNat hb')
+    have hda : 2 ^ multiplicity 2 b.toNat ∣ a.toNat := (multiplicity_dvd_iff_le ha').mpr hlt
+    obtain ⟨h1, h2⟩ := egcdOddWith_spec threshold quadThreshold (b >>> multiplicity 2 b.toNat)
+      (a >>> multiplicity 2 b.toNat) (by rw [hshift]; exact AzNat.odd_oddPartNat hb')
     refine ⟨?_, ?_⟩
     · rw [AzNat.toNat_hShiftLeft, Nat.shiftLeft_eq, ← hcast a _ hda,
-        ← hcast b _ pow_padicValNat_dvd]
+        ← hcast b _ (pow_multiplicity_dvd _ _)]
       push_cast
-      linear_combination (2 ^ padicValNat 2 b.toNat : ℤ) * h1
+      linear_combination (2 ^ multiplicity 2 b.toNat : ℤ) * h1
     · rw [AzNat.toNat_hShiftLeft, Nat.shiftLeft_eq, h2, hshift, hshift, Nat.gcd_comm]
-      exact hfin _ _ _ hda pow_padicValNat_dvd
+      exact hfin _ _ _ hda (pow_multiplicity_dvd _ _)
 
 /-- **Bézout identity for `egcdHalfBinary`.** -/
 theorem egcdHalfBinary_bezout (a b : AzNat) :

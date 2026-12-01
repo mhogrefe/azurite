@@ -7,10 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section9CauchyJordan
-import Azurite.Texts.DLMF.Chapter1.Section10Laurent
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.Analytic.Order
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section9CauchyJordan
+public import Azurite.Texts.DLMF.Chapter1.Section10Laurent
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Tactic.CancelDenoms
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 /-!
 # DLMF §1.10(iv): Residue Theorem

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.Calculus.Deriv.Star
-import Mathlib.Analysis.Complex.HasPrimitives
-import Mathlib.Analysis.Analytic.IsolatedZeros
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Star
+public import Mathlib.Analysis.Complex.HasPrimitives
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+
+@[expose] public section
 
 /-!
 # DLMF §1.10(ii): Analytic Continuation

@@ -7,7 +7,22 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section5ComplexGauss
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section5ComplexGauss
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+import all Init.Data.Repr
+import all Init.Data.Int.Repr
+import all Init.Data.String.Basic
+import all Init.Data.String.Defs
+import all Init.Data.String.Slice
+import all Init.Data.String.TakeDrop
+import all Init.Data.String.Pattern.Basic
+import all Init.Data.String.Pattern.String
+
+@[expose] public section
 
 /-!
 # DLMF §3.5(viii): Table 3.5.18 (5-point complex Gauss formula, `s = 1`)
@@ -416,6 +431,7 @@ def cgTableOK (ρ : ℚ) (rows : List CGRow) : Bool :=
     decide (rows.Pairwise fun r t => 4 * ρ ^ 2 < (r.x - t.x) ^ 2 + (r.y - t.y) ^ 2) &&
     decide (rows.length = 5)
 
+set_option maxHeartbeats 400000 in
 theorem cgTableOK_sound {ρ : ℚ} {rows : List CGRow} (h : cgTableOK ρ rows = true) :
     CGTableSpec (cgTab rows) := by
   classical
@@ -477,6 +493,7 @@ theorem cgTableOK_sound {ρ : ℚ} {rows : List CGRow} (h : cgTableOK ρ rows = 
     simp only [cgTab, List.mem_map]
     exact ⟨rows[i], List.getElem_mem _, rfl⟩
 
+set_option maxHeartbeats 400000 in
 /-- The nodes enumerated by the rows of a checked table, with their certified disks and weights. -/
 theorem cgTable_nodes {ρ : ℚ} {rows : List CGRow} (h : cgTableOK ρ rows = true) :
     ∃ ζs : Fin rows.length → ℂ, Function.Injective ζs ∧ univ.image ζs = cgNodes 1 5 ∧

@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.RatFuncEmbedding
-import Mathlib.RingTheory.HahnSeries.Binomial
-import Mathlib.RingTheory.HahnSeries.HEval
-import Mathlib.FieldTheory.IsRealClosed.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.RatFuncEmbedding
+public import Mathlib.RingTheory.HahnSeries.Binomial
+public import Mathlib.RingTheory.HahnSeries.HEval
+public import Mathlib.FieldTheory.IsRealClosed.Basic
+
+@[expose] public section
 
 /-! # BPR §2.6 Lemma 2.93 — positive elements of `R⟨⟨ε⟩⟩` are squares
 

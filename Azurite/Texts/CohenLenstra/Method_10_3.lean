@@ -50,7 +50,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   failure exactly as the paper remarks; irreducibility of `g` for
   prime `n` = our Ben-Or `irreducibleOrFactor`) is §12–13 material.
 -/
-import Azurite.Texts.CohenLenstra.Method_10_2
+module
+
+public import Azurite.Texts.CohenLenstra.Method_10_2
+
+@[expose] public section
 
 namespace Azurite
 

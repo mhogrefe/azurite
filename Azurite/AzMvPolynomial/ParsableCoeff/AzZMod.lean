@@ -17,9 +17,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `[NeZero m.toNat]` for the underlying ring), mirroring `ZMod`'s
   `[NeZero m] [Fact (1 < m)]`.
 -/
-import Azurite.AzMvPolynomial.ParsableCoeff
-import Azurite.AzZMod.ParsableElement
-import Azurite.AzZMod.Instances
+module
+
+public import Azurite.AzMvPolynomial.ParsableCoeff
+public import Azurite.AzZMod.ParsableElement
+public import Azurite.AzZMod.Instances
+
+@[expose] public section
 
 namespace Azurite
 

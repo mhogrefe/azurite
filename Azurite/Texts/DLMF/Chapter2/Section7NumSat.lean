@@ -8,8 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section7
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section7
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Tactic.CancelDenoms
+
+@[expose] public section
 
 /-!
 # DLMF §2.7(iv): Numerically Satisfactory Solutions, 2.7.35–2.7.37

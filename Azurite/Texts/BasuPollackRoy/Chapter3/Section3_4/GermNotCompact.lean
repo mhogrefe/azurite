@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_4.NotCompact
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_4.LimEps
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_4.NotCompact
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_4.LimEps
+
+@[expose] public section
 
 /-! # BPR §3.4 — `[0, 1] ⊆ R⟨ε⟩` is not compact
 

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.IntermediateValueProperty
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_4
-import Mathlib.FieldTheory.IsRealClosed.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.IntermediateValueProperty
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_4
+public import Mathlib.FieldTheory.IsRealClosed.Basic
+
+@[expose] public section
 
 /-!
 # BPR Theorem 2.11 c) => a): Intermediate Value Property => Real Closed
@@ -59,7 +63,7 @@ theorem sign_eval_of_large_neg (P : R[X]) (hP : P ≠ 0) (x : R)
 /-! ## Part 1: Every positive element has a square root -/
 
 /-- The polynomial X² - C y. -/
-private noncomputable def sqMinusConst (y : R) : R[X] := X ^ 2 - C y
+noncomputable def sqMinusConst (y : R) : R[X] := X ^ 2 - C y
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in
 private theorem sqMinusConst_eval (y x : R) :

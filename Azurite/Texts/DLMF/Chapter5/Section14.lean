@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section12
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section12
+
+@[expose] public section
 
 /-!
 # DLMF §5.14: Multidimensional integrals — Dirichlet's integrals
@@ -192,7 +196,7 @@ theorem dirichlet_integral (n : ℕ) (z : Fin n → ℂ) (hz : ∀ k, 0 < (z k).
     have hmp : MeasurePreserving e.symm (volume.prod volume) volume :=
       (volume_preserving_piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) 0).symm _
     have he : ∀ p : ℝ × (Fin n → ℝ), e.symm p = Fin.cons p.1 p.2 := fun p => by
-      simp [e, MeasurableEquiv.piFinSuccAbove]; rfl
+      simp [e, MeasurableEquiv.piFinSuccAbove]
     set F : ℝ × (Fin n → ℝ) → ℂ := fun p => dirichletG (n + 1) z w (Fin.cons p.1 p.2)
     have hFG : (dirichletG (n + 1) z w) ∘ e.symm = F := funext fun p => by
       simp only [Function.comp, he, F]

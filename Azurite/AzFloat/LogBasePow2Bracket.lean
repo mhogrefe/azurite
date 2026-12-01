@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Log2Bracket
+module
+
+public import Azurite.AzFloat.Log2Bracket
+
+@[expose] public section
 
 /-!
 # The brackets of `log_{2^k} x` and `log_{2^k} q`

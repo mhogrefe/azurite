@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14Mellin
-import Azurite.Texts.DLMF.Chapter2.Section4Inverse
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14Mellin
+public import Azurite.Texts.DLMF.Chapter2.Section4Inverse
+
+@[expose] public section
 
 /-!
 # DLMF §2.5(i): Mellin transform methods, introduction (2.5.1–2.5.5)

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.LocalizationAtPoint
-import Mathlib.RingTheory.Localization.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.LocalizationAtPoint
+public import Mathlib.RingTheory.Localization.Basic
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+
+@[expose] public section
 
 /-!
 # BPR §4.5: the multiplicity of a zero

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section11Stirling
-import Azurite.Texts.DLMF.Chapter2.Section3LaplaceSeries
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section11Stirling
+public import Azurite.Texts.DLMF.Chapter2.Section3LaplaceSeries
+
+@[expose] public section
 
 /-!
 # DLMF §5.11(i): the coefficients of 5.11.8

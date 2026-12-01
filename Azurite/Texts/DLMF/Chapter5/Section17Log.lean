@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section17
-import Azurite.Texts.DLMF.Chapter5.Section15
-import Azurite.Texts.DLMF.Chapter5.Section11Stirling
-import Azurite.Texts.DLMF.Chapter1.Section13Primitive
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section17
+public import Azurite.Texts.DLMF.Chapter5.Section15
+public import Azurite.Texts.DLMF.Chapter5.Section11Stirling
+public import Azurite.Texts.DLMF.Chapter1.Section13Primitive
+
+@[expose] public section
 
 /-!
 # DLMF 5.17.4: the integral representation of `Ln G(z + 1)`

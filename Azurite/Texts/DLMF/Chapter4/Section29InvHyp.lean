@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section23Gudermannian
-import Azurite.Texts.DLMF.Chapter4.Section28
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section23Gudermannian
+public import Azurite.Texts.DLMF.Chapter4.Section28
+
+@[expose] public section
 
 /-!
 # Principal inverse hyperbolic functions (DLMF 4.37, for §4.29)

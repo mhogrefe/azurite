@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section15Fourier
-import Azurite.Texts.DLMF.Chapter3.Section11ChebSeries
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section15Fourier
+public import Azurite.Texts.DLMF.Chapter3.Section11ChebSeries
+
+@[expose] public section
 
 /-!
 # DLMF §3.11(ii): the Lebesgue constants are increasing

@@ -26,11 +26,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   with `F = AbcVar 4`, the string representation is
   `"(3*a+b)*x^2+(-c)*x+(a+d)"`.
 -/
-import Azurite.AzPolynomial.Add
-import Azurite.AzPolynomial.Monomial
-import Azurite.AzMvPolynomial.ToString
-import Azurite.AzMvPolynomial.Parse
-import Azurite.AzMvPolynomial.Equiv.Algebra
+module
+
+public import Azurite.AzPolynomial.Add
+public import Azurite.AzPolynomial.Monomial
+public import Azurite.AzMvPolynomial.ToString
+public import Azurite.AzMvPolynomial.Parse
+public import Azurite.AzMvPolynomial.Equiv.Algebra
+
+@[expose] public section
 
 namespace Azurite
 

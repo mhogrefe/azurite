@@ -7,9 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section15
-import Mathlib.Topology.ContinuousMap.Weierstrass
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section15
+public import Mathlib.Topology.ContinuousMap.Weierstrass
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Tactic.ApplyAt
+public import Mathlib.Tactic.CancelDenoms
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 /-!
 # DLMF §1.15(viii): Tauberian theorems

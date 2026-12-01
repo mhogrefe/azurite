@@ -7,21 +7,28 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.SqrtRem
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.Basic
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzNat.Equiv.Conversion
-import Azurite.AzNat.Equiv.Div.DivMod
-import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.Size
-import Azurite.AzNat.Equiv.Sub
-import Azurite.AzNat.Equiv.Mul.ToomCook3
-import Azurite.AzNat.Equiv.Square.Dispatch
-import Azurite.UInt64.Equiv.SqrtRem
-import Mathlib.Data.Nat.Size
-import Mathlib.Data.Nat.Sqrt
+module
+
+public import Azurite.AzNat.SqrtRem
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.Basic
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzNat.Equiv.Conversion
+public import Azurite.AzNat.Equiv.Div.DivMod
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.Size
+public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.Mul.ToomCook3
+public import Azurite.AzNat.Equiv.Square.Dispatch
+public import Azurite.UInt64.Equiv.SqrtRem
+public import Mathlib.Data.Nat.Size
+public import Mathlib.Data.Nat.Sqrt
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite.AzNat
 
@@ -334,12 +341,12 @@ private theorem mca_1_12_Q_le_B (S' R' Q U A₁ B : Nat)
 
 /-- The Spec_aux predicate: `(s, r)` is the correct sqrtRem pair for
     the slice `a[lo, lo + len)`. -/
-private def Spec_aux (a : Array UInt64) (lo len : Nat) (s r : AzNat) : Prop :=
+def Spec_aux (a : Array UInt64) (lo len : Nat) (s r : AzNat) : Prop :=
   s.toNat * s.toNat + r.toNat = sliceVal a lo len ∧ r.toNat ≤ 2 * s.toNat
 
 /-- The "slice has nonzero top limb" invariant, stated at the list level
     (no dependent `getElem` proof to carry). -/
-private def SliceTopNonzero (a : Array UInt64) (lo len : Nat) : Prop :=
+def SliceTopNonzero (a : Array UInt64) (lo len : Nat) : Prop :=
   ((a.toList.drop lo).take len).getLast? ≠ some 0
 
 /-- Preservation: dropping the bottom `2ℓ` limbs leaves the top limb

@@ -7,11 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Primality.ECPP.Theory.Chain
-import Azurite.Primality.ECPP.Theory.Hasse
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Data.Nat.Sqrt
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import Azurite.Primality.ECPP.Theory.Chain
+public import Azurite.Primality.ECPP.Theory.Hasse
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Data.Nat.Sqrt
+public import Mathlib.Algebra.Field.ZMod
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # The primality criterion of Goldwasser and Kilian

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Equiv.SquarefreeFactorization
-import Azurite.AzPolynomial.Equiv.CharZeroSquarefree
+module
+
+public import Azurite.AzPolynomial.Equiv.SquarefreeFactorization
+public import Azurite.AzPolynomial.Equiv.CharZeroSquarefree
+
+@[expose] public section
 
 /-!
 # Yun's square-free factorization over a characteristic-zero UFD: the product identity

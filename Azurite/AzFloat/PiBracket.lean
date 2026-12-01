@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Agm
-import Azurite.AzFloat.Constants
-import Azurite.AzFloat.Div
-import Azurite.AzFloat.Ln2Bracket
-import Azurite.AzInt.Instances
-import Azurite.Texts.BrentZimmermann.Chapter4.BrentSalamin
+module
+
+public import Azurite.AzFloat.Agm
+public import Azurite.AzFloat.Constants
+public import Azurite.AzFloat.Div
+public import Azurite.AzFloat.Ln2Bracket
+public import Azurite.AzInt.Instances
+public import Azurite.Texts.BrentZimmermann.Chapter4.BrentSalamin
+
+@[expose] public section
 
 /-!
 ## The bracket of `π`: Machin's formula by binary splitting, and Brent–Salamin

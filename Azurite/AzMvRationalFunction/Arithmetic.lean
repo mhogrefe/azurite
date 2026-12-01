@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvRationalFunction.Parse
-import Azurite.AzMvPolynomial.Equiv.Gcd
+module
+
+public import Azurite.AzMvRationalFunction.Parse
+public import Azurite.AzMvPolynomial.Equiv.Gcd
+
+@[expose] public section
 
 /-!
 # Arithmetic on `AzMvRationalFunction`: negation and reciprocal

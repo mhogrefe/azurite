@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.Exercise_3_4
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.PartialDeriv
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.Exercise_3_4
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.PartialDeriv
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+
+@[expose] public section
 
 /-! # BPR §3.5 — the derivative, the Jacobian, and first-order approximation
 

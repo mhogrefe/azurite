@@ -7,9 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Chudnovsky.Zeta
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Analytic.IsolatedZeros
+module
+
+public import Azurite.Theory.Chudnovsky.Zeta
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 /-!
 # Quasi-periods of `ζ`, and `℘″`

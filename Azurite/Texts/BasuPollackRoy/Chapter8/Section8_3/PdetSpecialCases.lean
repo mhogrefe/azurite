@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.PolynomialDeterminant
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.PolynomialDeterminants
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.PolynomialDeterminant
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.PolynomialDeterminants
+
+@[expose] public section
 
 /-!
 # BPR Proposition 8.27: the `m = n` and `m = 1` special cases

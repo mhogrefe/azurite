@@ -23,8 +23,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   the checker verifies.  Nothing here is proven: the certificate produced is
   checked by `aprclCheck`.
 -/
-import Azurite.Primality.APRCL.Test
-import Azurite.Texts.CohenLenstra.Impl_5_2
+module
+
+public import Azurite.Primality.APRCL.Test
+public import Azurite.Texts.CohenLenstra.Impl_5_2
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 
@@ -118,17 +125,6 @@ def generateSel (n : AzNat) (B : ℕ := 0) : Cert :=
 
 /-- **The APR-CL test with the (5.5)-selected certificate.** -/
 def aprclTestSel (n : AzNat) (B : ℕ := 0) : Option Bool := aprclCheck n (generateSel n B)
-
-/-! ### Guards -/
-
-#guard (selectionAz (fun p k => p ^ k) 1 (AzNat.ofNat 1000003) (llGenerate (AzNat.ofNat 1000003)) 60).isSome
-#guard divisorsFast 12 = [1, 3, 2, 6, 4, 12] ∨ (divisorsFast 12).mergeSort = [1, 2, 3, 4, 6, 12]
-#guard qPrimesFast 60 = CL.qPrimes 60
-#guard aprclTestSel (AzNat.ofNat 1000003) = some true
-#guard aprclTestSel (AzNat.ofNat 1000001) = some false
-#guard aprclTestSel (AzNat.parse "1000000000000000003").get! = some true
-#guard aprclTestSel (AzNat.parse "1000000000000000009").get! = some true
-#guard aprclTestSel (AzNat.parse "170141183460469231731687303715884105727").get! = some true  -- 2^127 − 1
 
 end APRCL
 

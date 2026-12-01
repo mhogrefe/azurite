@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.MvPolynomial.Division
+module
+
+public import Mathlib.Algebra.MvPolynomial.Division
+
+@[expose] public section
 
 /-!
 # BPR §4.4: the divisibility order on monomials

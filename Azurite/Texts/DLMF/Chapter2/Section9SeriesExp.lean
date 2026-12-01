@@ -8,8 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section9
-import Azurite.Texts.DLMF.Chapter2.Section7Fabry
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section9
+public import Azurite.Texts.DLMF.Chapter2.Section7Fabry
+public import Mathlib.Tactic.DefEqTransformations
+
+@[expose] public section
 
 /-!
 # Asymptotic series: change of variable, division, powers, `exp` (for DLMF §2.9(ii))

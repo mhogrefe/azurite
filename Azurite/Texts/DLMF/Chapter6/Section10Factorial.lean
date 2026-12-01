@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter6.Section9
-import Mathlib.Analysis.Analytic.Binomial
+module
+
+public import Azurite.Texts.DLMF.Chapter6.Section9
+public import Mathlib.Analysis.Analytic.Binomial
+
+@[expose] public section
 
 /-!
 # DLMF §6.10(i): inverse factorial series
@@ -263,7 +267,7 @@ theorem e1c_eq_binGamma (k : ℕ) : e1c k = binGamma k := by
 theorem hasSum_binq (s : ℝ) {u : ℝ} (hu : |u| < 1) :
     HasSum (fun k => binq k s * u ^ k) ((1 - u) ^ s) := by
   have hball : -u ∈ Metric.eball (0 : ℝ) 1 := by
-    rw [Metric.mem_eball, edist_zero_right, enorm_neg, Real.enorm_eq_ofReal_abs]
+    rw [Metric.mem_eball, edist_zero_right, eNorm_neg, Real.eNorm_eq_ofReal_abs]
     exact (ENNReal.ofReal_lt_one).mpr hu
   have h := (Real.one_add_rpow_hasFPowerSeriesOnBall_zero (a := s)).hasSum hball
   simp only [binomialSeries_apply, List.ofFn_const, List.prod_replicate, smul_eq_mul,

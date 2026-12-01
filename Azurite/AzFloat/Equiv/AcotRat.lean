@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.AcotRat
-import Azurite.AzFloat.Equiv.AtanRat
-import Azurite.AzFloat.Equiv.AtanRatWithPeriod
-import Azurite.AzFloat.Equiv.AcotWithPeriod
-import Azurite.AzFloat.Equiv.AsecRat
+module
+
+public import Azurite.AzFloat.AcotRat
+public import Azurite.AzFloat.Equiv.AtanRat
+public import Azurite.AzFloat.Equiv.AtanRatWithPeriod
+public import Azurite.AzFloat.Equiv.AcotWithPeriod
+public import Azurite.AzFloat.Equiv.AsecRat
+
+@[expose] public section
 
 /-!
 # Equivalence: `arccot q` for a rational `q`, plain and with a period

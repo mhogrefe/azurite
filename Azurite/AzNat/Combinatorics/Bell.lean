@@ -7,11 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Combinatorics.Binomial
-import Azurite.AzNat.Pow
-import Azurite.AzNat.Div
-import Azurite.AzNat.Sub
-import Azurite.AzNat.ToStringBase
+module
+
+public import Azurite.AzNat.Combinatorics.Binomial
+public import Azurite.AzNat.Pow
+public import Azurite.AzNat.Div
+public import Azurite.AzNat.Sub
+public import Azurite.AzNat.ToStringBase
+public import Mathlib.Tactic.Bound
+
+@[expose] public section
 
 /-!
 ## Bell numbers

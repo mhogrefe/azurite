@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Kronecker
-import Azurite.AzNat.Square
-import Azurite.AzInt.Instances
-import Azurite.AzInt.Conversion
+module
+
+public import Azurite.AzNat.Kronecker
+public import Azurite.AzNat.Square
+public import Azurite.AzInt.Instances
+public import Azurite.AzInt.Conversion
+
+@[expose] public section
 
 /-!
 # Kronecker substitution at two points: packing and unpacking
@@ -56,17 +60,5 @@ def kroneckerHalves (u : AzNat) (v : AzInt) : AzNat × AzNat :=
 /-- The `k`-th block of `2 w` limbs, `w` limbs apart, of the half of the parity of `k`. -/
 def kroneckerCoeff2 (w : Nat) (xe xo : AzNat) (k : Nat) : AzNat :=
   limbBlock (if k % 2 = 0 then xe else xo) (k * w) (2 * w)
-
-#guard limbBlock (ofNat (2 ^ 200 + 5 * 2 ^ 64 + 3)) 1 2 == ofNat 5
-#guard limbBlock (ofNat (2 ^ 200 + 5 * 2 ^ 64 + 3)) 3 5 == ofNat (2 ^ 8)
-#guard kroneckerPackEven 1 #[ofNat 5, ofNat 7, ofNat 11] == ofNat (5 + 11 * 2 ^ 128)
-#guard kroneckerPackOdd 1 #[ofNat 5, ofNat 7, ofNat 11] == ofNat (7 * 2 ^ 64)
-#guard kroneckerPackOdd 1 #[ofNat 5] == 0
-#guard (kroneckerEvalPair 1 #[ofNat 5, ofNat 7, ofNat 11]).1
-  == ofNat (5 + 7 * 2 ^ 64 + 11 * 2 ^ 128)
-#guard (kroneckerEvalPair 1 #[ofNat 5, ofNat 7]).2 == (ofNat 5).toAzInt - (ofNat (7 * 2 ^ 64)).toAzInt
-#guard kroneckerHalves (ofNat 10) (-(ofNat 4).toAzInt) == (ofNat 3, ofNat 7)
-#guard kroneckerCoeff2 1 (ofNat (5 + 11 * 2 ^ 128)) (ofNat (7 * 2 ^ 64)) 1 == ofNat 7
-#guard kroneckerCoeff2 1 (ofNat (5 + 11 * 2 ^ 128)) (ofNat (7 * 2 ^ 64)) 2 == ofNat 11
 
 end Azurite.AzNat

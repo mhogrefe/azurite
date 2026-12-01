@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.AgmConstants
-import Azurite.AzFloat.Equiv.Agm
-import Azurite.AzFloat.Equiv.Cbrt
-import Azurite.AzFloat.Equiv.GammaBracket
-import Azurite.Theory.Transcendental.GammaAGM
+module
+
+public import Azurite.AzFloat.AgmConstants
+public import Azurite.AzFloat.Equiv.Agm
+public import Azurite.AzFloat.Equiv.Cbrt
+public import Azurite.AzFloat.Equiv.GammaBracket
+public import Azurite.Theory.Transcendental.GammaAGM
+
+@[expose] public section
 
 /-!
 # The enclosures of `Γ(1/4)` and `Γ(1/3)`: correctness

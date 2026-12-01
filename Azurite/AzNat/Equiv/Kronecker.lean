@@ -7,14 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Kronecker
-import Azurite.AzNat.Equiv.Mul.ToomCook3
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.ModPow2
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Mathlib.Data.Nat.Digits.Defs
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Algebra.Polynomial.Coeff
+module
+
+public import Azurite.AzNat.Kronecker
+public import Azurite.AzNat.Equiv.Mul.ToomCook3
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.ModPow2
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Mathlib.Data.Nat.Digits.Defs
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Algebra.Polynomial.Coeff
+public import Mathlib.Data.List.GetD
+
+@[expose] public section
 
 /-!
 # Kronecker packing: the values

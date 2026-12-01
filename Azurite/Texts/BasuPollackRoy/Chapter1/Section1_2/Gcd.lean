@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.RingTheory.EuclideanDomain
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.RingTheory.EuclideanDomain
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-!
 # Section 1.2: Greatest Common Divisor (Definition 1.8)

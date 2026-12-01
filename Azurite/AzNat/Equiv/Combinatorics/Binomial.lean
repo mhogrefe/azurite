@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Combinatorics.Binomial
-import Azurite.AzNat.Equiv.Combinatorics.RisingFallingFactorial
-import Azurite.AzNat.Equiv.Div.DivMod
-import Mathlib.Data.Nat.Choose.Basic
+module
+
+public import Azurite.AzNat.Combinatorics.Binomial
+public import Azurite.AzNat.Equiv.Combinatorics.RisingFallingFactorial
+public import Azurite.AzNat.Equiv.Div.DivMod
+public import Mathlib.Data.Nat.Choose.Basic
+
+@[expose] public section
 
 /-!
 ## Correctness of `AzNat.binomial`
@@ -29,7 +33,7 @@ open scoped Nat
 /-- A nonzero divisor `Q` of `a!` is the product of `p^{v_p(Q)}` over the primes up to `a`,
 assembled with the power of two as a shift. -/
 theorem toNat_primePowers_of_dvd_factorial (a Q : ℕ) (hQne : Q ≠ 0) (hdvd : Q ∣ a !)
-    (e : ℕ → ℕ) (he : ∀ p, Nat.Prime p → e p = padicValNat p Q) (B : ℕ)
+    (e : ℕ → ℕ) (he : ∀ p, Nat.Prime p → e p = multiplicity p Q) (B : ℕ)
     (hB : ∀ p ∈ (primesUpTo a).toList.filter (· ≠ 2), e p < 2 ^ B) :
     (prodPrimePowers (((primesUpTo a).toList.filter (· ≠ 2)).map fun p => (p, e p)) B
       <<< e 2).toNat = Q := by
@@ -37,10 +41,10 @@ theorem toNat_primePowers_of_dvd_factorial (a Q : ℕ) (hQne : Q ≠ 0) (hdvd : 
     toNat_prodPrimePowers _ _ _ (oddPrimes_nodup a) hB, toFinset_oddPrimes]
   rw [Finset.prod_congr rfl (fun p hp => by
     rw [he p (Finset.mem_filter.mp (Finset.mem_erase.mp hp).2).2])]
-  have hfull := Nat.prod_pow_prime_padicValNat Q hQne (a ! + 1)
+  have hfull := Nat.prod_pow_prime_multiplicity Q hQne (a ! + 1)
     (Nat.lt_succ_of_le (Nat.le_of_dvd (Nat.factorial_pos a) hdvd))
-  have hsub : ∏ p ∈ (Finset.range (a + 1)).filter Nat.Prime, p ^ padicValNat p Q
-      = ∏ p ∈ (Finset.range (a ! + 1)).filter Nat.Prime, p ^ padicValNat p Q := by
+  have hsub : ∏ p ∈ (Finset.range (a + 1)).filter Nat.Prime, p ^ multiplicity p Q
+      = ∏ p ∈ (Finset.range (a ! + 1)).filter Nat.Prime, p ^ multiplicity p Q := by
     apply Finset.prod_subset
     · intro p hp
       simp only [Finset.mem_filter, Finset.mem_range] at hp ⊢
@@ -50,7 +54,7 @@ theorem toNat_primePowers_of_dvd_factorial (a Q : ℕ) (hQne : Q ≠ 0) (hdvd : 
       have hgt : a < p := by
         by_contra h
         exact hnp ⟨by omega, hp.2⟩
-      rw [padicValNat.eq_zero_of_not_dvd (fun h =>
+      rw [multiplicity_eq_zero_of_not_dvd (fun h =>
         absurd ((Nat.Prime.dvd_factorial hp.2).mp (h.trans hdvd)) (by omega)), pow_zero]
   rw [← hsub] at hfull
   conv_rhs => rw [← hfull]
@@ -63,7 +67,7 @@ theorem toNat_primePowers_of_dvd_factorial (a Q : ℕ) (hQne : Q ≠ 0) (hdvd : 
       simp only [Finset.mem_filter, Finset.mem_range]
       omega
     rw [Finset.erase_eq_of_notMem hnot,
-      padicValNat.eq_zero_of_not_dvd (fun hd =>
+      multiplicity_eq_zero_of_not_dvd (fun hd =>
         absurd ((Nat.Prime.dvd_factorial Nat.prime_two).mp (hd.trans hdvd)) (by omega)),
       pow_zero, mul_one]
 
@@ -78,8 +82,8 @@ theorem toNat_binomialPrime (n k : ℕ) (h : k ≤ n) : (binomialPrime n k).toNa
     have := Fact.mk hp
     rw [legendreExp_eq_padicValNat p n hp, legendreExp_eq_padicValNat p k hp,
       legendreExp_eq_padicValNat p (n - k) hp, hfac,
-      padicValNat.mul (by positivity) (Nat.factorial_ne_zero _),
-      padicValNat.mul hQne (Nat.factorial_ne_zero _)]
+      Nat.multiplicity_mul (by positivity) (Nat.factorial_ne_zero _),
+      Nat.multiplicity_mul hQne (Nat.factorial_ne_zero _)]
     omega
   · intro p hp
     exact lt_of_le_of_lt (Nat.sub_le _ _) (lt_of_le_of_lt (Nat.sub_le _ _)

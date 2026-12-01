@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.LambertWBracket
-import Azurite.AzFloat.LnEncl
-import Azurite.AzFloat.ExpRat
+module
+
+public import Azurite.AzFloat.LambertWBracket
+public import Azurite.AzFloat.LnEncl
+public import Azurite.AzFloat.ExpRat
+
+@[expose] public section
 
 /-!
 ## Brackets of the real Wright `ω` function

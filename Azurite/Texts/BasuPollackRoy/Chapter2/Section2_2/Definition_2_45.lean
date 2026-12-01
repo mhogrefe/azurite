@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Definition_2_45.Internal
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Definition_2_45.Internal
+
+@[expose] public section
 
 /-!
 # BPR Definition 2.45: Virtual Roots
@@ -54,7 +58,7 @@ variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
     subtype carrying the internal `IsVirtualRootsList` witness together with
     the derivative interlacing bundle. This is a private implementation
     detail: the public API unpacks the five properties from `.property`. -/
-private noncomputable def virtualRootsAux
+noncomputable def virtualRootsAux
     (hIVP : HasIntermediateValueProperty R) :
     ∀ (n : ℕ) (P : R[X]), P.natDegree = n → P ≠ 0 →
       { xs : List R //

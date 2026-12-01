@@ -12,8 +12,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
   Links `AzMatrix.transpose` to Mathlib's `Matrix.transpose`.
 -/
-import Azurite.AzMatrix.Operations
-import Mathlib.Data.Matrix.Basic
+module
+
+public import Azurite.AzMatrix.Operations
+public import Mathlib.Data.Matrix.Basic
+
+@[expose] public section
 
 namespace Azurite
 variable {R : Type _} {m n : Nat}

@@ -7,16 +7,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Data.Int.ModEq
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Azurite.UInt64.Div3By2
-import Azurite.UInt64.Equiv.Reciprocal3By2
-import Azurite.UInt64.Equiv.WideAdd
-import Azurite.UInt64.Equiv.WideMul
-import Azurite.UInt64.Equiv.WideSub
+module
+
+public import Mathlib.Data.Int.ModEq
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Azurite.UInt64.Div3By2
+public import Azurite.UInt64.Equiv.Reciprocal3By2
+public import Azurite.UInt64.Equiv.WideAdd
+public import Azurite.UInt64.Equiv.WideMul
+public import Azurite.UInt64.Equiv.WideSub
+
+@[expose] public section
 
 namespace UInt64
 
@@ -443,7 +447,7 @@ theorem div3By2_rtilde_bounds
 
 /-- Under the invariants of Algorithm 5 the 128-bit sum `(2^64 + v) · u2 + u1`
 does not overflow `2^128`. -/
-private lemma div3By2_sum_lt {D d1 d0 u2 u1 v : ℕ}
+lemma div3By2_sum_lt {D d1 d0 u2 u1 v : ℕ}
     (hD_split : D = d1 * 2 ^ 64 + d0)
     (hd0 : d0 < 2 ^ 64)
     (hu1 : u1 < 2 ^ 64)
@@ -548,7 +552,7 @@ private lemma div3By2_h_test_of_128_ge (a1 a0 b1 b0 : UInt64) :
 is the canonical representative: it equals `z` when `z ≥ 0`, and `z + 2^128`
 when `z < 0`. This abstracts the K = 0 / K = 1 case analysis used inside
 `toNat_div3By2`. -/
-private lemma div3By2_rep_of_mod {n : ℕ} {z : ℤ} {K : ℤ}
+lemma div3By2_rep_of_mod {n : ℕ} {z : ℤ} {K : ℤ}
     (hn_lt : (n : ℤ) < 2 ^ 128) (hz_lt : z < 2 ^ 128)
     (hz_ge : -(2 ^ 128 : ℤ) ≤ z)
     (hK : (n : ℤ) - z = K * 2 ^ 128) :
@@ -867,7 +871,7 @@ private lemma toNat_div3By2_case_B_LO
 `toNat_div3By2` (everything up to and including the case-independent bounds).
 Splitting this out lets the dispatcher compile separately from the arithmetic
 setup, avoiding the accumulated let-binding overhead of a single giant proof. -/
-private structure Div3By2Setup (u2 u1 u0 d1 d0 v : UInt64) where
+structure Div3By2Setup (u2 u1 u0 d1 d0 v : UInt64) where
   qh0 : UInt64
   ql : UInt64
   r1 : UInt64
@@ -926,7 +930,7 @@ the decomposition `B = D0 * Q_HI0`, `D = D1 * 2^64 + D0`.
 Extracting this into a standalone lemma shrinks the context seen by `linarith`,
 making the four casting steps dramatically faster than when inlined in the
 `toNat_div3By2_setup` body (which has ~30 `let`-bindings in scope). -/
-private lemma div3By2_R_FINAL_Rtilde_identity
+lemma div3By2_R_FINAL_Rtilde_identity
     {D D1 D0 U0 U1 U2 Q_HI0 A B R1_PRE_N INN R_FINAL kA kP kI kR : ℕ}
     (hD_def : D = D1 * 2 ^ 64 + D0)
     (hD_le : D ≤ 2 ^ 128)
@@ -961,7 +965,7 @@ dividend bound `[u2,u1,u0] < D · 2^64`), and packages them into `Div3By2Setup`.
 
 Isolating this lets the main dispatcher compile at default heartbeats, since
 none of the ~20 local `set`-bindings needed here are in scope there. -/
-private noncomputable def toNat_div3By2_setup {u2 u1 u0 d1 d0 v : UInt64}
+noncomputable def toNat_div3By2_setup {u2 u1 u0 d1 d0 v : UInt64}
     (hd1 : 2 ^ 63 ≤ d1.toNat)
     (hud : u2.toNat * 2 ^ 64 + u1.toNat < d1.toNat * 2 ^ 64 + d0.toNat)
     (hv : v = reciprocal3By2 d1 d0 hd1) :

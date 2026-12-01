@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14HilbertPichorides
-import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14HilbertPichorides
+public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+
+@[expose] public section
 
 /-!
 # DLMF 1.14.45: subharmonic functions of holomorphic functions on the half-plane

@@ -7,7 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BrentZimmermann.Chapter4.ErrorFunction
+module
+
+public import Azurite.Texts.BrentZimmermann.Chapter4.ErrorFunction
+public import Mathlib.Tactic.Have
+public import Mathlib.Tactic.Set
+public import Mathlib.Analysis.Calculus.SmoothSeries
+
+@[expose] public section
 
 /-!
 # Brent–Zimmermann §4.4/§4.5 (continued): the error function as an integral and its series

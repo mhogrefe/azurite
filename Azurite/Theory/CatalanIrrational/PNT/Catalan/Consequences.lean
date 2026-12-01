@@ -17,9 +17,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Azurite.Theory.CatalanIrrational.PNT.Catalan.Wiener
+module
+
+public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Azurite.Theory.CatalanIrrational.PNT.Catalan.Wiener
+
+@[expose] public section
 
 namespace CatalanPNT
 

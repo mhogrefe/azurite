@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section3Watson
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section3Watson
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+
+@[expose] public section
 
 /-!
 # DLMF §2.4(i): Watson's lemma for a complex parameter (2.4.1)
@@ -189,7 +193,7 @@ theorem norm_integral_Ioi_cexp_mul_cpow_le {a z : ℂ} (ha : 0 < a.re) (hz : 1 �
         rw [Real.Gamma_eq_integral ha]
         exact setIntegral_mono_set hG ((ae_restrict_iff' measurableSet_Ioi).mpr
           (Eventually.of_forall fun t ht => mul_nonneg (Real.exp_pos _).le
-            (Real.rpow_nonneg (le_of_lt ht) _))) (Ioi_subset_Ioi hb).eventuallyLE
+            (Real.rpow_nonneg (le_of_lt ht) _))) (Ioi_subset_Ioi hb).eventuallySubset
 
 /-- `∫₀^∞ t^{β−1} e^{−rt} dt = Γ(β) r^{−β}` (real form). -/
 theorem integral_rpow_mul_exp_neg_eq {β r : ℝ} (hβ : 0 < β) (hr : 0 < r) :
@@ -288,7 +292,7 @@ theorem watsonC_near_zero {q : ℝ → ℂ} {a : ℕ → ℂ} {α : ℕ → ℂ}
           setIntegral_mono_set hbnd ((ae_restrict_iff' measurableSet_Ioi).mpr
             (Eventually.of_forall fun t ht => mul_nonneg hC (mul_nonneg
               (Real.rpow_nonneg (le_of_lt ht) _) (Real.exp_pos _).le)))
-            Ioc_subset_Ioi_self.eventuallyLE
+            Ioc_subset_Ioi_self.eventuallySubset
       _ = C * Real.Gamma (α n).re * z.re ^ (-(α n).re) := by
           rw [integral_const_mul, integral_rpow_mul_exp_neg_eq hαn hz0]
           ring

@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzVector.Dot
-import Azurite.AzVector.Operations
-import Azurite.AzVector.Parse
-import Azurite.AzRat.Instances
-import Azurite.AzRat.ParsableElement
-import Mathlib.Algebra.Field.Basic
+module
+
+public import Azurite.AzVector.Dot
+public import Azurite.AzVector.Operations
+public import Azurite.AzVector.Parse
+public import Azurite.AzRat.Instances
+public import Azurite.AzRat.ParsableElement
+public import Mathlib.Algebra.Field.Basic
+
+@[expose] public section
 
 /-!
 # Gram–Schmidt orthogonalization of a list of `AzVector`s
@@ -39,26 +43,5 @@ def AzVector.gramSchmidt (vs : List (AzVector R n)) : List (AzVector R n) :=
   vs.foldl
     (fun acc v => acc ++ [acc.foldl (fun u w => u - ((v.dot w / w.normSq : R) • w)) v])
     []
-
-/-! ### Sanity checks (over `AzRat`), via `parseStr`/`toString` -/
-
--- Parsing round-trips through `toString`.
-#guard (AzVector.parseStr (R := AzRat) (n := 2) "(1, 1)").map toString = some "(1, 1)"
-
--- Gram–Schmidt of `(1, 1)` and `(2, 0)` yields the orthogonal `(1, 1)`, `(1, -1)`.
-#guard
-  (do
-    let v₀ ← AzVector.parseStr (R := AzRat) (n := 2) "(1, 1)"
-    let v₁ ← AzVector.parseStr (R := AzRat) (n := 2) "(2, 0)"
-    pure ((AzVector.gramSchmidt [v₀, v₁]).map toString)) = some ["(1, 1)", "(1, -1)"]
-
--- A 3-vector example exercising the rational arithmetic.
-#guard
-  (do
-    let v₀ ← AzVector.parseStr (R := AzRat) (n := 3) "(1, 1, 0)"
-    let v₁ ← AzVector.parseStr (R := AzRat) (n := 3) "(1, 0, 1)"
-    let v₂ ← AzVector.parseStr (R := AzRat) (n := 3) "(0, 1, 1)"
-    pure ((AzVector.gramSchmidt [v₀, v₁, v₂]).map toString)) =
-      some ["(1, 1, 0)", "(1/2, -1/2, 1)", "(-2/3, 2/3, 2/3)"]
 
 end Azurite

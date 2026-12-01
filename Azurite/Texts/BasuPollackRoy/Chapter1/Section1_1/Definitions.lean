@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.RingTheory.Nullstellensatz
-import Mathlib.Algebra.MvPolynomial.Polynomial
-import Mathlib.Algebra.MvPolynomial.Equiv
+module
+
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.RingTheory.Nullstellensatz
+public import Mathlib.Algebra.MvPolynomial.Polynomial
+public import Mathlib.Algebra.MvPolynomial.Equiv
+
+@[expose] public section
 
 /-!
 # Basu, Pollack, Roy — *Algorithms in Real Algebraic Geometry*

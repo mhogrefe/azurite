@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section5EigenClassical
-import Azurite.Texts.DLMF.Chapter3.Section5GaussChebyshev
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section5EigenClassical
+public import Azurite.Texts.DLMF.Chapter3.Section5GaussChebyshev
+
+@[expose] public section
 
 /-!
 # DLMF §3.5(vi): recurrence coefficients of the Chebyshev polynomials

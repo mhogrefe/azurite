@@ -7,9 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Equiv.LimbDigitsPow2
-import Azurite.AzNat.OfLimbDigitsPow2
-import Mathlib.Data.Nat.Bitwise
+module
+
+public import Azurite.AzNat.Equiv.LimbDigitsPow2
+public import Azurite.AzNat.OfLimbDigitsPow2
+public import Mathlib.Data.Nat.Bitwise
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite.AzNat
 

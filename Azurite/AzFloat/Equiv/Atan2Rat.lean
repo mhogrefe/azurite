@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Atan2Rat
-import Azurite.AzFloat.Equiv.Atan2
+module
+
+public import Azurite.AzFloat.Atan2Rat
+public import Azurite.AzFloat.Equiv.Atan2
+
+@[expose] public section
 
 /-!
 # Equivalence: `atan2 (y, x)` for rationals

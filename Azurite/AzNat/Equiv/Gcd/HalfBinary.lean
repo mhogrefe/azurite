@@ -7,24 +7,31 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzInt.Equiv.Add
-import Azurite.AzInt.Equiv.Conversion
-import Azurite.AzInt.Equiv.Mul
-import Azurite.AzInt.Equiv.MulSmall
-import Azurite.AzInt.Equiv.ShiftLeft
-import Azurite.AzInt.Equiv.Sub
-import Azurite.AzInt.Equiv.TrailingZeros
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.Pow2
-import Azurite.AzNat.Equiv.Size
-import Azurite.AzNat.Equiv.Sub
-import Azurite.AzNat.Equiv.Gcd.Binary
-import Azurite.AzNat.Equiv.Parity
-import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.TrailingZeros
-import Azurite.AzNat.Gcd.HalfBinary
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
+module
+
+public import Azurite.AzInt.Equiv.Add
+public import Azurite.AzInt.Equiv.Conversion
+public import Azurite.AzInt.Equiv.Mul
+public import Azurite.AzInt.Equiv.MulSmall
+public import Azurite.AzInt.Equiv.ShiftLeft
+public import Azurite.AzInt.Equiv.Sub
+public import Azurite.AzInt.Equiv.TrailingZeros
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.Pow2
+public import Azurite.AzNat.Equiv.Size
+public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.Gcd.Binary
+public import Azurite.AzNat.Equiv.Parity
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.TrailingZeros
+public import Azurite.AzNat.Gcd.HalfBinary
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 ## Correctness of the half-binary GCD
@@ -87,7 +94,7 @@ theorem toInt_eq_ite (z : AzInt) :
   rfl
 
 /-- The 2-adic valuation of an integer is that of its magnitude. -/
-theorem padicValInt_toInt (z : AzInt) : padicValInt 2 z.toInt = padicValNat 2 z.abs.toNat := by
+theorem padicValInt_toInt (z : AzInt) : padicValInt 2 z.toInt = multiplicity 2 z.abs.toNat := by
   unfold padicValInt
   rw [← AzInt.toNat_natAbs]; rfl
 
@@ -117,7 +124,7 @@ theorem toInt_exactShiftRight (z : AzInt) (m : ℕ) (w : AzInt) (h : z.exactShif
     obtain rfl := Option.some.inj h
     rw [padicValInt_toInt] at hle
     have habs := abs_toNat_ne_zero z hz
-    have hdvd : 2 ^ m ∣ z.abs.toNat := (padicValNat_dvd_iff_le habs).mpr hle
+    have hdvd : 2 ^ m ∣ z.abs.toNat := (multiplicity_dvd_iff_le habs).mpr hle
     rw [toInt_mkNorm, toInt_eq_ite, toNat_hShiftRight, Nat.shiftRight_eq_div_pow]
     obtain ⟨c, hc⟩ := hdvd
     rw [hc, Nat.mul_div_cancel_left c (Nat.two_pow_pos m)]
@@ -125,7 +132,7 @@ theorem toInt_exactShiftRight (z : AzInt) (m : ℕ) (w : AzInt) (h : z.exactShif
     split_ifs <;> ring
 
 /-- `oddPart` computes `n / 2^ν(n)`. -/
-theorem toNat_oddPart (n : AzNat) : (oddPart n).toNat = n.toNat / 2 ^ padicValNat 2 n.toNat := by
+theorem toNat_oddPart (n : AzNat) : (oddPart n).toNat = n.toNat / 2 ^ multiplicity 2 n.toNat := by
   unfold oddPart
   by_cases hn : n = 0
   · subst hn; rw [trailingZeros_zero]; simp
@@ -172,19 +179,19 @@ theorem oddEquiv_zero_iff {m n : ℕ} (h : OddEquiv m n) : m = 0 ↔ n = 0 := by
   exact ⟨key m n h, key n m h.symm⟩
 
 /-- The odd part of `n`. -/
-def oddPartNat (n : ℕ) : ℕ := n / 2 ^ padicValNat 2 n
+noncomputable def oddPartNat (n : ℕ) : ℕ := n / 2 ^ multiplicity 2 n
 
-theorem two_pow_padicValNat_mul_oddPartNat (n : ℕ) : 2 ^ padicValNat 2 n * oddPartNat n = n :=
-  Nat.mul_div_cancel' pow_padicValNat_dvd
+theorem two_pow_padicValNat_mul_oddPartNat (n : ℕ) : 2 ^ multiplicity 2 n * oddPartNat n = n :=
+  Nat.mul_div_cancel' (pow_multiplicity_dvd _ _)
 
 theorem odd_oddPartNat {n : ℕ} (hn : n ≠ 0) : Odd (oddPartNat n) := by
   rw [← Nat.not_even_iff_odd, even_iff_two_dvd]
   intro h2
-  have h : 2 ^ (padicValNat 2 n + 1) ∣ n := by
+  have h : 2 ^ (multiplicity 2 n + 1) ∣ n := by
     rw [pow_succ]
-    calc 2 ^ padicValNat 2 n * 2 ∣ 2 ^ padicValNat 2 n * oddPartNat n := Nat.mul_dvd_mul_left _ h2
+    calc 2 ^ multiplicity 2 n * 2 ∣ 2 ^ multiplicity 2 n * oddPartNat n := Nat.mul_dvd_mul_left _ h2
       _ = n := two_pow_padicValNat_mul_oddPartNat n
-  rw [padicValNat_dvd_iff_le hn] at h
+  rw [multiplicity_dvd_iff_le hn] at h
   omega
 
 theorem odd_dvd_iff_dvd_oddPartNat {g : ℕ} (hg : Odd g) (n : ℕ) : g ∣ n ↔ g ∣ oddPartNat n := by
@@ -204,7 +211,7 @@ theorem oddPartNat_eq_of_oddEquiv {m n : ℕ} (h : OddEquiv m n) : oddPartNat m 
 
 theorem oddPartNat_of_odd {n : ℕ} (hn : Odd n) : oddPartNat n = n := by
   unfold oddPartNat
-  rw [padicValNat.eq_zero_of_not_dvd (by rw [← even_iff_two_dvd, Nat.not_even_iff_odd]; exact hn)]
+  rw [multiplicity_eq_zero_of_not_dvd (by rw [← even_iff_two_dvd, Nat.not_even_iff_odd]; exact hn)]
   simp
 
 /-- A matrix of determinant `±2^{2j}`, applied with exact division by `2^{2j}`, preserves the odd
@@ -1449,14 +1456,14 @@ theorem toNat_gcdHalfBinaryWith (threshold quadThreshold : ℕ) (a b : AzNat) :
   have hfin : ∀ (x y : ℕ) (t : ℕ), 2 ^ t ∣ x → 2 ^ t ∣ y →
       Nat.gcd (x / 2 ^ t) (y / 2 ^ t) * 2 ^ t = Nat.gcd x y := fun x y t hx hy => by
     rw [Nat.gcd_div hx hy, Nat.div_mul_cancel (Nat.dvd_gcd hx hy)]
-  by_cases hle : padicValNat 2 a.toNat ≤ padicValNat 2 b.toNat
+  by_cases hle : multiplicity 2 a.toNat ≤ multiplicity 2 b.toNat
   · rw [ite_eq_left hle, ite_eq_left hle, Nat.min_eq_left hle]
     rw [key _ _ _ (by rw [hshift]; exact odd_oddPartNat ha'), hshift, hshift]
-    exact hfin _ _ _ pow_padicValNat_dvd ((padicValNat_dvd_iff_le hb').mpr hle)
+    exact hfin _ _ _ (pow_multiplicity_dvd _ _) ((multiplicity_dvd_iff_le hb').mpr hle)
   · have hlt := le_of_lt (not_le.mp hle)
     rw [ite_eq_right hle, ite_eq_right hle, Nat.min_eq_right hlt]
     rw [key _ _ _ (by rw [hshift]; exact odd_oddPartNat hb'), hshift, hshift, Nat.gcd_comm]
-    exact hfin _ _ _ ((padicValNat_dvd_iff_le ha').mpr hlt) pow_padicValNat_dvd
+    exact hfin _ _ _ ((multiplicity_dvd_iff_le ha').mpr hlt) (pow_multiplicity_dvd _ _)
 
 /-- `gcdHalfBinary` computes `Nat.gcd`. -/
 theorem toNat_gcdHalfBinary (a b : AzNat) : (gcdHalfBinary a b).toNat = Nat.gcd a.toNat b.toNat :=

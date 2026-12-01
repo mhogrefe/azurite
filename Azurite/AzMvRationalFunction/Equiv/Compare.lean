@@ -7,9 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvRationalFunction.Compare
-import Azurite.AzMvRationalFunction.Equiv.Parse
-import Azurite.AzMvPolynomial.Equiv.Compare
+module
+
+public import Azurite.AzMvRationalFunction.Compare
+public import Azurite.AzMvRationalFunction.Equiv.Parse
+public import Azurite.AzMvPolynomial.Equiv.Compare
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # The `LinearOrder` on `AzMvRationalFunction`
@@ -92,7 +99,7 @@ private theorem eq_of_compare_eq' {r s : AzMvRationalFunction n ord}
     exact eq_of_display_eq (pcmp_eq.mp h2) (pcmp_eq.mp hdd)
   · simp at h
 
-private theorem compare_trans' {r s t : AzMvRationalFunction n ord}
+theorem compare_trans' {r s t : AzMvRationalFunction n ord}
     (h1 : compare r s ≠ .gt) (h2 : compare s t ≠ .gt) : compare r t ≠ .gt := by
   rw [compare] at h1 h2 ⊢
   rcases lt_trichotomy (displayDen r) (displayDen s) with hab | hab | hab <;>

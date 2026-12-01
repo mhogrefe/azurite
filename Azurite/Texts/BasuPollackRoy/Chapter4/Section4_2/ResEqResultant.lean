@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_13
-import Mathlib.RingTheory.Polynomial.Resultant.Basic
-import Mathlib.Data.Fin.SuccPred
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_13
+public import Mathlib.RingTheory.Polynomial.Resultant.Basic
+public import Mathlib.Data.Fin.SuccPred
+
+@[expose] public section
 
 /-!
 # Bridge: `Res` agrees with `Polynomial.resultant`

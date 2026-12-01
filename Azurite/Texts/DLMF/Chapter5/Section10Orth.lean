@@ -7,14 +7,21 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section9Markov
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Analysis.PSeries
-import Mathlib.Algebra.QuadraticDiscriminant
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.Analysis.Complex.Polynomial.Basic
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section9Markov
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Algebra.QuadraticDiscriminant
+public import Mathlib.MeasureTheory.Group.Integral
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Orthogonal polynomials of a symmetric weight on `ℝ`

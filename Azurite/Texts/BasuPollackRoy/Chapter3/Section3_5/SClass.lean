@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.TotalDeriv
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.TotalDeriv
+
+@[expose] public section
 
 /-! # BPR §3.5 — the classes `𝒮^ℓ(U, B)` and Nash functions
 

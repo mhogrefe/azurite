@@ -7,21 +7,25 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Add
-import Azurite.AzNat.Div
-import Azurite.AzNat.Sub
-import Azurite.AzNat.Mul
-import Azurite.AzNat.Square
-import Azurite.AzNat.Compare
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.Div.DivMod
-import Azurite.AzNat.Equiv.Sub
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Azurite.AzNat.Equiv.Square.Dispatch
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzNat.Equiv.Basic
-import Azurite.Algorithm.FastPow
-import Mathlib.Data.Nat.Cast.Defs
+module
+
+public import Azurite.AzNat.Add
+public import Azurite.AzNat.Div
+public import Azurite.AzNat.Sub
+public import Azurite.AzNat.Mul
+public import Azurite.AzNat.Square
+public import Azurite.AzNat.Compare
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.Div.DivMod
+public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Azurite.AzNat.Equiv.Square.Dispatch
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzNat.Equiv.Basic
+public import Azurite.Algorithm.FastPow
+public import Mathlib.Data.Nat.Cast.Defs
+
+@[expose] public section
 
 namespace Azurite
 

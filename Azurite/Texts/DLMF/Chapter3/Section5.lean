@@ -7,8 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter2.Section10
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.MeanValue
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section10
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.MeanValue
+public import Mathlib.Tactic.ApplyAt
+public import Mathlib.Tactic.Have
+public import Mathlib.Tactic.Set
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+
+@[expose] public section
 
 /-!
 # DLMF §3.5(i): trapezoidal rules

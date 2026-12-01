@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.ConstructibleSets
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Exercise1_1
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.ConstructibleSets
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Exercise1_1
+
+@[expose] public section
 
 /-!
 # Exercise 1.2

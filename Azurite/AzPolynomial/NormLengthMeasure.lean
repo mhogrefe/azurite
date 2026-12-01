@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Basic
-import Azurite.AzPolynomial.Parse
-import Azurite.AzInt.Instances
-import Azurite.AzInt.ParsableElement
-import Azurite.AzInt.Equiv.Compare
-import Azurite.AzRat.Instances
-import Azurite.AzRat.ParsableElement
-import Mathlib.Algebra.Order.AbsoluteValue.Basic
+module
+
+public import Azurite.AzPolynomial.Basic
+public import Azurite.AzPolynomial.Parse
+public import Azurite.AzInt.Instances
+public import Azurite.AzInt.ParsableElement
+public import Azurite.AzInt.Equiv.Compare
+public import Azurite.AzRat.Instances
+public import Azurite.AzRat.ParsableElement
+public import Mathlib.Algebra.Order.AbsoluteValue.Basic
+
+@[expose] public section
 
 /-!
 # Norm Square, Length, and Measure

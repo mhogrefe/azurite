@@ -45,7 +45,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   the prime divisors of `s`) follow with the next pieces of the
   paper.
 -/
-import Azurite.Texts.CohenLenstra.Method_10_2
+module
+
+public import Azurite.Texts.CohenLenstra.Method_10_2
+
+@[expose] public section
 
 namespace Azurite
 

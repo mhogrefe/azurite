@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Proposition_8_39
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Proposition_4_26
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Proposition_8_39
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Proposition_4_26
+public import Mathlib.RingTheory.LocalRing.Basic
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 /-!
 # BPR Theorem 8.34 (Structure Theorem for Signed Subresultants) — inductive part
@@ -188,7 +195,7 @@ theorem sRes_swap_natDegree_mod (P Q : K[X]) (hQ : Q ≠ 0) (hR0 : P % Q ≠ 0)
     natDegree_lt_natDegree hR0 (degree_mod_lt P hQ)
   rw [← coeff_sResP P Q hpq (by omega), sResP_propto_le_r P Q hQ hR0 hpq (le_refl _)]
   simp only [← Int.cast_smul_eq_zsmul K]
-  rw [Polynomial.coeff_smul, Polynomial.coeff_smul,
+  rw [AddMonoidAlgebra.coeff_smul_apply, AddMonoidAlgebra.coeff_smul_apply,
     coeff_sResP Q (-(P % Q)) (by rw [natDegree_neg]; exact hrq) (le_of_lt hrq)]
 
 /-- **Theorem 8.34, inductive-step identity (generic case `r < j ≤ q`).**
@@ -551,7 +558,7 @@ theorem sRes_swap_le (P Q : K[X]) (hQ : Q ≠ 0) (hR0 : P % Q ≠ 0)
     natDegree_lt_natDegree hR0 (degree_mod_lt P hQ)
   rw [← coeff_sResP P Q hpq (by omega), sResP_propto_le_r P Q hQ hR0 hpq hj]
   simp only [← Int.cast_smul_eq_zsmul K]
-  rw [Polynomial.coeff_smul, Polynomial.coeff_smul,
+  rw [AddMonoidAlgebra.coeff_smul_apply, AddMonoidAlgebra.coeff_smul_apply,
     coeff_sResP Q (-(P % Q)) (by rw [natDegree_neg]; exact hrq) (by omega)]
 
 /-- `sResP_q(P,Q)` is non-defective: `deg(sResP_q) = q` (the closing-note value

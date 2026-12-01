@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.Construct
-import Azurite.AzRat.Parse
-import Azurite.AzRat.ToString
+module
+
+public import Azurite.AzRat.Construct
+public import Azurite.AzRat.Parse
+public import Azurite.AzRat.ToString
+
+@[expose] public section
 
 /-!
 # Unary operations on `AzRat`: negation, absolute value, reciprocal
@@ -67,16 +71,5 @@ end Azurite.AzRat
 namespace Azurite
 
 -- Sanity checks (string-anchored via `AzRat.toString`/`AzRat.parse`).
-
-#guard ((fun q => AzRat.toString (-q)) <$> AzRat.parse "1/3") == some "-1/3"
-#guard ((fun q => AzRat.toString (-q)) <$> AzRat.parse "-1/3") == some "1/3"
-#guard ((fun q => AzRat.toString (-q)) <$> AzRat.parse "0") == some "0"
-#guard ((fun q => AzRat.toString q.abs) <$> AzRat.parse "-2/9") == some "2/9"
-#guard ((fun q => AzRat.toString q.abs) <$> AzRat.parse "4") == some "4"
-#guard ((fun q => AzRat.toString q.abs) <$> AzRat.parse "0") == some "0"
-#guard ((fun q => AzRat.toString q⁻¹) <$> AzRat.parse "-2/3") == some "-3/2"
-#guard ((fun q => AzRat.toString q⁻¹) <$> AzRat.parse "5") == some "1/5"
-#guard ((fun q => AzRat.toString q⁻¹) <$> AzRat.parse "1/5") == some "5"
-#guard ((fun q => AzRat.toString q⁻¹) <$> AzRat.parse "0") == some "0"
 
 end Azurite

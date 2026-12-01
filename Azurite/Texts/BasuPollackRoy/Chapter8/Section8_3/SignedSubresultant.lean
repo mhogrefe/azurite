@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Lemma_8_31
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_27
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Lemma_8_31
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_27
+
+@[expose] public section
 
 /-!
 # BPR §8.3.2.2, Notation 8.33: signed subresultant polynomials
@@ -183,9 +187,11 @@ theorem pdetRing_coeff {m n : ℕ} (P : Fin m → D[X]) {i₀ : ℕ} (hi₀ : i�
   rw [pdetRing, Polynomial.finsetSum_coeff,
     Fin.sum_univ_eq_sum_range (fun k => (pdetMinorRing n P k • (X : D[X]) ^ k).coeff i₀) (n - m + 1),
     Finset.sum_eq_single i₀]
-  · rw [Polynomial.coeff_smul, Polynomial.coeff_X_pow, ite_eq_left rfl, smul_eq_mul, mul_one]
+  · rw [AddMonoidAlgebra.coeff_smul_apply, Polynomial.coeff_X_pow, ite_eq_left rfl, smul_eq_mul,
+      mul_one]
   · intro b _ hb
-    rw [Polynomial.coeff_smul, Polynomial.coeff_X_pow, ite_eq_right (Ne.symm hb), smul_eq_mul, mul_zero]
+    rw [AddMonoidAlgebra.coeff_smul_apply, Polynomial.coeff_X_pow, ite_eq_right (Ne.symm hb),
+        smul_eq_mul, mul_zero]
   · intro h
     exact absurd (Finset.mem_range.mpr (by omega)) h
 

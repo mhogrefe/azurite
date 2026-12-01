@@ -14,14 +14,18 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   resulting single-variable multivariate polynomial back to an
   `AzPolynomial R`.
 -/
-import Azurite.AzPolynomial.ToString
-import Azurite.AzMvPolynomial.Parse
-import Azurite.AzMvPolynomial.ToAzPolynomial
-import Azurite.AzMvPolynomial.ParsableCoeff.AzInt
-import Azurite.AzMvPolynomial.ParsableCoeff.AzRat
-import Azurite.AzNat.ParsableElement
-import Azurite.AzInt.ParsableElement
-import Azurite.AzRat.ParsableElement
+module
+
+public import Azurite.AzPolynomial.ToString
+public import Azurite.AzMvPolynomial.Parse
+public import Azurite.AzMvPolynomial.ToAzPolynomial
+public import Azurite.AzMvPolynomial.ParsableCoeff.AzInt
+public import Azurite.AzMvPolynomial.ParsableCoeff.AzRat
+public import Azurite.AzNat.ParsableElement
+public import Azurite.AzInt.ParsableElement
+public import Azurite.AzRat.ParsableElement
+
+@[expose] public section
 
 namespace Azurite.AzPolynomial
 

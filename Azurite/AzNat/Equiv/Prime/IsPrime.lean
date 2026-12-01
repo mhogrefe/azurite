@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Prime.IsPrime
-import Azurite.AzNat.Equiv.Conversion
-import Azurite.AzNat.Equiv.Prime.IsPrimeAprcl
-import Azurite.AzNat.Equiv.Prime.IsPrimeLucas
-import Azurite.AzNat.Equiv.Prime.IsPrimeWord
-import Azurite.AzNat.Equiv.Size
-import Azurite.Primality.ECPP.Equiv.Search
+module
+
+public import Azurite.AzNat.Prime.IsPrime
+public import Azurite.AzNat.Equiv.Conversion
+public import Azurite.AzNat.Equiv.Prime.IsPrimeAprcl
+public import Azurite.AzNat.Equiv.Prime.IsPrimeLucas
+public import Azurite.AzNat.Equiv.Prime.IsPrimeWord
+public import Azurite.AzNat.Equiv.Size
+public import Azurite.Primality.ECPP.Equiv.Search
+
+@[expose] public section
 
 /-!
 # Correctness of the production primality test

@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.GdBracket
-import Azurite.AzFloat.Equiv.AtanRatBracket
-import Azurite.AzFloat.Equiv.TanhBracket
-import Azurite.Theory.Transcendental.Catalan
-import Azurite.Theory.Transcendental.Gudermannian
+module
+
+public import Azurite.AzFloat.GdBracket
+public import Azurite.AzFloat.Equiv.AtanRatBracket
+public import Azurite.AzFloat.Equiv.TanhBracket
+public import Azurite.Theory.Transcendental.Catalan
+public import Azurite.Theory.Transcendental.Gudermannian
+
+@[expose] public section
 
 /-!
 # Equivalence: the bracket of the Gudermannian

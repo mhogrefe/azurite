@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Proposition_3_3
-import Mathlib.Topology.Compactness.Compact
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Proposition_3_3
+public import Mathlib.Topology.Compactness.Compact
+
+@[expose] public section
 
 /-! # BPR §3.4 — closed bounded ≠ compact: the abstract obstruction
 

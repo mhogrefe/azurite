@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzZMod.Pow
-import Azurite.AzZMod.Equiv.Basic
+module
+
+public import Azurite.AzZMod.Pow
+public import Azurite.AzZMod.Equiv.Basic
+
+@[expose] public section
 
 /-!
 ## Correctness of `AzZMod` exponentiation

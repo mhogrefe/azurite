@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.HomotopyFamily
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.JacobianRank
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.Theorem_4_103
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.HomotopyFamily
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.JacobianRank
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.Theorem_4_103
+
+@[expose] public section
 
 /-!
 # BPR §4.7, Proposition 4.106: the singular locus of the homotopy system is algebraic

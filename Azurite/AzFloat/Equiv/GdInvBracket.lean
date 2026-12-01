@@ -7,16 +7,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.GdInvBracket
-import Azurite.AzFloat.Equiv.LnEncl
-import Azurite.AzFloat.Equiv.AtanhBracket
-import Azurite.AzFloat.Equiv.CosRat
-import Azurite.AzFloat.Equiv.CotBracket
-import Azurite.AzFloat.Equiv.SinCosRatBracket
-import Azurite.AzFloat.Equiv.GdBracket
-import Azurite.AzFloat.Equiv.PiConstants
-import Azurite.AzFloat.Equiv.TanBracket
-import Azurite.AzFloat.Equiv.TanRatBracket
+module
+
+public import Azurite.AzFloat.GdInvBracket
+public import Azurite.AzFloat.Equiv.LnEncl
+public import Azurite.AzFloat.Equiv.AtanhBracket
+public import Azurite.AzFloat.Equiv.CosRat
+public import Azurite.AzFloat.Equiv.CotBracket
+public import Azurite.AzFloat.Equiv.SinCosRatBracket
+public import Azurite.AzFloat.Equiv.GdBracket
+public import Azurite.AzFloat.Equiv.PiConstants
+public import Azurite.AzFloat.Equiv.TanBracket
+public import Azurite.AzFloat.Equiv.TanRatBracket
+
+@[expose] public section
 
 /-!
 # Equivalence: the bracket of the inverse Gudermannian

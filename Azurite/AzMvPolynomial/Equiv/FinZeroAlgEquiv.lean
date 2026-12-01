@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvPolynomial.Equiv.Eval2
-import Azurite.AzMvPolynomial.Equiv.Algebra
-import Mathlib.Algebra.MvPolynomial.Equiv
+module
+
+public import Azurite.AzMvPolynomial.Equiv.Eval2
+public import Azurite.AzMvPolynomial.Equiv.Algebra
+public import Mathlib.Algebra.MvPolynomial.Equiv
+
+@[expose] public section
 
 /-!
 # `finZeroAlgEquiv` for AzMvPolynomial
@@ -48,33 +52,33 @@ private lemma mvPolyFinZero_roundtrip (p : MvPolynomial (Fin 0) R) :
 /-! ### Bundled `R`-algebra isomorphism -/
 
 omit [NoZeroDivisors R] in
-private lemma finZero_left_inv (p : AzMvPolynomial 0 R ord) :
+lemma finZero_left_inv (p : AzMvPolynomial 0 R ord) :
     (AzMvPolynomial.C (p.eval₂ (RingHom.id R) Fin.elim0) :
         AzMvPolynomial 0 R ord) = p :=
   toMvPoly_injective (by
     rw [toMvPoly_C, AzMvPolynomial.toMvPoly_eval₂, mvPolyFinZero_roundtrip])
 
 omit [NoZeroDivisors R] in
-private lemma finZero_right_inv (r : R) :
+lemma finZero_right_inv (r : R) :
     ((AzMvPolynomial.C r : AzMvPolynomial 0 R ord)).eval₂
         (RingHom.id R) Fin.elim0 = r := by
   rw [AzMvPolynomial.toMvPoly_eval₂, toMvPoly_C, MvPolynomial.eval₂_C,
       RingHom.id_apply]
 
 omit [NoZeroDivisors R] in
-private lemma finZero_map_add (p q : AzMvPolynomial 0 R ord) :
+lemma finZero_map_add (p q : AzMvPolynomial 0 R ord) :
     (p + q).eval₂ (RingHom.id R) Fin.elim0 =
       p.eval₂ (RingHom.id R) Fin.elim0 + q.eval₂ (RingHom.id R) Fin.elim0 := by
   rw [AzMvPolynomial.toMvPoly_eval₂, AzMvPolynomial.toMvPoly_eval₂,
       AzMvPolynomial.toMvPoly_eval₂, toMvPoly_add, MvPolynomial.eval₂_add]
 
-private lemma finZero_map_mul (p q : AzMvPolynomial 0 R ord) :
+lemma finZero_map_mul (p q : AzMvPolynomial 0 R ord) :
     (p * q).eval₂ (RingHom.id R) Fin.elim0 =
       p.eval₂ (RingHom.id R) Fin.elim0 * q.eval₂ (RingHom.id R) Fin.elim0 := by
   rw [AzMvPolynomial.toMvPoly_eval₂, AzMvPolynomial.toMvPoly_eval₂,
       AzMvPolynomial.toMvPoly_eval₂, toMvPoly_mul, MvPolynomial.eval₂_mul]
 
-private lemma finZero_commutes (r : R) :
+lemma finZero_commutes (r : R) :
     (algebraMap R (AzMvPolynomial 0 R ord) r).eval₂
         (RingHom.id R) Fin.elim0 = r := by
   show (AzMvPolynomial.C r : AzMvPolynomial 0 R ord).eval₂

@@ -16,8 +16,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   2. `pderivNoCancel`      — CharZero + NoZeroDivisors; no filtering needed
   3. `pderivLexVar0`       — CharZero + NoZeroDivisors + lex + var 0; no resort
 -/
-import Azurite.AzMvPolynomial.Basic
-import Azurite.AzMvPolynomial.MonicMonomialOrder
+module
+
+public import Azurite.AzMvPolynomial.Basic
+public import Azurite.AzMvPolynomial.MonicMonomialOrder
+
+@[expose] public section
 
 namespace Azurite
 

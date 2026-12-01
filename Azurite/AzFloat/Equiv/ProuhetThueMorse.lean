@@ -7,12 +7,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.Precision
-import Azurite.AzFloat.Equiv.RoundScaled
-import Azurite.AzFloat.ProuhetThueMorse
-import Azurite.AzNat.Equiv.Parity
-import Azurite.AzNat.Equiv.ShiftRight
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Azurite.AzFloat.Equiv.Precision
+public import Azurite.AzFloat.Equiv.RoundScaled
+public import Azurite.AzFloat.ProuhetThueMorse
+public import Azurite.AzNat.Equiv.Parity
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Algebra.BigOperators.Field
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # The Prouhet–Thue–Morse constant is a lift

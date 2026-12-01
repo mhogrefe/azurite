@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section3LaplaceSeries
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section3LaplaceSeries
+
+@[expose] public section
 
 /-!
 # DLMF §2.3(iii): the coefficients of Laplace's method (2.3.15–2.3.18)

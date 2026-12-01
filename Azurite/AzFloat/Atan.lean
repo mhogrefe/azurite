@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.PiConstants
-import Azurite.AzFloat.Equiv.AtanBracket
+module
+
+public import Azurite.AzFloat.PiConstants
+public import Azurite.AzFloat.Equiv.AtanBracket
+
+@[expose] public section
 
 /-!
 ## The arctangent

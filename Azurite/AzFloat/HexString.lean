@@ -7,13 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Precision
-import Azurite.AzInt.Compare
-import Azurite.AzInt.DivMod
-import Azurite.AzInt.ShiftLeft
-import Azurite.AzNat.LimbDigits
-import Azurite.AzNat.ToStringBase
-import Azurite.AzRat.FromSci
+module
+
+public import Azurite.AzFloat.Precision
+public import Azurite.AzInt.Compare
+public import Azurite.AzInt.DivMod
+public import Azurite.AzInt.ShiftLeft
+public import Azurite.AzNat.LimbDigits
+public import Azurite.AzNat.ToStringBase
+public import Azurite.AzRat.FromSci
+import all Init.Data.Repr
+
+@[expose] public section
 
 /-!
 # The hexadecimal debug format of `AzFloat`

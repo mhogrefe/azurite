@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BrentZimmermann.Chapter4.BitBurst
-import Mathlib.Algebra.Field.GeomSum
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.RingTheory.RootsOfUnity.Complex
+module
+
+public import Azurite.Texts.BrentZimmermann.Chapter4.BitBurst
+public import Mathlib.Algebra.Field.GeomSum
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+
+@[expose] public section
 
 /-!
 # Brent–Zimmermann §4.10: Contour integration

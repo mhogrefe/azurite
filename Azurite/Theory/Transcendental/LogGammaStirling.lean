@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section11Bounds
-import Azurite.Texts.BrentZimmermann.Chapter4.TangentNumbers
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section11Bounds
+public import Azurite.Texts.BrentZimmermann.Chapter4.TangentNumbers
+
+@[expose] public section
 
 /-!
 # Stirling's series for `ln Γ` with its remainder, in tangent numbers

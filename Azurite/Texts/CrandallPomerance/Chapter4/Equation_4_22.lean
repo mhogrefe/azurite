@@ -28,7 +28,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   (`exists_mul_modEq`) supplies `t` with `u' t ≡ 1 (mod p)`, so
   `a = m' t`, `b = u' t` work.
 -/
-import Azurite.Texts.CrandallPomerance.Chapter4.Equation_4_21
+module
+
+public import Azurite.Texts.CrandallPomerance.Chapter4.Equation_4_21
+
+@[expose] public section
 
 namespace Azurite
 

@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Gcd
-import Azurite.AzPolynomial.Equiv.SignedSubresultant
-import Azurite.AzPolynomial.Equiv.SMul
-import Azurite.AzPolynomial.Equiv.Sub
+module
+
+public import Azurite.AzPolynomial.Gcd
+public import Azurite.AzPolynomial.Equiv.SignedSubresultant
+public import Azurite.AzPolynomial.Equiv.SMul
+public import Azurite.AzPolynomial.Equiv.Sub
+
+@[expose] public section
 
 /-!
 # Correctness of the subresultant gcd: equivalence with `Polynomial.gcd`

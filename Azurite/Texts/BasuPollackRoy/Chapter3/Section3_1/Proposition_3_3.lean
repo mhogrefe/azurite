@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Continuity
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_84
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_85
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Continuity
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_84
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_85
+
+@[expose] public section
 
 /-! # BPR §3.1, Proposition 3.3 — composition; the ring of continuous semialgebraic functions
 

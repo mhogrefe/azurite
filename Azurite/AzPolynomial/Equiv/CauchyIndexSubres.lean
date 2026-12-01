@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.CauchyIndex
-import Azurite.AzPolynomial.Equiv.SignedSubresultant
-import Azurite.AzPolynomial.Equiv.PRem
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Theorem_4_32
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Lemma_4_36
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Remark_2_55
+module
+
+public import Azurite.AzPolynomial.CauchyIndex
+public import Azurite.AzPolynomial.Equiv.SignedSubresultant
+public import Azurite.AzPolynomial.Equiv.PRem
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Theorem_4_32
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Lemma_4_36
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Remark_2_55
+
+@[expose] public section
 
 /-!
 # Correctness of `cauchyIndex` (BPR Algorithm 9.4)

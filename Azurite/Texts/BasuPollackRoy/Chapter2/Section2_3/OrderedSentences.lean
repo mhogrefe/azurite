@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.OrderedFieldFormula
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.FieldFormula
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.OrderedFieldFormula
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.FieldFormula
+
+@[expose] public section
 
 /-! # Sentences in the language of ordered fields
 
@@ -105,7 +109,7 @@ theorem sentence_trivial_realization_ordered [DecidableEq σ]
     simp only [Set.mem_univ, iff_true]
     exact (realization_eq_of_agree_on_freeVars_ordered Φ y y'
       (by simp [isSentence] at hΦ; simp [hΦ])).mp hy
-  · left; push Not at h; exact Set.subset_eq_empty h rfl
+  · left; push Not at h; exact Set.eq_empty_iff_forall_notMem.mpr h
 
 section BaseChange
 

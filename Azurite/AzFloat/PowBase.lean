@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.PowBaseBracket
-import Azurite.AzFloat.Pow
+module
+
+public import Azurite.AzFloat.Equiv.PowBaseBracket
+public import Azurite.AzFloat.Pow
+
+@[expose] public section
 
 /-!
 ## `u^x` for a natural base `u`

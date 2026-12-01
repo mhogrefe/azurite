@@ -14,15 +14,31 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.Algebra.Polynomial.RuleOfSigns
-import Azurite.Theory.CatalanIrrational.Energy.BarrierBracketRootSimplicity
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoBracketYGroup0
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoDescartesY0
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoDescartesY1
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoDescartesY2
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoDescartesY3Group3
+module
+
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.Algebra.Polynomial.RuleOfSigns
+public import Azurite.Theory.CatalanIrrational.Energy.BarrierBracketRootSimplicity
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoBracketYGroup0
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoDescartesY0
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoDescartesY1
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoDescartesY2
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoDescartesY3Group3
+import all Mathlib.Algebra.Polynomial.CoeffList
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+import all Init.Data.Repr
+import all Init.Data.Int.Repr
+import all Init.Data.String.Basic
+import all Init.Data.String.Defs
+import all Init.Data.String.Slice
+import all Init.Data.String.TakeDrop
+import all Init.Data.String.Pattern.Basic
+import all Init.Data.String.Pattern.String
+
+@[expose] public section
 
 namespace OAI
 
@@ -160,8 +176,7 @@ theorem barrierCase2AYTransform3Explicit_coeff (h : ℕ) (hh : h < 25) :
 theorem barrierCase2AY_transform3_eq_explicit :
     barrierDescartesTransform (barrierCase2AY.map (Rat.castHom ℝ)) 24 (3 / 4) (1) =
       barrierCase2AYTransform3Explicit := by
-  apply Polynomial.ext
-  intro h
+  ext h
   by_cases hh : h < 25
   · have hc := barrierDescartesTransform_coeff_rat barrierCase2AY
       barrierCase2AYCoefficient 24 (3 / 4) (1) h barrierCase2AY_coeff_small
@@ -577,7 +592,7 @@ private theorem barrierCase2Y_brackets_disjoint {m n : ℤ}
   · have hs := barrierBracketRight_le_left_of_separated hnm'
     exact (not_lt_of_ge hs) (hx.1.trans hy.2)
 
-private def barrierCase2YChosenRoot (m : ℤ) : ℝ :=
+def barrierCase2YChosenRoot (m : ℤ) : ℝ :=
   if hm : m ∈ barrierCase2YBrackets then
     Classical.choose (barrierCase2AY_bracket_root m hm)
   else 0
@@ -590,7 +605,7 @@ private theorem barrierCase2YChosenRoot_spec (m : ℤ)
   simpa only [barrierCase2YChosenRoot, dite_eq_left hm] using
     Classical.choose_spec (barrierCase2AY_bracket_root m hm)
 
-private def barrierCase2YChosenRoots : Finset ℝ := by
+def barrierCase2YChosenRoots : Finset ℝ := by
   classical
   exact barrierCase2YBrackets.toFinset.image barrierCase2YChosenRoot
 

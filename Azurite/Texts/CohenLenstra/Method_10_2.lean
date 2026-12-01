@@ -59,9 +59,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `(h mod n)` irreducible) is generator-side completeness, deferred
   to the algorithm assembly.
 -/
-import Azurite.Texts.CrandallPomerance.Chapter4.CycM
-import Mathlib.Algebra.Polynomial.Expand
-import Mathlib.FieldTheory.Finite.Basic
+module
+
+public import Azurite.Texts.CrandallPomerance.Chapter4.CycM
+public import Mathlib.Algebra.Polynomial.Expand
+public import Mathlib.FieldTheory.Finite.Basic
+
+@[expose] public section
 
 namespace Azurite
 
@@ -307,7 +311,7 @@ theorem sigmaN_sub_pow_mem (hm : 0 < m) (hn : n.Prime)
           (p := n) (U.map (Int.castRingHom (ZMod n)))
         rwa [ZMod.frobenius_zmod, Polynomial.map_id] at h2
       rw [h1, sub_self]
-    have hci := congrArg (fun P => Polynomial.coeff P i) hmap
+    have hci := congrArg (fun P => AddMonoidAlgebra.coeff P i) hmap
     simp only [Polynomial.coeff_map, Polynomial.coeff_zero] at hci
     exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd _ n).mp hci
   obtain ⟨D, hD⟩ := hkey
@@ -387,7 +391,7 @@ theorem mIdeal_eq_span_natCast (hn : 1 < n) (hmonic : h.Monic)
     have hmap0 : (h - cyclotomic m ℤ).map (Int.castRingHom (ZMod n))
         = 0 := by
       rw [Polynomial.map_sub, heq, sub_self]
-    have hci := congrArg (fun P => Polynomial.coeff P i) hmap0
+    have hci := congrArg (fun P => AddMonoidAlgebra.coeff P i) hmap0
     simp only [Polynomial.coeff_map, Polynomial.coeff_zero] at hci
     exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd _ n).mp hci
   obtain ⟨D, hD⟩ := hkey

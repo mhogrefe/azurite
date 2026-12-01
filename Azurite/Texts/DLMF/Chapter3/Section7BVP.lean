@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section7
-import Azurite.Texts.DLMF.Chapter3.Section2Tridiag
-import Azurite.Texts.DLMF.Chapter2.Section7NumSat
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section7
+public import Azurite.Texts.DLMF.Chapter3.Section2Tridiag
+public import Azurite.Texts.DLMF.Chapter2.Section7NumSat
+
+@[expose] public section
 
 /-!
 # DLMF §3.7(iii): Taylor-series method, boundary-value problems

@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section2Base
-import Azurite.Texts.DLMF.Chapter4.Section2Exp
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section2Base
+public import Azurite.Texts.DLMF.Chapter4.Section2Exp
+public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 /-!
 # DLMF §4.2(iv): Powers
@@ -75,7 +79,7 @@ theorem mem_genLogSet_iff {z : ℂ} (hz : z ≠ 0) (w : ℂ) : w ∈ genLogSet z
 /-! ### General and principal values -/
 
 /-- **DLMF 4.2.26**: the general value `z^a = exp(a Ln z)`. -/
-def genPowSet (z a : ℂ) : Set ℂ := (fun w => exp (a * w)) '' genLogSet z
+noncomputable def genPowSet (z a : ℂ) : Set ℂ := (fun w => exp (a * w)) '' genLogSet z
 
 /-- **DLMF 4.2.26**. -/
 theorem mem_genPowSet_iff {z : ℂ} (hz : z ≠ 0) (a v : ℂ) :

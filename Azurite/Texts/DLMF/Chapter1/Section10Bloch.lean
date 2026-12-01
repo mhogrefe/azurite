@@ -8,9 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section10Laurent
-import Mathlib.Analysis.Complex.Schwarz
-import Mathlib.Analysis.Complex.HasPrimitives
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section10Laurent
+public import Mathlib.Analysis.Complex.Schwarz
+public import Mathlib.Analysis.Complex.HasPrimitives
+
+@[expose] public section
 
 /-!
 # DLMF §1.10(iii): Landau's lemma and Bloch's theorem (towards Picard's theorem)

@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.AcosBracket
-import Azurite.AzFloat.SqrtRat
-import Azurite.AzFloat.PowRatBracket
-import Azurite.AzRat.Sub
-import Azurite.AzRat.Add
-import Azurite.AzRat.Div
+module
+
+public import Azurite.AzFloat.AcosBracket
+public import Azurite.AzFloat.SqrtRat
+public import Azurite.AzFloat.PowRatBracket
+public import Azurite.AzRat.Sub
+public import Azurite.AzRat.Add
+public import Azurite.AzRat.Div
+
+@[expose] public section
 
 /-!
 ## The bracket of `arccos q` for a rational `q`

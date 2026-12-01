@@ -7,11 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Product
-import Azurite.AzFloat.Equiv.Mul
-import Azurite.AzFloat.Equiv.Sum
-import Azurite.AzNat.Equiv.SumProduct
-import Azurite.AzInt.Equiv.SumProduct
+module
+
+public import Azurite.AzFloat.Product
+public import Azurite.AzFloat.Equiv.Mul
+public import Azurite.AzFloat.Equiv.Sum
+public import Azurite.AzNat.Equiv.SumProduct
+public import Azurite.AzInt.Equiv.SumProduct
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 ## Correctness of `AzFloat.productPrecRound`

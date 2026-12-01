@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section7Formal
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section7Formal
+
+@[expose] public section
 
 /-!
 # DLMF §2.7(ii): Irregular Singularities of Rank 1 — Fabry's transformation 2.7.19
@@ -61,8 +65,9 @@ theorem isODESolution_fabry {D : Set ℂ} {f g w : ℂ → ℂ} (hDo : IsOpen D)
     have := ((hsq.const_mul c).div_const 2).cexp
     convert this using 1
     ring
-  have hw₁ : HasDerivAt (fun t : ℂ => w (t ^ 2)) (deriv w (t ^ 2) * (2 * t)) t := h1.comp t hsq
-  have hw₂ := h2.comp t hsq
+  have hw₁ : HasDerivAt (fun t : ℂ => w (t ^ 2)) (deriv w (t ^ 2) * (2 * t)) t :=
+    h1.comp (h := fun t : ℂ => t ^ 2) t hsq
+  have hw₂ := h2.comp (h := fun t : ℂ => t ^ 2) t hsq
   constructor
   · exact (hE.mul hw₁).congr_deriv (by ring)
   · have hin := ((((hasDerivAt_id t).const_mul c).mul hw₁).add

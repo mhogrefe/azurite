@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.TreeT
-import Azurite.AzFloat.Equiv.LambertW
-import Azurite.AzFloat.Equiv.NegRound
+module
+
+public import Azurite.AzFloat.TreeT
+public import Azurite.AzFloat.Equiv.LambertW
+public import Azurite.AzFloat.Equiv.NegRound
+
+@[expose] public section
 
 /-!
 # Equivalence: the tree function

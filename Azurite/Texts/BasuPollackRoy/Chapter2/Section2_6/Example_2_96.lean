@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Example_2_94
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.PuiseuxMonomial
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Example_2_94
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.PuiseuxMonomial
+
+@[expose] public section
 
 /-! # BPR §2.6 Example 2.96 — the substitution `P₁ = ε^{−1}P(ε^{1/3}(1+X))`
 

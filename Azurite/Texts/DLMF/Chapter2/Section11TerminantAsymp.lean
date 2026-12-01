@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section11Terminant
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section11Terminant
+
+@[expose] public section
 
 /-!
 # DLMF §2.11(iii): the expansion 2.11.13 of the terminant, uniformly in `θ` and `α`

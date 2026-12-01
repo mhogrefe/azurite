@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRationalFunction.Parse
-import Azurite.AzPolynomial.Equiv.Predicates
-import Azurite.AzPolynomial.Pow
-import Azurite.AzPolynomial.Sub
-import Azurite.AzPolynomial.Derivative
-import Azurite.AzRat.Pow
+module
+
+public import Azurite.AzRationalFunction.Parse
+public import Azurite.AzPolynomial.Equiv.Predicates
+public import Azurite.AzPolynomial.Pow
+public import Azurite.AzPolynomial.Sub
+public import Azurite.AzPolynomial.Derivative
+public import Azurite.AzRat.Pow
+
+@[expose] public section
 
 /-!
 # Arithmetic on `AzRationalFunction`: negation and reciprocal
@@ -31,7 +35,7 @@ namespace Azurite.AzRationalFunction
 open Azurite.AzPolynomial
 
 /-- Polynomial coprimality is symmetric (through the `ℚ[X]` semantics). -/
-private theorem coprime_symm {P Q : AzPolynomial AzInt}
+theorem coprime_symm {P Q : AzPolynomial AzInt}
     (h : AzPolynomial.coprime P Q = true) : AzPolynomial.coprime Q P = true :=
   (AzPolynomial.coprime_int_iff Q P).mpr ((AzPolynomial.coprime_int_iff P Q).mp h).symm
 

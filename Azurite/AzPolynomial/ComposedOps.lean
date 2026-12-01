@@ -7,15 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Resultant
-import Azurite.AzPolynomial.Translate
-import Azurite.AzPolynomial.NegateRoots
-import Azurite.AzPolynomial.ScaleRoots
-import Azurite.AzPolynomial.InvertRoots
-import Azurite.AzPolynomial.Equiv.ExactDiv
-import Azurite.AzPolynomial.Equiv.Algebra
-import Azurite.AzPolynomial.Equiv.Monomial
-import Azurite.AzPolynomial.Parse
+module
+
+public import Azurite.AzPolynomial.Resultant
+public import Azurite.AzPolynomial.Translate
+public import Azurite.AzPolynomial.NegateRoots
+public import Azurite.AzPolynomial.ScaleRoots
+public import Azurite.AzPolynomial.InvertRoots
+public import Azurite.AzPolynomial.Equiv.ExactDiv
+public import Azurite.AzPolynomial.Equiv.Algebra
+public import Azurite.AzPolynomial.Equiv.Monomial
+public import Azurite.AzPolynomial.Parse
+
+@[expose] public section
 
 /-!
 # Composed Sum and Composed Product

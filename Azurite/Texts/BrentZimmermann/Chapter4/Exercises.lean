@@ -7,35 +7,49 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BrentZimmermann.Chapter4.AGMLogBound
-import Azurite.Texts.BrentZimmermann.Chapter4.AsymptoticExpansion
-import Azurite.Texts.BrentZimmermann.Chapter4.BernoulliRecurrence
-import Azurite.Texts.BrentZimmermann.Chapter4.ContinuedFractionEval
-import Azurite.Texts.BrentZimmermann.Chapter4.ContourIntegration
-import Azurite.Texts.BrentZimmermann.Chapter4.DoublingTripling
-import Azurite.Texts.BrentZimmermann.Chapter4.ErrorFunctionSeries
-import Azurite.Texts.BrentZimmermann.Chapter4.FormalPowerSeries
-import Azurite.Texts.BrentZimmermann.Chapter4.GuardDigits
-import Azurite.Texts.BrentZimmermann.Chapter4.RectangularSplitting
-import Azurite.Texts.BrentZimmermann.Chapter4.SecondAGMLog
-import Azurite.Texts.BrentZimmermann.Chapter4.StirlingLogGamma
-import Azurite.Texts.BrentZimmermann.Chapter4.TangentAlgorithm
-import Azurite.Texts.BrentZimmermann.Chapter4.TangentNumbers
-import Mathlib.Algebra.Order.Field.GeomSum
-import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Data.Nat.Size
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.NumberTheory.Harmonic.EulerMascheroni
-import Mathlib.RingTheory.PowerSeries.Exp
-import Mathlib.RingTheory.PowerSeries.Expand
-import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
+module
+
+public import Azurite.Texts.BrentZimmermann.Chapter4.AGMLogBound
+public import Azurite.Texts.BrentZimmermann.Chapter4.AsymptoticExpansion
+public import Azurite.Texts.BrentZimmermann.Chapter4.BernoulliRecurrence
+public import Azurite.Texts.BrentZimmermann.Chapter4.ContinuedFractionEval
+public import Azurite.Texts.BrentZimmermann.Chapter4.ContourIntegration
+public import Azurite.Texts.BrentZimmermann.Chapter4.DoublingTripling
+public import Azurite.Texts.BrentZimmermann.Chapter4.ErrorFunctionSeries
+public import Azurite.Texts.BrentZimmermann.Chapter4.FormalPowerSeries
+public import Azurite.Texts.BrentZimmermann.Chapter4.GuardDigits
+public import Azurite.Texts.BrentZimmermann.Chapter4.RectangularSplitting
+public import Azurite.Texts.BrentZimmermann.Chapter4.SecondAGMLog
+public import Azurite.Texts.BrentZimmermann.Chapter4.StirlingLogGamma
+public import Azurite.Texts.BrentZimmermann.Chapter4.TangentAlgorithm
+public import Azurite.Texts.BrentZimmermann.Chapter4.TangentNumbers
+public import Mathlib.Algebra.Order.Field.GeomSum
+public import Mathlib.Analysis.Calculus.SmoothSeries
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Data.Nat.Size
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
+public import Mathlib.RingTheory.PowerSeries.Exp
+public import Mathlib.RingTheory.PowerSeries.Expand
+public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Tactic.ApplyAt
+public import Mathlib.Tactic.CancelDenoms
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+public import Mathlib.Tactic.WLOG
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Brent–Zimmermann Chapter 4: exercises

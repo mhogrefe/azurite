@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.BivariateEval
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.Proposition_3_9
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Corollary_2_24
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Definition_2_45.Internal
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.FiberFormula
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_83
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.BivariateEval
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.Proposition_3_9
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Corollary_2_24
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Definition_2_45.Internal
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.FiberFormula
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_83
+
+@[expose] public section
 
 /-! # BPR §3.3, Proposition 3.10 — semialgebraic implicit function theorem
 

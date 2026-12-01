@@ -28,12 +28,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
   Everything is transported along `toZMod : AzZMod n ≃+* ZMod n.toNat`.
 -/
-import Azurite.AzNat.Prime.MillerRabin
-import Azurite.AzNat.Equiv.TrailingZeros
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.Sub
-import Azurite.AzZMod.Equiv.RingEquiv
-import Mathlib.FieldTheory.Finite.Basic
+module
+
+public import Azurite.AzNat.Prime.MillerRabin
+public import Azurite.AzNat.Equiv.TrailingZeros
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzZMod.Equiv.RingEquiv
+public import Mathlib.FieldTheory.Finite.Basic
+
+@[expose] public section
 
 namespace Azurite
 
@@ -90,7 +94,7 @@ theorem millerRabinBase_eq_true_of_prime (hp : Nat.Prime n.toNat)
   rw [ite_eq_right htriv]
   -- the arithmetic of the `2^s·d` split
   have hM0 : (n - 1).toNat ≠ 0 := by omega
-  have hsval : s = padicValNat 2 (n - 1).toNat := by
+  have hsval : s = multiplicity 2 (n - 1).toNat := by
     rw [hs, trailingZeros_eq_padicValNat _ (by
       intro h0
       apply hM0
@@ -101,7 +105,7 @@ theorem millerRabinBase_eq_true_of_prime (hp : Nat.Prime n.toNat)
     rw [hd, toNat_shiftRight]
   have hsplit : 2 ^ s * d.toNat = (n - 1).toNat := by
     rw [hdval, hsval]
-    exact Nat.mul_div_cancel' pow_padicValNat_dvd
+    exact Nat.mul_div_cancel' (pow_multiplicity_dvd _ _)
   -- Fermat: the chain ends at `1`
   have ha0 : AzZMod.toZMod a' ≠ 0 := by
     intro h0

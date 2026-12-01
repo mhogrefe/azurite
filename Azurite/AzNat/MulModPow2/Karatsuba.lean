@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Mul.Karatsuba
-import Azurite.AzNat.MulModPow2.Schoolbook
-import Azurite.AzNat.AddModPow2
-import Azurite.AzNat.OfLimbs
+module
+
+public import Azurite.AzNat.Mul.Karatsuba
+public import Azurite.AzNat.MulModPow2.Schoolbook
+public import Azurite.AzNat.AddModPow2
+public import Azurite.AzNat.OfLimbs
+
+@[expose] public section
 
 /-!
 ## `AzNat.mulKaratsubaModPow2` — low (mod `2 ^ k`) Karatsuba multiplication

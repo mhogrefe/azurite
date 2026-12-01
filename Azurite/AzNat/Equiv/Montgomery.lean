@@ -7,19 +7,26 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Montgomery
-import Azurite.Theory.Montgomery
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzNat.Equiv.Sub
-import Azurite.AzNat.Equiv.Mul.Basic
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Azurite.AzNat.Equiv.Square.Dispatch
-import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.AzNat.Equiv.Div.DivMod
-import Azurite.AzNat.Equiv.Parity
-import Azurite.UInt64.Equiv.MulAddWithCarry
-import Mathlib.Data.UInt
+module
+
+public import Azurite.AzNat.Montgomery
+public import Azurite.Theory.Montgomery
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.Mul.Basic
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Azurite.AzNat.Equiv.Square.Dispatch
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Azurite.AzNat.Equiv.Div.DivMod
+public import Azurite.AzNat.Equiv.Parity
+public import Azurite.UInt64.Equiv.MulAddWithCarry
+public import Mathlib.Data.UInt
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Montgomery reduction on `AzNat` limbs: correctness
@@ -64,10 +71,10 @@ theorem montNegInv_mul (n₀ : UInt64) (h : n₀.toNat % 2 = 1) : n₀ * montNeg
 /-! ### Values of whole buffers -/
 
 /-- The value of a whole limb array. -/
-private abbrev arrVal (a : Array UInt64) : ℕ := toNatLimbsList a.toList
+abbrev arrVal (a : Array UInt64) : ℕ := toNatLimbsList a.toList
 
 /-- The value of the slice `a[lo : lo + len)`. -/
-private abbrev sl (a : Array UInt64) (lo len : ℕ) : ℕ :=
+abbrev sl (a : Array UInt64) (lo len : ℕ) : ℕ :=
   toNatLimbsList ((a.toList.drop lo).take len)
 
 private theorem arrVal_split (a : Array UInt64) (p len : ℕ) (h : p + len ≤ a.size) :

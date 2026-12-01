@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section11Psi
-import Azurite.Texts.DLMF.Chapter5.Section11Gstar
-import Mathlib.NumberTheory.ZetaValues
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section11Psi
+public import Azurite.Texts.DLMF.Chapter5.Section11Gstar
+public import Mathlib.NumberTheory.ZetaValues
+
+@[expose] public section
 
 /-!
 # DLMF §5.11(ii): error bounds for Stirling's series

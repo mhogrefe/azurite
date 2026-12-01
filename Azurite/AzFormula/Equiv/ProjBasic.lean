@@ -21,12 +21,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
     the output has type `Formula (Fin k)` while the input has type
     `Formula (Fin (k+1))`, and the embedding skips the projected position.
 -/
-import Azurite.AzFormula.ProjBasic
-import Azurite.AzFormula.Equiv.Posgcd
-import Azurite.AzFormula.Equiv.ElimTrivialAtoms
-import Azurite.AzFormula.Equiv.Prenex
-import Azurite.AzMvPolynomial.Equiv.FinSuccEquiv
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Theorem1_22
+module
+
+public import Azurite.AzFormula.ProjBasic
+public import Azurite.AzFormula.Equiv.Posgcd
+public import Azurite.AzFormula.Equiv.ElimTrivialAtoms
+public import Azurite.AzFormula.Equiv.Prenex
+public import Azurite.AzMvPolynomial.Equiv.FinSuccEquiv
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Theorem1_22
+
+@[expose] public section
 
 namespace Azurite
 

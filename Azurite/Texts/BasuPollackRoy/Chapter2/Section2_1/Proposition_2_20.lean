@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_b_c
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_b_c
+
+@[expose] public section
 
 /-!
 # BPR Proposition 2.20: Constant Sign on a Non-Vanishing Interval

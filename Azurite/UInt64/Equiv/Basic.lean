@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Data.UInt
+module
+
+public import Mathlib.Data.UInt
+
+@[expose] public section
 
 /-- `UInt64` values are equal iff their `toNat` images are equal. -/
 lemma UInt64.eq_of_toNat_eq {x y : UInt64} (h : x.toNat = y.toNat) : x = y := by

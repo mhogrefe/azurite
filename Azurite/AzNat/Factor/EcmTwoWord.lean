@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Factor.ECM
-import Azurite.AzNat.Factor.RhoTwoWord
+module
+
+public import Azurite.AzNat.Factor.ECM
+public import Azurite.AzNat.Factor.RhoTwoWord
+
+@[expose] public section
 
 /-!
 # The elliptic curve method for numbers of two machine words

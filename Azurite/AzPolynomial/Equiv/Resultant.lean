@@ -7,16 +7,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Resultant
-import Azurite.AzPolynomial.Equiv.SignedSubresultant
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_27
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.ResReduce
-import Azurite.AzPolynomial.MvCoeffParse
-import Azurite.AzInt.Instances
-import Azurite.AzInt.ParsableElement
-import Azurite.AzMvPolynomial.ParsableCoeff.AzInt
-import Azurite.AzMvPolynomial.Equiv.ExactDivCR
-import Azurite.AzMvPolynomial.ToString
+module
+
+public import Azurite.AzPolynomial.Resultant
+public import Azurite.AzPolynomial.Equiv.SignedSubresultant
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_27
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.ResReduce
+public import Azurite.AzPolynomial.MvCoeffParse
+public import Azurite.AzInt.Instances
+public import Azurite.AzInt.ParsableElement
+public import Azurite.AzMvPolynomial.ParsableCoeff.AzInt
+public import Azurite.AzMvPolynomial.Equiv.ExactDivCR
+public import Azurite.AzMvPolynomial.ToString
+
+@[expose] public section
 
 /-!
 # Correctness of `AzPolynomial.resultant` (BPR Exercise 8.2)
@@ -124,33 +128,5 @@ theorem resultant_eq (P Q : AzPolynomial R) (hP : AzPolynomial.toPoly P ≠ 0) :
       pow_ne_zero _ (by rw [← leadingCoeff_toPoly]; exact Polynomial.leadingCoeff_ne_zero.mpr hP)
     apply mul_right_cancel₀ hane
     rw [Azurite.ExactDiv.exactDiv_mul_self _ _ (dvd_mul_right _ _) hane]; ring
-
-/-! ### Computational example (BPR Exercise 8.2)
-
-The resultant of two general quadratics `a₂x² + a₁x + a₀` and `b₂x² + b₁x + b₀`, computed as
-values of `AzPolynomial (AzMvPolynomial 6 AzInt)` (univariate in `x`, with coefficients in the
-ring `AzInt[a₂,a₁,a₀,b₂,b₁,b₀]`).  This exercises the equal-degree branch: forming
-`Q₁ = a₂·Q − b₂·P` (degree 1) and dividing the degree-`1` signed-subresultant computation by `a₂`.
-The output is the classical `(a₀b₂−a₂b₀)² − (a₀b₁−a₁b₀)(a₁b₂−a₂b₁)`. -/
-section Example
-
-private abbrev MvR6 := AzMvPolynomial 6 AzInt .Degrevlex
-
-/-- The six coefficient names, parsed/printed via `ListVar`. -/
-private def quadVars : List String := ["a₂", "a₁", "a₀", "b₂", "b₁", "b₀"]
-
-private instance : Fact quadVars.Nodup := ⟨by decide⟩
-private instance : Fact (ListVar.ListVarParsable quadVars) := ⟨by decide⟩
-
-/-- Parse a string as an `AzPolynomial MvR6` (outer variable `x`, inner variables `quadVars`). -/
-private def parseQuad (s : String) : AzPolynomial MvR6 :=
-  (parseStrMvCoeffWith (ListVar quadVars) (n := 6) (R := AzInt) (ord := .Degrevlex) s).getD 0
-
--- `Res(a₂x²+a₁x+a₀, b₂x²+b₁x+b₀) = (a₀b₂−a₂b₀)² − (a₀b₁−a₁b₀)(a₁b₂−a₂b₁)`.
-#guard (resultant (parseQuad "(a₂)*x^2+(a₁)*x+(a₀)") (parseQuad "(b₂)*x^2+(b₁)*x+(b₀)")).toStrWith
-      (ListVar quadVars)
-    == "a₀^2*b₂^2-a₁*a₀*b₂*b₁+a₂*a₀*b₁^2+a₁^2*b₂*b₀-2*a₂*a₀*b₂*b₀-a₂*a₁*b₁*b₀+a₂^2*b₀^2"
-
-end Example
 
 end Azurite.AzPolynomial

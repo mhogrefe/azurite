@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Truncate
-import Mathlib.Algebra.MvPolynomial.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Truncate
+public import Mathlib.Algebra.MvPolynomial.Basic
+
+@[expose] public section
 
 /-! # BPR Section 1.3 — Set of truncations `Tru(Q)`
 

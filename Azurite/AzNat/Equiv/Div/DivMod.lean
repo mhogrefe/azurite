@@ -7,9 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Div
-import Azurite.AzNat.Equiv.Div.Classic
-import Azurite.AzNat.Equiv.Div.Newton
+module
+
+public import Azurite.AzNat.Div
+public import Azurite.AzNat.Equiv.Div.Classic
+public import Azurite.AzNat.Equiv.Div.Newton
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Correctness of division

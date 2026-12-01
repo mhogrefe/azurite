@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section5LaplaceExample
-import Azurite.Texts.DLMF.Chapter2.Section6StieltjesExpansion
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section5LaplaceExample
+public import Azurite.Texts.DLMF.Chapter2.Section6StieltjesExpansion
+
+@[expose] public section
 
 /-!
 # DLMF §2.6: the expansion 2.6.7 of `S(x) = ∫₀^∞ dt/((1 + t)^{1/3}(x + t))`
@@ -201,7 +205,7 @@ noncomputable def cbrtCont (w : ℂ) : ℂ :=
     mellinTrunc₂ContZero cbrtInv binomThird (fun s : ℕ => (s : ℂ) + ((1 / 3 : ℝ) : ℂ)) w
 
 /-- A closed countable set containing the poles `−s` and `s + 1/3`: `ℤ ∪ (ℤ + 1/3)`. -/
-def cbrtPoles : Set ℂ :=
+noncomputable def cbrtPoles : Set ℂ :=
   range ((↑) : ℤ → ℂ) ∪ (fun z => z + 1 / 3) '' range ((↑) : ℤ → ℂ)
 
 theorem isClosed_cbrtPoles : IsClosed cbrtPoles :=

@@ -7,13 +7,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.GetBits
-import Azurite.AzNat.Size
-import Azurite.AzNat.Compare
-import Azurite.AzNat.Equiv.GetBits
-import Azurite.AzNat.Equiv.Size
-import Azurite.AzNat.Equiv.Compare
-import Mathlib.Data.Nat.Size
+module
+
+public import Azurite.AzNat.GetBits
+public import Azurite.AzNat.Size
+public import Azurite.AzNat.Compare
+public import Azurite.AzNat.Equiv.GetBits
+public import Azurite.AzNat.Equiv.Size
+public import Azurite.AzNat.Equiv.Compare
+public import Mathlib.Data.Nat.Size
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Normalized comparison (allocation-free `AzNat`)

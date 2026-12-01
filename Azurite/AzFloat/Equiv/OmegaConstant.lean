@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.OmegaConstant
-import Azurite.AzFloat.Equiv.WrightOmega
+module
+
+public import Azurite.AzFloat.OmegaConstant
+public import Azurite.AzFloat.Equiv.WrightOmega
+
+@[expose] public section
 
 /-!
 ## The omega constant is correctly rounded

@@ -10,9 +10,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Equivalence proof for `AzMvPolynomial` negation.
 -/
-import Azurite.AzMvPolynomial.Neg
-import Azurite.AzMvPolynomial.Equiv.Basic
-import Mathlib.Algebra.MvPolynomial.CommRing
+module
+
+public import Azurite.AzMvPolynomial.Neg
+public import Azurite.AzMvPolynomial.Equiv.Basic
+public import Mathlib.Algebra.MvPolynomial.CommRing
+
+@[expose] public section
 
 namespace Azurite
 open AzMvPolynomial MvPolynomial

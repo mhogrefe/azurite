@@ -7,17 +7,24 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Algorithm.PrimeSieve
-import Azurite.AzNat.Compare
-import Azurite.AzNat.Conversion
-import Azurite.AzNat.Div
-import Azurite.AzNat.Factor.EcmSixWord
-import Azurite.AzNat.Factor.FactorWord
-import Azurite.AzNat.Prime.IsPrime
-import Azurite.AzNat.PerfectPower
-import Azurite.AzNat.Factor.PPlusMinusOne
-import Azurite.AzNat.Factor.PollardRho
-import Azurite.AzNat.Factor.QuadraticSieve
+module
+
+public import Azurite.Algorithm.PrimeSieve
+public import Azurite.AzNat.Compare
+public import Azurite.AzNat.Conversion
+public import Azurite.AzNat.Div
+public import Azurite.AzNat.Factor.EcmSixWord
+public import Azurite.AzNat.Factor.FactorWord
+public import Azurite.AzNat.Prime.IsPrime
+public import Azurite.AzNat.PerfectPower
+public import Azurite.AzNat.Factor.PPlusMinusOne
+public import Azurite.AzNat.Factor.PollardRho
+public import Azurite.AzNat.Factor.QuadraticSieve
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Integer factorization

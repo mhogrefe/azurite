@@ -7,25 +7,32 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzInt.Add
-import Azurite.AzInt.Conversion
-import Azurite.AzInt.Mul
-import Azurite.AzInt.Pow2
-import Azurite.AzInt.ShiftLeft
-import Azurite.AzInt.ShiftRight
-import Azurite.AzInt.Size
-import Azurite.AzInt.Sub
-import Azurite.AzInt.TrailingZeros
-import Azurite.AzNat.Gcd.Binary
-import Azurite.AzNat.Size
-import Azurite.AzNat.TestBit
-import Azurite.AzZModPow2.Conversion
-import Azurite.AzZModPow2.Inv
-import Azurite.UInt64.AddWithCarry
-import Azurite.UInt64.MulWithCarry
-import Azurite.UInt64.SubWithBorrow
-import Azurite.UInt64.TrailingZeros
-import Azurite.UInt64.WideMul
+module
+
+public import Azurite.AzInt.Add
+public import Azurite.AzInt.Conversion
+public import Azurite.AzInt.Mul
+public import Azurite.AzInt.Pow2
+public import Azurite.AzInt.ShiftLeft
+public import Azurite.AzInt.ShiftRight
+public import Azurite.AzInt.Size
+public import Azurite.AzInt.Sub
+public import Azurite.AzInt.TrailingZeros
+public import Azurite.AzNat.Gcd.Binary
+public import Azurite.AzNat.Size
+public import Azurite.AzNat.TestBit
+public import Azurite.AzZModPow2.Conversion
+public import Azurite.AzZModPow2.Inv
+public import Azurite.UInt64.AddWithCarry
+public import Azurite.UInt64.MulWithCarry
+public import Azurite.UInt64.SubWithBorrow
+public import Azurite.UInt64.TrailingZeros
+public import Azurite.UInt64.WideMul
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 ## Half-binary GCD (MCA §1.6.3, Algorithms 1.21 and 1.22)

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.RealField
-import Mathlib.RingTheory.Algebraic.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.RealField
+public import Mathlib.RingTheory.Algebraic.Basic
+
+@[expose] public section
 
 /-! # BPR Section 2.1 — `HasNoNontrivialRealAlgebraicExtension`
 

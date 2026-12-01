@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Theorem_4_78
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Theorem_4_78
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+
+@[expose] public section
 
 /-!
 # BPR Corollary 4.80: Homogeneous Hilbert's Nullstellensatz

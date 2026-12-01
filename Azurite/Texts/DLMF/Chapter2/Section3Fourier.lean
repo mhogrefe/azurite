@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section2Reversion
-import Azurite.Texts.DLMF.Chapter1.Section4
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section2Reversion
+public import Azurite.Texts.DLMF.Chapter1.Section4
+
+@[expose] public section
 
 /-!
 # DLMF §2.3(i): integration by parts for Fourier integrals (2.3.4–2.3.6)

@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.CatalanBracket
-import Azurite.AzFloat.Equiv.Constants
-import Azurite.AzFloat.Equiv.PiBracket
-import Azurite.AzFloat.Equiv.Sum
-import Azurite.AzNat.Equiv.HypSplit
-import Azurite.Theory.Transcendental.CatalanIrrational
+module
+
+public import Azurite.AzFloat.CatalanBracket
+public import Azurite.AzFloat.Equiv.Constants
+public import Azurite.AzFloat.Equiv.PiBracket
+public import Azurite.AzFloat.Equiv.Sum
+public import Azurite.AzNat.Equiv.HypSplit
+public import Azurite.Theory.Transcendental.CatalanIrrational
+
+@[expose] public section
 
 /-!
 # Equivalence: the bracket of Catalan's constant

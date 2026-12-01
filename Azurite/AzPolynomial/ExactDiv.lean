@@ -21,12 +21,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   an unspecified value (the partial quotient computed using whatever
   `ExactDiv.exactDiv` returns on non-divisible inputs).
 -/
-import Azurite.AzPolynomial.Basic
-import Azurite.AzPolynomial.Add
-import Azurite.AzPolynomial.Sub
-import Azurite.AzPolynomial.Mul
-import Azurite.AzPolynomial.Monomial
-import Azurite.Algorithm.ExactDiv
+module
+
+public import Azurite.AzPolynomial.Basic
+public import Azurite.AzPolynomial.Add
+public import Azurite.AzPolynomial.Sub
+public import Azurite.AzPolynomial.Mul
+public import Azurite.AzPolynomial.Monomial
+public import Azurite.Algorithm.ExactDiv
+
+@[expose] public section
 
 namespace Azurite.AzPolynomial
 

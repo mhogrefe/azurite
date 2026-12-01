@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Derivative
-import Azurite.AzPolynomial.Equiv.Add
-import Mathlib.Algebra.Polynomial.Derivative
+module
+
+public import Azurite.AzPolynomial.Derivative
+public import Azurite.AzPolynomial.Equiv.Add
+public import Mathlib.Algebra.Polynomial.Derivative
+
+@[expose] public section
 
 /-!
 # Equivalence: AzPolynomial.derivative ↔ Polynomial.derivative

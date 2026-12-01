@@ -14,9 +14,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Azurite.Theory.CatalanIrrational.Arithmetic.SmallOddPrimePartition
-import Azurite.Theory.CatalanIrrational.Determinants.RawMinorCoefficientNorm
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Azurite.Theory.CatalanIrrational.Arithmetic.SmallOddPrimePartition
+public import Azurite.Theory.CatalanIrrational.Determinants.RawMinorCoefficientNorm
+
+@[expose] public section
 
 namespace OAI
 

@@ -17,10 +17,17 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   (`findHT_spec`), and equality in `CycT` is congruence modulo `n`
   (`reduceCycT_eq_iff`).
 -/
-import Azurite.Primality.APRCL.JacobiStage
-import Azurite.AzPolyMod.Equiv.Cyclotomic
-import Azurite.AzPolyMod.Equiv.CycArith
-import Azurite.Texts.CohenLenstra.Algorithm_12_1
+module
+
+public import Azurite.Primality.APRCL.JacobiStage
+public import Azurite.AzPolyMod.Equiv.Cyclotomic
+public import Azurite.AzPolyMod.Equiv.CycArith
+public import Azurite.Texts.CohenLenstra.Algorithm_12_1
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

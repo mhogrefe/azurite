@@ -35,10 +35,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
     Lemma 4.4.3 (a trivialized `ζ` mod `r` would force `ζ = 1`
     in `R`) — the `orderOf ζ = p` hypothesis of the engines.
 -/
-import Azurite.Texts.CrandallPomerance.Chapter4.Equation_4_21
-import Azurite.Texts.CrandallPomerance.Chapter4.Equation_4_22
-import Azurite.Texts.CrandallPomerance.Chapter4.Exercise_4_24
-import Azurite.Texts.CrandallPomerance.Chapter4.GaussSums
+module
+
+public import Azurite.Texts.CrandallPomerance.Chapter4.Equation_4_21
+public import Azurite.Texts.CrandallPomerance.Chapter4.Equation_4_22
+public import Azurite.Texts.CrandallPomerance.Chapter4.Exercise_4_24
+public import Azurite.Texts.CrandallPomerance.Chapter4.GaussSums
+
+@[expose] public section
 
 namespace Azurite
 

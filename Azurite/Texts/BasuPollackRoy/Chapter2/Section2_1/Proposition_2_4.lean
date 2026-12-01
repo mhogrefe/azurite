@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Field.Defs
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Algebra.Order.Group.Abs
-import Mathlib.Algebra.Order.Ring.Defs
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Basic.Sign.Defs
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Algebra.Order.Group.Abs
+public import Mathlib.Algebra.Order.Ring.Defs
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+public import Mathlib.Basic.Sign.Defs
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-! # BPR Section 2.1 — Proposition 2.4: Sign of polynomial for large `|x|`
 

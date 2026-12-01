@@ -7,11 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.SquarefreeFactorization
-import Azurite.AzPolynomial.Equiv.Compare
-import Azurite.AzPolynomial.Equiv.Derivative
-import Azurite.AzPolynomial.Equiv.ExactDiv
-import Azurite.AzPolynomial.Equiv.Gcd
+module
+
+public import Azurite.AzPolynomial.SquarefreeFactorization
+public import Azurite.AzPolynomial.Equiv.Compare
+public import Azurite.AzPolynomial.Equiv.Derivative
+public import Azurite.AzPolynomial.Equiv.ExactDiv
+public import Azurite.AzPolynomial.Equiv.Gcd
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Correctness of Yun's square-free factorization: the bridge
@@ -177,7 +184,7 @@ private theorem Ico_one_succ_eq_Icc (m : ℕ) : Finset.Ico 1 (1 + m) = Finset.Ic
 
 /-- The "Yun sum" `∑_{j ∈ s} (c j)·(A j)'·∏_{k ∈ s, k ≠ j} A k`: the shape of the
 `z` iterate of the Yun loop over the squarefree class family `A`. -/
-private noncomputable def ysum (A : ℕ → K[X]) (s : Finset ℕ) (c : ℕ → ℕ) : K[X] :=
+noncomputable def ysum (A : ℕ → K[X]) (s : Finset ℕ) (c : ℕ → ℕ) : K[X] :=
   ∑ j ∈ s, (c j : K[X]) * Polynomial.derivative (A j) * ∏ k ∈ s.erase j, A k
 
 omit [DecidableEq K] in
@@ -218,7 +225,7 @@ private theorem ysum_sub_derivative {A : ℕ → K[X]} {s : Finset ℕ} {c c' : 
 /-- The hypotheses feeding the Yun loop invariant: `A j` are the monic,
 squarefree, pairwise coprime multiplicity classes of the input, with the
 top class `A m` nontrivial. -/
-private structure YunFamily (A : ℕ → K[X]) (m : ℕ) : Prop where
+structure YunFamily (A : ℕ → K[X]) (m : ℕ) : Prop where
   monic : ∀ j, (A j).Monic
   squarefree : ∀ j, Squarefree (A j)
   coprime : ∀ ⦃j k : ℕ⦄, j ≠ k → ∀ ⦃p : K[X]⦄, Irreducible p → p ∣ A j → p ∣ A k → False

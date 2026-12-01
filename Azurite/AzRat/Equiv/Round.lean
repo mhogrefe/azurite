@@ -7,11 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.Round
-import Azurite.AzRat.Equiv.Basic
-import Azurite.AzInt.Equiv.DivRound
-import Azurite.AzInt.Equiv.Add
-import Azurite.AzInt.Equiv.Conversion
+module
+
+public import Azurite.AzRat.Round
+public import Azurite.AzRat.Equiv.Basic
+public import Azurite.AzInt.Equiv.DivRound
+public import Azurite.AzInt.Equiv.Add
+public import Azurite.AzInt.Equiv.Conversion
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Correctness of `AzRat.round`

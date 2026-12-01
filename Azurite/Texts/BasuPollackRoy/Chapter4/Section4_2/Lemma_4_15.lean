@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Remark_4_14
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Remark_4_14
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+
+@[expose] public section
 
 /-!
 # BPR Lemma 4.15: vanishing resultant criterion
@@ -178,8 +182,7 @@ theorem Syl.mulMap_eq_pair (P Q : D[X])
     Syl.mulMap P Q uv =
       Syl.encodeU P.natDegree Q.natDegree uv * P +
       Syl.encodeV P.natDegree Q.natDegree uv * Q := by
-  apply Polynomial.ext
-  intro n
+  ext n
   unfold Syl.mulMap
   rw [Polynomial.finsetSum_coeff]
   rw [Polynomial.coeff_add]
@@ -401,8 +404,7 @@ theorem Res_eq_zero_iff (P Q : D[X]) (hP : P ≠ 0) (hQ : Q ≠ 0) :
   constructor
   · rintro ⟨uv, h_ne, h_mul⟩
     have h_mulMap_zero : Syl.mulMap P Q uv = 0 := by
-      apply Polynomial.ext
-      intro k
+      ext k
       rw [Polynomial.coeff_zero]
       by_cases hk : k < p + q
       · have h_hi : p + q - 1 - k < p + q := by omega
@@ -458,8 +460,7 @@ theorem Res_eq_zero_iff (P Q : D[X]) (hP : P ≠ 0) (hQ : Q ≠ 0) :
     refine ⟨uv, ?_, ?_⟩
     · intro h_uv_zero
       apply hU
-      apply Polynomial.ext
-      intro m
+      ext m
       rw [Polynomial.coeff_zero]
       by_cases hmq : m < q
       · have h_idx : (⟨q - 1 - m, by omega⟩ : Fin (p + q)).val < q := by
@@ -477,8 +478,7 @@ theorem Res_eq_zero_iff (P Q : D[X]) (hP : P ≠ 0) (hQ : Q ≠ 0) :
     · funext i
       rw [Syl.transpose_mulVec_apply]
       have h_eU : Syl.encodeU p q uv = U := by
-        apply Polynomial.ext
-        intro m
+        ext m
         by_cases hmq : m < q
         · rw [Syl.encodeU_coeff p q uv m hmq]
           have h_idx : (⟨q - 1 - m, by omega⟩ : Fin (p + q)).val < q := by
@@ -491,8 +491,7 @@ theorem Res_eq_zero_iff (P Q : D[X]) (hP : P ≠ 0) (hQ : Q ≠ 0) :
           rw [show U.coeff m = 0 from
               Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)]
       have h_eV : Syl.encodeV p q uv = V := by
-        apply Polynomial.ext
-        intro m
+        ext m
         by_cases hmp : m < p
         · rw [Syl.encodeV_coeff p q uv m hmp]
           have h_idx : ¬ (⟨q + (p - 1 - m), by omega⟩ : Fin (p + q)).val < q := by

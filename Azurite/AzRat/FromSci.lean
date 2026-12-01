@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Conversion
-import Azurite.AzNat.Mul
-import Azurite.AzNat.ParseBase
-import Azurite.AzNat.Pow
-import Azurite.AzRat.Construct
+module
+
+public import Azurite.AzNat.Conversion
+public import Azurite.AzNat.Mul
+public import Azurite.AzNat.ParseBase
+public import Azurite.AzNat.Pow
+public import Azurite.AzRat.Construct
+
+@[expose] public section
 
 /-!
 # `fromSci`: parsing scientific notation into an `AzRat`

@@ -8,9 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section5Expansion
-import Azurite.Texts.DLMF.Chapter2.Section5LaplaceStrip
-import Azurite.Texts.DLMF.Chapter2.Section6Regularization
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section5Expansion
+public import Azurite.Texts.DLMF.Chapter2.Section5LaplaceStrip
+public import Azurite.Texts.DLMF.Chapter2.Section6Regularization
+
+@[expose] public section
 
 /-!
 # DLMF §2.6(iv): the expansion 2.6.62

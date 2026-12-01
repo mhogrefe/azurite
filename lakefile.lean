@@ -70,9 +70,9 @@ require checkdecls from git "https://github.com/PatrickMassot/checkdecls.git"
 -- are built by .github/workflows/docs.yml, which picks the doc-gen4 tag from lean-toolchain.
 meta if get_config? env = some "dev" then
 require «doc-gen4» from git
-  "https://github.com/leanprover/doc-gen4" @ "v4.35.0"
+  "https://github.com/leanprover/doc-gen4" @ "v4.36.0"
 
 -- Mathlib goes last so its transitive dependency pins (e.g. plausible)
 -- take precedence over doc-gen4's, keeping `lake exe cache get` valid.
 require mathlib from git
-  "https://github.com/leanprover-community/mathlib4.git" @ "v4.35.0"
+  "https://github.com/leanprover-community/mathlib4.git" @ "v4.36.0"

@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart
-import Mathlib.NumberTheory.Real.Irrational
-import Mathlib.RingTheory.Localization.Integral
-import Mathlib.Topology.Algebra.Order.Floor
-import Mathlib.Data.Nat.Prime.Infinite
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart
+public import Mathlib.NumberTheory.Real.Irrational
+public import Mathlib.RingTheory.Localization.Integral
+public import Mathlib.Topology.Algebra.Order.Floor
+public import Mathlib.Data.Nat.Prime.Infinite
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+@[expose] public section
 
 /-!
 # Hermite's theorem: `e` is transcendental

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Truncate
-import Azurite.AzPolynomial.Equiv.Basic
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Truncate
+module
+
+public import Azurite.AzPolynomial.Truncate
+public import Azurite.AzPolynomial.Equiv.Basic
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Truncate
+
+@[expose] public section
 
 /-!
 # Equivalence: `AzPolynomial.truncate` ↔ BPR's `truncate`

@@ -21,12 +21,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   which is the uniform spec regardless of which algorithm runs
   underneath.
 -/
-import Azurite.AzMatrix.GaussRank
-import Azurite.AzMatrix.BareissRank
-import Azurite.AzMatrix.Equiv.GaussRank
-import Azurite.AzMatrix.Equiv.BareissRank
-import Azurite.AzRat.Instances
-import Azurite.AzRat.ParsableElement
+module
+
+public import Azurite.AzMatrix.GaussRank
+public import Azurite.AzMatrix.BareissRank
+public import Azurite.AzMatrix.Equiv.GaussRank
+public import Azurite.AzMatrix.Equiv.BareissRank
+public import Azurite.AzRat.Instances
+public import Azurite.AzRat.ParsableElement
+
+@[expose] public section
 
 namespace Azurite
 

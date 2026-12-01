@@ -14,16 +14,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema
-import Mathlib.Order.Filter.AtTopBot.Field
-import Mathlib.Order.Filter.AtTopBot.Group
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Azurite.Theory.CatalanIrrational.Energy.BarrierFinitePotentialDerivatives
-import Azurite.Theory.CatalanIrrational.Estimates.RealEnergySupDual
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema
+public import Mathlib.Order.Filter.AtTopBot.Field
+public import Mathlib.Order.Filter.AtTopBot.Group
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Azurite.Theory.CatalanIrrational.Energy.BarrierFinitePotentialDerivatives
+public import Azurite.Theory.CatalanIrrational.Estimates.RealEnergySupDual
+
+@[expose] public section
 
 namespace OAI
 
@@ -292,7 +296,7 @@ private theorem barrier_log_one_sub_tendsto :
       exact sub_pos.mpr hx
   exact Real.tendsto_log_nhdsGT_zero.comp ht
 
-private def barrierCase1XRegular (x : ℝ) : ℝ :=
+def barrierCase1XRegular (x : ℝ) : ℝ :=
   -(41 / 48 : ℝ) * Real.log (1 + x ^ 2) +
     barrierLambda1 * realEnergyCaseField x -
     2 * barrierTrialT barrierP1 x - barrierTrialS barrierV1 x

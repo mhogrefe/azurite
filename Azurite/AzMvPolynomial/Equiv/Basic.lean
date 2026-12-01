@@ -10,14 +10,18 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Equivalence between `AzMvPolynomial` and Mathlib's `MvPolynomial (Fin n) R`.
 -/
-import Azurite.AzMvPolynomial.Basic
-import Azurite.AzMvPolynomial.MonicMonomialProofs
-import Mathlib.Algebra.MvPolynomial.Basic
-import Mathlib.Algebra.MvPolynomial.Degrees
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.List.Fold
+module
+
+public import Azurite.AzMvPolynomial.Basic
+public import Azurite.AzMvPolynomial.MonicMonomialProofs
+public import Mathlib.Algebra.MvPolynomial.Basic
+public import Mathlib.Algebra.MvPolynomial.Degrees
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.List.Fold
+
+@[expose] public section
 
 namespace Azurite
 
@@ -77,7 +81,7 @@ noncomputable def AzMvPolynomial.toMvPoly
 
 /-! ### Helpers for ofMvPoly -/
 
-private theorem pairwise_gt_of_ge_nodup [LinearOrder α]
+theorem pairwise_gt_of_ge_nodup [LinearOrder α]
     {l : List α} (hp : l.Pairwise (· ≥ ·)) (hnd : l.Nodup) :
     l.Pairwise (· > ·) := by
   induction l with
@@ -87,7 +91,7 @@ private theorem pairwise_gt_of_ge_nodup [LinearOrder α]
     exact ⟨fun b hb => lt_of_le_of_ne (hp.1 b hb) (fun h => hnd.1 (h ▸ hb)),
            ih hp.2 hnd.2⟩
 
-private theorem pairwise_attach {α : Type _} {r : α → α → Prop} {l : List α}
+theorem pairwise_attach {α : Type _} {r : α → α → Prop} {l : List α}
     (h : l.Pairwise r) : l.attach.Pairwise (fun a b => r a.val b.val) := by
   rw [List.pairwise_iff_getElem] at h ⊢
   intro i j hi hj hij
@@ -95,7 +99,7 @@ private theorem pairwise_attach {α : Type _} {r : α → α → Prop} {l : List
   simp only [List.getElem_attach]
   exact h i j hi hj hij
 
-private theorem coeff_ne_zero_of_mem_sort
+theorem coeff_ne_zero_of_mem_sort
     (p : MvPolynomial (Fin n) R) (m : MonicMonomial n ord)
     (hm : m ∈ (p.support.image MonicMonomial.ofFinsupp : Finset _).sort (· ≥ ·)) :
     p.coeff m.toFinsupp ≠ 0 := by

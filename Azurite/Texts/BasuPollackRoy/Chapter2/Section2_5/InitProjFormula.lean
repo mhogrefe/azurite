@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.ParametrizedTarskiQuery
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.BasicCellStratumA
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.BasicCellProjection
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.StratumB
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.ParametrizedTarskiQuery
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.BasicCellStratumA
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.BasicCellProjection
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.StratumB
+
+@[expose] public section
 
 /-! # Formula-level `Fin.init` projection (towards `huinitproj` / Theorem 2.76)
 
@@ -573,17 +577,17 @@ theorem cellsOfSigned_realization (Ψ : Formula (Fin n) (OrderedFieldAtom (Fin n
     intro b hqf; obtain ⟨h₁, h₂⟩ := hqf
     cases b <;>
       simp [cellsOfSigned, cellsUnion_append, cellsUnion_merge, ih₁ _ h₁, ih₂ _ h₂,
-        Formula.realization, Set.compl_inter]
+        Formula.realization]
   | or Ψ₁ Ψ₂ ih₁ ih₂ =>
     intro b hqf; obtain ⟨h₁, h₂⟩ := hqf
     cases b <;>
       simp [cellsOfSigned, cellsUnion_append, cellsUnion_merge, ih₁ _ h₁, ih₂ _ h₂,
-        Formula.realization, Set.compl_union]
+        Formula.realization]
   | implies Ψ₁ Ψ₂ ih₁ ih₂ =>
     intro b hqf; obtain ⟨h₁, h₂⟩ := hqf
     cases b <;>
       simp [cellsOfSigned, cellsUnion_append, cellsUnion_merge, ih₁ _ h₁, ih₂ _ h₂,
-        Formula.realization, Set.compl_union, compl_compl]
+        Formula.realization, compl_compl]
   | exists_ x Ψ ih => intro b hqf; exact absurd hqf id
   | forall_ x Ψ ih => intro b hqf; exact absurd hqf id
 

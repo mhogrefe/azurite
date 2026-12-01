@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Rounding.IntIcc
+module
+
+public import Azurite.Rounding.IntIcc
+
+@[expose] public section
 
 /-!
 # `RoundingTarget` instances for `UInt64` and `Int64` (plus `±∞`)

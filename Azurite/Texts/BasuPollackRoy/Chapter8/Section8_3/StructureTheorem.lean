@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.SignedSubresultant
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.SignedSubresultant
+
+@[expose] public section
 
 /-!
 # BPR §8.3.3: Structure Theorem for Signed Subresultants — row-operation toolkit
@@ -57,8 +61,7 @@ theorem pdetRing_update_add_smul {m n : ℕ} (P : Fin m → D[X]) {i j : Fin m} 
     ext r c'
     by_cases hr : r = i
     · subst hr
-      simp [pdetMinorMatRing, Matrix.updateRow_apply, Function.update_self,
-        Polynomial.coeff_add, Polynomial.coeff_smul]
+      simp [pdetMinorMatRing, Matrix.updateRow_apply, Function.update_self]
     · simp [pdetMinorMatRing, Matrix.updateRow_apply, hr]
   rw [hmat, Matrix.det_updateRow_add_smul_self (pdetMinorMatRing n P (k : ℕ)) hij c]
 
@@ -119,8 +122,7 @@ theorem pdetRing_update_smul {m n : ℕ} (P : Fin m → D[X]) (j : Fin m) (s : D
       ext r c'
       by_cases hr : r = j
       · subst hr
-        simp [pdetMinorMatRing, Matrix.updateRow_apply, Function.update_self,
-          Polynomial.coeff_smul]
+        simp [pdetMinorMatRing, Matrix.updateRow_apply, Function.update_self]
       · simp [pdetMinorMatRing, Matrix.updateRow_apply, hr]
     rw [hmat, Matrix.det_updateRow_smul (pdetMinorMatRing n P k) j s (pdetMinorMatRing n P k j),
       Matrix.updateRow_eq_self]

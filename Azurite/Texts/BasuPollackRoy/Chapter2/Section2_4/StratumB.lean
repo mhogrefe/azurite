@@ -7,9 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.BasicCellStratumA
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.BasicCellStratumB
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.Lemma_2_75
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.BasicCellStratumA
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.BasicCellStratumB
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.Lemma_2_75
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-! # Stratum B of the Theorem 2.76 kernel, and the proof of Theorem 2.76
 

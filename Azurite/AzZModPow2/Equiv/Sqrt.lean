@@ -7,16 +7,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzZModPow2.Sqrt
-import Azurite.AzZModPow2.Equiv.Basic
-import Azurite.AzNat.Equiv.JacobiSym
-import Azurite.AzNat.Equiv.TrailingZeros
-import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
+module
+
+public import Azurite.AzZModPow2.Sqrt
+public import Azurite.AzZModPow2.Equiv.Basic
+public import Azurite.AzNat.Equiv.JacobiSym
+public import Azurite.AzNat.Equiv.TrailingZeros
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.RingTheory.PrincipalIdealDomain
+
+@[expose] public section
 
 /-!
 ## Correctness of `AzZModPow2.sqrt?`
@@ -265,17 +269,17 @@ theorem mod_eight_of_odd_sq (u t n : ℕ) (hn : 1 ≤ n) (ht : t % 2 = 1)
 and `r = 2^(v/2) t` with `t` odd and `t² ≡ u (mod 2^(k−v))`. -/
 theorem sq_mod_pow2_structure (r a : ℕ) (ha0 : a ≠ 0) (hak : a < 2 ^ k)
     (hr : r * r % 2 ^ k = a) :
-    padicValNat 2 a % 2 = 0 ∧ padicValNat 2 a < k ∧
-      ∃ t, r = 2 ^ (padicValNat 2 a / 2) * t ∧ t % 2 = 1 ∧
-        t * t % 2 ^ (k - padicValNat 2 a) = a / 2 ^ padicValNat 2 a := by
-  set v := padicValNat 2 a with hv
-  have hu := Nat.mul_div_cancel' (pow_padicValNat_dvd (p := 2) (n := a))
+    multiplicity 2 a % 2 = 0 ∧ multiplicity 2 a < k ∧
+      ∃ t, r = 2 ^ (multiplicity 2 a / 2) * t ∧ t % 2 = 1 ∧
+        t * t % 2 ^ (k - multiplicity 2 a) = a / 2 ^ multiplicity 2 a := by
+  set v := multiplicity 2 a with hv
+  have hu := Nat.mul_div_cancel' (pow_multiplicity_dvd 2 a)
   set u := a / 2 ^ v with hudef
   have huodd : u % 2 = 1 := AzNat.odd_div_pow_padicValNat_two ha0
   have hvk : v < k := by
     by_contra hge
     have h1 : 2 ^ k ≤ 2 ^ v := Nat.pow_le_pow_right (by norm_num) (not_lt.mp hge)
-    have h2 : 2 ^ v ≤ a := Nat.le_of_dvd (Nat.pos_of_ne_zero ha0) pow_padicValNat_dvd
+    have h2 : 2 ^ v ≤ a := Nat.le_of_dvd (Nat.pos_of_ne_zero ha0) (pow_multiplicity_dvd _ _)
     omega
   have hr0 : r ≠ 0 := by
     rintro rfl
@@ -290,18 +294,18 @@ theorem sq_mod_pow2_structure (r a : ℕ) (ha0 : a ≠ 0) (hak : a < 2 ^ k)
     rw [hm, hc, mul_assoc]; omega
   have hrr' : r * r = 2 ^ v * m := by
     rw [hrr, hk, hm, ← hu]; ring
-  have hval : padicValNat 2 (r * r) = v := by
-    rw [hrr', padicValNat.mul (by positivity) (by omega), padicValNat.prime_pow,
-      padicValNat.eq_zero_of_not_dvd (by omega), add_zero]
-  have hval2 : padicValNat 2 (r * r) = 2 * padicValNat 2 r := by
-    rw [← sq, padicValNat.pow]
-  set w := padicValNat 2 r with hw
+  have hval : multiplicity 2 (r * r) = v := by
+    rw [hrr', Nat.multiplicity_mul (by positivity) (by omega), Nat.multiplicity_prime_pow,
+      multiplicity_eq_zero_of_not_dvd (by omega), add_zero]
+  have hval2 : multiplicity 2 (r * r) = 2 * multiplicity 2 r := by
+    rw [← sq, Nat.multiplicity_pow]
+  set w := multiplicity 2 r with hw
   have hv2 : v = 2 * w := by rw [← hval, hval2]
   refine ⟨by omega, hvk, r / 2 ^ w, ?_, AzNat.odd_div_pow_padicValNat_two hr0, ?_⟩
   · rw [show v / 2 = w by omega]
-    exact (Nat.mul_div_cancel' pow_padicValNat_dvd).symm
+    exact (Nat.mul_div_cancel' (pow_multiplicity_dvd _ _)).symm
   · set t := r / 2 ^ w with ht
-    have hrt : r = 2 ^ w * t := (Nat.mul_div_cancel' pow_padicValNat_dvd).symm
+    have hrt : r = 2 ^ w * t := (Nat.mul_div_cancel' (pow_multiplicity_dvd _ _)).symm
     have htt : t * t = m := by
       have h2v : 2 ^ v = 2 ^ w * 2 ^ w := by rw [← pow_add, hv2, two_mul]
       have h1 : 2 ^ v * (t * t) = 2 ^ v * m := by
@@ -426,7 +430,7 @@ theorem sqrt?_some {a r : AzZModPow2 k} (h : sqrt? a = some r) : r * r = a := by
       rw [AzNat.trailingZeros_eq_padicValNat _ hne] at hz
       cases hz
     rw [this, mul_zero]
-  · try dsimp only at h
+  · dsimp only at h
     split_ifs at h with h1 h2
     split at h
     · cases h
@@ -470,13 +474,13 @@ theorem sqrt?_of_root {a r' : AzZModPow2 k} (ha : a ≠ 0) (hr' : r' * r' = a) :
     rw [← toNat_val_mul, hr']
   obtain ⟨hveven, hvk, t, hrt, htodd, htt⟩ :=
     sq_mod_pow2_structure r'.val.toNat a.val.toNat ha0 hak hrr
-  set v := padicValNat 2 a.val.toNat with hv
+  set v := multiplicity 2 a.val.toNat with hv
   set w := v / 2 with hw
   have hvw : v = 2 * w := by omega
   set n := k - v with hn
   set uN := a.val.toNat / 2 ^ v with huN
   have hn1 : 1 ≤ n := by omega
-  have hu2 := Nat.mul_div_cancel' (pow_padicValNat_dvd (p := 2) (n := a.val.toNat))
+  have hu2 := Nat.mul_div_cancel' (pow_multiplicity_dvd 2 a.val.toNat)
   rw [← huN] at hu2
   have hk : 2 ^ k = 2 ^ v * 2 ^ n := by rw [← pow_add, hn, Nat.add_sub_cancel' hvk.le]
   have huN_lt : uN < 2 ^ n := by
@@ -490,7 +494,7 @@ theorem sqrt?_of_root {a r' : AzZModPow2 k} (ha : a ≠ 0) (hr' : r' * r' = a) :
   -- unfold the algorithm along the non-failing branches
   unfold sqrt?
   rw [AzNat.trailingZeros_eq_padicValNat _ hav]
-  try dsimp only
+  dsimp only
   rw [ite_eq_right (by omega : ¬ v % 2 = 1)]
   have hmod3 : (a.val >>> v).modPow2 3 = 1 := by
     apply AzNat.toNat_injective

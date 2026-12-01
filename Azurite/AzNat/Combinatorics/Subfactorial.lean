@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Mul
-import Azurite.AzNat.ToStringBase
-import Azurite.AzInt.Add
-import Azurite.AzInt.Mul
-import Azurite.AzInt.Conversion
+module
+
+public import Azurite.AzNat.Mul
+public import Azurite.AzNat.ToStringBase
+public import Azurite.AzInt.Add
+public import Azurite.AzInt.Mul
+public import Azurite.AzInt.Conversion
+
+@[expose] public section
 
 /-!
 ## Subfactorial

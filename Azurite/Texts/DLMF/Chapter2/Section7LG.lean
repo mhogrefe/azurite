@@ -8,11 +8,18 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section7LGVolterra
-import Azurite.Texts.DLMF.Chapter1.Section4
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.Calculus.Deriv.Shift
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section7LGVolterra
+public import Azurite.Texts.DLMF.Chapter1.Section4
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.Tactic.CancelDenoms
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 /-!
 # DLMF §2.7(iii): Liouville–Green (WKBJ) Approximation — the theorem, 2.7.20–2.7.27
@@ -424,8 +431,10 @@ theorem dlmf_2_7_25 (hV : ∀ x ∈ I, IntegrableOn (lgControl f g) (I ∩ Iic x
       · exact ⟨hv, h.trans hax⟩
       · exact ⟨hsub ⟨h1.le, h2⟩, h2⟩
   rw [volterraV, volterraV, hsplit, setIntegral_union
-    (disjoint_left.mpr fun v hv hv' => not_lt.mpr hv.2 hv'.1) measurableSet_Ioc
-    (hV a ha).abs (IntegrableOn.mono_set (hV x hx).abs fun v hv => ⟨hsub ⟨hv.1.le, hv.2⟩, hv.2⟩)]
+    (disjoint_left.mpr fun v (hv : v ∈ I ∩ Iic a) (hv' : v ∈ Ioc a x) => not_lt.mpr hv.2 hv'.1)
+    measurableSet_Ioc (hV a ha).abs
+    (IntegrableOn.mono_set (hV x hx).abs fun v (hv : v ∈ Ioc a x) =>
+      ⟨hsub ⟨hv.1.le, hv.2⟩, hv.2⟩)]
   have : ∀ v ∈ Ioc a x, ‖deriv F v‖ = |lgControl f g v| := fun v hv => by
     rw [hderiv ⟨hv.1.le, hv.2⟩, Real.norm_eq_abs]
   rw [setIntegral_congr_fun measurableSet_Ioc this]

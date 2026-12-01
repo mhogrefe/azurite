@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Polynomial.SpecificDegree
-import Mathlib.FieldTheory.Separable
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.FieldTheory.Perfect
+module
+
+public import Mathlib.Algebra.Polynomial.SpecificDegree
+public import Mathlib.FieldTheory.Separable
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.FieldTheory.Perfect
+
+@[expose] public section
 
 /-! # BPR Section 2.1 — Exercise 2.1
 

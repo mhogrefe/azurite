@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_4.Lemma_3_21
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Theorem_3_19
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Exercise_2_17
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_83
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_4.Lemma_3_21
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Theorem_3_19
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Exercise_2_17
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_83
+
+@[expose] public section
 
 /-! # BPR §3.4 — Theorem 3.20: the image of a closed bounded set is closed and bounded
 

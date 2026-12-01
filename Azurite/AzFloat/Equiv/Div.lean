@@ -7,11 +7,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Div
-import Azurite.AzFloat.Equiv.RoundScaled
-import Azurite.AzInt.Equiv.DivRound
-import Azurite.AzNat.Equiv.Div.DivMod
-import Azurite.AzNat.Equiv.IsMultipleOfPow2
+module
+
+public import Azurite.AzFloat.Div
+public import Azurite.AzFloat.Equiv.RoundScaled
+public import Azurite.AzInt.Equiv.DivRound
+public import Azurite.AzNat.Equiv.Div.DivMod
+public import Azurite.AzNat.Equiv.IsMultipleOfPow2
+public import Mathlib.Algebra.EuclideanDomain.Basic
+public import Mathlib.Algebra.EuclideanDomain.Field
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Correctness of division

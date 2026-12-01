@@ -8,8 +8,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section3StationaryExp
-import Azurite.Texts.DLMF.Chapter2.Section3StationaryPhase
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section3StationaryExp
+public import Azurite.Texts.DLMF.Chapter2.Section3StationaryPhase
+public import Mathlib.Tactic.Have
+public import Mathlib.Tactic.Set
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+
+@[expose] public section
 
 /-!
 # DLMF §2.3(iv): the substitution `v = p(t) − p(a)`
@@ -48,8 +55,7 @@ theorem exists_smooth_inverse {v v' : ℝ → ℝ} {S : Set ℝ} (hS : IsOpen S)
     have h := hgw (v t) ⟨t, ht, rfl⟩
     exact hmono.injOn h.1 ht h.2
   have hstrict : ∀ t ∈ S, HasStrictDerivAt v (v' t) t := fun t ht => by
-    have h := (hv t ht).contDiffAt (hS.mem_nhds ht) |>.hasStrictDerivAt (by simp)
-    rwa [(hd t ht).deriv] at h
+    exact ((hv t ht).contDiffAt (hS.mem_nhds ht)).hasStrictDerivAt (hd t ht) (by simp)
   have hopen : IsOpen (v '' S) := by
     rw [isOpen_iff_mem_nhds]
     rintro _ ⟨t, ht, rfl⟩

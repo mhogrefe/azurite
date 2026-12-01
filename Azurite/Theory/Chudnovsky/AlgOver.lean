@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Chudnovsky.Theorem
-import Mathlib.NumberTheory.Real.Irrational
-import Mathlib.RingTheory.Algebraic.Integral
-import Mathlib.RingTheory.Localization.Integral
+module
+
+public import Azurite.Theory.Chudnovsky.Theorem
+public import Mathlib.NumberTheory.Real.Irrational
+public import Mathlib.RingTheory.Algebraic.Integral
+public import Mathlib.RingTheory.Localization.Integral
+
+@[expose] public section
 
 /-!
 # Algebraicity over `ℚ(ϖ)`

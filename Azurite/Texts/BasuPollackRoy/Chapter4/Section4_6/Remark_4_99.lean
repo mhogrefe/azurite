@@ -7,15 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_6.MultiplicationMap
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Lemma_4_88
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Charpoly.BaseChange
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Basis.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_6.MultiplicationMap
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Lemma_4_88
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.LinearAlgebra.Charpoly.BaseChange
+public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.LinearAlgebra.Basis.Basic
+
+@[expose] public section
 
 /-!
 # BPR §4.6, Remark 4.99: field of definition of `tr`, `det`, `χ` of `L_f`

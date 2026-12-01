@@ -7,13 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzZMod.Instances
-import Azurite.AzZMod.Pow
-import Azurite.AzNat.JacobiSym
-import Azurite.AzNat.ModPow2
-import Azurite.AzNat.ParseBase
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.Compare
+module
+
+public import Azurite.AzZMod.Instances
+public import Azurite.AzZMod.Pow
+public import Azurite.AzNat.JacobiSym
+public import Azurite.AzNat.ModPow2
+public import Azurite.AzNat.ParseBase
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.Compare
+public import Mathlib.Tactic.Replace
+
+@[expose] public section
 
 /-!
 ## Square roots modulo a prime

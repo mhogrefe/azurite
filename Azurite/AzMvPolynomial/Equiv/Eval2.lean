@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvPolynomial.Eval2
-import Azurite.AzMvPolynomial.Equiv.Basic
-import Mathlib.Algebra.MvPolynomial.Eval
+module
+
+public import Azurite.AzMvPolynomial.Eval2
+public import Azurite.AzMvPolynomial.Equiv.Basic
+public import Mathlib.Algebra.MvPolynomial.Eval
+
+@[expose] public section
 
 /-!
 # Equivalence: `AzMvPolynomial.eval₂` ↔ `MvPolynomial.eval₂`

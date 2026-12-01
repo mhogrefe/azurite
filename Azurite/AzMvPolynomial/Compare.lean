@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvPolynomial.Basic
-import Azurite.AzMvPolynomial.Parse
-import Azurite.AzMvPolynomial.ToString
-import Azurite.AzInt.Equiv.Compare
-import Azurite.AzRat.Instances
+module
+
+public import Azurite.AzMvPolynomial.Basic
+public import Azurite.AzMvPolynomial.Parse
+public import Azurite.AzMvPolynomial.ToString
+public import Azurite.AzInt.Equiv.Compare
+public import Azurite.AzRat.Instances
+
+@[expose] public section
 
 /-!
 # A total order on `AzMvPolynomial` (ordered coefficients)

@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.GcdDet
-import Azurite.AzPolynomial.Equiv.SignedSubresultant
-import Azurite.AzPolynomial.Equiv.Gcd
-import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Proposition_10_14
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Notation_8_41
+module
+
+public import Azurite.AzPolynomial.GcdDet
+public import Azurite.AzPolynomial.Equiv.SignedSubresultant
+public import Azurite.AzPolynomial.Equiv.Gcd
+public import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Proposition_10_14
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Notation_8_41
+
+@[expose] public section
 
 /-!
 # Correctness of the determinant-route fallback
@@ -62,7 +66,7 @@ private theorem pdetRing_coeff {R : Type _} [CommRing R] {m : ℕ} (n : ℕ)
       = if k < n - m + 1 then pdetMinorRing n F k else 0 := by
   classical
   rw [pdetRing, Polynomial.finsetSum_coeff]
-  simp only [Polynomial.coeff_smul, Polynomial.coeff_X_pow, smul_eq_mul,
+  simp only [AddMonoidAlgebra.coeff_smul_apply, Polynomial.coeff_X_pow, smul_eq_mul,
     mul_ite, mul_one, mul_zero]
   rcases Nat.lt_or_ge k (n - m + 1) with hk | hk
   · rw [ite_eq_left hk, Finset.sum_eq_single (⟨k, hk⟩ : Fin (n - m + 1))
@@ -82,8 +86,7 @@ theorem toPoly_sResPDet {R : Type _} [CommRing R] [DecidableEq R]
   rw [sResPDet, sResP, AzPolynomial.natDegree_toPoly, AzPolynomial.natDegree_toPoly]
   by_cases hj : j ≤ Q.natDegree
   · rw [ite_eq_left hj, ite_eq_left hj]
-    apply Polynomial.ext
-    intro k
+    ext k
     rw [toPoly_normalize, coeff_list_toPoly, pdetRing_coeff]
     rw [List.getCoeff, Array.toList_ofFn, List.getElem?_ofFn]
     rcases Nat.lt_or_ge k (P.natDegree + Q.natDegree - j

@@ -7,12 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.SplitLast
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.TRems
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Theorem1_22
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Remark_2_51
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.SemialgebraicQF
-import Mathlib.FieldTheory.IsRealClosed.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.SplitLast
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.TRems
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Theorem1_22
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Remark_2_51
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.SemialgebraicQF
+public import Mathlib.FieldTheory.IsRealClosed.Basic
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # BPR Theorem 2.62 — Fibre Formula Construction
@@ -584,7 +591,7 @@ private theorem mod_C_mul (c : R) (hc : c ≠ 0) (P Q : Polynomial R) :
   rw [Polynomial.mod_eq_of_dvd_sub hdvd, (Polynomial.mod_eq_self_iff hQ).mpr hdeg]
 
 /-- `a` is a positive scalar multiple of `b`. -/
-private def PosAssoc (a b : Polynomial R) : Prop :=
+def PosAssoc (a b : Polynomial R) : Prop :=
   ∃ c : R, 0 < c ∧ a = Polynomial.C c * b
 
 omit [IsDomain D] [IsRealClosed R] [Algebra D R] in
@@ -1256,7 +1263,7 @@ theorem sturm_iff_root_for_root_path_sigPat
   set P_y : Polynomial R := Ptil.map (MvPolynomial.aeval y).toRingHom with hP_y_def
   have hP_y_ne : P_y ≠ 0 := by
     rw [hP_y_def]; intro h; apply hlc
-    have := congr_arg (fun p => Polynomial.coeff p Ptil.natDegree) h
+    have := congr_arg (fun p => AddMonoidAlgebra.coeff p Ptil.natDegree) h
     simpa [Polynomial.coeff_map] using this
   -- Step 3+4: Remark 2.51, then the abstract bridge.
   rw [remark_2_51 hasIVP_of_isRealClosed P_y hP_y_ne,
@@ -1345,7 +1352,7 @@ theorem fiberFormula_high_realization
       {y : Fin k → R |
         ∃ x : R, MvPolynomial.aeval (Fin.snoc y x) P = 0} := by
   ext y
-  rw [Set.mem_ofPred_eq, fiber_nonempty_iff_some_good_disjunct P hinj y]
+  rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq, fiber_nonempty_iff_some_good_disjunct P hinj y]
   unfold fiberFormula_high
   rw [Formula.realization_disjListO, Set.mem_ofPred_eq]
   simp only [List.mem_cons, List.mem_map]

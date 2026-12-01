@@ -7,19 +7,23 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.ConstructibleQF
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Exercise1_3
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Notation1_1
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Lemma1_14
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Lemma1_14Corollaries
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.DegFormula
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.LeafFormula
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Lemma1_19
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Lemma1_20
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Posgcd
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.SignedPseudoRemainder
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.SplitLast
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.TRems
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.ConstructibleQF
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Exercise1_3
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Notation1_1
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Lemma1_14
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Lemma1_14Corollaries
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.DegFormula
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.LeafFormula
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Lemma1_19
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Lemma1_20
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Posgcd
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.SignedPseudoRemainder
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.SplitLast
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.TRems
+
+@[expose] public section
 
 /-! # BPR Section 1.3 — Theorem 1.22: Projection theorem for constructible sets
 

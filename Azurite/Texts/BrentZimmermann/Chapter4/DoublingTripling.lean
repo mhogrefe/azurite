@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BrentZimmermann.Chapter4.GuardDigits
-import Mathlib.Analysis.Complex.Trigonometric
+module
+
+public import Azurite.Texts.BrentZimmermann.Chapter4.GuardDigits
+public import Mathlib.Analysis.Complex.Trigonometric
+
+@[expose] public section
 
 /-!
 # Brent–Zimmermann §4.3.4: Doubling versus tripling

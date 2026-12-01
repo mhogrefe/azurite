@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Example_2_96
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.CharacteristicPolynomial
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Example_2_96
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.CharacteristicPolynomial
+
+@[expose] public section
 
 /-! # BPR §2.6 Example 2.96, continued — the next Newton-polygon step
 

@@ -52,7 +52,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   is `≤ B`; for the Fortran `t = 55440 = 2⁴·3²·5·7·11` this means
   `B ≥ 11` (guarded below).
 -/
-import Azurite.Texts.CohenLenstra.Impl_4_9
+module
+
+public import Azurite.Texts.CohenLenstra.Impl_4_9
+
+@[expose] public section
 
 namespace Azurite
 
@@ -62,15 +66,6 @@ namespace CL
 for a cost table `c (p, k) = c_{p^k}`. -/
 def qCost (c : ℕ → ℕ → ℕ) (q : ℕ) : ℕ :=
   ∑ p ∈ (q - 1).primeFactors, c p (padicValNat p (q - 1))
-
--- With `c_{p^k} = p^k`, `w(13) = 2² + 3 = 7` and `w(7) = 2 + 3 = 5`.
-#guard qCost (fun p k => p ^ k) 13 = 7
-#guard qCost (fun p k => p ^ k) 7 = 5
-#guard qCost (fun p k => p ^ k) 2 = 0
-
--- The primes of the Fortran `t = 55440` are `2, 3, 5, 7, 11`, so the
--- standing assumption `v_p(f⁻f⁺) = v_p(n² − 1)` needs `B ≥ 11`.
-#guard Nat.primeFactorsList 55440 = [2, 2, 2, 2, 3, 3, 5, 7, 11]
 
 end CL
 

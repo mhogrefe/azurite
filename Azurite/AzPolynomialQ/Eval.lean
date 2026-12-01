@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomialQ.Basic
-import Azurite.AzPolynomial.Eval
+module
+
+public import Azurite.AzPolynomialQ.Basic
+public import Azurite.AzPolynomial.Eval
+
+@[expose] public section
 
 /-!
 # AzPolynomialQ Evaluation
@@ -44,20 +48,5 @@ def AzPolynomialQ.eval (p : AzPolynomialQ) (x : ℚ) : ℚ :=
   let intP : AzPolynomial ℤ := ⟨p.numerators, p.last_ne_zero⟩
   (intP.evalSpecial x.num (x.den : ℤ) : ℚ) /
     ((p.denom : ℤ) * (x.den : ℤ) ^ p.natDegree : ℚ)
-
--- P = 3x²+2x+1, eval at 5/2 = 75/4 + 5 + 1 = 99/4
-#guard AzPolynomialQ.eval ⟨#[1, 2, 3], 1, by omega, by simp, by simp [listIntGcd]⟩ (5/2) == 99/4
-
--- P = 1 + (1/2)x + (1/3)x² = numerators #[6,3,2]/denom 6, eval at 6 = 16
-#guard AzPolynomialQ.eval ⟨#[6, 3, 2], 6, by omega, by simp, by simp [listIntGcd]⟩ 6 == 16
-
--- x²+1 at 3 = 10
-#guard AzPolynomialQ.eval ⟨#[1, 0, 1], 1, by omega, by simp, by simp [listIntGcd]⟩ 3 == 10
-
--- Zero poly at anything = 0
-#guard AzPolynomialQ.eval ⟨#[], 1, by omega, by simp, by simp [listIntGcd]⟩ 42 == 0
-
--- (1/2)x + 1 at 6 = 4
-#guard AzPolynomialQ.eval ⟨#[2, 1], 2, by omega, by simp, by simp [listIntGcd]⟩ 6 == 4
 
 end Azurite

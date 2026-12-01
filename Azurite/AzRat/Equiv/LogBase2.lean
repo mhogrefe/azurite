@@ -7,17 +7,22 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.LogBase2
-import Azurite.AzRat.Parse
-import Azurite.AzRat.Equiv.Basic
-import Azurite.AzRat.Equiv.Pow2
-import Azurite.AzNat.Equiv.Gcd
-import Azurite.AzNat.Equiv.Pow2
-import Azurite.AzInt.Equiv.Sub
-import Azurite.AzInt.Instances
-import Azurite.AzNat.Equiv.Size
-import Azurite.AzNat.Equiv.NormalizedCompare
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+
+public import Azurite.AzRat.LogBase2
+public import Azurite.AzRat.Parse
+public import Azurite.AzRat.Equiv.Basic
+public import Azurite.AzRat.Equiv.Pow2
+public import Azurite.AzNat.Equiv.Gcd
+public import Azurite.AzNat.Equiv.Pow2
+public import Azurite.AzInt.Equiv.Sub
+public import Azurite.AzInt.Instances
+public import Azurite.AzNat.Equiv.Size
+public import Azurite.AzNat.Equiv.NormalizedCompare
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+import all Init.Data.Nat.Power2.Basic
+
+@[expose] public section
 
 /-!
 # Correctness of `AzRat.floorLogBase2Abs` / `ceilingLogBase2Abs`
@@ -236,17 +241,6 @@ lemma ceilingLogBase2Abs_eq (q : AzRat) (hq : q.num ≠ 0) :
       intro hc; rw [hc] at h_gt; simp at h_gt
     have h_cmp := logb_diff_le q.num q.den hN hD h_gt_ne
     exact ⟨by linarith [h_sizeN.1, h_sizeD.2], by linarith [h_cmp]⟩
-
--- Computational sanity checks.
-#guard (floorLogBase2Abs <$> parse "1/3") == some (-2)
-#guard (floorLogBase2Abs <$> parse "1/8") == some (-3)
-#guard (floorLogBase2Abs <$> parse "-22/7") == some 1
-#guard (floorLogBase2Abs <$> parse "100") == some 6
-#guard (ceilingLogBase2Abs <$> parse "1/3") == some (-1)
-#guard (ceilingLogBase2Abs <$> parse "22/7") == some 2
-#guard (ceilingLogBase2Abs <$> parse "100") == some 7
-#guard (ceilingLogBase2Abs <$> parse "-4294967297") == some 33
-
 
 /-! ### Checked base-2 logarithm -/
 

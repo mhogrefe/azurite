@@ -8,9 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section10Residue
-import Azurite.Texts.DLMF.Chapter1.Section8
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section10Residue
+public import Azurite.Texts.DLMF.Chapter1.Section8
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+@[expose] public section
 
 /-!
 # DLMF §2.10(iv): Taylor and Laurent Coefficients — Darboux's Method, 2.10.25–2.10.32

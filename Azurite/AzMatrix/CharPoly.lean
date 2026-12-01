@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMatrix.Operations
-import Azurite.AzMatrix.Equiv.Algebra
-import Azurite.AzPolynomial.NewtonSum
+module
+
+public import Azurite.AzMatrix.Operations
+public import Azurite.AzMatrix.Equiv.Algebra
+public import Azurite.AzPolynomial.NewtonSum
+
+@[expose] public section
 
 /-!
 # BPR Algorithm 8.17: Characteristic polynomial via baby-step/giant-step Newton sums

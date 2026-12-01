@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section4Saddle
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section4Saddle
+
+@[expose] public section
 
 /-!
 # DLMF §2.4(v): Coalescing saddle points, Chester–Friedman–Ursell (2.4.17–2.4.21)

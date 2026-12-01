@@ -7,14 +7,21 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Conversion
-import Azurite.AzFloat.RoundToInteger
-import Azurite.AzNat.LogBase
-import Azurite.AzNat.RootInt
-import Azurite.AzNat.ShiftRight
-import Azurite.AzNat.TrailingZeros
-import Azurite.AzRat.Construct
-import Azurite.AzRat.LogBase
+module
+
+public import Azurite.AzFloat.Conversion
+public import Azurite.AzFloat.RoundToInteger
+public import Azurite.AzNat.LogBase
+public import Azurite.AzNat.RootInt
+public import Azurite.AzNat.ShiftRight
+public import Azurite.AzNat.TrailingZeros
+public import Azurite.AzRat.Construct
+public import Azurite.AzRat.LogBase
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # When `log_b x` is rational

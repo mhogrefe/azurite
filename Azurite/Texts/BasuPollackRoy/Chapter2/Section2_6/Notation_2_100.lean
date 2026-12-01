@@ -7,7 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Proposition_2_99
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Proposition_2_99
+public import Mathlib.Tactic.Have
+
+@[expose] public section
 
 /-! # BPR §2.6 Notation 2.100 — the limit `lim_ε`
 
@@ -54,7 +59,7 @@ theorem coeff_mul_zero_of_nonneg {x y : HahnSeries ℚ K}
     · rw [h, mul_zero]
 
 /-- The underlying Hahn series of an element of `K⟨ε⟩_b`. -/
-private noncomputable def limHahn (x : puiseuxBounded K) : HahnSeries ℚ K :=
+noncomputable def limHahn (x : puiseuxBounded K) : HahnSeries ℚ K :=
   ((x : algebraicPuiseux K) : PuiseuxSeries K)
 
 private theorem limHahn_orderTop_nonneg (x : puiseuxBounded K) : 0 ≤ (limHahn x).orderTop :=

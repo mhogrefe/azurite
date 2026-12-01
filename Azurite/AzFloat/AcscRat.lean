@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.AsinRat
-import Azurite.AzFloat.AsinRatWithPeriod
+module
+
+public import Azurite.AzFloat.AsinRat
+public import Azurite.AzFloat.AsinRatWithPeriod
+
+@[expose] public section
 
 /-!
 ## The arccosecant of a rational, plain and with a period

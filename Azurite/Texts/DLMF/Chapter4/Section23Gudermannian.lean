@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section23
-import Mathlib.Analysis.SpecialFunctions.Artanh
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section23
+public import Mathlib.Analysis.SpecialFunctions.Artanh
+
+@[expose] public section
 
 /-!
 # DLMF §4.23(viii) Gudermannian Function

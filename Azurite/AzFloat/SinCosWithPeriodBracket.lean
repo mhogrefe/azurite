@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.CosWithPeriodBracket
-import Azurite.AzFloat.SinWithPeriodBracket
+module
+
+public import Azurite.AzFloat.CosWithPeriodBracket
+public import Azurite.AzFloat.SinWithPeriodBracket
+
+@[expose] public section
 
 /-!
 ## The joint bracket of `sin (2πr)` and `cos (2πr)` for a rational `r ∈ [0, 1)`

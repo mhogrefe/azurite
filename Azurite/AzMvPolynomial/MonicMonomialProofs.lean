@@ -12,8 +12,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   for `MonicMonomial n ord`, parameterized over a display type `F`
   with `[ParsableVar F n]`.
 -/
-import Azurite.AzMvPolynomial.MonicMonomial
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import Azurite.AzMvPolynomial.MonicMonomial
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 open AzPolynomial
@@ -25,7 +32,7 @@ variable (F : Type _) [LinearOrder F] [pv : ParsableVar F n]
 /-! ### Definitions -/
 
 /-- Recursive factor-list builder for indices `k, k+1, ..., n-1`. -/
-private def toCharsAuxWith (m : MonicMonomial n ord) (k : ℕ) : List (List Char) :=
+def toCharsAuxWith (m : MonicMonomial n ord) (k : ℕ) : List (List Char) :=
   if h : k < n then
     if m.exponents[k]'h = 0 then toCharsAuxWith m (k + 1)
     else if m.exponents[k]'h = 1 then
@@ -38,7 +45,7 @@ termination_by n - k
 
 /-- The factor function used in `toCharsWith`, extracted for the
     `filterMap` connection. -/
-private def mkFactorWith (m : MonicMonomial n ord) (i : Fin n) : Option (List Char) :=
+def mkFactorWith (m : MonicMonomial n ord) (i : Fin n) : Option (List Char) :=
   if m.exponents[i] = 0 then none
   else if m.exponents[i] = 1 then some (pv.toChars (pv.ofFin i))
   else some (pv.toChars (pv.ofFin i) ++ '^' :: natToChars m.exponents[i])

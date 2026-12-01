@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.PiBracket
-import Azurite.AzFloat.Equiv.DirectedRounding
-import Azurite.AzFloat.Equiv.Ln2Bracket
-import Azurite.Texts.BrentZimmermann.Chapter4.PiBinarySplitting
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.Real.Pi.Irrational
+module
+
+public import Azurite.AzFloat.PiBracket
+public import Azurite.AzFloat.Equiv.DirectedRounding
+public import Azurite.AzFloat.Equiv.Ln2Bracket
+public import Azurite.Texts.BrentZimmermann.Chapter4.PiBinarySplitting
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.Real.Pi.Irrational
+
+@[expose] public section
 
 /-!
 # Equivalence: the Brent–Salamin bracket of `π`

@@ -7,10 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Cones
-import Mathlib.Algebra.Order.Ring.Cone
-import Mathlib.Algebra.Order.Ring.Defs
-import Mathlib.Tactic.Linarith
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Cones
+public import Mathlib.Algebra.Order.Ring.Cone
+public import Mathlib.Algebra.Order.Ring.Defs
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Have
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! # BPR Section 2.1 — Proposition 2.6
 
@@ -20,8 +26,8 @@ import Mathlib.Tactic.Linarith
 > `C ∪ (−C) = F`, then `F` is ordered by `x ≤ y ⇔ y − x ∈ C`.
 
 **Mathlib link.** The condition `C ∪ (−C) = F` is exactly
-`HasMemOrNegMem C` in Mathlib. A proper cone with this totality is a
-`RingCone`, since if both `a ∈ C` and `−a ∈ C` with `a ≠ 0`, then
+`C.IsSpanning` in Mathlib. A proper cone of a field is *pointed*
+(`C.IsPointed`), since if both `a ∈ C` and `−a ∈ C` with `a ≠ 0`, then
 `a⁻¹ = (a⁻¹)² · a ∈ C`, so `−1 = (−a) · a⁻¹ ∈ C`, contradicting
 properness.
 -/
@@ -31,24 +37,20 @@ namespace Azurite.BPR
 variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
 
 /-- **Prop 2.6 (Forward, part 1).** The positive cone satisfies `C ∪ (−C) = F`. -/
-lemma nonneg_hasMemOrNegMem : HasMemOrNegMem (Subsemiring.nonneg F) :=
-  ⟨fun a => by
-    simp only [Subsemiring.mem_nonneg]
-    rcases le_total 0 a with h | h
-    · left; exact h
-    · right; linarith⟩
+lemma nonneg_isSpanning : (Subsemiring.nonneg F).IsSpanning :=
+  Subsemiring.IsSpanning.nonneg F
 
 /-- **Prop 2.6 (Forward, full).** The positive cone of an ordered field is
     a proper cone with `C ∪ (−C) = F`. -/
 theorem prop_2_6_forward :
-    IsProperCone (Subsemiring.nonneg F) ∧ HasMemOrNegMem (Subsemiring.nonneg F) :=
-  ⟨isProperCone_nonneg, nonneg_hasMemOrNegMem⟩
+    IsProperCone (Subsemiring.nonneg F) ∧ (Subsemiring.nonneg F).IsSpanning :=
+  ⟨isProperCone_nonneg, nonneg_isSpanning⟩
 
 section Prop_2_6_Converse
 
 variable {F : Type*} [Field F]
 
-/-- In a field, a proper cone satisfies the `RingCone` antisymmetry:
+/-- In a field, a proper cone is antisymmetric:
     if `a ∈ C` and `−a ∈ C`, then `a = 0`. The key step uses `a⁻¹ = (a⁻¹)² · a ∈ C`,
     so `−1 = (−a) · a⁻¹ ∈ C`, contradicting properness. -/
 lemma IsProperCone.eq_zero_of_mem_of_neg_mem' {C : Subsemiring F}
@@ -63,10 +65,11 @@ lemma IsProperCone.eq_zero_of_mem_of_neg_mem' {C : Subsemiring F}
     rwa [neg_mul, mul_inv_cancel₀ h] at this
   exact hC.2 this
 
-/-- **Prop 2.6 (Converse).** A proper cone with `C ∪ (−C) = F` gives a `RingCone`. -/
-def IsProperCone.toRingCone {C : Subsemiring F} (hC : IsProperCone C) : RingCone F where
-  toSubsemiring := C
-  eq_zero_of_mem_of_neg_mem' := fun ha hna => hC.eq_zero_of_mem_of_neg_mem' ha hna
+/-- **Prop 2.6 (Converse).** A proper cone of a field is pointed, so with `C ∪ (−C) = F` it is
+the positive cone of a linear order (`LinearOrder.ofAddSubmonoid`,
+`IsOrderedRing.ofSubsemiring`). -/
+theorem IsProperCone.isPointed {C : Subsemiring F} (hC : IsProperCone C) : C.IsPointed :=
+  Subsemiring.isPointed_def.mpr fun ha hna => hC.eq_zero_of_mem_of_neg_mem' ha hna
 
 /-- The order induced by a proper cone: `x ≤ y ↔ y − x ∈ C`. -/
 def IsProperCone.le {C : Subsemiring F} (_ : IsProperCone C) (x y : F) : Prop :=
@@ -77,9 +80,9 @@ def IsProperCone.le {C : Subsemiring F} (_ : IsProperCone C) (x y : F) : Prop :=
     making `F` an ordered field. The cone `C` becomes the positive cone
     `{x | 0 ≤ x}` of this order.
 
-    We have already shown that such `C` produces a `RingCone`
-    (via `IsProperCone.toRingCone`), and the totality condition
-    `HasMemOrNegMem` ensures the order is linear. -/
+    We have already shown that such `C` is pointed
+    (`IsProperCone.isPointed`), and the totality condition
+    `C.IsSpanning` ensures the order is linear. -/
 theorem IsProperCone.totalOrder {C : Subsemiring F}
     (hC : IsProperCone C) (hT : ∀ a : F, a ∈ C ∨ -a ∈ C) :
     ∀ x y : F, hC.le x y ∨ hC.le y x := by

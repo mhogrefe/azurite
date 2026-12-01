@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Proposition_8_27
-import Mathlib.LinearAlgebra.Alternating.Basic
-import Mathlib.LinearAlgebra.Multilinear.Basis
-import Mathlib.Data.Fin.Tuple.Sort
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Proposition_8_27
+public import Mathlib.LinearAlgebra.Alternating.Basic
+public import Mathlib.LinearAlgebra.Multilinear.Basis
+public import Mathlib.Data.Fin.Tuple.Sort
+
+@[expose] public section
 
 /-!
 # BPR Proposition 8.27: uniqueness
@@ -35,7 +39,7 @@ noncomputable def monoElt (c : Fin n) : degreeLT K n :=
 /-- Bundle an `IsMultilinear` map into a `MultilinearMap`. -/
 noncomputable def toMLM (Φ : (Fin m → degreeLT K n) → degreeLT K (n - m + 1))
     (hΦ : IsMultilinear Φ) :
-    MultilinearMap K (fun _ : Fin m => degreeLT K n) (degreeLT K (n - m + 1)) where
+    MultilinearMap (RingHom.id K) (fun _ : Fin m => degreeLT K n) (degreeLT K (n - m + 1)) where
   toFun := Φ
   map_update_add' := by
     intro inst v i x y

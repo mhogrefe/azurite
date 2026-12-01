@@ -14,7 +14,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.CatalanIrrational.Estimates.ExceptionalScalarBounds
+module
+
+public import Azurite.Theory.CatalanIrrational.Estimates.ExceptionalScalarBounds
+
+@[expose] public section
 
 namespace OAI
 

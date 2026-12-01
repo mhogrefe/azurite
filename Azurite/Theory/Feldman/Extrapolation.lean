@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Feldman.Hermite
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import Azurite.Theory.Feldman.Hermite
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 /-!
 # Extrapolation at the points `πix` (Fel'dman's Lemma B, analytic part)

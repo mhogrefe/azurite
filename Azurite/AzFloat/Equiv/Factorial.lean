@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Factorial
-import Azurite.AzFloat.Equiv.Gamma
+module
+
+public import Azurite.AzFloat.Factorial
+public import Azurite.AzFloat.Equiv.Gamma
+
+@[expose] public section
 
 /-!
 # Equivalence: the factorial as a float

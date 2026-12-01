@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section10Residue
-import Azurite.Texts.DLMF.Chapter1.Section10Continuation
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section10Residue
+public import Azurite.Texts.DLMF.Chapter1.Section10Continuation
+
+@[expose] public section
 
 /-!
 # The residue theorem on rectangles

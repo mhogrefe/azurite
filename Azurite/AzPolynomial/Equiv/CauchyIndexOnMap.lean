@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Equiv.CauchyIndexSubresMap
-import Azurite.AzPolynomial.Equiv.CauchyIndex
-import Azurite.AzPolynomial.Equiv.TarskiQuery
-import Azurite.AzPolynomial.Equiv.QuoRem
-import Azurite.AzPolynomial.SRemS
-import Azurite.AzRat.Equiv.RingEquiv
-import Azurite.AzRat.Equiv.Order
+module
+
+public import Azurite.AzPolynomial.Equiv.CauchyIndexSubresMap
+public import Azurite.AzPolynomial.Equiv.CauchyIndex
+public import Azurite.AzPolynomial.Equiv.TarskiQuery
+public import Azurite.AzPolynomial.Equiv.QuoRem
+public import Azurite.AzPolynomial.SRemS
+public import Azurite.AzRat.Equiv.RingEquiv
+public import Azurite.AzRat.Equiv.Order
+
+@[expose] public section
 
 /-!
 # Transport of `cauchyIndexOnSRem` / `tarskiQueryOnSRem` across an order embedding

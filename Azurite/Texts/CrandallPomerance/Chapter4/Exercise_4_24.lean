@@ -35,8 +35,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   needs no special case — the empty product is the trivial
   character, injective on the trivial unit group.)
 -/
-import Azurite.Texts.CrandallPomerance.Chapter4.GaussSums
-import Mathlib.Data.Nat.Squarefree
+module
+
+public import Azurite.Texts.CrandallPomerance.Chapter4.GaussSums
+public import Mathlib.Data.Nat.Squarefree
+
+@[expose] public section
 
 namespace Azurite
 

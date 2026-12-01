@@ -14,13 +14,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Tactic.FunProp
-import Azurite.Theory.CatalanIrrational.Determinants.RealColumnDeterminant
-import Azurite.Theory.CatalanIrrational.Estimates.MixedMajorant
-import Azurite.Theory.CatalanIrrational.Estimates.ScalarMomentDecay
+module
+
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Tactic.FunProp
+public import Azurite.Theory.CatalanIrrational.Determinants.RealColumnDeterminant
+public import Azurite.Theory.CatalanIrrational.Estimates.MixedMajorant
+public import Azurite.Theory.CatalanIrrational.Estimates.ScalarMomentDecay
+
+@[expose] public section
 
 namespace OAI
 

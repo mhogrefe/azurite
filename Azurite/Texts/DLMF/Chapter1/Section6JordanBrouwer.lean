@@ -8,13 +8,22 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.OpenPartialHomeomorph.Continuity
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Analysis.Calculus.Implicit
-import Mathlib.Analysis.Normed.Module.Connected
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Analysis.Calculus.Implicit
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Tactic.ApplyAt
+public import Mathlib.Tactic.Have
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Set
+import all Mathlib.Analysis.Calculus.Implicit
+
+@[expose] public section
 
 /-!
 # The Jordan–Brouwer separation theorem

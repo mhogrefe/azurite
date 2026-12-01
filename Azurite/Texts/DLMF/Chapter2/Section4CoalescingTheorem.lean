@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section4CoalescingIFT
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section4CoalescingIFT
+
+@[expose] public section
 
 /-!
 # The theorem of Chester, Friedman and Ursell

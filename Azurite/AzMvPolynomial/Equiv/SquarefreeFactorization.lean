@@ -7,10 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvPolynomial.SquarefreeFactorization
-import Azurite.AzMvPolynomial.Equiv.TowerGcd
-import Azurite.AzMvPolynomial.Equiv.IntContentMul
-import Azurite.AzPolynomial.Equiv.SquarefreeFactorizationUFD
+module
+
+public import Azurite.AzMvPolynomial.SquarefreeFactorization
+public import Azurite.AzMvPolynomial.Equiv.TowerGcd
+public import Azurite.AzMvPolynomial.Equiv.IntContentMul
+public import Azurite.AzPolynomial.Equiv.SquarefreeFactorizationUFD
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Correctness of multivariate Yun square-free factorization (Phase 2)

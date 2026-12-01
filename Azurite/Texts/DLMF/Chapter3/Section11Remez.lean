@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section11Minimax
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.ContDiff.Polynomial
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section11Minimax
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.ContDiff.Polynomial
+
+@[expose] public section
 
 /-!
 # DLMF §3.11(i): local quadratic convergence of the Remez iteration
@@ -315,7 +319,7 @@ theorem remezPoly_natDegree {n : ℕ} (b : Fin (n + 1) → ℝ) : (remezPoly b).
 
 theorem remezPoly_coeff {n : ℕ} (b : Fin (n + 1) → ℝ) (k : Fin (n + 1)) :
     (remezPoly b).coeff k = b k := by
-  simp [remezPoly, finsetSum_coeff, Fin.val_inj]
+  simp [remezPoly, Fin.val_inj]
 
 theorem remezPoly_eval {n : ℕ} (b : Fin (n + 1) → ℝ) (t : ℝ) :
     (remezPoly b).eval t = ∑ k : Fin (n + 1), t ^ (k : ℕ) * b k := by

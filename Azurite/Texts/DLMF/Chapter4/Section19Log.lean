@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section19
-import Azurite.Texts.DLMF.Chapter4.Section15
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section19
+public import Azurite.Texts.DLMF.Chapter4.Section15
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 /-!
 # DLMF §4.19: the logarithmic series 4.19.7–4.19.9
@@ -243,7 +247,7 @@ theorem exp_logSinSum {z : ℂ} (h0 : z ≠ 0) (h1 : ‖z‖ < π) :
     rw [exp_log hne]
     ring
   have hE := (multipliable_sineTerm x).hasProd
-  rw [euler_sineTerm_tprod (mem_integerComplement_of_norm_lt_one hx0 hxn)] at hE
+  rw [euler_sineTerm_tprod hx0] at hE
   rw [hP'.unique hE, hxdef]
   field_simp
 

@@ -54,8 +54,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   is model-side bookkeeping, deferred with (7.7) to the §10
   discussion.
 -/
-import Azurite.Texts.CohenLenstra.Equation_8_2
-import Azurite.Texts.CohenLenstra.Theorem_7_8
+module
+
+public import Azurite.Texts.CohenLenstra.Equation_8_2
+public import Azurite.Texts.CohenLenstra.Theorem_7_8
+
+@[expose] public section
 
 namespace Azurite
 

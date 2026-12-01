@@ -7,17 +7,21 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.PRem
-import Azurite.AzPolynomial.Equiv.Basic
-import Azurite.AzPolynomial.Equiv.Add
-import Azurite.AzPolynomial.Equiv.Sub
-import Azurite.AzPolynomial.Equiv.Mul
-import Azurite.AzPolynomial.Equiv.SMul
-import Azurite.AzPolynomial.Equiv.MulXPow
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.SignedPseudoRemainder
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.RingTheory.EuclideanDomain
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Azurite.AzPolynomial.PRem
+public import Azurite.AzPolynomial.Equiv.Basic
+public import Azurite.AzPolynomial.Equiv.Add
+public import Azurite.AzPolynomial.Equiv.Sub
+public import Azurite.AzPolynomial.Equiv.Mul
+public import Azurite.AzPolynomial.Equiv.SMul
+public import Azurite.AzPolynomial.Equiv.MulXPow
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.SignedPseudoRemainder
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.RingTheory.EuclideanDomain
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-!
 # Equivalence: `AzPolynomial.pRem` ↔ BPR's `PRem`

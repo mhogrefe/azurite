@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Mathlib.Analysis.Complex.RemovableSingularity
-import Azurite.Texts.DLMF.Chapter2.Section4CoalescingExists
+module
+
+public import Mathlib.Analysis.Complex.RemovableSingularity
+public import Azurite.Texts.DLMF.Chapter2.Section4CoalescingExists
+
+@[expose] public section
 
 /-!
 # DLMF §2.4(v): preparation of `p(α, t)` near the confluence

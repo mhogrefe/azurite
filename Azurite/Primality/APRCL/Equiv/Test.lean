@@ -20,13 +20,20 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   from `clause_two` (chains `chiR_eq_of_k1/k2/k3` + the (c1)/(c2) two-adic
   source and parity); then the final trial division `step5_prime`.
 -/
-import Azurite.Primality.APRCL.Test
-import Azurite.Primality.APRCL.Select
-import Azurite.AzNat.Equiv.RootInt
-import Azurite.Primality.APRCL.Equiv.LucasLehmer
-import Azurite.Primality.APRCL.Equiv.Complete
-import Azurite.Primality.APRCL.Equiv.JacobiAlign
-import Azurite.Texts.CohenLenstra.Proposition_7_18
+module
+
+public import Azurite.Primality.APRCL.Test
+public import Azurite.Primality.APRCL.Select
+public import Azurite.AzNat.Equiv.RootInt
+public import Azurite.Primality.APRCL.Equiv.LucasLehmer
+public import Azurite.Primality.APRCL.Equiv.Complete
+public import Azurite.Primality.APRCL.Equiv.JacobiAlign
+public import Azurite.Texts.CohenLenstra.Proposition_7_18
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 
@@ -89,10 +96,12 @@ theorem qCheck_pass {F : AzNat} {t' : ℕ} {d : QCert} {hs : List (ℕ × ℕ)}
       CL.checkGenerator d.q d.g = true ∧
       CL.checkIndexTable d.q d.g (CL.indexTableOf (CL.indexTableArr d.q d.g)) = true ∧
       (∀ ph ∈ hs, ph.1 ∈ (d.q - 1).primeFactors ∧
-        jTest n ph.1 (padicValNat ph.1 (d.q - 1)) d.q (CL.indexTableOf (CL.indexTableArr d.q d.g)) = some ph.2) ∧
+        jTest n ph.1 (multiplicity ph.1 (d.q - 1)) d.q (CL.indexTableOf
+            (CL.indexTableArr d.q d.g)) = some ph.2) ∧
       (∀ p ∈ (d.q - 1).primeFactors, ∃ h, (p, h) ∈ hs) := by
   unfold qCheck at h
   dsimp only at h
+  simp only [Nat.padicValNat_def] at h
   split_ifs at h with h1 h2 h3 h4 h5 h6 h7 h8 h9
   obtain rfl := Outcome.pass.inj h
   simp only [Bool.not_eq_true', Bool.and_eq_false_iff, decide_eq_true_eq,
@@ -111,7 +120,8 @@ theorem qCheck_pass {F : AzNat} {t' : ℕ} {d : QCert} {hs : List (ℕ × ℕ)}
     obtain ⟨hv, hhv⟩ := Option.isSome_iff_exists.mp hsome
     simp only [hhv, Option.getD_some]
   · intro p hp
-    refine ⟨(jTest n p (padicValNat p (d.q - 1)) d.q (CL.indexTableOf (CL.indexTableArr d.q d.g))).getD 0, ?_⟩
+    refine ⟨(jTest n p (multiplicity p (d.q - 1)) d.q (CL.indexTableOf
+        (CL.indexTableArr d.q d.g))).getD 0, ?_⟩
     exact List.mem_map_of_mem (List.mem_map_of_mem
       ((Nat.mem_primeFactors_iff_mem_primeFactorsList).mp hp))
 
@@ -121,6 +131,7 @@ theorem qCheck_composite {F : AzNat} {t' : ℕ} {d : QCert} (h : qCheck n F t' d
   intro hN
   unfold qCheck at h
   dsimp only at h
+  simp only [Nat.padicValNat_def] at h
   split_ifs at h with h1 h2 h3 h4 h5 h6 h7 h8 h9
   · -- `q ∣ n`, `q < n`
     simp only [Bool.not_eq_true', Bool.and_eq_false_iff, decide_eq_true_eq,
@@ -167,7 +178,7 @@ theorem qStage_pass {F : AzNat} {t' : ℕ} :
     simp only [qStage] at h
     split at h <;> try cases h
     rename_i hs hd
-    split at h <;> try cases h
+    split at h <;> cases h
     rename_i rest hrest
     obtain ⟨ih1, ih2⟩ := qStage_pass hrest
     refine ⟨fun d' hd' => ?_, fun qh hqh => ?_⟩
@@ -190,7 +201,7 @@ theorem qStage_composite {F : AzNat} {t' : ℕ} :
     · rename_i hd
       exact ⟨d, List.mem_cons_self .., hd⟩
     · rename_i hs hd
-      split at h <;> try cases h
+      split at h <;> cases h
       rename_i hrest
       obtain ⟨d', h1, h2⟩ := qStage_composite hrest
       exact ⟨d', List.mem_cons_of_mem _ h1, h2⟩
@@ -325,10 +336,10 @@ theorem pow_modEq_one_of_sq {N p e v w : ℕ} (hp : p.Prime) (he : 0 < e)
     _ ≡ 1 [MOD p ^ (e + v)] := h'
 
 theorem toNat_liftedS1 (cert : LLCert) (t' : ℕ) :
-    (liftedS1 cert t').toNat = 2 ^ (cert.e2 + padicValNat 2 t' - 1)
-      * prodPow ((certPairs cert).map fun pe => (pe.1, pe.2 + padicValNat pe.1 t')) := by
-  simp [liftedS1, AzNat.toNat_mul, toNat_listProd, List.map_map, Function.comp_def, AzNat.toNat_ofNat,
-    prodPow, certPairs, mul_assoc]
+    (liftedS1 cert t').toNat = 2 ^ (cert.e2 + multiplicity 2 t' - 1)
+      * prodPow ((certPairs cert).map fun pe => (pe.1, pe.2 + multiplicity pe.1 t')) := by
+  simp [liftedS1, AzNat.toNat_mul, toNat_listProd, List.map_map, Function.comp_def,
+    AzNat.toNat_ofNat, prodPow, certPairs, mul_assoc, Nat.padicValNat_def]
 
 open Classical in
 /-- **APR-CL proves primality**: the Lucas–Lehmer data (`F`, the confinements `h42`/`h43`
@@ -348,8 +359,8 @@ theorem prime_of_aprcl {N : ℕ} (hN : 2 < N) (hodd : N % 2 = 1)
     {Qs : List (ℕ × ℕ)} (hQnd : (Qs.map Prod.fst).Nodup)
     (hQ : ∀ qe ∈ Qs, qe.1.Prime ∧ qe.1 ≠ 2 ∧ (qe.1 - 1) ∣ t' ∧ 1 ≤ qe.2 ∧
       (2 ≤ qe.2 → qe.1 ∣ t') ∧ ¬ qe.1 ∣ N ∧ N ^ t' ≡ 1 [MOD qe.1 ^ qe.2])
-    {S₁ : ℕ} (hS₁ : S₁ = 2 ^ (e2 + padicValNat 2 t' - 1)
-      * prodPow ((Lm ++ Lp).map fun pe => (pe.1, pe.2 + padicValNat pe.1 t')))
+    {S₁ : ℕ} (hS₁ : S₁ = 2 ^ (e2 + multiplicity 2 t' - 1)
+      * prodPow ((Lm ++ Lp).map fun pe => (pe.1, pe.2 + multiplicity pe.1 t')))
     (hQF : ∀ qe ∈ Qs, ¬ qe.1 ∣ S₁)
     (Y : (q : ℕ) → (p : ℕ) → MulChar (ZMod q) ℂ)
     (hY : ∀ qe ∈ Qs, ∀ p ∈ (qe.1 - 1).primeFactors,
@@ -368,9 +379,9 @@ theorem prime_of_aprcl {N : ℕ} (hN : 2 < N) (hodd : N % 2 = 1)
   have hN1 : 1 < N := by omega
   set L := Lm ++ Lp with hL
   set s₂ := prodPow Qs with hs₂
-  set L' := L.map (fun pe => (pe.1, pe.2 + padicValNat pe.1 t')) with hL'
+  set L' := L.map (fun pe => (pe.1, pe.2 + multiplicity pe.1 t')) with hL'
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-  have hv2 : 1 ≤ padicValNat 2 t' := one_le_padicValNat_of_dvd ht0.ne' ht2
+  have hv2 : 1 ≤ multiplicity 2 t' := one_le_multiplicity_of_dvd ht0.ne' ht2
   -- the Lucas–Lehmer list facts
   have hLp : ∀ pe ∈ L, pe.1.Prime := fun pe hpe => by
     rcases List.mem_append.mp hpe with h | h
@@ -401,7 +412,7 @@ theorem prime_of_aprcl {N : ℕ} (hN : 2 < N) (hodd : N % 2 = 1)
       rw [show N + 1 - N = 1 by omega] at h3
       exact hpp.one_lt.ne' (Nat.dvd_one.mp h3)
   -- the lifted list
-  have hL'mem : ∀ pe' ∈ L', ∃ pe ∈ L, pe' = (pe.1, pe.2 + padicValNat pe.1 t') := fun pe' h => by
+  have hL'mem : ∀ pe' ∈ L', ∃ pe ∈ L, pe' = (pe.1, pe.2 + multiplicity pe.1 t') := fun pe' h => by
     obtain ⟨pe, hpe, rfl⟩ := List.mem_map.mp h
     exact ⟨pe, hpe, rfl⟩
   have hL'p : ∀ pe ∈ L', pe.1.Prime := fun pe' h => by
@@ -419,7 +430,7 @@ theorem prime_of_aprcl {N : ℕ} (hN : 2 < N) (hodd : N % 2 = 1)
   have hS2 : 2 ∣ S₁ := by
     rw [hS₁]
     exact (dvd_pow_self 2 (by omega)).mul_right _
-  have hcop2 : Nat.Coprime (2 ^ (e2 + padicValNat 2 t' - 1)) (prodPow L') :=
+  have hcop2 : Nat.Coprime (2 ^ (e2 + multiplicity 2 t' - 1)) (prodPow L') :=
     Nat.Coprime.pow_left _ (coprime_prodPow Nat.prime_two fun pe hpe => ⟨hL'p pe hpe, hL'2 pe hpe⟩)
   -- `N^t' ≡ 1 (mod S₁)` by lifting
   have hpowS₁ : N ^ t' ≡ 1 [MOD S₁] := by
@@ -431,8 +442,8 @@ theorem prime_of_aprcl {N : ℕ} (hN : 2 < N) (hodd : N % 2 = 1)
       rw [hS₁]
       refine hcop2.mul_dvd_of_dvd_of_dvd ?_ (prodPow_dvd hL'p hL'nd fun pe' hpe' => ?_)
       · -- the `2`-part: `t' = 2 · 2^(v−1) · w`
-        set v := padicValNat 2 t' with hv
-        obtain ⟨w, hw⟩ : 2 ^ v ∣ t' := pow_padicValNat_dvd
+        set v := multiplicity 2 t' with hv
+        obtain ⟨w, hw⟩ : 2 ^ v ∣ t' := pow_multiplicity_dvd _ _
         have ht'eq : t' = 2 * 2 ^ (v - 1) * w := by
           rw [hw]
           congr 1
@@ -442,12 +453,12 @@ theorem prime_of_aprcl {N : ℕ} (hN : 2 < N) (hodd : N % 2 = 1)
         exact (Nat.modEq_iff_dvd' (Nat.one_le_pow _ _ (by omega))).mp this.symm
       · obtain ⟨pe, hpe, rfl⟩ := hL'mem pe' hpe'
         have hpp := hLp pe hpe
-        have hpv : pe.1 ^ padicValNat pe.1 t' ∣ t' := pow_padicValNat_dvd
-        have hcop : Nat.Coprime 2 (pe.1 ^ padicValNat pe.1 t') :=
+        have hpv : pe.1 ^ multiplicity pe.1 t' ∣ t' := pow_multiplicity_dvd _ _
+        have hcop : Nat.Coprime 2 (pe.1 ^ multiplicity pe.1 t') :=
           Nat.Coprime.pow_right _ ((Nat.coprime_primes Nat.prime_two hpp).mpr (hL2 pe hpe).symm)
         obtain ⟨w, hw⟩ := hcop.mul_dvd_of_dvd_of_dvd ht2 hpv
         have := pow_modEq_one_of_sq hpp (by have := hLe pe hpe; omega) (hsq pe hpe)
-          (v := padicValNat pe.1 t') (w := w)
+          (v := multiplicity pe.1 t') (w := w)
         rw [← hw] at this
         exact (Nat.modEq_iff_dvd' (Nat.one_le_pow _ _ (by omega))).mp this.symm
     exact ((Nat.modEq_iff_dvd' (Nat.one_le_pow _ _ (by omega))).mpr hdvd).symm
@@ -462,11 +473,11 @@ theorem prime_of_aprcl {N : ℕ} (hN : 2 < N) (hodd : N % 2 = 1)
     rcases hprimeS k hk hkF with rfl | ⟨pe, hpe, rfl⟩
     · omega
     · exact hLn pe hpe hkN
-  have hfactp : ∀ pe ∈ L, S₁.factorization pe.1 = pe.2 + padicValNat pe.1 t' := fun pe hpe => by
+  have hfactp : ∀ pe ∈ L, S₁.factorization pe.1 = pe.2 + multiplicity pe.1 t' := fun pe hpe => by
     rw [hS₁, Nat.factorization_mul (pow_pos two_pos _).ne' hP0.ne', Finsupp.add_apply,
       Nat.prime_two.factorization_pow, Finsupp.single_apply, ite_eq_right (hL2 pe hpe).symm, zero_add]
     exact factorization_prodPow_of_mem hL'p hL'nd (List.mem_map_of_mem hpe :
-      (pe.1, pe.2 + padicValNat pe.1 t') ∈ L')
+      (pe.1, pe.2 + multiplicity pe.1 t') ∈ L')
   have hpdvd : ∀ pe ∈ L, pe.1 ∣ N ^ 2 - 1 := fun pe hpe =>
     (dvd_pow_self _ (by have := hLe pe hpe; omega)).trans (hLd pe hpe)
   -- `s₂`
@@ -507,7 +518,7 @@ theorem prime_of_aprcl {N : ℕ} (hN : 2 < N) (hodd : N % 2 = 1)
       rcases hprimeS p (Nat.prime_of_mem_primeFactors hpF) (Nat.dvd_of_mem_primeFactors hpF)
         with rfl | ⟨pe, hpe, rfl⟩
       · exact absurd ht2 hpt
-      · rw [hfactp pe hpe, padicValNat.eq_zero_of_not_dvd hpt, add_zero]
+      · rw [hfactp pe hpe, multiplicity_eq_zero_of_not_dvd hpt, add_zero]
         exact hLd pe hpe
     · intro q hq p hpq
       obtain ⟨qe, hqe, rfl⟩ := hmemQs q hq
@@ -533,7 +544,7 @@ theorem prime_of_aprcl {N : ℕ} (hN : 2 < N) (hodd : N % 2 = 1)
       rcases hprimeS p (Nat.prime_of_mem_primeFactors hpF) (Nat.dvd_of_mem_primeFactors hpF)
         with rfl | ⟨pe, hpe, rfl⟩
       · exact absurd ht2 hp2
-      · rw [hfactp pe hpe, padicValNat.eq_zero_of_not_dvd hp2, add_zero]
+      · rw [hfactp pe hpe, multiplicity_eq_zero_of_not_dvd hp2, add_zero]
         exact hoddp pe hpe
     · intro p hpt
       by_cases hp2 : p = 2
@@ -610,7 +621,8 @@ theorem indexTable_spec_gen :
 /-- **The odd-`p` chain in `ℂ`.** -/
 theorem chain_odd_complex {p : ℕ} (hp : p.Prime) (hp3 : 2 < p) (hW : ¬ 2 ^ p ≡ 2 [MOD p ^ 2])
     (hpn : ¬ p ∣ n.toNat) (hqn : ¬ d.q ∣ n.toNat) (hpq : p ∣ d.q - 1) {h : ℕ}
-    (hh : jTest n p (padicValNat p (d.q - 1)) d.q (CL.indexTableOf (CL.indexTableArr d.q d.g)) = some h) :
+    (hh : jTest n p (multiplicity p (d.q - 1)) d.q (CL.indexTableOf
+        (CL.indexTableArr d.q d.g)) = some h) :
     haveI : Fact d.q.Prime := ⟨hq⟩
     ∃ f₀ : ℕ, ∀ r, r.Prime → r ∣ n.toNat → ∀ m : ℕ,
       ((p : ℤ) ^ ((n.toNat ^ ((p - 1) * p ^ (d.q - 1).factorization p) - 1).factorization p)
@@ -677,7 +689,8 @@ include hq hchk hidx
 /-- **The (1.3)(i3) source in `ℂ`-free form**: `p ∤ h` gives (6.4) for `p`. -/
 theorem sixFour_odd_of_h {p : ℕ} (hp : p.Prime) (hp3 : 2 < p) (hpn : ¬ p ∣ n.toNat)
     (hqn : ¬ d.q ∣ n.toNat) (hpq : p ∣ d.q - 1) {h : ℕ}
-    (hh : jTest n p (padicValNat p (d.q - 1)) d.q (CL.indexTableOf (CL.indexTableArr d.q d.g)) = some h) (hph : ¬ p ∣ h) :
+    (hh : jTest n p (multiplicity p (d.q - 1)) d.q (CL.indexTableOf
+        (CL.indexTableArr d.q d.g)) = some h) (hph : ¬ p ∣ h) :
     ∀ r, r.Prime → r ∣ n.toNat → ∀ D, ∃ l,
       r ^ (p - 1) ≡ (n.toNat ^ (p - 1)) ^ l [MOD p ^ D] := by
   have : Fact d.q.Prime := ⟨hq⟩
@@ -693,7 +706,8 @@ theorem sixFour_odd_of_h {p : ℕ} (hp : p.Prime) (hp3 : 2 < p) (hpn : ¬ p ∣ 
 
 /-- **The `p = 2` chain in `ℂ`**, by cases on `k = v₂(q − 1)`. -/
 theorem chain_two_complex (hodd : n.toNat % 2 = 1) (hqn : ¬ d.q ∣ n.toNat) (hq2 : d.q ≠ 2) {h : ℕ}
-    (hh : jTest n 2 (padicValNat 2 (d.q - 1)) d.q (CL.indexTableOf (CL.indexTableArr d.q d.g)) = some h) :
+    (hh : jTest n 2 (multiplicity 2 (d.q - 1)) d.q (CL.indexTableOf
+        (CL.indexTableArr d.q d.g)) = some h) :
     haveI : Fact d.q.Prime := ⟨hq⟩
     ∃ f₀ : ℕ, ∀ r, r.Prime → r ∣ n.toNat → ∀ m : ℕ,
       ((2 : ℤ) ^ ((n.toNat ^ ((2 - 1) * 2 ^ (d.q - 1).factorization 2) - 1).factorization 2)
@@ -781,7 +795,7 @@ theorem aprclCheck_true {n : AzNat} {cert : Cert} (h : aprclCheck n cert = some 
     split at h <;> try cases h
     rename_i ua hstage
     obtain ⟨hring, h42, h43⟩ := llStage_pass hstage
-    try dsimp only at h
+    dsimp only at h
     split at h <;> try cases h
     rename_i hsl hqst
     obtain ⟨hq1, hq2⟩ := qStage_pass hqst
@@ -799,10 +813,10 @@ theorem aprclCheck_true {n : AzNat} {cert : Cert} (h : aprclCheck n cert = some 
     set Qs := cert.qs.map (fun d => (d.q, d.e)) with hQs
     have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
     set F := (liftedS1 cert.ll cert.t').toNat with hFdef
-    have hF : F = 2 ^ (cert.ll.e2 + padicValNat 2 cert.t' - 1)
-        * prodPow ((Lm ++ Lp).map fun pe => (pe.1, pe.2 + padicValNat pe.1 cert.t')) :=
+    have hF : F = 2 ^ (cert.ll.e2 + multiplicity 2 cert.t' - 1)
+        * prodPow ((Lm ++ Lp).map fun pe => (pe.1, pe.2 + multiplicity pe.1 cert.t')) :=
       toNat_liftedS1 cert.ll cert.t'
-    have hv2 : 1 ≤ padicValNat 2 cert.t' := one_le_padicValNat_of_dvd ht0.ne' ht2
+    have hv2 : 1 ≤ multiplicity 2 cert.t' := one_le_multiplicity_of_dvd ht0.ne' ht2
     have hF2 : 2 ∣ F := by
       rw [hF]
       exact (dvd_pow_self 2 (by omega)).mul_right _
@@ -812,7 +826,8 @@ theorem aprclCheck_true {n : AzNat} {cert : Cert} (h : aprclCheck n cert = some 
         CL.checkGenerator d.q d.g = true ∧
         CL.checkIndexTable d.q d.g (CL.indexTableOf (CL.indexTableArr d.q d.g)) = true ∧
         (∀ p ∈ (d.q - 1).primeFactors, ∃ h,
-          jTest n p (padicValNat p (d.q - 1)) d.q (CL.indexTableOf (CL.indexTableArr d.q d.g)) = some h) := by
+          jTest n p (multiplicity p (d.q - 1)) d.q (CL.indexTableOf
+              (CL.indexTableArr d.q d.g)) = some h) := by
       intro d hd
       obtain ⟨hs, hchk, -⟩ := hq1 d hd
       obtain ⟨a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11⟩ := qCheck_pass hchk
@@ -1042,7 +1057,7 @@ theorem aprclCheck_false {n : AzNat} {cert : Cert} (h : aprclCheck n cert = some
     have : Fact (1 < n.toNat) := ⟨by omega⟩
     simp only [Bool.not_eq_true', Bool.not_eq_false] at hodd hstruct
     have hodd' : n.toNat % 2 = 1 := Nat.odd_iff.mp ((AzNat.isOdd_iff n).mp hodd)
-    split at h <;> try cases h
+    split at h <;> cases h
     rename_i hstage
     rcases llStage_composite hstage with hring | ⟨ua, hring, ⟨t, ht, h42⟩ | ⟨t, ht, h43⟩⟩
     · exact ringParams_composite hodd' hring hN
@@ -1059,7 +1074,7 @@ theorem aprclCheck_false {n : AzNat} {cert : Cert} (h : aprclCheck n cert = some
       · exact test42_composite h42 hN
       · exact test43_composite (not_isSquare_of_ringParams hN hodd' hring) h43 hN
     · rename_i ua hstage
-      try dsimp only at h
+      dsimp only at h
       split at h <;> try cases h
       · rename_i hqst
         obtain ⟨d, hd, hc⟩ := qStage_composite hqst

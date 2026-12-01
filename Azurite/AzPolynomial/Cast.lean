@@ -7,15 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Basic
-import Azurite.AzInt.Conversion
-import Azurite.AzInt.Equiv.Basic
-import Azurite.AzRat.Instances
-import Azurite.AzRat.Conversion
-import Azurite.AzRat.Equiv.Conversion
-import Azurite.AzRat.Equiv.Basic
-import Azurite.AzRat.Equiv.Construct
-import Azurite.AzZMod.CastHom
+module
+
+public import Azurite.AzPolynomial.Basic
+public import Azurite.AzInt.Conversion
+public import Azurite.AzInt.Equiv.Basic
+public import Azurite.AzRat.Instances
+public import Azurite.AzRat.Conversion
+public import Azurite.AzRat.Equiv.Conversion
+public import Azurite.AzRat.Equiv.Basic
+public import Azurite.AzRat.Equiv.Construct
+public import Azurite.AzZMod.CastHom
+
+@[expose] public section
 
 namespace Azurite
 namespace AzPolynomial

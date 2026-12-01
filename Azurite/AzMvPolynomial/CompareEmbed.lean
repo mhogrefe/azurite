@@ -12,8 +12,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `revlexCompareAux`, and `totalDeg`, plus `MonicMonomial`-specific
   strict-monotonicity and multiplication-preservation corollaries.
 -/
-import Azurite.AzMvPolynomial.Basic
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import Azurite.AzMvPolynomial.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 namespace Azurite
 open MonomialOrder
@@ -294,8 +298,8 @@ private theorem totalDeg_add (a b : Vector ℕ n) :
     This is the fundamental property that makes monomial orderings
     compatible with multiplication. -/
 theorem MonomialOrder.compareExponents_add_left (ord : MonomialOrder) (c a b : Vector ℕ n) :
-    compareExponents ord (Vector.ofFn (fun j => c[j] + a[j]))
-                         (Vector.ofFn (fun j => c[j] + b[j]))
+    compareExponents ord (Vector.ofFn (fun j : Fin n => c[j] + a[j]))
+                         (Vector.ofFn (fun j : Fin n => c[j] + b[j]))
     = compareExponents ord a b := by
   unfold compareExponents; cases ord
   · exact lexCompareAux_add_left c a b 0

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Square
-import Azurite.AzNat.Equiv.Mul.Karatsuba
-import Azurite.AzNat.Equiv.Square
+module
+
+public import Azurite.AzNat.Square
+public import Azurite.AzNat.Equiv.Mul.Karatsuba
+public import Azurite.AzNat.Equiv.Square
+
+@[expose] public section
 
 /-!
 # Karatsuba squaring correctness

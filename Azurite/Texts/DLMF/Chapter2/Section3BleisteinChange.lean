@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section3Bleistein
-import Mathlib.MeasureTheory.Function.JacobianOneDim
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section3Bleistein
+public import Mathlib.MeasureTheory.Function.JacobianOneDim
+
+@[expose] public section
 
 /-!
 # DLMF §2.3(v): Bleistein's quadratic change of variable (2.3.24–2.3.31)

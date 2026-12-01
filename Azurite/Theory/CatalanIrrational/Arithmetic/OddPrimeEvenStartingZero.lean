@@ -14,8 +14,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Data.Nat.Choose.Vandermonde
-import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeFilterDigits
+module
+
+public import Mathlib.Data.Nat.Choose.Vandermonde
+public import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeFilterDigits
+
+@[expose] public section
 
 namespace OAI
 
@@ -299,7 +303,7 @@ private theorem oddHarmonicTerm_den_ne_zero {p z : ℕ} [Fact p.Prime]
   · rw [ite_eq_left hodd]
     have hzq : (z : ℚ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hodd.1)
     have hzval : padicValRat p (z : ℚ) = 0 := by
-      rw [padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd hz]
+      rw [padicValRat.of_nat, multiplicity_eq_zero_of_not_dvd hz]
       norm_num
     apply rational_den_ne_zero_of_valuation_nonneg
     rw [padicValRat.div (by norm_num : (2 : ℚ) ≠ 0) hzq, hzval, sub_zero]

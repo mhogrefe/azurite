@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.ShiftRight
-import Azurite.AzNat.ShiftLeft
-import Azurite.AzNat.ModPow2
-import Azurite.AzNat.Compare
-import Azurite.AzNat.Parity
-import Azurite.AzNat.Add
-import Azurite.AzInt.Add
+module
+
+public import Azurite.AzNat.ShiftRight
+public import Azurite.AzNat.ShiftLeft
+public import Azurite.AzNat.ModPow2
+public import Azurite.AzNat.Compare
+public import Azurite.AzNat.Parity
+public import Azurite.AzNat.Add
+public import Azurite.AzInt.Add
+
+@[expose] public section
 
 /-!
 # Right shift rounded to nearest with a ternary tie-break

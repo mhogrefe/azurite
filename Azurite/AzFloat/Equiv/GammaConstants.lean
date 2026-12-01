@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.GammaConstants
-import Azurite.AzFloat.Equiv.GammaConstantsEncl
-import Azurite.AzFloat.Equiv.AgmConstants
+module
+
+public import Azurite.AzFloat.GammaConstants
+public import Azurite.AzFloat.Equiv.GammaConstantsEncl
+public import Azurite.AzFloat.Equiv.AgmConstants
+
+@[expose] public section
 
 /-!
 # Equivalence: the constants `Γ(1/4)` and `Γ(1/3)`

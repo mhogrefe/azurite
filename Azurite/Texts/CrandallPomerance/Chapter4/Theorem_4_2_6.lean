@@ -37,10 +37,17 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `U_{2^(p−1)} = U_{2^(p−2)} · V_{2^(p−2)}`, primality of `M` forces
   `M ∣ V_{2^(p−2)} = v_{p−2}`.
 -/
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_2_5
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_2_4
-import Mathlib.NumberTheory.LucasLehmer
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+module
+
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_2_5
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_2_4
+public import Mathlib.NumberTheory.LucasLehmer
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

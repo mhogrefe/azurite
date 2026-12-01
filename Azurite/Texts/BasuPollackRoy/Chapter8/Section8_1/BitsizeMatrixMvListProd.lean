@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.BitsizeMatrixListProd
-import Mathlib.Algebra.MvPolynomial.Equiv
-import Mathlib.Algebra.Polynomial.Coeff
-import Mathlib.Data.Fin.Tuple.NatAntidiagonal
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Matrix.Mul
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.BitsizeMatrixListProd
+public import Mathlib.Algebra.MvPolynomial.Equiv
+public import Mathlib.Algebra.Polynomial.Coeff
+public import Mathlib.Data.Fin.Tuple.NatAntidiagonal
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Data.Matrix.Mul
+
+@[expose] public section
 
 /-!
 # BPR §8.1: BPR-exact bound on coefficient bitsize of a matrix list product

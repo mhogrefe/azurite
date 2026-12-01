@@ -7,21 +7,25 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzInt.Equiv.SumProduct
-import Azurite.AzFloat.Beta
-import Azurite.AzFloat.Equiv.BetaBracket
-import Azurite.AzFloat.Equiv.ZivSpec
-import Azurite.AzFloat.Equiv.RoundToInteger
-import Azurite.AzFloat.Equiv.Add
-import Azurite.AzFloat.Equiv.Div
-import Azurite.AzFloat.Equiv.Conversion
-import Azurite.AzFloat.Equiv.ExpApprox
-import Azurite.AzNat.Equiv.Combinatorics.Factorial
-import Azurite.AzRat.Equiv.Conversion
-import Azurite.AzRat.Equiv.LogBase2
-import Azurite.AzNat.Equiv.Gcd.HalfBinary
-import Azurite.AzInt.Equiv.Pow
-import Azurite.AzFloat.Equiv.RatPow
+module
+
+public import Azurite.AzInt.Equiv.SumProduct
+public import Azurite.AzFloat.Beta
+public import Azurite.AzFloat.Equiv.BetaBracket
+public import Azurite.AzFloat.Equiv.ZivSpec
+public import Azurite.AzFloat.Equiv.RoundToInteger
+public import Azurite.AzFloat.Equiv.Add
+public import Azurite.AzFloat.Equiv.Div
+public import Azurite.AzFloat.Equiv.Conversion
+public import Azurite.AzFloat.Equiv.ExpApprox
+public import Azurite.AzNat.Equiv.Combinatorics.Factorial
+public import Azurite.AzRat.Equiv.Conversion
+public import Azurite.AzRat.Equiv.LogBase2
+public import Azurite.AzNat.Equiv.Gcd.HalfBinary
+public import Azurite.AzInt.Equiv.Pow
+public import Azurite.AzFloat.Equiv.RatPow
+
+@[expose] public section
 
 /-!
 # Equivalence: the Beta function

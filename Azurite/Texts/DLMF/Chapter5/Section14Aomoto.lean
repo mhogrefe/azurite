@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section14Selberg
-import Azurite.Texts.DLMF.Chapter5.Section12Holo
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section14Selberg
+public import Azurite.Texts.DLMF.Chapter5.Section12Holo
+
+@[expose] public section
 
 /-!
 # DLMF 5.14.4: Aomoto's factor `t₁⋯tₘ`
@@ -406,7 +410,7 @@ theorem integral_aomotoD {k : ℕ} {a b c : ℂ} (ha : 0 < a.re) (hb : 0 < b.re)
   have hmp : MeasurePreserving e.symm (volume.prod volume) volume :=
     (volume_preserving_piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) 0).symm _
   have he : ∀ p : ℝ × (Fin n → ℝ), e.symm p = Fin.cons p.1 p.2 := fun p => by
-    simp [e, MeasurableEquiv.piFinSuccAbove]; rfl
+    simp [e, MeasurableEquiv.piFinSuccAbove]
   have hpre : e.symm ⁻¹' Set.Icc (0 : Fin (n + 1) → ℝ) 1 =
       Set.Icc (0 : ℝ) 1 ×ˢ Set.Icc (0 : Fin n → ℝ) 1 := by
     ext ⟨x, s⟩

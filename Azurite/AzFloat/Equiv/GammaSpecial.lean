@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.GammaSpecial
-import Azurite.AzFloat.Equiv.GammaConstants
-import Azurite.AzFloat.Equiv.GammaBracket
-import Azurite.AzNat.Equiv.SumProduct
-import Azurite.AzNat.Equiv.Pow
-import Azurite.AzNat.Equiv.Div.DivMod
-import Azurite.AzNat.Equiv.Compare
+module
+
+public import Azurite.AzFloat.GammaSpecial
+public import Azurite.AzFloat.Equiv.GammaConstants
+public import Azurite.AzFloat.Equiv.GammaBracket
+public import Azurite.AzNat.Equiv.SumProduct
+public import Azurite.AzNat.Equiv.Pow
+public import Azurite.AzNat.Equiv.Div.DivMod
+public import Azurite.AzNat.Equiv.Compare
+
+@[expose] public section
 
 /-!
 # Equivalence: `Γ` at the denominators `2, 3, 4, 6` through the constants

@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section3Contour
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section3Contour
+
+@[expose] public section
 
 /-!
 # DLMF §3.3(iii): divided differences

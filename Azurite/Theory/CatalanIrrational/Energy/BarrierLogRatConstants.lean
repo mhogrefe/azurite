@@ -14,21 +14,25 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Lean.Elab.Tactic.Omega
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-import Mathlib.Topology.Algebra.InfiniteSum.Order
-import Mathlib.Topology.Algebra.InfiniteSum.Ring
-import Azurite.Theory.CatalanIrrational.Analysis.RealEnergyLogSeries
-import Azurite.Theory.CatalanIrrational.Energy.BarrierAtanArgument
-import Azurite.Theory.CatalanIrrational.Energy.BarrierComplexOctantRange
-import Azurite.Theory.CatalanIrrational.Energy.BarrierTailPairRational
-import Azurite.Theory.CatalanIrrational.FirstBarrier.BarrierCaseOnePointLogInputs
+module
+
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.Algebra.InfiniteSum.Ring
+public import Azurite.Theory.CatalanIrrational.Analysis.RealEnergyLogSeries
+public import Azurite.Theory.CatalanIrrational.Energy.BarrierAtanArgument
+public import Azurite.Theory.CatalanIrrational.Energy.BarrierComplexOctantRange
+public import Azurite.Theory.CatalanIrrational.Energy.BarrierTailPairRational
+public import Azurite.Theory.CatalanIrrational.FirstBarrier.BarrierCaseOnePointLogInputs
+
+@[expose] public section
 
 namespace OAI
 

@@ -7,11 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Theorem_4_32
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Proposition_2_57
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Remark_2_55
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Theorem_4_32
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Proposition_2_57
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Remark_2_55
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # BPR Theorem 4.33: the Tarski query via subresultants

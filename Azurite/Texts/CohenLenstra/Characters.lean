@@ -36,10 +36,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   development; here we add the existence statement over `ℂ` at the
   exact order `p^(v_p(q−1))`.
 -/
-import Azurite.Texts.CrandallPomerance.Chapter4.GaussSums
-import Mathlib.NumberTheory.MulChar.Duality
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Mathlib.Analysis.Complex.Polynomial.Basic
+module
+
+public import Azurite.Texts.CrandallPomerance.Chapter4.GaussSums
+public import Mathlib.NumberTheory.MulChar.Duality
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+
+@[expose] public section
 
 namespace Azurite
 

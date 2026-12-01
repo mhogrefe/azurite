@@ -7,19 +7,26 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Algorithm.PrimeSieve
-import Azurite.AzNat.Conversion
-import Azurite.AzNat.IsSquare
-import Azurite.AzNat.ModPow2
-import Azurite.AzNat.MulModPow2.Dispatch
-import Azurite.AzNat.Pow
-import Azurite.AzNat.RootInt
-import Azurite.AzNat.ShiftLeft
-import Azurite.AzNat.ShiftRight
-import Azurite.AzNat.Size
-import Azurite.AzNat.SqrtRem
-import Azurite.AzNat.SquareModPow2.Dispatch
-import Azurite.AzNat.TrailingZeros
+module
+
+public import Azurite.Algorithm.PrimeSieve
+public import Azurite.AzNat.Conversion
+public import Azurite.AzNat.IsSquare
+public import Azurite.AzNat.ModPow2
+public import Azurite.AzNat.MulModPow2.Dispatch
+public import Azurite.AzNat.Pow
+public import Azurite.AzNat.RootInt
+public import Azurite.AzNat.ShiftLeft
+public import Azurite.AzNat.ShiftRight
+public import Azurite.AzNat.Size
+public import Azurite.AzNat.SqrtRem
+public import Azurite.AzNat.SquareModPow2.Dispatch
+public import Azurite.AzNat.TrailingZeros
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Perfect powers by 2-adic roots

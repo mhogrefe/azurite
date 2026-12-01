@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.MvPolynomial.SchwartzZippel
-import Mathlib.Algebra.Order.Field.Basic
+module
+
+public import Mathlib.Algebra.MvPolynomial.SchwartzZippel
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Tactic.Have
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Set
+
+@[expose] public section
 
 /-!
 # BPR Lemma 4.75

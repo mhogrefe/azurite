@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Basic
-import Azurite.AzNat.OfLimbs
-import Azurite.AzNat.ModPow2
-import Azurite.UInt64.AddWithCarry
+module
+
+public import Azurite.AzNat.Basic
+public import Azurite.AzNat.OfLimbs
+public import Azurite.AzNat.ModPow2
+public import Azurite.UInt64.AddWithCarry
+
+@[expose] public section
 
 /-!
 ## `AzNat.addModPow2` — fused add-then-reduce mod `2 ^ k`

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.NegateRoots
-import Azurite.AzPolynomial.Equiv.Add
+module
+
+public import Azurite.AzPolynomial.NegateRoots
+public import Azurite.AzPolynomial.Equiv.Add
+
+@[expose] public section
 
 /-!
 # Equivalence: AzPolynomial.negateRoots â†” Polynomial.comp (-X)
@@ -39,7 +43,7 @@ theorem Polynomial.coeff_comp_neg_X {R : Type _} [CommRing R] (q : R[X]) (n : â„
   induction q using Polynomial.induction_on' with
   | add p q hp hq => simp [add_comp, hp, hq, mul_add]
   | monomial e a =>
-    rw [monomial_comp, neg_pow, coeff_monomial,
+    rw [monomial_comp, neg_pow, coeff_monomial_apply,
       show Polynomial.C a * ((-1) ^ e * Polynomial.X ^ e)
           = Polynomial.C ((-1) ^ e * a) * Polynomial.X ^ e by
         rw [map_mul, map_pow, map_neg, map_one]; ring,

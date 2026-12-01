@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Remark_4_23
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Remark_4_23
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+
+@[expose] public section
 
 /-!
 # BPR Lemma 4.24: vanishing subresultant criterion
@@ -200,8 +204,7 @@ theorem SyHa.mulMap_eq_pair (P Q : D[X]) (j : ℕ)
     SyHa.mulMap P Q j uv =
       SyHa.encodeU P.natDegree Q.natDegree j hj_q hj_p uv * P +
       SyHa.encodeV P.natDegree Q.natDegree j hj_q hj_p uv * Q := by
-  apply Polynomial.ext
-  intro n
+  ext n
   unfold SyHa.mulMap
   rw [Polynomial.finsetSum_coeff]
   rw [Polynomial.coeff_add]
@@ -567,8 +570,7 @@ theorem Lemma_4_24 (P Q : D[X]) (j : ℕ)
     · -- uv ≠ 0: if uv = 0 then U = 0 (contradiction since U ≠ 0).
       intro h_uv_zero
       apply hU
-      apply Polynomial.ext
-      intro m
+      ext m
       rw [Polynomial.coeff_zero]
       by_cases hmqj : m < q - j
       · have h_idx : (⟨q - j - 1 - m, by omega⟩ :
@@ -591,8 +593,7 @@ theorem Lemma_4_24 (P Q : D[X]) (j : ℕ)
     · -- Show SyHaSquare^T.mulVec uv = 0.
       rw [h_kernel_iff, h_kernel_degree]
       have h_eU : SyHa.encodeU p q j hj_q hjp_le uv = U := by
-        apply Polynomial.ext
-        intro m
+        ext m
         by_cases hmqj : m < q - j
         · rw [SyHa.encodeU_coeff p q j hj_q hjp_le uv m hmqj]
           have h_idx : (⟨q - j - 1 - m, by omega⟩ :
@@ -609,8 +610,7 @@ theorem Lemma_4_24 (P Q : D[X]) (j : ℕ)
           rw [show U.coeff m = 0 from
               Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)]
       have h_eV : SyHa.encodeV p q j hj_q hjp_le uv = V := by
-        apply Polynomial.ext
-        intro m
+        ext m
         by_cases hmpj : m < p - j
         · rw [SyHa.encodeV_coeff p q j hj_q hjp_le uv m hmpj]
           have h_idx : ¬ (⟨(q - j) + m, by omega⟩ :

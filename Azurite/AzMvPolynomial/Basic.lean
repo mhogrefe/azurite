@@ -11,8 +11,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Multivariate polynomials (Fin-indexed).  The math core fixes the variable
   type to `Fin n`; no `Var` / `LinearOrder σ` typeclass is referenced.
 -/
-import Azurite.AzMvPolynomial.Monomial
-import Azurite.AzMvPolynomial.MonicMonomialOrder
+module
+
+public import Azurite.AzMvPolynomial.Monomial
+public import Azurite.AzMvPolynomial.MonicMonomialOrder
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

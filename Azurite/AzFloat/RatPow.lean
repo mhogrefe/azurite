@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.RatPowBracket
-import Azurite.AzFloat.Pow
+module
+
+public import Azurite.AzFloat.Equiv.RatPowBracket
+public import Azurite.AzFloat.Pow
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 ## `q^y` for a rational `q` and a float `y`

@@ -17,10 +17,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   (`aprclTestSel_true`, `aprclTestSel_false`), so the `none` fallback is
   the only case that needs the naive test.
 -/
-import Azurite.AzNat.Prime.IsPrimeAprcl
-import Azurite.AzNat.Equiv.Prime.Primality
-import Azurite.AzNat.Equiv.Prime.MillerRabin
-import Azurite.Primality.APRCL.Equiv.Test
+module
+
+public import Azurite.AzNat.Prime.IsPrimeAprcl
+public import Azurite.AzNat.Equiv.Prime.Primality
+public import Azurite.AzNat.Equiv.Prime.MillerRabin
+public import Azurite.Primality.APRCL.Equiv.Test
+
+@[expose] public section
 
 namespace Azurite
 

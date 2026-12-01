@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section19Log
-import Azurite.Texts.DLMF.Chapter4.Section20
-import Azurite.Texts.DLMF.Chapter4.Section21
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.EulerSineProd
-import Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Summable
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section19Log
+public import Azurite.Texts.DLMF.Chapter4.Section20
+public import Azurite.Texts.DLMF.Chapter4.Section21
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.EulerSineProd
+public import Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Summable
+
+@[expose] public section
 
 /-!
 # DLMF §4.22 Infinite Products and Partial Fractions
@@ -231,8 +235,8 @@ theorem hasProd_cos_of_im_ne {w : ℂ} (hw : w.im ≠ 0) :
   set x : ℂ := w / π with hxdef
   have hxim : x.im ≠ 0 := by
     rw [hxdef, div_ofReal_im]; exact div_ne_zero hw Real.pi_ne_zero
-  have hx := mem_integerComplement_of_im_ne hxim
-  have h2x := mem_integerComplement_of_im_ne (x := 2 * x) (by simpa using hxim)
+  have hx : x ≠ 0 := fun h => hxim (by simp [h])
+  have h2x : 2 * x ≠ 0 := mul_ne_zero two_ne_zero hx
   have hπx : (π : ℂ) * x = w := by rw [hxdef]; field_simp
   have E1 := (multipliable_sineTerm x).hasProd
   rw [euler_sineTerm_tprod hx, hπx] at E1

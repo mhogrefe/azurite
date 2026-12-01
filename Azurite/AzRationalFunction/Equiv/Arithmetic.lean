@@ -7,20 +7,27 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRationalFunction.Arithmetic
-import Azurite.AzRationalFunction.Equiv.Basic
-import Azurite.AzRationalFunction.Equiv.Compare
-import Azurite.AzRationalFunction.Equiv.Eval
-import Azurite.AzRat.Equiv.Mul
-import Azurite.AzRat.Equiv.Pow
-import Azurite.AzPolynomial.Equiv.Derivative
-import Azurite.AzPolynomial.Equiv.Eval
-import Azurite.AzPolynomial.Equiv.Mul
-import Azurite.AzPolynomial.Equiv.Pow
-import Azurite.AzPolynomial.Equiv.SMul
-import Azurite.AzPolynomial.Equiv.Sub
-import Azurite.AzInt.Equiv.Mul
-import Mathlib.FieldTheory.RatFunc.Degree
+module
+
+public import Azurite.AzRationalFunction.Arithmetic
+public import Azurite.AzRationalFunction.Equiv.Basic
+public import Azurite.AzRationalFunction.Equiv.Compare
+public import Azurite.AzRationalFunction.Equiv.Eval
+public import Azurite.AzRat.Equiv.Mul
+public import Azurite.AzRat.Equiv.Pow
+public import Azurite.AzPolynomial.Equiv.Derivative
+public import Azurite.AzPolynomial.Equiv.Eval
+public import Azurite.AzPolynomial.Equiv.Mul
+public import Azurite.AzPolynomial.Equiv.Pow
+public import Azurite.AzPolynomial.Equiv.SMul
+public import Azurite.AzPolynomial.Equiv.Sub
+public import Azurite.AzInt.Equiv.Mul
+public import Mathlib.FieldTheory.RatFunc.Degree
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Correctness of the `AzRationalFunction` arithmetic
@@ -737,7 +744,7 @@ private theorem toInt_pos_iff_sign {z : AzInt} (hz : z ≠ 0) :
   have h0 := toInt_ne_zero hz
   rw [Azurite.AzInt.toInt] at h0 ⊢
   rcases hs : z.sign with _ | _ <;> rw [hs] at h0 <;> simp at h0 ⊢
-  all_goals omega
+  omega
 
 /-- `AzInt` divisibility along the ring equivalence. -/
 private theorem azInt_dvd_of_toInt_dvd {a b : AzInt} (h : a.toInt ∣ b.toInt) :

@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Basic
-import Mathlib.Algebra.Polynomial.Basic
-import Mathlib.Algebra.Polynomial.Degree.Defs
-import Mathlib.Algebra.Polynomial.Degree.Operations
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
+module
+
+public import Azurite.AzPolynomial.Basic
+public import Mathlib.Algebra.Polynomial.Basic
+public import Mathlib.Algebra.Polynomial.Degree.Defs
+public import Mathlib.Algebra.Polynomial.Degree.Operations
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
+
+@[expose] public section
 
 open Polynomial
 
@@ -290,7 +294,8 @@ lemma ofPoly_toPoly [DecidableEq R] (p : Azurite.AzPolynomial R) : AzPolynomial.
       have hw : p.coeffs.size = p.coeffs.toList.length := by simp
       omega
     rw [h2]
-    have h3 : Polynomial.coeff (List.toPoly p.coeffs.toList) = p.coeffs.toList.getCoeff := by
+    have h3 : ⇑(AddMonoidAlgebra.coeff (List.toPoly p.coeffs.toList)) =
+        p.coeffs.toList.getCoeff := by
       funext i
       exact coeff_toPoly p.coeffs.toList i
     rw [h3]

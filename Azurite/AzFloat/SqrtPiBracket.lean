@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.PiBracket
-import Azurite.AzFloat.LogBaseFloatBracket
-import Azurite.AzFloat.Sqrt
-import Azurite.AzFloat.Rsqrt
+module
+
+public import Azurite.AzFloat.PiBracket
+public import Azurite.AzFloat.LogBaseFloatBracket
+public import Azurite.AzFloat.Sqrt
+public import Azurite.AzFloat.Rsqrt
+
+@[expose] public section
 
 /-!
 ## Brackets of `√π`, `1/√π` and `1/√τ`

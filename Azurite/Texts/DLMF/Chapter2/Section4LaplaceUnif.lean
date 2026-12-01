@@ -8,8 +8,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section4LaplaceBranch
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section4LaplaceBranch
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Tactic.CancelDenoms
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 /-!
 # DLMF §2.4(iii): the uniformizing variable `w = (t − a) P(t)^{1/μ}`

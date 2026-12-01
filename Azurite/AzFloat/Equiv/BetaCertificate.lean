@@ -7,11 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.BetaWidth
-import Azurite.AzFloat.Equiv.GammaCertificate
-import Azurite.AzFloat.Equiv.RoundToInteger
-import Azurite.AzFloat.Equiv.Ln2Bracket
-import Azurite.Theory.Chudnovsky.BetaValues
+module
+
+public import Azurite.AzFloat.Equiv.BetaWidth
+public import Azurite.AzFloat.Equiv.GammaCertificate
+public import Azurite.AzFloat.Equiv.RoundToInteger
+public import Azurite.AzFloat.Equiv.Ln2Bracket
+public import Azurite.Theory.Chudnovsky.BetaValues
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # The Ziv certificate of the Beta function at arguments with irrational values
@@ -181,7 +188,7 @@ theorem exists_rat_den_ne_one {x : AzFloat} {xv : ℝ} (hx : x.toVal = some (xv 
   obtain ⟨q, hq⟩ := exists_rat_of_toVal hx
   refine ⟨q, hq, fun h1 => hni ((isInteger_iff_of_toVal hx).mpr ⟨q.num, ?_⟩)⟩
   rw [hq]
-  have := Rat.coe_int_num_of_den_eq_one h1
+  have := Rat.intCast_num_of_den_eq_one h1
   exact_mod_cast this.symm
 
 /-- **`B(a, b)` is irrational at the arguments recognized by `betaSpecial`**, off its
@@ -203,7 +210,7 @@ theorem irrational_beta_of_special {a b : AzFloat} {av bv : ℝ}
     by_contra hle
     push Not at hle
     refine hs ⟨by exact_mod_cast hle, (qa + qb).num, ?_⟩
-    have := Rat.coe_int_num_of_den_eq_one h1
+    have := Rat.intCast_num_of_den_eq_one h1
     have h2 : ((qa + qb : ℚ) : ℝ) = (((qa + qb).num : ℤ) : ℝ) := by exact_mod_cast this.symm
     rw [← h2]
     push_cast

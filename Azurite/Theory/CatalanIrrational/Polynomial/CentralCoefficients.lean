@@ -14,16 +14,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Lean.Elab.Tactic.Omega
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Data.Nat.Choose.Central
-import Mathlib.Data.Rat.Cast.Order
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Data.Nat.Choose.Central
+public import Mathlib.Data.Rat.Cast.Order
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 namespace OAI
 
@@ -112,7 +116,7 @@ theorem boundaryMinus_unique (a : ℕ → ℚ)
       (((d + 1 : ℕ) : ℚ) * a d + momentScalar d + momentScalar (d + 1)) /
         ((d + 2 : ℕ) : ℚ)) (d : ℕ) : a d = boundaryMinus d := by
   induction d using Nat.strong_induction_on with
-  | h d ih =>
+  | ind d ih =>
     cases d with
     | zero => exact hzero
     | succ d =>
@@ -127,7 +131,7 @@ theorem boundaryPlus_unique (a : ℕ → ℚ)
       ((d : ℚ) * a d + 2 / ((d + 1 : ℕ) : ℚ)) / ((d + 1 : ℕ) : ℚ))
     (d : ℕ) : a d = boundaryPlus d := by
   induction d using Nat.strong_induction_on with
-  | h d ih =>
+  | ind d ih =>
     cases d with
     | zero => exact hzero
     | succ d =>

@@ -31,8 +31,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   (`irreducibleOrFactor_ne_inl_of_prime`).  All correctness proofs
   live in `Azurite/AzPolynomial/Equiv/IrreducibleOrFactor.lean`.
 -/
-import Azurite.AzPolynomial.DistinctDegreeFactorization
-import Azurite.AzPolynomial.GcdOrFactor
+module
+
+public import Azurite.AzPolynomial.DistinctDegreeFactorization
+public import Azurite.AzPolynomial.GcdOrFactor
+
+@[expose] public section
 
 namespace Azurite.AzPolynomial
 

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section5Eigen
-import Azurite.Texts.DLMF.Chapter3.Section5GaussHermite
-import Azurite.Texts.DLMF.Chapter3.Section5GaussLaguerre
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section5Eigen
+public import Azurite.Texts.DLMF.Chapter3.Section5GaussHermite
+public import Azurite.Texts.DLMF.Chapter3.Section5GaussLaguerre
+
+@[expose] public section
 
 /-!
 # DLMF §3.5(vi): recurrence coefficients of the classical orthogonal polynomials
@@ -53,7 +57,7 @@ theorem recAB_of_rec {n : ℕ} {a b : ℝ}
   have h30 := dlmf_3_5_30 hw hP n
   have e : C (recA I w P n - a) * P n = C (b - recB I w P n) * prevP P n := by
     rw [C_sub, C_sub]; linear_combination h - h30
-  have hc := congrArg (coeff · n) e
+  have hc := congrArg (AddMonoidAlgebra.coeff · n) e
   simp only [coeff_C_mul] at hc
   rw [coeff_orth_P_self hP, coeff_eq_zero_of_degree_lt (degree_prevP_lt hP n), mul_zero, mul_one,
     sub_eq_zero] at hc
@@ -68,7 +72,7 @@ theorem recAB_of_rec {n : ℕ} {a b : ℝ}
 /-- `α_n` from the subleading coefficients: `α_n = [xⁿ](x p_n) − [xⁿ] p_{n+1}`. -/
 theorem recA_eq_coeff (n : ℕ) :
     recA I w P n = (X * P n).coeff n - (P (n + 1)).coeff n := by
-  have h := congrArg (coeff · n) (dlmf_3_5_30 hw hP n)
+  have h := congrArg (AddMonoidAlgebra.coeff · n) (dlmf_3_5_30 hw hP n)
   simp only [coeff_add, coeff_C_mul] at h
   rw [coeff_orth_P_self hP, coeff_eq_zero_of_degree_lt (degree_prevP_lt hP n)] at h
   linarith

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section15FourierIntegrals
-import Mathlib.MeasureTheory.Integral.PeakFunction
-import Mathlib.Analysis.SpecialFunctions.NonIntegrable
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section15FourierIntegrals
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.Analysis.SpecialFunctions.NonIntegrable
+
+@[expose] public section
 
 /-!
 # DLMF §1.18(vi): the Sokhotski–Plemelj formula 1.18.54

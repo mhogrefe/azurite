@@ -7,40 +7,44 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
-import Mathlib.Order.Monotone.Basic
-import Mathlib.Topology.Order.LeftRight
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Calculus.LHopital
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Azurite.Texts.DLMF.Chapter1.SetPartitionCount
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Analysis.Calculus.Deriv.ZPow
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.Stieltjes
-import Mathlib.MeasureTheory.Measure.WithDensity
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.MeanValue
-import Mathlib.Topology.EMetricSpace.VariationOnFromTo
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.Convex.Deriv
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
+public import Mathlib.Order.Monotone.Basic
+public import Mathlib.Topology.Order.LeftRight
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.Calculus.LHopital
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Azurite.Texts.DLMF.Chapter1.SetPartitionCount
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Analysis.Calculus.Deriv.ZPow
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.Stieltjes
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.MeanValue
+public import Mathlib.Topology.EMetricSpace.VariationOnFromTo
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Convex.Deriv
+
+@[expose] public section
 
 /-!
 # DLMF §1.4: Calculus of One Variable
@@ -811,6 +815,7 @@ theorem lhopital_atTop_right_on_Ioo {f f' g g' : ℝ → ℝ} {a b L : ℝ} (hab
   rw [Real.dist_eq]
   exact lhopital_atTop_estimate hε hne hQ hgx
 
+open Pointwise in
 /-- L'Hôpital's rule, the `∞/∞` case, approaching `b` from the left (reflection `x ↦ −x` of
 `lhopital_atTop_right_on_Ioo`). -/
 theorem lhopital_atTop_left_on_Ioo {f f' g g' : ℝ → ℝ} {a b L : ℝ} (hab : a < b)

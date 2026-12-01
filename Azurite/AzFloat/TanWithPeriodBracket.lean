@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.SinCosWithPeriodBracket
-import Azurite.AzFloat.TanBracket
+module
+
+public import Azurite.AzFloat.SinCosWithPeriodBracket
+public import Azurite.AzFloat.TanBracket
+
+@[expose] public section
 
 /-!
 ## The brackets of `tan (2π x / u)`

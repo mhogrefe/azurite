@@ -36,9 +36,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   not a valid witness — the caller should resample).  Soundness
   lives in `Azurite/AzPolynomial/Equiv/LenstraTest.lean`.
 -/
-import Azurite.AzPolynomial.IrreducibleOrFactor
-import Azurite.AzNat.Prime.IsPrime
-import Azurite.AzNat.Pow
+module
+
+public import Azurite.AzPolynomial.IrreducibleOrFactor
+public import Azurite.AzNat.Prime.IsPrime
+public import Azurite.AzNat.Pow
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite.AzPolynomial
 

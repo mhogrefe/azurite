@@ -7,6 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
+module
+
+import all Init.Data.Nat.Power2.Basic
+@[expose] public section
+
 namespace UInt64
 
 /-- Test whether a `UInt64` is a positive power of two (i.e. `2^k` for some `k`).

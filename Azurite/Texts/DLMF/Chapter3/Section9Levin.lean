@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter2.Section11Levin
-import Azurite.Texts.DLMF.Chapter3.Section9
-import Mathlib.Algebra.Group.ForwardDiff
-import Mathlib.RingTheory.Polynomial.Pochhammer
-import Mathlib.NumberTheory.ZetaValues
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section11Levin
+public import Azurite.Texts.DLMF.Chapter3.Section9
+public import Mathlib.Algebra.Group.ForwardDiff
+public import Mathlib.RingTheory.Polynomial.Pochhammer
+public import Mathlib.NumberTheory.ZetaValues
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+@[expose] public section
 
 /-!
 # DLMF §3.9(v): Levin's and Weniger's transformations

@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.BetaFloatRat
-import Azurite.AzFloat.Equiv.BetaRat
-import Azurite.AzFloat.Equiv.LnBetaRat
-import Azurite.AzFloat.Equiv.Conversion
+module
+
+public import Azurite.AzFloat.BetaFloatRat
+public import Azurite.AzFloat.Equiv.BetaRat
+public import Azurite.AzFloat.Equiv.LnBetaRat
+public import Azurite.AzFloat.Equiv.Conversion
+
+@[expose] public section
 
 /-!
 # Equivalence: `B`, `ln |B|` and `ln B` of a float and a rational

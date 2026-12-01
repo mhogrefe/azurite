@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.ComposedOps
-import Azurite.AzPolynomial.Equiv.Translate
-import Azurite.AzPolynomial.Equiv.NegateRoots
-import Azurite.AzPolynomial.Equiv.ScaleRoots
-import Azurite.AzPolynomial.Equiv.InvertRoots
-import Azurite.AzPolynomial.Equiv.CauchyIndexSubresMap
-import Azurite.AzPolynomial.Equiv.Resultant
-import Mathlib.FieldTheory.IsAlgClosed.Basic
+module
+
+public import Azurite.AzPolynomial.ComposedOps
+public import Azurite.AzPolynomial.Equiv.Translate
+public import Azurite.AzPolynomial.Equiv.NegateRoots
+public import Azurite.AzPolynomial.Equiv.ScaleRoots
+public import Azurite.AzPolynomial.Equiv.InvertRoots
+public import Azurite.AzPolynomial.Equiv.CauchyIndexSubresMap
+public import Azurite.AzPolynomial.Equiv.Resultant
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+
+@[expose] public section
 
 /-!
 # Correctness of the composed sum and composed product
@@ -525,7 +529,7 @@ theorem isRoot_composedSum_map_iff (f : R →+* K) (P Q : AzPolynomial R)
   have hpne : Polynomial.map f (AzPolynomial.toPoly P) ≠ 0 := by
     intro h
     apply hfP
-    have h2 := congrArg (fun t => Polynomial.coeff t P.natDegree) h
+    have h2 := congrArg (fun t => AddMonoidAlgebra.coeff t P.natDegree) h
     simpa [Polynomial.coeff_map, AzPolynomial.coeff_toPoly, AzPolynomial.leadingCoeff] using h2
   exact Polynomial.resultant_comp_sub_eq_zero_iff hpne z
 
@@ -599,12 +603,12 @@ theorem isRoot_composedProduct_map_iff (f : R →+* K) (P Q : AzPolynomial R)
   have hpne : Polynomial.map f (AzPolynomial.toPoly P) ≠ 0 := by
     intro h
     apply hfP
-    have h2 := congrArg (fun t => Polynomial.coeff t P.natDegree) h
+    have h2 := congrArg (fun t => AddMonoidAlgebra.coeff t P.natDegree) h
     simpa [Polynomial.coeff_map, AzPolynomial.coeff_toPoly, AzPolynomial.leadingCoeff] using h2
   have hqne : Polynomial.map f (AzPolynomial.toPoly Q) ≠ 0 := by
     intro h
     apply hfQ
-    have h2 := congrArg (fun t => Polynomial.coeff t Q.natDegree) h
+    have h2 := congrArg (fun t => AddMonoidAlgebra.coeff t Q.natDegree) h
     simpa [Polynomial.coeff_map, AzPolynomial.coeff_toPoly, AzPolynomial.leadingCoeff] using h2
   exact Polynomial.resultant_scaleRoots_reverse_eq_zero_iff hpne hqne z
 
@@ -659,7 +663,7 @@ theorem isRoot_composedDifference_map_iff (f : R →+* K) (P Q : AzPolynomial R)
   have hpne : Polynomial.map f (AzPolynomial.toPoly P) ≠ 0 := by
     intro h
     apply hfP
-    have h2 := congrArg (fun t => Polynomial.coeff t P.natDegree) h
+    have h2 := congrArg (fun t => AddMonoidAlgebra.coeff t P.natDegree) h
     simpa [Polynomial.coeff_map, AzPolynomial.coeff_toPoly, AzPolynomial.leadingCoeff] using h2
   exact Polynomial.resultant_comp_X_sub_C_eq_zero_iff hpne z
 
@@ -731,12 +735,12 @@ theorem isRoot_composedQuotient_map_iff (f : R →+* K) (P Q : AzPolynomial R)
   have hpne : Polynomial.map f (AzPolynomial.toPoly P) ≠ 0 := by
     intro h
     apply hfP
-    have h2 := congrArg (fun t => Polynomial.coeff t P.natDegree) h
+    have h2 := congrArg (fun t => AddMonoidAlgebra.coeff t P.natDegree) h
     simpa [Polynomial.coeff_map, AzPolynomial.coeff_toPoly, AzPolynomial.leadingCoeff] using h2
   have hqne : Polynomial.map f (AzPolynomial.toPoly Q) ≠ 0 := by
     intro h
     apply hfQ
-    have h2 := congrArg (fun t => Polynomial.coeff t Q.natDegree) h
+    have h2 := congrArg (fun t => AddMonoidAlgebra.coeff t Q.natDegree) h
     simpa [Polynomial.coeff_map, AzPolynomial.coeff_toPoly, AzPolynomial.leadingCoeff] using h2
   exact Polynomial.resultant_scaleRoots_eq_zero_iff hpne hqne z
 

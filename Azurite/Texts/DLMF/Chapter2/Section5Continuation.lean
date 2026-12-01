@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section5Truncation
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section5Truncation
+
+@[expose] public section
 
 /-!
 # DLMF §2.5(ii): the continuations 2.5.25–2.5.28
@@ -246,7 +250,8 @@ theorem dlmf_2_5_25 (hloc : LocallyIntegrableOn f (Ioi 0))
       · exact hα.injective (congrArg Complex.re (neg_injective h)).symm
     refine ⟨fun w => ∑ s' ∈ (Finset.range (s + 1)).erase s, a s' / (w + α s') +
       mellin (truncRem f a α (s + 1)) w, ?_, ?_⟩
-    · refine DifferentiableOn.analyticAt (fun w hw => DifferentiableAt.differentiableWithinAt
+    · refine DifferentiableOn.analyticAt (fun w (hw : w ∈ V) =>
+        DifferentiableAt.differentiableWithinAt
         (DifferentiableAt.add ?_ (differentiableAt_mellin_truncRem hf hloc hw.1)))
         (hVo.mem_nhds hmem)
       refine DifferentiableAt.fun_sum fun s' hs' => (differentiableAt_const _).div

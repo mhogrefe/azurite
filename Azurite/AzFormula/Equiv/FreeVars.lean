@@ -10,8 +10,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Equivalence proofs: freeVarsOf agrees with BPR freeVars.
 -/
-import Azurite.AzFormula.Equiv.Basic
-import Azurite.AzMvPolynomial.Equiv.Vars
+module
+
+public import Azurite.AzFormula.Equiv.Basic
+public import Azurite.AzMvPolynomial.Equiv.Vars
+
+@[expose] public section
 
 namespace Azurite
 

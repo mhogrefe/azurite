@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzInt.CompareProduct
-import Azurite.AzNat.CompareProducts
+module
+
+public import Azurite.AzInt.CompareProduct
+public import Azurite.AzNat.CompareProducts
+
+@[expose] public section
 
 /-!
 ## Comparing two products of integers without multiplying

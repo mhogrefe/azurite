@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.MomentMapRecover
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.MomentMapTopology
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Proposition_3_18
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.MomentMapRecover
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.MomentMapTopology
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Proposition_3_18
+
+@[expose] public section
 
 /-!
 # BPR §4.7: projective completeness (the substitute for compactness)
@@ -180,7 +184,7 @@ theorem projective_curve_limit (a : R) (ha : 0 < a) (γ : R → complexProjectiv
     intro idx
     refine proposition_3_18 a ha (fun w => momentMap (γ (w 0)) idx) (hcont idx) 2 ?_
     intro s hs hsa
-    have hrep : (γ s).rep ≠ 0 := (γ s).rep_nonzero
+    have hrep : (γ s).rep ≠ 0 := (γ s).rep_ne_zero
     have hcs : (constPt s : Fin 1 → R) 0 = s := rfl
     rw [hcs]
     obtain ⟨p⟩ | ⟨p⟩ := idx
@@ -220,7 +224,7 @@ theorem projective_curve_limit (a : R) (ha : 0 < a) (γ : R → complexProjectiv
     have hsumeq : (∑ i, momentMap (γ s) (Sum.inl (i, i))) = 1 := by
       have : (∑ i, momentMap (γ s) (Sum.inl (i, i)))
           = ∑ i, projReV (γ s).rep i i := rfl
-      rw [this, sum_projReV_diag (γ s).rep_nonzero]
+      rw [this, sum_projReV_diag (γ s).rep_ne_zero]
     -- bound the difference
     have hbound : |(∑ i, momentMap (γ s) (Sum.inl (i, i))) - (∑ i, L (Sum.inl (i, i)))| < r := by
       have hsubsum : (∑ i, momentMap (γ s) (Sum.inl (i, i))) - (∑ i, L (Sum.inl (i, i)))
@@ -282,7 +286,7 @@ theorem projective_curve_limit (a : R) (ha : 0 < a) (γ : R → complexProjectiv
   -- each moment-map component is bounded by `1`, so each limit `L idx` satisfies `|L idx| ≤ 1`.
   have hmomle : ∀ idx : MomentIndex k, ∀ s : R, |momentMap (γ s) idx| ≤ 1 := by
     intro idx s
-    have hrep := (γ s).rep_nonzero
+    have hrep := (γ s).rep_ne_zero
     obtain ⟨p⟩ | ⟨p⟩ := idx
     · exact abs_projReV_le_one hrep p.1 p.2
     · exact abs_projImV_le_one hrep p.1 p.2

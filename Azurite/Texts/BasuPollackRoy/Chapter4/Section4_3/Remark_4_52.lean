@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Proposition_4_51
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Proposition_4_51
+
+@[expose] public section
 
 /-!
 # BPR Remark 4.52: the non-negativity sign condition does not imply real roots

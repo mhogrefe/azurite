@@ -7,11 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.ExpApprox
-import Azurite.AzFloat.Equiv.LogBaseFloatBracket
-import Azurite.AzFloat.Equiv.RoundToInteger
-import Azurite.AzFloat.Pow2Bracket
-import Azurite.AzRat.Equiv.Unary
+module
+
+public import Azurite.AzFloat.Equiv.ExpApprox
+public import Azurite.AzFloat.Equiv.LogBaseFloatBracket
+public import Azurite.AzFloat.Equiv.RoundToInteger
+public import Azurite.AzFloat.Pow2Bracket
+public import Azurite.AzRat.Equiv.Unary
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Equivalence: the brackets of `2^x`, `2^q`, `2^x − 1` and `2^q − 1`

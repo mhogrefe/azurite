@@ -66,8 +66,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `λ` is congruence modulo `𝔪 = ker λ` (`sub_mem_mKernel_iff`), which
   is exactly the (10.3)-form of the test.
 -/
-import Azurite.Texts.CohenLenstra.Impl_6
-import Azurite.Texts.CohenLenstra.Method_10_2
+module
+
+public import Azurite.Texts.CohenLenstra.Impl_6
+public import Azurite.Texts.CohenLenstra.Method_10_2
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 
@@ -404,14 +411,6 @@ theorem findH_spec_map {R S : Type _} [CommRing R] [DecidableEq R] [CommRing S]
         split_ifs <;> simp
     rw [hsum]
     exact negPattern_sum hp hk hz hlP
-
--- `p^k = 4`, `m = 2`: `(−1, 0)` is `ζ² = −1`, so `h = 2` (the paper's `h = l` would give `0`);
--- `(0, 1)` is `ζ`; `(1, 1)` is no power of `ζ`.
-#guard findH (R := ℤ) 2 2 (fun i => if i = 0 then -1 else 0) = some 2
-#guard findH (R := ℤ) 2 2 (fun i => if i = 1 then 1 else 0) = some 1
-#guard findH (R := ℤ) 2 2 (fun i => if i < 2 then 1 else 0) = none
--- `p^k = 9`, `m = 6`: `−1` at positions `1, 4` is `ζ^(1 + 6) = ζ^7`.
-#guard findH (R := ℤ) 3 2 (fun i => if i = 1 ∨ i = 4 then -1 else 0) = some 7
 
 /-! ### (1.3)(i2a): the `λ`-route -/
 

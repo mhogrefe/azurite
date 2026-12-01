@@ -7,13 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.HasNoNontrivialRealAlgebraicExtension
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.RealField
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.SumOfSquares
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_7
-import Mathlib.FieldTheory.KummerPolynomial
-import Mathlib.FieldTheory.IsRealClosed.Basic
-import Mathlib.RingTheory.Algebraic.Integral
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.HasNoNontrivialRealAlgebraicExtension
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.RealField
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.SumOfSquares
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_7
+public import Mathlib.FieldTheory.KummerPolynomial
+public import Mathlib.FieldTheory.IsRealClosed.Basic
+public import Mathlib.RingTheory.Algebraic.Integral
+public import Mathlib.RingTheory.LocalRing.Basic
+
+@[expose] public section
 
 /-!
 # BPR Theorem 2.11 d) => a): No Non-trivial Real Algebraic Extension => Real Closed
@@ -39,14 +44,14 @@ noncomputable def sqSubC (a : R) : R[X] := (X : R[X]) ^ 2 - C a
 
 theorem irred_X_sq_sub_C {a : R} (ha : ¬ IsSquare a) :
     Irreducible (sqSubC a) := by
-  apply X_pow_sub_C_irreducible_of_prime Nat.prime_two
+  apply irreducible_X_pow_sub_C_of_prime Nat.prime_two
   intro b; rw [sq]; exact fun h => ha ⟨b, h.symm⟩
 
 theorem monic_sq_sub_C (a : R) : (sqSubC a).Monic :=
   monic_X_pow_sub_C a (by norm_num : (2 : ℕ) ≠ 0)
 
 private theorem natDegree_sq_sub_C (a : R) : (sqSubC a).natDegree = 2 :=
-  natDegree_X_pow_sub_C (R := R)
+  natDegree_X_pow_sub_C a
 
 theorem adjoinRoot_isAlgebraic {p : R[X]} (hp : p.Monic) :
     Algebra.IsAlgebraic R (AdjoinRoot p) :=
@@ -146,9 +151,9 @@ theorem repr_unique_sq_sub (a : R) [Fact (Irreducible (sqSubC a))]
       · rw [natDegree_C_mul_X y hy]
     rw [natDegree_sq_sub_C] at h1; omega
   constructor
-  · have := congr_arg (Polynomial.coeff · 0) hg_eq_zero
+  · have := congr_arg (AddMonoidAlgebra.coeff · 0) hg_eq_zero
     simp at this; exact this
-  · have := congr_arg (Polynomial.coeff · 1) hg_eq_zero
+  · have := congr_arg (AddMonoidAlgebra.coeff · 1) hg_eq_zero
     simp at this; exact this
 
 /-- If −1 is a SoS in AdjoinRoot(X²−a), then −1 = Σ aᵢ² + a * Σ bᵢ² in R. -/

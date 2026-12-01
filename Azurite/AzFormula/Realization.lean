@@ -11,23 +11,27 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Conversions between AzFieldAtom / FieldAtom, and between their Formula types.
   Also defines a noncomputable realization for Formula (AzFieldAtom).
 -/
-import Azurite.AzFormula.Atom
-import Azurite.AzMvPolynomial.Equiv.Basic
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.ConstructibleQF
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.ConstructibleSets
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Definitions
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Example1_2
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Exercise1_1
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Exercise1_2
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Exercise1_3
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Exercise1_4
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.FieldFormula
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Formula
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Notation1_1
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.PrenexNormalForm
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Realization
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.RealizationInvariance
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Sentences
+module
+
+public import Azurite.AzFormula.Atom
+public import Azurite.AzMvPolynomial.Equiv.Basic
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.ConstructibleQF
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.ConstructibleSets
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Definitions
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Example1_2
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Exercise1_1
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Exercise1_2
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Exercise1_3
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Exercise1_4
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.FieldFormula
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Formula
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Notation1_1
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.PrenexNormalForm
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Realization
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.RealizationInvariance
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Sentences
+
+@[expose] public section
 
 namespace Azurite
 

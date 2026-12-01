@@ -32,8 +32,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   divisible by `d`, hence `d` divides the seeded gcd fold
   (`dvd_towerContentGcd_of_grid`).
 -/
-import Azurite.AzPolyMod.Equiv.GaussSumT
-import Azurite.AzNat.Equiv.Gcd
+module
+
+public import Azurite.AzPolyMod.Equiv.GaussSumT
+public import Azurite.AzNat.Equiv.Gcd
+
+@[expose] public section
 
 namespace Azurite
 

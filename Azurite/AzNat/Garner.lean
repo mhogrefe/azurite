@@ -26,12 +26,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   coprime moduli, so the reference spec transfers: the result is the
   UNIQUE `n < ∏ ms` with `n ≡ n_i (mod m_i)`.
 -/
-import Azurite.AzNat.InvMod
-import Azurite.AzNat.Div
-import Azurite.AzNat.Sub
-import Azurite.AzNat.Instances
-import Azurite.AzNat.ParseBase
-import Azurite.AzNat.ToStringBase
+module
+
+public import Azurite.AzNat.InvMod
+public import Azurite.AzNat.Div
+public import Azurite.AzNat.Sub
+public import Azurite.AzNat.Instances
+public import Azurite.AzNat.ParseBase
+public import Azurite.AzNat.ToStringBase
+
+@[expose] public section
 
 namespace Azurite
 

@@ -26,13 +26,17 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
     `normOneCandidate_isSome` (the candidate never fails for prime `n`).
   * `tryInv_some` / `tryInv_none`: the fallible inverse.
 -/
-import Azurite.AzZMod.Quad
-import Azurite.AzZMod.Equiv.RingEquiv
-import Azurite.AzZMod.Equiv.Pow
-import Azurite.AzNat.Equiv.InvMod
-import Azurite.AzNat.Equiv.Gcd
-import Azurite.Texts.CohenLenstra.Impl_4_9
-import Azurite.Algorithm.Equiv.SlidingWindowPowAzNat
+module
+
+public import Azurite.AzZMod.Quad
+public import Azurite.AzZMod.Equiv.RingEquiv
+public import Azurite.AzZMod.Equiv.Pow
+public import Azurite.AzNat.Equiv.InvMod
+public import Azurite.AzNat.Equiv.Gcd
+public import Azurite.Texts.CohenLenstra.Impl_4_9
+public import Azurite.Algorithm.Equiv.SlidingWindowPowAzNat
+
+@[expose] public section
 
 namespace Azurite
 

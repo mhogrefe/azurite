@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BrentZimmermann.Chapter4.LegendreRelation
+module
+
+public import Azurite.Texts.BrentZimmermann.Chapter4.LegendreRelation
+
+@[expose] public section
 
 /-!
 # Brent–Zimmermann §4.8.2 (continued): Gauss's formula for `E` along the AGM

@@ -28,8 +28,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   simultaneously, this is exactly the per-`(r, p)` hypothesis of
   `theorem_6_3_LL`: the (6.4) exponent and the (6.5) exponent coincide.
 -/
-import Azurite.Texts.CohenLenstra.Theorem_6_3_LL
-import Mathlib.NumberTheory.Multiplicity
+module
+
+public import Azurite.Texts.CohenLenstra.Theorem_6_3_LL
+public import Mathlib.NumberTheory.Multiplicity
+
+@[expose] public section
 
 namespace Azurite
 
@@ -42,7 +46,7 @@ open Finset
 /-- **Odd `p`**: `x ≡ 1 (mod p)`, `D ≥ v_p(x − 1) + k`, `x^j ≡ 1 (mod p^D)` ⟹
 `p^k ∣ j` (lifting the exponent). -/
 theorem pow_dvd_of_pow_modEq_one_odd {p x j k D : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (hx1 : 1 < x)
-    (hxp : x ≡ 1 [MOD p]) (hD : padicValNat p (x - 1) + k ≤ D) (hj : x ^ j ≡ 1 [MOD p ^ D]) :
+    (hxp : x ≡ 1 [MOD p]) (hD : multiplicity p (x - 1) + k ≤ D) (hj : x ^ j ≡ 1 [MOD p ^ D]) :
     p ^ k ∣ j := by
   have : Fact p.Prime := ⟨hp⟩
   rcases Nat.eq_zero_or_pos j with hj0 | hj0
@@ -55,22 +59,22 @@ theorem pow_dvd_of_pow_modEq_one_odd {p x j k D : ℕ} (hp : p.Prime) (hp2 : p �
     have h1 : p ∣ x - (x - 1) := Nat.dvd_sub hd hxy
     rw [show x - (x - 1) = 1 by omega] at h1
     exact hp.one_lt.ne' (Nat.dvd_one.mp h1)
-  have hlte := padicValNat.pow_sub_pow hodd hx1 hxy hx hj0.ne'
+  have hlte := Nat.multiplicity_pow_sub_pow hodd hx1 hxy hx hj0.ne'
   rw [one_pow] at hlte
   have hxj1 : 1 ≤ x ^ j := Nat.one_le_pow _ _ (by omega)
   have hxj : x ^ j - 1 ≠ 0 := by
     have : 1 < x ^ j := Nat.one_lt_pow hj0.ne' hx1
     omega
   have hdvd : p ^ D ∣ x ^ j - 1 := (Nat.modEq_iff_dvd' hxj1).mp hj.symm
-  have hle : D ≤ padicValNat p (x ^ j - 1) := (padicValNat_dvd_iff_le hxj).mp hdvd
+  have hle : D ≤ multiplicity p (x ^ j - 1) := (multiplicity_dvd_iff_le hxj).mp hdvd
   rw [hlte] at hle
-  have hk : k ≤ padicValNat p j := by omega
-  exact (pow_dvd_pow p hk).trans pow_padicValNat_dvd
+  have hk : k ≤ multiplicity p j := by omega
+  exact (pow_dvd_pow p hk).trans (pow_multiplicity_dvd _ _)
 
 /-- **`p = 2`**: `x` odd, `D ≥ v₂(x + 1) + v₂(x − 1) + k`, `x^j ≡ 1 (mod 2^D)` ⟹
 `2^k ∣ j` (lifting the exponent applied to the even exponent `2j`). -/
 theorem pow_dvd_of_pow_modEq_one_two {x j k D : ℕ} (hx1 : 1 < x) (hxodd : x % 2 = 1)
-    (hD : padicValNat 2 (x + 1) + padicValNat 2 (x - 1) + k ≤ D) (hj : x ^ j ≡ 1 [MOD 2 ^ D]) :
+    (hD : multiplicity 2 (x + 1) + multiplicity 2 (x - 1) + k ≤ D) (hj : x ^ j ≡ 1 [MOD 2 ^ D]) :
     2 ^ k ∣ j := by
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   rcases Nat.eq_zero_or_pos j with hj0 | hj0
@@ -81,19 +85,19 @@ theorem pow_dvd_of_pow_modEq_one_two {x j k D : ℕ} (hx1 : 1 < x) (hxodd : x % 
     rwa [one_pow, ← pow_mul] at this
   have hxy : 2 ∣ x - 1 := by omega
   have hx : ¬ 2 ∣ x := by omega
-  have hlte := padicValNat.pow_two_sub_pow hx1 hxy hx (by omega : j * 2 ≠ 0) ⟨j, by ring⟩
+  have hlte := Nat.multiplicity_pow_two_sub_pow hx1 hxy hx (by omega : j * 2 ≠ 0) ⟨j, by ring⟩
   rw [one_pow] at hlte
-  have hj2v : padicValNat 2 (j * 2) = padicValNat 2 j + 1 := by
-    rw [padicValNat.mul hj0.ne' (by norm_num), padicValNat_self]
+  have hj2v : multiplicity 2 (j * 2) = multiplicity 2 j + 1 := by
+    rw [Nat.multiplicity_mul hj0.ne' (by norm_num), Nat.Prime.multiplicity_self]
   have hxj1 : 1 ≤ x ^ (j * 2) := Nat.one_le_pow _ _ (by omega)
   have hxj : x ^ (j * 2) - 1 ≠ 0 := by
     have : 1 < x ^ (j * 2) := Nat.one_lt_pow (by omega) hx1
     omega
   have hdvd : 2 ^ D ∣ x ^ (j * 2) - 1 := (Nat.modEq_iff_dvd' hxj1).mp hj2.symm
-  have hle : D ≤ padicValNat 2 (x ^ (j * 2) - 1) := (padicValNat_dvd_iff_le hxj).mp hdvd
+  have hle : D ≤ multiplicity 2 (x ^ (j * 2) - 1) := (multiplicity_dvd_iff_le hxj).mp hdvd
   rw [hj2v] at hlte
-  have hk : k ≤ padicValNat 2 j := by omega
-  exact (pow_dvd_pow 2 hk).trans pow_padicValNat_dvd
+  have hk : k ≤ multiplicity 2 j := by omega
+  exact (pow_dvd_pow 2 hk).trans (pow_multiplicity_dvd _ _)
 
 /-! ### The alignment -/
 

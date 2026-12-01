@@ -14,7 +14,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.CatalanIrrational.Polynomial.CentralCoefficients
+module
+
+public import Azurite.Theory.CatalanIrrational.Polynomial.CentralCoefficients
+
+@[expose] public section
 
 namespace OAI
 
@@ -49,7 +53,7 @@ def boundaryPlusWeight (z : ℕ) : ℚ := 2 / ((z : ℚ) ^ 2 * boundaryFactor z)
 theorem boundaryPlus_explicit (u : ℕ) :
     boundaryPlus (u + 1) = boundaryFactor u * parityBoundarySum boundaryPlusWeight u := by
   induction u using Nat.strong_induction_on with
-  | h u ih =>
+  | ind u ih =>
     cases u with
     | zero => simp
     | succ u =>
@@ -112,7 +116,7 @@ theorem boundaryMinus_increment (d : ℕ) :
 theorem boundaryMinus_explicit (u : ℕ) :
     boundaryMinus u = boundaryFactor u * parityBoundarySum boundaryMinusWeight u := by
   induction u using Nat.strong_induction_on with
-  | h u ih =>
+  | ind u ih =>
     cases u with
     | zero => simp
     | succ u =>

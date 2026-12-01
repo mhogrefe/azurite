@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section18ODE
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section18ODE
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+
+@[expose] public section
 
 /-!
 # DLMF §3.7(iv): Sturm–Liouville eigenvalue problems
@@ -49,7 +53,7 @@ namespace Azurite.DLMF
 theorem eventually_lt_right_of_hasDerivAt {f : ℝ → ℝ} {f' x : ℝ} (hf : HasDerivAt f f' x)
     (hpos : 0 < f') : ∀ᶠ y in 𝓝[>] x, f x < f y := by
   have h := (hasDerivAt_iff_tendsto_slope.mp hf).mono_left
-    (nhdsWithin_mono x (fun y (hy : x < y) => ne_of_gt hy))
+    (nhdsWithin_mono x (fun y (hy : y ∈ Ioi x) => ne_of_gt (mem_Ioi.mp hy)))
   filter_upwards [h.eventually (lt_mem_nhds hpos), self_mem_nhdsWithin] with y hy hxy
   rw [slope_def_field] at hy
   have : 0 < y - x := sub_pos.mpr hxy
@@ -59,7 +63,7 @@ theorem eventually_lt_right_of_hasDerivAt {f : ℝ → ℝ} {f' x : ℝ} (hf : H
 theorem eventually_lt_left_of_hasDerivAt {f : ℝ → ℝ} {f' x : ℝ} (hf : HasDerivAt f f' x)
     (hpos : 0 < f') : ∀ᶠ y in 𝓝[<] x, f y < f x := by
   have h := (hasDerivAt_iff_tendsto_slope.mp hf).mono_left
-    (nhdsWithin_mono x (fun y (hy : y < x) => ne_of_lt hy))
+    (nhdsWithin_mono x (fun y (hy : y ∈ Iio x) => ne_of_lt (mem_Iio.mp hy)))
   filter_upwards [h.eventually (lt_mem_nhds hpos), self_mem_nhdsWithin] with y hy hxy
   rw [slope_def_field] at hy
   have h1 : y - x < 0 := sub_neg.mpr hxy

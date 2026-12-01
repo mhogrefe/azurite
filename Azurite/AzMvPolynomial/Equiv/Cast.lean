@@ -16,13 +16,17 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   used (the casts now operate between the Az types `AzNat`/`AzInt`/`AzRat`/`AzZMod`
   in `AzMvPolynomial/Cast.lean`), so the bridge theorems have been removed.
 -/
-import Azurite.AzMvPolynomial.Cast
-import Azurite.AzMvPolynomial.Equiv.Map
-import Azurite.AzInt.Equiv.RingEquiv
-import Azurite.AzRat.Equiv.Conversion
-import Azurite.AzRat.Equiv.Add
-import Azurite.AzRat.Equiv.Mul
-import Azurite.AzRat.Equiv.RingEquiv
+module
+
+public import Azurite.AzMvPolynomial.Cast
+public import Azurite.AzMvPolynomial.Equiv.Map
+public import Azurite.AzInt.Equiv.RingEquiv
+public import Azurite.AzRat.Equiv.Conversion
+public import Azurite.AzRat.Equiv.Add
+public import Azurite.AzRat.Equiv.Mul
+public import Azurite.AzRat.Equiv.RingEquiv
+
+@[expose] public section
 
 namespace Azurite
 

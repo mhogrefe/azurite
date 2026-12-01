@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section7Series
-import Mathlib.Analysis.Complex.CauchyIntegral
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section7Series
+public import Mathlib.Analysis.Complex.CauchyIntegral
+
+@[expose] public section
 
 /-!
 # DLMF §2.7(ii): Irregular Singularities of Rank 1 — rank, 2.7.7, 2.7.9, 2.7.10

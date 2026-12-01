@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.TanhBracket
-import Azurite.AzFloat.CscBracket
+module
+
+public import Azurite.AzFloat.TanhBracket
+public import Azurite.AzFloat.CscBracket
+
+@[expose] public section
 
 /-!
 ## The brackets of `coth x` and `coth q`

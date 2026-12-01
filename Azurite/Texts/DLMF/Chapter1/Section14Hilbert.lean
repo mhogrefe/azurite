@@ -8,9 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14Mellin
-import Azurite.Texts.DLMF.Chapter1.Section14CosSin
-import Mathlib.Basic.Real.Sign
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14Mellin
+public import Azurite.Texts.DLMF.Chapter1.Section14CosSin
+public import Mathlib.Basic.Real.Sign
+
+@[expose] public section
 
 /-!
 # DLMF §1.14(v): Hilbert transform
@@ -453,7 +457,7 @@ theorem tendsto_conjPoisson_sub {g : ℝ → ℂ} (hg : IntegrableOn g (Ioi 0))
         field_simp
       have h2 : ∫ s in Ioi y, ‖g s‖ ≤ G :=
         setIntegral_mono_set hg.norm (ae_of_all _ fun _ => norm_nonneg _)
-          (Ioi_subset_Ioi hy0.le).eventuallyLE
+          (Ioi_subset_Ioi hy0.le).eventuallySubset
       rw [h1]
       have : y / δ ^ 2 * ∫ s in Ioi y, ‖g s‖ ≤ y / δ ^ 2 * G :=
         mul_le_mul_of_nonneg_left h2 (by positivity)

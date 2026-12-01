@@ -14,15 +14,31 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.Algebra.Polynomial.RuleOfSigns
-import Mathlib.Data.List.Pairwise
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoDescartesX0
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoDescartesX1Group0
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoDescartesX1Group1
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoDescartesX1Group2
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoYRootSimplicity
+module
+
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.Algebra.Polynomial.RuleOfSigns
+public import Mathlib.Data.List.Pairwise
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoDescartesX0
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoDescartesX1Group0
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoDescartesX1Group1
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoDescartesX1Group2
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoYRootSimplicity
+import all Mathlib.Algebra.Polynomial.CoeffList
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+import all Init.Data.Repr
+import all Init.Data.Int.Repr
+import all Init.Data.String.Basic
+import all Init.Data.String.Defs
+import all Init.Data.String.Slice
+import all Init.Data.String.TakeDrop
+import all Init.Data.String.Pattern.Basic
+import all Init.Data.String.Pattern.String
+
+@[expose] public section
 
 namespace OAI
 
@@ -362,8 +378,7 @@ theorem barrierCase2AXTransform1Explicit_coeff (h : ℕ) (hh : h < 37) :
 theorem barrierCase2AX_transform1_eq_explicit :
     barrierDescartesTransform (barrierCase2AX.map (Rat.castHom ℝ)) 36 (0) (1) =
       barrierCase2AXTransform1Explicit := by
-  apply Polynomial.ext
-  intro h
+  ext h
   by_cases hh : h < 37
   · have hc := barrierDescartesTransform_coeff_rat barrierCase2AX
       barrierCase2AXCoefficient 36 (0) (1) h barrierCase2AX_coeff_small
@@ -498,7 +513,7 @@ private theorem barrierCase2X_brackets_disjoint {m n : ℤ}
       exact_mod_cast hq
     exact (not_lt_of_ge hr) (hx.1.trans hy.2)
 
-private def barrierCase2XChosenRoot (m : ℤ) : ℝ :=
+def barrierCase2XChosenRoot (m : ℤ) : ℝ :=
   if hm : m ∈ barrierCase2XBrackets then
     Classical.choose (barrierCase2AX_bracket_root m hm)
   else 0
@@ -511,7 +526,7 @@ private theorem barrierCase2XChosenRoot_spec (m : ℤ)
   simpa only [barrierCase2XChosenRoot, dite_eq_left hm] using
     Classical.choose_spec (barrierCase2AX_bracket_root m hm)
 
-private def barrierCase2XChosenRoots : Finset ℝ := by
+def barrierCase2XChosenRoots : Finset ℝ := by
   classical
   exact barrierCase2XBrackets.toFinset.image barrierCase2XChosenRoot
 
@@ -568,12 +583,12 @@ theorem barrierCase2AX_roots_exhausted {x : ℝ}
   have hm' : m ∈ barrierCase2XBrackets := List.mem_toFinset.mp hm
   exact ⟨m, hm', (barrierCase2XChosenRoot_spec m hm').1⟩
 
-private def case2XSimplicityNegativeBrackets : List ℤ :=
+def case2XSimplicityNegativeBrackets : List ℤ :=
   [-9601109148, -8942317572, -7608305633,
    -6503394794, -5185864065, -4015634158,
    -3108806646, -2067921826, -1589849496]
 
-private def case2XSimplicityPositiveBrackets : List ℤ :=
+def case2XSimplicityPositiveBrackets : List ℤ :=
   [1531948062, 2072448179, 3208186484,
    4381119427, 5851354199, 7269030693,
    8390277402, 9332614564, 9709786219]
@@ -709,7 +724,7 @@ private theorem case2XSimplicity_brackets_disjoint {m n : ℤ}
       exact_mod_cast hq
     exact (not_lt_of_ge hr) (hx.1.trans hy.2)
 
-private def case2XSimplicityChosenRoot (m : ℤ) : ℝ :=
+def case2XSimplicityChosenRoot (m : ℤ) : ℝ :=
   if hm : m ∈ barrierCase2XBrackets then
     Classical.choose (barrierCase2AX_bracket_root m hm)
   else 0
@@ -722,7 +737,7 @@ private theorem case2XSimplicityChosenRoot_spec (m : ℤ)
   simpa only [case2XSimplicityChosenRoot, dite_eq_left hm] using
     Classical.choose_spec (barrierCase2AX_bracket_root m hm)
 
-private def case2XSimplicityChosenRoots : Finset ℝ := by
+def case2XSimplicityChosenRoots : Finset ℝ := by
   classical
   exact barrierCase2XBrackets.toFinset.image case2XSimplicityChosenRoot
 

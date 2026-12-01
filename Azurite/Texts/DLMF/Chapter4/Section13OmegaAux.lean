@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+@[expose] public section
 
 /-!
 # DLMF §4.13: an auxiliary real function for the Wright `ω`-function
@@ -36,7 +40,7 @@ namespace Azurite.DLMF
 noncomputable def omegaG (b α : ℝ) : ℝ := log (b - α) - log (sin α) + (b - α) * cos α / sin α
 
 /-- The domain `0 < α < min(b, π)`. -/
-def omegaDom (b : ℝ) : Set ℝ := Ioo 0 (min b π)
+noncomputable def omegaDom (b : ℝ) : Set ℝ := Ioo 0 (min b π)
 
 theorem mem_omegaDom {b α : ℝ} (h : α ∈ omegaDom b) : 0 < α ∧ α < b ∧ α < π :=
   ⟨h.1, h.2.trans_le (min_le_left _ _), h.2.trans_le (min_le_right _ _)⟩

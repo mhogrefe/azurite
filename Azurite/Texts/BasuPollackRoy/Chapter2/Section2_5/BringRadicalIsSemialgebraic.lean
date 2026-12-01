@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.SemialgebraicFunction
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.FiberFormula
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.SemialgebraicFunction
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.FiberFormula
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-! # The Bring radical is semialgebraic
 

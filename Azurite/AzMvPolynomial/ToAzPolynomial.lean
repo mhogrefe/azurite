@@ -10,9 +10,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Conversion from `AzMvPolynomial` to `AzPolynomial` (univariate).
 -/
-import Azurite.AzMvPolynomial.Basic
-import Azurite.AzMvPolynomial.Vars
-import Azurite.AzPolynomial.Basic
+module
+
+public import Azurite.AzMvPolynomial.Basic
+public import Azurite.AzMvPolynomial.Vars
+public import Azurite.AzPolynomial.Basic
+
+@[expose] public section
 
 namespace Azurite
 open AzMvPolynomial MonomialOrder

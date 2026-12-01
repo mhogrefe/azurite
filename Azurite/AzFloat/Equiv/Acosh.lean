@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Acosh
-import Azurite.AzFloat.AcoshRat
+module
+
+public import Azurite.AzFloat.Acosh
+public import Azurite.AzFloat.AcoshRat
+
+@[expose] public section
 
 /-!
 # Equivalence: `acosh x` and `acosh q`

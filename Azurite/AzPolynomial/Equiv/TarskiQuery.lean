@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Equiv.CauchyIndex
-import Azurite.AzPolynomial.Equiv.CauchyIndexBridges
-import Azurite.AzPolynomial.Equiv.Derivative
-import Azurite.AzPolynomial.Equiv.Mul
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_58
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_61
+module
+
+public import Azurite.AzPolynomial.Equiv.CauchyIndex
+public import Azurite.AzPolynomial.Equiv.CauchyIndexBridges
+public import Azurite.AzPolynomial.Equiv.Derivative
+public import Azurite.AzPolynomial.Equiv.Mul
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_58
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_61
+
+@[expose] public section
 
 /-!
 # Equivalence: AzPolynomial Tarski query ↔ BPR Tarski query

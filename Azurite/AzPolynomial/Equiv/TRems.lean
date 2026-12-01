@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.TRems
-import Azurite.AzPolynomial.Equiv.Tru
-import Azurite.AzPolynomial.Equiv.PRem
-import Azurite.AzPolynomial.Equiv.Neg
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.TRems
+module
+
+public import Azurite.AzPolynomial.TRems
+public import Azurite.AzPolynomial.Equiv.Tru
+public import Azurite.AzPolynomial.Equiv.PRem
+public import Azurite.AzPolynomial.Equiv.Neg
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.TRems
+
+@[expose] public section
 
 /-!
 # Equivalence: `AzPolynomial.tremsLeafParents` ↔ BPR's `TRems` leaf parents

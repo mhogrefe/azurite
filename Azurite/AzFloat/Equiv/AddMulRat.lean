@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.AddMulRat
-import Azurite.AzFloat.Equiv.Add
-import Azurite.AzFloat.Equiv.AddMul
-import Azurite.AzFloat.Equiv.AddSubRat
-import Azurite.AzFloat.Equiv.Conversion
-import Azurite.AzFloat.Equiv.MulRat
-import Azurite.AzFloat.Equiv.Shift
-import Azurite.AzRat.Equiv.Mul
+module
+
+public import Azurite.AzFloat.AddMulRat
+public import Azurite.AzFloat.Equiv.Add
+public import Azurite.AzFloat.Equiv.AddMul
+public import Azurite.AzFloat.Equiv.AddSubRat
+public import Azurite.AzFloat.Equiv.Conversion
+public import Azurite.AzFloat.Equiv.MulRat
+public import Azurite.AzFloat.Equiv.Shift
+public import Azurite.AzRat.Equiv.Mul
+
+@[expose] public section
 
 /-!
 # Equivalence: fused multiply-add and multiply-subtract with a rational factor

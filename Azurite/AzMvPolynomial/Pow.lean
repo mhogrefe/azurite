@@ -11,8 +11,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Exponentiation for `MonicMonomial`, `Monomial`, `AzMvPolynomial`.
   Mathlib equivalences (toMvPoly_pow etc.) live in the Equiv layer.
 -/
-import Azurite.AzMvPolynomial.Mul
-import Azurite.Algorithm.SlidingWindowPow
+module
+
+public import Azurite.AzMvPolynomial.Mul
+public import Azurite.Algorithm.SlidingWindowPow
+
+@[expose] public section
 
 namespace Azurite.MonicMonomial
 

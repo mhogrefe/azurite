@@ -12,10 +12,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.JordanCurve.Arcs
-import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.UniformSpace.Uniformizable
+module
+
+public import Azurite.Theory.JordanCurve.Arcs
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.UniformSpace.Uniformizable
+
+@[expose] public section
 
 /- Changes from jordan_pick: namespace moved under `Azurite`, minimal imports instead of
 `import Mathlib`, long lines wrapped. -/

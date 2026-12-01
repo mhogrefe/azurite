@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Compare
-import Azurite.AzPolynomial.Gcd
-import Azurite.AzPolynomial.Pow
+module
+
+public import Azurite.AzPolynomial.Compare
+public import Azurite.AzPolynomial.Gcd
+public import Azurite.AzPolynomial.Pow
+
+@[expose] public section
 
 /-!
 # Yun's square-free factorization (GCL Algorithm 8.2)

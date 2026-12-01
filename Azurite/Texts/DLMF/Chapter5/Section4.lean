@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section3
-import Mathlib.NumberTheory.Harmonic.GammaDeriv
-import Mathlib.NumberTheory.Harmonic.Bounds
-import Mathlib.Data.Nat.Factorial.DoubleFactorial
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section3
+public import Mathlib.NumberTheory.Harmonic.GammaDeriv
+public import Mathlib.NumberTheory.Harmonic.Bounds
+public import Mathlib.Data.Nat.Factorial.DoubleFactorial
+
+@[expose] public section
 
 /-!
 # DLMF §5.4: Special Values and Extrema

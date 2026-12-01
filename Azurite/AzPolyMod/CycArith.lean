@@ -26,11 +26,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   (`cycPow`, `windowPowAzNat`) uses it.  Correctness
   (`cycMul_eq`, `cycPow_eq`) is in `Azurite/AzPolyMod/Equiv/CycArith.lean`.
 -/
-import Azurite.AzPolyMod.Cyclotomic
-import Azurite.Algorithm.SlidingWindowPowAzNat
-import Azurite.Algorithm.WindowPowAzNat
-import Azurite.AzPolynomial.Equiv.Mul
-import Azurite.AzPolyMod.Equiv.Cyclotomic
+module
+
+public import Azurite.AzPolyMod.Cyclotomic
+public import Azurite.Algorithm.SlidingWindowPowAzNat
+public import Azurite.Algorithm.WindowPowAzNat
+public import Azurite.AzPolynomial.Equiv.Mul
+public import Azurite.AzPolyMod.Equiv.Cyclotomic
+
+@[expose] public section
 
 namespace Azurite
 
@@ -125,8 +129,7 @@ theorem sum_antidiagonal_symm {M : Type _} [AddCommMonoid M] (f : ℕ → ℕ �
 /-- **The symmetric square is the product** (as `AzNat` polynomials). -/
 theorem squareNat_eq_mul (P : AzPolynomial AzNat) : squareNat P = P * P := by
   rw [← toPoly_inj, toPoly_mul, squareNat, toPoly_normalize_ofFn _ (coeffSq P.coeff)]
-  apply Polynomial.ext
-  intro d
+  ext d
   rw [Polynomial.finsetSum_coeff, Polynomial.coeff_mul]
   simp only [Polynomial.coeff_C_mul_X_pow, coeff_toPoly_eq]
   rw [Finset.sum_ite_eq]

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.Div
-import Azurite.AzRat.Equiv.Mul
+module
+
+public import Azurite.AzRat.Div
+public import Azurite.AzRat.Equiv.Mul
+
+@[expose] public section
 
 /-!
 # Correctness of `AzRat` division

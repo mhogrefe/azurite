@@ -13,10 +13,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Links the computable `dot` (Array.foldl-based) to Mathlib's
   `dotProduct` (`⬝ᵥ`) from `Mathlib.Data.Matrix.Mul`.
 -/
-import Azurite.AzVector.Dot
-import Azurite.AzVector.Equiv.Algebra
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import Azurite.AzVector.Dot
+public import Azurite.AzVector.Equiv.Algebra
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.ApplyAt
+
+@[expose] public section
 
 namespace Azurite
 

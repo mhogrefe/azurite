@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section18Radial
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.Complex.RealDeriv
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section18Radial
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Complex.RealDeriv
+
+@[expose] public section
 
 /-!
 # DLMF (1.18.67): the radial reduction of the three-dimensional Schrödinger operator

@@ -23,8 +23,23 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   nothing, and both `XyzVar 1` and `XyzVar n` name variable `0` as `x`, so the
   two renderings are byte-identical.
 -/
-import Azurite.AzPolynomial.ToString
-import Azurite.AzMvPolynomial.Equiv.CompareEmbed
+module
+
+public import Azurite.AzPolynomial.ToString
+public import Azurite.AzMvPolynomial.Equiv.CompareEmbed
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+import all Init.Data.Repr
+import all Init.Data.Int.Repr
+import all Init.Data.String.Basic
+import all Init.Data.String.Defs
+import all Init.Data.String.Slice
+import all Init.Data.String.TakeDrop
+import all Init.Data.String.Pattern.Basic
+import all Init.Data.String.Pattern.String
+
+@[expose] public section
 
 namespace Azurite
 

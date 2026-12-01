@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzInt.Equiv.SweeneyHorner
+module
+
+public import Azurite.AzInt.Equiv.SweeneyHorner
+
+@[expose] public section
 
 /-!
 # The width of the truncated recurrence for Sweeney's series

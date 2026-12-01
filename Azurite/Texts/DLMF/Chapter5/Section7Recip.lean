@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section7Log
-import Mathlib.Analysis.Analytic.OfScalars
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Complex.TaylorSeries
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section7Log
+public import Mathlib.Analysis.Analytic.OfScalars
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.Complex.TaylorSeries
+
+@[expose] public section
 
 /-!
 # DLMF 5.7.1–5.7.2: the Maclaurin series of `1/Γ`

@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
-import Azurite.AzNat.Div.Schoolbook
-import Azurite.AzNat.Equiv.Basic
-import Azurite.UInt64.Equiv.MulWithCarry
-import Azurite.UInt64.Equiv.SubWithBorrow
+module
+
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Linarith
+public import Azurite.AzNat.Div.Schoolbook
+public import Azurite.AzNat.Equiv.Basic
+public import Azurite.UInt64.Equiv.MulWithCarry
+public import Azurite.UInt64.Equiv.SubWithBorrow
+
+@[expose] public section
 
 namespace Azurite.AzNat
 

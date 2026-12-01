@@ -12,9 +12,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
   Links `AzVector.cross` to Mathlib's `crossProduct` bilinear map.
 -/
-import Azurite.AzVector.Cross
-import Azurite.AzVector.Operations
-import Mathlib.LinearAlgebra.CrossProduct
+module
+
+public import Azurite.AzVector.Cross
+public import Azurite.AzVector.Operations
+public import Mathlib.LinearAlgebra.CrossProduct
+
+@[expose] public section
 
 namespace Azurite
 variable {R : Type _} [CommRing R]

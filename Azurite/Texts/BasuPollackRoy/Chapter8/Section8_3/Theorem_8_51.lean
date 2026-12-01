@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Proposition_8_48
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Corollary_8_38
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Proposition_8_46
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Proposition_8_52
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Proposition_8_48
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Corollary_8_38
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Proposition_8_46
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Proposition_8_52
+
+@[expose] public section
 
 /-!
 # BPR §8.3.4 Theorem 8.51: size of signed remainders
@@ -96,7 +100,7 @@ theorem sResV_map_of_natDegree_eq {D E : Type*} [CommRing D] [CommRing E] (f : D
         congr 1
         simp only [Fin.val_castLE, finCongr_apply, Fin.val_cast]
         congr 2
-        all_goals first | omega | (congr 1; omega)
+        first | omega | (congr 1; omega)
       · rw [ite_eq_right (show ¬ ((i : ℕ) < (Q.map f).natDegree - j) from by omega),
           ite_eq_right (show ¬ ((((finCongr hm) i : Fin _) : ℕ) < Q.natDegree - j)
             from by show ¬ ((i : ℕ) < _); omega)]
@@ -109,7 +113,7 @@ theorem sResV_map_of_natDegree_eq {D E : Type*} [CommRing D] [CommRing E] (f : D
         congr 1
         simp only [Fin.val_castLE, finCongr_apply, Fin.val_cast]
         congr 2
-        all_goals first | omega | (congr 1; omega)
+        first | omega | (congr 1; omega)
     · rw [ite_eq_right (show ¬ ((k : ℕ) + 1
             < (P.map f).natDegree + (Q.map f).natDegree - 2 * j) from by omega),
         ite_eq_right (show ¬ ((((finCongr hm) k : Fin _) : ℕ) + 1 < P.natDegree + Q.natDegree - 2 * j)

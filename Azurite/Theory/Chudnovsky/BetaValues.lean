@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Chudnovsky.GammaValues
-import Azurite.Theory.Feldman.Theorem4
-import Mathlib.NumberTheory.Niven
+module
+
+public import Azurite.Theory.Chudnovsky.GammaValues
+public import Azurite.Theory.Feldman.Theorem4
+public import Mathlib.NumberTheory.Niven
+
+@[expose] public section
 
 /-!
 # Irrational values of the Beta function
@@ -403,13 +407,13 @@ theorem gdeg_gamma_div_four {N : ℤ} (h : N % 4 ≠ 0) :
     rw [ite_eq_left h1]
     have := (gdeg_self (Real.pi : ℂ) gamma_quarter_pos.ne').rat_mul hρ
     convert this using 2
-    all_goals norm_num
+    norm_num
   · have h1 : ¬ N % 4 = 1 := by omega
     have h3 : ¬ N % 4 = 3 := by omega
     rw [ite_eq_right h1, ite_eq_right h3]
     have := (gdeg_gamma_half_pi (Real.Gamma (1 / 4))).rat_mul hρ
     convert this using 2
-    all_goals norm_num
+    norm_num
   · have h1 : ¬ N % 4 = 1 := by omega
     have h3 : N % 4 = 3 := by omega
     rw [ite_eq_right h1, ite_eq_left h3]
@@ -437,20 +441,20 @@ theorem gdeg_gamma_div_six {N : ℤ} (h : N % 6 ≠ 0) :
   · rw [ite_eq_left (by omega)]
     have := gdeg_gamma_one_sixth.rat_mul hρ
     convert this using 2
-    all_goals norm_num
+    norm_num
   · rw [ite_eq_right (by omega), ite_eq_left (by omega)]
     have := (gdeg_self varpiRho gamma_third_pos.ne').rat_mul hρ
     convert this using 2
-    all_goals norm_num
+    norm_num
   · rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
       ite_eq_right (by omega)]
     have := (gdeg_gamma_half_rho (Real.Gamma (1 / 3))).rat_mul hρ
     convert this using 2
-    all_goals norm_num
+    norm_num
   · rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left (by omega)]
     have := gdeg_gamma_two_thirds.rat_mul hρ
     convert this using 2
-    all_goals norm_num
+    norm_num
   · rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
       ite_eq_left (by omega)]
     have := gdeg_gamma_five_sixths.rat_mul hρ

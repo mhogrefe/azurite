@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzZMod.Field
-import Azurite.AzZMod.Equiv.RingEquiv
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import Azurite.AzZMod.Field
+public import Azurite.AzZMod.Equiv.RingEquiv
+public import Mathlib.Algebra.Field.ZMod
+
+@[expose] public section
 
 /-!
 ## Inversion and division agree with `ZMod`

@@ -35,8 +35,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   This doubles the reach of partial factorizations: with
   `F₁ ≈ F₂ ≈ n^(1/4)`, the combination already exceeds `√n`.
 -/
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_1_3
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_2_3
+module
+
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_1_3
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_2_3
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Gcd
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.DegFormula
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.LeafFormula
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.SignedPseudoRemainder
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.TRems
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Tru
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Truncate
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Gcd
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.DegFormula
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.LeafFormula
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.SignedPseudoRemainder
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.TRems
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Tru
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Truncate
+
+@[expose] public section
 
 namespace Azurite.BPR
 
@@ -791,7 +795,7 @@ theorem degFormula_Tru_spec
     exact ((map_degree_eq_coe_iff φ R q.natDegree).mp hdeg_R).1
   have hq_map_ne : q.map φ ≠ 0 := by
     intro h; apply hlc
-    have := congr_arg (fun p => Polynomial.coeff p q.natDegree) h
+    have := congr_arg (fun p => AddMonoidAlgebra.coeff p q.natDegree) h
     simp only [Polynomial.coeff_map, Polynomial.coeff_zero] at this
     exact this
   have hdeg_q : (q.map φ).degree = ↑q.natDegree := by

@@ -7,19 +7,23 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Random.Gen
-import Azurite.Random.Geometric
-import Azurite.Random.Nat
-import Azurite.Random.NatGen
-import Azurite.Random.Int
-import Azurite.Random.Rat
-import Azurite.Random.Pair
-import Azurite.AzPolynomial.Basic
-import Azurite.AzNat.Instances
-import Azurite.AzNat.Equiv.Basic
-import Azurite.AzInt.Instances
-import Azurite.AzInt.Equiv.Basic
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Azurite.Random.Gen
+public import Azurite.Random.Geometric
+public import Azurite.Random.Nat
+public import Azurite.Random.NatGen
+public import Azurite.Random.Int
+public import Azurite.Random.Rat
+public import Azurite.Random.Pair
+public import Azurite.AzPolynomial.Basic
+public import Azurite.AzNat.Instances
+public import Azurite.AzNat.Equiv.Basic
+public import Azurite.AzInt.Instances
+public import Azurite.AzInt.Equiv.Basic
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 namespace Azurite.Random
 

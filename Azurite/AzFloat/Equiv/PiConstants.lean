@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.PiConstants
-import Azurite.AzFloat.Equiv.Pi
+module
+
+public import Azurite.AzFloat.PiConstants
+public import Azurite.AzFloat.Equiv.Pi
+
+@[expose] public section
 
 /-!
 # Equivalence: the multiples, reciprocals and square roots of `π` are correctly rounded

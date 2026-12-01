@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.NewtonMatrix
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import Azurite.AzPolynomial.NewtonMatrix
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+@[expose] public section
 
 /-!
 # Correctness of `newtonSumsMonicIter` and `newtMatMonic`

@@ -7,23 +7,30 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Add
-import Azurite.AzNat.Basic
-import Azurite.AzNat.Compare
-import Azurite.AzNat.OfLimbs
-import Azurite.AzNat.ShiftLeft
-import Azurite.AzNat.ShiftRight
-import Azurite.AzNat.Sub
-import Azurite.UInt64.AddWithCarry
-import Azurite.UInt64.Div2By1
-import Azurite.UInt64.Div3By2
-import Azurite.UInt64.DivMod
-import Azurite.UInt64.Equiv.LeadingZeros
-import Azurite.UInt64.LeadingZeros
-import Azurite.UInt64.MulWithCarry
-import Azurite.UInt64.Reciprocal
-import Azurite.UInt64.Reciprocal3By2
-import Azurite.UInt64.SubWithBorrow
+module
+
+public import Azurite.AzNat.Add
+public import Azurite.AzNat.Basic
+public import Azurite.AzNat.Compare
+public import Azurite.AzNat.OfLimbs
+public import Azurite.AzNat.ShiftLeft
+public import Azurite.AzNat.ShiftRight
+public import Azurite.AzNat.Sub
+public import Azurite.UInt64.AddWithCarry
+public import Azurite.UInt64.Div2By1
+public import Azurite.UInt64.Div3By2
+public import Azurite.UInt64.DivMod
+public import Azurite.UInt64.Equiv.LeadingZeros
+public import Azurite.UInt64.LeadingZeros
+public import Azurite.UInt64.MulWithCarry
+public import Azurite.UInt64.Reciprocal
+public import Azurite.UInt64.Reciprocal3By2
+public import Azurite.UInt64.SubWithBorrow
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite.AzNat
 

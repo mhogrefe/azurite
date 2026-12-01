@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.Constants
-import Azurite.AzFloat.Equiv.Pow2Bracket
-import Azurite.AzFloat.GelfondSchneider
-import Azurite.AzFloat.Equiv.GelfondBracket
+module
+
+public import Azurite.AzFloat.Equiv.Constants
+public import Azurite.AzFloat.Equiv.Pow2Bracket
+public import Azurite.AzFloat.GelfondSchneider
+public import Azurite.AzFloat.Equiv.GelfondBracket
+
+@[expose] public section
 
 /-!
 # Equivalence: the Gelfond–Schneider constant

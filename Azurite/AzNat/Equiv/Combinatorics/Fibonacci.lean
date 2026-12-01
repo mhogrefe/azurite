@@ -7,12 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Combinatorics.Fibonacci
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Azurite.AzNat.Equiv.Square.Dispatch
-import Azurite.AzNat.Equiv.ShiftLeft
-import Mathlib.Data.Nat.Fib.Basic
+module
+
+public import Azurite.AzNat.Combinatorics.Fibonacci
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Azurite.AzNat.Equiv.Square.Dispatch
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Mathlib.Data.Nat.Fib.Basic
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 ## Correctness of `AzNat.fibonacci` and `AzNat.fibonacciPair`

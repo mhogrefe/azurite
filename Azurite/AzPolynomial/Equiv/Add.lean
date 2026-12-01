@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Add
-import Azurite.AzPolynomial.Monomial
-import Azurite.AzPolynomial.Equiv.Basic
-import Batteries.Data.Array.Lemmas
+module
+
+public import Azurite.AzPolynomial.Add
+public import Azurite.AzPolynomial.Monomial
+public import Azurite.AzPolynomial.Equiv.Basic
+public import Batteries.Data.Array.Lemmas
+
+@[expose] public section
 
 open Polynomial
 

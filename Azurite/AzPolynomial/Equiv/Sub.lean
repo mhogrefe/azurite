@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Sub
-import Azurite.AzPolynomial.Monomial
-import Azurite.AzPolynomial.Equiv.Add
-import Azurite.AzPolynomial.Equiv.Neg
+module
+
+public import Azurite.AzPolynomial.Sub
+public import Azurite.AzPolynomial.Monomial
+public import Azurite.AzPolynomial.Equiv.Add
+public import Azurite.AzPolynomial.Equiv.Neg
+
+@[expose] public section
 
 open Polynomial
 
@@ -22,7 +26,7 @@ variable {R : Type _} [Ring R] [DecidableEq R]
 @[simp] lemma coeff_neg' (q : AzPolynomial R) (n : ℕ) :
     coeff (-q) n = -(coeff q n) := by
   have h := toPoly_neg q
-  have hc := congrArg (fun p => Polynomial.coeff p n) h
+  have hc := congrArg (fun p => AddMonoidAlgebra.coeff p n) h
   rw [Polynomial.coeff_neg, coeff_toPoly, coeff_toPoly] at hc
   exact hc
 

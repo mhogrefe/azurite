@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.ConstPuiseux
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.CharacteristicPolynomial
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.ConstPuiseux
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.CharacteristicPolynomial
+
+@[expose] public section
 
 /-! # BPR §2.6 Lemma 2.95 — the substitution `R(P, E, x, Y) = ε^{−β} P(ε^ξ(x + Y))`
 

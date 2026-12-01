@@ -10,9 +10,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Equivalence proof: `AzMvPolynomial.pderivGeneral` commutes with `toMvPoly`.
 -/
-import Azurite.AzMvPolynomial.Derivative
-import Azurite.AzMvPolynomial.Equiv.Basic
-import Mathlib.Algebra.MvPolynomial.PDeriv
+module
+
+public import Azurite.AzMvPolynomial.Derivative
+public import Azurite.AzMvPolynomial.Equiv.Basic
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+
+@[expose] public section
 
 namespace Azurite
 

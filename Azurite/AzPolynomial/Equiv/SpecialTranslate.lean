@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.SpecialTranslate
-import Azurite.AzPolynomial.Equiv.Algebra
-import Azurite.AzPolynomial.Equiv.Monomial
-import Azurite.AzPolynomial.Equiv.Eval
-import Mathlib.RingTheory.Polynomial.ScaleRoots
+module
+
+public import Azurite.AzPolynomial.SpecialTranslate
+public import Azurite.AzPolynomial.Equiv.Algebra
+public import Azurite.AzPolynomial.Equiv.Monomial
+public import Azurite.AzPolynomial.Equiv.Eval
+public import Mathlib.RingTheory.Polynomial.ScaleRoots
+
+@[expose] public section
 
 /-! # Equivalence: AzPolynomial.specialTranslate ↔ Polynomial identities
 

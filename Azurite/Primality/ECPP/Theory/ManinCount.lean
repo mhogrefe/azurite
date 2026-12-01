@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Primality.ECPP.Theory.ManinCurve
-import Mathlib.NumberTheory.LegendreSymbol.Basic
-import Mathlib.FieldTheory.Finite.Basic
+module
+
+public import Azurite.Primality.ECPP.Theory.ManinCurve
+public import Mathlib.NumberTheory.LegendreSymbol.Basic
+public import Mathlib.FieldTheory.Finite.Basic
+
+@[expose] public section
 
 /-!
 # Manin's proof of the Hasse bound: the count of points
@@ -142,7 +146,7 @@ theorem prod_X_sub_C_eq : ∏ j : ZMod p, (X - C j) = (X ^ p - X : (ZMod p)[X]) 
       (fun j _ => X_sub_C_dvd_X_pow_sub_X j)
   have hdeg : (X ^ p - X : (ZMod p)[X]).natDegree ≤ (∏ j : ZMod p, (X - C j)).natDegree := by
     rw [natDegree_prod_of_monic _ _ fun j _ => monic_X_sub_C j,
-      FiniteField.X_pow_card_sub_X_natDegree_eq _ hp]
+      natDegree_X_pow_sub_X hp]
     simp [ZMod.card]
   exact (eq_of_monic_of_dvd_of_natDegree_le hmon hmon2 hdvd hdeg).symm
 

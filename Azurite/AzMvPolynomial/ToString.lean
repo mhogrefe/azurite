@@ -11,7 +11,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   ToString for `AzMvPolynomial` — display layer parameterized over a
   `ParsableVar F n` naming scheme.  The math core does not reference `Var`.
 -/
-import Azurite.AzMvPolynomial.Basic
+module
+
+public import Azurite.AzMvPolynomial.Basic
+
+@[expose] public section
 
 namespace Azurite
 

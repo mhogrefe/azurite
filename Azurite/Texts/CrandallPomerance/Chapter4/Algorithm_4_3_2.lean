@@ -38,13 +38,17 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   generator is a unit — and `gcdOrFactor_ne_inl_of_prime` records
   that over a prime modulus the algorithm never fails.
 -/
-import Mathlib.Algebra.Polynomial.Div
-import Mathlib.Data.ZMod.Basic
-import Mathlib.RingTheory.Ideal.Span
-import Mathlib.RingTheory.Coprime.Basic
-import Mathlib.RingTheory.Ideal.Operations
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Mathlib.Algebra.Polynomial.Div
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.RingTheory.Ideal.Span
+public import Mathlib.RingTheory.Coprime.Basic
+public import Mathlib.RingTheory.Ideal.Operations
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 namespace Azurite
 

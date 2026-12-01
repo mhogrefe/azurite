@@ -31,8 +31,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Theorem 4.4.6's composite direction: every hypothesis is either
   arithmetic or a congruence in some `ℤ[ζ_p, ζ_q]`.
 -/
-import Azurite.Texts.CrandallPomerance.Chapter4.CycPQDomain
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_4_6_CycM
+module
+
+public import Azurite.Texts.CrandallPomerance.Chapter4.CycPQDomain
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_4_6_CycM
+
+@[expose] public section
 
 namespace Azurite
 

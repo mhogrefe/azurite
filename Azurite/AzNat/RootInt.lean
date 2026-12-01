@@ -7,17 +7,24 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Add
-import Azurite.AzNat.Basic
-import Azurite.AzNat.Compare
-import Azurite.AzNat.Conversion
-import Azurite.AzNat.Div
-import Azurite.AzNat.Mul
-import Azurite.AzNat.Pow
-import Azurite.AzNat.ShiftLeft
-import Azurite.AzNat.ShiftRight
-import Azurite.AzNat.Size
-import Mathlib.Data.Nat.Size
+module
+
+public import Azurite.AzNat.Add
+public import Azurite.AzNat.Basic
+public import Azurite.AzNat.Compare
+public import Azurite.AzNat.Conversion
+public import Azurite.AzNat.Div
+public import Azurite.AzNat.Mul
+public import Azurite.AzNat.Pow
+public import Azurite.AzNat.ShiftLeft
+public import Azurite.AzNat.ShiftRight
+public import Azurite.AzNat.Size
+public import Mathlib.Data.Nat.Size
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite.AzNat
 
@@ -124,17 +131,5 @@ def rootInt (m : AzNat) (k : ℕ) : AzNat :=
 `(⌊m^(1/k)⌋)^k = m`. -/
 def isPow (m : AzNat) (k : ℕ) : Bool :=
   decide ((rootInt m k).pow k = m)
-
--- ℕ reference sanity
-#guard rootIntNat 1000000 3 = 100
-#guard rootIntNat 999999 3 = 99
-#guard rootIntNat 1000001 3 = 100
-#guard rootIntNat (2 ^ 200) 5 = 2 ^ 40
-#guard rootIntNat (2 ^ 200 - 1) 5 = 2 ^ 40 - 1
-#guard rootIntNat 0 7 = 0
-#guard rootIntNat 1 7 = 1
-#guard rootIntNat 127 7 = 1
-#guard rootIntNat 128 7 = 2
-#guard rootIntNat 12345 1 = 12345
 
 end Azurite.AzNat

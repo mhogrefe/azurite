@@ -14,14 +14,18 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `Formula (Fin k) (AzFieldAtom k D ord)`, using smart constructors
   (`azSmartAnd`) to absorb trivial atoms during construction.
 -/
-import Azurite.AzFormula.DegFormula
-import Azurite.AzFormula.ToString
-import Azurite.AzPolynomial.PRem
-import Azurite.AzPolynomial.TRems
-import Azurite.AzPolynomial.MvCoeffParse
-import Azurite.AzInt.Instances
-import Azurite.AzInt.ParsableElement
-import Azurite.AzMvPolynomial.ParsableCoeff.AzInt
+module
+
+public import Azurite.AzFormula.DegFormula
+public import Azurite.AzFormula.ToString
+public import Azurite.AzPolynomial.PRem
+public import Azurite.AzPolynomial.TRems
+public import Azurite.AzPolynomial.MvCoeffParse
+public import Azurite.AzInt.Instances
+public import Azurite.AzInt.ParsableElement
+public import Azurite.AzMvPolynomial.ParsableCoeff.AzInt
+
+@[expose] public section
 
 namespace Azurite
 

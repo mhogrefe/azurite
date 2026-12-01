@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.LogBase2
-import Azurite.AzNat.Compare
-import Azurite.AzNat.Mul
+module
+
+public import Azurite.AzRat.LogBase2
+public import Azurite.AzNat.Compare
+public import Azurite.AzNat.Mul
+
+@[expose] public section
 
 /-!
 # Fast comparison for `AzRat`

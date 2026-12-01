@@ -26,10 +26,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   inverses exist (`exists_crt_inverse`) because `M_i` is the product
   of the moduli other than `m_i`, each coprime to `m_i`.
 -/
-import Mathlib.Data.Nat.ChineseRemainder
-import Mathlib.Data.Nat.GCD.BigOperators
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+module
+
+public import Mathlib.Data.Nat.ChineseRemainder
+public import Mathlib.Data.Nat.GCD.BigOperators
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+
+@[expose] public section
 
 namespace Azurite
 

@@ -7,9 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Chudnovsky.RealStructure
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Azurite.Theory.Chudnovsky.RealStructure
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
 
 /-!
 # `℘` along a symmetry axis through the origin

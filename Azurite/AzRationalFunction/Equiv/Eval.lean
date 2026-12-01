@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRationalFunction.Eval
-import Azurite.AzRationalFunction.Equiv.Basic
-import Azurite.AzPolynomial.Equiv.Eval
-import Azurite.AzInt.Equiv.Pow
-import Azurite.AzRat.Equiv.Construct
-import Azurite.AzRat.Equiv.Conversion
-import Azurite.AzRat.Equiv.Mul
-import Azurite.AzRat.Equiv.Div
+module
+
+public import Azurite.AzRationalFunction.Eval
+public import Azurite.AzRationalFunction.Equiv.Basic
+public import Azurite.AzPolynomial.Equiv.Eval
+public import Azurite.AzInt.Equiv.Pow
+public import Azurite.AzRat.Equiv.Construct
+public import Azurite.AzRat.Equiv.Conversion
+public import Azurite.AzRat.Equiv.Mul
+public import Azurite.AzRat.Equiv.Div
+
+@[expose] public section
 
 /-!
 # Correctness of evaluation

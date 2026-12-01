@@ -7,10 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Csc
-import Azurite.AzFloat.Equiv.SinWithPeriod
-import Azurite.AzFloat.Equiv.SinRatWithPeriod
-import Azurite.AzFloat.Equiv.Sec
+module
+
+public import Azurite.AzFloat.Csc
+public import Azurite.AzFloat.Equiv.SinWithPeriod
+public import Azurite.AzFloat.Equiv.SinRatWithPeriod
+public import Azurite.AzFloat.Equiv.Sec
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Equivalence: the cosecant

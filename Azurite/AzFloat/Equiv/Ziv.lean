@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.Add
-import Azurite.AzFloat.Equiv.Compare
-import Azurite.AzFloat.Equiv.Conversion
-import Azurite.AzFloat.Equiv.Precision
-import Azurite.AzFloat.Ziv
-import Mathlib.NumberTheory.Real.Irrational
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Azurite.AzFloat.Equiv.Add
+public import Azurite.AzFloat.Equiv.Compare
+public import Azurite.AzFloat.Equiv.Conversion
+public import Azurite.AzFloat.Equiv.Precision
+public import Azurite.AzFloat.Ziv
+public import Mathlib.NumberTheory.Real.Irrational
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 /-!
 # Correctness of Ziv's loop

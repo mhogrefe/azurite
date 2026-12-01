@@ -7,9 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvPolynomial.Equiv.Compare
-import Azurite.AzMvPolynomial.OfAzPolynomial
-import Azurite.AzPolynomial.Equiv.Compare
+module
+
+public import Azurite.AzMvPolynomial.Equiv.Compare
+public import Azurite.AzMvPolynomial.OfAzPolynomial
+public import Azurite.AzPolynomial.Equiv.Compare
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Order-preservation of the univariate embedding

@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Mathlib.Analysis.Calculus.ImplicitFunction.Bivariate
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Analysis.RCLike.Basic
-import Mathlib.Topology.Algebra.Polynomial
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.Analysis.Calculus.ImplicitFunction.Bivariate
+public import Mathlib.Algebra.Polynomial.BigOperators
+public import Mathlib.Analysis.RCLike.Basic
+public import Mathlib.Topology.Algebra.Polynomial
+
+@[expose] public section
 
 /-!
 # DLMF §3.8(vi): Conditioning of zeros

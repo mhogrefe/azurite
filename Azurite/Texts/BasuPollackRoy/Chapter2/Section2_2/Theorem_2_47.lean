@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Corollary_2_49
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Lemma_2_48
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_35
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Corollary_2_49
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Lemma_2_48
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_35
+
+@[expose] public section
 
 /-!
 # BPR Theorem 2.47: virtual roots count via sign variation of `Der(P)`

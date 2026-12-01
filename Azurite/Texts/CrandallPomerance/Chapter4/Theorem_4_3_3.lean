@@ -43,13 +43,20 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   is a multiple of `F`, exponents are determined mod `F`, whence
   `p ≡ n^j (mod F)`.
 -/
-import Mathlib.Data.ZMod.Basic
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.RingTheory.Polynomial.Vieta
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Algebra.CharP.Algebra
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Data.Nat.Factorization.Basic
+module
+
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.RingTheory.Polynomial.Vieta
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Algebra.CharP.Algebra
+public import Mathlib.Algebra.Polynomial.BigOperators
+public import Mathlib.Data.Nat.Factorization.Basic
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

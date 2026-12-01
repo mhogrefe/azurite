@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Eval
-import Azurite.AzPolynomial.Equiv.Basic
-import Batteries.Data.Array.Lemmas
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Polynomial.Eval.Degree
+module
+
+public import Azurite.AzPolynomial.Eval
+public import Azurite.AzPolynomial.Equiv.Basic
+public import Batteries.Data.Array.Lemmas
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+
+@[expose] public section
 
 open Polynomial
 

@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Proposition_4_77
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Proposition_4_77
+
+@[expose] public section
 
 /-!
 # BPR Theorem 4.72: Weak Hilbert's Nullstellensatz

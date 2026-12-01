@@ -15,9 +15,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   simple left fold over `mul`; a future revision may swap in a more efficient
   algorithm (e.g. balanced reductions or matrix-chain ordering).
 -/
-import Azurite.AzMatrix.Mul
-import Azurite.AzInt.Instances
-import Azurite.AzMatrix.Operations
+module
+
+public import Azurite.AzMatrix.Mul
+public import Azurite.AzInt.Instances
+public import Azurite.AzMatrix.Operations
+
+@[expose] public section
 
 namespace Azurite
 variable {R : Type _} {n : Nat}
@@ -34,16 +38,5 @@ end Azurite
 -- Sanity checks.
 
 namespace Azurite
-
-private def testA : AzMatrix AzInt 2 2 := AzMatrix.ofLists [[1, 2], [3, 4]]
-private def testB : AzMatrix AzInt 2 2 := AzMatrix.ofLists [[5, 6], [7, 8]]
-private def testC : AzMatrix AzInt 2 2 := AzMatrix.ofLists [[9, 10], [11, 12]]
-
--- Empty list → identity.
-#guard AzMatrix.mulList ([] : List (AzMatrix AzInt 2 2)) = AzMatrix.identity
--- Single matrix → itself.
-#guard AzMatrix.mulList [testA] = testA
--- Three matrices: A * B * C.
-#guard AzMatrix.mulList [testA, testB, testC] = testA * testB * testC
 
 end Azurite

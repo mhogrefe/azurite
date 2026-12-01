@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.WeakBezout
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.Proposition_3_9
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Theorem_3_19
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.WeakBezout
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.Proposition_3_9
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Theorem_3_19
+
+@[expose] public section
 
 /-!
 # BPR §4.7, Proposition 4.106: the fiber-cardinality route
@@ -118,7 +122,7 @@ theorem IsSemialgebraicSetRP.proj {k p : ℕ}
       obtain ⟨i, hi⟩ : ∃ i : Fin (k + 1), q.rep i ≠ 0 := by
         by_contra hcon
         push Not at hcon
-        exact q.rep_nonzero (funext fun i => hcon i)
+        exact q.rep_ne_zero (funext fun i => hcon i)
       refine ⟨i, chartInv i q, ?_⟩
       rw [chartMap_chartInv i q hi]; exact hq
     · rintro ⟨i, z, hz⟩; exact ⟨chartMap i z, hz⟩

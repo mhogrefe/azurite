@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Proposition_4_76
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.CoeffTotalDegree
-import Mathlib.Algebra.MvPolynomial.Equiv
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Proposition_4_76
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.CoeffTotalDegree
+public import Mathlib.Algebra.MvPolynomial.Equiv
+
+@[expose] public section
 
 /-!
 # BPR §4.4.2: degree bound on the resultant projection
@@ -36,7 +40,7 @@ variable {n : ℕ} {K : Type*} [Field K]
 private theorem coeffTotalDegreeLE_monomial (i : ℕ) (q : MvPolynomial (Fin n) K) :
     CoeffTotalDegreeLE (Polynomial.monomial i q) q.totalDegree := by
   intro j
-  rw [Polynomial.coeff_monomial]
+  rw [Polynomial.coeff_monomial_apply]
   split
   · exact le_refl _
   · simp
@@ -378,7 +382,7 @@ theorem quant_proj_mem (d : ℕ) {P₁ : MvPolynomial (Fin (n + 1)) K}
     have hgbez := congrArg gHom hbez
     rw [map_add, map_mul, map_mul, gHom_embedX0 P₁, gHom_Rbar] at hgbez
     -- Take the `j`-th `U`-coefficient.
-    have hstar := congrArg (fun t => Polynomial.coeff t j) hgbez
+    have hstar := congrArg (fun t => AddMonoidAlgebra.coeff t j) hgbez
     rw [show Res (embedX0 P₁) (Rbar rest) = resXk P₁ rest from rfl,
       gHom_C_resXk_coeff] at hstar
     -- Simplify the RHS coefficient.

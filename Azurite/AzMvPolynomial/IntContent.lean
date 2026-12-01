@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvPolynomial.Gcd
-import Azurite.AzNat.Gcd
-import Azurite.AzInt.Conversion
-import Azurite.AzInt.Compare
-import Azurite.AzMvPolynomial.Parse
-import Azurite.AzMvPolynomial.ToString
+module
+
+public import Azurite.AzMvPolynomial.Gcd
+public import Azurite.AzNat.Gcd
+public import Azurite.AzInt.Conversion
+public import Azurite.AzInt.Compare
+public import Azurite.AzMvPolynomial.Parse
+public import Azurite.AzMvPolynomial.ToString
+
+@[expose] public section
 
 /-!
 # Integer content and primitive part of an `AzMvPolynomial` over `AzInt`

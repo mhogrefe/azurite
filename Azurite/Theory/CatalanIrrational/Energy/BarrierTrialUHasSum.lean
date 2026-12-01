@@ -14,10 +14,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Data.List.GetD
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import Azurite.Theory.CatalanIrrational.Energy.BarrierChebyshevUSeries
-import Azurite.Theory.CatalanIrrational.FirstBarrier.BarrierCaseOneDescartesX0
+module
+
+public import Mathlib.Data.List.GetD
+public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+public import Azurite.Theory.CatalanIrrational.Energy.BarrierChebyshevUSeries
+public import Azurite.Theory.CatalanIrrational.FirstBarrier.BarrierCaseOneDescartesX0
+
+@[expose] public section
 
 namespace OAI
 

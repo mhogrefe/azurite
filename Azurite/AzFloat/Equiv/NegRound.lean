@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.Rounding
-import Azurite.Rounding.Symmetric
+module
+
+public import Azurite.AzFloat.Equiv.Rounding
+public import Azurite.Rounding.Symmetric
+
+@[expose] public section
 
 /-!
 # Rounding a negated value

@@ -21,9 +21,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   * `exists_dvd_sub_zP_pow_odd`: the converse of Theorem (8.5) for prime `n`,
     from the exact identity `W·σ(u_β) = u_β^n` and Corollary (7.5).
 -/
-import Azurite.Primality.APRCL.Equiv.JacobiChain
-import Azurite.Primality.APRCL.Equiv.JacobiStage
-import Azurite.Texts.CohenLenstra.Corollary_7_5
+module
+
+public import Azurite.Primality.APRCL.Equiv.JacobiChain
+public import Azurite.Primality.APRCL.Equiv.JacobiStage
+public import Azurite.Texts.CohenLenstra.Corollary_7_5
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 
@@ -776,7 +783,8 @@ theorem jTest_isSome_of_checks (hq : q.Prime) (hp : p.Prime) (hpq : p ∣ q - 1)
     (hchk : CL.checkGenerator q g = true)
     (hidx : CL.checkIndexTable q g (CL.indexTableOf (CL.indexTableArr q g)) = true)
     (hn : n.toNat.Prime) (hqn : ¬ q ∣ n.toNat) (hpn : ¬ p ∣ n.toNat) :
-    (jTest n p (padicValNat p (q - 1)) q (CL.indexTableOf (CL.indexTableArr q g))).isSome = true := by
+    (jTest n p (multiplicity p (q - 1)) q (CL.indexTableOf
+        (CL.indexTableArr q g))).isSome = true := by
   have : Fact q.Prime := ⟨hq⟩
   have hq1 : q - 1 ≠ 0 := by have := hq.two_le; omega
   obtain ⟨gu, hgv, hg⟩ := CL.checkGenerator_spec hchk

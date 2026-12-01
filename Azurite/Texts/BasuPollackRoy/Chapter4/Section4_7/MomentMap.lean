@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.HermitianNorm
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.AffineCharts
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.HermitianNorm
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.AffineCharts
+
+@[expose] public section
 
 /-!
 # BPR §4.7, Proposition 4.106: the moment-map embedding of `ℙ_k(C)`
@@ -133,7 +137,7 @@ vector. -/
 theorem momentMap_mkLine (v : Fin (k + 1) → Ri R) (hv : v ≠ 0) :
     momentMap (mkLine v hv) = momentFn v := by
   obtain ⟨c, hc, hrep⟩ :=
-    (mkLine_eq_mkLine_iff (mkLine v hv).rep v (mkLine v hv).rep_nonzero hv).1
+    (mkLine_eq_mkLine_iff (mkLine v hv).rep v (mkLine v hv).rep_ne_zero hv).1
       (by rw [mkLine, Projectivization.mk_rep])
   rw [momentMap, hrep, momentFn_smul hc v hv]
 
@@ -254,8 +258,8 @@ theorem momentMap_injective :
   -- pass to representatives
   set v := x.rep with hvdef
   set w := y.rep with hwdef
-  have hv : v ≠ 0 := x.rep_nonzero
-  have hw : w ≠ 0 := y.rep_nonzero
+  have hv : v ≠ 0 := x.rep_ne_zero
+  have hw : w ≠ 0 := y.rep_ne_zero
   -- entrywise equalities from `momentMap x = momentMap y`
   have hre : ∀ j l, projReV v j l = projReV w j l := fun j l =>
     congrFun hxy (Sum.inl (j, l))

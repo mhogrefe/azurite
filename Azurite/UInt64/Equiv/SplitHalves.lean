@@ -7,9 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Data.Nat.Bitwise
-import Mathlib.Tactic.Ring
-import Azurite.UInt64.SplitHalves
+module
+
+public import Mathlib.Data.Nat.Bitwise
+public import Mathlib.Tactic.Ring
+public import Azurite.UInt64.SplitHalves
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace UInt64
 

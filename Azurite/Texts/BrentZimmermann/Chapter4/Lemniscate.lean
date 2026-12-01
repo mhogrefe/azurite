@@ -7,7 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BrentZimmermann.Chapter4.BrentSalamin
+module
+
+public import Azurite.Texts.BrentZimmermann.Chapter4.BrentSalamin
+public import Mathlib.Tactic.ApplyAt
+public import Mathlib.Tactic.DefEqTransformations
+
+@[expose] public section
 
 /-!
 # The lemniscate constant

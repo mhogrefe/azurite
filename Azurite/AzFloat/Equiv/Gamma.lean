@@ -7,14 +7,21 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Gamma
-import Azurite.AzFloat.Equiv.GammaBracket
-import Azurite.AzFloat.Equiv.GammaConstants
-import Azurite.AzFloat.Equiv.GammaSpecial
-import Azurite.AzFloat.Equiv.ZivSpec
-import Azurite.AzFloat.Equiv.Pow2
-import Azurite.AzFloat.Equiv.Div
-import Azurite.AzNat.Equiv.Combinatorics.Factorial
+module
+
+public import Azurite.AzFloat.Gamma
+public import Azurite.AzFloat.Equiv.GammaBracket
+public import Azurite.AzFloat.Equiv.GammaConstants
+public import Azurite.AzFloat.Equiv.GammaSpecial
+public import Azurite.AzFloat.Equiv.ZivSpec
+public import Azurite.AzFloat.Equiv.Pow2
+public import Azurite.AzFloat.Equiv.Div
+public import Azurite.AzNat.Equiv.Combinatorics.Factorial
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Equivalence: `Γ` and `1/Γ`

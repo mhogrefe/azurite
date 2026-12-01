@@ -14,9 +14,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Azurite.Theory.CatalanIrrational.Determinants.RealColumnDeterminant
+module
+
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Azurite.Theory.CatalanIrrational.Determinants.RealColumnDeterminant
+
+@[expose] public section
 
 namespace OAI
 
@@ -74,7 +78,7 @@ theorem le_two_adic_int_of_pow_dvd {z : ℤ} {u : ℕ}
   have hzabs : z.natAbs ≠ 0 := by simpa using hz
   have hdivabs : 2 ^ u ∣ z.natAbs := by
     simpa using (Int.natAbs_dvd_natAbs.mpr hdiv)
-  exact (padicValNat_dvd_iff_le hzabs).mp hdivabs
+  exact (multiplicity_dvd_iff_le hzabs).mp hdivabs
 
 theorem chebyshev_T_coeff_two_adic_le (d : ℤ) (u : ℕ)
     (hz : (Chebyshev.T ℤ d).coeff u ≠ 0) :

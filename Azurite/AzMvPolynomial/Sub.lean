@@ -10,7 +10,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Subtraction for `AzMvPolynomial` via sorted merge.
 -/
-import Azurite.AzMvPolynomial.MergeSorted
+module
+
+public import Azurite.AzMvPolynomial.MergeSorted
+
+@[expose] public section
 
 namespace Azurite
 open AzMvPolynomial
@@ -19,7 +23,7 @@ variable {R : Type _} [Ring R] [DecidableEq R]
          {n : ℕ} {ord : MonomialOrder}
 
 omit [DecidableEq R] in
-private theorem neg_preserves_ne_zero : ∀ (x : R), x ≠ 0 → -x ≠ 0 :=
+theorem neg_preserves_ne_zero : ∀ (x : R), x ≠ 0 → -x ≠ 0 :=
   fun _ h => neg_ne_zero.mpr h
 
 /-- Subtract two `AzMvPolynomial`s by merging their sorted term lists,

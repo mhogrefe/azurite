@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Proposition_4_54
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Corollary_4_45
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.Proposition_2_68
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.RiDecomp
-import Mathlib.LinearAlgebra.Vandermonde
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Proposition_4_54
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Corollary_4_45
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.Proposition_2_68
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.RiDecomp
+public import Mathlib.LinearAlgebra.Vandermonde
+
+@[expose] public section
 
 /-!
 # BPR Theorem 4.58 (Hermite)

@@ -7,15 +7,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.LogBase
-import Azurite.AzRat.Equiv.LogBase2
-import Azurite.AzRat.Equiv.Unary
-import Azurite.AzNat.Equiv.Size
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Azurite.AzNat.Equiv.Pow
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+
+public import Azurite.AzRat.LogBase
+public import Azurite.AzRat.Equiv.LogBase2
+public import Azurite.AzRat.Equiv.Unary
+public import Azurite.AzNat.Equiv.Size
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Azurite.AzNat.Equiv.Pow
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+import all Init.Data.Nat.Power2.Basic
+
+@[expose] public section
 
 /-!
 # Correctness of `AzRat.floorLogBaseAbs`

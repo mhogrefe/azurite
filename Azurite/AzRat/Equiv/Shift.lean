@@ -7,9 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.Shift
-import Azurite.AzRat.Equiv.Unary
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Azurite.AzRat.Shift
+public import Azurite.AzRat.Equiv.Unary
+public import Mathlib.Tactic.LinearCombination
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Correctness of the `AzRat` shifts
@@ -48,14 +55,14 @@ private lemma shr_cross {A B k n : ℕ} (hdvd : 2 ^ k ∣ A) (hkn : k ≤ n) :
 @[simp] theorem toRat_shiftLeft (q : AzRat) (n : ℕ) :
     toRat (q <<< n) = toRat q * 2 ^ n := by
   show toRat (AzRat.shiftLeft q n) = _
-  have hk0 : (q.den.trailingZeros).getD 0 = padicValNat 2 q.den.toNat := by
+  have hk0 : (q.den.trailingZeros).getD 0 = multiplicity 2 q.den.toNat := by
     rw [AzNat.trailingZeros_eq_padicValNat q.den q.den_nz]
     rfl
   have hdN : q.den.toNat ≠ 0 :=
     fun h => q.den_nz (AzNat.toNat_injective (h.trans AzNat.toNat_zero.symm))
   have hdvd : 2 ^ min n ((q.den.trailingZeros).getD 0) ∣ q.den.toNat := by
     rw [hk0]
-    exact dvd_trans (pow_dvd_pow 2 (min_le_right _ _)) pow_padicValNat_dvd
+    exact dvd_trans (pow_dvd_pow 2 (min_le_right _ _)) (pow_multiplicity_dvd _ _)
   have hz1 : ((q.den >>> min n ((q.den.trailingZeros).getD 0)).toNat : ℤ) ≠ 0 := by
     rw [AzNat.toNat_hShiftRight, Nat.shiftRight_eq_div_pow]
     exact Int.natCast_ne_zero.mpr (Nat.ne_of_gt (Nat.div_pos
@@ -83,7 +90,7 @@ private lemma shr_cross {A B k n : ℕ} (hdvd : 2 ^ k ∣ A) (hkn : k ≤ n) :
   show toRat (AzRat.shiftRight q n) = _
   by_cases hx : q.num = 0
   · rw [AzRat.shiftRight, dite_eq_left hx, toRat_zero, toRat_of_num_zero q hx, zero_div]
-  have hk0 : (q.num.trailingZeros).getD 0 = padicValNat 2 q.num.toNat := by
+  have hk0 : (q.num.trailingZeros).getD 0 = multiplicity 2 q.num.toNat := by
     rw [AzNat.trailingZeros_eq_padicValNat q.num hx]
     rfl
   have hnN : q.num.toNat ≠ 0 :=
@@ -92,7 +99,7 @@ private lemma shr_cross {A B k n : ℕ} (hdvd : 2 ^ k ∣ A) (hkn : k ≤ n) :
     fun h => q.den_nz (AzNat.toNat_injective (h.trans AzNat.toNat_zero.symm))
   have hdvd : 2 ^ min n ((q.num.trailingZeros).getD 0) ∣ q.num.toNat := by
     rw [hk0]
-    exact dvd_trans (pow_dvd_pow 2 (min_le_right _ _)) pow_padicValNat_dvd
+    exact dvd_trans (pow_dvd_pow 2 (min_le_right _ _)) (pow_multiplicity_dvd _ _)
   have hz1 : ((q.den <<< (n - min n ((q.num.trailingZeros).getD 0))).toNat : ℤ) ≠ 0 := by
     rw [AzNat.toNat_hShiftLeft, Nat.shiftLeft_eq]
     exact Int.natCast_ne_zero.mpr (Nat.mul_ne_zero hdN (Nat.two_pow_pos _).ne')

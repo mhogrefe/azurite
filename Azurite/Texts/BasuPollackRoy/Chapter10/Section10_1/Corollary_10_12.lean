@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Proposition_10_11
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Example_2_10
-import Mathlib.Data.Nat.Size
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter10.Section10_1.Proposition_10_11
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Example_2_10
+public import Mathlib.Data.Nat.Size
+
+@[expose] public section
 
 /-!
 # BPR Corollary 10.12: bitsize bound for the coefficients of integer factors

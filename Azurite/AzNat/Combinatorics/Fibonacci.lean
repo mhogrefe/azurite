@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Mul
-import Azurite.AzNat.Square
-import Azurite.AzNat.ShiftLeft
-import Azurite.AzNat.ToStringBase
-import Azurite.AzNat.ParseBase
+module
+
+public import Azurite.AzNat.Mul
+public import Azurite.AzNat.Square
+public import Azurite.AzNat.ShiftLeft
+public import Azurite.AzNat.ToStringBase
+public import Azurite.AzNat.ParseBase
+
+@[expose] public section
 
 /-!
 ## Fibonacci numbers

@@ -33,11 +33,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   equal classes are equal) upgrades class facts to the checker's
   syntactic checks where the composite verdicts need it.
 -/
-import Azurite.AzPolynomial.LenstraTest
-import Azurite.AzPolynomial.Equiv.IrreducibleOrFactor
-import Azurite.Texts.CrandallPomerance.Chapter4.Algorithm_4_3_4
-import Azurite.AzNat.Equiv.Prime.IsPrime
-import Azurite.AzNat.Equiv.Pow
+module
+
+public import Azurite.AzPolynomial.LenstraTest
+public import Azurite.AzPolynomial.Equiv.IrreducibleOrFactor
+public import Azurite.Texts.CrandallPomerance.Chapter4.Algorithm_4_3_4
+public import Azurite.AzNat.Equiv.Prime.IsPrime
+public import Azurite.AzNat.Equiv.Pow
+
+@[expose] public section
 
 namespace Azurite.AzPolynomial
 
@@ -171,13 +175,13 @@ section SymCoeffs
 variable {f : AzPolynomial (AzZMod m)}
 
 /-- Abstract mirror of `mulLinAux` over any commutative ring. -/
-private def mulLinAbsAux {S : Type _} [CommRing S] (a prev : S) :
+def mulLinAbsAux {S : Type _} [CommRing S] (a prev : S) :
     List S → List S
   | [] => [prev]
   | c :: cs => (prev - a * c) :: mulLinAbsAux a c cs
 
 /-- Abstract mirror of `mulLin`. -/
-private def mulLinAbs {S : Type _} [CommRing S] (a : S) :
+def mulLinAbs {S : Type _} [CommRing S] (a : S) :
     List S → List S
   | [] => []
   | c :: cs => (-(a * c)) :: mulLinAbsAux a c cs

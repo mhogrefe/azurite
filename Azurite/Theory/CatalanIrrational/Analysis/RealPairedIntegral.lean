@@ -14,13 +14,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-import Mathlib.MeasureTheory.Integral.Pi
-import Azurite.Theory.CatalanIrrational.Determinants.RealRowAmplitude
-import Azurite.Theory.CatalanIrrational.Estimates.RealEnergyDiagonal
-import Azurite.Theory.CatalanIrrational.Polynomial.MixedPolynomial
-import Azurite.Theory.CatalanIrrational.Polynomial.ZetaPolynomial
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+public import Mathlib.MeasureTheory.Integral.Pi
+public import Azurite.Theory.CatalanIrrational.Determinants.RealRowAmplitude
+public import Azurite.Theory.CatalanIrrational.Estimates.RealEnergyDiagonal
+public import Azurite.Theory.CatalanIrrational.Polynomial.MixedPolynomial
+public import Azurite.Theory.CatalanIrrational.Polynomial.ZetaPolynomial
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 namespace OAI
 

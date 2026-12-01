@@ -14,17 +14,21 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Azurite.Theory.CatalanIrrational.Energy.RealTwoSheetIntegralBound
-import Azurite.Theory.CatalanIrrational.Estimates.RealEnergyMajorantExponential
-import Azurite.Theory.CatalanIrrational.FirstBarrier.BarrierCaseOneGlobalBounds
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoGlobalBounds
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoNorm
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Azurite.Theory.CatalanIrrational.Energy.RealTwoSheetIntegralBound
+public import Azurite.Theory.CatalanIrrational.Estimates.RealEnergyMajorantExponential
+public import Azurite.Theory.CatalanIrrational.FirstBarrier.BarrierCaseOneGlobalBounds
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoGlobalBounds
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoNorm
+
+@[expose] public section
 
 namespace OAI
 

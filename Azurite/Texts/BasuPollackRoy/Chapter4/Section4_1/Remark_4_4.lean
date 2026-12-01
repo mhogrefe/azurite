@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Notation_4_1
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Proposition_4_3
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Tactic.IntervalCases
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Notation_4_1
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Proposition_4_3
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
 
 /-!
 # BPR Remark 4.4: positivity for distinct real roots

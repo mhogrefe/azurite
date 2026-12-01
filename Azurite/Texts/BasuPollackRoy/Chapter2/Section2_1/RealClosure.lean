@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.HasNoNontrivialRealAlgebraicExtension
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.RealField
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_d_a
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_8
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Cones
-import Mathlib.Order.Zorn
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.HasNoNontrivialRealAlgebraicExtension
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.RealField
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_d_a
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_8
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Cones
+public import Mathlib.Order.Zorn
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+
+@[expose] public section
 
 /-!
 # Real closure of a formally real field — existence
@@ -307,16 +311,16 @@ nontrivial compatible algebraic extension (`adjoin_compatible` +
 `maximal_no_compatible_ext`). -/
 theorem square_property (R : IntermediateField F C)
     (hmax : ∀ S : IntermediateField F C, Compatible S → R ≤ S → S = R)
-    (T : RingCone ↥R) (hTsub : (genCone R : Set ↥R) ⊆ T) {a : ↥R} (ha : a ∈ T) :
+    (T : Subsemiring ↥R) (hTp : T.IsPointed) (hTsub : genCone R ≤ T) {a : ↥R} (ha : a ∈ T) :
     IsSquare a := by
   by_contra ha_sq
   have : Fact (Irreducible (sqSubC a)) := ⟨irred_X_sq_sub_C ha_sq⟩
   have halg := adjoinRoot_isAlgebraic (R := ↥R) (monic_sq_sub_C a)
-  have hTsq : ∀ x : ↥R, x * x ∈ T.toSubsemiring :=
+  have hTsq : ∀ x : ↥R, x * x ∈ T :=
     fun x => hTsub (Subsemiring.subset_closure (Or.inr ⟨x, rfl⟩))
-  have hTneg : (-1 : ↥R) ∉ T.toSubsemiring := fun h =>
-    one_ne_zero (T.eq_zero_of_mem_of_neg_mem' T.one_mem h)
-  have hadj := adjoin_compatible T.toSubsemiring hTsq ha hTneg ha_sq
+  have hTneg : (-1 : ↥R) ∉ T := fun h =>
+    one_ne_zero (Subsemiring.isPointed_def.mp hTp T.one_mem h)
+  have hadj := adjoin_compatible T hTsq ha hTneg ha_sq
   have hcompat : (-1 : AdjoinRoot (sqSubC a)) ∉ genConeAlg (F := F) (AdjoinRoot (sqSubC a)) := by
     intro hmem
     refine hadj (Subsemiring.closure_mono ?_ hmem)
@@ -333,9 +337,9 @@ theorem square_property (R : IntermediateField F C)
   exact (FaithfulSMul.algebraMap_injective (↥R) (AdjoinRoot (sqSubC a)) hkey).symm
 
 /-- Squares lie in any total cone. -/
-private theorem sq_mem_total {A : Type*} [CommRing A] (Q : RingCone A)
-    (hQ : HasMemOrNegMem Q) (x : A) : x * x ∈ Q := by
-  rcases hQ.mem_or_neg_mem x with h | h
+private theorem sq_mem_total {A : Type*} [CommRing A] (Q : Subsemiring A)
+    (hQ : Q.IsSpanning) (x : A) : x * x ∈ Q := by
+  rcases Subsemiring.isSpanning_def.mp hQ x with h | h
   · exact mul_mem h h
   · have := mul_mem h h; simpa using this
 
@@ -369,28 +373,28 @@ theorem exists_orderCompatible_realClosure :
     ∃ R : IntermediateField F C, IsRealClosed ↥R ∧
       ∀ p : F, 0 ≤ p → IsSquare (algebraMap F ↥R p) := by
   obtain ⟨R, hcomp, hmax⟩ := exists_maximal_compatible (F := F) (C := C)
-  obtain ⟨T, hTsub, hTtotal⟩ := prop_2_8 (F := ↥R)
+  obtain ⟨T, hTsub, hTp, hTtotal⟩ := prop_2_8 (F := ↥R)
     ⟨fun x => Subsemiring.subset_closure (Or.inr ⟨x, by rw [pow_two]⟩), hcomp⟩
   have hreal : IsRealField ↥R := compatible_isRealField R hcomp
   have hnoext : HasNoNontrivialRealAlgebraicExtension ↥R := by
     refine ⟨hreal, fun F₁ _ _ halg hreal₁ => ?_⟩
     let : Algebra F F₁ := ((algebraMap (↥R) F₁).comp (algebraMap F ↥R)).toAlgebra
     have : IsScalarTower F (↥R) F₁ := IsScalarTower.of_algebraMap_eq fun _ => rfl
-    obtain ⟨Q, hQ⟩ := theorem_2_7_b_of_c (theorem_2_7_a_of_b hreal₁)
+    obtain ⟨Q, hQp, hQ⟩ := theorem_2_7_b_of_c (theorem_2_7_a_of_b hreal₁)
     have hcompatF1 : (-1 : F₁) ∉ genConeAlg (F := F) F₁ := by
       intro hmem
-      have hsub : genConeAlg (F := F) F₁ ≤ Q.toSubsemiring := by
+      have hsub : genConeAlg (F := F) F₁ ≤ Q := by
         apply Subsemiring.closure_le.2
         rintro x (⟨p, hp, rfl⟩ | ⟨y, rfl⟩)
         · have hpT := hTsub (Subsemiring.subset_closure (Or.inl ⟨p, hp, rfl⟩))
-          obtain ⟨s, hs⟩ := square_property R hmax T hTsub hpT
+          obtain ⟨s, hs⟩ := square_property R hmax T hTp hTsub hpT
           rw [IsScalarTower.algebraMap_apply F ↥R F₁, hs, map_mul]
           exact sq_mem_total Q hQ _
         · exact sq_mem_total Q hQ y
-      exact one_ne_zero (Q.eq_zero_of_mem_of_neg_mem' Q.one_mem (hsub hmem))
+      exact one_ne_zero (Subsemiring.isPointed_def.mp hQp Q.one_mem (hsub hmem))
     exact maximal_no_compatible_ext R hmax F₁ halg hcompatF1
   refine ⟨R, theorem_2_11_d_a hnoext, fun p hp => ?_⟩
-  exact square_property R hmax T hTsub
+  exact square_property R hmax T hTp hTsub
     (hTsub (Subsemiring.subset_closure (Or.inl ⟨p, (Subsemiring.mem_nonneg).2 hp, rfl⟩)))
 
 end OrderCompatible

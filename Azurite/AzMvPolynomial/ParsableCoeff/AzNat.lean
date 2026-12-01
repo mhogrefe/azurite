@@ -11,9 +11,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `ParsableCoeff AzNat` instance: routes through the limb-level
   `AzNat.toString` / `AzNat.parse` pipeline.
 -/
-import Azurite.AzMvPolynomial.ParsableCoeff
-import Azurite.AzNat.Equiv.ParseBase
-import Azurite.AzNat.Instances
+module
+
+public import Azurite.AzMvPolynomial.ParsableCoeff
+public import Azurite.AzNat.Equiv.ParseBase
+public import Azurite.AzNat.Instances
+
+@[expose] public section
 
 namespace Azurite
 
@@ -27,7 +31,7 @@ def AzNat.toChars (n : AzNat) : List Char := (AzNat.toString n).toList
 /-- `AzNat.parseChars cs := AzNat.parse (String.ofList cs)`. -/
 def AzNat.parseChars (cs : List Char) : Option AzNat := AzNat.parse (String.ofList cs)
 
-private theorem AzNat.parseChars_toChars (n : AzNat) :
+theorem AzNat.parseChars_toChars (n : AzNat) :
     AzNat.parseChars (AzNat.toChars n) = some n := by
   unfold AzNat.parseChars AzNat.toChars
   rw [show String.ofList (AzNat.toString n).toList = AzNat.toString n from by

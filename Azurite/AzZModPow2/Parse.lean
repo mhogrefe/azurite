@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzZModPow2.Basic
-import Azurite.AzNat.ParseBase
+module
+
+public import Azurite.AzZModPow2.Basic
+public import Azurite.AzNat.ParseBase
+
+@[expose] public section
 
 namespace Azurite.AzZModPow2
 

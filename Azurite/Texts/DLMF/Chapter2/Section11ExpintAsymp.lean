@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section11Expint
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section11Expint
+
+@[expose] public section
 
 /-!
 # DLMF §2.11(ii): 2.11.6 and the compound expansion 2.11.7

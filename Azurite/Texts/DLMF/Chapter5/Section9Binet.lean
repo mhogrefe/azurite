@@ -7,9 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section9
-import Azurite.Texts.DLMF.Chapter5.Section6
-import Azurite.Texts.DLMF.Chapter1.Section14Laplace
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section9
+public import Azurite.Texts.DLMF.Chapter5.Section6
+public import Azurite.Texts.DLMF.Chapter1.Section14Laplace
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+
+@[expose] public section
 
 /-!
 # DLMF §5.9(i): Binet's formula (first form)

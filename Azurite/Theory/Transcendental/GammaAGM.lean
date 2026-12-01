@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BrentZimmermann.Chapter4.EllipticIntegrals
-import Azurite.Texts.DLMF.Chapter5.Section12
+module
+
+public import Azurite.Texts.BrentZimmermann.Chapter4.EllipticIntegrals
+public import Azurite.Texts.DLMF.Chapter5.Section12
+
+@[expose] public section
 
 /-!
 # `Γ(1/4)` and `Γ(1/3)` by the arithmetic–geometric mean

@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.ExpSplit
-import Azurite.AzNat.Equiv.AtanhSplit
-import Azurite.AzNat.Equiv.ShiftLeft
-import Mathlib.Data.Nat.Factorial.BigOperators
+module
+
+public import Azurite.AzNat.ExpSplit
+public import Azurite.AzNat.Equiv.AtanhSplit
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Mathlib.Data.Nat.Factorial.BigOperators
+
+@[expose] public section
 
 /-!
 # Correctness of the binary splitting for the exponential series

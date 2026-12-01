@@ -7,22 +7,27 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Add
-import Azurite.AzNat.Sub
-import Azurite.AzNat.ShiftLeft
-import Azurite.AzNat.ShiftRight
-import Azurite.AzNat.ModPow2
-import Azurite.AzNat.Pow2
-import Azurite.AzNat.Compare
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.Sub
-import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.ModPow2
-import Azurite.AzNat.Equiv.Pow2
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzNat.Size
-import Azurite.AzNat.Equiv.Size
+module
+
+public import Azurite.AzNat.Add
+public import Azurite.AzNat.Sub
+public import Azurite.AzNat.ShiftLeft
+public import Azurite.AzNat.ShiftRight
+public import Azurite.AzNat.ModPow2
+public import Azurite.AzNat.Pow2
+public import Azurite.AzNat.Compare
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.ModPow2
+public import Azurite.AzNat.Equiv.Pow2
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzNat.Size
+public import Azurite.AzNat.Equiv.Size
+import all Init.Data.Nat.Power2.Basic
+
+@[expose] public section
 
 /-!
 # `AzFermat N` — integers modulo `2^N + 1`

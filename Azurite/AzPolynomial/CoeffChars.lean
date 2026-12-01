@@ -21,9 +21,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   part of the limb-level `AzNat` parse/print pipeline and exist purely as
   `Char`-list helpers for the polynomial layer.
 -/
-import Mathlib.Data.Rat.Defs
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.Rat.Defs
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.Ring
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

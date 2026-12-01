@@ -7,9 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Notation_2_18
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.EuclideanBall
-import Mathlib.Algebra.Polynomial.Roots
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Notation_2_18
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.EuclideanBall
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Multiset
+public import Mathlib.Tactic.CancelDenoms
+
+@[expose] public section
 
 /-!
 # BPR §10.1: norm, length, and measure of a complex polynomial

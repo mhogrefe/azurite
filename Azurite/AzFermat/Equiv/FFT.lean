@@ -7,8 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFermat.FFT
-import Azurite.AzFermat.Equiv.Basic
+module
+
+public import Azurite.AzFermat.FFT
+public import Azurite.AzFermat.Equiv.Basic
+import all Azurite.AzFermat.FFT
+
+@[expose] public section
 
 /-!
 # `AzFermat.forwardFFT` and `backwardFFT` agree with `BZ.forwardFFT` and `BZ.backwardFFT`

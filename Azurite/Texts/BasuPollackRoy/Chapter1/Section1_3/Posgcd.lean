@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.LeafFormula
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Lemma1_19
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.TRems
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.LeafFormula
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Lemma1_19
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.TRems
+
+@[expose] public section
 
 /-! # BPR Section 1.3 — Set of possible greatest common divisors `posgcd`
 

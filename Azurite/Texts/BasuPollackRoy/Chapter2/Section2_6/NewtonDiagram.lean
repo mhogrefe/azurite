@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.PuiseuxSeries
-import Mathlib.Algebra.Polynomial.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.PuiseuxSeries
+public import Mathlib.Algebra.Polynomial.Basic
+
+@[expose] public section
 
 /-! # BPR §2.6 — the Newton diagram of a polynomial over `R⟨⟨ε⟩⟩`
 
@@ -73,7 +77,7 @@ theorem newtonDiagram_eq_empty_iff {P : Polynomial (PuiseuxSeries R)} :
   obtain ⟨i, hi⟩ : ∃ i, P.coeff i ≠ 0 := by
     by_contra hc
     push Not at hc
-    exact hP (Polynomial.ext fun n => by rw [hc n, Polynomial.coeff_zero])
+    exact hP (by ext n; rw [hc n, Polynomial.coeff_zero])
   have hcoe : ((P.coeff i : PuiseuxSeries R) : HahnSeries ℚ R) ≠ 0 := by simpa using hi
   -- which in turn has some `ε`-exponent `r` with nonzero coefficient
   obtain ⟨r, hr⟩ := HahnSeries.support_nonempty_iff.mpr hcoe

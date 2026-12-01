@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.EulerGamma
-import Azurite.AzFloat.Equiv.LnSmoothWidth
-import Azurite.AzFloat.Equiv.EnclConv
-import Azurite.AzInt.Equiv.SweeneyHornerWidth
+module
+
+public import Azurite.AzFloat.Equiv.EulerGamma
+public import Azurite.AzFloat.Equiv.LnSmoothWidth
+public import Azurite.AzFloat.Equiv.EnclConv
+public import Azurite.AzInt.Equiv.SweeneyHornerWidth
+
+@[expose] public section
 
 /-!
 # The bracket of Euler's constant converges

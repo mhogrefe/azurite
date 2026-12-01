@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section9Psi
-import Azurite.Texts.DLMF.Chapter2.Section10
-import Azurite.Texts.DLMF.Chapter2.Section1Ritt
-import Azurite.Texts.DLMF.Chapter2.Section1Expansion
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section9Psi
+public import Azurite.Texts.DLMF.Chapter2.Section10
+public import Azurite.Texts.DLMF.Chapter2.Section1Ritt
+public import Azurite.Texts.DLMF.Chapter2.Section1Expansion
+
+@[expose] public section
 
 /-!
 # DLMF §5.11(i): Binet's function on the slit plane

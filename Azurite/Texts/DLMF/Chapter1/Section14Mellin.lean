@@ -8,9 +8,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14LaplaceInversion
-import Mathlib.Analysis.MellinInversion
-import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14LaplaceInversion
+public import Mathlib.Analysis.MellinInversion
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+public import Mathlib.Tactic.Replace
+
+@[expose] public section
 
 /-!
 # DLMF §1.14(iv): Mellin transform

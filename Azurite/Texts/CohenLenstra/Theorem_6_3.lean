@@ -44,11 +44,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   extends this to all divisors (the paper's Remark (6.7)), and `l(r)`
   is reduced mod `t` using `n^t ≡ 1 (mod s)`.
 -/
-import Azurite.Texts.CohenLenstra.Characters
-import Azurite.Texts.CohenLenstra.Proposition_4_1
-import Mathlib.Data.Nat.ChineseRemainder
-import Mathlib.Data.Nat.GCD.BigOperators
-import Mathlib.NumberTheory.Basic
+module
+
+public import Azurite.Texts.CohenLenstra.Characters
+public import Azurite.Texts.CohenLenstra.Proposition_4_1
+public import Mathlib.Data.Nat.ChineseRemainder
+public import Mathlib.Data.Nat.GCD.BigOperators
+public import Mathlib.NumberTheory.Basic
+
+@[expose] public section
 
 namespace Azurite
 

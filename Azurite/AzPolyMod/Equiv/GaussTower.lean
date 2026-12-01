@@ -31,8 +31,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   checker: an equality test in `GaussTowerPQ` IS a congruence in
   `ℤ[ζ_p, ζ_q]`.
 -/
-import Azurite.AzPolyMod.GaussTower
-import Azurite.Texts.CrandallPomerance.Chapter4.CycPQModN
+module
+
+public import Azurite.AzPolyMod.GaussTower
+public import Azurite.Texts.CrandallPomerance.Chapter4.CycPQModN
+
+@[expose] public section
 
 namespace Azurite
 
@@ -68,7 +72,7 @@ noncomputable def adjoinRootCongrHom (e : R ≃+* S) {f : Polynomial R}
   rw [adjoinRootCongrHom]
   exact AdjoinRoot.lift_of _
 
-private theorem map_symm_eq (e : R ≃+* S) {f : Polynomial R}
+theorem map_symm_eq (e : R ≃+* S) {f : Polynomial R}
     {g : Polynomial S} (h : f.map (e : R →+* S) = g) :
     g.map (e.symm : S →+* R) = f := by
   rw [← h, Polynomial.map_map]
@@ -112,8 +116,7 @@ theorem toPoly_cyclotomicPrime {R : Type _} [CommRing R] [DecidableEq R]
     [Nontrivial R] {k : ℕ} [Fact k.Prime] :
     AzPolynomial.toPoly (cyclotomicPrime R k) = cyclotomic k R := by
   rw [cyclotomic_prime R k]
-  apply Polynomial.ext
-  intro i
+  ext i
   rw [coeff_toPoly_eq, Polynomial.finsetSum_coeff]
   simp only [Polynomial.coeff_X_pow, AzPolynomial.coeff, cyclotomicPrime,
     Array.getElem?_replicate]

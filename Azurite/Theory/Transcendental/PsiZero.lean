@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section3
-import Azurite.Texts.DLMF.Chapter5.Section4Zeros
-import Azurite.Texts.DLMF.Chapter5.Section6
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section3
+public import Azurite.Texts.DLMF.Chapter5.Section4Zeros
+public import Azurite.Texts.DLMF.Chapter5.Section6
+
+@[expose] public section
 
 /-!
 # The zeros of `ψ` on the real line: enclosures from a residual

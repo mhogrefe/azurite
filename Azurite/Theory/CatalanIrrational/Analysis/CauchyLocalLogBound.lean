@@ -14,10 +14,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Azurite.Theory.CatalanIrrational.Analysis.CauchyLogJump
-import Azurite.Theory.CatalanIrrational.Estimates.CauchyKernel
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Azurite.Theory.CatalanIrrational.Analysis.CauchyLogJump
+public import Azurite.Theory.CatalanIrrational.Estimates.CauchyKernel
+
+@[expose] public section
 
 namespace OAI
 

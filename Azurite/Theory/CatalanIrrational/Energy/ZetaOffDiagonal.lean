@@ -14,9 +14,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.Ring
-import Azurite.Theory.CatalanIrrational.Analysis.ZetaIntegral
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.Ring
+public import Azurite.Theory.CatalanIrrational.Analysis.ZetaIntegral
+
+@[expose] public section
 
 namespace OAI
 

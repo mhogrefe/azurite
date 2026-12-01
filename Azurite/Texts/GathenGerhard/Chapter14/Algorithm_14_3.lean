@@ -50,12 +50,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   iteration count at `max(m₁/2, m₂) ≤ (deg f)/2`, where `m₁ ≥ m₂` are the
   two largest factor degrees.
 -/
-import Azurite.Texts.GathenGerhard.Chapter14.DistinctDegree
-import Azurite.AzPolynomial.DistinctDegreeFactorization
-import Azurite.AzPolyMod.Equiv.AdjoinRoot
-import Azurite.AzPolynomial.Equiv.Gcd
-import Azurite.AzZMod.Fintype
-import Mathlib.Algebra.Ring.GeomSum
+module
+
+public import Azurite.Texts.GathenGerhard.Chapter14.DistinctDegree
+public import Azurite.AzPolynomial.DistinctDegreeFactorization
+public import Azurite.AzPolyMod.Equiv.AdjoinRoot
+public import Azurite.AzPolynomial.Equiv.Gcd
+public import Azurite.AzZMod.Fintype
+public import Mathlib.Algebra.Ring.GeomSum
+
+@[expose] public section
 
 namespace Azurite
 

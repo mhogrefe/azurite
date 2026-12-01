@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section10
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section10
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+
+@[expose] public section
 
 /-!
 # DLMF §2.10(i): Euler–Maclaurin with an infinite tail, and the remainder bound

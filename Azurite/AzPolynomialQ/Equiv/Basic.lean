@@ -7,17 +7,25 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Data.Int.GCD
-import Mathlib.Data.Nat.GCD.Basic
-import Mathlib.Data.Rat.Defs
-import Azurite.AzPolynomialQ.Basic
-import Azurite.AzPolynomial.Basic
-import Azurite.AzPolynomial.Equiv.Basic
-import Azurite.AzRat.Instances
-import Azurite.AzRat.Equiv.Basic
-import Azurite.AzRat.Equiv.Construct
-import Azurite.AzRat.ToString
-import Azurite.AzInt.Equiv.Basic
+module
+
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Data.Nat.GCD.Basic
+public import Mathlib.Data.Rat.Defs
+public import Azurite.AzPolynomialQ.Basic
+public import Azurite.AzPolynomial.Basic
+public import Azurite.AzPolynomial.Equiv.Basic
+public import Azurite.AzRat.Instances
+public import Azurite.AzRat.Equiv.Basic
+public import Azurite.AzRat.Equiv.Construct
+public import Azurite.AzRat.ToString
+public import Azurite.AzInt.Equiv.Basic
+public import Mathlib.Tactic.WLOG
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # AzPolynomialQ ↔ AzPolynomial ℚ Conversions
@@ -46,7 +54,7 @@ open _root_.Azurite.AzPolynomial
 /-! ## LCM helpers -/
 
 /-- LCM of a list of naturals, using `foldr` with identity element 1. -/
-private def listLcm' (l : List ℕ) : ℕ := l.foldr Nat.lcm 1
+def listLcm' (l : List ℕ) : ℕ := l.foldr Nat.lcm 1
 
 /-- Every element of `l` divides `listLcm' l`. -/
 private lemma listLcm'_dvd_mem : ∀ (l : List ℕ) (n : ℕ), n ∈ l → n ∣ listLcm' l
@@ -58,7 +66,7 @@ private lemma listLcm'_dvd_mem : ∀ (l : List ℕ) (n : ℕ), n ∈ l → n ∣
     | inr h => exact dvd_trans (listLcm'_dvd_mem as n h) (Nat.dvd_lcm_right a _)
 
 /-- LCM of the denominators of a list of rationals is positive. -/
-private lemma listLcm'_denList_pos : ∀ l : List ℚ, 0 < listLcm' (l.map (·.den))
+lemma listLcm'_denList_pos : ∀ l : List ℚ, 0 < listLcm' (l.map (·.den))
   | [] => by simp [listLcm']
   | a :: as => by
     simp only [listLcm', List.map_cons, List.foldr_cons]
@@ -70,7 +78,7 @@ private lemma listLcm'_denList_pos : ∀ l : List ℚ, 0 < listLcm' (l.map (·.d
 /-! ## scaleRat helper -/
 
 /-- Scale a rational `q` by `d` to obtain an integer `q.num * (d / q.den)`. -/
-private def scaleRat (q : ℚ) (d : ℕ) : ℤ := q.num * (d / q.den : ℕ)
+def scaleRat (q : ℚ) (d : ℕ) : ℤ := q.num * (d / q.den : ℕ)
 
 /-- `scaleRat q d / d = q` when `q.den ∣ d` and `d > 0`. -/
 private lemma scaleRat_div (q : ℚ) (d : ℕ) (hd : q.den ∣ d) (hd_pos : 0 < d) :
@@ -326,13 +334,13 @@ private lemma AzRat.toRat_num_eq (r : AzRat) : (AzRat.toRat r).num = r.numInt.to
 private lemma AzRat.toRat_den_eq (r : AzRat) : (AzRat.toRat r).den = r.den.toNat := rfl
 
 /-- `AzRat` analogue of `scaleRat`: scale `r` by `d` to an integer, computably. -/
-private def scaleRatAz (r : AzRat) (d : ℕ) : ℤ := r.numInt.toInt * (d / r.den.toNat : ℕ)
+def scaleRatAz (r : AzRat) (d : ℕ) : ℤ := r.numInt.toInt * (d / r.den.toNat : ℕ)
 
 private lemma scaleRatAz_eq (r : AzRat) (d : ℕ) : scaleRatAz r d = scaleRat (AzRat.toRat r) d := by
   rw [scaleRatAz, scaleRat, AzRat.toRat_num_eq, AzRat.toRat_den_eq]
 
 /-- `AzPolynomial AzRat → AzPolynomial ℚ` via `toRat` (noncomputable; proof-only). -/
-private noncomputable def mapToRat (q : AzPolynomial AzRat) : AzPolynomial ℚ :=
+noncomputable def mapToRat (q : AzPolynomial AzRat) : AzPolynomial ℚ :=
   AzPolynomial.mapZeroInjective AzRat.toRat
     (fun r => ⟨fun h => AzRat.toRat_injective (by rw [h, AzRat.toRat_zero]),
                fun h => by rw [h, AzRat.toRat_zero]⟩) q
@@ -381,7 +389,7 @@ private lemma toRat_coeff_toAzRatPolynomial (p : AzPolynomialQ) (i : ℕ) :
     ring
 
 /-- Positivity of the `AzRat`-denominator lcm. -/
-private lemma listLcm'_denListAz_pos (q : AzPolynomial AzRat) :
+lemma listLcm'_denListAz_pos (q : AzPolynomial AzRat) :
     0 < listLcm' (q.coeffs.toList.map (fun r => r.den.toNat)) := by
   induction q.coeffs.toList with
   | nil => simp [listLcm']

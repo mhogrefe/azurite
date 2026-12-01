@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.ConstructibleQF
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Exercise1_2
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Formula
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.FieldFormula
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Realization
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.RealizationInvariance
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Theorem1_22
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.ConstructibleQF
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Exercise1_2
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Formula
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.FieldFormula
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Realization
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.RealizationInvariance
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.Theorem1_22
+
+@[expose] public section
 
 /-! # BPR Section 1.4 — Theorem 1.23: Quantifier Elimination over ACF
 
@@ -344,7 +348,7 @@ theorem qfDNFAux_realization {σ : Type*} [DecidableEq σ]
         Bool.false_eq_true, ite_true, ite_false, Set.mem_ofPred_eq, Set.mem_compl_iff,
         List.mem_singleton, List.not_mem_nil, IsEmpty.forall_iff, forall_eq,
         implies_true, and_true, true_and]
-      try tauto
+      first | done | tauto
   | not Φ ih =>
     have hQF' : Φ.IsQuantifierFree := hQF
     simp only [qfDNFAux, Formula.realization]

@@ -7,9 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Basic
-import Azurite.AzInt.Equiv.Basic
-import Mathlib.Data.EReal.Operations
+module
+
+public import Azurite.AzFloat.Basic
+public import Azurite.AzInt.Equiv.Basic
+public import Mathlib.Data.EReal.Operations
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-!
 # The value model of `AzFloat`

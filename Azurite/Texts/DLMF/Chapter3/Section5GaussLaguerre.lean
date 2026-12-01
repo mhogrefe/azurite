@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section5GaussJacobi
-import Mathlib.Algebra.Group.ForwardDiff
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section5GaussJacobi
+public import Mathlib.Algebra.Group.ForwardDiff
+
+@[expose] public section
 
 /-!
 # DLMF §3.5(v): the Gauss–Laguerre formula

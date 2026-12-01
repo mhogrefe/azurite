@@ -7,8 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Chudnovsky.EtaG2
-import Azurite.Theory.Chudnovsky.Values
+module
+
+public import Azurite.Theory.Chudnovsky.EtaG2
+public import Azurite.Theory.Chudnovsky.Values
+public import Mathlib.Tactic.ApplyAt
+public import Mathlib.Tactic.CancelDenoms
+
+@[expose] public section
 
 /-!
 # Complex multiplication: the lattices `ℤ[i]` and `ℤ[ρ]`

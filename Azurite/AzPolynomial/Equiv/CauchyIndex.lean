@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Equiv.CauchyIndexBridges
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_58
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_61
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.FiberFormula
+module
+
+public import Azurite.AzPolynomial.Equiv.CauchyIndexBridges
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_58
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_61
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.FiberFormula
+
+@[expose] public section
 
 /-!
 # Equivalence: AzPolynomial Cauchy index ↔ BPR Cauchy index

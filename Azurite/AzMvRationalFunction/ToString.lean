@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvRationalFunction.Basic
-import Azurite.AzMvPolynomial.ToString
-import Azurite.AzMvPolynomial.SMul
+module
+
+public import Azurite.AzMvRationalFunction.Basic
+public import Azurite.AzMvPolynomial.ToString
+public import Azurite.AzMvPolynomial.SMul
+
+@[expose] public section
 
 /-!
 # Printing an `AzMvRationalFunction`

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.SMul
-import Azurite.AzPolynomial.Equiv.Add
-import Batteries.Data.Array.Lemmas
+module
+
+public import Azurite.AzPolynomial.SMul
+public import Azurite.AzPolynomial.Equiv.Add
+public import Batteries.Data.Array.Lemmas
+
+@[expose] public section
 
 open Polynomial
 
@@ -30,7 +34,7 @@ lemma List.getCoeff_map_smul (r : S) (l : List R) (n : ℕ) :
 
 @[simp] lemma toPoly_smul (r : S) (p : AzPolynomial R) : AzPolynomial.toPoly (r • p) = r • AzPolynomial.toPoly p := by
   ext n
-  rw [Polynomial.coeff_smul]
+  rw [AddMonoidAlgebra.coeff_smul_apply]
   rw [coeff_toPoly p]
   have h_smul : r • p = normalize ((p.coeffs.map (r • ·))) := rfl
   have ht : AzPolynomial.toPoly (r • p) = (p.coeffs.map (r • ·)).toList.toPoly := by
@@ -47,7 +51,7 @@ lemma List.getCoeff_map_smul (r : S) (l : List R) (n : ℕ) :
   coeff (r • p) n = r • coeff p n := by
   have h := toPoly_smul r p
   have hc : (AzPolynomial.toPoly (r • p)).coeff n = (r • AzPolynomial.toPoly p).coeff n := by rw [h]
-  rw [Polynomial.coeff_smul, coeff_toPoly p] at hc
+  rw [AddMonoidAlgebra.coeff_smul_apply, coeff_toPoly p] at hc
   rw [← hc]
   exact (coeff_toPoly (r • p) n).symm
 

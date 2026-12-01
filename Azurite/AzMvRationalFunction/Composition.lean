@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvRationalFunction.Instances
+module
+
+public import Azurite.AzMvRationalFunction.Instances
+
+@[expose] public section
 
 /-!
 # Composition of multivariate rational functions

@@ -7,16 +7,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.QuoRem
-import Azurite.AzPolynomial.Equiv.Basic
-import Azurite.AzPolynomial.Equiv.Add
-import Azurite.AzPolynomial.Equiv.Sub
-import Azurite.AzPolynomial.Equiv.Mul
-import Azurite.AzPolynomial.Equiv.Monomial
-import Azurite.AzPolynomial.Equiv.SMul
-import Mathlib.Algebra.Polynomial.Div
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.RingTheory.EuclideanDomain
+module
+
+public import Azurite.AzPolynomial.QuoRem
+public import Azurite.AzPolynomial.Equiv.Basic
+public import Azurite.AzPolynomial.Equiv.Add
+public import Azurite.AzPolynomial.Equiv.Sub
+public import Azurite.AzPolynomial.Equiv.Mul
+public import Azurite.AzPolynomial.Equiv.Monomial
+public import Azurite.AzPolynomial.Equiv.SMul
+public import Mathlib.Algebra.Polynomial.Div
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.RingTheory.EuclideanDomain
+
+@[expose] public section
 
 /-!
 # Equivalence of `AzPolynomial.quoRem` with Mathlib's Euclidean Division
@@ -104,10 +108,10 @@ theorem toPoly_quoRem_eq (P Q : AzPolynomial K) :
 private theorem coeff_monomial_mul' (Q : AzPolynomial K) (d : ℕ) (c : K) (k : ℕ) :
     coeff ((monomial d c) * Q) (d + k) = c * Q.coeff k := by
   have h := toPoly_mul (monomial d c) Q
-  have hc := congrArg (fun p => Polynomial.coeff p (d + k)) h
+  have hc := congrArg (fun p => AddMonoidAlgebra.coeff p (d + k)) h
   rw [coeff_toPoly_eq] at hc
   rw [hc, toPoly_monomial, Polynomial.coeff_mul]
-  simp_rw [Polynomial.coeff_monomial]
+  simp_rw [Polynomial.coeff_monomial_apply]
   have hmem : (d, k) ∈ Finset.antidiagonal (d + k) := by simp [Finset.mem_antidiagonal]
   rw [← Finset.add_sum_erase _ _ hmem]
   simp only [ite_true]
@@ -126,10 +130,10 @@ private theorem coeff_monomial_mul_eq_zero (Q : AzPolynomial K) (d : ℕ) (c : K
     (hk : k > d + (Q.coeffs.size - 1)) :
     coeff ((monomial d c) * Q) k = 0 := by
   have h := toPoly_mul (monomial d c) Q
-  have hc := congrArg (fun p => Polynomial.coeff p k) h
+  have hc := congrArg (fun p => AddMonoidAlgebra.coeff p k) h
   rw [coeff_toPoly_eq] at hc
   rw [hc, toPoly_monomial, Polynomial.coeff_mul]
-  simp_rw [Polynomial.coeff_monomial]
+  simp_rw [Polynomial.coeff_monomial_apply]
   apply Finset.sum_eq_zero
   intro ⟨a, b⟩ hab
   simp only [Finset.mem_antidiagonal] at hab

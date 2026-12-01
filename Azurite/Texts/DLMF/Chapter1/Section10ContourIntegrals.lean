@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.Complex.LocallyUniformLimit
+module
+
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.Complex.Liouville
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+
+@[expose] public section
 
 /-!
 # DLMF §1.10(viii): Functions Defined by Contour Integrals
@@ -300,8 +304,9 @@ theorem dlmf_1_10_viii_Mtest {f : ℂ → ℝ → ℂ} {S : Set ℂ} {a : ℝ} {
       by_cases ht : t ∈ T
       · refine tendsto_const_nhds.congr' ?_
         filter_upwards [hexh t ht] with c hc
-        rw [Set.indicator_of_notMem fun h => h.2 ⟨hTa ht, hc⟩]
-      · exact tendsto_const_nhds.congr fun c => (Set.indicator_of_notMem (fun h => ht h.1) _).symm
+        rw [Set.indicator_of_notMem fun h : t ∈ T \ Icc a c => h.2 ⟨hTa ht, hc⟩]
+      · exact tendsto_const_nhds.congr fun c =>
+          (Set.indicator_of_notMem (fun h : t ∈ T \ Icc a c => ht h.1) _).symm
   rw [IntegralConvergesUniformlyOn, Metric.tendstoUniformlyOn_iff]
   intro ε hε
   filter_upwards [hl, htail.eventually (gt_mem_nhds hε)] with c hc hcε z hz

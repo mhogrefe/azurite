@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section9Boyd
-import Azurite.Texts.DLMF.Chapter2.Section5Residues
-import Azurite.Texts.DLMF.Chapter2.Section5LaplaceShift
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section9Boyd
+public import Azurite.Texts.DLMF.Chapter2.Section5Residues
+public import Azurite.Texts.DLMF.Chapter2.Section5LaplaceShift
+
+@[expose] public section
 
 /-!
 # A Cauchy formula for the right half-plane

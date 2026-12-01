@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzZModPow2.Instances
-import Azurite.AzNat.Parity
-import Mathlib.Data.Nat.Log
+module
+
+public import Azurite.AzZModPow2.Instances
+public import Azurite.AzNat.Parity
+public import Mathlib.Data.Nat.Log
+
+@[expose] public section
 
 /-!
 ## Modular inverse of an odd residue in `ℤ / 2^k`

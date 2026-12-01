@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.RingTheory.Idempotents
+module
+
+public import Mathlib.RingTheory.Idempotents
+
+@[expose] public section
 
 /-!
 # BPR §4.5: the idempotent associated to `x` and its corner ring

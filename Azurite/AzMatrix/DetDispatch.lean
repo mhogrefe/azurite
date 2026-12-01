@@ -24,12 +24,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `AzMatrix.det_eq_Matrix_det : M.det = Matrix.det M.toFn`, which is the
   uniform spec regardless of which algorithm runs underneath.
 -/
-import Azurite.AzMatrix.Det
-import Azurite.AzMatrix.BareissDet
-import Azurite.AzMatrix.Equiv.Det
-import Azurite.AzMatrix.Equiv.BareissDet
-import Azurite.AzRat.Instances
-import Azurite.AzRat.ParsableElement
+module
+
+public import Azurite.AzMatrix.Det
+public import Azurite.AzMatrix.BareissDet
+public import Azurite.AzMatrix.Equiv.Det
+public import Azurite.AzMatrix.Equiv.BareissDet
+public import Azurite.AzRat.Instances
+public import Azurite.AzRat.ParsableElement
+
+@[expose] public section
 
 namespace Azurite
 

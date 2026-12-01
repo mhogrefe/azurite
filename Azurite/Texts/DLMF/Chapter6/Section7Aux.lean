@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter6.Section7Sine
+module
+
+public import Azurite.Texts.DLMF.Chapter6.Section7Sine
+
+@[expose] public section
 
 /-!
 # DLMF §6.7(iii): integral representations, auxiliary functions
@@ -383,7 +387,8 @@ theorem dlmf_6_7_12_cut {x : ℝ} (hx : x < 0) :
   · have hR : Tendsto (fun z => cexp (-I * z) * H z) (𝓝[{z | 0 < z.im}] (x : ℂ))
         (𝓝 (cexp (-I * x) * H x)) :=
       (((by fun_prop : Continuous fun z : ℂ => cexp (-I * z)).tendsto _).mono_left
-        nhdsWithin_le_nhds).mul ((hHc.mono fun z (hz : 0 < z.im) => hz.le).tendsto)
+        nhdsWithin_le_nhds).mul
+        ((hHc.mono fun z (hz : z ∈ {z : ℂ | 0 < z.im}) => show 0 ≤ z.im from hz.le).tendsto)
     refine hR.congr' ?_
     filter_upwards [self_mem_nhdsWithin] with z (hz : 0 < z.im)
     exact ((auxG_add_I_mul_auxF (mem_slitPlane_iff.mpr (Or.inr hz.ne'))).1).symm

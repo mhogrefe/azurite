@@ -8,12 +8,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14StieltjesAbel
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14StieltjesAbel
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+
+@[expose] public section
 
 /-!
 # DLMF §1.14(vi): Stieltjes Transform
@@ -238,7 +242,7 @@ theorem dlmf_1_14_vi_uniform {f : ℝ → ℝ} (hf : ∀ R, IntegrableOn f (Icc 
         _ = (‖s₀‖ + 1) / c := by field_simp
     have p2 : ∫ t in R..R', ‖(s - s₀) / (s + t) ^ 2‖ ≤ A := by
       have hcont : ContinuousOn (fun t : ℝ => ‖(s - s₀) / (s + t) ^ 2‖) (Icc R R') :=
-        (ContinuousOn.div continuousOn_const (by fun_prop) fun t ht =>
+        (ContinuousOn.div continuousOn_const (by fun_prop) fun t (ht : t ∈ Icc R R') =>
           pow_ne_zero _ (add_ofReal_ne_zero (hKs hs) (hR.trans ht.1))).norm
       calc ∫ t in R..R', ‖(s - s₀) / (s + t) ^ 2‖ ≤ ∫ t in R..R', A * (1 / (1 + t) ^ 2) := by
             refine intervalIntegral.integral_mono_on hRR' (hcont.intervalIntegrable_of_Icc hRR')

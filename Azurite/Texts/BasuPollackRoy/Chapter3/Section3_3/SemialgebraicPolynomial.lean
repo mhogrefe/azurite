@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Proposition_3_4
-import Mathlib.Algebra.Polynomial.Derivative
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Proposition_3_4
+public import Mathlib.Algebra.Polynomial.Derivative
+
+@[expose] public section
 
 /-! # BPR §3.3 — polynomials with semialgebraic continuous coefficients
 

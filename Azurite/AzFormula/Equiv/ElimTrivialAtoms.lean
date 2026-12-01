@@ -10,8 +10,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Proof that `elimTrivialAtoms` preserves the az-realization.
 -/
-import Azurite.AzFormula.Equiv.DegFormula
-import Azurite.AzFormula.Equiv.FreeVars
+module
+
+public import Azurite.AzFormula.Equiv.DegFormula
+public import Azurite.AzFormula.Equiv.FreeVars
+
+@[expose] public section
 
 namespace Azurite
 
@@ -211,7 +215,7 @@ private theorem azRealization_azSimplifyNot [FaithfulSMul D C]
   simp only [azSimplifyNot]
   split
   · simp only [azRealization_not, compl_compl]
-  all_goals (
+  (
     split
     next h =>
       rw [azRealization_azFalseFormula, isAzTrue_azRealization (C := C) _ h, Set.compl_univ]

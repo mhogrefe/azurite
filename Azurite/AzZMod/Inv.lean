@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzZMod.Conversion
-import Azurite.AzInt.ExtendedGcd
+module
+
+public import Azurite.AzZMod.Conversion
+public import Azurite.AzInt.ExtendedGcd
+
+@[expose] public section
 
 /-!
 ## Modular inverse of a unit in `ℤ / m`

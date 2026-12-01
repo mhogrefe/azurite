@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.AsinhRat
+module
+
+public import Azurite.AzFloat.AsinhRat
+
+@[expose] public section
 
 /-!
 ## The inverse hyperbolic cosecant of a rational

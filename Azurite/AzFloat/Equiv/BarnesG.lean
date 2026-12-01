@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.BarnesG
-import Azurite.AzFloat.Equiv.BarnesGWidth
-import Azurite.AzFloat.Equiv.Beta
+module
+
+public import Azurite.AzFloat.BarnesG
+public import Azurite.AzFloat.Equiv.BarnesGWidth
+public import Azurite.AzFloat.Equiv.Beta
+
+@[expose] public section
 
 /-!
 # Equivalence: the Barnes `G`-function

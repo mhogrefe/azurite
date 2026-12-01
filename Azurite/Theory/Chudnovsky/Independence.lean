@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Chudnovsky.Start
-import Mathlib.Analysis.Complex.OpenMapping
+module
+
+public import Azurite.Theory.Chudnovsky.Start
+public import Mathlib.Analysis.Complex.OpenMapping
+
+@[expose] public section
 
 /-!
 # `z`, `℘(z)`, `ζ(z)` are algebraically independent functions

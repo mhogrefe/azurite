@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Cbrt
-import Azurite.AzFloat.Conversion
-import Azurite.AzFloat.Rsqrt
-import Azurite.AzFloat.Shift
-import Azurite.AzFloat.Sqrt
-import Azurite.AzFloat.Ziv
+module
+
+public import Azurite.AzFloat.Cbrt
+public import Azurite.AzFloat.Conversion
+public import Azurite.AzFloat.Rsqrt
+public import Azurite.AzFloat.Shift
+public import Azurite.AzFloat.Sqrt
+public import Azurite.AzFloat.Ziv
+
+@[expose] public section
 
 /-!
 # Mathematical constants

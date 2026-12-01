@@ -7,9 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Rounding.Symmetric
-import Mathlib.Algebra.Order.Floor.Defs
-import Mathlib.Algebra.Order.Floor.Ring
+module
+
+public import Azurite.Rounding.Symmetric
+public import Mathlib.Algebra.Order.Floor.Defs
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Tactic.ApplyAt
+public import Mathlib.Tactic.Have
+public import Mathlib.Tactic.Set
+
+@[expose] public section
 
 /-!
 # `RoundingTarget` instance for the integers
@@ -105,7 +112,7 @@ private lemma toInt_roundFloor (x : ℝ) : toInt (roundFloor intSet x) = ⌊x⌋
 private lemma toInt_roundCeiling (x : ℝ) : toInt (roundCeiling intSet x) = ⌈x⌉ :=
   toInt_eq_of_val (val_roundCeiling_intSet x).symm
 
-private lemma intSet_neg_mem {s : EReal} (h : s ∈ intSet) : -s ∈ intSet := by
+lemma intSet_neg_mem {s : EReal} (h : s ∈ intSet) : -s ∈ intSet := by
   obtain ⟨z, hz⟩ := h
   exact ⟨-z, by rw [Int.cast_neg, EReal.coe_neg, hz]⟩
 

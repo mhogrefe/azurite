@@ -21,8 +21,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   No `NeZero` hypothesis: at `m.toNat = 0` the type is empty and the count
   is `0`, consistently.
 -/
-import Azurite.AzZMod.Basic
-import Mathlib.Data.Fintype.Card
+module
+
+public import Azurite.AzZMod.Basic
+public import Mathlib.Data.Fintype.Card
+
+@[expose] public section
 
 namespace Azurite
 

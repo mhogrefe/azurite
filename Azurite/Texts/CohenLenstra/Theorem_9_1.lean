@@ -37,8 +37,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   with the algorithm.  The remark that for (9.5) the only admissible
   ideal is `nℤ[ζ₄]` awaits (10.5).
 -/
-import Azurite.Texts.CohenLenstra.Equation_8_2
-import Azurite.Texts.CohenLenstra.Theorem_7_8
+module
+
+public import Azurite.Texts.CohenLenstra.Equation_8_2
+public import Azurite.Texts.CohenLenstra.Theorem_7_8
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Cos
-import Azurite.AzFloat.Float64
-import Azurite.AzFloat.Sqrt
+module
+
+public import Azurite.AzFloat.Cos
+public import Azurite.AzFloat.Float64
+public import Azurite.AzFloat.Sqrt
+
+@[expose] public section
 
 /-!
 ## The bracket of the Dottie number

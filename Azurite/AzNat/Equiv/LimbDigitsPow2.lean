@@ -7,12 +7,23 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.LimbDigitsPow2
-import Azurite.AzNat.Equiv.Basic
-import Azurite.AzNat.Equiv.GetBits
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.UInt64.Equiv.Digits
-import Mathlib.Data.Nat.Digits.Lemmas
+module
+
+public import Azurite.AzNat.LimbDigitsPow2
+public import Azurite.AzNat.Equiv.Basic
+public import Azurite.AzNat.Equiv.GetBits
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.UInt64.Equiv.Digits
+public import Mathlib.Data.Nat.Digits.Lemmas
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring.Common
+public import Mathlib.Tactic.Set
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite.AzNat
 
@@ -79,7 +90,7 @@ to width `perLimb = 64 / k`) represents the limb's value in base
 `2^k`, and each digit is `< 2^k`. -/
 
 /-- Helper expanding the conditional padding to a single `++ replicate` form. -/
-private def paddedDigitsPow2 (k : Nat) (l : UInt64) : Array UInt64 :=
+def paddedDigitsPow2 (k : Nat) (l : UInt64) : Array UInt64 :=
   let d := UInt64.digitsPow2 k l
   if d.size < 64 / k then d ++ Array.replicate (64 / k - d.size) (0 : UInt64)
   else d

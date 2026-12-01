@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_87
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Exercise_2_11
-import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Algebra.AlgebraicCard
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_87
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Exercise_2_11
+public import Mathlib.Analysis.Real.Cardinality
+public import Mathlib.Algebra.AlgebraicCard
+
+@[expose] public section
 
 /-! # BPR remark following Proposition 2.87 — non-uniqueness of the extension, concretely
 

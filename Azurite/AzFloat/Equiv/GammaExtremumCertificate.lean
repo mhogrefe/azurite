@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.GammaExtremumBracket
-import Azurite.AzFloat.Equiv.PsiZero
+module
+
+public import Azurite.AzFloat.GammaExtremumBracket
+public import Azurite.AzFloat.Equiv.PsiZero
+
+@[expose] public section
 
 /-!
 # The certificate of the tight enclosures of the zeros of `ψ`

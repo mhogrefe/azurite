@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_4.BoundedSet
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Proposition_3_16
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Proposition_3_1
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_89
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_4.BoundedSet
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Proposition_3_16
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Proposition_3_1
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_89
+
+@[expose] public section
 
 /-! # BPR §3.4 — Lemma 3.21: `lim_ε` commutes with a continuous semialgebraic function
 

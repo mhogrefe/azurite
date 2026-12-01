@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Lemma_2_60
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.FiberFormula
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Lemma_2_60
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.FiberFormula
+
+@[expose] public section
 
 /-!
 # BPR Lemma 4.35: the Cauchy index recursion

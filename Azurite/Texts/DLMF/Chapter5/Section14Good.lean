@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section14Selberg
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section14Selberg
+
+@[expose] public section
 
 /-!
 # Good's identity (Dyson's constant-term identity) as a torus integral
@@ -27,7 +31,8 @@ open Finset MeasureTheory Filter Topology
 namespace Azurite.DLMF
 
 /-- The box `[−π, π]ⁿ`. -/
-def torusBox (n : ℕ) : Set (Fin n → ℝ) := Set.Icc (fun _ => -Real.pi) (fun _ => Real.pi)
+noncomputable def torusBox (n : ℕ) : Set (Fin n → ℝ) :=
+  Set.Icc (fun _ => -Real.pi) (fun _ => Real.pi)
 
 /-- `∏_{j ≠ i} (1 − e^{i(θᵢ−θⱼ)})`. -/
 noncomputable def goodQ {n : ℕ} (θ : Fin n → ℝ) (i : Fin n) : ℂ :=

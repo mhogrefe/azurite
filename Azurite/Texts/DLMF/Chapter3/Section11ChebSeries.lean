@@ -7,10 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section11Chebyshev
-import Azurite.Texts.DLMF.Chapter3.Section11Minimax
-import Mathlib.Analysis.Calculus.ContDiff.Polynomial
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section11Chebyshev
+public import Azurite.Texts.DLMF.Chapter3.Section11Minimax
+public import Mathlib.Analysis.Calculus.ContDiff.Polynomial
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+
+@[expose] public section
 
 /-!
 # DLMF §3.11(ii): Chebyshev-series expansions

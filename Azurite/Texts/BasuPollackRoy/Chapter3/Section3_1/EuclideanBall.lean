@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.SemialgebraicSets
-import Mathlib.FieldTheory.IsRealClosed.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.SemialgebraicSets
+public import Mathlib.FieldTheory.IsRealClosed.Basic
+
+@[expose] public section
 
 /-! # BPR §3.1 — Euclidean norm, balls and spheres over a real closed field
 

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Square
-import Azurite.AzNat.Equiv.Square.ToomCook4
-import Azurite.AzNat.Equiv.Mul.SchonhageStrassen
+module
+
+public import Azurite.AzNat.Square
+public import Azurite.AzNat.Equiv.Square.ToomCook4
+public import Azurite.AzNat.Equiv.Mul.SchonhageStrassen
+
+@[expose] public section
 
 /-! # Correctness of the squaring dispatcher -/
 

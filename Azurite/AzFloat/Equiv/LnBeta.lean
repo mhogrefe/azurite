@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.LnBeta
-import Azurite.AzFloat.Equiv.Beta
-import Azurite.AzFloat.Equiv.LnGamma
-import Azurite.AzFloat.Equiv.Ln
-import Azurite.AzFloat.Equiv.NegRound
+module
+
+public import Azurite.AzFloat.LnBeta
+public import Azurite.AzFloat.Equiv.Beta
+public import Azurite.AzFloat.Equiv.LnGamma
+public import Azurite.AzFloat.Equiv.Ln
+public import Azurite.AzFloat.Equiv.NegRound
+
+@[expose] public section
 
 /-!
 # Equivalence: `ln B(a, b)`, and `ln |B(a, b)|` with the sign of `B(a, b)`

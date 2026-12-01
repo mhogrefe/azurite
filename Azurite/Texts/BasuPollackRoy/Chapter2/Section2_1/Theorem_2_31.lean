@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.HasNoNontrivialRealAlgebraicExtension
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.RealField
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_d_a
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.Order.Zorn
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.HasNoNontrivialRealAlgebraicExtension
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.RealField
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_d_a
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.Order.Zorn
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+
+@[expose] public section
 
 /-!
 # BPR Theorem 2.31: Algebraically closed fields contain real closed subfields

@@ -23,11 +23,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
     and `rank M = start + rank D`. When `D` is identically zero (no
     pivot found by `findFirstNonzero`), `rank M = start = gaussRank M`.
 -/
-import Azurite.AzMatrix.GaussRank
-import Azurite.AzMatrix.Equiv.Det
-import Azurite.AzMatrix.Equiv.RowEchelon
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import Azurite.AzMatrix.GaussRank
+public import Azurite.AzMatrix.Equiv.Det
+public import Azurite.AzMatrix.Equiv.RowEchelon
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

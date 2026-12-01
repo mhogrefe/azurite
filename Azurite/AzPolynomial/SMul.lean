@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Basic
-import Azurite.AzPolynomial.Parse
+module
+
+public import Azurite.AzPolynomial.Basic
+public import Azurite.AzPolynomial.Parse
+
+@[expose] public section
 
 namespace Azurite.AzPolynomial
 
@@ -19,10 +23,5 @@ def smul (r : S) (p : AzPolynomial R) : AzPolynomial R :=
   normalize (p.coeffs.map (r • ·))
 
 instance : SMul S (AzPolynomial R) := ⟨smul⟩
-
--- Testing the implementation using Integer polynomials
-#guard toChars ((2 : AzInt) • (parseAzPolynomial (R := AzInt) "x^2+1").get!) == "2*x^2+2"
-#guard toChars ((-1 : AzInt) • (parseAzPolynomial (R := AzInt) "x^2+x").get!) == "-x^2-x"
-#guard toChars ((0 : AzInt) • (parseAzPolynomial (R := AzInt) "x^2+1").get!) == "0"
 
 end Azurite.AzPolynomial

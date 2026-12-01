@@ -7,15 +7,22 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Prime.Primality
-import Azurite.AzNat.Equiv.Basic
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzNat.Equiv.Conversion
-import Azurite.AzNat.Equiv.Parity
-import Azurite.AzNat.Equiv.SqrtRem
-import Azurite.AzNat.Equiv.Div.DivMod
-import Mathlib.Data.Nat.Prime.Basic
+module
+
+public import Azurite.AzNat.Prime.Primality
+public import Azurite.AzNat.Equiv.Basic
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzNat.Equiv.Conversion
+public import Azurite.AzNat.Equiv.Parity
+public import Azurite.AzNat.Equiv.SqrtRem
+public import Azurite.AzNat.Equiv.Div.DivMod
+public import Mathlib.Data.Nat.Prime.Basic
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Correctness of the naive primality test

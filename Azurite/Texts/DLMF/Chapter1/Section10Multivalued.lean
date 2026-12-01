@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section10Residue
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section10Residue
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Analysis.Real.Cardinality
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+
+@[expose] public section
 
 /-!
 # DLMF §1.10(vi): Multivalued Functions
@@ -168,7 +172,7 @@ theorem dlmf_1_10_vi_sqrt_upper :
 /-! ### Branch points -/
 
 /-- A cut neighbourhood: the disk `|z − a| < r` with the ray `{a + t e^{iφ} : t ≥ 0}` removed. -/
-def cutNbhd (a : ℂ) (r φ : ℝ) : Set ℂ :=
+noncomputable def cutNbhd (a : ℂ) (r φ : ℝ) : Set ℂ :=
   ball a r \ {z | ∃ t : ℝ, 0 ≤ t ∧ z = a + t * exp (φ * I)}
 
 /-- `a` is a branch point of `F`: `F` has a branch in a cut neighbourhood of `a`, but in no

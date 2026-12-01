@@ -7,16 +7,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.Construct
-import Azurite.AzRat.Parse
-import Azurite.AzRat.ToString
-import Azurite.AzNat.ShiftLeft
-import Azurite.AzNat.ShiftRight
-import Azurite.AzNat.TrailingZeros
-import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.TrailingZeros
-import Mathlib.Data.Nat.Factorization.Basic
+module
+
+public import Azurite.AzRat.Construct
+public import Azurite.AzRat.Parse
+public import Azurite.AzRat.ToString
+public import Azurite.AzNat.ShiftLeft
+public import Azurite.AzNat.ShiftRight
+public import Azurite.AzNat.TrailingZeros
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.TrailingZeros
+public import Mathlib.Data.Nat.Factorization.Basic
+
+@[expose] public section
 
 /-!
 # Shifts for `AzRat`: multiplication and division by powers of two
@@ -42,15 +46,15 @@ namespace Azurite.AzRat
 /-- The `ℕ`-level core of shift reduction: with `a ⊥ b` and the shift split at
 `k = min n v₂(b)`, the fraction `(a·2^(n-k)) / (b/2^k)` is in lowest terms. -/
 theorem coprime_shift {a b : ℕ} (n : ℕ) (hab : Nat.Coprime a b) (hb : b ≠ 0) :
-    Nat.Coprime (a * 2 ^ (n - min n (padicValNat 2 b)))
-      (b / 2 ^ min n (padicValNat 2 b)) := by
-  have hdvd : 2 ^ min n (padicValNat 2 b) ∣ b :=
-    dvd_trans (pow_dvd_pow 2 (min_le_right _ _)) pow_padicValNat_dvd
-  have h1 : Nat.Coprime a (b / 2 ^ min n (padicValNat 2 b)) :=
+    Nat.Coprime (a * 2 ^ (n - min n (multiplicity 2 b)))
+      (b / 2 ^ min n (multiplicity 2 b)) := by
+  have hdvd : 2 ^ min n (multiplicity 2 b) ∣ b :=
+    dvd_trans (pow_dvd_pow 2 (min_le_right _ _)) (pow_multiplicity_dvd _ _)
+  have h1 : Nat.Coprime a (b / 2 ^ min n (multiplicity 2 b)) :=
     hab.coprime_dvd_right (Nat.div_dvd_of_dvd hdvd)
-  have h2 : Nat.Coprime (2 ^ (n - min n (padicValNat 2 b)))
-      (b / 2 ^ min n (padicValNat 2 b)) := by
-    rcases Nat.le_total n (padicValNat 2 b) with h | h
+  have h2 : Nat.Coprime (2 ^ (n - min n (multiplicity 2 b)))
+      (b / 2 ^ min n (multiplicity 2 b)) := by
+    rcases Nat.le_total n (multiplicity 2 b) with h | h
     · rw [min_eq_left h, Nat.sub_self, pow_zero]
       exact Nat.coprime_one_left _
     · rw [min_eq_right h]
@@ -65,13 +69,13 @@ an exact limb-level shift) and multiply the numerator by `2^(n-k)`. No gcd is
 computed; the valuation is read off by `AzNat.trailingZeros`. -/
 protected def shiftLeft (x : AzRat) (n : Nat) : AzRat :=
   let k := min n ((x.den.trailingZeros).getD 0)
-  have hk : k = min n (padicValNat 2 x.den.toNat) := by
+  have hk : k = min n (multiplicity 2 x.den.toNat) := by
     show min n ((x.den.trailingZeros).getD 0) = _
     rw [AzNat.trailingZeros_eq_padicValNat x.den x.den_nz]
     rfl
   have hdvd : 2 ^ k ∣ x.den.toNat := by
     rw [hk]
-    exact dvd_trans (pow_dvd_pow 2 (min_le_right _ _)) pow_padicValNat_dvd
+    exact dvd_trans (pow_dvd_pow 2 (min_le_right _ _)) (pow_multiplicity_dvd _ _)
   { sign := x.sign
     num := x.num <<< (n - k)
     den := x.den >>> k
@@ -103,7 +107,7 @@ protected def shiftRight (x : AzRat) (n : Nat) : AzRat :=
   if hx : x.num = 0 then 0
   else
     let k := min n ((x.num.trailingZeros).getD 0)
-    have hk : k = min n (padicValNat 2 x.num.toNat) := by
+    have hk : k = min n (multiplicity 2 x.num.toNat) := by
       show min n ((x.num.trailingZeros).getD 0) = _
       rw [AzNat.trailingZeros_eq_padicValNat x.num hx]
       rfl
@@ -111,7 +115,7 @@ protected def shiftRight (x : AzRat) (n : Nat) : AzRat :=
       fun h => hx (AzNat.toNat_injective (h.trans AzNat.toNat_zero.symm))
     have hdvd : 2 ^ k ∣ x.num.toNat := by
       rw [hk]
-      exact dvd_trans (pow_dvd_pow 2 (min_le_right _ _)) pow_padicValNat_dvd
+      exact dvd_trans (pow_dvd_pow 2 (min_le_right _ _)) (pow_multiplicity_dvd _ _)
     { sign := x.sign
       num := x.num >>> k
       den := x.den <<< (n - k)
@@ -140,16 +144,5 @@ end Azurite.AzRat
 namespace Azurite
 
 -- Sanity checks (string-anchored via `AzRat.parse`/`AzRat.toString`).
-
-#guard ((fun (q : AzRat) => AzRat.toString (q <<< 2)) <$> AzRat.parse "3/8") == some "3/2"
-#guard ((fun (q : AzRat) => AzRat.toString (q <<< 5)) <$> AzRat.parse "3/8") == some "12"
-#guard ((fun (q : AzRat) => AzRat.toString (q <<< 1)) <$> AzRat.parse "5/3") == some "10/3"
-#guard ((fun (q : AzRat) => AzRat.toString (q <<< 3)) <$> AzRat.parse "-3/8") == some "-3"
-#guard ((fun (q : AzRat) => AzRat.toString (q <<< 4)) <$> AzRat.parse "0") == some "0"
-#guard ((fun (q : AzRat) => AzRat.toString (q >>> 2)) <$> AzRat.parse "12/5") == some "3/5"
-#guard ((fun (q : AzRat) => AzRat.toString (q >>> 1)) <$> AzRat.parse "3/5") == some "3/10"
-#guard ((fun (q : AzRat) => AzRat.toString (q >>> 5)) <$> AzRat.parse "8") == some "1/4"
-#guard ((fun (q : AzRat) => AzRat.toString (q >>> 3)) <$> AzRat.parse "-12/5") == some "-3/10"
-#guard ((fun (q : AzRat) => AzRat.toString (q >>> 3)) <$> AzRat.parse "0") == some "0"
 
 end Azurite

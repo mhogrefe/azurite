@@ -7,10 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Literals
-import Azurite.AzFloat.Equiv.Conversion
-import Azurite.AzFloat.Equiv.Rounding
-import Azurite.AzRat.Equiv.FromSci
+module
+
+public import Azurite.AzFloat.Literals
+public import Azurite.AzFloat.Equiv.Conversion
+public import Azurite.AzFloat.Equiv.Rounding
+public import Azurite.AzRat.Equiv.FromSci
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Values of literals

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_2.Proposition_8_14
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.SignedSubresultant
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_2.Proposition_8_14
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.SignedSubresultant
+
+@[expose] public section
 
 /-!
 # BPR §8.3.4 Proposition 8.49: degree of signed subresultants

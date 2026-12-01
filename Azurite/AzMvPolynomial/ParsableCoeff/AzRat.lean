@@ -13,9 +13,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `"-1/3"`), so `AzRat` works as a coefficient type for `AzPolynomial` /
   `AzMvPolynomial` string conversion.
 -/
-import Azurite.AzMvPolynomial.ParsableCoeff.AzInt
-import Azurite.AzRat.Equiv.Parse
-import Azurite.AzRat.Instances
+module
+
+public import Azurite.AzMvPolynomial.ParsableCoeff.AzInt
+public import Azurite.AzRat.Equiv.Parse
+public import Azurite.AzRat.Instances
+
+@[expose] public section
 
 namespace Azurite
 

@@ -7,15 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvRationalFunction.Arithmetic
-import Azurite.AzMvRationalFunction.Equiv.Basic
-import Azurite.AzMvRationalFunction.Equiv.Parse
-import Azurite.AzMvPolynomial.Equiv.GcdCofactor
-import Azurite.AzMvPolynomial.Equiv.IntContentMul
-import Azurite.AzMvPolynomial.Equiv.ContentDescent
-import Azurite.AzRat.Equiv.Unary
-import Azurite.AzRat.Equiv.Mul
-import Azurite.AzRat.Equiv.Pow
+module
+
+public import Azurite.AzMvRationalFunction.Arithmetic
+public import Azurite.AzMvRationalFunction.Equiv.Basic
+public import Azurite.AzMvRationalFunction.Equiv.Parse
+public import Azurite.AzMvPolynomial.Equiv.GcdCofactor
+public import Azurite.AzMvPolynomial.Equiv.IntContentMul
+public import Azurite.AzMvPolynomial.Equiv.ContentDescent
+public import Azurite.AzRat.Equiv.Unary
+public import Azurite.AzRat.Equiv.Mul
+public import Azurite.AzRat.Equiv.Pow
+
+@[expose] public section
 
 /-!
 # Correctness of the `AzMvRationalFunction` arithmetic
@@ -828,7 +832,7 @@ variable {n : ℕ} {ord : MonomialOrder}
 theorem intContent_pow {P : AzMvPolynomial n AzInt ord} (m : ℕ) :
     intContent (P ^ m) = intContent P ^ m := by
   induction m with
-  | zero => rw [pow_zero, pow_zero]; rfl
+  | zero => rw [pow_zero, pow_zero]; exact AzMvRationalFunction.one_intContent
   | succ k ih => rw [pow_succ, pow_succ, intContent_mul, ih]
 
 /-- `leadingCoeff` of a power is the power of the `leadingCoeff`. -/

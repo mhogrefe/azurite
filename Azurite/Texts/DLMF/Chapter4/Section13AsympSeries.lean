@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section13Asymp
-import Azurite.Texts.DLMF.Chapter4.Section13Lagrange
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section13Asymp
+public import Azurite.Texts.DLMF.Chapter4.Section13Lagrange
+
+@[expose] public section
 
 /-!
 # DLMF §4.13: the asymptotic expansions 4.13.10–4.13.11

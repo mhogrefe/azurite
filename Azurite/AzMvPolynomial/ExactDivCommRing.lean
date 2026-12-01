@@ -21,12 +21,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `q` does not divide `p`, the function returns an unspecified value
   (a "garbage" default).
 -/
-import Azurite.AzMvPolynomial.Add
-import Azurite.AzMvPolynomial.Sub
-import Azurite.AzMvPolynomial.Mul
-import Azurite.AzMvPolynomial.CompareEmbed
-import Azurite.AzMvPolynomial.ExactDiv
-import Azurite.Algorithm.ExactDiv
+module
+
+public import Azurite.AzMvPolynomial.Add
+public import Azurite.AzMvPolynomial.Sub
+public import Azurite.AzMvPolynomial.Mul
+public import Azurite.AzMvPolynomial.CompareEmbed
+public import Azurite.AzMvPolynomial.ExactDiv
+public import Azurite.Algorithm.ExactDiv
+
+@[expose] public section
 
 namespace Azurite
 

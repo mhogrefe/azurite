@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.RingTheory.Localization.Basic
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Mathlib.RingTheory.Localization.Basic
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-!
 # BPR §4.5: the ring of fractions `S⁻¹A`

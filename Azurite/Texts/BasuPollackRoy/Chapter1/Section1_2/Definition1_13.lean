@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Gcd
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Gcd
+
+@[expose] public section
 
 /-!
 # Definition 1.13: Greatest common divisor of a finite family

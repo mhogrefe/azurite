@@ -7,11 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_27
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_32
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_34
-import Mathlib.Basic.Sign.Basic
-import Mathlib.Data.List.TakeWhile
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_27
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_32
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_34
+public import Mathlib.Basic.Sign.Basic
+public import Mathlib.Data.List.TakeWhile
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # BPR Notation 4.31: generalized permanences minus variations `PmV`

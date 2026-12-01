@@ -7,12 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section9
-import Azurite.Texts.DLMF.Chapter1.Section14TableCos
-import Azurite.Texts.DLMF.Chapter1.Section14TableMellinLog
-import Azurite.Texts.DLMF.Chapter1.Section14HilbertDense
-import Mathlib.Analysis.MellinInversion
-import Mathlib.NumberTheory.LSeries.RiemannZeta
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section9
+public import Azurite.Texts.DLMF.Chapter1.Section14TableCos
+public import Azurite.Texts.DLMF.Chapter1.Section14TableMellinLog
+public import Azurite.Texts.DLMF.Chapter1.Section14HilbertDense
+public import Mathlib.Analysis.MellinInversion
+public import Mathlib.NumberTheory.LSeries.RiemannZeta
+public import Mathlib.Analysis.PSeriesComplex
+
+@[expose] public section
 
 /-!
 # DLMF §5.9(i): equation 5.9.11

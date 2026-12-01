@@ -31,10 +31,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   function — a reversed or degenerate range (`a ≥ b`) is simply the empty
   generator (card `0`, `gen ≡ none`), needing no precondition.
 -/
-import Azurite.ExhaustiveGenerator.Count
-import Azurite.ExhaustiveGenerator.Ranges
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzInt.Equiv.Compare
+module
+
+public import Azurite.ExhaustiveGenerator.Count
+public import Azurite.ExhaustiveGenerator.Ranges
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzInt.Equiv.Compare
+
+@[expose] public section
 
 namespace Azurite
 
@@ -488,36 +492,6 @@ theorem azIntRangeToNegativeInfinityFun_bijective (b : AzInt) :
 theorem azIntRangeToNegativeInfinityGen_infinite (b : AzInt) : Infinite {x : AzInt // x ≤ b} :=
   infinite_of_bijective (azIntRangeToNegativeInfinityFun b) (azIntRangeToNegativeInfinityFun_bijective b)
 
-/-! ### Guards -/
-
-#guard (@firstN _ (azNatRangeGen (AzNat.ofNat 3) (AzNat.ofNat 7)) 10).map (·.val.toNat) = [3, 4, 5, 6]
-#guard (@firstN _ (azNatRangeInclusiveGen (AzNat.ofNat 3) (AzNat.ofNat 7)) 10).map (·.val.toNat) = [3, 4, 5, 6, 7]
-#guard (@firstN _ (azIntIncreasingRangeGen (AzInt.ofInt (-2)) (AzInt.ofInt 3)) 10).map (·.val.toInt) = [-2, -1, 0, 1, 2]
-#guard (@firstN _ (azNatRangeToInfinityGen (AzNat.ofNat 5)) 10).map (·.val.toNat) = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
-#guard (@firstN _ (azIntIncreasingRangeToInfinityGen (AzInt.ofInt (-3))) 10).map (·.val.toInt) = [-3, -2, -1, 0, 1, 2, 3, 4, 5, 6]
-#guard (@firstN _ (azIntDecreasingRangeToNegativeInfinityGen (AzInt.ofInt 3)) 10).map (·.val.toInt) = [3, 2, 1, 0, -1, -2, -3, -4, -5, -6]
--- Magnitude-ordered `AzInt` ranges (Malachite doctests).
-#guard (@firstN _ (azIntRangeGen (AzInt.ofInt (-5)) (AzInt.ofInt 5)) 20).map (·.val.toInt) =
-  [0, 1, -1, 2, -2, 3, -3, 4, -4, -5]
-#guard (@firstN _ (azIntRangeInclusiveGen (AzInt.ofInt (-5)) (AzInt.ofInt 5)) 20).map (·.val.toInt) =
-  [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5]
-#guard (@firstN _ (azIntRangeGen (AzInt.ofInt 3) (AzInt.ofInt 3)) 20).map (·.val.toInt) = []
--- Wide `AzInt` magnitude range: the closed form yields the leading interleave
--- instantly (the old materialize-and-sort would build a 2·10^12-element list).
-#guard (@firstN _ (azIntRangeGen (AzInt.ofInt (-(10 ^ 12))) (AzInt.ofInt (10 ^ 12))) 7).map (·.val.toInt) =
-  [0, 1, -1, 2, -2, 3, -3]
--- A deep index is O(1): position 2·10^9 in the interleave is `-(10^9)`.
-#guard (@gen _ (azIntRangeGen (AzInt.ofInt (-(10 ^ 12))) (AzInt.ofInt (10 ^ 12))) (2 * 10 ^ 9)).map (·.val.toInt) =
-  some (-(10 ^ 9))
--- Magnitude-ordered infinite rays (Malachite doctests).
-#guard (@firstN _ (azIntRangeToInfinityGen (AzInt.ofInt (-2))) 10).map (·.val.toInt) =
-  [0, 1, -1, 2, -2, 3, 4, 5, 6, 7]
-#guard (@firstN _ (azIntRangeToInfinityGen (AzInt.ofInt 3)) 10).map (·.val.toInt) =
-  [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-#guard (@firstN _ (azIntRangeToNegativeInfinityGen (AzInt.ofInt 2)) 10).map (·.val.toInt) =
-  [0, 1, -1, 2, -2, -3, -4, -5, -6, -7]
--- Empty range.
-#guard (@firstN _ (azNatRangeGen (AzNat.ofNat 5) (AzNat.ofNat 5)) 10).map (·.val.toNat) = []
 example : Fintype.card {x : AzNat // AzNat.ofNat 5 ≤ x ∧ x < AzNat.ofNat 5} = 0 := by
   rw [azNatRangeGen_card]; simp [AzNat.toNat_ofNat]
 

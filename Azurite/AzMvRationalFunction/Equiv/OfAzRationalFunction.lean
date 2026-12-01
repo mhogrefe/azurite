@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvRationalFunction.OfAzRationalFunction
-import Azurite.AzMvRationalFunction.Equiv.Basic
-import Azurite.AzRationalFunction.Equiv.Basic
-import Mathlib.FieldTheory.RatFunc.Basic
-import Mathlib.RingTheory.Localization.FractionRing
+module
+
+public import Azurite.AzMvRationalFunction.OfAzRationalFunction
+public import Azurite.AzMvRationalFunction.Equiv.Basic
+public import Azurite.AzRationalFunction.Equiv.Basic
+public import Mathlib.FieldTheory.RatFunc.Basic
+public import Mathlib.RingTheory.Localization.FractionRing
+
+@[expose] public section
 
 /-!
 # Correctness of `AzRationalFunction.toAzMvRationalFunction`

@@ -10,8 +10,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   ToString instances for AzFieldAtom and Formula.
 -/
-import Azurite.AzFormula.Basic
-import Azurite.AzMvPolynomial.ToString
+module
+
+public import Azurite.AzFormula.Basic
+public import Azurite.AzMvPolynomial.ToString
+
+@[expose] public section
 
 namespace Azurite
 

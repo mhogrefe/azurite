@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section13OmegaAux
-import Azurite.Texts.DLMF.Chapter4.Section13Real
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section13OmegaAux
+public import Azurite.Texts.DLMF.Chapter4.Section13Real
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+
+@[expose] public section
 
 /-!
 # DLMF §4.13: the Wright `ω`-function

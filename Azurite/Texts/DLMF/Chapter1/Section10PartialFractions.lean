@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section10Laurent
-import Azurite.Texts.DLMF.Chapter1.Section10Products
-import Mathlib.Analysis.Calculus.LogDeriv
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section10Laurent
+public import Azurite.Texts.DLMF.Chapter1.Section10Products
+public import Mathlib.Analysis.Calculus.LogDeriv
+
+@[expose] public section
 
 /-!
 # DLMF §1.10(x): Infinite Partial Fractions
@@ -205,7 +209,7 @@ theorem dlmf_1_10_25 {a zs : ℕ → ℂ} (hinj : ∀ m ≥ 1, ∀ n ≥ 1, m �
       isOpen_ne)
     have hzU : z ∈ U := ⟨hzR, Set.mem_iInter₂.mpr fun n _ => hz (n + 1) (by omega)⟩
     have hd : DifferentiableOn ℂ (fun w => ∑ n ∈ Fs, mlTerm a zs (n + 1) w + G w) U :=
-      (DifferentiableOn.fun_sum fun n hn w hw =>
+      (DifferentiableOn.fun_sum fun n hn w (hw : w ∈ U) =>
         (hterm _ w (Set.mem_iInter₂.mp hw.2 n hn)).differentiableWithinAt).add
         (hG.mono Set.inter_subset_left)
     exact (hd.analyticAt (hUo.mem_nhds hzU)).congr

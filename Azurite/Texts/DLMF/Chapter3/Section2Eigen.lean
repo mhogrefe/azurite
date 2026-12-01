@@ -8,10 +8,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter3.Section2Cond
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section2Cond
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
+
+@[expose] public section
 
 /-!
 # DLMF §3.2(iv)–(v): eigenvalues, eigenvectors, and their condition

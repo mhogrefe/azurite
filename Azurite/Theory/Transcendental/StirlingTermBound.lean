@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Transcendental.LogGammaStirling
-import Mathlib.NumberTheory.ZetaValues
+module
+
+public import Azurite.Theory.Transcendental.LogGammaStirling
+public import Mathlib.NumberTheory.ZetaValues
+
+@[expose] public section
 
 /-!
 # A bound for the terms of Stirling's series

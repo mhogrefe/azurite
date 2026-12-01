@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section6Stieltjes
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section6Stieltjes
+
+@[expose] public section
 
 /-!
 # DLMF §2.6(ii): the expansion 2.6.27 and the remainder 2.6.30, `0 < α < 1`
@@ -310,7 +314,7 @@ theorem stieltjesR_isBigO (hα : α < 1) (n : ℕ) :
             _ = C * τ ^ (-α) := by rw [← e]; ring
       _ ≤ ∫ τ in Ioi (0 : ℝ), C * (τ ^ (-α) / (τ + x)) := by
           refine setIntegral_mono_set (hreal.const_mul C) ?_
-            (Ioi_subset_Ioi hT0.le).eventuallyLE
+            (Ioi_subset_Ioi hT0.le).eventuallySubset
           filter_upwards [ae_restrict_mem measurableSet_Ioi] with τ hτ
           have hτ0 : 0 < τ := hτ
           exact mul_nonneg hC0 (div_nonneg (Real.rpow_nonneg hτ0.le _) (by linarith))

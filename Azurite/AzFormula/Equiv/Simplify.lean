@@ -10,7 +10,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Proof that each simplification pass preserves realizability.
 -/
-import Azurite.AzFormula.Equiv.FreeVars
+module
+
+public import Azurite.AzFormula.Equiv.FreeVars
+
+@[expose] public section
 
 namespace Azurite
 

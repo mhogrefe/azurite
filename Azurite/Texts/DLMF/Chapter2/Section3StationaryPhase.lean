@@ -8,9 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section3Watson
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Analysis.Complex.Convex
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section3Watson
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Mathlib.Analysis.Complex.Convex
+
+@[expose] public section
 
 /-!
 # DLMF §2.3(iv): the method of stationary phase, Watson-type lemma (2.3.20)
@@ -569,7 +573,7 @@ theorem fourier_remainder {R : ℝ → ℂ} {β : ℝ} (hβ : 0 < β) {K : ℕ} 
       (a := 0) (b := δ)).const_mul C
     rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hδ.le] at hp
     refine Integrable.mono' hp (((continuousOn_iteratedDeriv_of_contDiffOn isOpen_Ioi hR 0).mono
-      fun t ht => ht.1).aestronglyMeasurable measurableSet_Ioc |>.congr ?_)
+      fun t (ht : t ∈ Ioc (0 : ℝ) δ) => ht.1).aestronglyMeasurable measurableSet_Ioc |>.congr ?_)
       (ae_restrict_of_forall_mem measurableSet_Ioc fun t ht => ?_)
     · exact Eventually.of_forall fun t => by simp
     · have h := hbd 0 (Nat.zero_le _) t ⟨ht.1, ht.2.trans hδb⟩
@@ -720,7 +724,8 @@ theorem intervalIntegrable_exp_mul_of_bound {g : ℝ → ℂ} (hg : ContinuousOn
     rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hb₀.le]
     have hp := (intervalIntegral.intervalIntegrable_rpow' he (a := 0) (b := b₀)).const_mul C
     rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hb₀.le] at hp
-    exact Integrable.mono' hp ((hg.mono fun t ht => ht.1).aestronglyMeasurable measurableSet_Ioc)
+    exact Integrable.mono' hp
+      ((hg.mono fun t (ht : t ∈ Ioc (0 : ℝ) b₀) => ht.1).aestronglyMeasurable measurableSet_Ioc)
       (ae_restrict_of_forall_mem measurableSet_Ioc hbd)
   have h1 : IntervalIntegrable g volume 0 T := by
     rcases le_or_gt b₀ T with h | h

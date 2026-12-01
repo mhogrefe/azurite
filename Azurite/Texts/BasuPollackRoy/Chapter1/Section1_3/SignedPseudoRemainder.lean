@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Tactic.LinearCombination
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.EuclideanDivision
+module
+
+public import Mathlib.Tactic.LinearCombination
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.EuclideanDivision
+
+@[expose] public section
 
 /-! # BPR Section 1.3 — Signed pseudo-remainder `PRem(P, Q)`
 

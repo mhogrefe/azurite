@@ -14,8 +14,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeEvenBlockPartition
-import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimePlusStartingDigits
+module
+
+public import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeEvenBlockPartition
+public import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimePlusStartingDigits
+
+@[expose] public section
 
 namespace OAI
 
@@ -55,7 +59,7 @@ theorem boundaryFactor_even_multiple_reciprocal_reduction {p m : ℕ}
       (by simpa only [Nat.mod_eq_of_lt hm] using hmEven)
   have hmNatv : padicValRat p (m : ℚ) = 0 := by
     rw [padicValRat.of_nat,
-      padicValNat.eq_zero_of_not_dvd (Nat.not_dvd_of_pos_of_lt hm0 hm)]
+      multiplicity_eq_zero_of_not_dvd (Nat.not_dvd_of_pos_of_lt hm0 hm)]
     norm_num
   have hmq : (m : ℚ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hm0)
   have h1v : padicValRat p ((m : ℚ) * boundaryFactor (m * p)) = 0 := by

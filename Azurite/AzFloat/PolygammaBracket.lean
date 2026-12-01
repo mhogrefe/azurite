@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.DigammaBracket
-import Azurite.AzFloat.RoundToInteger
-import Azurite.AzNat.Combinatorics.RisingFallingFactorial
-import Azurite.AzNat.Combinatorics.Factorial
+module
+
+public import Azurite.AzFloat.DigammaBracket
+public import Azurite.AzFloat.RoundToInteger
+public import Azurite.AzNat.Combinatorics.RisingFallingFactorial
+public import Azurite.AzNat.Combinatorics.Factorial
+
+@[expose] public section
 
 /-!
 ## The bracket of the polygamma functions `ψ⁽ⁿ⁾(x)`, `n ≥ 1`

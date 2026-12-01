@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section17Zeta
-import Azurite.Texts.DLMF.Chapter5.Section11StirlingK
-import Azurite.Theory.Transcendental.DigammaStirling
-import Azurite.Texts.BrentZimmermann.Chapter4.Exercises
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section17Zeta
+public import Azurite.Texts.DLMF.Chapter5.Section11StirlingK
+public import Azurite.Theory.Transcendental.DigammaStirling
+public import Azurite.Texts.BrentZimmermann.Chapter4.Exercises
+
+@[expose] public section
 
 /-!
 # The Glaisher–Kinkelin constant: the expansion with its remainder

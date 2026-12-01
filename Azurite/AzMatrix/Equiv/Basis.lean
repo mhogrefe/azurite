@@ -13,8 +13,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Links `AzMatrix.identity` to Mathlib's `1 : Matrix` and
   `AzMatrix.single` to `Matrix.stdBasisMatrix`.
 -/
-import Azurite.AzMatrix.Operations
-import Mathlib.Data.Matrix.Basic
+module
+
+public import Azurite.AzMatrix.Operations
+public import Mathlib.Data.Matrix.Basic
+
+@[expose] public section
 
 namespace Azurite
 variable {R : Type _} [Zero R] [One R] {m n : Nat}

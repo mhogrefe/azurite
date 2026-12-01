@@ -63,7 +63,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
     which settles condition (6.4) at `p = 2` for all of
     `n ≡ 3 (mod 4)`.  This is why the 1987 algorithm has no `λ₂`.
 -/
-import Azurite.Texts.CohenLenstra.Impl_4_3
+module
+
+public import Azurite.Texts.CohenLenstra.Impl_4_3
+
+@[expose] public section
 
 namespace Azurite
 

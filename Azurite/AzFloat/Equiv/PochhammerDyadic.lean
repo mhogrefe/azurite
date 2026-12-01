@@ -7,9 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.ZivSpec
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.Data.Nat.Factors
+module
+
+public import Azurite.AzFloat.Equiv.ZivSpec
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.Data.Nat.Factors
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Rising factorials of rationals that are not dyadic
@@ -49,9 +56,9 @@ theorem not_isDyadic_of_padicValRat_neg {p : ℕ} [hp : Fact p.Prime] (hp2 : p �
     rw [hR, h0, zero_mul, padicValRat.zero] at h
     exact lt_irrefl _ h
   have h2 : padicValRat p (2 : ℚ) = 0 := by
-    have : padicValRat p ((2 : ℕ) : ℚ) = padicValNat p 2 := padicValRat.of_nat
+    have : padicValRat p ((2 : ℕ) : ℚ) = multiplicity p 2 := padicValRat.of_nat
     rw [show ((2 : ℕ) : ℚ) = 2 by norm_num] at this
-    rw [this, padicValNat.eq_zero_of_not_dvd fun hd =>
+    rw [this, multiplicity_eq_zero_of_not_dvd fun hd =>
       hp2 ((Nat.prime_dvd_prime_iff_eq hp.out Nat.prime_two).mp hd)]
     rfl
   rw [hR, padicValRat.mul hm (zpow_ne_zero _ (by norm_num)), padicValRat.zpow, h2, mul_zero,
@@ -103,7 +110,7 @@ theorem not_isDyadic_prod_rat (q : ℚ) (hd : ¬ ∃ k : ℕ, q.den = 2 ^ k) {n 
     refine ⟨div_ne_zero ht' hd0, ?_⟩
     rw [padicValRat.div ht' hd0, padicValRat.of_int,
       padicValInt.eq_zero_of_not_dvd (not_dvd_num_add q hp hpd i), padicValRat.of_nat]
-    have := one_le_padicValNat_of_dvd q.den_nz hpd
+    have := one_le_multiplicity_of_dvd q.den_nz hpd
     omega
   have hprod : ∀ m : ℕ, ∏ j ∈ range m, (q + (j : ℚ)) ≠ 0 ∧
       padicValRat p (∏ j ∈ range m, (q + (j : ℚ))) ≤ -(m : ℤ) := by
@@ -196,7 +203,7 @@ theorem not_isDyadic_inv_prod_rat (q : ℚ) (hd : ¬ ∃ k : ℕ, q.den = 2 ^ k)
   have hd0 : (q.den : ℚ) ≠ 0 := by exact_mod_cast q.den_nz
   have hlden : ¬ l ∣ q.den := fun h => not_dvd_num_add q hl h i₀ hld
   have hvd : padicValRat l (q.den : ℚ) = 0 := by
-    rw [padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd hlden]
+    rw [padicValRat.of_nat, multiplicity_eq_zero_of_not_dvd hlden]
     rfl
   have hfac : ∀ i : ℕ, q + (i : ℚ) ≠ 0 ∧ 0 ≤ padicValRat l (q + (i : ℚ)) ∧
       (i = i₀ → 1 ≤ padicValRat l (q + (i : ℚ))) := by

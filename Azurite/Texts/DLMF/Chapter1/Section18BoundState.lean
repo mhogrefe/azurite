@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section18Hermite
-import Azurite.Texts.DLMF.Chapter1.Section16
-import Azurite.Texts.DLMF.Chapter1.Section14HilbertDense
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section18Hermite
+public import Azurite.Texts.DLMF.Chapter1.Section16
+public import Azurite.Texts.DLMF.Chapter1.Section14HilbertDense
+
+@[expose] public section
 
 /-!
 # DLMF §1.18(viii), Example 1: bound states in one dimension

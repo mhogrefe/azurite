@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Multilinear
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Multilinear
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+
+@[expose] public section
 
 /-!
 # BPR Proposition 8.27: the polynomial determinant `pdet_{m,n}`
@@ -81,7 +85,8 @@ private theorem pdetMinor_update (v : Fin m → degreeLT K n) (k : Fin m) (a b :
       = a • (fun c : Fin m => ((A : K[X])).coeff (pdetColIdx n i c))
         + b • (fun c : Fin m => ((B : K[X])).coeff (pdetColIdx n i c)) := by
     funext c
-    simp only [Submodule.coe_add, Submodule.coe_smul, Polynomial.coeff_add, Polynomial.coeff_smul,
+    simp only [Submodule.coe_add, Submodule.coe_smul, Polynomial.coeff_add,
+        AddMonoidAlgebra.coeff_smul_apply,
       Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   unfold pdetMinor
   rw [pdetMinorMat_update, pdetMinorMat_update, pdetMinorMat_update, hcomb,

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section23Gudermannian
-import Azurite.Theory.Transcendental.Cos
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section23Gudermannian
+public import Azurite.Theory.Transcendental.Cos
+
+@[expose] public section
 
 /-!
 # The Gudermannian of a nonzero rational is irrational

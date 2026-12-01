@@ -11,9 +11,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Equivalence proofs between `AzMvPolynomial` map functions and
   `MvPolynomial.map`.
 -/
-import Azurite.AzMvPolynomial.Map
-import Azurite.AzMvPolynomial.Equiv.Basic
-import Mathlib.Algebra.MvPolynomial.Eval
+module
+
+public import Azurite.AzMvPolynomial.Map
+public import Azurite.AzMvPolynomial.Equiv.Basic
+public import Mathlib.Algebra.MvPolynomial.Eval
+
+@[expose] public section
 
 namespace Azurite
 open MvPolynomial

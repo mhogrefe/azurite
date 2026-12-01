@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.Instances
-import Mathlib.Algebra.Order.Hom.Ring
-import Mathlib.Algebra.Ring.Equiv
+module
+
+public import Azurite.AzRat.Instances
+public import Mathlib.Algebra.Order.Hom.Ring
+public import Mathlib.Algebra.Ring.Equiv
+
+@[expose] public section
 
 /-!
 # Bundled ring equivalence between `AzRat` and `ℚ`

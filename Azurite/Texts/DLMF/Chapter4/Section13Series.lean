@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section13BranchPoint
-import Azurite.Texts.DLMF.Chapter4.Section13Taylor
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section13BranchPoint
+public import Azurite.Texts.DLMF.Chapter4.Section13Taylor
+
+@[expose] public section
 
 /-!
 # DLMF §4.13: the expansion 4.13.6 about the branch point `−e⁻¹`

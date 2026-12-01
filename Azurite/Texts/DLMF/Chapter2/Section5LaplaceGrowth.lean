@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section5LaplaceStrip
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section5LaplaceStrip
+
+@[expose] public section
 
 /-!
 # DLMF §2.5(iii): growth of the continued Mellin transforms on vertical strips

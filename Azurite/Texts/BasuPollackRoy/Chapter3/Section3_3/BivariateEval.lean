@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.SemialgebraicPolynomial
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.Proposition_3_7
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.SemialgebraicHomeomorphism
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Proposition_3_3
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_85
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.SemialgebraicPolynomial
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.Proposition_3_7
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.SemialgebraicHomeomorphism
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Proposition_3_3
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_85
+
+@[expose] public section
 
 /-! # BPR §3.3 — the bivariate evaluation `(u, z) ↦ P(u, z)` is semialgebraic and continuous
 

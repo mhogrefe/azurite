@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.FallingFactorial
-import Azurite.AzFloat.Equiv.PochhammerRat
-import Azurite.AzFloat.Equiv.NegRound
-import Azurite.AzRat.Equiv.Unary
+module
+
+public import Azurite.AzFloat.FallingFactorial
+public import Azurite.AzFloat.Equiv.PochhammerRat
+public import Azurite.AzFloat.Equiv.NegRound
+public import Azurite.AzRat.Equiv.Unary
+
+@[expose] public section
 
 /-!
 # Equivalence: the falling factorial

@@ -58,8 +58,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `13824F⁴ ≤ (F−1)⁶` and `24x² ≤ n`), `D := y(sv − u)` (`s := −t`)
   pins to `d`, and `y` is a root of the second cubic.
 -/
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_2_3
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_1_6
+module
+
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_2_3
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_1_6
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

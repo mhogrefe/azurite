@@ -11,11 +11,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `Azurite.ExactDiv AzInt` instance: `AzInt.div` (Euclidean division)
   computes exact division when the divisor divides the dividend.
 -/
-import Azurite.Algorithm.ExactDiv
-import Azurite.AzInt.DivMod
-import Azurite.AzInt.Equiv.DivMod
-import Azurite.AzInt.Equiv.Basic
-import Azurite.AzInt.Instances
+module
+
+public import Azurite.Algorithm.ExactDiv
+public import Azurite.AzInt.DivMod
+public import Azurite.AzInt.Equiv.DivMod
+public import Azurite.AzInt.Equiv.Basic
+public import Azurite.AzInt.Instances
+
+@[expose] public section
 
 namespace Azurite
 

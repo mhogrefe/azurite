@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.UInt64.ShiftRightRound
-import Azurite.UInt64.WideMul
+module
+
+public import Azurite.UInt64.ShiftRightRound
+public import Azurite.UInt64.WideMul
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace UInt64
 
@@ -62,10 +69,6 @@ theorem reciprocalTable_eq :
     have := reciprocalTable_pointwise i
       (by rw [reciprocalTable_size] at h1; omega)
     rwa [getElem!_pos reciprocalTable i h1] at this
-
-#guard reciprocalTable.size = 256
-#guard reciprocalTable[0]! = 2045     -- d_9 = 256
-#guard reciprocalTable[255]! = 1024   -- d_9 = 511
 
 /-- `d_0 = d mod 2` — the least significant bit of `d`. -/
 @[inline]

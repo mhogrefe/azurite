@@ -7,26 +7,30 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Combinatorics.Factorial
-import Azurite.Algorithm.Equiv.PrimeSieve
-import Azurite.AzNat.Equiv.Basic
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Azurite.AzNat.Equiv.SumProduct
-import Azurite.AzNat.Equiv.Square.Dispatch
-import Azurite.AzNat.Equiv.ShiftLeft
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Nat.Prime.Factorial
+module
+
+public import Azurite.AzNat.Combinatorics.Factorial
+public import Azurite.Algorithm.Equiv.PrimeSieve
+public import Azurite.AzNat.Equiv.Basic
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Azurite.AzNat.Equiv.SumProduct
+public import Azurite.AzNat.Equiv.Square.Dispatch
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Data.Nat.Prime.Factorial
+
+@[expose] public section
 
 /-!
 ## Correctness of `AzNat.factorial`
 
 `toNat_factorial : (factorial n).toNat = n.factorial`.  Legendre's exponent loop computes
-`padicValNat p n!` (`legendreExp_eq_padicValNat`, via Mathlib's `padicValNat_factorial`); the
+`multiplicity p n!` (`legendreExp_eq_padicValNat`, via Mathlib's `multiplicity_factorial`); the
 balanced product computes the list product (`toNat_product`); Horner's rule on the bits
 gives `∏ p ^ (Σ_i bit_i(e_p) 2^i)` (`toNat_hornerPow`, `sum_testBit`), which is
 `∏ p ^ e_p` over the odd primes up to `n`; and `n!` is that product times `2^{e_2}` by
-`Nat.prod_pow_prime_padicValNat`, restricted to the primes up to `n` (the others have exponent
+`Nat.prod_pow_prime_multiplicity`, restricted to the primes up to `n` (the others have exponent
 `0`).
 -/
 
@@ -63,9 +67,9 @@ theorem legendreExp_le (p : ℕ) (hp : 2 ≤ p) : ∀ (fuel m : ℕ), legendreEx
       omega
 
 theorem legendreExp_eq_padicValNat (p n : ℕ) (hp : Nat.Prime p) :
-    legendreExp p n n = padicValNat p n.factorial := by
+    legendreExp p n n = multiplicity p n.factorial := by
   have := Fact.mk hp
-  rw [padicValNat_factorial (b := n + 1)
+  rw [multiplicity_factorial (b := n + 1)
       (lt_of_le_of_lt (Nat.log_le_self p n) (Nat.lt_succ_self n)),
     legendreExp_eq p, Finset.sum_Ico_eq_sum_range, Nat.add_sub_cancel]
   exact Finset.sum_congr rfl (fun i _ => by rw [add_comm])
@@ -164,7 +168,7 @@ theorem toFinset_oddPrimes (n : ℕ) :
 theorem toNat_factorialOdd (n : ℕ) :
     (factorialOdd n).toNat
       = ∏ p ∈ ((Finset.range (n + 1)).filter Nat.Prime).erase 2,
-          p ^ padicValNat p n.factorial := by
+          p ^ multiplicity p n.factorial := by
   unfold factorialOdd oddPrimeExps
   rw [toNat_prodPrimePowers _ _ _ (oddPrimes_nodup n) (fun p hp =>
       lt_of_le_of_lt (legendreExp_le p ((mem_oddPrimes n p).mp hp).1.two_le n n)
@@ -180,11 +184,11 @@ theorem toNat_factorial (n : ℕ) : (factorial n).toNat = n.factorial := by
   unfold factorial
   rw [toNat_hShiftLeft, Nat.shiftLeft_eq, toNat_factorialOdd,
     legendreExp_eq_padicValNat 2 n Nat.prime_two]
-  have hfull := Nat.prod_pow_prime_padicValNat n.factorial (Nat.factorial_ne_zero n)
+  have hfull := Nat.prod_pow_prime_multiplicity n.factorial (Nat.factorial_ne_zero n)
     (n.factorial + 1) (Nat.lt_succ_self _)
-  have hsub : ∏ p ∈ (Finset.range (n + 1)).filter Nat.Prime, p ^ padicValNat p n.factorial
+  have hsub : ∏ p ∈ (Finset.range (n + 1)).filter Nat.Prime, p ^ multiplicity p n.factorial
       = ∏ p ∈ (Finset.range (n.factorial + 1)).filter Nat.Prime,
-          p ^ padicValNat p n.factorial := by
+          p ^ multiplicity p n.factorial := by
     apply Finset.prod_subset
     · intro p hp
       simp only [Finset.mem_filter, Finset.mem_range] at hp ⊢
@@ -194,7 +198,7 @@ theorem toNat_factorial (n : ℕ) : (factorial n).toNat = n.factorial := by
       have hgt : n < p := by
         by_contra h
         exact hnp ⟨by omega, hp.2⟩
-      rw [padicValNat.eq_zero_of_not_dvd (by rw [Nat.Prime.dvd_factorial hp.2]; omega), pow_zero]
+      rw [multiplicity_eq_zero_of_not_dvd (by rw [Nat.Prime.dvd_factorial hp.2]; omega), pow_zero]
   rw [← hsub] at hfull
   conv_rhs => rw [← hfull]
   by_cases h2 : 2 ≤ n
@@ -206,7 +210,7 @@ theorem toNat_factorial (n : ℕ) : (factorial n).toNat = n.factorial := by
       simp only [Finset.mem_filter, Finset.mem_range]
       omega
     rw [Finset.erase_eq_of_notMem hnot,
-      padicValNat.eq_zero_of_not_dvd (by rw [Nat.Prime.dvd_factorial Nat.prime_two]; omega),
+      multiplicity_eq_zero_of_not_dvd (by rw [Nat.Prime.dvd_factorial Nat.prime_two]; omega),
       pow_zero, mul_one]
 
 end Azurite.AzNat

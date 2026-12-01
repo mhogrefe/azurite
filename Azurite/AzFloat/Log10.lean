@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.LogBase
-import Azurite.AzFloat.LogBaseP1
-import Azurite.AzFloat.LogBaseRat
+module
+
+public import Azurite.AzFloat.LogBase
+public import Azurite.AzFloat.LogBaseP1
+public import Azurite.AzFloat.LogBaseRat
+
+@[expose] public section
 
 /-!
 ## Base-10 logarithms

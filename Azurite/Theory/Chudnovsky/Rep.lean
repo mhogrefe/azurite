@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Chudnovsky.Derivation
-import Azurite.Theory.Chudnovsky.PairMeasure
-import Azurite.Theory.Feldman.Auxiliary
+module
+
+public import Azurite.Theory.Chudnovsky.Derivation
+public import Azurite.Theory.Chudnovsky.PairMeasure
+public import Azurite.Theory.Feldman.Auxiliary
+
+@[expose] public section
 
 /-!
 # Numbers of the form `A(ϖ, e) + τ A′(ϖ, e)` with controlled size

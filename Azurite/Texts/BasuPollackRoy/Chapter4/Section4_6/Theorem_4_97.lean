@@ -7,16 +7,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_6.MultiplicationMap
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Theorem_4_94
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Theorem_4_86
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Proposition_4_92
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Eigenspace.Zero
-import Mathlib.Algebra.CharP.Algebra
-import Mathlib.RingTheory.Artinian.Ring
-import Mathlib.RingTheory.KrullDimension.Zero
-import Mathlib.RingTheory.HopkinsLevitzki
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_6.MultiplicationMap
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Theorem_4_94
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Theorem_4_86
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Proposition_4_92
+public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
+public import Mathlib.LinearAlgebra.Eigenspace.Zero
+public import Mathlib.Algebra.CharP.Algebra
+public import Mathlib.RingTheory.Artinian.Ring
+public import Mathlib.RingTheory.KrullDimension.Zero
+public import Mathlib.RingTheory.HopkinsLevitzki
+
+@[expose] public section
 
 /-!
 # BPR §4.6, Theorem 4.97: the characteristic polynomial of `L_f`
@@ -200,7 +204,7 @@ theorem charpoly_mulMapLoc_eq [Module.Finite C (quotPolysExt C Ps)]
           (algebraMap (quotPolysExt C Ps) (localizationAtPoint C Ps x hx) w) := by
     apply LinearMap.ext
     intro z
-    rw [LinearMap.sub_apply, mulMapLoc_apply, LinearMap.smul_apply, Module.End.one_apply,
+    rw [LinearMap.sub_apply, mulMapLoc_apply, LinearMap.smul_apply, one_apply_eq_self,
       LinearMap.mulLeft_apply, hw, map_sub, sub_mul]
     congr 1
   -- it is nilpotent

@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.PowInt
-import Azurite.AzFloat.Equiv.Conversion
-import Azurite.AzFloat.Equiv.Div
-import Azurite.AzFloat.Equiv.Mul
-import Azurite.AzFloat.Equiv.Sum
-import Azurite.AzNat.Equiv.Parity
-import Azurite.AzNat.Equiv.Pow
+module
+
+public import Azurite.AzFloat.PowInt
+public import Azurite.AzFloat.Equiv.Conversion
+public import Azurite.AzFloat.Equiv.Div
+public import Azurite.AzFloat.Equiv.Mul
+public import Azurite.AzFloat.Equiv.Sum
+public import Azurite.AzNat.Equiv.Parity
+public import Azurite.AzNat.Equiv.Pow
+
+@[expose] public section
 
 /-!
 # Equivalence: `x^n` for an integer `n`
@@ -86,7 +90,7 @@ theorem sign_pow_eq (s : Bool) (k : ℕ) (b : Bool) (hb : b = true ↔ Odd k) :
 
 /-- The parity of `|n|` as an `AzNat` is the parity of `n`. -/
 theorem abs_isEven_iff (n : AzInt) : n.abs.isEven = true ↔ Even n.toInt := by
-  rw [AzNat.isEven_iff, ← Int.even_coe_nat, AzInt.abs_toNat_eq, even_abs]
+  rw [AzNat.isEven_iff, ← Int.even_natCast, AzInt.abs_toNat_eq, even_abs]
 
 theorem abs_isOdd_iff (n : AzInt) : n.abs.isOdd = true ↔ Odd n.abs.toNat := AzNat.isOdd_iff _
 
@@ -104,7 +108,7 @@ theorem toNat_eq_shiftRight_trailingZeros_mul (m : AzNat) (hm : m ≠ 0) :
     m.toNat = (m.shiftRight (m.trailingZeros.getD 0)).toNat * 2 ^ (m.trailingZeros.getD 0) := by
   rw [AzNat.trailingZeros_eq_padicValNat m hm, Option.getD_some, AzNat.toNat_shiftRight]
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-  exact (Nat.div_mul_cancel pow_padicValNat_dvd).symm
+  exact (Nat.div_mul_cancel (pow_multiplicity_dvd _ _)).symm
 
 /-- `powOdd` is the power. -/
 theorem powOdd_eq (o k : AzNat) : powOdd o k = o.pow k.toNat := by

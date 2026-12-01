@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Prime.IsPrimeWord
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Tactic
+module
+
+public import Azurite.AzNat.Prime.IsPrimeWord
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Correctness of the one-word primality test

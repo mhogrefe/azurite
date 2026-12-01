@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section10Multivalued
-import Azurite.Texts.DLMF.Chapter4.Section3
-import Azurite.Texts.DLMF.Chapter6.Section3
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section10Multivalued
+public import Azurite.Texts.DLMF.Chapter4.Section3
+public import Azurite.Texts.DLMF.Chapter6.Section3
+
+@[expose] public section
 
 /-!
 # DLMF §6.4: analytic continuation
@@ -447,7 +451,8 @@ theorem dlmf_6_4_principal_cut {x : ℝ} (hx : x < 0) :
   have hchi : Tendsto chiInt (𝓝 (x : ℂ)) (𝓝 (chiInt x)) :=
     (dlmf_6_2_16_entire x).continuousAt.tendsto
   have hlogU := (tendsto_log_nhdsWithin_im_nonneg_of_re_neg_of_im_zero hre him).mono_left
-      (nhdsWithin_mono _ fun z (hz : 0 < z.im) => le_of_lt hz)
+      (nhdsWithin_mono _ fun z (hz : z ∈ {z : ℂ | 0 < z.im}) =>
+        show 0 ≤ z.im from le_of_lt hz)
   have hlogL := tendsto_log_nhdsWithin_im_neg_of_re_neg_of_im_zero hre him
   rw [hnorm] at hlogU hlogL
   obtain ⟨hCiU, hCiL⟩ := dlmf_6_2_11_cut hx

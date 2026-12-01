@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.RiPuiseux
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Theorem_2_91
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.RatFuncEmbedding
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_31
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_a_b
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.RiPuiseux
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Theorem_2_91
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.RatFuncEmbedding
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_31
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_a_b
+
+@[expose] public section
 
 /-! # BPR §2.6 Theorem 2.92 — `C⟨⟨ε⟩⟩` is algebraically closed
 

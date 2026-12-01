@@ -11,8 +11,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Arithmetic operations for AzVector: Zero, Add, Neg, Sub, SMul.
   Provides `toFn_*` simp lemmas for each operation.
 -/
-import Azurite.AzVector.Basic
-import Mathlib.Algebra.Group.Pi.Basic
+module
+
+public import Azurite.AzVector.Basic
+public import Mathlib.Algebra.Group.Pi.Basic
+
+@[expose] public section
 
 namespace Azurite
 variable {R : Type _} {n : Nat}

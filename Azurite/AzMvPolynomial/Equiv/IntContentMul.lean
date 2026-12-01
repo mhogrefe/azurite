@@ -7,16 +7,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvPolynomial.Equiv.IntContent
-import Azurite.AzMvPolynomial.Equiv.Gcd
-import Azurite.AzMvPolynomial.Equiv.SMul
-import Azurite.AzMvPolynomial.SMul
-import Azurite.AzPolynomial.Equiv.Content
-import Azurite.AzInt.Equiv.Compare
-import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.RingTheory.Int.Basic
+module
+
+public import Azurite.AzMvPolynomial.Equiv.IntContent
+public import Azurite.AzMvPolynomial.Equiv.Gcd
+public import Azurite.AzMvPolynomial.Equiv.SMul
+public import Azurite.AzMvPolynomial.SMul
+public import Azurite.AzPolynomial.Equiv.Content
+public import Azurite.AzInt.Equiv.Compare
+public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.RingTheory.Int.Basic
+
+@[expose] public section
 
 /-!
 # Multiplicativity of `intContent` (multivariate Gauss, via reduction mod `p`)

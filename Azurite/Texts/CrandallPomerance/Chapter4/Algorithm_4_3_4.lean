@@ -49,10 +49,17 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   failures), the contrapositive of `cond1_of_prime` (step 2 Fermat
   failure), and the contrapositive of `cond3_of_prime` (step 3).
 -/
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_3_3
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_2_4
-import Mathlib.FieldTheory.Finite.GaloisField
-import Mathlib.FieldTheory.PrimitiveElement
+module
+
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_3_3
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_2_4
+public import Mathlib.FieldTheory.Finite.GaloisField
+public import Mathlib.FieldTheory.PrimitiveElement
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

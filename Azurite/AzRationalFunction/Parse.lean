@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRationalFunction.ToString
+module
+
+public import Azurite.AzRationalFunction.ToString
+
+@[expose] public section
 
 /-!
 # Parsing an `AzRationalFunction`
@@ -25,7 +29,7 @@ open Azurite.AzPolynomial
 /-- Split at the first `/`. (No parenthesis-depth tracking needed: valid
 components never contain a `/`, so the first slash is the separator, and on
 invalid input the component parse fails regardless.) -/
-private def splitSlashAux : List Char → List Char →
+def splitSlashAux : List Char → List Char →
     Option (List Char × List Char)
   | [], _ => none
   | '/' :: t, acc => some (acc.reverse, t)

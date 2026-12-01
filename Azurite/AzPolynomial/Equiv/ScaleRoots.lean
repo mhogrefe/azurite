@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.ScaleRoots
-import Azurite.AzPolynomial.Equiv.Add
-import Mathlib.RingTheory.Polynomial.ScaleRoots
+module
+
+public import Azurite.AzPolynomial.ScaleRoots
+public import Azurite.AzPolynomial.Equiv.Add
+public import Mathlib.RingTheory.Polynomial.ScaleRoots
+
+@[expose] public section
 
 /-!
 # Equivalence: AzPolynomial.scaleRoots ↔ Polynomial identities
@@ -55,7 +59,7 @@ theorem Polynomial.coeff_comp_C_mul_X {R : Type _} [CommRing R] (q : R[X]) (c : 
   induction q using Polynomial.induction_on' with
   | add p q hp hq => simp [add_comp, hp, hq, add_mul]
   | monomial e a =>
-    rw [monomial_comp, mul_pow, ← Polynomial.C_pow, coeff_monomial,
+    rw [monomial_comp, mul_pow, ← Polynomial.C_pow, coeff_monomial_apply,
       show Polynomial.C a * (Polynomial.C (c ^ e) * Polynomial.X ^ e)
           = Polynomial.C (a * c ^ e) * Polynomial.X ^ e by rw [map_mul]; ring,
       coeff_C_mul_X_pow]

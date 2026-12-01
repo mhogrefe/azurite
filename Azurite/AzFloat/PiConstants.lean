@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Pi
-import Azurite.AzFloat.Equiv.PiDiv3Bracket
-import Azurite.AzFloat.Equiv.OneDivPiBracket
-import Azurite.AzFloat.Equiv.SqrtPiBracket
+module
+
+public import Azurite.AzFloat.Pi
+public import Azurite.AzFloat.Equiv.PiDiv3Bracket
+public import Azurite.AzFloat.Equiv.OneDivPiBracket
+public import Azurite.AzFloat.Equiv.SqrtPiBracket
+
+@[expose] public section
 
 /-!
 ## The constants `τ = 2π`, `π/2`, `π/3`, `π/4`, `π/6`, `π/8`, `1/π`, `2/π`, `√π`, `1/√π`,

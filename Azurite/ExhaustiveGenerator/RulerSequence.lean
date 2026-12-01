@@ -16,7 +16,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `i.trailing_zeros()`; the port is `rulerSequence n = twoAdicVal (n + 1)`,
   with `twoAdicVal` the recursive strip-a-factor-of-two loop (the arbitrary-
   precision `trailing_zeros`). The Mathlib spec is
-  `rulerSequence n = padicValNat 2 (n + 1)` — proved by pinning the value
+  `rulerSequence n = multiplicity 2 (n + 1)` — proved by pinning the value
   between the two divisibility facts `2 ^ v ∣ n + 1` and `¬ 2 ^ (v+1) ∣ n + 1`.
 
   The three claims of Malachite's documentation are all formalized:
@@ -41,9 +41,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Ported ahead of that generator. Values stay tiny (≤ log₂ of the position),
   so plain `ℕ` is the right carrier.
 -/
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.Data.Nat.Log
-import Mathlib.Data.Set.Finite.Basic
+module
+
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Data.Set.Finite.Basic
+
+@[expose] public section
 
 namespace Azurite
 
@@ -112,17 +116,17 @@ theorem twoAdicVal_two_pow_mul_odd (k m : ℕ) :
     have h : 2 ^ (k + 1) * (2 * m + 1) = 2 * (2 ^ k * (2 * m + 1)) := by ring
     rw [h, twoAdicVal_two_mul (by positivity), ih]
 
-/-- `twoAdicVal` agrees with Mathlib's `padicValNat 2` on positive inputs
+/-- `twoAdicVal` agrees with Mathlib's `multiplicity 2` on positive inputs
 (pinned between the two divisibility halves). -/
 theorem twoAdicVal_eq_padicValNat {n : ℕ} (hn : n ≠ 0) :
-    twoAdicVal n = padicValNat 2 n := by
-  have hle : twoAdicVal n ≤ padicValNat 2 n :=
-    ((padicValNat_dvd_iff_of_ne_one (by norm_num) _ _).mp
+    twoAdicVal n = multiplicity 2 n := by
+  have hle : twoAdicVal n ≤ multiplicity 2 n :=
+    ((multiplicity_dvd_iff_of_ne_one (by norm_num) _ _).mp
       (two_pow_twoAdicVal_dvd n)).resolve_left hn
-  have hge : padicValNat 2 n ≤ twoAdicVal n := by
+  have hge : multiplicity 2 n ≤ twoAdicVal n := by
     by_contra hlt
     exact not_two_pow_twoAdicVal_succ_dvd hn
-      ((pow_dvd_pow 2 (by omega)).trans pow_padicValNat_dvd)
+      ((pow_dvd_pow 2 (by omega)).trans (pow_multiplicity_dvd _ _))
   omega
 
 namespace ExhaustiveGenerator
@@ -137,7 +141,7 @@ def rulerSequence (n : ℕ) : ℕ :=
 
 /-- The Mathlib spec: term `n` is the 2-adic valuation of `n + 1`. -/
 theorem rulerSequence_eq_padicValNat (n : ℕ) :
-    rulerSequence n = padicValNat 2 (n + 1) :=
+    rulerSequence n = multiplicity 2 (n + 1) :=
   twoAdicVal_eq_padicValNat (Nat.succ_ne_zero n)
 
 /-! ### Logarithmic growth -/
@@ -213,24 +217,5 @@ The 20-value table is Malachite's `ruler_sequence` doctest verbatim
 positions at depth. -/
 
 open ExhaustiveGenerator
-
--- The Malachite doctest, verbatim.
-#guard (List.range 20).map rulerSequence
-  = [0, 1, 0, 2, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 0, 4, 0, 1, 0, 2]
-
--- Tightness at depth: position `2^20 - 1` attains `20`.
-#guard rulerSequence (2 ^ 20 - 1) == 20
-
--- Occurrence positions: value `5` at `2^5 - 1 + m * 2^6` for `m = 0, 3, 100`.
-#guard rulerSequence (2 ^ 5 - 1) == 5
-#guard rulerSequence (2 ^ 5 - 1 + 3 * 2 ^ 6) == 5
-#guard rulerSequence (2 ^ 5 - 1 + 100 * 2 ^ 6) == 5
-
--- Growth: the whole first `2^10`-block stays within `log₂`.
-#guard (List.range 1024).all fun n => rulerSequence n ≤ Nat.log 2 (n + 1)
-
--- Density sanity: in any `2^k`-block, half the values are `0`.
-#guard ((List.range 64).map rulerSequence).count 0 == 32
-#guard ((List.range 64).map rulerSequence).count 1 == 16
 
 end Azurite

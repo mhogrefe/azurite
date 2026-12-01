@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BrentZimmermann.Chapter4.StirlingLogGamma
-import Mathlib.Algebra.ContinuedFractions.ContinuantsRecurrence
-import Mathlib.Algebra.ContinuedFractions.ConvergentsEquiv
+module
+
+public import Azurite.Texts.BrentZimmermann.Chapter4.StirlingLogGamma
+public import Mathlib.Algebra.ContinuedFractions.ContinuantsRecurrence
+public import Mathlib.Algebra.ContinuedFractions.ConvergentsEquiv
+
+@[expose] public section
 
 /-!
 # Brent–Zimmermann §4.6: Continued fractions (introduction)

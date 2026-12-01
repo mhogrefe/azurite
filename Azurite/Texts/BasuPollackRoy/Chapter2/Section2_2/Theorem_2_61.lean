@@ -7,8 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Proposition_2_57
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_58
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Proposition_2_57
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Theorem_2_58
+public import Mathlib.Tactic.Bound
+
+@[expose] public section
 
 /-!
 # BPR Theorem 2.61 (Tarski's theorem)

@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BrentZimmermann.Chapter4.ThetaFunctions
-import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
+module
+
+public import Azurite.Texts.BrentZimmermann.Chapter4.ThetaFunctions
+public import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Brent–Zimmermann §4.8.3 (continued): Jacobi's identity, the nome, Sasaki–Kanada

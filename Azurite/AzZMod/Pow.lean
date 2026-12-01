@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzZMod.Basic
-import Azurite.AzZMod.ToString
-import Azurite.Algorithm.SlidingWindowPow
-import Azurite.Algorithm.SlidingWindowPowAzNat
-import Azurite.Algorithm.Equiv.SlidingWindowPowAzNat
-import Azurite.AzNat.Equiv.Montgomery
-import Azurite.AzZMod.Equiv.Basic
-import Azurite.AzNat.Pow
+module
+
+public import Azurite.AzZMod.Basic
+public import Azurite.AzZMod.ToString
+public import Azurite.Algorithm.SlidingWindowPow
+public import Azurite.Algorithm.SlidingWindowPowAzNat
+public import Azurite.Algorithm.Equiv.SlidingWindowPowAzNat
+public import Azurite.AzNat.Equiv.Montgomery
+public import Azurite.AzZMod.Equiv.Basic
+public import Azurite.AzNat.Pow
+
+@[expose] public section
 
 /-!
 ## Exponentiation for `AzZMod`

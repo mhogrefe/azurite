@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.SquareModPow2.Schoolbook
-import Azurite.AzNat.SquareModPow2.Karatsuba
-import Azurite.AzNat.SquareModPow2.ToomCook3
-import Azurite.AzNat.MulModPow2.Dispatch
+module
+
+public import Azurite.AzNat.SquareModPow2.Schoolbook
+public import Azurite.AzNat.SquareModPow2.Karatsuba
+public import Azurite.AzNat.SquareModPow2.ToomCook3
+public import Azurite.AzNat.MulModPow2.Dispatch
+
+@[expose] public section
 
 /-!
 ## `AzNat.squareDispatchModPow2` — size-dispatched low squaring

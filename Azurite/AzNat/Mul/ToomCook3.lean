@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Compare
-import Azurite.AzNat.DivBy6
-import Azurite.AzNat.Mul.Karatsuba
-import Azurite.AzNat.ShiftLeft
-import Azurite.AzNat.ShiftRight
+module
+
+public import Azurite.AzNat.Compare
+public import Azurite.AzNat.DivBy6
+public import Azurite.AzNat.Mul.Karatsuba
+public import Azurite.AzNat.ShiftLeft
+public import Azurite.AzNat.ShiftRight
+
+@[expose] public section
 
 /-!
 # Toom-Cook 3-way multiplication for AzNat

@@ -7,15 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Sci.Number
-import Azurite.AzRat.LengthAfterPoint
-import Azurite.AzRat.LogBase
-import Azurite.AzRat.Round
-import Azurite.AzInt.DivRound
-import Azurite.AzInt.Conversion
-import Azurite.AzNat.Pow
-import Azurite.AzNat.Mul
-import Azurite.AzNat.LimbDigits
+module
+
+public import Azurite.Sci.Number
+public import Azurite.AzRat.LengthAfterPoint
+public import Azurite.AzRat.LogBase
+public import Azurite.AzRat.Round
+public import Azurite.AzInt.DivRound
+public import Azurite.AzInt.Conversion
+public import Azurite.AzNat.Pow
+public import Azurite.AzNat.Mul
+public import Azurite.AzNat.LimbDigits
+
+@[expose] public section
 
 /-!
 # `AzRat.toSci`: scientific-notation output

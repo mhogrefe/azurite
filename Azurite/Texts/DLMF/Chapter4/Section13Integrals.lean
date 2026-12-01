@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section13Moments
-import Azurite.Texts.DLMF.Chapter4.Section13Taylor
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section13Moments
+public import Azurite.Texts.DLMF.Chapter4.Section13Taylor
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+
+@[expose] public section
 
 /-!
 # DLMF §4.13: the integral representations 4.13.15–4.13.16

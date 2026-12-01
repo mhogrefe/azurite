@@ -17,7 +17,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.CatalanIrrational.PNT.Catalan.WienerBounds
+module
+
+public import Azurite.Theory.CatalanIrrational.PNT.Catalan.WienerBounds
+public import Mathlib.Tactic.CancelDenoms
+
+@[expose] public section
 
 namespace CatalanPNT
 

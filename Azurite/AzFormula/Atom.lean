@@ -10,8 +10,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Atom types for AzFormula, analogous to FieldAtom but using AzMvPolynomial.
 -/
-import Azurite.AzMvPolynomial.Vars
-import Azurite.AzMvPolynomial.Rename
+module
+
+public import Azurite.AzMvPolynomial.Vars
+public import Azurite.AzMvPolynomial.Rename
+
+@[expose] public section
 
 namespace Azurite
 

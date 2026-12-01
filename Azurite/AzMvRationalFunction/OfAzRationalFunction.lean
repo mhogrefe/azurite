@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvRationalFunction.Basic
-import Azurite.AzRationalFunction.Basic
-import Azurite.AzMvPolynomial.Equiv.OfAzPolynomial
-import Azurite.AzMvPolynomial.Equiv.Gcd
-import Azurite.AzPolynomial.Parse
-import Azurite.AzRat.ToString
+module
+
+public import Azurite.AzMvRationalFunction.Basic
+public import Azurite.AzRationalFunction.Basic
+public import Azurite.AzMvPolynomial.Equiv.OfAzPolynomial
+public import Azurite.AzMvPolynomial.Equiv.Gcd
+public import Azurite.AzPolynomial.Parse
+public import Azurite.AzRat.ToString
+
+@[expose] public section
 
 /-!
 # Lifting a univariate rational function into `AzMvRationalFunction`

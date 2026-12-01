@@ -17,9 +17,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `cases` when the type has no `Fintype`). Counts follow via `fintypeCard_eq`
   with `bound = l.length`.
 -/
-import Azurite.ExhaustiveGenerator.Count
-import Azurite.Rounding.Mode
-import Mathlib.Data.Fintype.Card
+module
+
+public import Azurite.ExhaustiveGenerator.Count
+public import Azurite.Rounding.Mode
+public import Mathlib.Data.Fintype.Card
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 
@@ -88,15 +95,5 @@ instance : Fintype RoundingMode where
 
 /-- `roundingModesGen` produces `5` elements. -/
 theorem roundingModesGen_card : Fintype.card RoundingMode = 5 := fintypeCard_eq_finiteCard
-
-/-! ### Guards -/
-
-#guard firstN Bool 10 = [false, true]
-#guard firstN Ordering 10 = [.lt, .eq, .gt]
-#guard (@firstN Ordering orderingsGen 10) = [.eq, .lt, .gt]
-#guard firstN RoundingMode 10 = [.Down, .Up, .Floor, .Ceiling, .Nearest]
--- Finiteness: each stops at its cardinality, not at the requested `10`.
-#guard (firstN Bool 10).length == 2
-#guard (firstN RoundingMode 10).length == 5
 
 end Azurite

@@ -44,9 +44,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   splitting only affects how often the pseudorandom attempts succeed; the
   deterministic `gcd`-path backstop carries the proof.
 -/
-import Azurite.Texts.GathenGerhard.Chapter14.Algorithm_14_13
-import Azurite.Texts.GathenGerhard.Chapter14.Algorithm_14_8
-import Azurite.AzPolynomial.Factorization
+module
+
+public import Azurite.Texts.GathenGerhard.Chapter14.Algorithm_14_13
+public import Azurite.Texts.GathenGerhard.Chapter14.Algorithm_14_8
+public import Azurite.AzPolynomial.Factorization
+
+@[expose] public section
 
 namespace Azurite
 

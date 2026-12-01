@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.IntermediateValueProperty
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Gcd
-import Mathlib.FieldTheory.Separable
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.IntermediateValueProperty
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Gcd
+public import Mathlib.FieldTheory.Separable
+
+@[expose] public section
 
 /-! # BPR §3.3, Lemma 3.12 — the intermediate value property reduces to separable polynomials
 

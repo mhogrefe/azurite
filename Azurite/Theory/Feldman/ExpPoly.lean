@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Feldman.Interpolation
-import Azurite.Theory.Feldman.Liouville
+module
+
+public import Azurite.Theory.Feldman.Interpolation
+public import Azurite.Theory.Feldman.Liouville
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 /-!
 # Tools for the auxiliary function of Fel'dman's Theorem 3
@@ -39,7 +46,7 @@ theorem l1_shiftD_pow_le {P : ℂ[X]} {d : ℕ} (h : P.natDegree ≤ d) (l : ℂ
   induction s with
   | zero => simp
   | succ s ih =>
-    rw [pow_succ', Module.End.mul_apply, pow_succ, mul_assoc, mul_comm ((d + ‖l‖) ^ s),
+    rw [pow_succ', mul_apply_eq_comp, pow_succ, mul_assoc, mul_comm ((d + ‖l‖) ^ s),
       mul_assoc]
     refine (l1_shiftD_le (natDegree_shiftD_pow_le l h s) l).trans ?_
     refine mul_le_mul_of_nonneg_left ?_ (by positivity)
@@ -106,7 +113,7 @@ noncomputable def shiftDZ (l : ℤ) : Module.End ℤ ℤ[X] := derivative + l �
 
 theorem toC_shiftDZ (l : ℤ) (P : ℤ[X]) : toC (shiftDZ l P) = shiftD (l : ℂ) (toC P) := by
   unfold shiftDZ toC
-  rw [shiftD_apply, LinearMap.add_apply, LinearMap.smul_apply, Module.End.one_apply,
+  rw [shiftD_apply, LinearMap.add_apply, LinearMap.smul_apply, one_apply_eq_self,
     Polynomial.map_add, derivative_map]
   congr 1
   rw [zsmul_eq_mul, Polynomial.map_mul, Polynomial.map_intCast, smul_eq_C_mul]
@@ -116,8 +123,8 @@ theorem toC_shiftDZ_pow (l : ℤ) (s : ℕ) (P : ℤ[X]) :
     toC ((shiftDZ l ^ s) P) = (shiftD (l : ℂ) ^ s) (toC P) := by
   induction s with
   | zero => simp
-  | succ s ih => rw [pow_succ', Module.End.mul_apply, toC_shiftDZ, ih, pow_succ',
-      Module.End.mul_apply]
+  | succ s ih => rw [pow_succ', mul_apply_eq_comp, toC_shiftDZ, ih, pow_succ',
+      mul_apply_eq_comp]
 
 /-! ### The powers of `i` -/
 

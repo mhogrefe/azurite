@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolyMod.Basic
-import Azurite.AzPolynomial.Equiv.DivModByMonic
-import Azurite.AzPolynomial.Equiv.Pow
-import Azurite.Algorithm.Equiv.SlidingWindowPowAzNat
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.Algebra.Ring.Equiv
+module
+
+public import Azurite.AzPolyMod.Basic
+public import Azurite.AzPolynomial.Equiv.DivModByMonic
+public import Azurite.AzPolynomial.Equiv.Pow
+public import Azurite.Algorithm.Equiv.SlidingWindowPowAzNat
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.Algebra.Ring.Equiv
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 
@@ -174,10 +178,10 @@ section Instance
 
 variable [Nontrivial R] [hfact : Fact (AzPolynomial.toPoly f).Monic]
 
-private theorem monic_f : (AzPolynomial.toPoly f).Monic := hfact.out
-private theorem ne_zero_f : AzPolynomial.toPoly f ≠ 0 := hfact.out.ne_zero
+theorem monic_f : (AzPolynomial.toPoly f).Monic := hfact.out
+theorem ne_zero_f : AzPolynomial.toPoly f ≠ 0 := hfact.out.ne_zero
 
-private theorem inj' : Function.Injective (toAdjoin (f := f)) :=
+theorem inj' : Function.Injective (toAdjoin (f := f)) :=
   toAdjoin_injective (monic_f) (ne_zero_f)
 
 /-- **`AzPolyMod f` is a commutative ring** for monic `f`: every law is proven by

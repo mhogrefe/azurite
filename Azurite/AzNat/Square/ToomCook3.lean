@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Mul.ToomCook3
-import Azurite.AzNat.Square.Karatsuba
+module
+
+public import Azurite.AzNat.Mul.ToomCook3
+public import Azurite.AzNat.Square.Karatsuba
+
+@[expose] public section
 
 /-!
 # Toom-Cook 3-way squaring for AzNat

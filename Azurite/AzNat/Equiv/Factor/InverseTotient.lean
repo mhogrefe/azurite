@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Factor.InverseTotient
-import Azurite.AzNat.Equiv.Factor.Totient
-import Azurite.AzNat.Equiv.Add
+module
+
+public import Azurite.AzNat.Factor.InverseTotient
+public import Azurite.AzNat.Equiv.Factor.Totient
+public import Azurite.AzNat.Equiv.Add
+
+@[expose] public section
 
 /-!
 # Correctness of the inverse of the totient function

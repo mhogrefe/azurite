@@ -7,12 +7,21 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_34
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Definition_2_25
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Notation_2_26
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_20
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_21
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.SignAtPoint
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_34
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Definition_2_25
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Notation_2_26
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_20
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_21
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.SignAtPoint
+public import Mathlib.Tactic.Bound
+public import Mathlib.Tactic.NthRewrite
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # BPR Theorem 2.35: Budan-Fourier Theorem

@@ -14,15 +14,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Vandermonde
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Azurite.Theory.CatalanIrrational.Estimates.TwoAdicQuadratic
-import Azurite.Theory.CatalanIrrational.Polynomial.CentralCoefficients
+module
+
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Vandermonde
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Azurite.Theory.CatalanIrrational.Estimates.TwoAdicQuadratic
+public import Azurite.Theory.CatalanIrrational.Polynomial.CentralCoefficients
+
+@[expose] public section
 
 namespace OAI
 
@@ -234,7 +238,7 @@ theorem fixedTyped_reversedRow_monomial (c : ℤ) (k : ℕ) (hk : k < 63) :
     reversedRow 63 (Polynomial.monomial (R := ℤ) k c) =
       Polynomial.monomial (R := ℤ) (62 - k) c := by
   ext i
-  simp only [reversedRow_coeff, coeff_monomial]
+  simp only [reversedRow_coeff, coeff_monomial_apply]
   split_ifs <;> omega
 
 theorem fixedTyped_rowFactor (p : ℤ[X]) :

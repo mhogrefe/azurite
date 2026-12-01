@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.Unary
-import Azurite.AzRat.Equiv.Basic
-import Azurite.AzRat.Equiv.Construct
-import Mathlib.Algebra.Order.Field.Basic
+module
+
+public import Azurite.AzRat.Unary
+public import Azurite.AzRat.Equiv.Basic
+public import Azurite.AzRat.Equiv.Construct
+public import Mathlib.Algebra.Order.Field.Basic
+
+@[expose] public section
 
 /-!
 # Correctness of the `AzRat` unary operations

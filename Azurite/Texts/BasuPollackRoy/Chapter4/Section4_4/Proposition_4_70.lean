@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Definition_4_67
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Lemma_4_62
-import Mathlib.RingTheory.MvPolynomial.MonomialOrder
-import Mathlib.Data.Finsupp.PWO
-import Mathlib.Order.WellFoundedSet
-import Mathlib.Order.Minimal
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Definition_4_67
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Lemma_4_62
+public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
+public import Mathlib.Data.Finsupp.PWO
+public import Mathlib.Order.WellFoundedSet
+public import Mathlib.Order.Minimal
+
+@[expose] public section
 
 /-!
 # BPR Proposition 4.70: Hilbert Basis Theorem (existence of Gröbner bases)

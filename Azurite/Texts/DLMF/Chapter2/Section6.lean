@@ -8,11 +8,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Mathlib.Analysis.Analytic.Binomial
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import Mathlib.Analysis.SpecialFunctions.NonIntegrable
-import Mathlib.MeasureTheory.Function.JacobianOneDim
-import Azurite.Texts.DLMF.Chapter2.Section1Generalized
+module
+
+public import Mathlib.Analysis.Analytic.Binomial
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+public import Mathlib.Analysis.SpecialFunctions.NonIntegrable
+public import Mathlib.MeasureTheory.Function.JacobianOneDim
+public import Azurite.Texts.DLMF.Chapter2.Section1Generalized
+
+@[expose] public section
 
 /-!
 # DLMF §2.6(i) Distributional Methods: Divergent Integrals (2.6.1–2.6.7)

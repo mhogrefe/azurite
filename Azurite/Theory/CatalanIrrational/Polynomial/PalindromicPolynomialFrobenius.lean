@@ -14,10 +14,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Polynomial.Eval.Coeff
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.FieldTheory.Finite.Basic
-import Azurite.Theory.CatalanIrrational.Estimates.PalindromicStarParameters
+module
+
+public import Mathlib.Algebra.Polynomial.Eval.Coeff
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+public import Mathlib.FieldTheory.Finite.Basic
+public import Azurite.Theory.CatalanIrrational.Estimates.PalindromicStarParameters
+
+@[expose] public section
 
 namespace OAI
 

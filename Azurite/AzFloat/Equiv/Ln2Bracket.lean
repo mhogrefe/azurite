@@ -7,17 +7,21 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Ln2Bracket
-import Azurite.AzFloat.Equiv.Ziv
-import Azurite.AzFloat.Equiv.Constants
-import Azurite.AzFloat.Equiv.DirectedRounding
-import Azurite.AzNat.Equiv.AtanhSplit
-import Azurite.AzNat.Equiv.Pow
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Azurite.AzInt.Equiv.Sub
-import Azurite.Theory.Transcendental.Exp
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Azurite.AzFloat.Ln2Bracket
+public import Azurite.AzFloat.Equiv.Ziv
+public import Azurite.AzFloat.Equiv.Constants
+public import Azurite.AzFloat.Equiv.DirectedRounding
+public import Azurite.AzNat.Equiv.AtanhSplit
+public import Azurite.AzNat.Equiv.Pow
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Azurite.AzInt.Equiv.Sub
+public import Azurite.Theory.Transcendental.Exp
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 
 /-!
 # Equivalence: the bracket of `ln 2`

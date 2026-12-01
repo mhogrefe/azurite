@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section11Stokes
-import Azurite.Texts.DLMF.Chapter2.Section7Formal
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section11Stokes
+public import Azurite.Texts.DLMF.Chapter2.Section7Formal
+
+@[expose] public section
 
 /-!
 # DLMF §2.11(v): exponentially-improved expansions (continued)
@@ -210,7 +214,7 @@ theorem gMom_zero_le_sqrt (A : ℝ) : ∃ K ρ₀ : ℝ, 0 ≤ K ∧ A + 1 ≤ �
             ((ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall fun u hu => by
               have : (0 : ℝ) < u := hu
               positivity))
-            sdiff_subset.eventuallyLE
+            sdiff_subset.eventuallySubset
       _ = gMom ρ m 2 / t ^ 2 := by rw [integral_div]; rfl
       _ ≤ gMom ρ m 0 / 4 := ?_
     · obtain ⟨hu0, huT⟩ := hu
@@ -474,7 +478,7 @@ theorem norm_Jint_le (A : ℝ) : ∃ C ρ₀ : ℝ, A + 1 ≤ ρ₀ ∧ ∀ ρ :
             ((ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall fun u hu => by
               have : (0 : ℝ) < u := hu
               positivity))
-            sdiff_subset.eventuallyLE
+            sdiff_subset.eventuallySubset
       _ = sρ * gMom ρ α.re 0 := by rw [integral_const_mul]; rfl
       _ ≤ sρ * (K * Real.exp (-ρ) / sρ) :=
           mul_le_mul_of_nonneg_left (hμ ρ hρρ₁ α.re hαre) hsρ.le

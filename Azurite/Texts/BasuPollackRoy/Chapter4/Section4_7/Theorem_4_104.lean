@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ProjectiveDifferentiable
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ProjectiveTopology
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ChartTransition
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.SClassClosure
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.InverseSmoothness
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.Theorem_3_25
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ProjectiveDifferentiable
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ProjectiveTopology
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ChartTransition
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.SClassClosure
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.InverseSmoothness
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.Theorem_3_25
+
+@[expose] public section
 
 /-!
 # BPR §4.7, Theorem 4.104 — infrastructure for the Projective Implicit Function Theorem

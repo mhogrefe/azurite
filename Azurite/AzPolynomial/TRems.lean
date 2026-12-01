@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Tru
-import Azurite.AzPolynomial.PRem
-import Azurite.AzPolynomial.Equiv.PRem
-import Azurite.AzPolynomial.Equiv.Algebra
+module
+
+public import Azurite.AzPolynomial.Tru
+public import Azurite.AzPolynomial.PRem
+public import Azurite.AzPolynomial.Equiv.PRem
+public import Azurite.AzPolynomial.Equiv.Algebra
+
+@[expose] public section
 
 /-!
 # Tree of possible signed pseudo-remainder sequences `TRems(P, Q)`

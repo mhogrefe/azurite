@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.Example_2_67
-import Azurite.AzMatrix.Equiv.Kronecker
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.Example_2_67
+public import Azurite.AzMatrix.Equiv.Kronecker
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # BPR Example 2.70: the matrix of signs as a tensor product

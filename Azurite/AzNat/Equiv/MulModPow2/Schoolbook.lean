@@ -7,12 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.MulModPow2.Schoolbook
-import Azurite.AzNat.Equiv.Mul.Basic
-import Azurite.AzNat.Equiv.ModPow2
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.Compare
-import Mathlib.Data.Nat.GCD.Basic
+module
+
+public import Azurite.AzNat.MulModPow2.Schoolbook
+public import Azurite.AzNat.Equiv.Mul.Basic
+public import Azurite.AzNat.Equiv.ModPow2
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.Compare
+public import Mathlib.Data.Nat.GCD.Basic
+public import Mathlib.Data.Nat.ModEq
+
+@[expose] public section
 
 /-!
 ## Correctness of `AzNat.mulSchoolbookModPow2`

@@ -7,18 +7,26 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section4
-import Mathlib.Analysis.Calculus.FDeriv.Partial
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.Calculus.TaylorIntegral
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Topology.TietzeExtension
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.MeasureTheory.Group.Measure
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section4
+public import Mathlib.Analysis.Calculus.FDeriv.Partial
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Topology.TietzeExtension
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.MeasureTheory.Group.Measure
+public import Mathlib.Tactic.ApplyAt
+public import Mathlib.Tactic.Have
+public import Mathlib.Tactic.Set
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+
+@[expose] public section
 
 /-!
 # DLMF §1.5: Calculus of Two or More Variables
@@ -1358,7 +1366,7 @@ theorem dlmf_1_5_31 {f : ℝ → ℝ → ℝ} {a b : ℝ} {φ₁ φ₂ : ℝ →
     have : (fun y => (regionX a b φ₁ φ₂).indicator (fun p : ℝ × ℝ => f p.1 p.2) (x, y)) =
         fun _ => 0 := by
       funext y
-      refine indicator_of_notMem (fun h => hx ⟨h.1, h.2.1⟩) _
+      refine indicator_of_notMem (fun h : (x, y) ∈ regionX a b φ₁ φ₂ => hx ⟨h.1, h.2.1⟩) _
     rw [this, integral_zero]
 
 /-- **DLMF 1.5.33–1.5.34**: for `f` continuous on `D = {c ≤ y ≤ d, ψ₁(y) ≤ x ≤ ψ₂(y)}`,
@@ -1386,7 +1394,7 @@ theorem dlmf_1_5_34 {f : ℝ → ℝ → ℝ} {c d : ℝ} {ψ₁ ψ₂ : ℝ →
     have : (fun x => (regionY c d ψ₁ ψ₂).indicator (fun p : ℝ × ℝ => f p.1 p.2) (x, y)) =
         fun _ => 0 := by
       funext x
-      refine indicator_of_notMem (fun h => hy ⟨h.1, h.2.1⟩) _
+      refine indicator_of_notMem (fun h : (x, y) ∈ regionY c d ψ₁ ψ₂ => hy ⟨h.1, h.2.1⟩) _
     rw [this, integral_zero]
 
 /-- **DLMF 1.5.35** (change of order of integration): if `D` has both forms 1.5.30 and 1.5.33
@@ -1503,7 +1511,7 @@ theorem dlmf_1_5_37 {f : ℝ → ℝ → ℝ → ℝ} {a b : ℝ} {φ₁ φ₂ :
     have : (fun q : ℝ × ℝ => D.indicator (fun p : ℝ × ℝ × ℝ => f p.1 p.2.1 p.2.2) (x, q)) =
         fun _ => 0 := by
       funext q
-      refine indicator_of_notMem (fun h => hx ⟨h.1, h.2.1⟩) _
+      refine indicator_of_notMem (fun h : (x, q) ∈ D => hx ⟨h.1, h.2.1⟩) _
     rw [this, integral_zero]
 
 /-! ### Double Riemann integrals -/
@@ -2245,7 +2253,7 @@ theorem isPiecewiseContinuousRect_extendByZero_regionX {f : ℝ → ℝ → ℝ}
         isOpen_lt continuous_snd (hφ₁.comp continuous_fst)
       refine (continuousAt_const (y := (0 : ℝ))).congr_of_eventuallyEq
         (Filter.eventuallyEq_of_mem (hW.mem_nhds hlt) fun q hq => ?_)
-      exact indicator_of_notMem (fun hqD => absurd hq (not_lt.mpr hqD.2.2.1)) _
+      exact indicator_of_notMem (fun hqD : q ∈ D => absurd hq (not_lt.mpr hqD.2.2.1)) _
     rcases lt_or_gt_of_ne hφ2 with hlt2 | hgt2
     · -- strictly between the graphs with `a < x < b`: `f* = f` nearby
       have hpa : a < p.1 := lt_of_le_of_ne hp.1.1 (Ne.symm ha)
@@ -2268,7 +2276,7 @@ theorem isPiecewiseContinuousRect_extendByZero_regionX {f : ℝ → ℝ → ℝ}
         isOpen_lt (hφ₂.comp continuous_fst) continuous_snd
       refine (continuousAt_const (y := (0 : ℝ))).congr_of_eventuallyEq
         (Filter.eventuallyEq_of_mem (hW.mem_nhds hgt2) fun q hq => ?_)
-      exact indicator_of_notMem (fun hqD => absurd hq (not_lt.mpr hqD.2.2.2)) _
+      exact indicator_of_notMem (fun hqD : q ∈ D => absurd hq (not_lt.mpr hqD.2.2.2)) _
 
 /-- Likewise for the region `D` of 1.5.33 (discontinuities along `x = ψ₁(y)`, `x = ψ₂(y)`,
 `y = c`, `y = d`). -/
@@ -2302,7 +2310,7 @@ theorem isPiecewiseContinuousRect_extendByZero_regionY {f : ℝ → ℝ → ℝ}
         isOpen_lt continuous_fst (hψ₁.comp continuous_snd)
       refine (continuousAt_const (y := (0 : ℝ))).congr_of_eventuallyEq
         (Filter.eventuallyEq_of_mem (hW.mem_nhds hlt) fun q hq => ?_)
-      exact indicator_of_notMem (fun hqD => absurd hq (not_lt.mpr hqD.2.2.1)) _
+      exact indicator_of_notMem (fun hqD : q ∈ D => absurd hq (not_lt.mpr hqD.2.2.1)) _
     rcases lt_or_gt_of_ne hψ2 with hlt2 | hgt2
     · have hpc : c < p.2 := lt_of_le_of_ne hp.2.1 (Ne.symm hc)
       have hpd : p.2 < d := lt_of_le_of_ne hp.2.2 hd
@@ -2323,7 +2331,7 @@ theorem isPiecewiseContinuousRect_extendByZero_regionY {f : ℝ → ℝ → ℝ}
         isOpen_lt (hψ₂.comp continuous_snd) continuous_fst
       refine (continuousAt_const (y := (0 : ℝ))).congr_of_eventuallyEq
         (Filter.eventuallyEq_of_mem (hW.mem_nhds hgt2) fun q hq => ?_)
-      exact indicator_of_notMem (fun hqD => absurd hq (not_lt.mpr hqD.2.2.2)) _
+      exact indicator_of_notMem (fun hqD : q ∈ D => absurd hq (not_lt.mpr hqD.2.2.2)) _
 
 /-- **DLMF 1.5.29 and 1.5.31, Riemann form**: for `f` continuous on
 `D = {a ≤ x ≤ b, φ₁(x) ≤ y ≤ φ₂(x)}` (`φ₁ ≤ φ₂` continuous) inside `R = [a, b] × [c, d]`, the

@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Lemma_4_15
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.ResEqResultant
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Proposition1_5
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.Algebra.Polynomial.FieldDivision
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Lemma_4_15
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.ResEqResultant
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Proposition1_5
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.Algebra.Polynomial.FieldDivision
+
+@[expose] public section
 
 /-!
 # BPR Proposition 4.16: resultant vanishes iff common factor

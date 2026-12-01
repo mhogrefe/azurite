@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.Notation_8_7
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.Algorithm_8_8
-import Mathlib.Algebra.Polynomial.Degree.SmallDegree
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.Notation_8_7
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.Algorithm_8_8
+public import Mathlib.Algebra.Polynomial.Degree.SmallDegree
+
+@[expose] public section
 
 /-!
 # BPR §8.1 Algorithm 8.10: Special translation

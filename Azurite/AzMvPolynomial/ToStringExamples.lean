@@ -177,7 +177,9 @@ section Dingbats
 -- Use single-character strings as labels
 def dingbats : List String := ["♠", "♥", "♦", "♣"]
 instance : Fact dingbats.Nodup := ⟨by decide⟩
-instance : Fact (ListVar.ListVarParsable dingbats) := ⟨by decide⟩
+-- `decide` cannot evaluate the characters of a non-ASCII string literal; `simp` can.
+instance : Fact (ListVar.ListVarParsable dingbats) :=
+  ⟨by simp [ListVar.ListVarParsable, dingbats, isPolySyntaxChar, ToString.toString]⟩
 
 private def d1 :=
   AzMvPolynomial.ofMonomials (n := dingbats.length) (R := AzInt) (ord := .Degrevlex) #[

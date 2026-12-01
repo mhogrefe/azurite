@@ -7,9 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section5GaussLegendre
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.ChebyshevGauss
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Orthogonality
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section5GaussLegendre
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.ChebyshevGauss
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Orthogonality
+public import Mathlib.Tactic.NthRewrite
+import all Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.ChebyshevGauss
+
+@[expose] public section
 
 /-!
 # DLMF §3.5(v): the Gauss–Chebyshev formulas

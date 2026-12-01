@@ -7,13 +7,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Div
-import Azurite.AzNat.Equiv.Basic
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.Sub
-import Azurite.AzNat.Equiv.Div.Schoolbook
-import Azurite.AzNat.Equiv.Div.DivModLimb2
-import Azurite.AzNat.Equiv.Mul.Dispatch
+module
+
+public import Azurite.AzNat.Div
+public import Azurite.AzNat.Equiv.Basic
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.Div.Schoolbook
+public import Azurite.AzNat.Equiv.Div.DivModLimb2
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite.AzNat
 

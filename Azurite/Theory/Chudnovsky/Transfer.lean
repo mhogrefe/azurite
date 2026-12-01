@@ -7,9 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Feldman.ExpPoly
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+module
+
+public import Azurite.Theory.Feldman.ExpPoly
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
 
 /-!
 # Transfer of a transcendence measure to an algebraic extension

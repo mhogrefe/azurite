@@ -10,8 +10,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Variable types for multivariate polynomials.
 -/
-import Mathlib.Order.Fin.Basic
-import Azurite.AzPolynomial.StringLemmas
+module
+
+public import Mathlib.Order.Fin.Basic
+public import Azurite.AzPolynomial.StringLemmas
+public import Batteries.Data.Char.Basic
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 
@@ -175,7 +183,7 @@ theorem parseSubscriptChars_natToSubscriptChars (n : ℕ) :
   exact parseNatChars_natToChars n
 
 /-- Convert a natural number to a string of Unicode subscript digits. -/
-private def natToSubscript (n : ℕ) : String := String.ofList (natToSubscriptChars n)
+def natToSubscript (n : ℕ) : String := String.ofList (natToSubscriptChars n)
 
 private theorem lowercase_not_syntax (c : Char) (hge : c.toNat ≥ 97) (hle : c.toNat ≤ 122) :
     ¬ isPolySyntaxChar c := by
@@ -350,7 +358,7 @@ namespace AbcVar
 def index {n : ℕ} (v : AbcVar n) : Fin n :=
   ⟨v.ch.toNat - 'a'.toNat, v.is_valid.2.2⟩
 
-private theorem index_injective {n : ℕ} : Function.Injective (index : AbcVar n → Fin n) := by
+theorem index_injective {n : ℕ} : Function.Injective (index : AbcVar n → Fin n) := by
   intro ⟨a, ha⟩ ⟨b, hb⟩ h
   simp only [index, Fin.mk.injEq] at h
   congr 1; rw [← Char.ofNat_toNat a, ← Char.ofNat_toNat b]; congr 1; omega
@@ -442,7 +450,7 @@ namespace AbcCapsVar
 def index {n : ℕ} (v : AbcCapsVar n) : Fin n :=
   ⟨v.ch.toNat - 'A'.toNat, v.is_valid.2.2⟩
 
-private theorem index_injective {n : ℕ} : Function.Injective (index : AbcCapsVar n → Fin n) := by
+theorem index_injective {n : ℕ} : Function.Injective (index : AbcCapsVar n → Fin n) := by
   intro ⟨a, ha⟩ ⟨b, hb⟩ h
   simp only [index, Fin.mk.injEq] at h
   congr 1; rw [← Char.ofNat_toNat a, ← Char.ofNat_toNat b]; congr 1; omega
@@ -522,11 +530,11 @@ end AbcCapsVar
 /-- Maps an abc-index (0 = 'a', ..., 25 = 'z') to an xyz-rank:
     x(0), y(1), z(2), w(3), v(4), ..., a(25).
     This generalizes the convention where the 4th spatial axis is 'w'. -/
-private def xyzRank (abcIdx : ℕ) : ℕ :=
+def xyzRank (abcIdx : ℕ) : ℕ :=
   if abcIdx ≥ 23 then abcIdx - 23 else 25 - abcIdx
 
 /-- Inverse of `xyzRank`: maps an xyz-rank back to an abc-index. -/
-private def xyzUnrank (rank : ℕ) : ℕ :=
+def xyzUnrank (rank : ℕ) : ℕ :=
   if rank < 3 then rank + 23 else 25 - rank
 
 private theorem xyzRank_xyzUnrank (r : ℕ) (h : r < 26) :
@@ -556,7 +564,7 @@ theorem xyzRank_injective :
     ∀ a b : ℕ, a ≤ 25 → b ≤ 25 → xyzRank a = xyzRank b → a = b := by
   intro a b ha hb h; simp [xyzRank] at h; split at h <;> split at h <;> omega
 
-private theorem index_injective {n : ℕ} : Function.Injective (index : XyzVar n → Fin n) := by
+theorem index_injective {n : ℕ} : Function.Injective (index : XyzVar n → Fin n) := by
   intro ⟨a, ha⟩ ⟨b, hb⟩ h
   simp only [index, Fin.mk.injEq] at h
   simp only [show 'a'.toNat = 97 from by decide,
@@ -662,7 +670,7 @@ namespace XyzCapsVar
 def index {n : ℕ} (v : XyzCapsVar n) : Fin n :=
   ⟨xyzRank (v.ch.toNat - 'A'.toNat), v.is_valid.2.2⟩
 
-private theorem index_injective {n : ℕ} : Function.Injective (index : XyzCapsVar n → Fin n) := by
+theorem index_injective {n : ℕ} : Function.Injective (index : XyzCapsVar n → Fin n) := by
   intro ⟨a, ha⟩ ⟨b, hb⟩ h
   simp only [index, Fin.mk.injEq] at h
   simp only [show 'A'.toNat = 65 from by decide,
@@ -757,11 +765,11 @@ end XyzCapsVar
 
 /-- Map a Greek lowercase char to its 0-based index
     (0 = α, ..., 16 = ρ, 17 = σ, ..., 23 = ω), skipping ς (U+03C2 = 962). -/
-private def greekCharIndex (c : Char) : ℕ :=
+def greekCharIndex (c : Char) : ℕ :=
   if c.toNat ≤ 961 then c.toNat - 945 else c.toNat - 946
 
 /-- Map a 0-based index to a Greek lowercase char. -/
-private def greekCharOfIndex (i : ℕ) : Char :=
+def greekCharOfIndex (i : ℕ) : Char :=
   Char.ofNat (if i ≤ 16 then i + 945 else i + 946)
 
 private theorem greekCharIndex_greekCharOfIndex (i : ℕ) (hi : i < 24) :
@@ -837,7 +845,7 @@ namespace GreekVar
 def index {n : ℕ} (v : GreekVar n) : Fin n :=
   ⟨greekCharIndex v.ch, v.is_valid.2.2.2⟩
 
-private theorem index_injective {n : ℕ} : Function.Injective (index : GreekVar n → Fin n) := by
+theorem index_injective {n : ℕ} : Function.Injective (index : GreekVar n → Fin n) := by
   intro ⟨a, ha⟩ ⟨b, hb⟩ h
   simp only [index, Fin.mk.injEq] at h
   have := greekCharIndex_injective a b ha.1 ha.2.1 ha.2.2.1 hb.1 hb.2.1 hb.2.2.1 h
@@ -914,11 +922,11 @@ end GreekVar
 
 /-- Map a Greek uppercase char to its 0-based index
     (0 = Α, ..., 16 = Ρ, 17 = Σ, ..., 23 = Ω), skipping unassigned U+03A2 (930). -/
-private def greekCapsCharIndex (c : Char) : ℕ :=
+def greekCapsCharIndex (c : Char) : ℕ :=
   if c.toNat ≤ 929 then c.toNat - 913 else c.toNat - 914
 
 /-- Map a 0-based index to a Greek uppercase char. -/
-private def greekCapsCharOfIndex (i : ℕ) : Char :=
+def greekCapsCharOfIndex (i : ℕ) : Char :=
   Char.ofNat (if i ≤ 16 then i + 913 else i + 914)
 
 private theorem greekCapsCharIndex_greekCapsCharOfIndex (i : ℕ) (hi : i < 24) :
@@ -992,7 +1000,7 @@ namespace GreekCapsVar
 def index {n : ℕ} (v : GreekCapsVar n) : Fin n :=
   ⟨greekCapsCharIndex v.ch, v.is_valid.2.2.2⟩
 
-private theorem index_injective {n : ℕ} : Function.Injective (index : GreekCapsVar n → Fin n) := by
+theorem index_injective {n : ℕ} : Function.Injective (index : GreekCapsVar n → Fin n) := by
   intro ⟨a, ha⟩ ⟨b, hb⟩ h
   simp only [index, Fin.mk.injEq] at h
   have := greekCapsCharIndex_injective a b ha.1 ha.2.1 ha.2.2.1 hb.1 hb.2.1 hb.2.2.1 h
@@ -1122,7 +1130,7 @@ instance {α : Type} [ToString α] [DecidableEq α] (l : List α) :
 
 /-- Search for a char list in the toString representations of a list.
     Returns the index of the first match, or `none`. -/
-private def findByToString [ToString α] : List α → List Char → Option ℕ
+def findByToString [ToString α] : List α → List Char → Option ℕ
   | [], _ => none
   | a :: as, cs =>
     if (toString a).toList = cs then some 0

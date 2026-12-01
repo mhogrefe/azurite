@@ -52,7 +52,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   the computable `Φ_{p^k}`-reduction kernel of the implementation
   phase.
 -/
-import Azurite.Texts.CohenLenstra.Method_10_3
+module
+
+public import Azurite.Texts.CohenLenstra.Method_10_3
+
+@[expose] public section
 
 namespace Azurite
 

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.PowBracket
-import Azurite.AzRat.Div
-import Azurite.AzNat.ShiftLeft
+module
+
+public import Azurite.AzFloat.PowBracket
+public import Azurite.AzRat.Div
+public import Azurite.AzNat.ShiftLeft
+
+@[expose] public section
 
 /-!
 ## The bracket of `q^y` for a rational `q > 0` and a float `y`, and the exact powers

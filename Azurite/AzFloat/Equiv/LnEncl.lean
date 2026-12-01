@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.LnEncl
-import Azurite.AzFloat.Equiv.LnBracket
-import Azurite.AzFloat.Equiv.Interval
-import Azurite.AzFloat.Equiv.DirectedRounding
+module
+
+public import Azurite.AzFloat.LnEncl
+public import Azurite.AzFloat.Equiv.LnBracket
+public import Azurite.AzFloat.Equiv.Interval
+public import Azurite.AzFloat.Equiv.DirectedRounding
+
+@[expose] public section
 
 /-!
 # Equivalence: the logarithm of an enclosure

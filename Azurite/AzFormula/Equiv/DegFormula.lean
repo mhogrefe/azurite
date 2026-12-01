@@ -15,10 +15,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   formula equals the `realization` of the corresponding BPR formula
   under the `liftPoly` bridge.
 -/
-import Azurite.AzFormula.DegFormula
-import Azurite.AzFormula.Equiv.Basic
-import Azurite.AzPolynomial.Equiv.Tru
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.DegFormula
+module
+
+public import Azurite.AzFormula.DegFormula
+public import Azurite.AzFormula.Equiv.Basic
+public import Azurite.AzPolynomial.Equiv.Tru
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_3.DegFormula
+
+@[expose] public section
 
 namespace Azurite
 

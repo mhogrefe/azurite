@@ -27,10 +27,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
     (the Horner evaluation computes it) and `lambdaAdj_reduceCycT`
     (it is `CL.lambdaHom` of Method (10.3) on the abstract model).
 -/
-import Azurite.AzPolyMod.Cyclotomic
-import Azurite.AzPolyMod.Equiv.GaussTower
-import Azurite.AzPolynomial.Equiv.Eval
-import Azurite.AzPolynomial.Equiv.Monomial
+module
+
+public import Azurite.AzPolyMod.Cyclotomic
+public import Azurite.AzPolyMod.Equiv.GaussTower
+public import Azurite.AzPolynomial.Equiv.Eval
+public import Azurite.AzPolynomial.Equiv.Monomial
+
+@[expose] public section
 
 namespace Azurite
 
@@ -43,8 +47,7 @@ theorem toPoly_cyclotomicPrimePow {R : Type _} [CommRing R] [DecidableEq R]
     [Nontrivial R] {p k : ℕ} (hp : p.Prime) (hk : 0 < k) :
     AzPolynomial.toPoly (cyclotomicPrimePow R p k) = cyclotomic (p ^ k) R := by
   rw [CL.cyclotomic_prime_pow_eq_sum hp hk]
-  apply Polynomial.ext
-  intro i
+  ext i
   rw [coeff_toPoly_eq, Polynomial.finsetSum_coeff, coeff_cyclotomicPrimePow]
   simp only [Polynomial.coeff_X_pow]
   have hP : 0 < p ^ (k - 1) := pow_pos hp.pos _
@@ -88,8 +91,7 @@ its size. -/
 theorem toPoly_eq_sum_coeff {R : Type _} [Semiring R] (q : AzPolynomial R)
     {m : ℕ} (hm : q.coeffs.size ≤ m) :
     AzPolynomial.toPoly q = ∑ i ∈ Finset.range m, Polynomial.C (q.coeff i) * Polynomial.X ^ i := by
-  apply Polynomial.ext
-  intro j
+  ext j
   rw [coeff_toPoly_eq, Polynomial.finsetSum_coeff]
   simp only [Polynomial.coeff_C_mul_X_pow]
   rw [Finset.sum_ite_eq]
@@ -103,8 +105,7 @@ theorem toPoly_normalize_ofFn {R : Type _} [Semiring R] [DecidableEq R] (m : ℕ
     (c : ℕ → R) :
     AzPolynomial.toPoly (normalize (Array.ofFn fun i : Fin m => c i))
       = ∑ i ∈ Finset.range m, Polynomial.C (c i) * Polynomial.X ^ i := by
-  apply Polynomial.ext
-  intro j
+  ext j
   rw [coeff_toPoly_eq, coeff_normalize, Polynomial.finsetSum_coeff]
   simp only [Polynomial.coeff_C_mul_X_pow, Array.getElem?_ofFn]
   rw [Finset.sum_ite_eq]

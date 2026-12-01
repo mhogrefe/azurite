@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.Algebra.MvPolynomial.Division
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.RingTheory.Ideal.Operations
-import Mathlib.Tactic.LinearCombination
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Definition1_13
+module
+
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.Algebra.MvPolynomial.Division
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.RingTheory.Ideal.Operations
+public import Mathlib.Tactic.LinearCombination
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_2.Definition1_13
+
+@[expose] public section
 
 /-!
 # BPR §4.4: the univariate case `k = 1`
@@ -107,7 +111,7 @@ theorem span_X_pair_not_isPrincipal :
   have hgunit : IsUnit g := by
     by_contra hgnu
     obtain ⟨h0, hh0⟩ := hgX0
-    have hp : Prime (MvPolynomial.X 0 : MvPolynomial (Fin 2) K) := MvPolynomial.X_prime
+    have hp : Prime (MvPolynomial.X 0 : MvPolynomial (Fin 2) K) := MvPolynomial.prime_X
     have hdvd : MvPolynomial.X 0 ∣ g * h0 := ⟨1, by rw [mul_one, hh0]⟩
     rcases hp.2.2 g h0 hdvd with hX0g | hX0h0
     · exact hX0_ndvd_X1 (hX0g.trans hgX1)

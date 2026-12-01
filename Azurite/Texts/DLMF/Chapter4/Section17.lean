@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section14
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.ComplexDeriv
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section14
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ComplexDeriv
+
+@[expose] public section
 
 /-!
 # DLMF §4.17 Special Values and Limits

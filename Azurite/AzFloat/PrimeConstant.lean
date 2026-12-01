@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Algorithm.PrimeSieve
-import Azurite.AzFloat.RoundScaled
-import Azurite.AzNat.OfLimbs
-import Azurite.AzNat.Parity
-import Azurite.AzNat.ShiftRight
+module
+
+public import Azurite.Algorithm.PrimeSieve
+public import Azurite.AzFloat.RoundScaled
+public import Azurite.AzNat.OfLimbs
+public import Azurite.AzNat.Parity
+public import Azurite.AzNat.ShiftRight
+
+@[expose] public section
 
 /-!
 # The prime constant

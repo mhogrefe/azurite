@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.AtanhSplit
-import Azurite.AzNat.ShiftLeft
+module
+
+public import Azurite.AzNat.AtanhSplit
+public import Azurite.AzNat.ShiftLeft
+
+@[expose] public section
 
 /-!
 ## Binary splitting for the exponential series at a dyadic rational

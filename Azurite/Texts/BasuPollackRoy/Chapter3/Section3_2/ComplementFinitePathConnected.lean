@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.SemialgebraicallyPathConnected
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.Proposition_3_7
-import Mathlib.GroupTheory.CosetCover
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.SemialgebraicallyPathConnected
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.Proposition_3_7
+public import Mathlib.GroupTheory.CosetCover
+
+@[expose] public section
 
 /-! # BPR §3.2 — the complement of a finite set is semialgebraically path connected
 

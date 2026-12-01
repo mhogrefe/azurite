@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.AffineCharts
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.SemialgebraicC
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.AffineCharts
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.SemialgebraicC
+
+@[expose] public section
 
 /-!
 # BPR §4.7: the chart overlaps are semialgebraic
@@ -24,7 +28,7 @@ namespace Azurite.BPR.Chapter4
 variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R] {k : ℕ}
 
 /-- The pulled-back chart overlap `φᵢ⁻¹(𝒰ᵢ ∩ 𝒰ⱼ) ⊆ Cᵏ`. -/
-def chartOverlap (i j : Fin (k + 1)) : Set (Fin k → Ri R) :=
+noncomputable def chartOverlap (i j : Fin (k + 1)) : Set (Fin k → Ri R) :=
   chartMap i ⁻¹' (chartSet i ∩ chartSet j)
 
 set_option linter.unusedSectionVars false in

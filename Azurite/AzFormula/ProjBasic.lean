@@ -19,12 +19,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `AzMvPolynomial.finSuccEquiv`). For projection of an arbitrary variable,
   see `azProjBasicAt`.
 -/
-import Azurite.AzFormula.LeafFormula
-import Azurite.AzFormula.Posgcd
-import Azurite.AzMvPolynomial.FinSuccEquiv
-import Azurite.AzInt.Instances
-import Azurite.AzInt.ParsableElement
-import Azurite.AzMvPolynomial.ParsableCoeff.AzInt
+module
+
+public import Azurite.AzFormula.LeafFormula
+public import Azurite.AzFormula.Posgcd
+public import Azurite.AzMvPolynomial.FinSuccEquiv
+public import Azurite.AzInt.Instances
+public import Azurite.AzInt.ParsableElement
+public import Azurite.AzMvPolynomial.ParsableCoeff.AzInt
+
+@[expose] public section
 
 namespace Azurite
 

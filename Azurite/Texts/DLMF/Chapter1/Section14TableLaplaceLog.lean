@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14TableLaplace
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14TableLaplace
+
+@[expose] public section
 
 /-!
 # DLMF Table 1.14.4: Laplace transforms of `g(t)/t` (rows 13–16)

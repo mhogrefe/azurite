@@ -59,10 +59,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   pseudorandom attempts succeed, and the `gcd` path backstop is
   characteristic-agnostic.
 -/
-import Azurite.AzPolynomial.GcdEuclid
-import Azurite.AzPolynomial.EqualDegreeSplitting
-import Azurite.AzPolynomial.Equiv.Compare
-import Azurite.AzZMod.Order
+module
+
+public import Azurite.AzPolynomial.GcdEuclidCsimp
+public import Azurite.AzPolynomial.EqualDegreeSplitting
+public import Azurite.AzPolynomial.Equiv.Compare
+public import Azurite.AzZMod.Order
+
+@[expose] public section
 
 namespace Azurite
 

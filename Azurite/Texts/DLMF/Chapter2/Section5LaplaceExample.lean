@@ -8,10 +8,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
-import Mathlib.Analysis.Normed.Module.Connected
-import Azurite.Texts.DLMF.Chapter1.Section14TableMellin
-import Azurite.Texts.DLMF.Chapter2.Section5LaplaceResidues
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Azurite.Texts.DLMF.Chapter1.Section14TableMellin
+public import Azurite.Texts.DLMF.Chapter2.Section5LaplaceResidues
+
+@[expose] public section
 
 /-!
 # DLMF §2.5(iii), Example (2.5.45–2.5.47): `ℒ[1/(1+t)](ζ)` as `ζ → 0+`, the residues

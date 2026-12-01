@@ -44,13 +44,17 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   … — is positive. In particular `gcd P 0` is the normalized `P` and
   `gcd 0 0 = 0`.
 -/
-import Azurite.AzMvPolynomial.Derivative
-import Azurite.AzPolynomial.FastMul
-import Azurite.AzMvPolynomial.Equiv.ExactDivCR
-import Azurite.AzMvPolynomial.FinSuccEquiv
-import Azurite.AzMvPolynomial.OfAzPolynomial
-import Azurite.AzMvPolynomial.ParsableCoeff.AzInt
-import Azurite.AzPolynomial.GcdTower
+module
+
+public import Azurite.AzMvPolynomial.Derivative
+public import Azurite.AzPolynomial.FastMul
+public import Azurite.AzMvPolynomial.Equiv.ExactDivCR
+public import Azurite.AzMvPolynomial.FinSuccEquiv
+public import Azurite.AzMvPolynomial.OfAzPolynomial
+public import Azurite.AzMvPolynomial.ParsableCoeff.AzInt
+public import Azurite.AzPolynomial.GcdTower
+
+@[expose] public section
 
 namespace Azurite
 

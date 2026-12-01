@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+module
+
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+
+@[expose] public section
 
 /-!
 # Fel'dman, Lemma 6: the coefficients of an exponential polynomial from its derivatives
@@ -263,7 +267,7 @@ theorem natDegree_shiftD_pow_le (l : ℂ) {P : ℂ[X]} {d : ℕ} (h : P.natDegre
   induction s with
   | zero => simpa using h
   | succ s ih =>
-    rw [pow_succ', Module.End.mul_apply]
+    rw [pow_succ', mul_apply_eq_comp]
     exact natDegree_shiftD_le l ih
 
 theorem l1_neg (P : ℂ[X]) : l1 (-P) = l1 P := by
@@ -278,7 +282,7 @@ theorem l1_negD_pow_le {A : ℂ[X]} {d : ℕ} (h : A.natDegree ≤ d) (t : ℕ) 
   induction t with
   | zero => simpa using h
   | succ t ih =>
-    rw [pow_succ', Module.End.mul_apply, LinearMap.neg_apply]
+    rw [pow_succ', mul_apply_eq_comp, LinearMap.neg_apply]
     refine ⟨?_, ?_⟩
     · rw [natDegree_neg]
       exact (natDegree_derivative_le _).trans (by omega)
@@ -304,10 +308,10 @@ theorem moment_eq (l : ℂ) (s : ℕ) (P : ℂ[X]) :
     abel
   rw [hsum, smul_pow, one_pow] at h
   have h2 := LinearMap.congr_fun h P
-  rw [LinearMap.smul_apply, Module.End.one_apply] at h2
+  rw [LinearMap.smul_apply, one_apply_eq_self] at h2
   rw [h2, LinearMap.sum_apply]
   refine Finset.sum_congr rfl fun t _ => ?_
-  rw [Module.End.mul_apply, Module.End.natCast_apply, Module.End.mul_apply, map_nsmul,
+  rw [mul_apply_eq_comp, natCast_apply_eq_smul, mul_apply_eq_comp, map_nsmul,
     map_nsmul]
 
 /-! ### The derivatives of an exponential polynomial -/
@@ -330,7 +334,7 @@ theorem iteratedDeriv_expPoly (q : ℕ) (P : ℕ → ℂ[X]) (s : ℕ) :
         ((hasDerivAt_id z).const_mul (l : ℂ)).cexp
       have h2 := h1.mul ((((shiftD (l : ℂ)) ^ s) (P l)).hasDerivAt z)
       refine h2.congr_deriv ?_
-      rw [pow_succ', Module.End.mul_apply, shiftD_apply, eval_add, eval_smul, smul_eq_mul]
+      rw [pow_succ', mul_apply_eq_comp, shiftD_apply, eval_add, eval_smul, smul_eq_mul]
       ring
     exact (HasDerivAt.fun_sum hd).deriv
 

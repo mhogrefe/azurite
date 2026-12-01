@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.AtanRatBracket
-import Azurite.AzFloat.Compare
+module
+
+public import Azurite.AzFloat.AtanRatBracket
+public import Azurite.AzFloat.Compare
+
+@[expose] public section
 
 /-!
 ## The bracket of `atan2 (y, x)`

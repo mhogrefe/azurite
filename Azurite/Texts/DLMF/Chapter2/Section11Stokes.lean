@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section11TerminantAsymp
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section11TerminantAsymp
+
+@[expose] public section
 
 /-!
 # DLMF §2.11(iv): Stokes phenomenon

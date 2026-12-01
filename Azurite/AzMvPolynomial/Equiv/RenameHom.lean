@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvPolynomial.Equiv.Rename
-import Azurite.AzMvPolynomial.Equiv.Algebra
-import Azurite.AzMvPolynomial.Equiv.AlgebraOfAlgebra
+module
+
+public import Azurite.AzMvPolynomial.Equiv.Rename
+public import Azurite.AzMvPolynomial.Equiv.Algebra
+public import Azurite.AzMvPolynomial.Equiv.AlgebraOfAlgebra
+
+@[expose] public section
 
 /-!
 # Bundled ring-hom and alg-equiv forms of `rename`

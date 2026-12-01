@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section6OlverError
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section6OlverError
+
+@[expose] public section
 
 /-!
 # DLMF §3.6(v), error analysis: Olver (1967a), §§9–10

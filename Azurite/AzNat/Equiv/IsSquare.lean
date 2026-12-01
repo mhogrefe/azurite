@@ -23,9 +23,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   if `n = k²` then `n % 256 = (k % 256)² % 256`, so a square always
   passes the filter.
 -/
-import Azurite.AzNat.IsSquare
-import Azurite.AzNat.Equiv.SqrtRem
-import Azurite.AzNat.Equiv.Square.Dispatch
+module
+
+public import Azurite.AzNat.IsSquare
+public import Azurite.AzNat.Equiv.SqrtRem
+public import Azurite.AzNat.Equiv.Square.Dispatch
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite.AzNat
 

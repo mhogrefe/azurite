@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.SecBracket
-import Azurite.AzFloat.Equiv.TanBracket
+module
+
+public import Azurite.AzFloat.SecBracket
+public import Azurite.AzFloat.Equiv.TanBracket
+
+@[expose] public section
 
 /-!
 # Equivalence: the bracket of `sec x`

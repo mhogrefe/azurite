@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.SturmTarskiTransfer
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.ParametrizedTarskiQuery
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.SemialgebraicFunctionTuple
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.GermPolynomial
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.SemialgebraicGermField
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.SturmTarskiTransfer
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.ParametrizedTarskiQuery
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.SemialgebraicFunctionTuple
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.GermPolynomial
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.SemialgebraicGermField
+
+@[expose] public section
 
 /-! # BPR §3.3 — the coefficient locus of a fixed distinct-root count is semialgebraic
 
@@ -99,7 +103,7 @@ omit [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R] in
 theorem coeffPoly_coeff (n : ℕ) (y : Fin n → R) (j : ℕ) :
     (coeffPoly n y).coeff j = if h : j < n then y ⟨j, h⟩ else 0 := by
   rw [coeffPoly, Polynomial.finsetSum_coeff]
-  simp only [Polynomial.coeff_monomial]
+  simp only [Polynomial.coeff_monomial_apply]
   split
   · next h =>
     rw [Finset.sum_eq_single (⟨j, h⟩ : Fin n)]
@@ -168,7 +172,7 @@ include hQdeg in
 `specializeAt Q u = P(u, ·)`. -/
 theorem coeffPoly_coeffMap_eq (u : Fin 1 → R) :
     coeffPoly (P.natDegree + 1) (coeffMap (P.natDegree + 1) Q u) = specializeAt Q u := by
-  refine Polynomial.ext fun j => ?_
+  ext j
   rw [coeffPoly_coeff, specializeAt, Polynomial.coeff_map, Pi.evalRingHom_apply]
   by_cases h : j < P.natDegree + 1
   · rw [dite_eq_left h]; rfl

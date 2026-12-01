@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.GammaBracket
+module
+
+public import Azurite.AzFloat.GammaBracket
+
+@[expose] public section
 
 /-!
 ## The bracket of the Beta function `B(a, b) = Γ(a) Γ(b) / Γ(a + b)`

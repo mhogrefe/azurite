@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.Proposition_2_68
-import Mathlib.LinearAlgebra.Matrix.Notation
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_4.Proposition_2_68
+public import Mathlib.LinearAlgebra.Matrix.Notation
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # The single-polynomial case of BPR Proposition 2.68

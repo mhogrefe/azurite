@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Algorithm.SlidingWindowPow
-import Azurite.AzNat.Instances
-import Azurite.AzNat.ToStringBase
+module
+
+public import Azurite.Algorithm.SlidingWindowPow
+public import Azurite.AzNat.Instances
+public import Azurite.AzNat.ToStringBase
+
+@[expose] public section
 
 /-!
 # Exponentiation for AzNat

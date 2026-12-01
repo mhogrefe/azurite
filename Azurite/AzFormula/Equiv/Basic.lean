@@ -11,8 +11,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Core equivalence proofs: mapAtom functor laws, formula conversion round-trips,
   and realization equivalence.
 -/
-import Azurite.AzFormula.Basic
-import Azurite.AzFormula.Realization
+module
+
+public import Azurite.AzFormula.Basic
+public import Azurite.AzFormula.Realization
+
+@[expose] public section
 
 namespace Azurite
 

@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.SemialgebraicPolynomial
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.SemialgebraicPolynomial
+
+@[expose] public section
 
 /-! # BPR §3.3 — germs of semialgebraic continuous functions at the right of the origin
 

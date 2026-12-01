@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_83
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.PNormIsSemialgebraic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_83
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.PNormIsSemialgebraic
+
+@[expose] public section
 
 /-! # A vector of semialgebraic coordinate functions is semialgebraic
 

@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.SinBracket
-import Azurite.AzFloat.Equiv.CosBracket
-import Azurite.AzFloat.Equiv.PowRatBracket
-import Azurite.AzFloat.Equiv.RatPowRat
+module
+
+public import Azurite.AzFloat.SinBracket
+public import Azurite.AzFloat.Equiv.CosBracket
+public import Azurite.AzFloat.Equiv.PowRatBracket
+public import Azurite.AzFloat.Equiv.RatPowRat
+
+@[expose] public section
 
 /-!
 # Equivalence: sign, irrationality and the tiny-argument path of `sin x`

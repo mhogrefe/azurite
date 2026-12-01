@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section4
-import Mathlib.Analysis.Distribution.Distribution
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section4
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Tactic.Have
+public import Mathlib.Tactic.Set
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+
+@[expose] public section
 
 /-!
 # DLMF §1.16(i): Test functions and distributions

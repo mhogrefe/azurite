@@ -7,8 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Pow2
-import Azurite.AzNat.Size
+module
+
+public import Azurite.AzNat.Pow2
+public import Azurite.AzNat.Size
+import all Init.Data.Nat.Power2.Basic
+
+@[expose] public section
 
 /-!
 # Base-2 logarithms of naturals

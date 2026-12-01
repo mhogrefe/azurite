@@ -7,9 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Order.Ring.Defs
-import Mathlib.Data.List.Basic
-import Mathlib.Basic.Sign.Basic
+module
+
+public import Mathlib.Algebra.Order.Ring.Defs
+public import Mathlib.Data.List.Basic
+public import Mathlib.Basic.Sign.Basic
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-! # BPR Section 2.2 — Notation 2.32: Sign variations
 

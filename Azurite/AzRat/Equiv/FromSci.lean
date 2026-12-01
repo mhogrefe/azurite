@@ -7,15 +7,23 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.FromSci
-import Azurite.AzRat.Equiv.ToSci
-import Azurite.AzRat.Equiv.Construct
-import Azurite.AzNat.Equiv.ParseBase
-import Azurite.AzNat.Equiv.OfLimbDigits
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Azurite.AzNat.Equiv.Pow
-import Azurite.AzNat.Equiv.Conversion
-import Mathlib.Data.List.TakeWhile
+module
+
+public import Azurite.AzRat.FromSci
+public import Azurite.AzRat.Equiv.ToSci
+public import Azurite.AzRat.Equiv.Construct
+public import Azurite.AzNat.Equiv.ParseBase
+public import Azurite.AzNat.Equiv.OfLimbDigits
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Azurite.AzNat.Equiv.Pow
+public import Azurite.AzNat.Equiv.Conversion
+public import Mathlib.Data.List.TakeWhile
+import all Init.Data.Repr
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Round trips between `toSci` and `fromSci`

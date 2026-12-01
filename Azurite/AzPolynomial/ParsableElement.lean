@@ -16,8 +16,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `AzPolynomial.ParseToString`, and derives the no-comma / no-semicolon
   properties through `AzMvPolynomial.char_notin_toCharsWith` at `XyzVar 1`.
 -/
-import Azurite.AzPolynomial.ParseToString
-import Azurite.AzMvPolynomial.ParsableElement
+module
+
+public import Azurite.AzPolynomial.ParseToString
+public import Azurite.AzMvPolynomial.ParsableElement
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 
@@ -53,11 +60,11 @@ variable {R : Type _} [CommSemiring R] [DecidableEq R] [NeZero (1 : R)] [Parsabl
 
 /-- List-of-Char serialization for `AzPolynomial`. The user-facing `toChars`
     returns a `String`; this unwraps to a `List Char` for `ParsableElement`. -/
-private def AzPolynomial.toCharList (p : AzPolynomial R) : List Char :=
+def AzPolynomial.toCharList (p : AzPolynomial R) : List Char :=
   (AzPolynomial.toChars p).toList
 
 /-- List-of-Char deserialization for `AzPolynomial`. -/
-private def AzPolynomial.parseCharList (cs : List Char) : Option (AzPolynomial R) :=
+def AzPolynomial.parseCharList (cs : List Char) : Option (AzPolynomial R) :=
   parseAzPolynomial (String.ofList cs)
 
 theorem AzPolynomial.parseCharList_toCharList (p : AzPolynomial R) :

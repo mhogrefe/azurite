@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.RatPowBracket
-import Azurite.AzFloat.Equiv.PowBracket
-import Azurite.AzFloat.Equiv.LnRat
-import Azurite.AzRat.Equiv.Div
-import Azurite.AzNat.Equiv.ShiftLeft
+module
+
+public import Azurite.AzFloat.RatPowBracket
+public import Azurite.AzFloat.Equiv.PowBracket
+public import Azurite.AzFloat.Equiv.LnRat
+public import Azurite.AzRat.Equiv.Div
+public import Azurite.AzNat.Equiv.ShiftLeft
+
+@[expose] public section
 
 /-!
 # Equivalence: the bracket of `q^y` and the exact rational powers
@@ -509,11 +513,11 @@ theorem irrational_div_rpow_of_not_pow {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b)
     exact hcore
   rcases le_or_gt 0 N with hN0 | hN0
   · obtain ⟨N', hN'⟩ : ∃ N' : ℕ, (N' : ℤ) = N := ⟨N.toNat, Int.toNat_of_nonneg hN0⟩
-    have hodd : Odd N' := by rw [← Int.odd_coe_nat, hN']; exact hN
+    have hodd : Odd N' := by rw [← Int.odd_natCast, hN']; exact hN
     have := hmain N' hodd
     rwa [show ((N : ℤ) : ℝ) = (N' : ℝ) by rw [← hN']; push_cast; rfl]
   · obtain ⟨N', hN'⟩ : ∃ N' : ℕ, (N' : ℤ) = -N := ⟨(-N).toNat, Int.toNat_of_nonneg (by omega)⟩
-    have hodd : Odd N' := by rw [← Int.odd_coe_nat, hN']; exact hN.neg
+    have hodd : Odd N' := by rw [← Int.odd_natCast, hN']; exact hN.neg
     have := hmain N' hodd
     have e : -(((N : ℤ) : ℝ)) = (N' : ℝ) := by
       have := congrArg (fun z : ℤ => (z : ℝ)) hN'

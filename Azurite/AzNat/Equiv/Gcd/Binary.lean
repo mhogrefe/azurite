@@ -7,17 +7,21 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Gcd.Binary
-import Azurite.AzNat.Equiv.Basic
-import Azurite.AzNat.Equiv.Conversion
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzNat.Equiv.Parity
-import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.Sub
-import Azurite.AzNat.Equiv.TrailingZeros
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Nat.Prime.Basic
+module
+
+public import Azurite.AzNat.Gcd.Binary
+public import Azurite.AzNat.Equiv.Basic
+public import Azurite.AzNat.Equiv.Conversion
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzNat.Equiv.Parity
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.TrailingZeros
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Data.Nat.Prime.Basic
+
+@[expose] public section
 
 namespace Azurite.AzNat
 
@@ -30,13 +34,13 @@ We prove `toNat_gcd : (gcd a b).toNat = Nat.gcd a.toNat b.toNat`.
 /-! ### Nat-level lemmas for binary GCD -/
 
 private theorem odd_div_two_pow_padicVal (n : Nat) (hn : n ≠ 0) :
-    Odd (n / 2 ^ padicValNat 2 n) := by
+    Odd (n / 2 ^ multiplicity 2 n) := by
   obtain ⟨k, m, hm_odd, h_eq⟩ := Nat.exists_eq_two_pow_mul_odd hn
   have hm_pos : m ≠ 0 := Odd.pos hm_odd |>.ne'
-  have hk_eq : k = padicValNat 2 n := by
-    rw [h_eq, padicValNat.mul (by positivity) hm_pos, padicValNat.prime_pow]
-    have : padicValNat 2 m = 0 := by
-      rw [padicValNat.eq_zero_of_not_dvd]
+  have hk_eq : k = multiplicity 2 n := by
+    rw [h_eq, Nat.multiplicity_mul (by positivity) hm_pos, Nat.multiplicity_prime_pow]
+    have : multiplicity 2 m = 0 := by
+      rw [multiplicity_eq_zero_of_not_dvd]
       intro h; have := hm_odd; rw [Nat.odd_iff] at this; omega
     omega
   rw [← hk_eq, h_eq, Nat.mul_div_cancel_left _ (by positivity)]
@@ -45,11 +49,11 @@ private theorem odd_div_two_pow_padicVal (n : Nat) (hn : n ≠ 0) :
 /-- When `b` is odd and `b < a`, `gcd(a,b) = gcd((a-b)/2^v, b)`. -/
 private theorem binary_gcd_step (a b : Nat) (hb : Odd b)
     (hab : b < a) :
-    Nat.gcd a b = Nat.gcd ((a - b) / 2 ^ padicValNat 2 (a - b)) b := by
+    Nat.gcd a b = Nat.gcd ((a - b) / 2 ^ multiplicity 2 (a - b)) b := by
   have h1 : Nat.gcd a b = Nat.gcd (a - b) b := by
     rw [Nat.gcd_comm a b, Nat.gcd_sub_self_left (by omega), Nat.gcd_comm]
-  set v := padicValNat 2 (a - b)
-  have h_dvd : 2 ^ v ∣ (a - b) := pow_padicValNat_dvd
+  set v := multiplicity 2 (a - b)
+  have h_dvd : 2 ^ v ∣ (a - b) := pow_multiplicity_dvd _ _
   have h_coprime : Nat.Coprime (2 ^ v) b :=
     Nat.Coprime.pow_left v (Odd.coprime_two_left hb)
   rw [h1]
@@ -127,9 +131,9 @@ theorem toNatLimbsList_shrLimbs (a : Array UInt64) (sh : Nat) :
       rw [h_V_eq, h_shift, h_pow_split,
           Nat.mul_div_mul_right _ _ (Nat.two_pow_pos _)]
 
-/-- `trailingZerosLimbs` on a non-empty AzNat gives `padicValNat 2`. -/
+/-- `trailingZerosLimbs` on a non-empty AzNat gives `multiplicity 2`. -/
 private theorem trailingZerosLimbs_eq (a : AzNat) (ha : a.limbs.size ≠ 0) :
-    trailingZerosLimbs a.limbs = padicValNat 2 a.toNat := by
+    trailingZerosLimbs a.limbs = multiplicity 2 a.toNat := by
   have h_ne : a ≠ 0 := by
     intro h
     exact ha (by show a.limbs.size = 0; have := congr_arg AzNat.limbs h; rw [this]; rfl)
@@ -197,7 +201,7 @@ private theorem trailingZerosLimbs_trimTrailingZeros_eq (a : Array UInt64) :
   termination_by a.size
   decreasing_by simp [Array.size_pop]; omega
 
-/-- `trailingZerosLimbs` on a raw array with nonzero value gives `padicValNat 2`.
+/-- `trailingZerosLimbs` on a raw array with nonzero value gives `multiplicity 2`.
 
     The proof constructs the trimmed `AzNat` via `ofLimbs` and uses the existing
     `trailingZerosLimbs_eq`.  The bridge is that `trailingZerosLimbs` only examines
@@ -205,7 +209,7 @@ private theorem trailingZerosLimbs_trimTrailingZeros_eq (a : Array UInt64) :
     trailing zero limbs (which `trimTrailingZeros` does) cannot change the result. -/
 private theorem trailingZerosLimbs_raw_eq (a : Array UInt64)
     (ha : toNatLimbsList a.toList ≠ 0) :
-    trailingZerosLimbs a = padicValNat 2 (toNatLimbsList a.toList) := by
+    trailingZerosLimbs a = multiplicity 2 (toNatLimbsList a.toList) := by
   rw [trailingZerosLimbs_trimTrailingZeros_eq]
   have h_toNat : (ofLimbs a).toNat = toNatLimbsList a.toList := toNat_ofLimbs a
   have h_ne : (ofLimbs a).toNat ≠ 0 := h_toNat ▸ ha
@@ -218,7 +222,7 @@ private theorem trailingZerosLimbs_raw_eq (a : Array UInt64)
 theorem toNatLimbsList_makeOddLimbs (a : Array UInt64)
     (ha : toNatLimbsList a.toList ≠ 0) :
     toNatLimbsList (makeOddLimbs a).toList =
-      toNatLimbsList a.toList / 2 ^ padicValNat 2 (toNatLimbsList a.toList) := by
+      toNatLimbsList a.toList / 2 ^ multiplicity 2 (toNatLimbsList a.toList) := by
   unfold makeOddLimbs
   rw [toNatLimbsList_trimTrailingZeros, toNatLimbsList_shrLimbs,
       trailingZerosLimbs_raw_eq a ha]
@@ -233,7 +237,7 @@ private theorem makeOddLimbs_size_pos (a : Array UInt64)
     List.length_eq_zero_iff.mp (by rw [Array.length_toList]; omega)
   have h_val : toNatLimbsList (makeOddLimbs a).toList = 0 := by rw [h_empty]; rfl
   rw [toNatLimbsList_makeOddLimbs a ha] at h_val
-  have h_pos : 0 < toNatLimbsList a.toList / 2 ^ padicValNat 2 (toNatLimbsList a.toList) :=
+  have h_pos : 0 < toNatLimbsList a.toList / 2 ^ multiplicity 2 (toNatLimbsList a.toList) :=
     Odd.pos (odd_div_two_pow_padicVal _ ha)
   omega
 
@@ -354,7 +358,7 @@ theorem gcdOddLimbs_correct (a b : Array UInt64) (fuel : Nat)
         set diff := makeOddLimbs (subSameLengthLimbs a b 0 0 a.size hA hB).1 with hdiff
         have h_diff_val : toNatLimbsList diff.toList =
             (toNatLimbsList a.toList - toNatLimbsList b.toList) /
-              2 ^ padicValNat 2 (toNatLimbsList a.toList - toNatLimbsList b.toList) := by
+              2 ^ multiplicity 2 (toNatLimbsList a.toList - toNatLimbsList b.toList) := by
           rw [hdiff, toNatLimbsList_makeOddLimbs _ h_sub_ne, h_sub_eq]
         have h_diff_odd : Odd (toNatLimbsList diff.toList) := by
           rw [h_diff_val]; exact odd_div_two_pow_padicVal _ (by omega)
@@ -364,18 +368,19 @@ theorem gcdOddLimbs_correct (a b : Array UInt64) (fuel : Nat)
         refine ih diff b h_diff_pos hb h_diff_odd hb_odd ?_
           (back?_makeOddLimbs _) hb_trim h_diff_odd.pos hb_pos
         -- Fuel sufficiency: diff_val + b_val ≤ 2^fuel'
-        have h_padic_ge : 1 ≤ padicValNat 2 (toNatLimbsList a.toList - toNatLimbsList b.toList) := by
+        have h_padic_ge : 1 ≤ multiplicity 2
+            (toNatLimbsList a.toList - toNatLimbsList b.toList) := by
           rw [Nat.one_le_iff_ne_zero]
           intro h0
-          have := padicValNat.eq_zero_iff.mp h0
+          have := Nat.multiplicity_eq_zero_iff.mp h0
           have h_even := (Nat.Odd.sub_odd ha_odd hb_odd).two_dvd
           omega
         have h_diff_le : toNatLimbsList diff.toList ≤
             (toNatLimbsList a.toList - toNatLimbsList b.toList) / 2 := by
           rw [h_diff_val]
-          have : 2 ≤ 2 ^ padicValNat 2 (toNatLimbsList a.toList - toNatLimbsList b.toList) := by
+          have : 2 ≤ 2 ^ multiplicity 2 (toNatLimbsList a.toList - toNatLimbsList b.toList) := by
             calc (2 : Nat) = 2 ^ 1 := by ring
-              _ ≤ 2 ^ padicValNat 2 (toNatLimbsList a.toList - toNatLimbsList b.toList) :=
+              _ ≤ 2 ^ multiplicity 2 (toNatLimbsList a.toList - toNatLimbsList b.toList) :=
                 Nat.pow_le_pow_right (by omega) h_padic_ge
           exact Nat.div_le_div_left this (by positivity)
         calc toNatLimbsList diff.toList + toNatLimbsList b.toList
@@ -417,7 +422,7 @@ theorem gcdOddLimbs_correct (a b : Array UInt64) (fuel : Nat)
         set diff := makeOddLimbs (subSameLengthLimbs b a 0 0 b.size hA' hB').1 with hdiff
         have h_diff_val : toNatLimbsList diff.toList =
             (toNatLimbsList b.toList - toNatLimbsList a.toList) /
-              2 ^ padicValNat 2 (toNatLimbsList b.toList - toNatLimbsList a.toList) := by
+              2 ^ multiplicity 2 (toNatLimbsList b.toList - toNatLimbsList a.toList) := by
           rw [hdiff, toNatLimbsList_makeOddLimbs _ h_sub_ne, h_sub_eq]
         have h_diff_odd : Odd (toNatLimbsList diff.toList) := by
           rw [h_diff_val]; exact odd_div_two_pow_padicVal _ (by omega)
@@ -427,18 +432,19 @@ theorem gcdOddLimbs_correct (a b : Array UInt64) (fuel : Nat)
         refine ih a diff ha h_diff_pos ha_odd h_diff_odd ?_
           ha_trim (back?_makeOddLimbs _) ha_pos h_diff_odd.pos
         -- Fuel sufficiency
-        have h_padic_ge : 1 ≤ padicValNat 2 (toNatLimbsList b.toList - toNatLimbsList a.toList) := by
+        have h_padic_ge : 1 ≤ multiplicity 2
+            (toNatLimbsList b.toList - toNatLimbsList a.toList) := by
           rw [Nat.one_le_iff_ne_zero]
           intro h0
-          have := padicValNat.eq_zero_iff.mp h0
+          have := Nat.multiplicity_eq_zero_iff.mp h0
           have h_even := (Nat.Odd.sub_odd hb_odd ha_odd).two_dvd
           omega
         have h_diff_le : toNatLimbsList diff.toList ≤
             (toNatLimbsList b.toList - toNatLimbsList a.toList) / 2 := by
           rw [h_diff_val]
-          have : 2 ≤ 2 ^ padicValNat 2 (toNatLimbsList b.toList - toNatLimbsList a.toList) := by
+          have : 2 ≤ 2 ^ multiplicity 2 (toNatLimbsList b.toList - toNatLimbsList a.toList) := by
             calc (2 : Nat) = 2 ^ 1 := by ring
-              _ ≤ 2 ^ padicValNat 2 (toNatLimbsList b.toList - toNatLimbsList a.toList) :=
+              _ ≤ 2 ^ multiplicity 2 (toNatLimbsList b.toList - toNatLimbsList a.toList) :=
                 Nat.pow_le_pow_right (by omega) h_padic_ge
           exact Nat.div_le_div_left this (by positivity)
         calc toNatLimbsList a.toList + toNatLimbsList diff.toList
@@ -492,7 +498,7 @@ theorem gcdOddLimbs_correct (a b : Array UInt64) (fuel : Nat)
         set diff := makeOddLimbs (trimTrailingZeros (subGeqLimbs a b 0 a.size 0 b.size hA hB h_ge ha hb).1) with hdiff
         have h_diff_val : toNatLimbsList diff.toList =
             (toNatLimbsList a.toList - toNatLimbsList b.toList) /
-              2 ^ padicValNat 2 (toNatLimbsList a.toList - toNatLimbsList b.toList) := by
+              2 ^ multiplicity 2 (toNatLimbsList a.toList - toNatLimbsList b.toList) := by
           rw [hdiff, toNatLimbsList_makeOddLimbs _ h_trim_ne, h_trim_eq]
         have h_diff_odd : Odd (toNatLimbsList diff.toList) := by
           rw [h_diff_val]; exact odd_div_two_pow_padicVal _ (by omega)
@@ -502,17 +508,18 @@ theorem gcdOddLimbs_correct (a b : Array UInt64) (fuel : Nat)
         refine ih diff b h_diff_pos hb h_diff_odd hb_odd ?_
           (back?_makeOddLimbs _) hb_trim h_diff_odd.pos hb_pos
         -- Fuel sufficiency
-        have h_padic_ge : 1 ≤ padicValNat 2 (toNatLimbsList a.toList - toNatLimbsList b.toList) := by
+        have h_padic_ge : 1 ≤ multiplicity 2
+            (toNatLimbsList a.toList - toNatLimbsList b.toList) := by
           rw [Nat.one_le_iff_ne_zero]; intro h0
-          have := padicValNat.eq_zero_iff.mp h0
+          have := Nat.multiplicity_eq_zero_iff.mp h0
           have h_even := (Nat.Odd.sub_odd ha_odd hb_odd).two_dvd
           omega
         have h_diff_le : toNatLimbsList diff.toList ≤
             (toNatLimbsList a.toList - toNatLimbsList b.toList) / 2 := by
           rw [h_diff_val]
-          have : 2 ≤ 2 ^ padicValNat 2 (toNatLimbsList a.toList - toNatLimbsList b.toList) := by
+          have : 2 ≤ 2 ^ multiplicity 2 (toNatLimbsList a.toList - toNatLimbsList b.toList) := by
             calc (2 : Nat) = 2 ^ 1 := by ring
-              _ ≤ 2 ^ padicValNat 2 (toNatLimbsList a.toList - toNatLimbsList b.toList) :=
+              _ ≤ 2 ^ multiplicity 2 (toNatLimbsList a.toList - toNatLimbsList b.toList) :=
                 Nat.pow_le_pow_right (by omega) h_padic_ge
           exact Nat.div_le_div_left this (by positivity)
         calc toNatLimbsList diff.toList + toNatLimbsList b.toList
@@ -562,7 +569,7 @@ theorem gcdOddLimbs_correct (a b : Array UInt64) (fuel : Nat)
         set diff := makeOddLimbs (trimTrailingZeros (subGeqLimbs b a 0 b.size 0 a.size hA hB h_ge hb ha).1) with hdiff
         have h_diff_val : toNatLimbsList diff.toList =
             (toNatLimbsList b.toList - toNatLimbsList a.toList) /
-              2 ^ padicValNat 2 (toNatLimbsList b.toList - toNatLimbsList a.toList) := by
+              2 ^ multiplicity 2 (toNatLimbsList b.toList - toNatLimbsList a.toList) := by
           rw [hdiff, toNatLimbsList_makeOddLimbs _ h_trim_ne, h_trim_eq]
         have h_diff_odd : Odd (toNatLimbsList diff.toList) := by
           rw [h_diff_val]; exact odd_div_two_pow_padicVal _ (by omega)
@@ -572,17 +579,18 @@ theorem gcdOddLimbs_correct (a b : Array UInt64) (fuel : Nat)
         refine ih a diff ha h_diff_pos ha_odd h_diff_odd ?_
           ha_trim (back?_makeOddLimbs _) ha_pos h_diff_odd.pos
         -- Fuel sufficiency
-        have h_padic_ge : 1 ≤ padicValNat 2 (toNatLimbsList b.toList - toNatLimbsList a.toList) := by
+        have h_padic_ge : 1 ≤ multiplicity 2
+            (toNatLimbsList b.toList - toNatLimbsList a.toList) := by
           rw [Nat.one_le_iff_ne_zero]; intro h0
-          have := padicValNat.eq_zero_iff.mp h0
+          have := Nat.multiplicity_eq_zero_iff.mp h0
           have h_even := (Nat.Odd.sub_odd hb_odd ha_odd).two_dvd
           omega
         have h_diff_le : toNatLimbsList diff.toList ≤
             (toNatLimbsList b.toList - toNatLimbsList a.toList) / 2 := by
           rw [h_diff_val]
-          have : 2 ≤ 2 ^ padicValNat 2 (toNatLimbsList b.toList - toNatLimbsList a.toList) := by
+          have : 2 ≤ 2 ^ multiplicity 2 (toNatLimbsList b.toList - toNatLimbsList a.toList) := by
             calc (2 : Nat) = 2 ^ 1 := by ring
-              _ ≤ 2 ^ padicValNat 2 (toNatLimbsList b.toList - toNatLimbsList a.toList) :=
+              _ ≤ 2 ^ multiplicity 2 (toNatLimbsList b.toList - toNatLimbsList a.toList) :=
                 Nat.pow_le_pow_right (by omega) h_padic_ge
           exact Nat.div_le_div_left this (by positivity)
         calc toNatLimbsList a.toList + toNatLimbsList diff.toList
@@ -593,21 +601,21 @@ theorem gcdOddLimbs_correct (a b : Array UInt64) (fuel : Nat)
 
 /-! ### Main theorem -/
 
-/-- Helper: `padicValNat 2 (n / 2^k)` when `2^k | n` and `n ≠ 0`. -/
-private theorem padicValNat_div_pow (n k : Nat) (hn : n ≠ 0) (hk : k ≤ padicValNat 2 n) :
-    padicValNat 2 (n / 2 ^ k) = padicValNat 2 n - k := by
-  have h_dvd : 2 ^ k ∣ n := Nat.dvd_trans (Nat.pow_dvd_pow 2 hk) pow_padicValNat_dvd
+/-- Helper: `multiplicity 2 (n / 2^k)` when `2^k | n` and `n ≠ 0`. -/
+private theorem padicValNat_div_pow (n k : Nat) (hn : n ≠ 0) (hk : k ≤ multiplicity 2 n) :
+    multiplicity 2 (n / 2 ^ k) = multiplicity 2 n - k := by
+  have h_dvd : 2 ^ k ∣ n := Nat.dvd_trans (Nat.pow_dvd_pow 2 hk) (pow_multiplicity_dvd _ _)
   have h_ne : n / 2 ^ k ≠ 0 := by
     intro h
     have h1 : 2 ^ k ≤ n := Nat.le_of_dvd (Nat.pos_of_ne_zero hn) h_dvd
     have h2 : n / 2 ^ k > 0 := Nat.div_pos h1 (Nat.two_pow_pos _)
     omega
   have h_factor : n = 2 ^ k * (n / 2 ^ k) := (Nat.mul_div_cancel' h_dvd).symm
-  calc padicValNat 2 (n / 2 ^ k)
-      = k + padicValNat 2 (n / 2 ^ k) - k := by omega
-    _ = padicValNat 2 (2 ^ k * (n / 2 ^ k)) - k := by
-        rw [padicValNat.mul (by positivity) h_ne, padicValNat.prime_pow]
-    _ = padicValNat 2 n - k := by rw [← h_factor]
+  calc multiplicity 2 (n / 2 ^ k)
+      = k + multiplicity 2 (n / 2 ^ k) - k := by omega
+    _ = multiplicity 2 (2 ^ k * (n / 2 ^ k)) - k := by
+        rw [Nat.multiplicity_mul (by positivity) h_ne, Nat.multiplicity_prime_pow]
+    _ = multiplicity 2 n - k := by rw [← h_factor]
 
 /-- Two Euclid steps at least halve the second argument. -/
 private lemma two_mul_mod_lt (b r : ℕ) (hr : 0 < r) (hrb : r < b) : 2 * (b % r) < b := by
@@ -697,15 +705,15 @@ theorem toNat_gcdBinary (a b : AzNat) : (gcdBinary a b).toNat = Nat.gcd a.toNat 
       have h_b_ne : b.toNat ≠ 0 := fun h => hb0 ((toNat_eq_zero_iff b).mp h)
       have h_a_pos : 0 < a.toNat := Nat.pos_of_ne_zero h_a_ne
       have h_b_pos : 0 < b.toNat := Nat.pos_of_ne_zero h_b_ne
-      -- trailingZerosLimbs gives padicValNat
-      have h_tzA_eq : tzA = padicValNat 2 a.toNat := trailingZerosLimbs_eq a ha0
-      have h_tzB_eq : tzB = padicValNat 2 b.toNat := trailingZerosLimbs_eq b hb0
+      -- trailingZerosLimbs gives multiplicity
+      have h_tzA_eq : tzA = multiplicity 2 a.toNat := trailingZerosLimbs_eq a ha0
+      have h_tzB_eq : tzB = multiplicity 2 b.toNat := trailingZerosLimbs_eq b hb0
       -- commonTz = min va vb
-      have h_ctz_le_va : commonTz ≤ padicValNat 2 a.toNat := by
+      have h_ctz_le_va : commonTz ≤ multiplicity 2 a.toNat := by
         show min tzA tzB ≤ _; rw [h_tzA_eq]; exact Nat.min_le_left _ _
-      have h_ctz_le_vb : commonTz ≤ padicValNat 2 b.toNat := by
+      have h_ctz_le_vb : commonTz ≤ multiplicity 2 b.toNat := by
         show min tzA tzB ≤ _; rw [h_tzB_eq]; exact Nat.min_le_right _ _
-      have h_ctz_eq : commonTz = min (padicValNat 2 a.toNat) (padicValNat 2 b.toNat) := by
+      have h_ctz_eq : commonTz = min (multiplicity 2 a.toNat) (multiplicity 2 b.toNat) := by
         show min tzA tzB = _; rw [h_tzA_eq, h_tzB_eq]
       -- shrLimbs values
       have h_shr_a : toNatLimbsList (shrLimbs a.limbs commonTz).toList =
@@ -716,9 +724,9 @@ theorem toNat_gcdBinary (a b : AzNat) : (gcdBinary a b).toNat = Nat.gcd a.toNat 
         rw [toNatLimbsList_shrLimbs]; rfl
       -- These are nonzero (since commonTz ≤ padicVal, division is exact and > 0)
       have h_dvd_a : 2 ^ commonTz ∣ a.toNat :=
-        Nat.dvd_trans (Nat.pow_dvd_pow 2 h_ctz_le_va) pow_padicValNat_dvd
+        Nat.dvd_trans (Nat.pow_dvd_pow 2 h_ctz_le_va) (pow_multiplicity_dvd _ _)
       have h_dvd_b : 2 ^ commonTz ∣ b.toNat :=
-        Nat.dvd_trans (Nat.pow_dvd_pow 2 h_ctz_le_vb) pow_padicValNat_dvd
+        Nat.dvd_trans (Nat.pow_dvd_pow 2 h_ctz_le_vb) (pow_multiplicity_dvd _ _)
       have h_shr_a_ne : toNatLimbsList (shrLimbs a.limbs commonTz).toList ≠ 0 := by
         rw [h_shr_a]; intro h
         have := Nat.div_pos (Nat.le_of_dvd h_a_pos h_dvd_a) (Nat.two_pow_pos _)
@@ -729,20 +737,20 @@ theorem toNat_gcdBinary (a b : AzNat) : (gcdBinary a b).toNat = Nat.gcd a.toNat 
         omega
       -- makeOddLimbs gives the odd part
       have h_aOdd_val : toNatLimbsList aOdd.toList =
-          a.toNat / 2 ^ padicValNat 2 a.toNat := by
+          a.toNat / 2 ^ multiplicity 2 a.toNat := by
         show toNatLimbsList (makeOddLimbs (shrLimbs a.limbs commonTz)).toList = _
         rw [toNatLimbsList_makeOddLimbs _ h_shr_a_ne, h_shr_a,
             padicValNat_div_pow _ _ h_a_ne h_ctz_le_va,
             Nat.div_div_eq_div_mul, ← Nat.pow_add]
-        have : commonTz + (padicValNat 2 a.toNat - commonTz) = padicValNat 2 a.toNat := by omega
+        have : commonTz + (multiplicity 2 a.toNat - commonTz) = multiplicity 2 a.toNat := by omega
         rw [this]
       have h_bOdd_val : toNatLimbsList bOdd.toList =
-          b.toNat / 2 ^ padicValNat 2 b.toNat := by
+          b.toNat / 2 ^ multiplicity 2 b.toNat := by
         show toNatLimbsList (makeOddLimbs (shrLimbs b.limbs commonTz)).toList = _
         rw [toNatLimbsList_makeOddLimbs _ h_shr_b_ne, h_shr_b,
             padicValNat_div_pow _ _ h_b_ne h_ctz_le_vb,
             Nat.div_div_eq_div_mul, ← Nat.pow_add]
-        have : commonTz + (padicValNat 2 b.toNat - commonTz) = padicValNat 2 b.toNat := by omega
+        have : commonTz + (multiplicity 2 b.toNat - commonTz) = multiplicity 2 b.toNat := by omega
         rw [this]
       -- aOdd and bOdd are odd
       have h_aOdd_odd : Odd (toNatLimbsList aOdd.toList) := by
@@ -762,14 +770,14 @@ theorem toNat_gcdBinary (a b : AzNat) : (gcdBinary a b).toNat = Nat.gcd a.toNat 
       -- Use the loop invariant
       have h_aOdd_lt : toNatLimbsList aOdd.toList < 2 ^ (64 * a.limbs.size) := by
         rw [h_aOdd_val]
-        calc a.toNat / 2 ^ padicValNat 2 a.toNat
+        calc a.toNat / 2 ^ multiplicity 2 a.toNat
             ≤ a.toNat := Nat.div_le_self _ _
           _ < 2 ^ (64 * a.limbs.size) := by
               rw [show a.toNat = toNatLimbsList a.limbs.toList from rfl]
               exact toNatLimbsList_lt_pow _
       have h_bOdd_lt : toNatLimbsList bOdd.toList < 2 ^ (64 * b.limbs.size) := by
         rw [h_bOdd_val]
-        calc b.toNat / 2 ^ padicValNat 2 b.toNat
+        calc b.toNat / 2 ^ multiplicity 2 b.toNat
             ≤ b.toNat := Nat.div_le_self _ _
           _ < 2 ^ (64 * b.limbs.size) := by
               rw [show b.toNat = toNatLimbsList b.limbs.toList from rfl]
@@ -792,14 +800,14 @@ theorem toNat_gcdBinary (a b : AzNat) : (gcdBinary a b).toNat = Nat.gcd a.toNat 
       -- Goal: gcd(a/2^va, b/2^vb) * 2^commonTz = gcd(a, b)
       rw [h_ctz_eq]
       -- Decompose: a = 2^va * a', b = 2^vb * b'
-      set va := padicValNat 2 a.toNat
-      set vb := padicValNat 2 b.toNat
+      set va := multiplicity 2 a.toNat
+      set vb := multiplicity 2 b.toNat
       set a' := a.toNat / 2 ^ va
       set b' := b.toNat / 2 ^ vb
       have h_a_decomp : a.toNat = 2 ^ va * a' :=
-        (Nat.mul_div_cancel' pow_padicValNat_dvd).symm
+        (Nat.mul_div_cancel' (pow_multiplicity_dvd _ _)).symm
       have h_b_decomp : b.toNat = 2 ^ vb * b' :=
-        (Nat.mul_div_cancel' pow_padicValNat_dvd).symm
+        (Nat.mul_div_cancel' (pow_multiplicity_dvd _ _)).symm
       have h_a_odd : Odd a' := odd_div_two_pow_padicVal _ h_a_ne
       have h_b_odd : Odd b' := odd_div_two_pow_padicVal _ h_b_ne
       -- gcd(a, b) = 2^min(va,vb) * gcd(a', b')

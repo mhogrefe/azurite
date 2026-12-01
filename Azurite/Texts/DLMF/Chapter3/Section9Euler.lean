@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section9
-import Mathlib.Algebra.Group.ForwardDiff
-import Mathlib.Analysis.Real.Pi.Leibniz
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Data.Nat.Choose.Bounds
-import Mathlib.Data.Nat.Choose.Sum
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section9
+public import Mathlib.Algebra.Group.ForwardDiff
+public import Mathlib.Analysis.Real.Pi.Leibniz
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Data.Nat.Choose.Bounds
+public import Mathlib.Data.Nat.Choose.Sum
+
+@[expose] public section
 
 /-!
 # DLMF §3.9(ii): Euler's transformation of series

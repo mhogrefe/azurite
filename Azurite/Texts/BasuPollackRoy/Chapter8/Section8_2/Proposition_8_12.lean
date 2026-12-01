@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Orthogonality
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.EuclideanBall
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Example_2_10
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Basis.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Orthogonality
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.EuclideanBall
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Example_2_10
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Basis.Basic
+
+@[expose] public section
 
 /-!
 # BPR §8.2.1 Proposition 8.12: Hadamard's inequality

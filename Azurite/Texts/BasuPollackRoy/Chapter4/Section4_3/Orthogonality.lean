@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Data.Matrix.Mul
-import Mathlib.LinearAlgebra.Basis.Defs
-import Mathlib.LinearAlgebra.Matrix.DotProduct
-import Mathlib.LinearAlgebra.LinearIndependent.Basic
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.QuadraticForm
+module
+
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.LinearAlgebra.Basis.Defs
+public import Mathlib.LinearAlgebra.Matrix.DotProduct
+public import Mathlib.LinearAlgebra.LinearIndependent.Basic
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.QuadraticForm
+
+@[expose] public section
 
 /-!
 # BPR §4.3.1: Euclidean structure for quadratic forms
@@ -64,7 +68,7 @@ open Matrix Submodule Set
 
 /-- The Gram–Schmidt recursion `w₁ = v₁`, `wᵢ = vᵢ − ∑_{j<i} μ_{i,j} wⱼ` with
 `μ_{i,j} = (vᵢ · wⱼ)/(wⱼ · wⱼ)`, written with the dot product as inner product. -/
-private noncomputable def gs (v : Fin n → (Fin n → R)) : Fin n → (Fin n → R)
+noncomputable def gs (v : Fin n → (Fin n → R)) : Fin n → (Fin n → R)
   | i => v i - ∑ j : Finset.Iio i,
             ((v i ⬝ᵥ gs v j) / (gs v j ⬝ᵥ gs v j)) • gs v j
   termination_by i => i
@@ -88,7 +92,7 @@ private theorem gs_mem_span (v : Fin n → (Fin n → R)) (j : Fin n) :
     (Submodule.sum_mem _ fun k hk => ?_)
   have hkj : k < j := Finset.mem_Iio.1 hk
   refine smul_mem _ _ ?_
-  exact span_mono (image_mono fun a (ha : a ≤ k) => ha.trans hkj.le) (ih k hkj)
+  exact span_mono (image_mono fun a (ha : a ∈ {a | a ≤ k}) => le_trans ha hkj.le) (ih k hkj)
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in
 /-- The triangular property in the form required by the statement. -/
@@ -103,7 +107,7 @@ private theorem gs_sub_mem_span (v : Fin n → (Fin n → R)) (i : Fin n) :
   refine Submodule.neg_mem _ (Submodule.sum_mem _ fun k hk => ?_)
   have hki : k < i := Finset.mem_Iio.1 hk
   refine smul_mem _ _ ?_
-  refine span_mono (image_mono fun a (ha : a ≤ k) => lt_of_le_of_lt ha hki) ?_
+  refine span_mono (image_mono fun a (ha : a ∈ {a | a ≤ k}) => lt_of_le_of_lt ha hki) ?_
   exact gs_mem_span v k
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in

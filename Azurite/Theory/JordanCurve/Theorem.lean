@@ -12,14 +12,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.JordanCurve.Brouwer
-import Azurite.Theory.JordanCurve.Counting
-import Mathlib.Algebra.Ring.IsFormallyReal
-import Mathlib.Analysis.Complex.Tietze
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Order.CompletePartialOrder
-import Mathlib.RingTheory.SimpleRing.Principal
-import Mathlib.Topology.GDelta.MetrizableSpace
+module
+
+public import Azurite.Theory.JordanCurve.Brouwer
+public import Azurite.Theory.JordanCurve.Counting
+public import Mathlib.Algebra.Ring.IsFormallyReal
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.Topology.GDelta.MetrizableSpace
+
+@[expose] public section
 
 /- Changes from jordan_pick: namespace moved under `Azurite`, minimal imports instead of
 `import Mathlib`, long lines wrapped. -/
@@ -1115,7 +1119,7 @@ theorem vertical_meets_arc (hbr : BrouwerFPT) {J : Set Plane}
 
 /-- A path piece `f : ℝ → Plane`, continuous on `[-1,1]`, as a `Path (f (-1)) (f 1)`
 over `unitInterval` (reparametrized by `s ↦ 2s-1`). -/
-private noncomputable def pathOfPiece {f : ℝ → Plane}
+noncomputable def pathOfPiece {f : ℝ → Plane}
     (hf : ContinuousOn f (Icc (-1:ℝ) 1)) : Path (f (-1)) (f 1) :=
   Path.mk ⟨fun s : unitInterval => f (2 * (s : ℝ) - 1), by
       refine hf.comp_continuous (by fun_prop) (fun s => ?_)
@@ -2195,7 +2199,7 @@ private lemma isPreconnected_rect_compl :
   rw [hEq]; exact hADBC
 
 /-- Straight segment from `P` to `Q`, reparametrized on `[-1,1]`. -/
-private noncomputable def segP (P Q : Plane) : ℝ → Plane := fun t => P + ((t + 1) / 2) • (Q - P)
+noncomputable def segP (P Q : Plane) : ℝ → Plane := fun t => P + ((t + 1) / 2) • (Q - P)
 
 private lemma segP_cont (P Q : Plane) : Continuous (segP P Q) := by unfold segP; fun_prop
 

@@ -35,11 +35,18 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Theorem 4.2.2 follows by the rank-divisibility characterization:
   `p ∣ U_j ↔ r_f(p) ∣ j`.
 -/
-import Azurite.Texts.CrandallPomerance.Chapter4.LucasSequences
-import Mathlib.NumberTheory.LegendreSymbol.Basic
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Algebra.Polynomial.SpecificDegree
-import Mathlib.Algebra.CharP.Algebra
+module
+
+public import Azurite.Texts.CrandallPomerance.Chapter4.LucasSequences
+public import Mathlib.NumberTheory.LegendreSymbol.Basic
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Algebra.Polynomial.SpecificDegree
+public import Mathlib.Algebra.CharP.Algebra
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_a_b
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_b_c
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_b_d
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_c_a
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_d_a
-import Mathlib.Data.List.TFAE
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_a_b
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_b_c
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_b_d
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_c_a
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_d_a
+public import Mathlib.Data.List.TFAE
+
+@[expose] public section
 
 /-!
 # BPR Theorem 2.11: Characterizations of Real Closed Fields

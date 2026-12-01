@@ -28,10 +28,17 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   one-line induction.  Reducing modulo `2^p − 1` by shift-and-fold
   instead of general division is a future optimization.
 -/
-import Azurite.AzNat.Square
-import Azurite.AzNat.Div
-import Azurite.AzNat.Pow2
-import Azurite.AzNat.Equiv.Basic
+module
+
+public import Azurite.AzNat.Square
+public import Azurite.AzNat.Div
+public import Azurite.AzNat.Pow2
+public import Azurite.AzNat.Equiv.Basic
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

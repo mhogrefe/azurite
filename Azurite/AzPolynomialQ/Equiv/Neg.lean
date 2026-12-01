@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomialQ.Neg
-import Azurite.AzPolynomialQ.Equiv.Basic
-import Azurite.AzPolynomial.Equiv.Neg
+module
+
+public import Azurite.AzPolynomialQ.Neg
+public import Azurite.AzPolynomialQ.Equiv.Basic
+public import Azurite.AzPolynomial.Equiv.Neg
+
+@[expose] public section
 
 open Polynomial
 

@@ -15,8 +15,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   comma-space-separated element list (no surrounding brackets on rows). For `m = 0 ∨ n = 0`
   there are no entries and the dimensions are spelled out: `"[]_{m,n}"` (e.g. `"[]_{4,0}"`).
 -/
-import Azurite.AzVector.Parse
-import Azurite.AzMatrix.Basic
+module
+
+public import Azurite.AzVector.Parse
+public import Azurite.AzMatrix.Basic
+import all Init.Data.Repr
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

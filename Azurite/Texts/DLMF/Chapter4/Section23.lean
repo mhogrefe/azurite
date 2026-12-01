@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter4.Section15
-import Azurite.Texts.DLMF.Chapter4.Section16
-import Azurite.Texts.DLMF.Chapter4.Section13Converge
-import Mathlib.Analysis.SpecialFunctions.Arcosh
-import Mathlib.Basic.Real.Sign
-import Azurite.Texts.DLMF.Chapter4.Section21
-import Azurite.Texts.DLMF.Chapter1.Section9
+module
+
+public import Azurite.Texts.DLMF.Chapter4.Section15
+public import Azurite.Texts.DLMF.Chapter4.Section16
+public import Azurite.Texts.DLMF.Chapter4.Section13Converge
+public import Mathlib.Analysis.SpecialFunctions.Arcosh
+public import Mathlib.Basic.Real.Sign
+public import Azurite.Texts.DLMF.Chapter4.Section21
+public import Azurite.Texts.DLMF.Chapter1.Section9
+
+@[expose] public section
 
 /-!
 # DLMF §4.23 Inverse Trigonometric Functions
@@ -123,7 +127,7 @@ def arctanGen (z : ℂ) : Set ℂ :=
     w = ∫ s in (0 : ℝ)..1, γ' s / (1 + γ s ^ 2)}
 
 /-- **DLMF 4.23.6** (general values): `Arccot z = Arctan(1/z)`. -/
-def arccotGen (z : ℂ) : Set ℂ := arctanGen (1 / z)
+noncomputable def arccotGen (z : ℂ) : Set ℂ := arctanGen (1 / z)
 
 theorem one_add_sq_eq_mul_I (γ : ℂ) : 1 + γ ^ 2 = (1 + I * γ) * (1 - I * γ) := by
   ring_nf; rw [I_sq]; ring

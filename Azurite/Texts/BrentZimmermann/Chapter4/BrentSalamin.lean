@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BrentZimmermann.Chapter4.EllipticEAGM
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import Azurite.Texts.BrentZimmermann.Chapter4.EllipticEAGM
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 /-!
 # Brent–Zimmermann §4.8.2: Salamin's formula for `π`

@@ -54,9 +54,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `Mul`/`Square`, exactly Remark (3.8)'s design, so the same
   proven routine serves `ℤ/nℤ` and `A`.
 -/
-import Azurite.Texts.CohenLenstra.Impl_4_4
-import Azurite.Texts.CohenLenstra.Lemma_7_23
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_1_3
+module
+
+public import Azurite.Texts.CohenLenstra.Impl_4_4
+public import Azurite.Texts.CohenLenstra.Lemma_7_23
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_1_3
+
+@[expose] public section
 
 namespace Azurite
 

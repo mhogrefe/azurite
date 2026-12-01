@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section5
-import Azurite.Texts.DLMF.Chapter2.Section5Rectangle
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section5
+public import Azurite.Texts.DLMF.Chapter2.Section5Rectangle
+
+@[expose] public section
 
 /-!
 # DLMF §2.5(i): the shift of the contour (2.5.6–2.5.7)

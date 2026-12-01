@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Combinatorics.RisingFallingFactorial
-import Azurite.AzNat.Equiv.Combinatorics.Factorial
-import Azurite.AzNat.Equiv.Conversion
-import Azurite.AzNat.Equiv.Sub
-import Azurite.AzNat.Equiv.SumProduct
+module
+
+public import Azurite.AzNat.Combinatorics.RisingFallingFactorial
+public import Azurite.AzNat.Equiv.Combinatorics.Factorial
+public import Azurite.AzNat.Equiv.Conversion
+public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.SumProduct
+
+@[expose] public section
 
 /-!
 ## Correctness of `AzNat.risingFactorial` and `AzNat.fallingFactorial`
@@ -37,11 +41,11 @@ theorem toNat_factorialQuotient (a b : ℕ) (h : b ≤ a) :
     intro h0; rw [h0, zero_mul] at hfac; exact Nat.factorial_ne_zero a hfac
   have hdvd : Q ∣ a ! := ⟨b !, hfac⟩
   have hexp : ∀ p, Nat.Prime p →
-      legendreExp p a a - legendreExp p b b = padicValNat p Q := by
+      legendreExp p a a - legendreExp p b b = multiplicity p Q := by
     intro p hp
     have := Fact.mk hp
     rw [legendreExp_eq_padicValNat p a hp, legendreExp_eq_padicValNat p b hp, hfac,
-      padicValNat.mul hQne (Nat.factorial_ne_zero b)]
+      Nat.multiplicity_mul hQne (Nat.factorial_ne_zero b)]
     omega
   unfold factorialQuotient factorialQuotientExps
   rw [toNat_hShiftLeft, Nat.shiftLeft_eq, hexp 2 Nat.prime_two,
@@ -52,10 +56,10 @@ theorem toNat_factorialQuotient (a b : ℕ) (h : b ≤ a) :
     toFinset_oddPrimes]
   rw [Finset.prod_congr rfl (fun p hp => by
     rw [hexp p (Finset.mem_filter.mp (Finset.mem_erase.mp hp).2).2])]
-  have hfull := Nat.prod_pow_prime_padicValNat Q hQne (a ! + 1)
+  have hfull := Nat.prod_pow_prime_multiplicity Q hQne (a ! + 1)
     (Nat.lt_succ_of_le (Nat.le_of_dvd (Nat.factorial_pos a) hdvd))
-  have hsub : ∏ p ∈ (Finset.range (a + 1)).filter Nat.Prime, p ^ padicValNat p Q
-      = ∏ p ∈ (Finset.range (a ! + 1)).filter Nat.Prime, p ^ padicValNat p Q := by
+  have hsub : ∏ p ∈ (Finset.range (a + 1)).filter Nat.Prime, p ^ multiplicity p Q
+      = ∏ p ∈ (Finset.range (a ! + 1)).filter Nat.Prime, p ^ multiplicity p Q := by
     apply Finset.prod_subset
     · intro p hp
       simp only [Finset.mem_filter, Finset.mem_range] at hp ⊢
@@ -65,7 +69,7 @@ theorem toNat_factorialQuotient (a b : ℕ) (h : b ≤ a) :
       have hgt : a < p := by
         by_contra h
         exact hnp ⟨by omega, hp.2⟩
-      rw [padicValNat.eq_zero_of_not_dvd (fun h =>
+      rw [multiplicity_eq_zero_of_not_dvd (fun h =>
         absurd ((Nat.Prime.dvd_factorial hp.2).mp (h.trans hdvd)) (by omega)), pow_zero]
   rw [← hsub] at hfull
   conv_rhs => rw [← hfull]
@@ -78,7 +82,7 @@ theorem toNat_factorialQuotient (a b : ℕ) (h : b ≤ a) :
       simp only [Finset.mem_filter, Finset.mem_range]
       omega
     rw [Finset.erase_eq_of_notMem hnot,
-      padicValNat.eq_zero_of_not_dvd (fun hd =>
+      multiplicity_eq_zero_of_not_dvd (fun hd =>
         absurd ((Nat.Prime.dvd_factorial Nat.prime_two).mp (hd.trans hdvd)) (by omega)),
       pow_zero, mul_one]
 

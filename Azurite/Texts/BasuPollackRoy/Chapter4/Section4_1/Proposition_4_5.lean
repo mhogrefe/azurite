@@ -7,12 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Factorization
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Notation_2_18
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_a_b
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_b_c
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Notation_4_1
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Remark_4_4
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Factorization
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Notation_2_18
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_a_b
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_b_c
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Notation_4_1
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Remark_4_4
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # BPR Proposition 4.5: Sign of the discriminant
@@ -247,7 +254,7 @@ where `quadRoots (c, d) = {ι c + ι d · i, ι c - ι d · i}` for the
 canonical `i ∈ Ri R`. -/
 
 /-- The two roots in `Ri R` of an irreducible quadratic factor over `R`. -/
-private noncomputable def quadRoots (cd : R × R) : Multiset (Ri R) :=
+noncomputable def quadRoots (cd : R × R) : Multiset (Ri R) :=
   {algebraMap R (Ri R) cd.1 + algebraMap R (Ri R) cd.2 * Ri.i R,
    algebraMap R (Ri R) cd.1 - algebraMap R (Ri R) cd.2 * Ri.i R}
 
@@ -526,25 +533,25 @@ private lemma offdiag_multiset_partition {α : Type*} [DecidableEq α]
     ring
 
 /-- The `LL` piece of the off-diagonal product. -/
-private noncomputable abbrev offdiag_LL (linears : Multiset R) : Ri R :=
+noncomputable abbrev offdiag_LL (linears : Multiset R) : Ri R :=
   (((linears.map (algebraMap R (Ri R)) ×ˢ linears.map (algebraMap R (Ri R)) -
       (linears.map (algebraMap R (Ri R))).map (fun a => (a, a))).map
       (fun ab : Ri R × Ri R => ab.1 - ab.2)).prod)
 
 /-- The `LQ` piece (real × complex) of the off-diagonal product. -/
-private noncomputable abbrev offdiag_LQ
+noncomputable abbrev offdiag_LQ
     (linears : Multiset R) (quadratics : Multiset (R × R)) : Ri R :=
   ((linears.map (algebraMap R (Ri R)) ×ˢ quadratics.bind quadRoots).map
       (fun ab : Ri R × Ri R => ab.1 - ab.2)).prod
 
 /-- The `QL` piece (complex × real) of the off-diagonal product. -/
-private noncomputable abbrev offdiag_QL
+noncomputable abbrev offdiag_QL
     (linears : Multiset R) (quadratics : Multiset (R × R)) : Ri R :=
   ((quadratics.bind quadRoots ×ˢ linears.map (algebraMap R (Ri R))).map
       (fun ab : Ri R × Ri R => ab.1 - ab.2)).prod
 
 /-- The `QQ` piece (complex × complex off-diagonal) of the off-diagonal product. -/
-private noncomputable abbrev offdiag_QQ (quadratics : Multiset (R × R)) : Ri R :=
+noncomputable abbrev offdiag_QQ (quadratics : Multiset (R × R)) : Ri R :=
   ((quadratics.bind quadRoots ×ˢ quadratics.bind quadRoots -
       (quadratics.bind quadRoots).map (fun a => (a, a))).map
       (fun ab : Ri R × Ri R => ab.1 - ab.2)).prod

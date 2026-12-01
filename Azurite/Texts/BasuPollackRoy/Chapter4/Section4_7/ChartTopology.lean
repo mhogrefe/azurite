@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ChartOverlap
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ComplexPolySemialgebraic
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Topology
-import Mathlib.Topology.Order
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ChartOverlap
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ComplexPolySemialgebraic
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.Topology
+public import Mathlib.Topology.Order
+
+@[expose] public section
 
 /-!
 # BPR §4.7: the chart overlaps are open

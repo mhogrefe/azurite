@@ -7,10 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Data.Int.GCD
-import Mathlib.Data.Nat.GCD.Basic
-import Mathlib.Data.Rat.Defs
-import Azurite.AzPolynomial.Basic
+module
+
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Data.Nat.GCD.Basic
+public import Mathlib.Data.Rat.Defs
+public import Azurite.AzPolynomial.Basic
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # AzPolynomialQ: Rational Polynomials with Shared Denominator

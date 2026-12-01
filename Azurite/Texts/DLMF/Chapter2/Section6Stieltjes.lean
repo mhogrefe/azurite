@@ -8,12 +8,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
+module
 
-import Azurite.Texts.DLMF.Chapter1.Section14Stieltjes
-import Azurite.Texts.DLMF.Chapter1.Section14TableMellin
-import Azurite.Texts.DLMF.Chapter2.Section5LaplaceGrowth
-import Azurite.Texts.DLMF.Chapter2.Section6
+public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
+
+public import Azurite.Texts.DLMF.Chapter1.Section14Stieltjes
+public import Azurite.Texts.DLMF.Chapter1.Section14TableMellin
+public import Azurite.Texts.DLMF.Chapter2.Section5LaplaceGrowth
+public import Azurite.Texts.DLMF.Chapter2.Section6
+
+@[expose] public section
 
 /-!
 # DLMF §2.6(ii): Stieltjes Transform — definitions and convergence

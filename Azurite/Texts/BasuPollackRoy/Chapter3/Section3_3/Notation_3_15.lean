@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Proposition_3_13
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_84
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Proposition_3_13
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_84
+
+@[expose] public section
 
 /-! # BPR §3.3 — Notation 3.15: composition with germs
 

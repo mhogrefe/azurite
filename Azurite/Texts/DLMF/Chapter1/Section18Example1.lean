@@ -7,8 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section18Spectral
-import Azurite.Texts.DLMF.Chapter1.Section8
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section18Spectral
+public import Azurite.Texts.DLMF.Chapter1.Section8
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 /-!
 # DLMF §1.18(v), Example 1: three simple cases with `q = 0`, `X = [0, π]`

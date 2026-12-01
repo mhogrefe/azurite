@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_34
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Lemma_2_41
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Lemma_2_43
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_34
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Lemma_2_41
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Lemma_2_43
+
+@[expose] public section
 
 /-!
 # BPR Proposition 2.44: Sign variations of `A · (X − x)` for normal `A`, `x > 0`

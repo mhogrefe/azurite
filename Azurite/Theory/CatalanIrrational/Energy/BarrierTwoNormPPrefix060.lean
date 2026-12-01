@@ -14,8 +14,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Azurite.Theory.CatalanIrrational.Energy.BarrierTailPairRational
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Azurite.Theory.CatalanIrrational.Energy.BarrierTailPairRational
+
+@[expose] public section
 
 namespace OAI
 

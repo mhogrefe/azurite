@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.GenPochhammer
-import Azurite.AzFloat.Equiv.PochhammerWidth
+module
+
+public import Azurite.AzFloat.GenPochhammer
+public import Azurite.AzFloat.Equiv.PochhammerWidth
+
+@[expose] public section
 
 /-!
 # Equivalence: the generalized Pochhammer symbol

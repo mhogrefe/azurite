@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRationalFunction.Parse
-import Azurite.AzPolynomial.Eval
-import Azurite.AzInt.Pow
+module
+
+public import Azurite.AzRationalFunction.Parse
+public import Azurite.AzPolynomial.Eval
+public import Azurite.AzInt.Pow
+
+@[expose] public section
 
 /-!
 # Evaluation at a point

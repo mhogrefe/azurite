@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Polynomial.Coeff
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
+module
+
+public import Mathlib.Algebra.Polynomial.Coeff
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
+
+@[expose] public section
 
 /-! # BPR Section 1.3 — Truncation `Tru_i(Q)`
 
@@ -41,7 +45,7 @@ of `Tru_i(Q)` is `Q.coeff j` when `j ≤ i`, and `0` otherwise. -/
     (Q : Polynomial R) (j : ℕ) :
     (truncate i Q).coeff j = if j ≤ i then Q.coeff j else 0 := by
   rw [truncate, Polynomial.finsetSum_coeff]
-  simp only [Polynomial.coeff_monomial, Finset.sum_ite_eq', Finset.mem_range,
+  simp only [Polynomial.coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range,
     Nat.lt_succ_iff]
 
 /-- The `natDegree` of a truncation is at most `i`. -/

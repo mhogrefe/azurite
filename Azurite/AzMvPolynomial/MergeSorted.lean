@@ -14,7 +14,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   coefficient from the second list before combining.  This is the common
   engine behind both addition (`f = id`) and subtraction (`f = Neg.neg`).
 -/
-import Azurite.AzMvPolynomial.Basic
+module
+
+public import Azurite.AzMvPolynomial.Basic
+
+@[expose] public section
 
 namespace Azurite
 open AzMvPolynomial

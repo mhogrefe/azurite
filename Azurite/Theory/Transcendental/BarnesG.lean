@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.Transcendental.GlaisherKinkelin
+module
+
+public import Azurite.Theory.Transcendental.GlaisherKinkelin
+
+@[expose] public section
 
 /-!
 # The Barnes `G`-function on the real line

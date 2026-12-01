@@ -11,11 +11,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 Copyright (c) 2025 Azurite contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Azurite.AzPolynomial.FastMul
-import Azurite.AzPolynomial.Mul
-import Azurite.AzPolynomial.Monomial
-import Azurite.AzPolynomial.Add
-import Azurite.AzPolynomial.Parse
+module
+
+public import Azurite.AzPolynomial.FastMul
+public import Azurite.AzPolynomial.Mul
+public import Azurite.AzPolynomial.Monomial
+public import Azurite.AzPolynomial.Add
+public import Azurite.AzPolynomial.Parse
+
+@[expose] public section
 
 /-! # BPR Algorithm 8.10 — Special Translation
 

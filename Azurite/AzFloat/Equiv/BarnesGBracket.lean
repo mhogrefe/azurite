@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.BarnesGBracket
-import Azurite.AzFloat.Equiv.GlaisherKinkelin
-import Azurite.AzFloat.Equiv.BetaBracket
-import Azurite.Theory.Transcendental.BarnesG
+module
+
+public import Azurite.AzFloat.BarnesGBracket
+public import Azurite.AzFloat.Equiv.GlaisherKinkelin
+public import Azurite.AzFloat.Equiv.BetaBracket
+public import Azurite.Theory.Transcendental.BarnesG
+
+@[expose] public section
 
 /-!
 # The bracket of the Barnes `G`-function encloses

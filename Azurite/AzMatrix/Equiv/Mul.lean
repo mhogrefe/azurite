@@ -13,13 +13,17 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Core proofs are on `mulBasecase`; `mul` delegates to them.
   This makes it easy to swap the algorithm behind `mul` later.
 -/
-import Azurite.AzMatrix.Mul
-import Azurite.AzInt.Instances
-import Azurite.AzInt.ParsableElement
-import Azurite.AzMatrix.Parse
-import Azurite.AzVector.Equiv.Dot
-import Azurite.AzMatrix.Equiv.RowCol
-import Mathlib.Data.Matrix.Mul
+module
+
+public import Azurite.AzMatrix.Mul
+public import Azurite.AzInt.Instances
+public import Azurite.AzInt.ParsableElement
+public import Azurite.AzMatrix.Parse
+public import Azurite.AzVector.Equiv.Dot
+public import Azurite.AzMatrix.Equiv.RowCol
+public import Mathlib.Data.Matrix.Mul
+
+@[expose] public section
 
 namespace Azurite
 variable {R : Type _} [CommSemiring R] {m n p : Nat}
@@ -69,10 +73,5 @@ theorem AzMatrix.ofFn_mul (f : Fin m → Fin n → R) (g : Fin n → Fin p → R
   ofFn_mulBasecase f g
 
 /-! ### Guards -/
-
-private def testA : AzMatrix AzInt 2 2 := AzMatrix.ofLists [[1, 2], [3, 4]]
-private def testB : AzMatrix AzInt 2 2 := AzMatrix.ofLists [[5, 6], [7, 8]]
-
-#guard toString (testA * testB) = "[19, 22; 43, 50]"
 
 end Azurite

@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section6FractionalExpansion
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section6FractionalExpansion
+
+@[expose] public section
 
 /-!
 # DLMF §2.6(iii), Example: `f(t) = t^{1−α}/(1 + t)`, 2.6.48–2.6.52

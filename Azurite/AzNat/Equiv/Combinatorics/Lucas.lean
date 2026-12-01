@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Combinatorics.Lucas
-import Azurite.AzNat.Equiv.Combinatorics.Fibonacci
-import Azurite.AzNat.Equiv.Sub
+module
+
+public import Azurite.AzNat.Combinatorics.Lucas
+public import Azurite.AzNat.Equiv.Combinatorics.Fibonacci
+public import Azurite.AzNat.Equiv.Sub
+
+@[expose] public section
 
 /-!
 ## Correctness of `AzNat.lucasNumber` and `AzNat.lucasNumberPair`

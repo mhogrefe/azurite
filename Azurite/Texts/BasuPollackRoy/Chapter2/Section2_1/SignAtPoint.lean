@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_20
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_4
-import Mathlib.Basic.Sign.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_20
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_4
+public import Mathlib.Basic.Sign.Basic
+
+@[expose] public section
 
 /-!
 # Sign of a Polynomial to the Right / Left of a Point and at ±∞

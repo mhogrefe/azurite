@@ -14,15 +14,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.FieldTheory.RatFunc.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import Azurite.Theory.CatalanIrrational.Arithmetic.PalindromicPrimeGeom
-import Azurite.Theory.CatalanIrrational.Estimates.PalindromicReversalMultiplicities
+module
+
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.FieldTheory.RatFunc.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Ring
+public import Azurite.Theory.CatalanIrrational.Arithmetic.PalindromicPrimeGeom
+public import Azurite.Theory.CatalanIrrational.Estimates.PalindromicReversalMultiplicities
+
+@[expose] public section
 
 namespace OAI
 

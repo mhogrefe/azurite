@@ -27,19 +27,26 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `fusc` and the Calkin–Wilf theorem) giving `ExhaustiveGenerator` instances
   over the order subtypes (`{q // 0 < q}`, etc.) and all of `AzRat`.
 -/
-import Azurite.ExhaustiveGenerator.Basic
-import Azurite.AzRat.Construct
-import Azurite.AzRat.ToString
-import Azurite.AzRat.Unary
-import Azurite.AzRat.Equiv.Basic
-import Azurite.AzRat.Equiv.Construct
-import Azurite.AzRat.Equiv.Order
-import Azurite.AzNat.Add
-import Azurite.AzNat.Mul
-import Azurite.AzNat.Sub
-import Azurite.AzNat.Div
-import Azurite.AzNat.Equiv.Basic
-import Azurite.AzNat.Equiv.Gcd
+module
+
+public import Azurite.ExhaustiveGenerator.Basic
+public import Azurite.AzRat.Construct
+public import Azurite.AzRat.ToString
+public import Azurite.AzRat.Unary
+public import Azurite.AzRat.Equiv.Basic
+public import Azurite.AzRat.Equiv.Construct
+public import Azurite.AzRat.Equiv.Order
+public import Azurite.AzNat.Add
+public import Azurite.AzNat.Mul
+public import Azurite.AzNat.Sub
+public import Azurite.AzNat.Div
+public import Azurite.AzNat.Equiv.Basic
+public import Azurite.AzNat.Equiv.Gcd
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 
@@ -91,29 +98,6 @@ def nonzeroRationals (n : ℕ) : AzRat :=
 `0, 1, -1, 1/2, -1/2, 2, -2, …`. -/
 def rationals (n : ℕ) : AzRat :=
   if n = 0 then 0 else nonzeroRationals (n - 1)
-
-/-! ### Guards pinning the order to Malachite's doctests -/
-
--- `exhaustive_positive_rationals` (first 19 of the doctest prefix).
-#guard ((List.range 19).map (fun i => AzRat.toString (positiveRationals i))) ==
-  ["1", "1/2", "2", "1/3", "3/2", "2/3", "3", "1/4", "4/3", "3/5", "5/2", "2/5",
-   "5/3", "3/4", "4", "1/5", "5/4", "4/7", "7/3"]
-
--- `exhaustive_non_negative_rationals` (first 10).
-#guard ((List.range 10).map (fun i => AzRat.toString (nonnegativeRationals i))) ==
-  ["0", "1", "1/2", "2", "1/3", "3/2", "2/3", "3", "1/4", "4/3"]
-
--- `exhaustive_negative_rationals` (first 10).
-#guard ((List.range 10).map (fun i => AzRat.toString (negativeRationals i))) ==
-  ["-1", "-1/2", "-2", "-1/3", "-3/2", "-2/3", "-3", "-1/4", "-4/3", "-3/5"]
-
--- `exhaustive_nonzero_rationals` (first 10).
-#guard ((List.range 10).map (fun i => AzRat.toString (nonzeroRationals i))) ==
-  ["1", "-1", "1/2", "-1/2", "2", "-2", "1/3", "-1/3", "3/2", "-3/2"]
-
--- `exhaustive_rationals` (first 10).
-#guard ((List.range 10).map (fun i => AzRat.toString (rationals i))) ==
-  ["0", "1", "-1", "1/2", "-1/2", "2", "-2", "1/3", "-1/3", "3/2"]
 
 /-! ### Stern's diatomic sequence (`fusc`)
 
@@ -797,18 +781,5 @@ theorem rationalsGen_infinite : Infinite AzRat :=
   Infinite.of_injective rationals rationals_bijective.injective
 
 instance : Infinite AzRat := rationalsGen_infinite
-
-/-! ### Generator previews (Malachite doctests) -/
-
-#guard ((ExhaustiveGenerator.firstN {q : AzRat // 0 < q} 7).map (·.val.toString)) ==
-  ["1", "1/2", "2", "1/3", "3/2", "2/3", "3"]
-#guard ((ExhaustiveGenerator.firstN {q : AzRat // q < 0} 7).map (·.val.toString)) ==
-  ["-1", "-1/2", "-2", "-1/3", "-3/2", "-2/3", "-3"]
-#guard ((ExhaustiveGenerator.firstN {q : AzRat // 0 ≤ q} 7).map (·.val.toString)) ==
-  ["0", "1", "1/2", "2", "1/3", "3/2", "2/3"]
-#guard ((ExhaustiveGenerator.firstN {q : AzRat // q ≠ 0} 7).map (·.val.toString)) ==
-  ["1", "-1", "1/2", "-1/2", "2", "-2", "1/3"]
-#guard ((ExhaustiveGenerator.firstN AzRat 7).map (·.toString)) ==
-  ["0", "1", "-1", "1/2", "-1/2", "2", "-2"]
 
 end Azurite

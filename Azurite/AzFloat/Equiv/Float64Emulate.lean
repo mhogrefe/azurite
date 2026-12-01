@@ -7,9 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Float64Emulate
-import Azurite.AzFloat.Equiv.Float64
-import Azurite.AzNat.Equiv.ShiftRightNearestTernary
+module
+
+public import Azurite.AzFloat.Float64Emulate
+public import Azurite.AzFloat.Equiv.Float64
+public import Azurite.AzNat.Equiv.ShiftRightNearestTernary
+public import Mathlib.Algebra.EuclideanDomain.Basic
+public import Mathlib.Algebra.EuclideanDomain.Field
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Correctness of the `Float` emulation

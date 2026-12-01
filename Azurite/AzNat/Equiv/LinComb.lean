@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.LinComb
-import Azurite.AzNat.Equiv.Gcd.HalfBinary
-import Azurite.AzNat.Equiv.MulNat
-import Azurite.AzNat.Equiv.Add
+module
+
+public import Azurite.AzNat.LinComb
+public import Azurite.AzNat.Equiv.Gcd.HalfBinary
+public import Azurite.AzNat.Equiv.MulNat
+public import Azurite.AzNat.Equiv.Add
+
+@[expose] public section
 
 /-!
 ## `linComb` is the linear combination

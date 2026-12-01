@@ -16,7 +16,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   variable-type independent — the monic monomial wrappers that carry
   `Vector ℕ n` lift the helpers here.
 -/
-import Mathlib.Data.Vector.Defs
+module
+
+public import Mathlib.Data.Vector.Defs
+
+@[expose] public section
 
 namespace Azurite
 

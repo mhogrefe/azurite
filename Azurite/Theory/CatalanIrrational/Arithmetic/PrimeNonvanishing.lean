@@ -14,13 +14,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Data.Nat.Prime.Infinite
-import Mathlib.Order.Filter.AtTopBot.Basic
-import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeCentralZetaContraction
-import Azurite.Theory.CatalanIrrational.Determinants.PalindromicExtractedMatrix
-import Azurite.Theory.CatalanIrrational.Determinants.PalindromicResidueDeterminant
-import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedDeterminantsNonzero
-import Azurite.Theory.CatalanIrrational.Polynomial.Rationality
+module
+
+public import Mathlib.Data.Nat.Prime.Infinite
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Azurite.Theory.CatalanIrrational.Arithmetic.OddPrimeCentralZetaContraction
+public import Azurite.Theory.CatalanIrrational.Determinants.PalindromicExtractedMatrix
+public import Azurite.Theory.CatalanIrrational.Determinants.PalindromicResidueDeterminant
+public import Azurite.Theory.CatalanIrrational.FiniteMatrices.FixedDeterminantsNonzero
+public import Azurite.Theory.CatalanIrrational.Polynomial.Rationality
+
+@[expose] public section
 
 namespace OAI
 
@@ -220,7 +224,7 @@ theorem padicValRat_eq_zero_of_palindromicRatResidue_ne_zero
     intro hdiv
     exact hden ((ZMod.natCast_eq_zero_iff x.den p).mpr hdiv)
   simp only [padicValRat, padicValInt.eq_zero_of_not_dvd hn,
-    padicValNat.eq_zero_of_not_dvd hd, Nat.cast_zero, sub_zero]
+    multiplicity_eq_zero_of_not_dvd hd, Nat.cast_zero, sub_zero]
 
 theorem palindromicScaledRatMatrix_det_valuation_zero
     (hzero : (fixedMatrix 0).det ≠ 0)

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Primality.ECPP.Theory.ManinAlgebra
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
+module
+
+public import Azurite.Primality.ECPP.Theory.ManinAlgebra
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+
+@[expose] public section
 
 /-!
 # Manin's proof of the Hasse bound: heights of rational functions

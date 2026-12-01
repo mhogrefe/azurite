@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Rounding.Int
-import Azurite.Rounding.IntNearest
-import Azurite.Rounding.SciPrecision
+module
+
+public import Azurite.Rounding.Int
+public import Azurite.Rounding.IntNearest
+public import Azurite.Rounding.SciPrecision
+
+@[expose] public section
 
 /-!
 # The integers representable at a binary precision, as a rounding target

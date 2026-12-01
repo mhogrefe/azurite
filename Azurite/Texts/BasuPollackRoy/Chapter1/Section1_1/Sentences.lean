@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Realization
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Realization
+
+@[expose] public section
 
 /-!
 # Sentences
@@ -99,7 +103,7 @@ theorem sentence_trivial_realization [DecidableEq σ]
     exact (realization_eq_of_agree_on_freeVars Φ y y'
       (by simp [isSentence] at hΦ; simp [hΦ])).mp hy
   · left; push Not at h
-    exact Set.subset_eq_empty h rfl
+    exact Set.eq_empty_iff_forall_notMem.mpr h
 
 theorem sentence_equiv_true_or_false [DecidableEq σ]
     (Φ : Formula σ (FieldAtom σ D)) (hΦ : isSentence Φ) :

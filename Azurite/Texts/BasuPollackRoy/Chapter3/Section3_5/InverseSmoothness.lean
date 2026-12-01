@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.SClassClosure
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.SClassClosure
+
+@[expose] public section
 
 /-! # BPR §3.5 — `𝒮^ℓ`-smoothness of the inverse (Proposition 3.24, closing sentence)
 

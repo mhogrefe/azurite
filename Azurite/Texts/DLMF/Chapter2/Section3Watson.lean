@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section3Laplace
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section3Laplace
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
+
+@[expose] public section
 
 /-!
 # DLMF §2.3(ii): Watson's lemma (2.3.7–2.3.9)
@@ -194,7 +198,7 @@ theorem watson_near_zero {f q : ℝ → ℂ} {a : ℕ → ℂ} {α : ℕ → ℝ
           setIntegral_mono_set hgi (ae_restrict_of_forall_mem measurableSet_Ioi fun t ht =>
             mul_nonneg (Real.rpow_nonneg hb.le _)
               (mul_nonneg (Real.rpow_nonneg (le_of_lt ht) _) (norm_nonneg _)))
-            (Ioi_subset_Ioi hb.le).eventuallyLE
+            (Ioi_subset_Ioi hb.le).eventuallySubset
       _ = _ := by rw [integral_const_mul, hGint]
   -- the remainder
   set P : ℝ → ℂ := fun t => ∑ s ∈ Finset.range n, a s * ((t ^ (α s - 1) : ℝ) : ℂ) with hPdef
@@ -220,7 +224,7 @@ theorem watson_near_zero {f q : ℝ → ℂ} {a : ℕ → ℂ} {α : ℕ → ℝ
           setIntegral_mono_set ((hG n le_rfl).const_mul C)
             (ae_restrict_of_forall_mem measurableSet_Ioi fun t ht => by
               have : 0 ≤ t ^ (α n - 1) := Real.rpow_nonneg (le_of_lt ht) _
-              positivity) Ioc_subset_Ioi_self.eventuallyLE
+              positivity) Ioc_subset_Ioi_self.eventuallySubset
       _ = _ := by rw [integral_const_mul, hGint]
   -- decomposition of `∫₀^b f(xt) q(t) dt`
   have hKb : ∀ s ∈ Finset.range n, IntegrableOn (fun t => a s * K s t) (Ioc 0 b) := fun s hs =>

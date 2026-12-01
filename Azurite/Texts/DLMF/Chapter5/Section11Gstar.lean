@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section11Stirling
-import Azurite.Texts.DLMF.Chapter5.Section9Boyd
-import Azurite.Texts.BrentZimmermann.Chapter4.Exercises
-import Azurite.Texts.DLMF.Chapter3.Section5Romberg
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section11Stirling
+public import Azurite.Texts.DLMF.Chapter5.Section9Boyd
+public import Azurite.Texts.BrentZimmermann.Chapter4.Exercises
+public import Azurite.Texts.DLMF.Chapter3.Section5Romberg
+
+@[expose] public section
 
 /-!
 # DLMF §5.11(i): Stirling's formula (5.11.3–5.11.4)

@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Mul.ToomEval
+module
+
+public import Azurite.AzNat.Mul.ToomEval
+
+@[expose] public section
 
 /-!
 # Toom–Cook 4-way multiplication for AzNat
@@ -85,7 +89,7 @@ def toomCook4MulLimbsRec (toom4Threshold toom3Threshold karaThreshold : Nat)
     ⟨truncatePad result.limbs (2 * len), truncatePad_size _ _⟩
   termination_by len
   decreasing_by
-    all_goals omega
+    omega
 
 /-- Toom-4 multiplication of two equal-length slices, in `2 · len` limbs. -/
 def toomCook4MulLimbs (toom4Threshold toom3Threshold karaThreshold : Nat)

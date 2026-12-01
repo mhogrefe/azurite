@@ -23,11 +23,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   rational root theorem) — trial division would be the runtime bottleneck
   long before the fuel is.
 -/
-import Azurite.AzNat.SqrtRem
-import Azurite.AzNat.Div
-import Azurite.AzNat.Mul
-import Azurite.AzNat.Add
-import Azurite.AzNat.Compare
+module
+
+public import Azurite.AzNat.SqrtRem
+public import Azurite.AzNat.Div
+public import Azurite.AzNat.Mul
+public import Azurite.AzNat.Add
+public import Azurite.AzNat.Compare
+
+@[expose] public section
 
 namespace Azurite
 

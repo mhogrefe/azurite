@@ -8,7 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section9Formal
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section9Formal
+public import Mathlib.Tactic.ApplyAt
+
+@[expose] public section
 
 /-!
 # DLMF §2.9(i): Distinct Characteristic Values — solutions 2.9.8, recessive and dominant

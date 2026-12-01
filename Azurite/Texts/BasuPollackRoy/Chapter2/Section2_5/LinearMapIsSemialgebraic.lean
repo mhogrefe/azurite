@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.SemialgebraicFunction
-import Mathlib.LinearAlgebra.Matrix.ToLin
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.SemialgebraicFunction
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+@[expose] public section
 
 /-! # Linear maps are semialgebraic
 

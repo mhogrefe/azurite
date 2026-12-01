@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.AcscWithPeriodBracket
-import Azurite.AzFloat.Equiv.AsecBracket
-import Azurite.AzFloat.AsinWithPeriod
+module
+
+public import Azurite.AzFloat.Equiv.AcscWithPeriodBracket
+public import Azurite.AzFloat.Equiv.AsecBracket
+public import Azurite.AzFloat.AsinWithPeriod
+
+@[expose] public section
 
 /-!
 ## The arccosecant with a period: `arccsc (x) u / (2π)`

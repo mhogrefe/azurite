@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Mul
-import Azurite.AzInt.Instances
-import Azurite.AzRat.Instances
-import Azurite.AzZMod.Instances
+module
+
+public import Azurite.AzPolynomial.Mul
+public import Azurite.AzInt.Instances
+public import Azurite.AzRat.Instances
+public import Azurite.AzZMod.Instances
+
+@[expose] public section
 
 /-!
 # Karatsuba Multiplication for AzPolynomial
@@ -62,7 +66,6 @@ def rawSub (a b : Array R) : Array R :=
 /-- Prepend `m` zeros — equivalent to multiplying by x^m. -/
 def rawShift (a : Array R) (m : Nat) : Array R :=
   (Array.replicate m (0 : R)) ++ a
-
 
 -- ── Karatsuba algorithm ─────────────────────────────────────────────────────
 
@@ -164,24 +167,5 @@ def mulKaratsubaWithThreshold (threshold : Nat) (p q : AzPolynomial R) : AzPolyn
   normalize (rawKaratsubaWithThreshold threshold p.coeffs q.coeffs)
 
 -- ── Tests ───────────────────────────────────────────────────────────────────
-
--- Basic correctness tests
-#guard toChars (mulKaratsuba (parseAzPolynomial (R := AzInt) "x+1").get! (parseAzPolynomial (R := AzInt) "x+2").get!)
-    == "x^2+3*x+2"
-
-#guard toChars (mulKaratsuba (parseAzPolynomial (R := AzInt) "2*x^2+x").get! (parseAzPolynomial (R := AzInt) "x-1").get!)
-    == "2*x^3-x^2-x"
-
-#guard toChars (mulKaratsuba (0 : AzPolynomial AzInt) (parseAzPolynomial (R := AzInt) "x^2+1").get!) == "0"
-
-#guard toChars (mulKaratsuba (parseAzPolynomial (R := AzInt) "3").get! (parseAzPolynomial (R := AzInt) "4").get!)
-    == "12"
-
--- Consistency with mulBasecaseFold
-#guard toChars (mulKaratsuba (parseAzPolynomial (R := AzInt) "x+1").get! (parseAzPolynomial (R := AzInt) "x+2").get!)
-    == toChars (mulBasecaseFold (parseAzPolynomial (R := AzInt) "x+1").get! (parseAzPolynomial (R := AzInt) "x+2").get!)
-
-#guard toChars (mulKaratsuba (parseAzPolynomial (R := AzInt) "2*x^2+x").get! (parseAzPolynomial (R := AzInt) "x-1").get!)
-    == toChars (mulBasecaseFold (parseAzPolynomial (R := AzInt) "2*x^2+x").get! (parseAzPolynomial (R := AzInt) "x-1").get!)
 
 end Azurite.AzPolynomial

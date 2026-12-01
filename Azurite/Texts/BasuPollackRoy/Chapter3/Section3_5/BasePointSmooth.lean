@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.Translation
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.InverseSmoothness
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.Translation
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.InverseSmoothness
+
+@[expose] public section
 
 /-! # BPR §3.5 — the Inverse Function Theorem at a base point, with `𝒮^ℓ` inverse
 

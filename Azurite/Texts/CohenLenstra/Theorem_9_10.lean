@@ -38,7 +38,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   its `hSp`.  Failure of the test proves `n` composite by (7.5)
   (assembled with the algorithm in the later sections).
 -/
-import Azurite.Texts.CohenLenstra.Theorem_8_5
+module
+
+public import Azurite.Texts.CohenLenstra.Theorem_8_5
+
+@[expose] public section
 
 namespace Azurite
 

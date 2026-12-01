@@ -7,7 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section6Gauss
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section6Gauss
+public import Mathlib.Tactic.CancelDenoms
+
+@[expose] public section
 
 /-!
 # Examples for Gauss's theorem: the box and the sphere
@@ -1015,7 +1020,7 @@ theorem boundsOutward : B.surface.BoundsOutward (Icc B.a B.b) := by
   filter_upwards [hae] with y hy
   by_cases hyI : y ∈ Icc B.a B.b
   · have hyo : y ∈ Set.pi univ fun i => Ioo (B.a i) (B.b i) := by
-      have : (y ∈ Set.pi univ fun i => Ioo (B.a i) (B.b i)) = (y ∈ Icc B.a B.b) := hy
+      have : (y ∈ Set.pi univ fun i => Ioo (B.a i) (B.b i)) = (y ∈ Icc B.a B.b) := propext hy
       rw [this]
       exact hyI
     rw [indicator_of_mem hyI, Pi.one_apply]

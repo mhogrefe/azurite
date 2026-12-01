@@ -7,15 +7,21 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Batteries.Data.HashMap
-import Azurite.Random.Nat
-import Azurite.Random.Geometric
+module
+
+public import Batteries.Data.HashMap
+public import Azurite.Random.Nat
+public import Azurite.Random.Geometric
+public import Mathlib.Tactic.Have
+public import Mathlib.Tactic.Set
+
+@[expose] public section
 
 namespace Azurite.Random
 
 /-- Helper: look up or create a `NatWithBitsRandomGen SplitMix64` for bit length `b`.
     The result always has `.b = b`. -/
-private def getNatGen (b : Nat) (seed : UInt64)
+def getNatGen (b : Nat) (seed : UInt64)
     (cache : Std.HashMap Nat SplitMix64) : NatWithBitsRandomGen SplitMix64 × Std.HashMap Nat SplitMix64 :=
   match cache[b]? with
   | some g => ({ gen := g, b := b}, cache)

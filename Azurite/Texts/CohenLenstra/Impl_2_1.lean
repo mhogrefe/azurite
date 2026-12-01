@@ -41,7 +41,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `10^6`, four per 48-bit word) is a table-representation note;
   our rail has the proven bitpacked `AzNat` sieve.
 -/
-import Azurite.Texts.CohenLenstra.Theorem_6_3
+module
+
+public import Azurite.Texts.CohenLenstra.Theorem_6_3
+
+@[expose] public section
 
 namespace Azurite
 

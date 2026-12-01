@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_21
-import Mathlib.Algebra.Polynomial.RingDivision
-import Mathlib.Topology.Algebra.Polynomial
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_21
+public import Mathlib.Algebra.Polynomial.RingDivision
+public import Mathlib.Topology.Algebra.Polynomial
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 /-!
 # BPR Chapter 2.2: jumps of `Q/P` at a root of `P`
@@ -184,11 +188,11 @@ private lemma real_hasIVP : Azurite.BPR.HasIntermediateValueProperty ℝ := by
 variable {Q P : ℝ[X]} {x : ℝ}
 
 /-- The "leftover" factor `R := (Q · P) /ₘ (X − C x)^(m+n)`. -/
-private noncomputable def rPoly (Q P : ℝ[X]) (x : ℝ) : ℝ[X] :=
+noncomputable def rPoly (Q P : ℝ[X]) (x : ℝ) : ℝ[X] :=
   (Q * P) /ₘ (X - C x) ^ (Q * P).rootMultiplicity x
 
 /-- The "leftover" factor `P̃ := P /ₘ (X − C x)^m`. -/
-private noncomputable def pTilde (P : ℝ[X]) (x : ℝ) : ℝ[X] :=
+noncomputable def pTilde (P : ℝ[X]) (x : ℝ) : ℝ[X] :=
   P /ₘ (X - C x) ^ P.rootMultiplicity x
 
 private lemma pTilde_eval_at_ne (hP_ne : P ≠ 0) :

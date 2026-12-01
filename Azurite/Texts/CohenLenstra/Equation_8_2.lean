@@ -40,8 +40,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   deferred to the α/β-constructions of the following pieces that
   consume it.
 -/
-import Mathlib.NumberTheory.JacobiSum.Basic
-import Mathlib.NumberTheory.GaussSum
+module
+
+public import Mathlib.NumberTheory.JacobiSum.Basic
+public import Mathlib.NumberTheory.GaussSum
+
+@[expose] public section
 
 namespace Azurite
 

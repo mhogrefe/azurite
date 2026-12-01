@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.CosRat
-import Azurite.AzFloat.SinRat
-import Azurite.AzFloat.Equiv.SinCosRatBracket
+module
+
+public import Azurite.AzFloat.CosRat
+public import Azurite.AzFloat.SinRat
+public import Azurite.AzFloat.Equiv.SinCosRatBracket
+
+@[expose] public section
 
 /-!
 ## The sine and the cosine of a rational together

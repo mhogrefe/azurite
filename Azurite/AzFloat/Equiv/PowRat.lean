@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.PowRat
-import Azurite.AzFloat.Equiv.Pow
-import Azurite.AzFloat.Equiv.RatPow
+module
+
+public import Azurite.AzFloat.PowRat
+public import Azurite.AzFloat.Equiv.Pow
+public import Azurite.AzFloat.Equiv.RatPow
+
+@[expose] public section
 
 /-!
 # Equivalence: `x^q` for a rational exponent

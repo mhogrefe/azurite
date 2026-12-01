@@ -21,18 +21,22 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   application, avoiding any reference to the noncomputable `toMvPoly`
   in the resulting term.
 -/
-import Azurite.AzMvPolynomial.Equiv.Add
-import Azurite.AzPolynomial.Mul
-import Azurite.AzMvPolynomial.Equiv.Mul
-import Azurite.AzMvPolynomial.Equiv.Neg
-import Azurite.AzMvPolynomial.Equiv.Sub
-import Azurite.AzMvPolynomial.Equiv.Pow
-import Azurite.AzMvPolynomial.Equiv.SMul
-import Mathlib.Algebra.Ring.InjSurj
-import Mathlib.Algebra.Ring.Hom.InjSurj
-import Mathlib.Algebra.Module.NatInt
-import Mathlib.Algebra.Algebra.Defs
-import Mathlib.Tactic.FastInstance
+module
+
+public import Azurite.AzMvPolynomial.Equiv.Add
+public import Azurite.AzPolynomial.Mul
+public import Azurite.AzMvPolynomial.Equiv.Mul
+public import Azurite.AzMvPolynomial.Equiv.Neg
+public import Azurite.AzMvPolynomial.Equiv.Sub
+public import Azurite.AzMvPolynomial.Equiv.Pow
+public import Azurite.AzMvPolynomial.Equiv.SMul
+public import Mathlib.Algebra.Ring.InjSurj
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Algebra.Module.NatInt
+public import Mathlib.Algebra.Algebra.Defs
+public import Mathlib.Tactic.FastInstance
+
+@[expose] public section
 
 namespace Azurite
 open AzMvPolynomial

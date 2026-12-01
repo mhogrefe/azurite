@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Realization
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.Algebra.MvPolynomial.Rename
-import Mathlib.Algebra.Order.Ring.Defs
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.Realization
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Algebra.MvPolynomial.Rename
+public import Mathlib.Algebra.Order.Ring.Defs
+
+@[expose] public section
 
 /-!
 # Atoms and Formulas for the Language of Ordered Fields

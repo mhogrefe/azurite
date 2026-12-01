@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.CharacteristicPolynomial
-import Mathlib.RingTheory.Int.Basic
-import Mathlib.RingTheory.Coprime.Lemmas
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.CharacteristicPolynomial
+public import Mathlib.RingTheory.Int.Basic
+public import Mathlib.RingTheory.Coprime.Lemmas
+
+@[expose] public section
 
 /-! # BPR §2.6 Lemma 2.97 — the characteristic polynomial is a polynomial in `X^q`
 
@@ -81,7 +85,7 @@ theorem sum_monomial_factor {R : Type*} [CommRing R] {S : Finset ℕ} {j q : ℕ
 theorem coeff_zero_sum_monomial {R : Type*} [CommRing R] {S : Finset ℕ} {j q : ℕ}
     (hj : ∀ h ∈ S, j ≤ h) (hd : ∀ h ∈ S, q ∣ (h - j)) (c : ℕ → R) (hjS : j ∈ S) :
     (∑ h ∈ S, monomial ((h - j) / q) (c h)).coeff 0 = c j := by
-  rw [Polynomial.finsetSum_coeff]; simp only [Polynomial.coeff_monomial]
+  rw [Polynomial.finsetSum_coeff]; simp only [Polynomial.coeff_monomial_apply]
   rw [Finset.sum_eq_single j]
   · simp
   · intro b hb hbj; rw [ite_eq_right]; intro he
@@ -96,7 +100,7 @@ theorem natDegree_sum_monomial {R : Type*} [CommRing R] {S : Finset ℕ} {j k q 
     (hkS : k ∈ S) (hck : c k ≠ 0) :
     (∑ h ∈ S, monomial ((h - j) / q) (c h)).natDegree = (k - j) / q := by
   have hcoeff : (∑ h ∈ S, monomial ((h - j) / q) (c h)).coeff ((k - j) / q) = c k := by
-    rw [Polynomial.finsetSum_coeff]; simp only [Polynomial.coeff_monomial]
+    rw [Polynomial.finsetSum_coeff]; simp only [Polynomial.coeff_monomial_apply]
     rw [Finset.sum_eq_single k]
     · simp
     · intro b hb hbk; rw [ite_eq_right]; intro he; apply hbk
@@ -107,7 +111,7 @@ theorem natDegree_sum_monomial {R : Type*} [CommRing R] {S : Finset ℕ} {j k q 
   refine le_antisymm ?_ (Polynomial.le_natDegree_of_ne_zero (by rw [hcoeff]; exact hck))
   apply Polynomial.natDegree_le_iff_coeff_eq_zero.mpr
   intro e he
-  rw [Polynomial.finsetSum_coeff]; simp only [Polynomial.coeff_monomial]
+  rw [Polynomial.finsetSum_coeff]; simp only [Polynomial.coeff_monomial_apply]
   apply Finset.sum_eq_zero
   intro h hh; rw [ite_eq_right]; intro heq
   have hle : (h - j) / q ≤ (k - j) / q := Nat.div_le_div_right (Nat.sub_le_sub_right (hk h hh) j)

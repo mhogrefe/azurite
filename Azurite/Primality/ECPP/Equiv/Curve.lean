@@ -7,11 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Primality.ECPP.Curve
-import Azurite.Primality.ECPP.Theory.Ladder
-import Azurite.AzZMod.Equiv.RingEquiv
-import Azurite.AzNat.Equiv.TestBit
-import Azurite.AzNat.Equiv.ShiftRight
+module
+
+public import Azurite.Primality.ECPP.Curve
+public import Azurite.Primality.ECPP.Theory.Ladder
+public import Azurite.AzZMod.Equiv.RingEquiv
+public import Azurite.AzNat.Equiv.TestBit
+public import Azurite.AzNat.Equiv.ShiftRight
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Equivalence: curve arithmetic over `AzZMod n`

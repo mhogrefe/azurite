@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section4Gauss
-import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.RingTheory.RootsOfUnity.Lemmas
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section4Gauss
+public import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
+public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.RingTheory.RootsOfUnity.Lemmas
+
+@[expose] public section
 
 /-!
 # DLMF §5.5: Functional Relations

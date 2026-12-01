@@ -7,23 +7,27 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.ModPow2
-import Azurite.AzNat.LowMask
-import Azurite.AzNat.Add
-import Azurite.AzNat.AddModPow2
-import Azurite.AzNat.Equiv.AddModPow2
-import Azurite.AzNat.SubModPow2
-import Azurite.AzNat.Equiv.SubModPow2
-import Azurite.AzNat.MulModPow2.Dispatch
-import Azurite.AzNat.Equiv.MulModPow2.Dispatch
-import Azurite.AzNat.Sub
-import Azurite.AzNat.Equiv.ModPow2
-import Azurite.AzNat.Equiv.LowMask
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.Sub
-import Azurite.AzNat.Equiv.Basic
-import Mathlib.Data.Nat.Cast.Defs
-import Mathlib.Tactic.Positivity
+module
+
+public import Azurite.AzNat.ModPow2
+public import Azurite.AzNat.LowMask
+public import Azurite.AzNat.Add
+public import Azurite.AzNat.AddModPow2
+public import Azurite.AzNat.Equiv.AddModPow2
+public import Azurite.AzNat.SubModPow2
+public import Azurite.AzNat.Equiv.SubModPow2
+public import Azurite.AzNat.MulModPow2.Dispatch
+public import Azurite.AzNat.Equiv.MulModPow2.Dispatch
+public import Azurite.AzNat.Sub
+public import Azurite.AzNat.Equiv.ModPow2
+public import Azurite.AzNat.Equiv.LowMask
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.Basic
+public import Mathlib.Data.Nat.Cast.Defs
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 namespace Azurite
 

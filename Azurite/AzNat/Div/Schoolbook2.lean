@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Div.Schoolbook
-import Azurite.UInt64.MulAddWithCarry
+module
+
+public import Azurite.AzNat.Div.Schoolbook
+public import Azurite.UInt64.MulAddWithCarry
+
+@[expose] public section
 
 /-!
 # Schoolbook division, two quotient limbs per pass

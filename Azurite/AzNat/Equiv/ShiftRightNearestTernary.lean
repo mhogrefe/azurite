@@ -7,16 +7,24 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.ShiftRightNearestTernary
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.AzNat.Equiv.ModPow2
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzNat.Equiv.Parity
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzInt.Equiv.Basic
-import Azurite.AzInt.Equiv.Add
-import Azurite.Rounding.IntNearest
+module
+
+public import Azurite.AzNat.ShiftRightNearestTernary
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Azurite.AzNat.Equiv.ModPow2
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzNat.Equiv.Parity
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzInt.Equiv.Basic
+public import Azurite.AzInt.Equiv.Add
+public import Azurite.Rounding.IntNearest
+public import Mathlib.Tactic.Positivity
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Equivalence: the ternary nearest shifts

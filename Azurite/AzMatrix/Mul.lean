@@ -12,7 +12,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `mulBasecase` is the naive O(m·n·p) algorithm.
   `mul` delegates to `mulBasecase`.
 -/
-import Azurite.AzMatrix.MulVec
+module
+
+public import Azurite.AzMatrix.MulVec
+
+@[expose] public section
 
 namespace Azurite
 variable {R : Type _} {m n p : Nat}

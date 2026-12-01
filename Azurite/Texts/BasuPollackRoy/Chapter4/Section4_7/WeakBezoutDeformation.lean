@@ -7,9 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.WeakBezoutContinuity
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.AtLeastZerosSemialg
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Theorem_3_19
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.WeakBezoutContinuity
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.AtLeastZerosSemialg
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Theorem_3_19
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # BPR §4.7, Proposition 4.106: final assembly of the weak Bézout bound

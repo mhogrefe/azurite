@@ -8,9 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14TableSinImproper
-import Mathlib.MeasureTheory.Integral.DivergenceTheorem
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14TableSinImproper
+public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+
+@[expose] public section
 
 /-!
 # DLMF Table 1.14.3, row 13: `𝓕_s[ln|(t + a)/(t − a)|]`

@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Equiv.Kronecker
-import Azurite.AzInt.Equiv.RingEquiv
-import Azurite.AzInt.Equiv.Sub
-import Azurite.AzInt.Equiv.Mul
-import Azurite.AzNat.Equiv.Pow2
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Azurite.AzPolynomial.Equiv.Kronecker
+public import Azurite.AzInt.Equiv.RingEquiv
+public import Azurite.AzInt.Equiv.Sub
+public import Azurite.AzInt.Equiv.Mul
+public import Azurite.AzNat.Equiv.Pow2
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 /-!
 # Kronecker multiplication over `AzInt` is multiplication
@@ -39,7 +43,7 @@ theorem sum_div_pow_mod (B N : ℕ) (g : ℕ → ℕ) (hg : ∀ i, i < N → g i
   let R : ℕ[X] := ∑ i ∈ Finset.range N, Polynomial.monomial i (g i)
   have hc : ∀ i, R.coeff i = if i < N then g i else 0 := by
     intro i
-    simp [R, Polynomial.coeff_monomial]
+    simp [R, Finsupp.single_apply]
   have he : R.eval B = ∑ i ∈ Finset.range N, g i * B ^ i := by
     simp [R, Polynomial.eval_finsetSum]
   rw [← he, eval_div_pow_mod R B N

@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section5LaplaceGrowth
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section5LaplaceGrowth
+
+@[expose] public section
 
 /-!
 # DLMF §2.5(iii), 2.5.42–2.5.43: the expansion of `ℒh(ζ)` as `ζ → 0+`

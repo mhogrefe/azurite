@@ -7,18 +7,22 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Div.Classic
-import Azurite.AzNat.Mul
-import Azurite.AzNat.Add
-import Azurite.AzNat.Sub
-import Azurite.AzNat.ShiftLeft
-import Azurite.AzNat.ShiftRight
-import Azurite.AzNat.ModPow2
-import Azurite.AzNat.Pow2
-import Azurite.AzNat.Compare
-import Azurite.AzNat.Size
-import Azurite.AzNat.Mul.SSCached
-import Azurite.AzNat.Mul.ShortProduct
+module
+
+public import Azurite.AzNat.Div.Classic
+public import Azurite.AzNat.Mul
+public import Azurite.AzNat.Add
+public import Azurite.AzNat.Sub
+public import Azurite.AzNat.ShiftLeft
+public import Azurite.AzNat.ShiftRight
+public import Azurite.AzNat.ModPow2
+public import Azurite.AzNat.Pow2
+public import Azurite.AzNat.Compare
+public import Azurite.AzNat.Size
+public import Azurite.AzNat.Mul.SSCached
+public import Azurite.AzNat.Mul.ShortProduct
+
+@[expose] public section
 
 /-!
 ## Newton–Barrett division

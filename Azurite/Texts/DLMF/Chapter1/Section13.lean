@@ -8,7 +8,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section13Primitive
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section13Primitive
+public import Mathlib.Tactic.Have
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+
+@[expose] public section
 
 /-!
 # DLMF §1.13(i): Existence of Solutions
@@ -258,7 +266,8 @@ theorem norm_iter_le {v : ℕ → ℂ} {m : ℕ} (hch : IsChain D v m) {ℓ M C 
 /-! ### Chains, compact sets and bounds -/
 
 /-- The union of the sides of a chain. -/
-def chainSet (v : ℕ → ℂ) (m : ℕ) : Set ℂ := ⋃ i ∈ Finset.range m, segment ℝ (v i) (v (i + 1))
+noncomputable def chainSet (v : ℕ → ℂ) (m : ℕ) : Set ℂ := ⋃ i ∈ Finset.range m,
+    segment ℝ (v i) (v (i + 1))
 
 theorem isCompact_chainSet (v : ℕ → ℂ) (m : ℕ) : IsCompact (chainSet v m) :=
   (Finset.range m).isCompact_biUnion fun i _ => by

@@ -14,9 +14,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.CatalanIrrational.Energy.BarrierFinitePotentialRat
-import Azurite.Theory.CatalanIrrational.Energy.BarrierTwoNormPPrefix060
-import Azurite.Theory.CatalanIrrational.Energy.BarrierTwoNormVPrefix225
+module
+
+public import Azurite.Theory.CatalanIrrational.Energy.BarrierFinitePotentialRat
+public import Azurite.Theory.CatalanIrrational.Energy.BarrierTwoNormPPrefix060
+public import Azurite.Theory.CatalanIrrational.Energy.BarrierTwoNormVPrefix225
+
+@[expose] public section
 
 namespace OAI
 

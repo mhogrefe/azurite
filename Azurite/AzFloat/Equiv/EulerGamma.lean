@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.EulerGamma
-import Azurite.AzInt.Equiv.SweeneyHorner
-import Azurite.AzFloat.Equiv.LnBracket
-import Azurite.AzFloat.Equiv.Ln2Bracket
-import Azurite.AzFloat.Equiv.LnSmooth
+module
+
+public import Azurite.AzFloat.EulerGamma
+public import Azurite.AzInt.Equiv.SweeneyHorner
+public import Azurite.AzFloat.Equiv.LnBracket
+public import Azurite.AzFloat.Equiv.Ln2Bracket
+public import Azurite.AzFloat.Equiv.LnSmooth
+
+@[expose] public section
 
 /-!
 # Equivalence: Euler's constant

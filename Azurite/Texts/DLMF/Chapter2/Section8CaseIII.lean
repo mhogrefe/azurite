@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section8CaseII
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section8CaseII
+
+@[expose] public section
 
 /-!
 # DLMF §2.8(iv): Case III: Simple Pole, 2.8.24–2.8.34

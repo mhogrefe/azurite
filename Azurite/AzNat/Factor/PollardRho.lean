@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Gcd
-import Azurite.AzNat.Montgomery
-import Azurite.AzNat.Parity
-import Azurite.AzNat.Factor.RhoTwoWord
+module
+
+public import Azurite.AzNat.Gcd
+public import Azurite.AzNat.Montgomery
+public import Azurite.AzNat.Parity
+public import Azurite.AzNat.Factor.RhoTwoWord
+
+@[expose] public section
 
 /-!
 # Pollard's rho method with Brent's cycle finding

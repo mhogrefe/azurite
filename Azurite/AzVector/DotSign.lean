@@ -7,11 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzVector.Dot
-import Azurite.AzNat.Basic
-import Azurite.AzNat.Conversion
-import Azurite.AzNat.Add
-import Azurite.AzNat.Mul
+module
+
+public import Azurite.AzVector.Dot
+public import Azurite.AzNat.Basic
+public import Azurite.AzNat.Conversion
+public import Azurite.AzNat.Add
+public import Azurite.AzNat.Mul
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 ## The sign of a dot product

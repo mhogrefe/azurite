@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzZMod.Basic
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Azurite.AzZMod.Basic
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 /-!
 ## `AzZMod m ≃ ZMod m.toNat`

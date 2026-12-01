@@ -10,7 +10,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Equivalence proofs for AzVector: ofFn injectivity.
 -/
-import Azurite.AzVector.Basic
+module
+
+public import Azurite.AzVector.Basic
+
+@[expose] public section
 
 namespace Azurite
 variable {R : Type _} {n : Nat}

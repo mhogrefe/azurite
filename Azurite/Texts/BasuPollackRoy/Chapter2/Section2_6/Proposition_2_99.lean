@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.AlgebraicPuiseux
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Infinitesimal
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.ConstPuiseux
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.ValuationRing
-import Mathlib.RingTheory.Valuation.ValuationSubring
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.AlgebraicPuiseux
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.Infinitesimal
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.ConstPuiseux
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_6.ValuationRing
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+
+@[expose] public section
 
 /-! # BPR §2.6 Proposition 2.99 — the valuation ring `K⟨ε⟩_b`
 

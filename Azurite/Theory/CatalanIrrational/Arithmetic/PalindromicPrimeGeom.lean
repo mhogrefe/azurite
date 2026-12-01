@@ -14,10 +14,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Algebra.Ring.GeomSum
-import Azurite.Theory.CatalanIrrational.Polynomial.PalindromicCoefficientMatrices
+module
+
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Ring.GeomSum
+public import Azurite.Theory.CatalanIrrational.Polynomial.PalindromicCoefficientMatrices
+
+@[expose] public section
 
 namespace OAI
 

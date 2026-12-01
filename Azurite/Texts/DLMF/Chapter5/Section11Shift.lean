@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section11ShiftCoeff
-import Azurite.Texts.DLMF.Chapter2.Section2Reversion
-import Azurite.Texts.DLMF.Chapter5.Section9Boyd
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section11ShiftCoeff
+public import Azurite.Texts.DLMF.Chapter2.Section2Reversion
+public import Azurite.Texts.DLMF.Chapter5.Section9Boyd
+
+@[expose] public section
 
 /-!
 # DLMF §5.11(i): 5.11.7 and 5.11.8

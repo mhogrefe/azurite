@@ -7,10 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Definition_4_73
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Lemma_4_75
-import Mathlib.Algebra.MvPolynomial.Equiv
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Definition_4_73
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_4.Lemma_4_75
+public import Mathlib.Algebra.MvPolynomial.Equiv
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.Tactic.ApplyAt
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 /-!
 # BPR Lemma 4.74

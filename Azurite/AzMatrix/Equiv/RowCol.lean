@@ -10,8 +10,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Equivalence proofs for AzMatrix row and column access.
 -/
-import Azurite.AzMatrix.RowCol
-import Azurite.AzVector.Basic
+module
+
+public import Azurite.AzMatrix.RowCol
+public import Azurite.AzVector.Basic
+
+@[expose] public section
 
 namespace Azurite
 variable {R : Type _} {m n : Nat}

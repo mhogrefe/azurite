@@ -7,16 +7,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Algorithm.PrimeSieve
-import Azurite.AzNat.Factor.FactorWord
-import Azurite.AzNat.Gcd
-import Azurite.AzNat.InvMod
-import Azurite.AzNat.Parity
-import Azurite.AzNat.SqrtRem
-import Azurite.AzNat.TrailingZeros
-import Azurite.AzNat.RootInt
-import Std.Data.HashMap
-import Std.Data.HashSet
+module
+
+public import Azurite.Algorithm.PrimeSieve
+public import Azurite.AzNat.Factor.FactorWord
+public import Azurite.AzNat.Gcd
+public import Azurite.AzNat.InvMod
+public import Azurite.AzNat.Parity
+public import Azurite.AzNat.SqrtRem
+public import Azurite.AzNat.TrailingZeros
+public import Azurite.AzNat.RootInt
+public import Std.Data.HashMap
+public import Std.Data.HashSet
+
+@[expose] public section
 
 /-!
 # The quadratic sieve: the sieve kernel

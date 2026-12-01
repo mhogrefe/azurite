@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.PolynomialDeterminantRing
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.PolynomialDeterminantRing
+
+@[expose] public section
 
 /-!
 # BPR Lemma 8.29: the polynomial determinant as a classical determinant

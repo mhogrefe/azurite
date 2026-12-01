@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.GelfondBracket
-import Azurite.AzFloat.Equiv.AgmWidth
-import Azurite.AzFloat.Equiv.GammaWidth
-import Azurite.AzFloat.Equiv.Ln2Bracket
-import Azurite.AzFloat.Equiv.PiBracket
-import Azurite.AzFloat.Equiv.Constants
-import Azurite.Theory.Transcendental.GelfondSchneider
+module
+
+public import Azurite.AzFloat.GelfondBracket
+public import Azurite.AzFloat.Equiv.AgmWidth
+public import Azurite.AzFloat.Equiv.GammaWidth
+public import Azurite.AzFloat.Equiv.Ln2Bracket
+public import Azurite.AzFloat.Equiv.PiBracket
+public import Azurite.AzFloat.Equiv.Constants
+public import Azurite.Theory.Transcendental.GelfondSchneider
+
+@[expose] public section
 
 /-!
 # The brackets of `e^π`, `2^√2` and `e^(π √163)` converge, and their Ziv certificates

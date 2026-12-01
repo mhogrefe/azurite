@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzZModPow2.Inv
-import Azurite.AzZModPow2.Equiv.Pow
-import Azurite.AzZModPow2.ToString
-import Azurite.AzNat.Equiv.Parity
+module
+
+public import Azurite.AzZModPow2.Inv
+public import Azurite.AzZModPow2.Equiv.Pow
+public import Azurite.AzZModPow2.ToString
+public import Azurite.AzNat.Equiv.Parity
+
+@[expose] public section
 
 /-!
 ## Correctness of the modular inverse `AzZModPow2.invOdd`

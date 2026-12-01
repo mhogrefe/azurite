@@ -8,9 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14Laplace
-import Azurite.Texts.DLMF.Chapter2.Section5Expansion
-import Azurite.Texts.DLMF.Chapter2.Section5Oscillatory
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14Laplace
+public import Azurite.Texts.DLMF.Chapter2.Section5Expansion
+public import Azurite.Texts.DLMF.Chapter2.Section5Oscillatory
+
+@[expose] public section
 
 /-!
 # DLMF §2.5(iii) Laplace Transforms with Small Parameters (2.5.37–2.5.40)

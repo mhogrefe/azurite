@@ -7,14 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.GammaBracket
-import Azurite.AzFloat.Equiv.LnGammaBracket
-import Azurite.AzFloat.Equiv.ExpApprox
-import Azurite.AzFloat.Equiv.TanBracket
-import Azurite.AzFloat.Equiv.LnP1
-import Azurite.AzFloat.Equiv.RoundToInteger
-import Azurite.AzInt.Equiv.Parity
-import Azurite.Theory.Transcendental.GammaNearZero
+module
+
+public import Azurite.AzFloat.GammaBracket
+public import Azurite.AzFloat.Equiv.LnGammaBracket
+public import Azurite.AzFloat.Equiv.ExpApprox
+public import Azurite.AzFloat.Equiv.TanBracket
+public import Azurite.AzFloat.Equiv.LnP1
+public import Azurite.AzFloat.Equiv.RoundToInteger
+public import Azurite.AzInt.Equiv.Parity
+public import Azurite.Theory.Transcendental.GammaNearZero
+
+@[expose] public section
 
 /-!
 # Equivalence: the brackets of `Γ` and `1/Γ`

@@ -14,9 +14,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Tactic.Ring
-import Azurite.Theory.CatalanIrrational.Determinants.PalindromicRowFrobenius
-import Azurite.Theory.CatalanIrrational.Estimates.PalindromicBlockInverse
+module
+
+public import Mathlib.Tactic.Ring
+public import Azurite.Theory.CatalanIrrational.Determinants.PalindromicRowFrobenius
+public import Azurite.Theory.CatalanIrrational.Estimates.PalindromicBlockInverse
+
+@[expose] public section
 
 namespace OAI
 

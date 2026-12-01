@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.EuclideanBall
-import Mathlib.Topology.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.EuclideanBall
+public import Mathlib.Topology.Basic
+public import Mathlib.Tactic.Have
+public import Mathlib.Tactic.Set
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+
+@[expose] public section
 
 /-! # BPR §3.1 — the euclidean topology on `R^k`
 

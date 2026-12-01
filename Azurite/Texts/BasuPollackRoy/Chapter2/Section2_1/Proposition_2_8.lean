@@ -7,17 +7,23 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Lemma_2_9
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_6
-import Mathlib.Order.Zorn
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Lemma_2_9
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_6
+public import Mathlib.Order.Zorn
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 /-! # BPR Section 2.1 — Proposition 2.8
 
 > Let `C` be a proper cone of `F`. Then `C` is contained in the
 > positive cone of some order on `F`.
 
-Equivalently, there exists a `RingCone` (= proper cone with antisymmetry)
-containing `C` that also satisfies totality (`HasMemOrNegMem`).
+Equivalently, there exists a pointed subsemiring (= proper cone with antisymmetry)
+containing `C` that also satisfies totality (`IsSpanning`).
 
 The proof uses Zorn's lemma to obtain a maximal proper cone `C̄ ⊇ C`,
 then Lemma 2.9 to show `C̄ ∪ (−C̄) = F`.
@@ -47,10 +53,10 @@ lemma le_coneExt (C : Subsemiring F) (hCone : IsCone C) (a : F) :
     C ≤ coneExt C hCone a :=
   fun x hx => ⟨x, hx, 0, C.zero_mem, by ring⟩
 
-/-- **BPR Proposition 2.8.** Every proper cone is contained in a `RingCone`
-    with totality (i.e., the positive cone of some order). -/
+/-- **BPR Proposition 2.8.** Every proper cone is contained in a pointed spanning
+    subsemiring (i.e., the positive cone of some order). -/
 theorem prop_2_8 {C : Subsemiring F} (hC : IsProperCone C) :
-    ∃ T : RingCone F, (C : Set F) ⊆ T ∧ HasMemOrNegMem T := by
+    ∃ T : Subsemiring F, C ≤ T ∧ T.IsPointed ∧ T.IsSpanning := by
   -- Apply Zorn's lemma to the set of proper cones containing C, ordered by ≤
   let S := {T : Subsemiring F | IsProperCone T ∧ C ≤ T}
   have hCS : C ∈ S := ⟨hC, le_refl C⟩
@@ -66,8 +72,8 @@ theorem prop_2_8 {C : Subsemiring F} (hC : IsProperCone C) :
   obtain ⟨M, hMS, hMax⟩ := zorn_le₀ S hchain
   -- M contains C
   have hCM : C ≤ M := hMS.2
-  -- Show M gives a RingCone with totality
-  refine ⟨hMS.1.toRingCone, fun x hx => hCM hx, ⟨fun a => ?_⟩⟩
+  -- Show M is pointed and spanning
+  refine ⟨M, hCM, hMS.1.isPointed, Subsemiring.isSpanning_def.mpr fun a => ?_⟩
   -- Need: a ∈ M ∨ -a ∈ M
   by_contra hboth
   push Not at hboth

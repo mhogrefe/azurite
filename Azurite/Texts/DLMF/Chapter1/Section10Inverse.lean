@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section10
-import Azurite.Texts.DLMF.Chapter1.Section10Laurent
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section10
+public import Azurite.Texts.DLMF.Chapter1.Section10Laurent
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+
+@[expose] public section
 
 /-!
 # DLMF §1.10(vii): Inverse Functions

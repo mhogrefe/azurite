@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BrentZimmermann.Chapter4.BesselRecurrence
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.NumberTheory.Bernoulli
+module
+
+public import Azurite.Texts.BrentZimmermann.Chapter4.BesselRecurrence
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.NumberTheory.Bernoulli
+
+@[expose] public section
 
 /-!
 # Brent–Zimmermann §4.7.2: Evaluation of Bernoulli and tangent numbers

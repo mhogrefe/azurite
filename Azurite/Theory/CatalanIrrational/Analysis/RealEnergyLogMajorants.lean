@@ -14,9 +14,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Azurite.Theory.CatalanIrrational.Estimates.RealEnergyTwoProduct
+module
+
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Azurite.Theory.CatalanIrrational.Estimates.RealEnergyTwoProduct
+
+@[expose] public section
 
 namespace OAI
 

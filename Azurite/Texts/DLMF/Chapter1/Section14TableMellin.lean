@@ -8,12 +8,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14Mellin
-import Azurite.Texts.DLMF.Chapter1.Section14TableLaplace
-import Azurite.Texts.DLMF.Chapter1.Section10Continuation
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.Analysis.Convex.PathConnected
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14Mellin
+public import Azurite.Texts.DLMF.Chapter1.Section14TableLaplace
+public import Azurite.Texts.DLMF.Chapter1.Section10Continuation
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.Analysis.Convex.PathConnected
+
+@[expose] public section
 
 /-!
 # DLMF Table 1.14.5: Mellin transforms

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter5.Section6
-import Mathlib.NumberTheory.ZetaValues
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+module
+
+public import Azurite.Texts.DLMF.Chapter5.Section6
+public import Mathlib.NumberTheory.ZetaValues
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+
+@[expose] public section
 
 /-!
 # DLMF 5.6.2 and 5.6.3: `1/Γ(x) + 1/Γ(1/x) ≤ 2` and `1/Γ(x)² + 1/Γ(1/x)² ≤ 2`

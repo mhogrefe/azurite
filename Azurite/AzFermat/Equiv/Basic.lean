@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFermat.Basic
-import Azurite.Texts.BrentZimmermann.Chapter2.FFTMulMod
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Azurite.AzFermat.Basic
+public import Azurite.Texts.BrentZimmermann.Chapter2.FFTMulMod
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-!
 # `AzFermat N ↔ ZMod (2^N + 1)`

@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.Multihomogeneous
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ProjectiveSpace
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.Multihomogeneous
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ProjectiveSpace
+
+@[expose] public section
 
 /-!
 # BPR §4.7: zeros of multihomogeneous polynomials in a product of projective spaces

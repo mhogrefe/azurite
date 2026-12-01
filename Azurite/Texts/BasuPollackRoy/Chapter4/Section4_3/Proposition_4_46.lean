@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.EuclideanBall
-import Mathlib.Data.Matrix.Basis
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Symmetric
-import Mathlib.LinearAlgebra.BilinearForm.Properties
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_1.EuclideanBall
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
+
+@[expose] public section
 
 /-!
 # BPR §4.3.2: subdiscriminants of symmetric matrices; the trace scalar product
@@ -178,7 +182,7 @@ private lemma trace_Esm (j ℓ j' ℓ' : Fin p) (hjl : j ≤ ℓ) (hj'l' : j' �
       | ring)
 
 /-- The coefficient of `E q` when expanding a symmetric matrix `X` in the basis `E`. -/
-private noncomputable def Ecoeff (X : Matrix (Fin p) (Fin p) R) (q : STri p) : R :=
+noncomputable def Ecoeff (X : Matrix (Fin p) (Fin p) R) (q : STri p) : R :=
   if q.val.1 = q.val.2 then X q.val.1 q.val.1 else (Azurite.BPR.sqrt (2 : R)) * X q.val.1 q.val.2
 
 /-- Entry `(r,s)` of `Esm j ℓ` for `j ≤ ℓ`. -/

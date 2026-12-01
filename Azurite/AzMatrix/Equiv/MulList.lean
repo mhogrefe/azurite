@@ -11,8 +11,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Equivalence proof for `AzMatrix.mulList`: agrees with `Matrix.toMat` of the
   list product.
 -/
-import Azurite.AzMatrix.Equiv.Algebra
-import Azurite.AzMatrix.MulList
+module
+
+public import Azurite.AzMatrix.Equiv.Algebra
+public import Azurite.AzMatrix.MulList
+
+@[expose] public section
 
 namespace Azurite
 variable {R : Type _} [CommSemiring R] {n : Nat}

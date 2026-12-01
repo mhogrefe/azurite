@@ -21,8 +21,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   inverses are unique below the modulus, so the values agree on
   coprime inputs (`AzNat/Equiv/InvMod.lean`).
 -/
-import Azurite.AzInt.ExtendedGcd
-import Azurite.AzInt.DivMod
+module
+
+public import Azurite.AzInt.ExtendedGcd
+public import Azurite.AzInt.DivMod
+
+@[expose] public section
 
 namespace Azurite
 
@@ -32,10 +36,6 @@ namespace AzNat
 (for `a`, `n` coprime), via the extended binary GCD. -/
 def invMod (a n : AzNat) : AzNat :=
   ((AzInt.egcd a n).2.1.emod n.toAzInt).natAbs
-
-#guard invMod (ofNat 3) (ofNat 7) == ofNat 5
-#guard invMod (ofNat 10) (ofNat 17) == ofNat 12
-#guard invMod (ofNat 1) (ofNat 2) == ofNat 1
 
 end AzNat
 

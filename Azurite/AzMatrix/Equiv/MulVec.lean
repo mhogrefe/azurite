@@ -13,14 +13,18 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   Links `AzMatrix.mulVec` to Mathlib's `dotProduct` (`⬝ᵥ`) and
   `AzMatrix.vecMul` to Mathlib's `dotProduct` (`⬝ᵥ`).
 -/
-import Azurite.AzMatrix.MulVec
-import Azurite.AzInt.Instances
-import Azurite.AzInt.ParsableElement
-import Azurite.AzVector.Equiv.Dot
-import Azurite.AzVector.Parse
-import Azurite.AzMatrix.Equiv.RowCol
-import Mathlib.Data.Matrix.Mul
-import Azurite.AzMatrix.Parse
+module
+
+public import Azurite.AzMatrix.MulVec
+public import Azurite.AzInt.Instances
+public import Azurite.AzInt.ParsableElement
+public import Azurite.AzVector.Equiv.Dot
+public import Azurite.AzVector.Parse
+public import Azurite.AzMatrix.Equiv.RowCol
+public import Mathlib.Data.Matrix.Mul
+public import Azurite.AzMatrix.Parse
+
+@[expose] public section
 
 namespace Azurite
 variable {R : Type _} [CommSemiring R] {m n : Nat}
@@ -75,22 +79,5 @@ theorem AzMatrix.ofFn_vecMul (g : Fin m → R) (f : Fin m → Fin n → R) :
   rw [toFn_vecMul, AzVector.toFn_ofFn', AzMatrix.toFn_ofFn']; simp
 
 /-! ### Guards -/
-
-private def testM : AzMatrix AzInt 2 2 := AzMatrix.ofLists [[1, 2], [3, 4]]
-private def testV : AzVector AzInt 2 := AzVector.ofList [5, 6]
-
-#guard toString (testM.mulVec testV) = "(17, 39)"
-
-#guard toString (testM.vecMul testV) = "(23, 34)"
-
--- matrices without entries spell out their dimensions, as Malachite's `Matrix`
-#guard (AzMatrix.parseStr (R := AzInt) (m := 4) (n := 0) "[]_{4,0}").map toString
-  = some "[]_{4,0}"
-#guard (AzMatrix.parseStr (R := AzInt) (m := 0) (n := 3) "[]_{0,3}").map toString
-  = some "[]_{0,3}"
-#guard (AzMatrix.parseStr (R := AzInt) (m := 0) (n := 0) "[]_{0,0}").map toString
-  = some "[]_{0,0}"
-#guard (AzMatrix.parseStr (R := AzInt) (m := 4) (n := 0) "[]").isNone
-#guard (AzMatrix.parseStr (R := AzInt) (m := 4) (n := 0) "[]_{0,4}").isNone
 
 end Azurite

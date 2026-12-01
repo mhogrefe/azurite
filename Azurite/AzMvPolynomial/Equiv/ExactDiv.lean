@@ -10,11 +10,17 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Equivalence proofs for `AzMvPolynomial.exactDiv` (Algorithm 8.6).
 -/
-import Azurite.AzMvPolynomial.ExactDiv
-import Azurite.AzMvPolynomial.Equiv.Algebra
-import Azurite.AzMvPolynomial.Equiv.MonomialOrder
-import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
-import Mathlib.RingTheory.MvPolynomial.MonomialOrder
+module
+
+public import Azurite.AzMvPolynomial.ExactDiv
+public import Azurite.AzMvPolynomial.Equiv.Algebra
+public import Azurite.AzMvPolynomial.Equiv.MonomialOrder
+public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
+public import Mathlib.Algebra.EuclideanDomain.Basic
+public import Mathlib.Algebra.EuclideanDomain.Field
+
+@[expose] public section
 
 namespace Azurite
 
@@ -44,7 +50,7 @@ theorem toMvPoly_monomialMul (m : Monomial n R ord) (p : AzMvPolynomial n R ord)
 variable [DecidableEq R]
 
 /-- The remainder polynomial after `fuel` steps of the division loop. -/
-private def remainder
+def remainder
     (q : AzMvPolynomial n R ord) (hq : q.terms.size > 0) :
     ℕ → AzMvPolynomial n R ord → AzMvPolynomial n R ord
   | 0, r => r

@@ -7,9 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter1.Section8Poisson
-import Azurite.Texts.DLMF.Chapter1.Section16
-import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section8Poisson
+public import Azurite.Texts.DLMF.Chapter1.Section16
+public import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
+public import Mathlib.Topology.Instances.AddCircle.Real
+
+@[expose] public section
 
 /-!
 # DLMF §1.17(iii): Series representations of the Dirac delta

@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.DottieBracket
-import Azurite.AzFloat.Equiv.CosRatBracket
-import Azurite.AzFloat.Equiv.Constants
-import Azurite.Theory.Transcendental.Dottie
+module
+
+public import Azurite.AzFloat.DottieBracket
+public import Azurite.AzFloat.Equiv.CosRatBracket
+public import Azurite.AzFloat.Equiv.Constants
+public import Azurite.Theory.Transcendental.Dottie
+
+@[expose] public section
 
 /-!
 # Equivalence: the bracket of the Dottie number

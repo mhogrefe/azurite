@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BrentZimmermann.Chapter4.SinCosBinarySplitting
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.RingTheory.Derivation.DifferentialRing
-import Mathlib.RingTheory.Finiteness.Subalgebra
+module
+
+public import Azurite.Texts.BrentZimmermann.Chapter4.SinCosBinarySplitting
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.LinearAlgebra.Dimension.Finite
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.RingTheory.Derivation.DifferentialRing
+public import Mathlib.RingTheory.Finiteness.Subalgebra
+
+@[expose] public section
 
 /-!
 # Brent–Zimmermann §4.9.2: The bit-burst algorithm — holonomic functions

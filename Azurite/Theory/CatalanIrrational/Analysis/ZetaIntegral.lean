@@ -14,17 +14,24 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.Normed.Group.InfiniteSum
-import Mathlib.Analysis.PSeries
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Tactic.Linarith
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-import Azurite.Theory.CatalanIrrational.Analysis.LogMonomial
-import Azurite.Theory.CatalanIrrational.Determinants.RealColumnDeterminant
-import Azurite.Theory.CatalanIrrational.Estimates.Contract
+module
+
+public import Mathlib.Analysis.Normed.Group.InfiniteSum
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+public import Azurite.Theory.CatalanIrrational.Analysis.LogMonomial
+public import Azurite.Theory.CatalanIrrational.Determinants.RealColumnDeterminant
+public import Azurite.Theory.CatalanIrrational.Estimates.Contract
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace OAI
 

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.ConstructibleQF
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_4.SentencePreservation
-import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_4.Theorem1_26
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.ConstructibleQF
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_4.SentencePreservation
+public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_4.Theorem1_26
+
+@[expose] public section
 
 /-! # BPR Section 1.4 — Extension of constructible sets
 

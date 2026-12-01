@@ -15,10 +15,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   polynomial and `𝒞` is a formula such that `y ∈ Reali(𝒞)` implies
   `gcd(𝒫_y) = G_y`.
 -/
-import Azurite.AzFormula.LeafFormula
-import Azurite.AzInt.Instances
-import Azurite.AzInt.ParsableElement
-import Azurite.AzMvPolynomial.ParsableCoeff.AzInt
+module
+
+public import Azurite.AzFormula.LeafFormula
+public import Azurite.AzInt.Instances
+public import Azurite.AzInt.ParsableElement
+public import Azurite.AzMvPolynomial.ParsableCoeff.AzInt
+
+@[expose] public section
 
 namespace Azurite
 

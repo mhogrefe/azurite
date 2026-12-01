@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ProjectivePathConnected
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.Theorem_4_104
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.ComplementFinitePathConnected
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ProjectivePathConnected
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.Theorem_4_104
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.ComplementFinitePathConnected
+
+@[expose] public section
 
 /-!
 # BPR Lemma 4.105: `ℙ₁(C) ∖ Δ` is semialgebraically path connected (`Δ` finite)

@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_8
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.RealClosedField
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.RealField
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.SumOfSquares
-import Mathlib.Algebra.Order.Ring.Cone
-import Mathlib.FieldTheory.IsRealClosed.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_8
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.RealClosedField
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.RealField
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.SumOfSquares
+public import Mathlib.Algebra.Order.Ring.Cone
+public import Mathlib.FieldTheory.IsRealClosed.Basic
+
+@[expose] public section
 
 /-! # BPR Section 2.1 — Order structure on a real closed field
 
@@ -41,7 +45,7 @@ section IsRealClosedOrder
 
 variable {R : Type*} [Field R] [IsRealClosed R]
 
-private lemma isProperCone_sumOfSquares_realClosed :
+lemma isProperCone_sumOfSquares_realClosed :
     IsProperCone (sumOfSquares R) :=
   ⟨isCone_sumOfSquares (F := R),
    (isRealField_iff_neg_one_notMem R).mp (IsRealClosedField.isRealField R)⟩
@@ -49,26 +53,28 @@ private lemma isProperCone_sumOfSquares_realClosed :
 -- The canonical total cone: the sum-of-squares cone extended to a total cone
 -- via Prop. 2.8. Using `Classical.choose` ensures both instances share the
 -- same cone and hence produce compatible orders.
-private noncomputable def isRealClosed_totalCone : RingCone R :=
+noncomputable def isRealClosed_totalCone : Subsemiring R :=
   Classical.choose (prop_2_8 isProperCone_sumOfSquares_realClosed)
 
-private lemma isRealClosed_totalCone_total :
-    HasMemOrNegMem (isRealClosed_totalCone (R := R)) :=
-  (Classical.choose_spec (prop_2_8 isProperCone_sumOfSquares_realClosed)).2
+lemma isRealClosed_totalCone_isPointed :
+    (isRealClosed_totalCone (R := R)).IsPointed :=
+  (Classical.choose_spec (prop_2_8 isProperCone_sumOfSquares_realClosed)).2.1
+
+lemma isRealClosed_totalCone_isSpanning :
+    (isRealClosed_totalCone (R := R)).IsSpanning :=
+  (Classical.choose_spec (prop_2_8 isProperCone_sumOfSquares_realClosed)).2.2
 
 /-- A real closed field carries a noncomputable linear order, with
     `a ≤ b ↔ b - a` lies in the total cone extending `ΣR^{(2)}`. -/
 noncomputable instance IsRealClosed.toLinearOrder : LinearOrder R :=
-  haveI : DecidablePred (· ∈ (isRealClosed_totalCone (R := R)).toAddGroupCone) :=
+  haveI : DecidablePred (· ∈ (isRealClosed_totalCone (R := R)).toAddSubmonoid) :=
     Classical.decPred _
-  haveI : HasMemOrNegMem (isRealClosed_totalCone (R := R)).toAddGroupCone :=
-    ⟨fun a => (isRealClosed_totalCone_total (R := R)).mem_or_neg_mem a⟩
-  LinearOrder.mkOfAddGroupCone (isRealClosed_totalCone (R := R)).toAddGroupCone
+  LinearOrder.ofAddSubmonoid isRealClosed_totalCone_isPointed isRealClosed_totalCone_isSpanning
 
 /-- The linear order on a real closed field is compatible with the ring structure. -/
 noncomputable instance IsRealClosed.toIsOrderedRing :
     @IsOrderedRing R _ IsRealClosed.toLinearOrder.toPartialOrder :=
-  IsOrderedRing.mkOfCone (isRealClosed_totalCone (R := R))
+  IsOrderedRing.ofSubsemiring isRealClosed_totalCone_isPointed
 
 end IsRealClosedOrder
 

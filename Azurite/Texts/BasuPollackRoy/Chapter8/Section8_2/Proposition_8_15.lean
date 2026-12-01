@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_2.Proposition_8_14
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.Definition_8_4
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.BitsizeMatrixMvListProd
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.BitsizeMvMul
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.Nat.Factorial.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_2.Proposition_8_14
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.Definition_8_4
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.BitsizeMatrixMvListProd
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.BitsizeMvMul
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Data.Nat.Factorial.Basic
+
+@[expose] public section
 
 /-!
 # BPR §8.2.1 Proposition 8.15: degree and bitsize of a determinant

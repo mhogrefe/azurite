@@ -7,14 +7,21 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.ToSci
-import Azurite.AzRat.Equiv.LogBase
-import Azurite.AzRat.Equiv.LengthAfterPoint
-import Azurite.AzInt.Equiv.DivRound
-import Azurite.AzInt.Equiv.Conversion
-import Azurite.AzNat.Equiv.LimbDigits
-import Azurite.Rounding.Sci
-import Azurite.Rounding.SciPrecision
+module
+
+public import Azurite.AzRat.ToSci
+public import Azurite.AzRat.Equiv.LogBase
+public import Azurite.AzRat.Equiv.LengthAfterPoint
+public import Azurite.AzInt.Equiv.DivRound
+public import Azurite.AzInt.Equiv.Conversion
+public import Azurite.AzNat.Equiv.LimbDigits
+public import Azurite.Rounding.Sci
+public import Azurite.Rounding.SciPrecision
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Correctness of `AzRat.toSciNumber`
@@ -93,7 +100,7 @@ theorem toInt_scaledRound (q : AzRat) (b : UInt64) (hb : 0 < b.toNat) (scale : �
     rw [toNat_mulBasePow, toRat_real_eq, Int.ofNat_eq_natCast,
       zpow_natCast]
     push_cast
-    cases q.sign <;> (try simp only [Bool.false_eq_true, ↓reduceIte]) <;> field_simp
+    cases q.sign <;> (simp only [Bool.false_eq_true, ↓reduceIte]) <;> field_simp
   | negSucc s =>
     have hden_pos : 0 < ((mulBasePow q.den b (s + 1)).toAzInt).abs.toNat := by
       show 0 < (mulBasePow q.den b (s + 1)).toNat
@@ -104,7 +111,7 @@ theorem toInt_scaledRound (q : AzRat) (b : UInt64) (hb : 0 < b.toNat) (scale : �
     rw [Azurite.AzNat.toInt_toAzInt, Int.cast_natCast, toNat_mulBasePow,
       toInt_mkNorm_sign q _ hnum0, toRat_real_eq, zpow_negSucc]
     push_cast
-    cases q.sign <;> (try simp only [Bool.false_eq_true, ↓reduceIte]) <;> field_simp
+    cases q.sign <;> (simp only [Bool.false_eq_true, ↓reduceIte]) <;> field_simp
 
 /-- The tag of `scaledRound` compares the rounded integer with `toRat q · b^scale`. -/
 theorem snd_scaledRound (q : AzRat) (b : UInt64) (hb : 0 < b.toNat) (scale : ℤ)
@@ -137,7 +144,7 @@ theorem snd_scaledRound (q : AzRat) (b : UInt64) (hb : 0 < b.toNat) (scale : ℤ
     rw [toNat_mulBasePow, toRat_real_eq, Int.ofNat_eq_natCast,
       zpow_natCast]
     push_cast
-    cases q.sign <;> (try simp only [Bool.false_eq_true, ↓reduceIte]) <;> field_simp
+    cases q.sign <;> (simp only [Bool.false_eq_true, ↓reduceIte]) <;> field_simp
   | negSucc s =>
     have hden_pos : 0 < ((mulBasePow q.den b (s + 1)).toAzInt).abs.toNat := by
       show 0 < (mulBasePow q.den b (s + 1)).toNat
@@ -148,7 +155,7 @@ theorem snd_scaledRound (q : AzRat) (b : UInt64) (hb : 0 < b.toNat) (scale : ℤ
     rw [Azurite.AzNat.toInt_toAzInt, Int.cast_natCast, toNat_mulBasePow,
       toInt_mkNorm_sign q _ hnum0, toRat_real_eq, zpow_negSucc]
     push_cast
-    cases q.sign <;> (try simp only [Bool.false_eq_true, ↓reduceIte]) <;> field_simp
+    cases q.sign <;> (simp only [Bool.false_eq_true, ↓reduceIte]) <;> field_simp
 
 /-! ### Digits -/
 
@@ -286,7 +293,7 @@ private lemma scaled_mem_intSet (q : AzRat) (b : UInt64) (L : ℕ) (hdvd : q.den
   have hkR : (b.toNat : ℝ) ^ L = (q.den.toNat : ℝ) * k := by exact_mod_cast hk
   rw [hkR]
   push_cast
-  cases q.sign <;> (try simp only [Bool.false_eq_true, ↓reduceIte]) <;> field_simp
+  cases q.sign <;> (simp only [Bool.false_eq_true, ↓reduceIte]) <;> field_simp
 
 /-- **`complete` is exact, and succeeds iff the expansion terminates.** -/
 theorem toSciNumber_complete (q : AzRat) (o : SciOptions) (hv : o.valid = true)
@@ -747,7 +754,7 @@ theorem toSciNumber_wellFormed (q : AzRat) (o : SciOptions) (x : SciNumber)
         exact zero_case _ _ (Option.some.inj hx).symm
       · rw [ite_eq_right hn] at hx
         revert hx
-        rcases hsize : o.size with _ | p | s <;> intro hx <;> (try simp only [] at hx)
+        rcases hsize : o.size with _ | p | s <;> intro hx <;> (simp only [] at hx)
         · exact digits_case _ _ hn (Option.some.inj hx).symm
         · by_cases hp : ((scaledRound q o.base scale o.mode).1.abs.limbDigits o.base).reverse.size
               = p + 1

@@ -39,7 +39,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `i`!), and positivity of `n` forces `d ≥ 1`, exhibiting a
   nontrivial factorization.
 -/
-import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_2_3
+module
+
+public import Azurite.Texts.CrandallPomerance.Chapter4.Theorem_4_2_3
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

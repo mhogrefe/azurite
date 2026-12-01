@@ -14,12 +14,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Complex.AbsMax
-import Azurite.Theory.CatalanIrrational.Analysis.BlaschkeCauchyAnalytic
-import Azurite.Theory.CatalanIrrational.Analysis.BlaschkeDensityLogDerivative
-import Azurite.Theory.CatalanIrrational.Analysis.CauchyLocalLogBound
+module
+
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Complex.AbsMax
+public import Azurite.Theory.CatalanIrrational.Analysis.BlaschkeCauchyAnalytic
+public import Azurite.Theory.CatalanIrrational.Analysis.BlaschkeDensityLogDerivative
+public import Azurite.Theory.CatalanIrrational.Analysis.CauchyLocalLogBound
+
+@[expose] public section
 
 namespace OAI
 

@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section9
-import Mathlib.Analysis.Complex.Polynomial.Basic
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section9
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+
+@[expose] public section
 
 /-!
 # DLMF §2.9(i): Distinct Characteristic Values — formal solutions 2.9.4–2.9.7

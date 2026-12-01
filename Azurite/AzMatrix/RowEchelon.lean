@@ -26,12 +26,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
     formula in `Azurite/AzMatrix/Det.lean` still yields `0` without a
     separate case-split. This is the variant used by `det`.
 -/
-import Azurite.AzMatrix.Equiv.Algebra
-import Azurite.AzMatrix.Parse
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Data.Rat.Defs
-import Azurite.AzRat.Instances
-import Azurite.AzRat.ParsableElement
+module
+
+public import Azurite.AzMatrix.Equiv.Algebra
+public import Azurite.AzMatrix.Parse
+public import Mathlib.Algebra.Field.Basic
+public import Mathlib.Data.Rat.Defs
+public import Azurite.AzRat.Instances
+public import Azurite.AzRat.ParsableElement
+
+@[expose] public section
 
 namespace Azurite
 

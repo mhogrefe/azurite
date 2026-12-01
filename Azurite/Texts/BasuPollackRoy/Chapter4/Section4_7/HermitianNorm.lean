@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ComplexPolySemialgebraic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.ComplexPolySemialgebraic
+
+@[expose] public section
 
 /-!
 # BPR §4.7, Proposition 4.106: the Hermitian norm on `Cᵏ`

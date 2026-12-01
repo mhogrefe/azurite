@@ -7,11 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Mul
-import Azurite.AzNat.LimbDigits
-import Azurite.AzNat.OfLimbDigitsPow2
-import Azurite.UInt64.MaxPow
-import Azurite.UInt64.OfDigits
+module
+
+public import Azurite.AzNat.Mul
+public import Azurite.AzNat.LimbDigits
+public import Azurite.AzNat.OfLimbDigitsPow2
+public import Azurite.UInt64.MaxPow
+public import Azurite.UInt64.OfDigits
+import all Init.Data.Nat.Power2.Basic
+
+@[expose] public section
 
 namespace Azurite
 

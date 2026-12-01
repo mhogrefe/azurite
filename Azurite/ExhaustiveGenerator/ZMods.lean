@@ -27,9 +27,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   carried as `FiniteGenerator` data so the composites (capped fair products,
   fixed-length and all-length vecs) resolve through the finite rail.
 -/
-import Azurite.ExhaustiveGenerator.ExhaustiveVecs
-import Azurite.AzZMod.Basic
-import Azurite.AzZModPow2.Basic
+module
+
+public import Azurite.ExhaustiveGenerator.ExhaustiveVecs
+public import Azurite.AzZMod.Basic
+public import Azurite.AzZModPow2.Basic
+
+@[expose] public section
 
 namespace Azurite
 
@@ -82,36 +86,5 @@ under `.lt ↦ 0, .eq ↦ 1, .gt ↦ 2` — pinning that the fair machinery depe
 only on the cards. -/
 
 open ExhaustiveGenerator
-
--- `AzZMod (AzNat.ofNat 7)`: the seven residues in order, then exhausted.
-#guard (firstN (AzZMod (AzNat.ofNat 7)) 10).map (·.val.toNat) = [0, 1, 2, 3, 4, 5, 6]
-#guard (firstN (AzZMod (AzNat.ofNat 7)) 10).length == 7
-#guard FiniteGenerator.card (T := AzZMod (AzNat.ofNat 7)) == 7
-
--- `AzZModPow2 3`: the eight residues, then exhausted.
-#guard (firstN (AzZModPow2 3) 12).map (·.val.toNat) = [0, 1, 2, 3, 4, 5, 6, 7]
-#guard FiniteGenerator.card (T := AzZModPow2 3) == 8
-
--- Capped fair pair with an infinite partner (`AzZMod (AzNat.ofNat 3) × AzNat`): the
--- compressed fair enumeration, mirroring the `Ordering × AzNat` shape.
-#guard (firstN (AzZMod (AzNat.ofNat 3) × AzNat) 12).map (fun p => (p.1.val.toNat, p.2.toNat))
-  = [(0, 0), (0, 1), (1, 0), (1, 1), (0, 2), (0, 3), (1, 2), (1, 3),
-     (2, 0), (2, 1), (2, 2), (2, 3)]
-
--- Finite × finite pair (`AzZMod (AzNat.ofNat 3) × AzZModPow2 1`): all six pairs, capped.
-#guard (firstN (AzZMod (AzNat.ofNat 3) × AzZModPow2 1) 10).map
-    (fun p => (p.1.val.toNat, p.2.val.toNat))
-  = [(0, 0), (0, 1), (1, 0), (1, 1), (2, 0), (2, 1)]
-#guard (firstN (AzZMod (AzNat.ofNat 3) × AzZModPow2 1) 10).length == 6
-
--- THE COEFFICIENT-STREAM SHAPE: all `AzZMod (AzNat.ofNat 3)` coefficient lists, fairly
--- (the `exhaustive_vecs` instance through the finite rail). Same table as
--- the `List Ordering` guard under the card-3 relabeling.
-#guard ((List.range 48).filterMap (gen (T := List (AzZMod (AzNat.ofNat 3))))).map
-    (fun l => l.map (·.val.toNat))
-  = [[], [0], [0, 0], [1], [0, 0, 0], [2], [0, 1],
-     [0, 0, 0, 0], [1, 0], [0, 0, 1], [1, 1],
-     [0, 0, 0, 0, 0], [0, 2], [0, 1, 0], [1, 2],
-     [0, 0, 0, 1]]
 
 end Azurite

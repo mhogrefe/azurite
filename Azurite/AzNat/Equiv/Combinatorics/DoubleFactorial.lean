@@ -7,9 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Combinatorics.DoubleFactorial
-import Azurite.AzNat.Equiv.Combinatorics.Factorial
-import Mathlib.Data.Nat.Factorial.DoubleFactorial
+module
+
+public import Azurite.AzNat.Combinatorics.DoubleFactorial
+public import Azurite.AzNat.Equiv.Combinatorics.Factorial
+public import Mathlib.Data.Nat.Factorial.DoubleFactorial
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 ## Correctness of `AzNat.doubleFactorial`
@@ -47,15 +54,15 @@ theorem toNat_doubleFactorial (n : ℕ) : (doubleFactorial n).toNat = n‼ := by
     have hnot2 : ¬ 2 ∣ n‼ := fun h => (Nat.not_even_iff_odd.mpr hodd) (even_iff_two_dvd.mpr h)
     have hdvd : n‼ ∣ n.factorial := ⟨_, hfac⟩
     have hexp : ∀ p, Nat.Prime p → p ≠ 2 →
-        legendreExp p n n - legendreExp p k k = padicValNat p n‼ := by
+        legendreExp p n n - legendreExp p k k = multiplicity p n‼ := by
       intro p hp hp2
       have := Fact.mk hp
       have hp2k : ¬ p ∣ 2 ^ k := fun h =>
         hp2 ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp (hp.dvd_of_dvd_pow h))
       rw [legendreExp_eq_padicValNat p n hp, legendreExp_eq_padicValNat p k hp, hfac,
-        padicValNat.mul hne (by positivity),
-        padicValNat.mul (by positivity) (Nat.factorial_ne_zero k),
-        padicValNat.eq_zero_of_not_dvd hp2k]
+        Nat.multiplicity_mul hne (by positivity),
+        Nat.multiplicity_mul (by positivity) (Nat.factorial_ne_zero k),
+        multiplicity_eq_zero_of_not_dvd hp2k]
       omega
     unfold oddDoubleFactorialExps
     rw [← hk, toNat_prodPrimePowers _ _ _ (oddPrimes_nodup n) (fun p hp =>
@@ -63,10 +70,10 @@ theorem toNat_doubleFactorial (n : ℕ) : (doubleFactorial n).toNat = n‼ := by
           (lt_of_le_of_lt (legendreExp_le p ((mem_oddPrimes n p).mp hp).1.two_le n n)
             (Nat.lt_pow_succ_log_self (by norm_num) n))),
       toFinset_oddPrimes]
-    have hfull := Nat.prod_pow_prime_padicValNat n‼ hne (n.factorial + 1)
+    have hfull := Nat.prod_pow_prime_multiplicity n‼ hne (n.factorial + 1)
       (Nat.lt_succ_of_le (Nat.le_of_dvd (Nat.factorial_pos n) hdvd))
-    have hsub : ∏ p ∈ (Finset.range (n + 1)).filter Nat.Prime, p ^ padicValNat p n‼
-        = ∏ p ∈ (Finset.range (n.factorial + 1)).filter Nat.Prime, p ^ padicValNat p n‼ := by
+    have hsub : ∏ p ∈ (Finset.range (n + 1)).filter Nat.Prime, p ^ multiplicity p n‼
+        = ∏ p ∈ (Finset.range (n.factorial + 1)).filter Nat.Prime, p ^ multiplicity p n‼ := by
       apply Finset.prod_subset
       · intro p hp
         simp only [Finset.mem_filter, Finset.mem_range] at hp ⊢
@@ -76,18 +83,18 @@ theorem toNat_doubleFactorial (n : ℕ) : (doubleFactorial n).toNat = n‼ := by
         have hgt : n < p := by
           by_contra h
           exact hnp ⟨by omega, hp.2⟩
-        rw [padicValNat.eq_zero_of_not_dvd (fun h =>
+        rw [multiplicity_eq_zero_of_not_dvd (fun h =>
           absurd ((Nat.Prime.dvd_factorial hp.2).mp (h.trans hdvd)) (by omega)), pow_zero]
     rw [← hsub] at hfull
     calc ∏ p ∈ ((Finset.range (n + 1)).filter Nat.Prime).erase 2,
           p ^ (legendreExp p n n - legendreExp p k k)
-        = ∏ p ∈ ((Finset.range (n + 1)).filter Nat.Prime).erase 2, p ^ padicValNat p n‼ := by
+        = ∏ p ∈ ((Finset.range (n + 1)).filter Nat.Prime).erase 2, p ^ multiplicity p n‼ := by
           apply Finset.prod_congr rfl
           intro p hp
           rw [hexp p (Finset.mem_filter.mp (Finset.mem_erase.mp hp).2).2
             (Finset.mem_erase.mp hp).1]
-      _ = ∏ p ∈ (Finset.range (n + 1)).filter Nat.Prime, p ^ padicValNat p n‼ :=
-          Finset.prod_erase _ (by rw [padicValNat.eq_zero_of_not_dvd hnot2, pow_zero])
+      _ = ∏ p ∈ (Finset.range (n + 1)).filter Nat.Prime, p ^ multiplicity p n‼ :=
+          Finset.prod_erase _ (by rw [multiplicity_eq_zero_of_not_dvd hnot2, pow_zero])
       _ = n‼ := hfull
 
 end Azurite.AzNat

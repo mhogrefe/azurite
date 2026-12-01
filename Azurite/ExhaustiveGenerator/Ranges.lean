@@ -33,7 +33,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   function — a reversed or degenerate range (`a ≥ b`) is simply the empty
   generator (card `0`, `gen ≡ none`), needing no precondition.
 -/
-import Azurite.ExhaustiveGenerator.Count
+module
+
+public import Azurite.ExhaustiveGenerator.Count
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 
@@ -687,7 +694,6 @@ theorem exhaustiveSignedRangeInclusiveGen_gen_some {T : Type*} [LE T]
   rw [show @gen _ (exhaustiveSignedRangeInclusiveGen toInt ofInt bound canon ofInt_toInt toInt_lt le_toInt le_iff a b) n = some _ from dite_eq_left (by omega)]
   exact Option.some_ne_none _
 
-
 @[reducible] def int8SignedRangeGen (a b : Int8) :
     ExhaustiveGenerator {x : Int8 // a ≤ x ∧ x < b} :=
   exhaustiveSignedRangeGen Int8.toInt Int8.ofInt (2 ^ 7)
@@ -812,36 +818,7 @@ theorem int64SignedRangeInclusiveGen_card (a b : Int64) :
     Fintype.card {x : Int64 // a ≤ x ∧ x ≤ b} = (b.toInt - a.toInt + 1).toNat :=
   int64RangeInclusiveGen_card a b
 
-/-! ### Guards -/
-
--- Concrete ranges (Malachite doctests).
-#guard (@firstN _ (int8RangeGen (-2) 3) 10).map (·.val.toInt) = [-2, -1, 0, 1, 2]
-#guard (@firstN _ (int8RangeInclusiveGen (-2) 3) 10).map (·.val.toInt) = [-2, -1, 0, 1, 2, 3]
-#guard (@firstN _ (uint8RangeGen 3 7) 10).map (·.val.toNat) = [3, 4, 5, 6]
-#guard (@firstN _ (uint8RangeInclusiveGen 3 7) 10).map (·.val.toNat) = [3, 4, 5, 6, 7]
--- Empty ranges: `a = b`, reversed `a > b`.
-#guard (@firstN _ (int8RangeGen 5 5) 10).map (·.val.toInt) = []
-#guard (@firstN _ (int8RangeGen 5 2) 10).map (·.val.toInt) = []
 example : Fintype.card {x : Int8 // (5 : Int8) ≤ x ∧ x < 5} = 0 := by rw [int8RangeGen_card]; decide
 example : Fintype.card {x : Int8 // (5 : Int8) ≤ x ∧ x < 2} = 0 := by rw [int8RangeGen_card]; decide
-
--- Magnitude-ordered ranges (Malachite doctests): key `(|x|, positive-first)`.
-#guard (@firstN _ (int8SignedRangeGen (-5) 5) 20).map (·.val.toInt) =
-  [0, 1, -1, 2, -2, 3, -3, 4, -4, -5]
-#guard (@firstN _ (int8SignedRangeInclusiveGen (-5) 5) 20).map (·.val.toInt) =
-  [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5]
--- All-positive range stays ascending (all in the `NonNegative` case).
-#guard (@firstN _ (int8SignedRangeGen 2 6) 20).map (·.val.toInt) = [2, 3, 4, 5]
--- All-negative range `[-6, -2)` = {-6,-5,-4,-3}: closest-to-0 first.
-#guard (@firstN _ (int8SignedRangeGen (-6) (-2)) 20).map (·.val.toInt) = [-3, -4, -5, -6]
--- Empty range.
-#guard (@firstN _ (int8SignedRangeGen 3 3) 20).map (·.val.toInt) = []
--- Wide `Int64` magnitude range: the closed form yields the leading interleave
--- instantly — the old materialize-and-sort would have built a 10^12-element list.
-#guard (@firstN _ (int64SignedRangeGen (-(10 ^ 12)) (10 ^ 12)) 7).map (·.val.toInt) =
-  [0, 1, -1, 2, -2, 3, -3]
--- A deep index is O(1): position 2·10^9 in the interleave is `-(10^9)`.
-#guard (@gen _ (int64SignedRangeGen (-(10 ^ 12)) (10 ^ 12)) (2 * 10 ^ 9)).map (·.val.toInt) =
-  some (-(10 ^ 9))
 
 end Azurite

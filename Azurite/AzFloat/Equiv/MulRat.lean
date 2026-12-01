@@ -7,12 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Equiv.AddSubRat
-import Azurite.AzFloat.Equiv.Div
-import Azurite.AzFloat.Equiv.Mul
-import Azurite.AzFloat.Equiv.Shift
-import Azurite.AzFloat.MulRat
-import Azurite.AzNat.Equiv.Mul.Dispatch
+module
+
+public import Azurite.AzFloat.Equiv.AddSubRat
+public import Azurite.AzFloat.Equiv.Div
+public import Azurite.AzFloat.Equiv.Mul
+public import Azurite.AzFloat.Equiv.Shift
+public import Azurite.AzFloat.MulRat
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Multiplication of an `AzFloat` by an `AzRat` is a lift

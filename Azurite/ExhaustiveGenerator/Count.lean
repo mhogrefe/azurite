@@ -28,13 +28,18 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   is why the COMPOSITION path (`LexPair` etc.) consumes the bound as the
   `FiniteGenerator.card` literal, never as `Fintype.card`.
 -/
-import Azurite.ExhaustiveGenerator.PositiveNaturals
-import Azurite.ExhaustiveGenerator.Integers
-import Azurite.ExhaustiveGenerator.Signeds
-import Azurite.ExhaustiveGenerator.Unsigneds
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.Sets
-import Mathlib.Data.FinEnum
+module
+
+public import Azurite.ExhaustiveGenerator.PositiveNaturals
+public import Azurite.ExhaustiveGenerator.Integers
+public import Azurite.ExhaustiveGenerator.Signeds
+public import Azurite.ExhaustiveGenerator.Unsigneds
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.Sets
+public import Mathlib.Data.FinEnum
+public import Mathlib.Tactic.Bound
+
+@[expose] public section
 
 namespace Azurite.ExhaustiveGenerator
 

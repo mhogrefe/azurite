@@ -14,10 +14,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.Positivity
-import Azurite.Theory.CatalanIrrational.Estimates.RealHadamard
-import Azurite.Theory.CatalanIrrational.Estimates.RealProjectiveVandermonde
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.Positivity
+public import Azurite.Theory.CatalanIrrational.Estimates.RealHadamard
+public import Azurite.Theory.CatalanIrrational.Estimates.RealProjectiveVandermonde
+
+@[expose] public section
 
 namespace OAI
 

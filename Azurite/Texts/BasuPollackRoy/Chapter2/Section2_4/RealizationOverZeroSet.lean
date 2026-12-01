@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Definition_2_25
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_56
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Definition_2_25
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Notation_2_56
+
+@[expose] public section
 
 /-!
 # BPR Section 2.4 — Realization of a sign condition over a zero set

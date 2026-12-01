@@ -7,10 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter3.Section5Romberg
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import Azurite.Texts.DLMF.Chapter3.Section5Romberg
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
+
+@[expose] public section
 
 /-!
 # DLMF §3.5(iv): Interpolatory quadrature rules
@@ -450,7 +455,7 @@ theorem ccNode_injOn {n : ℕ} (hn : 0 < n) : Set.InjOn (ccNode n) (range (n + 1
   have := Real.injOn_cos (ccNode_mem_Icc_zero_pi hn (by omega : i ≤ n))
     (ccNode_mem_Icc_zero_pi hn (by omega : j ≤ n)) h
   have hn0 : (n : ℝ) ≠ 0 := by positivity
-  rw [div_left_inj' hn0, mul_left_inj' pi_ne_zero] at this
+  rw [div_left_inj₀ hn0, mul_left_inj' pi_ne_zero] at this
   exact_mod_cast this
 
 /-- **DLMF 3.5.16–3.5.17**: the Clenshaw–Curtis rule with nodes `x_k = cos(kπ/n)`,

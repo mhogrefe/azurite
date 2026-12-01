@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.LogBaseBracket
-import Azurite.AzRat.Sub
+module
+
+public import Azurite.AzFloat.LogBaseBracket
+public import Azurite.AzRat.Sub
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # The bracket of `log_b x` for a float base

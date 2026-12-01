@@ -7,15 +7,22 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRationalFunction.Basic
-import Azurite.AzPolynomial.Equiv.GcdInt
-import Azurite.AzPolynomial.Equiv.Predicates
-import Azurite.AzRat.Equiv.Basic
-import Azurite.AzRat.Equiv.Construct
-import Azurite.AzRat.Equiv.Conversion
-import Mathlib.FieldTheory.RatFunc.Basic
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Mathlib.RingTheory.Localization.Integral
+module
+
+public import Azurite.AzRationalFunction.Basic
+public import Azurite.AzPolynomial.Equiv.GcdInt
+public import Azurite.AzPolynomial.Equiv.Predicates
+public import Azurite.AzRat.Equiv.Basic
+public import Azurite.AzRat.Equiv.Construct
+public import Azurite.AzRat.Equiv.Conversion
+public import Mathlib.FieldTheory.RatFunc.Basic
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+public import Mathlib.RingTheory.Localization.Integral
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # The rational function represented by an `AzRationalFunction`
@@ -98,7 +105,7 @@ private theorem toInt_pos_iff_sign {z : AzInt} (hz : z ≠ 0) :
   have h0 := toInt_ne_zero hz
   rw [Azurite.AzInt.toInt] at h0 ⊢
   rcases hs : z.sign with _ | _ <;> rw [hs] at h0 <;> simp at h0 ⊢
-  all_goals omega
+  omega
 
 /-- `AzInt` divisibility along the ring equivalence. -/
 private theorem azInt_dvd_of_toInt_dvd {a b : AzInt} (h : a.toInt ∣ b.toInt) :

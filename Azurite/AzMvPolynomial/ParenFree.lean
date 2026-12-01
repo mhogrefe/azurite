@@ -20,8 +20,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   `ZMod m`) and all stock variable types (`IndexedVar`, `IndexedCapsVar`,
   `AbcVar`, `AbcCapsVar`, `XyzVar`, `XyzCapsVar`, `GreekVar`, `GreekCapsVar`).
 -/
-import Azurite.AzMvPolynomial.Var
-import Azurite.AzMvPolynomial.ParsableCoeff
+module
+
+public import Azurite.AzMvPolynomial.Var
+public import Azurite.AzMvPolynomial.ParsableCoeff
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite
 

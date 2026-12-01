@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Proposition_8_27_Uniqueness
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_27
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_3.Proposition_8_27_Uniqueness
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Notation_4_27
+
+@[expose] public section
 
 /-!
 # BPR Lemma 8.28: row operations on the polynomial determinant
@@ -29,7 +33,8 @@ variable {K : Type*} [Field K] {m n : ℕ}
     other rows leaves `pdet` unchanged. -/
 theorem pdet_update_add_combination (P : Fin m → degreeLT K n) (j : Fin m) (lam : Fin m → K) :
     pdet (Function.update P j (P j + ∑ i ∈ Finset.univ.erase j, lam i • P i)) = pdet P := by
-  set M : MultilinearMap K (fun _ : Fin m => degreeLT K n) (degreeLT K (n - m + 1)) :=
+  set M : MultilinearMap (RingHom.id K) (fun _ : Fin m => degreeLT K n)
+      (degreeLT K (n - m + 1)) :=
     toMLM pdet isMultilinear_pdet with hMdef
   show M (Function.update P j (P j + ∑ i ∈ Finset.univ.erase j, lam i • P i)) = M P
   rw [M.map_update_add, M.map_update_sum, Function.update_eq_self]

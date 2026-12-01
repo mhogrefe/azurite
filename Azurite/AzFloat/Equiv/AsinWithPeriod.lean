@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.AsinWithPeriod
-import Azurite.AzFloat.Equiv.Asin
-import Azurite.AzFloat.Equiv.AtanWithPeriod
-import Azurite.AzRat.Equiv.Construct
+module
+
+public import Azurite.AzFloat.AsinWithPeriod
+public import Azurite.AzFloat.Equiv.Asin
+public import Azurite.AzFloat.Equiv.AtanWithPeriod
+public import Azurite.AzRat.Equiv.Construct
+
+@[expose] public section
 
 /-!
 # Equivalence: `arcsin (x) u / (2π)`

@@ -38,7 +38,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   are duplicate-free, multiply to it, and are characterized by the
   divisibility criterion.
 -/
-import Mathlib.FieldTheory.Finite.Extension
+module
+
+public import Mathlib.FieldTheory.Finite.Extension
+
+@[expose] public section
 
 namespace Azurite
 

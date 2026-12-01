@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.FastMul
-import Azurite.AzPolynomial.SRemS
-import Azurite.AzPolynomial.Mul
+module
+
+public import Azurite.AzPolynomial.FastMul
+public import Azurite.AzPolynomial.SRemS
+public import Azurite.AzPolynomial.Mul
+
+@[expose] public section
 
 /-!
 # BPR Algorithm 8.20: Extended Signed Remainder Sequence
@@ -117,7 +121,7 @@ def extendedSRemS (P Q : AzPolynomial K) (n : ℕ) :
   (l.map (·.1), l.map (·.2.1), l.map (·.2.2))
 
 /-- The triple-valued spec entry at index `i`. -/
-private def sRemTriple (P Q : AzPolynomial K) (i : ℕ) :
+def sRemTriple (P Q : AzPolynomial K) (i : ℕ) :
     AzPolynomial K × AzPolynomial K × AzPolynomial K :=
   (sRemS P Q i, sRemU P Q i, sRemV P Q i)
 

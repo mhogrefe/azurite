@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_89
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.Proposition_2_89
+
+@[expose] public section
 
 /-! # BPR Exercise 2.17: extension of a semialgebraic function preserves injectivity,
 surjectivity, bijectivity, and commutes with taking preimages

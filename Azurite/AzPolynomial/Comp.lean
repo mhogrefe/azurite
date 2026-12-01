@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.FastMul
-import Azurite.AzPolynomial.Mul
-import Azurite.AzPolynomial.Add
-import Azurite.AzPolynomial.Monomial
-import Azurite.AzPolynomial.Parse
+module
+
+public import Azurite.AzPolynomial.FastMul
+public import Azurite.AzPolynomial.Mul
+public import Azurite.AzPolynomial.Add
+public import Azurite.AzPolynomial.Monomial
+public import Azurite.AzPolynomial.Parse
+
+@[expose] public section
 
 /-!
 # Polynomial Composition

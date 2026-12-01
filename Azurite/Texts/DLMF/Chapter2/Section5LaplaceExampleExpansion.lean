@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section5LaplaceExample
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section5LaplaceExample
+
+@[expose] public section
 
 /-!
 # DLMF §2.5(iii), Example (2.5.45, 2.5.48–2.5.49): the expansion of `ℒ[1/(1+t)](ζ)`

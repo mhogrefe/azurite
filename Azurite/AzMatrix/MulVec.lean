@@ -10,8 +10,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Matrix-vector and vector-matrix multiplication for AzMatrix.
 -/
-import Azurite.AzMatrix.RowCol
-import Azurite.AzVector.Dot
+module
+
+public import Azurite.AzMatrix.RowCol
+public import Azurite.AzVector.Dot
+
+@[expose] public section
 
 namespace Azurite
 variable {R : Type _} {m n : Nat}

@@ -49,9 +49,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   saved — the same soundness `step5_prime_sqrt` (prose; a rail option
   for our final trial division, likely important for larger `n`).
 -/
-import Azurite.Texts.CohenLenstra.Impl_5_2
-import Azurite.Texts.CohenLenstra.Algorithm_12_1
-import Mathlib.NumberTheory.Multiplicity
+module
+
+public import Azurite.Texts.CohenLenstra.Impl_5_2
+public import Azurite.Texts.CohenLenstra.Algorithm_12_1
+public import Mathlib.NumberTheory.Multiplicity
+
+@[expose] public section
 
 namespace Azurite
 
@@ -112,15 +116,15 @@ theorem step5_prime_sqrt {n s t : ℕ} (hn : 1 < n) (hs2 : n < s ^ 2)
 the exponent at `p`. -/
 theorem padicValNat_prod_pow {p : ℕ} (hp : p.Prime) {S : Finset ℕ}
     (hS : ∀ q ∈ S, q.Prime) (e : ℕ → ℕ) (hpS : p ∈ S) :
-    padicValNat p (∏ q ∈ S, q ^ e q) = e p := by
+    multiplicity p (∏ q ∈ S, q ^ e q) = e p := by
   have : Fact p.Prime := ⟨hp⟩
   rw [← Finset.mul_prod_erase S _ hpS]
   have hrest0 : ∏ q ∈ S.erase p, q ^ e q ≠ 0 :=
     Finset.prod_ne_zero_iff.mpr fun q hq =>
       pow_ne_zero _ (hS q (Finset.mem_of_mem_erase hq)).ne_zero
-  rw [padicValNat.mul (pow_ne_zero _ hp.ne_zero) hrest0, padicValNat.prime_pow]
-  have h0 : padicValNat p (∏ q ∈ S.erase p, q ^ e q) = 0 := by
-    apply padicValNat.eq_zero_of_not_dvd
+  rw [Nat.multiplicity_mul (pow_ne_zero _ hp.ne_zero) hrest0, Nat.multiplicity_prime_pow]
+  have h0 : multiplicity p (∏ q ∈ S.erase p, q ^ e q) = 0 := by
+    apply multiplicity_eq_zero_of_not_dvd
     intro hdvd
     obtain ⟨q, hq, hpq⟩ := (Prime.dvd_finsetProd_iff hp.prime _).mp hdvd
     have hq' := Finset.mem_erase.mp hq
@@ -130,23 +134,23 @@ theorem padicValNat_prod_pow {p : ℕ} (hp : p.Prime) {S : Finset ℕ}
 
 /-- `v_p(s₁) = v_p(t') + v_p(F) − [p = 2]` for `p ∣ F`. -/
 theorem padicValNat_s1 {t' F p : ℕ} (hp : p ∈ F.primeFactors) :
-    padicValNat p (s1 t' F) = s1Exp t' F p :=
+    multiplicity p (s1 t' F) = s1Exp t' F p :=
   padicValNat_prod_pow (Nat.prime_of_mem_primeFactors hp)
     (fun _ hq => Nat.prime_of_mem_primeFactors hq) _ hp
 
 /-- The `q`-part of `s₂` as a power of `q`. -/
 theorem s2Part_eq_pow (t' n q : ℕ) :
     s2Part t' n q
-      = q ^ (if q ∣ t' then padicValNat q (n ^ (q - 1) - 1) + padicValNat q t'
+      = q ^ (if q ∣ t' then multiplicity q (n ^ (q - 1) - 1) + multiplicity q t'
           else 1) := by
-  unfold s2Part
+  rw [s2Part_eq]
   split_ifs <;> simp
 
 /-- `v_q(s₂) = v_q(n^(q−1) − 1) + v_q(t')` if `q ∣ t'`, else `1`, for
 `q ∣ s̄₂`. -/
 theorem padicValNat_s2 {t' n s2bar q : ℕ} (hq : q ∈ s2bar.primeFactors) :
-    padicValNat q (s2 t' n s2bar)
-      = if q ∣ t' then padicValNat q (n ^ (q - 1) - 1) + padicValNat q t'
+    multiplicity q (s2 t' n s2bar)
+      = if q ∣ t' then multiplicity q (n ^ (q - 1) - 1) + multiplicity q t'
         else 1 := by
   simp only [s2, s2Part_eq_pow]
   exact padicValNat_prod_pow (Nat.prime_of_mem_primeFactors hq)
@@ -157,7 +161,7 @@ theorem padicValNat_s2 {t' n s2bar q : ℕ} (hq : q ∈ s2bar.primeFactors) :
 `(p−1)/2` is coprime to `p`). -/
 theorem padicValNat_pow_sub_one_eq_sq {p n : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
     (hn : 1 < n) (hpn : p ∣ n ^ 2 - 1) :
-    padicValNat p (n ^ (p - 1) - 1) = padicValNat p (n ^ 2 - 1) := by
+    multiplicity p (n ^ (p - 1) - 1) = multiplicity p (n ^ 2 - 1) := by
   have : Fact p.Prime := ⟨hp⟩
   have hp3 : 3 ≤ p := by
     have := hp.two_le
@@ -173,10 +177,10 @@ theorem padicValNat_pow_sub_one_eq_sq {p n : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
   have h2 : 2 ∣ p - 1 := by
     obtain ⟨m, hm⟩ := hodd
     exact ⟨m, by omega⟩
-  have h := padicValNat.pow_sub_pow hodd hyx hpn hx hm0
+  have h := Nat.multiplicity_pow_sub_pow hodd hyx hpn hx hm0
   rw [one_pow, ← pow_mul, Nat.mul_div_cancel' h2] at h
-  have h0 : padicValNat p ((p - 1) / 2) = 0 :=
-    padicValNat.eq_zero_of_not_dvd (Nat.not_dvd_of_pos_of_lt (by omega) (by omega))
+  have h0 : multiplicity p ((p - 1) / 2) = 0 :=
+    multiplicity_eq_zero_of_not_dvd (Nat.not_dvd_of_pos_of_lt (by omega) (by omega))
   rw [h, h0, add_zero]
 
 /-- `s₁ ≠ 0`. -/
@@ -197,20 +201,20 @@ theorem s2_ne_zero {t' n s2bar : ℕ} : s2 t' n s2bar ≠ 0 :=
   `v_p(s) = v_p(t') + v_p(n^(p−1) − 1)`. -/
 theorem remark_5_7 {n t' F s2bar p : ℕ} (hn : 1 < n) (hp : p.Prime)
     (hp2 : p ≠ 2) (hpt : p ∣ t') (hF0 : F ≠ 0) (hF : F ∣ n ^ 2 - 1)
-    (hFp : padicValNat p F = padicValNat p (n ^ 2 - 1))
+    (hFp : multiplicity p F = multiplicity p (n ^ 2 - 1))
     (hs0 : s2bar ≠ 0) (hq : ∀ q ∈ s2bar.primeFactors, ¬ q ∣ F)
     (hcase : p ∣ F ∨ p ∣ s2bar) :
-    padicValNat p (s1 t' F * s2 t' n s2bar)
-      = padicValNat p t' + padicValNat p (n ^ (p - 1) - 1) := by
+    multiplicity p (s1 t' F * s2 t' n s2bar)
+      = multiplicity p t' + multiplicity p (n ^ (p - 1) - 1) := by
   have : Fact p.Prime := ⟨hp⟩
-  rw [padicValNat.mul s1_ne_zero s2_ne_zero]
+  rw [Nat.multiplicity_mul s1_ne_zero s2_ne_zero]
   rcases hcase with hpF | hps
   · have hmem : p ∈ F.primeFactors := Nat.mem_primeFactors.mpr ⟨hp, hpF, hF0⟩
     have h1 := padicValNat_s1 (t' := t') hmem
-    rw [s1Exp, ite_eq_right hp2, Nat.sub_zero, hFp,
+    rw [s1Exp_eq, ite_eq_right hp2, Nat.sub_zero, hFp,
       ← padicValNat_pow_sub_one_eq_sq hp hp2 hn (hpF.trans hF)] at h1
-    have h2 : padicValNat p (s2 t' n s2bar) = 0 := by
-      apply padicValNat.eq_zero_of_not_dvd
+    have h2 : multiplicity p (s2 t' n s2bar) = 0 := by
+      apply multiplicity_eq_zero_of_not_dvd
       intro hd
       exact hq p (Nat.mem_primeFactors.mpr
         ⟨hp, prime_dvd_s2bar_of_dvd_s2 hp hd, hs0⟩) hpF
@@ -218,8 +222,8 @@ theorem remark_5_7 {n t' F s2bar p : ℕ} (hn : 1 < n) (hp : p.Prime)
   · have hmem : p ∈ s2bar.primeFactors := Nat.mem_primeFactors.mpr ⟨hp, hps, hs0⟩
     have h2 := padicValNat_s2 (t' := t') (n := n) hmem
     rw [ite_eq_left hpt] at h2
-    have h1 : padicValNat p (s1 t' F) = 0 := by
-      apply padicValNat.eq_zero_of_not_dvd
+    have h1 : multiplicity p (s1 t' F) = 0 := by
+      apply multiplicity_eq_zero_of_not_dvd
       intro hd
       exact hq p hmem (prime_dvd_F_of_dvd_s1 hp hd)
     omega

@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section6StieltjesExpansion
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section6StieltjesExpansion
+
+@[expose] public section
 
 /-!
 # DLMF §2.6(ii): the case `α = 1`, 2.6.28–2.6.29

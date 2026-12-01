@@ -14,8 +14,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.MeasureTheory.Constructions.Pi
-import Azurite.Theory.CatalanIrrational.Analysis.RealFactoredIntegral
+module
+
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Azurite.Theory.CatalanIrrational.Analysis.RealFactoredIntegral
+
+@[expose] public section
 
 namespace OAI
 

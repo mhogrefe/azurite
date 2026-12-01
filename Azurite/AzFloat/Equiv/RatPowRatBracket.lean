@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.RatPowRatBracket
-import Azurite.AzFloat.Equiv.PowRatBracket
+module
+
+public import Azurite.AzFloat.RatPowRatBracket
+public import Azurite.AzFloat.Equiv.PowRatBracket
+
+@[expose] public section
 
 /-!
 # Equivalence: the bracket of `q^r` and the exact rational powers with a rational exponent

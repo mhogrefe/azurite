@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_c_a
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.GermPolynomial
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.GermRootSelection
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Lemma_3_12
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.SemialgebraicGermOrdered
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Theorem_2_11_c_a
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.GermPolynomial
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.GermRootSelection
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.Lemma_3_12
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_3.SemialgebraicGermOrdered
+
+@[expose] public section
 
 /-! # BPR §3.3, Proposition 3.11 — the germ field is real closed
 

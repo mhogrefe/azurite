@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Orthogonality
-import Mathlib.Algebra.QuadraticDiscriminant
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Orthogonality
+public import Mathlib.Algebra.QuadraticDiscriminant
+
+@[expose] public section
 
 /-!
 # BPR Proposition 4.42: Cauchy–Schwarz inequality

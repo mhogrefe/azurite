@@ -7,15 +7,22 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzNat.Equiv.DivBy6
-import Azurite.AzNat.Equiv.Mul.Basic
-import Azurite.AzNat.Equiv.Mul.Karatsuba
-import Azurite.AzNat.Equiv.ShiftLeft
-import Azurite.AzNat.Equiv.ShiftRight
-import Azurite.AzNat.Equiv.Sub
-import Azurite.AzNat.Mul.ToomCook3
+module
+
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzNat.Equiv.DivBy6
+public import Azurite.AzNat.Equiv.Mul.Basic
+public import Azurite.AzNat.Equiv.Mul.Karatsuba
+public import Azurite.AzNat.Equiv.ShiftLeft
+public import Azurite.AzNat.Equiv.ShiftRight
+public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Mul.ToomCook3
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Toom-Cook 3-way multiplication: correctness

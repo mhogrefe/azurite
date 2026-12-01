@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.DLMF.Chapter6.Section2
+module
+
+public import Azurite.Texts.DLMF.Chapter6.Section2
+
+@[expose] public section
 
 /-!
 # DLMF §6.2(ii): sine and cosine integrals
@@ -508,7 +512,8 @@ theorem dlmf_6_2_11_cut {x : ℝ} (hx : x < 0) :
   have him : (x : ℂ).im = 0 := ofReal_im x
   constructor
   · have hlog := (tendsto_log_nhdsWithin_im_nonneg_of_re_neg_of_im_zero hre him).mono_left
-      (nhdsWithin_mono _ fun z (hz : 0 < z.im) => le_of_lt hz)
+      (nhdsWithin_mono _ fun z (hz : z ∈ {z : ℂ | 0 < z.im}) =>
+        show 0 ≤ z.im from le_of_lt hz)
     rw [hnorm] at hlog
     refine (((hcin.mono_left nhdsWithin_le_nhds).neg.add hlog).add_const (γ : ℂ)).congr' ?_
     filter_upwards [self_mem_nhdsWithin] with z (hz : 0 < z.im)

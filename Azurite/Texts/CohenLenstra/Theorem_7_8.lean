@@ -51,10 +51,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   by Lemma (7.17); the exponent arithmetic modulo `p^k` (where `p−1`,
   `c(β)`, `a`, `n`, `r` are all units) yields `χ(r) = ζ^(fm)`.
 -/
-import Azurite.Texts.CohenLenstra.Corollary_7_5
-import Azurite.Texts.CohenLenstra.Lemma_7_17
-import Azurite.Texts.CohenLenstra.Proposition_7_18
-import Azurite.Texts.CohenLenstra.Theorem_6_3
+module
+
+public import Azurite.Texts.CohenLenstra.Corollary_7_5
+public import Azurite.Texts.CohenLenstra.Lemma_7_17
+public import Azurite.Texts.CohenLenstra.Proposition_7_18
+public import Azurite.Texts.CohenLenstra.Theorem_6_3
+
+@[expose] public section
 
 namespace Azurite
 

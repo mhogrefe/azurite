@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.GammaBracket
-import Azurite.AzFloat.SinCosBracket
+module
+
+public import Azurite.AzFloat.GammaBracket
+public import Azurite.AzFloat.SinCosBracket
+
+@[expose] public section
 
 /-!
 ## The bracket of the digamma function `ψ(x)`

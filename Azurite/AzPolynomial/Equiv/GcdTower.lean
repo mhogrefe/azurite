@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.GcdTower
-import Azurite.AzPolynomial.Equiv.Gcd
-import Mathlib.RingTheory.Polynomial.GaussLemma
-import Mathlib.RingTheory.Localization.FractionRing
+module
+
+public import Azurite.AzPolynomial.GcdTower
+public import Azurite.AzPolynomial.Equiv.Gcd
+public import Mathlib.RingTheory.Polynomial.GaussLemma
+public import Mathlib.RingTheory.Localization.FractionRing
+
+@[expose] public section
 
 /-!
 # Correctness of `ngcdPoly`: one tower level, UFD-generic

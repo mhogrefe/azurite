@@ -8,8 +8,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section15Fractional
-import Azurite.Texts.DLMF.Chapter2.Section6StieltjesExample
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section15Fractional
+public import Azurite.Texts.DLMF.Chapter2.Section6StieltjesExample
+
+@[expose] public section
 
 /-!
 # DLMF §2.6(iii): Fractional Integrals — the convolution, 2.6.36 and the regularized 2.6.39

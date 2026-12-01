@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
-import Mathlib.RingTheory.Polynomial.Content
-import Mathlib.Algebra.Squarefree.Basic
+module
+
+public import Mathlib.RingTheory.Polynomial.UniqueFactorization
+public import Mathlib.RingTheory.Polynomial.Content
+public import Mathlib.Algebra.Squarefree.Basic
+
+@[expose] public section
 
 /-!
 # Squarefree ⇒ coprime-with-derivative over a char-0 UFD (primitive case)

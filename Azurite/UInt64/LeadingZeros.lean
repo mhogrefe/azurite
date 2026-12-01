@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Data.Nat.Log
+module
+
+public import Mathlib.Data.Nat.Log
+
+@[expose] public section
 
 namespace UInt64
 

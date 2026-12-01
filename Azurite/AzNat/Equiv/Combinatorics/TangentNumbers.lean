@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Combinatorics.TangentNumbers
-import Azurite.AzNat.Equiv.LinComb
-import Azurite.AzNat.Equiv.Combinatorics.Factorial
-import Azurite.Texts.BrentZimmermann.Chapter4.TangentAlgorithm
+module
+
+public import Azurite.AzNat.Combinatorics.TangentNumbers
+public import Azurite.AzNat.Equiv.LinComb
+public import Azurite.AzNat.Equiv.Combinatorics.Factorial
+public import Azurite.Texts.BrentZimmermann.Chapter4.TangentAlgorithm
+
+@[expose] public section
 
 /-!
 # Equivalence: the tangent numbers

@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.MomentMap
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.Theorem_4_104
-import Mathlib.Algebra.BigOperators.Field
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.MomentMap
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_7.Theorem_4_104
+public import Mathlib.Algebra.BigOperators.Field
+
+@[expose] public section
 
 /-!
 # BPR §4.7, Proposition 4.106: algebraic properties of the moment map
@@ -134,7 +138,7 @@ theorem reL_chartInv_eq {i : Fin (k + 1)} {x : complexProjectiveSpace R k} (hi :
     (j : Fin k) :
     Ri.reL (chartInv i x j)
       = projReV x.rep (i.succAbove j) i / projReV x.rep i i := by
-  have hHpos : (0 : R) < hermNormSq x.rep := hermNormSq_pos x.rep_nonzero
+  have hHpos : (0 : R) < hermNormSq x.rep := hermNormSq_pos x.rep_ne_zero
   have hHne : hermNormSq x.rep ≠ 0 := ne_of_gt hHpos
   set a := Ri.reL (x.rep (i.succAbove j)) with ha
   set b := Ri.imL (x.rep (i.succAbove j)) with hb
@@ -161,7 +165,7 @@ theorem imL_chartInv_eq {i : Fin (k + 1)} {x : complexProjectiveSpace R k} (hi :
     (j : Fin k) :
     Ri.imL (chartInv i x j)
       = projImV x.rep (i.succAbove j) i / projReV x.rep i i := by
-  have hHpos : (0 : R) < hermNormSq x.rep := hermNormSq_pos x.rep_nonzero
+  have hHpos : (0 : R) < hermNormSq x.rep := hermNormSq_pos x.rep_ne_zero
   have hHne : hermNormSq x.rep ≠ 0 := ne_of_gt hHpos
   set a := Ri.reL (x.rep (i.succAbove j)) with ha
   set b := Ri.imL (x.rep (i.succAbove j)) with hb

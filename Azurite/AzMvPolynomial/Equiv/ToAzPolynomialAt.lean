@@ -7,13 +7,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvPolynomial.ToAzPolynomial
-import Azurite.AzMvPolynomial.OfAzPolynomial
-import Azurite.AzMvPolynomial.Equiv.Basic
-import Azurite.AzMvPolynomial.Equiv.Vars
-import Azurite.AzMvPolynomial.Equiv.ToAzPolynomial
-import Azurite.AzPolynomial.Equiv.Basic
-import Mathlib.Algebra.MvPolynomial.Equiv
+module
+
+public import Azurite.AzMvPolynomial.ToAzPolynomial
+public import Azurite.AzMvPolynomial.OfAzPolynomial
+public import Azurite.AzMvPolynomial.Equiv.Basic
+public import Azurite.AzMvPolynomial.Equiv.Vars
+public import Azurite.AzMvPolynomial.Equiv.ToAzPolynomial
+public import Azurite.AzPolynomial.Equiv.Basic
+public import Mathlib.Algebra.MvPolynomial.Equiv
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Equivalence: `AzMvPolynomial.toAzPolynomialAt` ↔ Mathlib
@@ -253,7 +260,7 @@ theorem toPoly_toAzPolynomialAt
           (Polynomial.monomial (m.monic.exponent i) m.coeff.val).coeff k)) =
         (p.terms.toList.map (fun m =>
           if m.monic.exponent i = k then m.coeff.val else 0)) from
-      List.map_congr_left (fun m _ => Polynomial.coeff_monomial)]
+      List.map_congr_left (fun m _ => Polynomial.coeff_monomial_apply)]
     have hpw := pairwise_exponent_ne_of_sorted i p.terms.toList p.sorted hvars
     rw [sum_ite_eq_find p.terms.toList
       (fun m => m.monic.exponent i) (fun m => (m.coeff : R)) hpw k]

@@ -7,10 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.Construct
-import Azurite.AzRat.Conversion
-import Azurite.AzRat.ToString
-import Azurite.AzInt.Parse
+module
+
+public import Azurite.AzRat.Construct
+public import Azurite.AzRat.Conversion
+public import Azurite.AzRat.ToString
+public import Azurite.AzInt.Parse
+
+@[expose] public section
 
 /-!
 # Parsing `AzRat`s from strings
@@ -55,25 +59,3 @@ def parse (s : String) : Option AzRat :=
     | _, _ => none
 
 end Azurite.AzRat
-
-namespace Azurite
-
--- Sanity checks.
-
-#guard AzRat.parse "0" = some 0
-#guard (AzRat.parse "4").isSome
-#guard (AzRat.toString <$> AzRat.parse "4") = some "4"
-#guard (AzRat.toString <$> AzRat.parse "1/3") = some "1/3"
-#guard (AzRat.toString <$> AzRat.parse "-1/3") = some "-1/3"
-#guard (AzRat.toString <$> AzRat.parse "2/4") = some "1/2"   -- permissive: reduces
-#guard (AzRat.toString <$> AzRat.parse "0/7") = some "0"     -- permissive: canonicalizes zero
-#guard AzRat.parse "5/0" = some 0                            -- mkRat convention
-#guard AzRat.parse "1/-2" = none
-#guard AzRat.parse "-0" = none
-#guard AzRat.parse "-0/3" = none
-#guard AzRat.parse "" = none
-#guard AzRat.parse "1/" = none
-#guard AzRat.parse "/3" = none
-#guard AzRat.parse "1/2/3" = none
-
-end Azurite

@@ -7,17 +7,21 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzPolynomial.Equiv.Mul
-import Azurite.AzPolynomial.Equiv.Neg
-import Azurite.AzPolynomial.Equiv.Sub
-import Azurite.AzPolynomial.Equiv.SMul
-import Azurite.AzPolynomial.Equiv.Monomial
-import Azurite.Algorithm.SlidingWindowPow
-import Mathlib.Algebra.Ring.InjSurj
-import Mathlib.Algebra.Ring.Hom.InjSurj
-import Mathlib.Algebra.Module.NatInt
-import Mathlib.Algebra.Algebra.Defs
-import Mathlib.Tactic.FastInstance
+module
+
+public import Azurite.AzPolynomial.Equiv.Mul
+public import Azurite.AzPolynomial.Equiv.Neg
+public import Azurite.AzPolynomial.Equiv.Sub
+public import Azurite.AzPolynomial.Equiv.SMul
+public import Azurite.AzPolynomial.Equiv.Monomial
+public import Azurite.Algorithm.SlidingWindowPow
+public import Mathlib.Algebra.Ring.InjSurj
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Algebra.Module.NatInt
+public import Mathlib.Algebra.Algebra.Defs
+public import Mathlib.Tactic.FastInstance
+
+@[expose] public section
 
 /-!
 # Algebraic typeclass instances for AzPolynomial

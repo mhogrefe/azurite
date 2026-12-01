@@ -7,12 +7,23 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Size
-import Azurite.AzNat.Equiv.Basic
-import Mathlib.Data.List.Basic
-import Mathlib.Data.Nat.Log
-import Mathlib.Data.Nat.Bits
-import Mathlib.Data.Nat.Size
+module
+
+public import Azurite.AzNat.Size
+public import Azurite.AzNat.Equiv.Basic
+public import Mathlib.Data.List.Basic
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Data.Nat.Bits
+public import Mathlib.Data.Nat.Size
+public import Mathlib.Tactic.ApplyAt
+public import Mathlib.Tactic.Have
+public import Mathlib.Tactic.NthRewrite
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+public import Batteries.Data.UInt
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite.AzNat
 
@@ -149,5 +160,8 @@ lemma size_ofNat (n : Nat) : (ofNat n).size = n.size := by
   have ht := toNat_ofNat n
   rw [ht] at h
   exact h.symm
+
+/-- The bit length of `1`. -/
+theorem size_one : (1 : AzNat).size = 1 := by rfl
 
 end Azurite.AzNat

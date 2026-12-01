@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.PochhammerRat
-import Azurite.AzFloat.BetaRat
-import Azurite.AzFloat.Equiv.GenPochhammerRatCertificate
+module
+
+public import Azurite.AzFloat.PochhammerRat
+public import Azurite.AzFloat.BetaRat
+public import Azurite.AzFloat.Equiv.GenPochhammerRatCertificate
+
+@[expose] public section
 
 /-!
 ## The generalized Pochhammer symbol of two rationals

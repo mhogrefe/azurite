@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Definition_2_53
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Remark_2_55
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Definition_2_53
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_2.Remark_2_55
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # BPR Lemma 2.60
@@ -161,7 +168,7 @@ noncomputable def sigmaPQ (P Q : R[X]) (t : ExtendedPoint R) : ℤ :=
     `sign(F̃(x))` if `F` has odd multiplicity at `x`, else `0`, where
     `F̃ = F /ₘ (X − Cx)^(F.rootMultiplicity x)`. By Proposition 2.21,
     this equals `(sign right of x − sign left of x) / 2`. -/
-private noncomputable def signFlipAt (F : R[X]) (x : R) : ℤ :=
+noncomputable def signFlipAt (F : R[X]) (x : R) : ℤ :=
   if Odd (F.rootMultiplicity x) then
     (SignType.sign ((F /ₘ (X - C x)^F.rootMultiplicity x).eval x) : ℤ)
   else 0
@@ -200,7 +207,7 @@ open Classical in
     a single point `x`. For a pair `(Y, X)` of polynomials (numerator,
     denominator), the contribution of `x ∈ X.roots` to `cauchyIndexOn Y X`
     is `+1` if `Y/X` jumps `−∞ → +∞`, `−1` if `+∞ → −∞`, and `0` otherwise. -/
-private noncomputable def jumpContrib (Y X : R[X]) (x : R) : ℤ :=
+noncomputable def jumpContrib (Y X : R[X]) (x : R) : ℤ :=
   (if JumpsFromNegInfToPosInf Y X x then (1 : ℤ) else 0) -
   (if JumpsFromPosInfToNegInf Y X x then (1 : ℤ) else 0)
 

@@ -7,11 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-import Mathlib.NumberTheory.ZetaValues
-import Azurite.Texts.DLMF.Chapter4.Section14
-import Azurite.Texts.DLMF.Chapter3.Section5Romberg
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.NumberTheory.ZetaValues
+public import Azurite.Texts.DLMF.Chapter4.Section14
+public import Azurite.Texts.DLMF.Chapter3.Section5Romberg
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.PSeries
+
+@[expose] public section
 
 /-!
 # DLMF §4.19 Maclaurin Series and Laurent Series (sine, cosine, cotangent, tangent, cosecant)

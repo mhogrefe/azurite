@@ -8,7 +8,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14HilbertCore
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14HilbertCore
+
+@[expose] public section
 
 /-!
 # DLMF 1.14.45: Poisson integrals as the dense class
@@ -417,7 +421,7 @@ theorem cauchyExt_ofReal {g : ℝ → ℂ} (hg : Integrable g) {b : ℝ} (hb : 0
   rw [hinv]
   simp only [ofReal_div]
   rw [div_mul_eq_mul_div, div_mul_eq_mul_div, mul_div_assoc' I (((t - x : ℝ) : ℂ) * g t),
-    ← sub_div, mul_div_assoc', div_left_inj' hD]
+    ← sub_div, mul_div_assoc', div_left_inj₀ hD]
   push_cast
   ring_nf
   rw [I_sq]

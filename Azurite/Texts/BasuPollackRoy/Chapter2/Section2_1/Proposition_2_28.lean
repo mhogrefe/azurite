@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_27
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Order.Interval.Set.Infinite
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_1.Proposition_2_27
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Order.Interval.Set.Infinite
+
+@[expose] public section
 
 /-!
 # BPR Proposition 2.28 & Definition 2.29: Thom Encoding

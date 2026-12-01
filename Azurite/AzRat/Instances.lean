@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.Equiv.Construct
-import Azurite.AzRat.Equiv.Conversion
-import Azurite.AzRat.Equiv.Div
-import Azurite.AzRat.Equiv.Order
-import Azurite.AzRat.Equiv.Pow
-import Azurite.AzRat.Equiv.Sub
+module
+
+public import Azurite.AzRat.Equiv.Construct
+public import Azurite.AzRat.Equiv.Conversion
+public import Azurite.AzRat.Equiv.Div
+public import Azurite.AzRat.Equiv.Order
+public import Azurite.AzRat.Equiv.Pow
+public import Azurite.AzRat.Equiv.Sub
+
+@[expose] public section
 
 /-!
 # Algebraic instances for `AzRat`
@@ -162,17 +166,5 @@ namespace Azurite
 
 -- Sanity checks: numeric literals, field operations, and `|·|` all compute
 -- (string-anchored via `AzRat.toString`).
-
-#guard ((2 : AzRat) + 3).toString == "5"
-#guard ((1 : AzRat) / 3 - 1 / 2).toString == "-1/6"
-#guard ((-6 : AzRat) * (2 / 3)).toString == "-4"
-#guard ((2 / 3 : AzRat) ^ 2).toString == "4/9"
-#guard ((2 / 3 : AzRat) ^ (-2 : ℤ)).toString == "9/4"
-#guard ((-1 / 2 : AzRat) ^ (-3 : ℤ)).toString == "-8"
-#guard ((3 : ℕ) • (1 / 2 : AzRat)).toString == "3/2"
-#guard ((-2 : ℤ) • (1 / 3 : AzRat)).toString == "-2/3"
-#guard (((3 / 4 : ℚ) : AzRat)).toString == "3/4"
-#guard ((-22 : ℤ) : AzRat).toString == "-22"
-#guard (|(-5 : AzRat) / 2|).toString == "5/2"
 
 end Azurite

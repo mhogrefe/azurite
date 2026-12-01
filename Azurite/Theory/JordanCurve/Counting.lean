@@ -12,8 +12,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Topology.Connected.Clopen
+
+@[expose] public section
 
 /- Changes from jordan_pick: namespace moved under `Azurite`, minimal imports instead of
 `import Mathlib`, long lines wrapped. -/

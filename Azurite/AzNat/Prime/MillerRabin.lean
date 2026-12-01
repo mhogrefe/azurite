@@ -32,11 +32,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   deterministic filter in practice) plus `rounds` SplitMix64-seeded
   pseudorandom bases.
 -/
-import Azurite.AzZMod.Instances
-import Azurite.AzNat.TrailingZeros
-import Azurite.AzNat.ShiftRight
-import Azurite.AzNat.Sub
-import Azurite.Random.Gen
+module
+
+public import Azurite.AzZMod.Instances
+public import Azurite.AzNat.TrailingZeros
+public import Azurite.AzNat.ShiftRight
+public import Azurite.AzNat.Sub
+public import Azurite.Random.Gen
+
+@[expose] public section
 
 namespace Azurite
 

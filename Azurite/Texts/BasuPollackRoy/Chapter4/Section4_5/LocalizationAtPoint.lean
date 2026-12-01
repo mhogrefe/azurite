@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Lemma_4_87
-import Mathlib.RingTheory.Localization.AtPrime.Basic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Lemma_4_87
+public import Mathlib.RingTheory.Localization.AtPrime.Basic
+
+@[expose] public section
 
 /-!
 # BPR §4.5: the localization `Ā_x` of `Ā` at a point

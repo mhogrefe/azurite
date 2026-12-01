@@ -8,9 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section3Watson
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section3Watson
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+
+@[expose] public section
 
 /-!
 # DLMF §2.3(ii): Watson's lemma for general kernels (2.3.10–2.3.12)
@@ -186,7 +190,7 @@ theorem dlmf_2_3_12 {f q : ℝ → ℂ} {a : ℕ → ℂ} {lam μ A c β κ : �
             Real.exp (-(γ * x ^ κ)) * Real.exp (-(c * t ^ κ)) :=
             setIntegral_mono_set (hE.const_mul _) (ae_restrict_of_forall_mem measurableSet_Ioi
               fun t _ => by positivity)
-              (Ioi_subset_Ioi (zero_lt_one.trans_le (le_max_right T₀ 1)).le).eventuallyLE
+              (Ioi_subset_Ioi (zero_lt_one.trans_le (le_max_right T₀ 1)).le).eventuallySubset
         _ = _ := by rw [integral_const_mul]; ring
     -- assemble
     have hsplit : ∫ t in Ioi 0, f (x * t) * q t = (∫ t in Ioc 0 b, f (x * t) * q t) +

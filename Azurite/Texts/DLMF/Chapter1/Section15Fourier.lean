@@ -8,10 +8,20 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section15
-import Azurite.Texts.DLMF.Chapter1.Section8
-import Azurite.Texts.DLMF.Chapter1.Section9
-import Mathlib.Analysis.Complex.LocallyUniformLimit
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section15
+public import Azurite.Texts.DLMF.Chapter1.Section8
+public import Azurite.Texts.DLMF.Chapter1.Section9
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Tactic.CancelDenoms
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 /-!
 # DLMF §1.15(iii): Summability of Fourier series

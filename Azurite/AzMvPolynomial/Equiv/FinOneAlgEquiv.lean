@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvPolynomial.Equiv.ToAzPolynomial
-import Azurite.AzMvPolynomial.Equiv.OfAzPolynomial
-import Azurite.AzMvPolynomial.Equiv.Algebra
-import Azurite.AzPolynomial.Equiv.Algebra
-import Azurite.AzPolynomial.Equiv.Monomial
-import Azurite.AzPolynomial.Equiv.Mul
-import Mathlib.Algebra.MvPolynomial.Equiv
+module
+
+public import Azurite.AzMvPolynomial.Equiv.ToAzPolynomial
+public import Azurite.AzMvPolynomial.Equiv.OfAzPolynomial
+public import Azurite.AzMvPolynomial.Equiv.Algebra
+public import Azurite.AzPolynomial.Equiv.Algebra
+public import Azurite.AzPolynomial.Equiv.Monomial
+public import Azurite.AzPolynomial.Equiv.Mul
+public import Mathlib.Algebra.MvPolynomial.Equiv
+
+@[expose] public section
 
 /-!
 # `finOneAlgEquiv` for AzMvPolynomial
@@ -100,13 +104,13 @@ lemma toAzMvPolynomial_toAzPolynomial_roundtrip (q : AzPolynomial R) :
 
 omit [NoZeroDivisors R] in
 omit [Azurite.AzPolynomial.AzPolynomialMulConfig R] in
-private lemma toAzPolynomial_add (p q : AzMvPolynomial 1 R ord) :
+lemma toAzPolynomial_add (p q : AzMvPolynomial 1 R ord) :
     (p + q).toAzPolynomial = p.toAzPolynomial + q.toAzPolynomial := by
   apply toPoly_inj.mp
   rw [AzPolynomial.toPoly_add, toPoly_toAzPolynomial, toPoly_toAzPolynomial,
       toPoly_toAzPolynomial, toMvPoly_add, MvPolynomial.eval₂_add]
 
-private lemma toAzPolynomial_mul (p q : AzMvPolynomial 1 R ord) :
+lemma toAzPolynomial_mul (p q : AzMvPolynomial 1 R ord) :
     (p * q).toAzPolynomial = p.toAzPolynomial * q.toAzPolynomial := by
   apply toPoly_inj.mp
   rw [AzPolynomial.toPoly_mul, toPoly_toAzPolynomial, toPoly_toAzPolynomial,
@@ -121,7 +125,7 @@ private lemma toAzPolynomial_C_eq (r : R) :
   rw [toPoly_toAzPolynomial, toMvPoly_C, MvPolynomial.eval₂_C,
       AzPolynomial.toPoly_C]
 
-private lemma toAzPolynomial_algebraMap (r : R) :
+lemma toAzPolynomial_algebraMap (r : R) :
     (algebraMap R (AzMvPolynomial 1 R ord) r).toAzPolynomial =
       algebraMap R (AzPolynomial R) r := by
   show (AzMvPolynomial.C r : AzMvPolynomial 1 R ord).toAzPolynomial =

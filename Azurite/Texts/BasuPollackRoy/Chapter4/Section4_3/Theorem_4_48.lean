@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Proposition_4_47
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Proposition_4_10
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_3.Proposition_4_47
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_1.Proposition_4_10
+
+@[expose] public section
 
 /-!
 # BPR Theorem 4.48: `sDisc_k(M)` is a sum of squares of minors
@@ -108,7 +112,7 @@ noncomputable def offDiagCard (J : Finset (Fin (Fintype.card (STri p)))) : ℕ :
     ≠ ((Fintype.equivFin (STri p)).symm c).val.2).card
 
 /-- The column weight: `1` on diagonal columns, `2` on off-diagonal columns. -/
-private noncomputable def wtF : Fin (Fintype.card (STri p)) → D :=
+noncomputable def wtF : Fin (Fintype.card (STri p)) → D :=
   fun c => if ((Fintype.equivFin (STri p)).symm c).val.1
       = ((Fintype.equivFin (STri p)).symm c).val.2 then 1 else 2
 

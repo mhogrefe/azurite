@@ -7,8 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFermat.FFT
-import Azurite.AzNat.Mul.ToomEval
+module
+
+public import Azurite.AzFermat.FFT
+public import Azurite.AzNat.Mul.ToomEval
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-!
 # Schönhage–Strassen multiplication modulo `2^n + 1` (MCA Algorithm 2.4)

@@ -7,13 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.LocalizationAtPoint
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Proposition_4_92
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Lemma_4_87
-import Mathlib.RingTheory.Idempotents
-import Mathlib.RingTheory.Localization.Basic
-import Mathlib.RingTheory.Nilpotent.Basic
-import Mathlib.Algebra.CharP.Algebra
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.LocalizationAtPoint
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Proposition_4_92
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_5.Lemma_4_87
+public import Mathlib.RingTheory.Idempotents
+public import Mathlib.RingTheory.Localization.Basic
+public import Mathlib.RingTheory.Nilpotent.Basic
+public import Mathlib.Algebra.CharP.Algebra
+
+@[expose] public section
 
 /-!
 # BPR §4.5, Proposition 4.93: the corner ring `eₓ Ā` is the localization `Ā_x`

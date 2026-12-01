@@ -7,10 +7,17 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.Precision
-import Azurite.AzFloat.Equiv.Rounding
-import Azurite.AzInt.Equiv.ShiftRightRound
-import Azurite.AzNat.Equiv.ShiftRight
+module
+
+public import Azurite.AzFloat.Precision
+public import Azurite.AzFloat.Equiv.Rounding
+public import Azurite.AzInt.Equiv.ShiftRightRound
+public import Azurite.AzNat.Equiv.ShiftRight
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Correctness of the precision changes
@@ -292,10 +299,10 @@ theorem ulp?_spec (s : Bool) (e : AzInt) (p : ℕ) (m : AzNat) (hv : FiniteValid
     unfold finiteVal
     rw [AzInt.toInt_add, AzInt.toInt_sub, toInt_toAzInt, AzNat.toNat_ofNat]
     simp only [↓reduceIte, one_mul, show (1 : AzNat).toNat = 1 from rfl, Nat.cast_one,
-      show (1 : AzNat).size = 1 from rfl, show (1 : AzInt).toInt = 1 from rfl]
+      AzNat.size_one, show (1 : AzInt).toInt = 1 from rfl]
     congr 1
     ring
   · unfold powerOf2
-    exact precision?_mkFinite _ _ _ _ (by decide) (by rfl)
+    exact precision?_mkFinite _ _ _ _ (by decide) AzNat.size_one.le
 
 end Azurite.AzFloat

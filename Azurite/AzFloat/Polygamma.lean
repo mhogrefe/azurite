@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.PolygammaBracket
-import Azurite.AzFloat.Equiv.PolygammaCertificate
-import Azurite.AzFloat.Digamma
+module
+
+public import Azurite.AzFloat.PolygammaBracket
+public import Azurite.AzFloat.Equiv.PolygammaCertificate
+public import Azurite.AzFloat.Digamma
+
+@[expose] public section
 
 /-!
 ## The polygamma functions `ψ⁽ⁿ⁾(x)`

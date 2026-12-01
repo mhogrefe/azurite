@@ -1250,6 +1250,7 @@ import Azurite.AzPolynomial.FiniteFieldTest
 import Azurite.AzPolynomial.Gcd
 import Azurite.AzPolynomial.GcdDet
 import Azurite.AzPolynomial.GcdEuclid
+import Azurite.AzPolynomial.GcdEuclidCsimp
 import Azurite.AzPolynomial.GcdOrFactor
 import Azurite.AzPolynomial.GcdTower
 import Azurite.AzPolynomial.InvertRoots

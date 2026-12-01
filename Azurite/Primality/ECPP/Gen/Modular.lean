@@ -7,19 +7,23 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Gcd
-import Azurite.AzNat.Montgomery
-import Azurite.AzNat.Combinatorics.Primorial
-import Azurite.AzNat.SumProduct
-import Azurite.AzZMod.Sqrt
-import Azurite.AzZMod.Conversion
-import Azurite.AzNat.JacobiSym
-import Azurite.AzNat.SqrtRem
-import Azurite.AzInt.ExtendedGcd
-import Azurite.AzPolynomial.GcdOrFactor
-import Azurite.AzPolyMod.Basic
-import Azurite.AzPolynomial.Monomial
-import Azurite.AzNat.Kronecker
+module
+
+public import Azurite.AzNat.Gcd
+public import Azurite.AzNat.Montgomery
+public import Azurite.AzNat.Combinatorics.Primorial
+public import Azurite.AzNat.SumProduct
+public import Azurite.AzZMod.Sqrt
+public import Azurite.AzZMod.Conversion
+public import Azurite.AzNat.JacobiSym
+public import Azurite.AzNat.SqrtRem
+public import Azurite.AzInt.ExtendedGcd
+public import Azurite.AzPolynomial.GcdOrFactor
+public import Azurite.AzPolyMod.Basic
+public import Azurite.AzPolynomial.Monomial
+public import Azurite.AzNat.Kronecker
+
+@[expose] public section
 
 /-!
 # Modular tools of the certificate generator

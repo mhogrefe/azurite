@@ -8,8 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14Laplace
-import Azurite.Texts.DLMF.Chapter1.Section14Inversion
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14Laplace
+public import Azurite.Texts.DLMF.Chapter1.Section14Inversion
+public import Mathlib.Analysis.Complex.CauchyIntegral
+
+@[expose] public section
 
 /-!
 # DLMF §1.14(iii): Laplace inversion, integration and derivatives

@@ -8,9 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section10Schottky
-import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section10Schottky
+public import Mathlib.Analysis.Complex.Liouville
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+@[expose] public section
 
 /-!
 # DLMF §1.10(iii): Picard's theorem
@@ -292,7 +296,7 @@ theorem exists_eq_div_pow_of_inv_bdd {f : ℂ → ℂ} {z₀ a : ℂ} {δ C : �
     have := hεφ z (by rw [mem_ball, dist_eq_norm, hzn]; linarith [min_le_left ε δ])
     rw [hφu z hzA, hu] at this
     exact inv_ne_zero (sub_ne_zero.mpr (ha z hzA)) this
-  obtain ⟨m, k, hk, hk0, hkeq⟩ := han.exists_eventuallyEq_pow_smul_nonzero_iff.mpr hnz
+  obtain ⟨m, k, hk, hk0, hkeq⟩ := han.exists_eventuallyEq_pow_smul_ne_zero_iff.mpr hnz
   have hev : ∀ᶠ z in 𝓝 z₀, AnalyticAt ℂ k z ∧ k z ≠ 0 ∧ φ z = (z - z₀) ^ m • k z ∧
       z ∈ ball z₀ δ :=
     hk.eventually_analyticAt.and ((hk.continuousAt.eventually_ne hk0).and
@@ -410,7 +414,7 @@ theorem little_picard {f : ℂ → ℂ} (hf : Differentiable ℂ f) {a b : ℂ} 
   have := Differentiable.apply_eq_apply_of_bounded hGd
     (isBounded_closedBall (x := (0 : ℂ)) (r := schottkyBound ‖G 0‖) |>.subset
       (range_subset_iff.mpr fun z => by rw [mem_closedBall, dist_zero_right]; exact hbdd z)) z w
-  rw [hG, div_left_inj' hba, sub_left_inj] at this
+  rw [hG, div_left_inj₀ hba, sub_left_inj] at this
   exact this
 
 /-! ### Infinitely many poles: an essential singularity at `∞` -/

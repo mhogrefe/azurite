@@ -14,9 +14,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Theory.CatalanIrrational.Estimates.RealEnergyChebyshev
-import Azurite.Theory.CatalanIrrational.Estimates.RealEnergyDiagonal
-import Azurite.Theory.CatalanIrrational.Estimates.TwoAdicQuadratic
+module
+
+public import Azurite.Theory.CatalanIrrational.Estimates.RealEnergyChebyshev
+public import Azurite.Theory.CatalanIrrational.Estimates.RealEnergyDiagonal
+public import Azurite.Theory.CatalanIrrational.Estimates.TwoAdicQuadratic
+public import Mathlib.Tactic.CancelDenoms
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 namespace OAI
 

@@ -14,17 +14,21 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Order.Filter.AtTopBot.Field
-import Mathlib.Order.Filter.AtTopBot.Group
-import Azurite.Theory.CatalanIrrational.Energy.BarrierChebyshevLogFormula
-import Azurite.Theory.CatalanIrrational.Energy.BarrierComplexOctantRange
-import Azurite.Theory.CatalanIrrational.Energy.BarrierGlobalMaxReduction
-import Azurite.Theory.CatalanIrrational.Energy.BarrierPowerLogFormula
-import Azurite.Theory.CatalanIrrational.Energy.BarrierTrialPowerHasSum
-import Azurite.Theory.CatalanIrrational.Energy.BarrierTrialUHasSum
-import Azurite.Theory.CatalanIrrational.Estimates.RealEnergySupDual
-import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoXRootSimplicity
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Order.Filter.AtTopBot.Field
+public import Mathlib.Order.Filter.AtTopBot.Group
+public import Azurite.Theory.CatalanIrrational.Energy.BarrierChebyshevLogFormula
+public import Azurite.Theory.CatalanIrrational.Energy.BarrierComplexOctantRange
+public import Azurite.Theory.CatalanIrrational.Energy.BarrierGlobalMaxReduction
+public import Azurite.Theory.CatalanIrrational.Energy.BarrierPowerLogFormula
+public import Azurite.Theory.CatalanIrrational.Energy.BarrierTrialPowerHasSum
+public import Azurite.Theory.CatalanIrrational.Energy.BarrierTrialUHasSum
+public import Azurite.Theory.CatalanIrrational.Estimates.RealEnergySupDual
+public import Azurite.Theory.CatalanIrrational.SecondBarrier.BarrierCaseTwoXRootSimplicity
+
+@[expose] public section
 
 namespace OAI
 
@@ -193,7 +197,7 @@ private theorem barrier2_continuousOn_continuousAt_zero {f : ℝ → ℝ}
     (hf : ContinuousOn f (Icc (-1 : ℝ) 1)) : ContinuousAt f 0 :=
   (hf 0 (by norm_num)).continuousAt (Icc_mem_nhds (by norm_num) (by norm_num))
 
-private def barrierCase2XRegular (x : ℝ) : ℝ :=
+def barrierCase2XRegular (x : ℝ) : ℝ :=
   -(65 / 48 : ℝ) * Real.log (1 + x ^ 2) -
     4 * barrierTrialT barrierP2 x - barrierTrialS barrierV2 x
 

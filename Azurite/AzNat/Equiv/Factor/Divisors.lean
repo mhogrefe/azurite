@@ -14,12 +14,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   divisor `k` of `n` has `min(k, n/k)² ≤ n`, so the loop reaches it
   either directly or as the complement `n / d`.
 -/
-import Azurite.AzNat.Factor.Divisors
-import Azurite.AzNat.Equiv.SqrtRem
-import Azurite.AzNat.Equiv.Div.DivMod
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.Compare
+module
+
+public import Azurite.AzNat.Factor.Divisors
+public import Azurite.AzNat.Equiv.SqrtRem
+public import Azurite.AzNat.Equiv.Div.DivMod
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.Compare
+
+@[expose] public section
 
 namespace Azurite
 

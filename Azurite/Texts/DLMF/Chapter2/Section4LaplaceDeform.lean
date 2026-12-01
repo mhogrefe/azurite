@@ -8,7 +8,18 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section4LaplaceBranch
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section4LaplaceBranch
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Tactic.ApplyAt
+public import Mathlib.Tactic.CancelDenoms
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+public import Mathlib.Tactic.Set
+
+@[expose] public section
 
 /-!
 # DLMF §2.4(iii): deformation of the path near the endpoint onto a ray
@@ -312,7 +323,8 @@ theorem deform_to_ray {ω' α δ₀ : ℝ} (hα : 0 < α) (hαπ : α ≤ Real.p
       (by linarith : -1 < β - 1)).const_mul C
     rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hr₁0.le] at hp
     refine Integrable.mono' hp
-      ((hgc.mono fun r hr => ⟨hr.1, hr.2.trans_lt hr₁δ⟩).aestronglyMeasurable measurableSet_Ioc)
+      ((hgc.mono fun r (hr : r ∈ Ioc (0 : ℝ) r₁) =>
+        ⟨hr.1, hr.2.trans_lt hr₁δ⟩).aestronglyMeasurable measurableSet_Ioc)
       ((ae_restrict_iff' measurableSet_Ioc).mpr (Eventually.of_forall fun r hr => ?_))
     exact hgb r ⟨hr.1, hr.2.trans_lt hr₁δ⟩
   -- the identity for a cut `u₀ ∈ (0, u₁)`

@@ -10,8 +10,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 /-
   Equivalence proof for AzVector addition.
 -/
-import Azurite.AzVector.Operations
-import Mathlib.Algebra.Group.Pi.Basic
+module
+
+public import Azurite.AzVector.Operations
+public import Mathlib.Algebra.Group.Pi.Basic
+
+@[expose] public section
 
 namespace Azurite
 variable {R : Type _} [Add R] {n : Nat}

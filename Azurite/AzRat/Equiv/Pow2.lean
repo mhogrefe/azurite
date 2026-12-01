@@ -7,8 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.Pow2
-import Azurite.AzNat.Equiv.Pow2
+module
+
+public import Azurite.AzRat.Pow2
+public import Azurite.AzNat.Equiv.Pow2
+import all Init.Data.Nat.Power2.Basic
+
+@[expose] public section
 
 /-!
 # Equivalence: powers of two among rationals

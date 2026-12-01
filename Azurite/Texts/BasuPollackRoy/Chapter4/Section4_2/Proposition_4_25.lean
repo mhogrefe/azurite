@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Lemma_4_24
-import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Proposition_4_16
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Lemma_4_24
+public import Azurite.Texts.BasuPollackRoy.Chapter4.Section4_2.Proposition_4_16
+
+@[expose] public section
 
 /-!
 # BPR Proposition 4.25: deg(gcd) ≥ j iff sRes_0 = ⋯ = sRes_{j-1} = 0

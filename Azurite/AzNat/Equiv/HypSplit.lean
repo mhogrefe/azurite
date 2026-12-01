@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.HypSplit
-import Azurite.AzNat.Equiv.AtanhSplit
-import Azurite.Theory.Transcendental.Catalan
+module
+
+public import Azurite.AzNat.HypSplit
+public import Azurite.AzNat.Equiv.AtanhSplit
+public import Azurite.Theory.Transcendental.Catalan
+
+@[expose] public section
 
 /-!
 # Equivalence: the hypergeometric binary splitting computes the exact partial sums

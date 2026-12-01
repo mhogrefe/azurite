@@ -7,8 +7,12 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.SemialgebraicFunction
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.FiberFormula
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.SemialgebraicFunction
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.FiberFormula
+
+@[expose] public section
 
 /-! # The even root function is semialgebraic on `[0, ∞)`
 

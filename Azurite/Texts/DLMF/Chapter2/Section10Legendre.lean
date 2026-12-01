@@ -8,9 +8,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter2.Section10Darboux
-import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+module
+
+public import Azurite.Texts.DLMF.Chapter2.Section10Darboux
+public import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+
+@[expose] public section
 
 /-!
 # DLMF §2.10(iv): the Example 2.10.33–2.10.36 (Legendre polynomials by Darboux's method)
@@ -111,8 +115,8 @@ theorem hasSum_taylor {z : ℂ} (hz : ‖z‖ < ρ) :
   have hps := (hG.mono hsub).hasFPowerSeriesOnBall (R := R) (by
     show (0 : ℝ) < ρ; exact hρ.1)
   have hzR : z ∈ Metric.eball (0 : ℂ) R := by
-    rw [Metric.mem_eball, edist_zero_right, enorm_eq_nnnorm, ENNReal.coe_lt_coe,
-      ← NNReal.coe_lt_coe, coe_nnnorm]
+    rw [Metric.mem_eball, edist_zero_right, eNorm_eq_nnNorm, ENNReal.coe_lt_coe,
+      ← NNReal.coe_lt_coe, coe_nnNorm]
     exact hz
   have h := hps.hasSum hzR
   rw [zero_add] at h

@@ -7,16 +7,20 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Combinatorics.Bell
-import Azurite.AzNat.Equiv.Add
-import Azurite.AzNat.Equiv.Sub
-import Azurite.AzNat.Equiv.Compare
-import Azurite.AzNat.Equiv.Mul.Dispatch
-import Azurite.AzNat.Equiv.Pow
-import Azurite.AzNat.Equiv.Div.DivMod
-import Mathlib.Combinatorics.Enumerative.Bell
-import Mathlib.Combinatorics.Enumerative.Stirling
-import Mathlib.Algebra.BigOperators.Intervals
+module
+
+public import Azurite.AzNat.Combinatorics.Bell
+public import Azurite.AzNat.Equiv.Add
+public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.Compare
+public import Azurite.AzNat.Equiv.Mul.Dispatch
+public import Azurite.AzNat.Equiv.Pow
+public import Azurite.AzNat.Equiv.Div.DivMod
+public import Mathlib.Combinatorics.Enumerative.Bell
+public import Mathlib.Combinatorics.Enumerative.Stirling
+public import Mathlib.Algebra.BigOperators.Intervals
+
+@[expose] public section
 
 /-!
 ## Correctness of `AzNat.bellNumbersPrefix`

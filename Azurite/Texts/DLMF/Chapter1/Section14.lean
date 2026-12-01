@@ -8,10 +8,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Mathlib.Analysis.Fourier.FourierTransform
-import Mathlib.Analysis.Fourier.RiemannLebesgueLemma
-import Mathlib.Analysis.Fourier.Inversion
-import Mathlib.Analysis.Fourier.Convolution
+module
+
+public import Mathlib.Analysis.Fourier.FourierTransform
+public import Mathlib.Analysis.Fourier.RiemannLebesgueLemma
+public import Mathlib.Analysis.Fourier.Inversion
+public import Mathlib.Analysis.Fourier.Convolution
+
+@[expose] public section
 
 /-!
 # DLMF §1.14(i): Fourier Transform

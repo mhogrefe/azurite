@@ -14,9 +14,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   = p.toMvPoly * q.toMvPoly` so that `mul` delegating to `mulNaive` is
   automatically equivalent.
 -/
-import Azurite.AzMvPolynomial.Mul
-import Azurite.AzMvPolynomial.Equiv.Basic
-import Mathlib.Algebra.MvPolynomial.CommRing
+module
+
+public import Azurite.AzMvPolynomial.Mul
+public import Azurite.AzMvPolynomial.Equiv.Basic
+public import Mathlib.Algebra.MvPolynomial.CommRing
+
+@[expose] public section
 
 namespace Azurite
 open AzMvPolynomial MvPolynomial

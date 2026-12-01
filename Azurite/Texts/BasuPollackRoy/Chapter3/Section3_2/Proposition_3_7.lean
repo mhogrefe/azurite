@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.Convex
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.Proposition_3_6
-import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.PNormIsSemialgebraic
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.Convex
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_2.Proposition_3_6
+public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_5.PNormIsSemialgebraic
+
+@[expose] public section
 
 /-! # BPR §3.2, Proposition 3.7 — convex semialgebraic sets are semialgebraically connected
 

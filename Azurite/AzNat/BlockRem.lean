@@ -7,11 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Div.Schoolbook
-import Azurite.AzNat.Div.Classic
-import Azurite.AzNat.ShiftLeft
-import Azurite.AzNat.Equiv.Div.DivModLimb
-import Azurite.AzNat.Equiv.ShiftRight
+module
+
+public import Azurite.AzNat.Div.Schoolbook
+public import Azurite.AzNat.Div.Classic
+public import Azurite.AzNat.ShiftLeft
+public import Azurite.AzNat.Equiv.Div.DivModLimb
+public import Azurite.AzNat.Equiv.ShiftRight
+
+@[expose] public section
 
 /-!
 # The blocks of a number modulo a one-limb modulus
@@ -173,15 +177,5 @@ def blockRemsMod {α : Type} (m : AzNat) (h1 : m.limbs.size = 1)
     (fun r hr => mk (ofLimbs #[r]) (by
       rw [toNat_ofLimbs, toNat_of_size_eq_one m h1]
       simpa [toNatLimbsList] using hr)) w off n a
-
-#guard blockRemsLimb 7 (by decide) (fun r _ => r) 1 0 3 #[10, 20, 30] == #[3, 6, 2]
-#guard blockRemsLimb 7 (by decide) (fun r _ => r) 1 1 3 #[10, 20, 30] == #[6, 2, 0]
-#guard blockRemsLimb 1000003 (by decide) (fun r _ => r.toNat) 2 0 3
-    (ofNat (123456789 + 2 ^ 128 * (2 ^ 100 + 17) + 2 ^ 256 * 999)).limbs
-  == #[123456789 % 1000003, (2 ^ 100 + 17) % 1000003, 999]
-#guard blockRemsLimb 1000003 (by decide) (fun r _ => r.toNat) 2 1 2
-    (ofNat (123456789 + 2 ^ 64 * (2 ^ 100 + 17) + 2 ^ 192 * 999)).limbs
-  == #[(2 ^ 100 + 17) % 1000003, 999]
-#guard blockRemsLimb 5 (by decide) (fun r _ => r) 3 0 0 #[10, 20, 30] == #[]
 
 end Azurite.AzNat

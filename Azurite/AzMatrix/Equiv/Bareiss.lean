@@ -25,10 +25,14 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
     correspondence the first `k` are the pivots of `M` and the last is
     `g_{i,j}^{(k)}`.
 -/
-import Azurite.AzMatrix.Bareiss
-import Azurite.AzMatrix.Equiv.Det
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.Data.Fin.Tuple.Basic
+module
+
+public import Azurite.AzMatrix.Bareiss
+public import Azurite.AzMatrix.Equiv.Det
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.Data.Fin.Tuple.Basic
+
+@[expose] public section
 
 namespace Azurite
 

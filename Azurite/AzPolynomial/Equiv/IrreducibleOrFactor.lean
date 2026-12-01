@@ -33,12 +33,16 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
   by `isCoprime_iff_of_gcdOrFactor` (a monic generator is a unit iff
   it is `1`) and congruence-invariance of coprimality.
 -/
-import Azurite.AzPolynomial.IrreducibleOrFactor
-import Azurite.AzPolynomial.Equiv.GcdOrFactor
-import Azurite.AzPolynomial.Equiv.Sub
-import Azurite.Texts.GathenGerhard.Chapter14.Algorithm_14_3
-import Azurite.Texts.GathenGerhard.Chapter14.Theorem_14_2
-import Azurite.AzZMod.Field
+module
+
+public import Azurite.AzPolynomial.IrreducibleOrFactor
+public import Azurite.AzPolynomial.Equiv.GcdOrFactor
+public import Azurite.AzPolynomial.Equiv.Sub
+public import Azurite.Texts.GathenGerhard.Chapter14.Algorithm_14_3
+public import Azurite.Texts.GathenGerhard.Chapter14.Theorem_14_2
+public import Azurite.AzZMod.Field
+
+@[expose] public section
 
 namespace Azurite.AzPolynomial
 

@@ -7,17 +7,22 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMatrix.CharPoly
-import Azurite.AzMatrix.Equiv.Pow
-import Azurite.AzPolynomial.Equiv.NewtonSum
-import Mathlib.LinearAlgebra.Eigenspace.Zero
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Algebra.DirectSum.LinearMap
-import Mathlib.Algebra.BigOperators.Finprod
-import Mathlib.Algebra.Ring.GeomSum
+module
+
+public import Azurite.AzMatrix.CharPoly
+public import Azurite.AzMatrix.Equiv.Pow
+public import Azurite.AzPolynomial.Equiv.NewtonSum
+public import Mathlib.LinearAlgebra.Eigenspace.Zero
+public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Algebra.DirectSum.LinearMap
+public import Mathlib.Algebra.BigOperators.Finprod
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.LinearAlgebra.FreeModule.PID
+
+@[expose] public section
 
 /-!
 # Correctness of `AzMatrix.charPoly`

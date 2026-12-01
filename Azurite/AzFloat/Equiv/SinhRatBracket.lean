@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzFloat.SinhRatBracket
-import Azurite.AzFloat.Equiv.SinhBracket
-import Azurite.AzFloat.Equiv.TanRatBracket
+module
+
+public import Azurite.AzFloat.SinhRatBracket
+public import Azurite.AzFloat.Equiv.SinhBracket
+public import Azurite.AzFloat.Equiv.TanRatBracket
+
+@[expose] public section
 
 /-!
 # Equivalence: the bracket of `sinh q` for a rational `q`

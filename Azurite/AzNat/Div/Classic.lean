@@ -7,8 +7,15 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Div.Schoolbook
-import Azurite.AzNat.Div.Recursive
+module
+
+public import Azurite.AzNat.Div.Schoolbook
+public import Azurite.AzNat.Div.Recursive
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 namespace Azurite.AzNat
 
@@ -28,12 +35,24 @@ theorem add_quotLimbCount_le (a : Array UInt64) {nU n : Nat} (h : n ≤ nU) :
   unfold quotLimbCount
   split <;> omega
 
+/-- The array `a` cut to its first `n` elements, in place.  This is `Array.shrink`
+(`shrinkLimbs_eq_shrink`), written out here because the body of `Array.shrink` is not exposed by
+core, and the kernel must be able to evaluate division (`decide +kernel` on `AzFloat`
+enclosures). -/
+def shrinkLimbs (a : Array UInt64) (n : Nat) : Array UInt64 :=
+  go (a.size - n) a
+where
+  /-- Drops the last `k` elements. -/
+  go : Nat → Array UInt64 → Array UInt64
+    | 0, a => a
+    | k + 1, a => go k a.pop
+
 /-- The remainder of a normalized division, from the division buffer `a`: its low `n` limbs,
 shifted right by the normalizing shift `k`.  Equal to `ofLimbs (a.extract 0 n) >>> k`
 (`remInPlace_eq`), computed in the buffer itself: the high limbs are dropped, the rest is
 shifted in place and trimmed, with no new array. -/
 def remInPlace (a : Array UInt64) (n k : Nat) (hk : k ≤ 63) : AzNat :=
-  let b := a.shrink n
+  let b := shrinkLimbs a n
   if hk0 : k = 0 then ofLimbs b
   else ofLimbs (shiftLimbsRight b 0 b.size k (Nat.zero_le _) (Nat.le_refl _) (by omega) hk).1
 

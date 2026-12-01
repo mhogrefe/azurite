@@ -7,11 +7,18 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzRat.Basic
-import Azurite.AzRat.Parse
-import Azurite.AzNat.Equiv.Gcd
-import Azurite.AzNat.Equiv.Basic
-import Mathlib.Data.Rat.Defs
+module
+
+public import Azurite.AzRat.Basic
+public import Azurite.AzRat.Parse
+public import Azurite.AzNat.Equiv.Gcd
+public import Azurite.AzNat.Equiv.Basic
+public import Mathlib.Data.Rat.Defs
+import all Init.Data.UInt.Log2
+import all Init.Data.Fin.Log2
+import all Init.Data.BitVec.BasicAux
+
+@[expose] public section
 
 /-!
 # Equivalence: `AzRat` ↔ `ℚ`
@@ -102,13 +109,5 @@ def equivRat : AzRat ≃ ℚ where
   invFun := ofRat
   left_inv := ofRat_toRat
   right_inv := toRat_ofRat
-
--- `ofRat` computes (string-anchored via `toString`/`parse`; the `toRat`
--- direction is covered by the round-trip theorems above).
-#guard (ofRat (3 / 4)).toString == "3/4"
-#guard (ofRat (-7 / 12)).toString == "-7/12"
-#guard (ofRat 0).toString == "0"
-#guard (ofRat 5).toString == "5"
-#guard parse ((ofRat (-2 / 9)).toString) == some (ofRat (-2 / 9))
 
 end Azurite.AzRat

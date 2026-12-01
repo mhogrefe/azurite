@@ -7,9 +7,13 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.OpNorm
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Mathlib.LinearAlgebra.Projection
+module
+
+public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.OpNorm
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Projection
+
+@[expose] public section
 
 /-! # BPR §3.5 — orthogonal projection onto a subspace of `R^k`
 

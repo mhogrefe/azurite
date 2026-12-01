@@ -8,11 +8,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 
-import Azurite.Texts.DLMF.Chapter1.Section14Mellin
-import Azurite.Texts.DLMF.Chapter2.Section11
-import Mathlib.Analysis.Complex.HasPrimitives
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import Mathlib.MeasureTheory.Integral.ExpDecay
+module
+
+public import Azurite.Texts.DLMF.Chapter1.Section14Mellin
+public import Azurite.Texts.DLMF.Chapter2.Section11
+public import Mathlib.Analysis.Complex.HasPrimitives
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+public import Mathlib.MeasureTheory.Integral.ExpDecay
+
+@[expose] public section
 
 /-!
 # DLMF §2.11(ii): the generalized exponential integral on the Riemann surface of the logarithm

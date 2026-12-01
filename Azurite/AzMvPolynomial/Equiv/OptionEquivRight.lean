@@ -7,12 +7,16 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzMvPolynomial.OptionEquivRight
-import Azurite.AzMvPolynomial.Equiv.Eval2
-import Azurite.AzMvPolynomial.Equiv.Algebra
-import Azurite.AzMvPolynomial.Equiv.AlgebraOfAlgebra
-import Azurite.AzPolynomial.Equiv.Algebra
-import Mathlib.Algebra.MvPolynomial.Eval
+module
+
+public import Azurite.AzMvPolynomial.OptionEquivRight
+public import Azurite.AzMvPolynomial.Equiv.Eval2
+public import Azurite.AzMvPolynomial.Equiv.Algebra
+public import Azurite.AzMvPolynomial.Equiv.AlgebraOfAlgebra
+public import Azurite.AzPolynomial.Equiv.Algebra
+public import Mathlib.Algebra.MvPolynomial.Eval
+
+@[expose] public section
 
 /-!
 # Equivalence: `AzMvPolynomial.optionEquivRight` ↔ Mathlib `MvPolynomial.eval₂`
@@ -380,21 +384,21 @@ private theorem forward_reverse_eval₂_eq_id (y : MvPolynomial (Fin n) (Polynom
              MvPolynomial.coe_eval₂Hom] at h
   exact h
 
-private lemma left_inv_aux (p : AzMvPolynomial (n+1) R ord) :
+lemma optionEquivRight_left_inv_aux (p : AzMvPolynomial (n+1) R ord) :
     optionEquivRightSymm (optionEquivRight p) = p :=
   toMvPoly_injective (by
     rw [AzMvPolynomial.toMvPoly_optionEquivRightSymm,
         AzMvPolynomial.toMvPoly_map_optionEquivRight]
     exact reverse_forward_eval₂_eq_id p.toMvPoly)
 
-private lemma right_inv_aux (q : AzMvPolynomial n (AzPolynomial R) ord) :
+lemma optionEquivRight_right_inv_aux (q : AzMvPolynomial n (AzPolynomial R) ord) :
     optionEquivRight (optionEquivRightSymm q) = q :=
   map_toPoly_bridge_injective (by
     rw [AzMvPolynomial.toMvPoly_map_optionEquivRight,
         AzMvPolynomial.toMvPoly_optionEquivRightSymm]
     apply forward_reverse_eval₂_eq_id)
 
-private lemma map_add_aux (p q : AzMvPolynomial (n+1) R ord) :
+lemma optionEquivRight_map_add_aux (p q : AzMvPolynomial (n+1) R ord) :
     optionEquivRight (p + q) = optionEquivRight p + optionEquivRight q :=
   map_toPoly_bridge_injective (by
     rw [toMvPoly_add, map_add,
@@ -403,7 +407,7 @@ private lemma map_add_aux (p q : AzMvPolynomial (n+1) R ord) :
         AzMvPolynomial.toMvPoly_map_optionEquivRight,
         toMvPoly_add, MvPolynomial.eval₂_add])
 
-private lemma map_mul_aux (p q : AzMvPolynomial (n+1) R ord) :
+lemma optionEquivRight_map_mul_aux (p q : AzMvPolynomial (n+1) R ord) :
     optionEquivRight (p * q) = optionEquivRight p * optionEquivRight q :=
   map_toPoly_bridge_injective (by
     rw [toMvPoly_mul, map_mul,
@@ -412,7 +416,7 @@ private lemma map_mul_aux (p q : AzMvPolynomial (n+1) R ord) :
         AzMvPolynomial.toMvPoly_map_optionEquivRight,
         toMvPoly_mul, MvPolynomial.eval₂_mul])
 
-private lemma commutes_aux (r : R) :
+lemma optionEquivRight_commutes_aux (r : R) :
     optionEquivRight ((algebraMap R (AzMvPolynomial (n+1) R ord)) r) =
       algebraMap R (AzMvPolynomial n (AzPolynomial R) ord) r :=
   map_toPoly_bridge_injective (by
@@ -438,11 +442,11 @@ noncomputable def AzMvPolynomial.optionEquivRightAlgEquiv :
       AzMvPolynomial n (AzPolynomial R) ord where
   toFun := AzMvPolynomial.optionEquivRight
   invFun := AzMvPolynomial.optionEquivRightSymm
-  left_inv := left_inv_aux
-  right_inv := right_inv_aux
-  map_add' := map_add_aux
-  map_mul' := map_mul_aux
-  commutes' := commutes_aux
+  left_inv := optionEquivRight_left_inv_aux
+  right_inv := optionEquivRight_right_inv_aux
+  map_add' := optionEquivRight_map_add_aux
+  map_mul' := optionEquivRight_map_mul_aux
+  commutes' := optionEquivRight_commutes_aux
 
 end Bundled
 

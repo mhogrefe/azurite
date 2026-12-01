@@ -7,15 +7,19 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzNat.Add
-import Azurite.AzNat.Compare
-import Azurite.AzNat.Div
-import Azurite.AzNat.Mul
-import Azurite.AzNat.OfLimbs
-import Azurite.AzNat.ShiftLeft
-import Azurite.AzNat.Square
-import Azurite.AzNat.Sub
-import Azurite.UInt64.MulAddWithCarry
+module
+
+public import Azurite.AzNat.Add
+public import Azurite.AzNat.Compare
+public import Azurite.AzNat.Div
+public import Azurite.AzNat.Mul
+public import Azurite.AzNat.OfLimbs
+public import Azurite.AzNat.ShiftLeft
+public import Azurite.AzNat.Square
+public import Azurite.AzNat.Sub
+public import Azurite.UInt64.MulAddWithCarry
+
+@[expose] public section
 
 /-!
 # Montgomery reduction on `AzNat` limbs
