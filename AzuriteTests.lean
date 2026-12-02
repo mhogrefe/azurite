@@ -271,6 +271,7 @@ import Azurite.AzMvRationalFunction.Tests.OfAzRationalFunction
 import Azurite.AzMvRationalFunction.Tests.Parse
 import Azurite.AzNat.Tests.AddMul
 import Azurite.AzNat.Tests.AtanhSplit
+import Azurite.AzNat.Tests.Average
 import Azurite.AzNat.Tests.BlockRem
 import Azurite.AzNat.Tests.Combinatorics.Bell
 import Azurite.AzNat.Tests.Combinatorics.Binomial
@@ -326,6 +327,7 @@ import Azurite.AzNat.Tests.MulAddMul
 import Azurite.AzNat.Tests.MulModPow2.Karatsuba
 import Azurite.AzNat.Tests.MulModPow2.Schoolbook
 import Azurite.AzNat.Tests.MulModPow2.ToomCook3
+import Azurite.AzNat.Tests.MulShrRound
 import Azurite.AzNat.Tests.NormalizedCompare
 import Azurite.AzNat.Tests.OfLimbDigits
 import Azurite.AzNat.Tests.OfLimbDigitsPow2
@@ -343,6 +345,7 @@ import Azurite.AzNat.Tests.Prime.Pratt
 import Azurite.AzNat.Tests.Prime.Primality
 import Azurite.AzNat.Tests.QuadraticSieve
 import Azurite.AzNat.Tests.RootInt
+import Azurite.AzNat.Tests.RoundToMultiple
 import Azurite.AzNat.Tests.SchonhageStrassen
 import Azurite.AzNat.Tests.Schoolbook2
 import Azurite.AzNat.Tests.ShiftRightNearestTernary

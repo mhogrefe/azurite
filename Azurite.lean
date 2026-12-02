@@ -906,6 +906,7 @@ import Azurite.AzNat.Add
 import Azurite.AzNat.AddModPow2
 import Azurite.AzNat.AddMul
 import Azurite.AzNat.AtanhSplit
+import Azurite.AzNat.Average
 import Azurite.AzNat.Basic
 import Azurite.AzNat.BlockRem
 import Azurite.AzNat.ClearBit
@@ -939,6 +940,7 @@ import Azurite.AzNat.Equiv.Add
 import Azurite.AzNat.Equiv.AddModPow2
 import Azurite.AzNat.Equiv.AddMul
 import Azurite.AzNat.Equiv.AtanhSplit
+import Azurite.AzNat.Equiv.Average
 import Azurite.AzNat.Equiv.Basic
 import Azurite.AzNat.Equiv.BlockRem
 import Azurite.AzNat.Equiv.ClearBit
@@ -1017,6 +1019,7 @@ import Azurite.AzNat.Equiv.MulModPow2.Karatsuba
 import Azurite.AzNat.Equiv.MulModPow2.Schoolbook
 import Azurite.AzNat.Equiv.MulModPow2.ToomCook3
 import Azurite.AzNat.Equiv.MulNat
+import Azurite.AzNat.Equiv.MulShrRound
 import Azurite.AzNat.Equiv.NormalizedCompare
 import Azurite.AzNat.Equiv.OfLimbDigits
 import Azurite.AzNat.Equiv.OfLimbDigitsPow2
@@ -1036,6 +1039,7 @@ import Azurite.AzNat.Equiv.Prime.Pratt
 import Azurite.AzNat.Equiv.Prime.Primality
 import Azurite.AzNat.Equiv.RingEquiv
 import Azurite.AzNat.Equiv.RootInt
+import Azurite.AzNat.Equiv.RoundToMultiple
 import Azurite.AzNat.Equiv.SetBit
 import Azurite.AzNat.Equiv.ShiftLeft
 import Azurite.AzNat.Equiv.ShiftRight
@@ -1117,6 +1121,7 @@ import Azurite.AzNat.MulModPow2.Karatsuba
 import Azurite.AzNat.MulModPow2.Schoolbook
 import Azurite.AzNat.MulModPow2.ToomCook3
 import Azurite.AzNat.MulNat
+import Azurite.AzNat.MulShrRound
 import Azurite.AzNat.NormalizedCompare
 import Azurite.AzNat.OfLimbDigits
 import Azurite.AzNat.OfLimbDigitsPow2
@@ -1137,6 +1142,7 @@ import Azurite.AzNat.Prime.NMinusOneTest
 import Azurite.AzNat.Prime.Pratt
 import Azurite.AzNat.Prime.Primality
 import Azurite.AzNat.RootInt
+import Azurite.AzNat.RoundToMultiple
 import Azurite.AzNat.SetBit
 import Azurite.AzNat.ShiftLeft
 import Azurite.AzNat.ShiftRight

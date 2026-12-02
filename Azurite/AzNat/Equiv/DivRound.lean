@@ -334,7 +334,7 @@ theorem toNat_divRound (x y : AzNat) (mode : RoundingMode) (hy : 0 < y.toNat) :
 
 /-- Bridge between integer-scaled `Nat` compare and the real-valued compare with
 division. -/
-private lemma compare_nat_mul_div_eq_compare_real_div (n m yn : ℕ) (hyn : 0 < yn) :
+lemma compare_nat_mul_div_eq_compare_real_div (n m yn : ℕ) (hyn : 0 < yn) :
     Ord.compare (n * yn) m = Ord.compare ((n : ℝ)) ((m : ℝ) / (yn : ℝ)) := by
   have h2 : (0 : ℝ) < (yn : ℝ) := by exact_mod_cast hyn
   rcases lt_trichotomy (n * yn) m with h | h | h
