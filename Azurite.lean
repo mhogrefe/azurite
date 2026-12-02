@@ -934,8 +934,10 @@ import Azurite.AzNat.Div.Recursive
 import Azurite.AzNat.Div.Schoolbook
 import Azurite.AzNat.Div.Schoolbook2
 import Azurite.AzNat.DivBy6
+import Azurite.AzNat.DivExact
 import Azurite.AzNat.DivMod10p19
 import Azurite.AzNat.DivRound
+import Azurite.AzNat.DivVariants
 import Azurite.AzNat.Equiv.Add
 import Azurite.AzNat.Equiv.AddModPow2
 import Azurite.AzNat.Equiv.AddMul
@@ -972,9 +974,11 @@ import Azurite.AzNat.Equiv.Div.Schoolbook
 import Azurite.AzNat.Equiv.Div.Schoolbook2
 import Azurite.AzNat.Equiv.Div.SubMulLimbs
 import Azurite.AzNat.Equiv.DivBy6
+import Azurite.AzNat.Equiv.DivExact
 import Azurite.AzNat.Equiv.DivMod10p19
 import Azurite.AzNat.Equiv.DivRecursiveLimbs
 import Azurite.AzNat.Equiv.DivRound
+import Azurite.AzNat.Equiv.DivVariants
 import Azurite.AzNat.Equiv.ExactDivOdd
 import Azurite.AzNat.Equiv.ExpSplit
 import Azurite.AzNat.Equiv.Factor

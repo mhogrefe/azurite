@@ -56,7 +56,7 @@ def exactDivOddLimbs.go (d dinv : UInt64) (a : Array UInt64) (lo len : Nat)
 `dinv`, as a fresh `len`-limb array.  Only meaningful when `d ∣` the slice's value. -/
 def exactDivOddLimbs (d dinv : UInt64) (a : Array UInt64) (lo len : Nat)
     (hA : lo + len ≤ a.size) : Array UInt64 :=
-  exactDivOddLimbs.go d dinv a lo len hA #[] 0 0 false
+  exactDivOddLimbs.go d dinv a lo len hA (Array.emptyWithCapacity len) 0 0 false
 
 theorem exactDivOddLimbs.go_size (d dinv : UInt64) (a : Array UInt64) (lo len : Nat)
     (hA : lo + len ≤ a.size) :
@@ -79,7 +79,7 @@ theorem exactDivOddLimbs.go_size (d dinv : UInt64) (a : Array UInt64) (lo len : 
 theorem exactDivOddLimbs_size (d dinv : UInt64) (a : Array UInt64) (lo len : Nat)
     (hA : lo + len ≤ a.size) : (exactDivOddLimbs d dinv a lo len hA).size = len := by
   unfold exactDivOddLimbs
-  rw [exactDivOddLimbs.go_size d dinv a lo len hA (len - 0) #[] 0 0 false rfl]
+  rw [exactDivOddLimbs.go_size d dinv a lo len hA (len - 0) _ 0 0 false rfl]
   simp
 
 /-- `n / d` for an odd limb `d` with `d · dinv = 1` (as `UInt64`s), assuming `d ∣ n`. -/

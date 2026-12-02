@@ -289,8 +289,10 @@ import Azurite.AzNat.Tests.CompareProduct
 import Azurite.AzNat.Tests.CompareProducts
 import Azurite.AzNat.Tests.Conversion
 import Azurite.AzNat.Tests.Div
+import Azurite.AzNat.Tests.DivExact
 import Azurite.AzNat.Tests.DivNewton
 import Azurite.AzNat.Tests.DivRound
+import Azurite.AzNat.Tests.DivVariants
 import Azurite.AzNat.Tests.Equiv.Compare
 import Azurite.AzNat.Tests.Equiv.Prime.Pratt
 import Azurite.AzNat.Tests.ExpSplit

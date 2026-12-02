@@ -151,7 +151,7 @@ theorem exactDivOddLimbs_toNat (d dinv : UInt64) (hinv : d * dinv = 1) (a : Arra
       _ ≤ d.toNat * Q := Nat.mul_le_mul_right Q hd
       _ < 2 ^ (64 * len) := this
   unfold exactDivOddLimbs
-  rw [exactDivOddLimbs.go_toNat d dinv hinv a lo len hA Q (len - 0) #[] 0 0 false rfl
+  rw [exactDivOddLimbs.go_toNat d dinv hinv a lo len hA Q (len - 0) _ 0 0 false rfl
     (Nat.zero_le _) rfl (by simp [toNatLimbsList_nil, Nat.mod_one])
     (by simpa [sliceVal, Nat.mul_zero, Nat.pow_zero, Nat.div_one] using hQ)]
   exact Nat.mod_eq_of_lt hQ_lt
