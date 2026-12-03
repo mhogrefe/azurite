@@ -12,6 +12,7 @@ module
 public import Azurite.Theory.Transcendental.PolygammaStirling
 public import Azurite.Texts.DLMF.Chapter5.Section15
 public import Azurite.Theory.Feldman.Theorem4
+public import Azurite.Theory.Apery.Theorem
 public import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
 
 @[expose] public section
@@ -27,6 +28,11 @@ to `1/2`, and the recurrence again to every half-integer:
 * `irrational_polygammaR_nat`: `ψ⁽ⁿ⁾(m)`, `m ≥ 1`;
 * `irrational_polygammaR_half`: `ψ⁽ⁿ⁾(j + 1/2)`, `j ∈ ℤ`;
 * `irrational_polygammaR_div_two`: both, as `ψ⁽ⁿ⁾(N/2)` for `N` odd or positive.
+
+The passage from `1` to the integers and half-integers only uses the irrationality of
+`ψ⁽ⁿ⁾(1)` (the `…_of_one` forms).  For `n = 2`, `ψ″(1) = −2ζ(3)` is irrational by Apéry's
+theorem (`Azurite.Apery.irrational_zeta3`): `irrational_polygammaR_two_one`, and
+**`irrational_polygammaR_div_two'`** covers `n` odd or `n = 2`.
 -/
 
 namespace Azurite
@@ -107,24 +113,30 @@ theorem polygammaR_sub_add_nat_rat {n : ℕ} (hn : 1 ≤ n) {x : ℚ} (hx : ∀ 
   push_cast
   rfl
 
-/-- **`ψ⁽ⁿ⁾(m)` is irrational** for an odd `n` and an integer `m ≥ 1`. -/
-theorem irrational_polygammaR_nat {n : ℕ} (hn : Odd n) {m : ℕ} (hm : 1 ≤ m) :
+/-- `ψ⁽ⁿ⁾(m)` is irrational for an integer `m ≥ 1` when `ψ⁽ⁿ⁾(1)` is. -/
+theorem irrational_polygammaR_nat_of_one {n : ℕ} (hn : 1 ≤ n)
+    (hone : Irrational (polygammaR n 1)) {m : ℕ} (hm : 1 ≤ m) :
     Irrational (polygammaR n m) := by
   obtain ⟨K, rfl⟩ : ∃ K, m = 1 + K := ⟨m - 1, by omega⟩
-  obtain ⟨ρ, hρ⟩ := polygammaR_sub_add_nat_rat (n := n) hn.pos (x := 1) (fun k hk => by
+  obtain ⟨ρ, hρ⟩ := polygammaR_sub_add_nat_rat (n := n) hn (x := 1) (fun k hk => by
     have : (0 : ℝ) ≤ k := Nat.cast_nonneg k
     have h1 : ((1 : ℚ) : ℝ) = 1 := by norm_num
     rw [h1] at hk
     linarith) K
   have h1 : ((1 : ℚ) : ℝ) = 1 := by norm_num
   rw [h1] at hρ
-  have hirr := irrational_polygammaR_one hn
+  have hirr := hone
   rw [hρ] at hirr
   have := hirr.sub_ratCast ρ
   rw [add_sub_cancel_right] at this
   convert this using 2
   push_cast
   rfl
+
+/-- **`ψ⁽ⁿ⁾(m)` is irrational** for an odd `n` and an integer `m ≥ 1`. -/
+theorem irrational_polygammaR_nat {n : ℕ} (hn : Odd n) {m : ℕ} (hm : 1 ≤ m) :
+    Irrational (polygammaR n m) :=
+  irrational_polygammaR_nat_of_one hn.pos (irrational_polygammaR_one hn) hm
 
 /-- `ψ⁽ⁿ⁾(1/2) = (2^(n+1) − 1) ψ⁽ⁿ⁾(1)`: the series over the odd and the even integers. -/
 theorem polygammaR_half {n : ℕ} (hn : 1 ≤ n) :
@@ -175,13 +187,13 @@ theorem polygammaR_half {n : ℕ} (hn : 1 ≤ n) :
     linarith only [hsum]
   linarith only [h3]
 
-/-- **`ψ⁽ⁿ⁾(j + 1/2)` is irrational** for an odd `n` and an integer `j`. -/
-theorem irrational_polygammaR_half {n : ℕ} (hn : Odd n) (j : ℤ) :
+/-- `ψ⁽ⁿ⁾(j + 1/2)` is irrational for an integer `j` when `ψ⁽ⁿ⁾(1)` is. -/
+theorem irrational_polygammaR_half_of_one {n : ℕ} (hn1 : 1 ≤ n)
+    (hone : Irrational (polygammaR n 1)) (j : ℤ) :
     Irrational (polygammaR n ((j : ℝ) + 1 / 2)) := by
-  have hn1 := hn.pos
   have hhalf : Irrational (polygammaR n (1 / 2)) := by
     rw [polygammaR_half hn1]
-    have h := (irrational_polygammaR_one hn).ratCast_mul
+    have h := hone.ratCast_mul
       (q := (2 ^ (n + 1) - 1 : ℚ)) (by
         have : (2 : ℚ) ≤ 2 ^ (n + 1) := by
           calc (2 : ℚ) = 2 ^ 1 := by norm_num
@@ -228,8 +240,14 @@ theorem irrational_polygammaR_half {n : ℕ} (hn : Odd n) (j : ℤ) :
     rw [hρ]
     exact hhalf.add_ratCast ρ
 
-/-- **`ψ⁽ⁿ⁾(N/2)` is irrational** for an odd `n` when `N` is odd, or positive. -/
-theorem irrational_polygammaR_div_two {n : ℕ} (hn : Odd n) {N : ℤ} (h : N % 2 = 1 ∨ 0 < N) :
+/-- **`ψ⁽ⁿ⁾(j + 1/2)` is irrational** for an odd `n` and an integer `j`. -/
+theorem irrational_polygammaR_half {n : ℕ} (hn : Odd n) (j : ℤ) :
+    Irrational (polygammaR n ((j : ℝ) + 1 / 2)) :=
+  irrational_polygammaR_half_of_one hn.pos (irrational_polygammaR_one hn) j
+
+/-- `ψ⁽ⁿ⁾(N/2)` is irrational for `N` odd or positive when `ψ⁽ⁿ⁾(1)` is. -/
+theorem irrational_polygammaR_div_two_of_one {n : ℕ} (hn : 1 ≤ n)
+    (hone : Irrational (polygammaR n 1)) {N : ℤ} (h : N % 2 = 1 ∨ 0 < N) :
     Irrational (polygammaR n ((N : ℝ) / 2)) := by
   rcases Int.emod_two_eq_zero_or_one N with h0 | h1
   · have hpos : 0 < N := h.resolve_left (by omega)
@@ -239,13 +257,48 @@ theorem irrational_polygammaR_div_two {n : ℕ} (hn : Odd n) {N : ℤ} (h : N % 
       push_cast
       ring
     rw [e]
-    exact irrational_polygammaR_nat hn (by omega)
+    exact irrational_polygammaR_nat_of_one hn hone (by omega)
   · have e : (N : ℝ) / 2 = ((N / 2 : ℤ) : ℝ) + 1 / 2 := by
       have : N = 2 * (N / 2) + 1 := by omega
       have h2 : (N : ℝ) = 2 * ((N / 2 : ℤ) : ℝ) + 1 := by exact_mod_cast this
       rw [h2]
       ring
     rw [e]
-    exact irrational_polygammaR_half hn _
+    exact irrational_polygammaR_half_of_one hn hone _
+
+/-- **`ψ⁽ⁿ⁾(N/2)` is irrational** for an odd `n` when `N` is odd, or positive. -/
+theorem irrational_polygammaR_div_two {n : ℕ} (hn : Odd n) {N : ℤ} (h : N % 2 = 1 ∨ 0 < N) :
+    Irrational (polygammaR n ((N : ℝ) / 2)) :=
+  irrational_polygammaR_div_two_of_one hn.pos (irrational_polygammaR_one hn) h
+
+/-! ### The second derivative: Apéry's theorem -/
+
+/-- `ψ″(1) = −2ζ(3)`. -/
+theorem polygammaR_two_one : polygammaR 2 1 = -2 * Apery.zeta3 := by
+  have h := DLMF.dlmf_5_15_2 (n := 2) (by norm_num)
+  have e : ((2 : ℕ) : ℂ) + 1 = 3 := by norm_num
+  rw [e, Apery.riemannZeta_three] at h
+  unfold polygammaR
+  have e1 : ((1 : ℝ) : ℂ) = 1 := by norm_num
+  rw [e1, h]
+  have e2 : (-1 : ℂ) ^ (2 + 1) * ((2 ! : ℕ) : ℂ) * (Apery.zeta3 : ℂ)
+      = ((-2 * Apery.zeta3 : ℝ) : ℂ) := by
+    norm_num [Nat.factorial]
+  rw [e2, Complex.ofReal_re]
+
+/-- **`ψ″(1)` is irrational** (Apéry). -/
+theorem irrational_polygammaR_two_one : Irrational (polygammaR 2 1) := by
+  rw [polygammaR_two_one]
+  have := Apery.irrational_zeta3.ratCast_mul (q := -2) (by norm_num)
+  convert this using 2
+  push_cast
+  rfl
+
+/-- **`ψ⁽ⁿ⁾(N/2)` is irrational** for `n` odd or `n = 2`, when `N` is odd, or positive. -/
+theorem irrational_polygammaR_div_two' {n : ℕ} (hn : n % 2 = 1 ∨ n = 2) {N : ℤ}
+    (h : N % 2 = 1 ∨ 0 < N) : Irrational (polygammaR n ((N : ℝ) / 2)) := by
+  rcases hn with hn | rfl
+  · exact irrational_polygammaR_div_two (Nat.odd_iff.mpr hn) h
+  · exact irrational_polygammaR_div_two_of_one (by norm_num) irrational_polygammaR_two_one h
 
 end Azurite

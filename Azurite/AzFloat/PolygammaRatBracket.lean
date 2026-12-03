@@ -67,10 +67,11 @@ def polygammaRatApprox (n : Nat) (q : AzRat) (pos : Bool) (p w : Nat) :
     Roundable × Roundable :=
   lnAbsGammaApproxOf (enclRefine (polygammaRatEncl n q pos) p w) w
 
-/-- Arguments where `ψ⁽ⁿ⁾(q)` is known to be irrational: `n` odd and the denominator of `q`
-is `1` or `2`.  To be used off the poles and off `0`: `q` is then a positive integer or a
-half-integer (`polygammaRatApprox_cert`, `Equiv/PolygammaRatCertificate.lean`). -/
+/-- Arguments where `ψ⁽ⁿ⁾(q)` is known to be irrational: `n` odd or `n = 2` (Apéry's
+theorem), and the denominator of `q` is `1` or `2`.  To be used off the poles and off `0`: `q`
+is then a positive integer or a half-integer (`polygammaRatApprox_cert`,
+`Equiv/PolygammaRatCertificate.lean`). -/
 def polygammaRatSpecial (n : Nat) (q : AzRat) : Bool :=
-  n % 2 == 1 && (decide (q.den = 1) || decide (q.den = AzNat.ofNat 2))
+  (n % 2 == 1 || n == 2) && (decide (q.den = 1) || decide (q.den = AzNat.ofNat 2))
 
 end Azurite.AzFloat

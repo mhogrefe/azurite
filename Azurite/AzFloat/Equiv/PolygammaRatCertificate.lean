@@ -293,8 +293,7 @@ theorem irrational_polygamma_of_ratSpecial {n : ℕ} {q : AzRat} (h0 : q.num ≠
     Irrational (polygammaR n ((AzRat.toRat q : ℚ) : ℝ)) := by
   unfold polygammaRatSpecial at hc
   simp only [Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq, decide_eq_true_eq] at hc
-  obtain ⟨hn, hden⟩ := hc
-  have hodd := Nat.odd_iff.mpr hn
+  obtain ⟨hodd, hden⟩ := hc
   have hdenq : (AzRat.toRat q).den = q.den.toNat := rfl
   rcases hden with h1 | h2
   · -- a positive integer
@@ -305,7 +304,7 @@ theorem irrational_polygamma_of_ratSpecial {n : ℕ} {q : AzRat} (h0 : q.num ≠
     have hpos := (toRat_sign_iff q h0).mp hs
     rw [hint] at hpos ⊢
     have hNpos : 0 < (AzInt.mkNorm q.sign q.num).toInt := by exact_mod_cast hpos
-    have := irrational_polygammaR_div_two hodd
+    have := irrational_polygammaR_div_two' hodd
       (N := 2 * (AzInt.mkNorm q.sign q.num).toInt) (Or.inr (by omega))
     convert this using 2
     push_cast
@@ -326,7 +325,7 @@ theorem irrational_polygamma_of_ratSpecial {n : ℕ} {q : AzRat} (h0 : q.num ≠
       push_cast
       rfl
     rw [hval]
-    exact irrational_polygammaR_div_two hodd (Or.inl hNodd)
+    exact irrational_polygammaR_div_two' hodd (Or.inl hNodd)
 
 /-- **The Ziv certificate of `ψ⁽ⁿ⁾(q)` at the rationals recognized by
 `polygammaRatSpecial`**: some level `w₀ 2^f` is accepted. -/
@@ -336,9 +335,9 @@ theorem polygammaRatApprox_cert {n : ℕ} {q : AzRat} (h0 : q.num ≠ 0)
     ∃ f : ℕ, (roundingPossible (polygammaRatApprox n q q.sign p (w₀ * 2 ^ f)).1
       (polygammaRatApprox n q q.sign p (w₀ * 2 ^ f)).2 p mode).isSome = true := by
   have hirr := irrational_polygamma_of_ratSpecial h0 hpole hc
-  have hn : n % 2 = 1 := by
+  have hn : n % 2 = 1 ∨ n = 2 := by
     unfold polygammaRatSpecial at hc
-    simp only [Bool.and_eq_true, beq_iff_eq] at hc
+    simp only [Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq] at hc
     exact hc.1
   have hnp := gammaRat_not_pole h0 hpole
   have hconv := polygammaRatApprox_bracketConv (n := n) (by omega) q (pos := q.sign)

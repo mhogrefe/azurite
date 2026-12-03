@@ -107,5 +107,8 @@ private def tiny (n : Nat) (s : String) : Bool :=
 #guard D (polygammaRatPrecRoundFuel 0 1 (Q "1/2") 53 .Nearest) == ("4.934802200544679", .lt)
 #guard D (polygammaRatPrecRoundFuel 0 3 (Q "5") 53 .Nearest) == ("0.021427828192755075", .gt)
 #guard D (polygammaRatPrecRoundFuel 0 1 (Q "-7/2") 53 .Nearest) == ("9.620879298050347", .lt)
+-- `n = 2` (Apéry's theorem): `ψ″(1) = −2 ζ(3)`, `ψ″(3/2) = 16 − 14 ζ(3)`
+#guard D (polygammaRatPrecRoundFuel 0 2 (Q "1") 53 .Nearest) == ("-2.4041138063191885", .gt)
+#guard D (polygammaRatPrecRoundFuel 0 2 (Q "3/2") 53 .Nearest) == ("-0.82879664423432", .gt)
 #guard D (polygammaRatPrecRoundFuel 3 1 (Q "1/3") 53 .Nearest) == ("10.095597125427094", .gt)
 #guard polygammaRatPrecRoundFuel (lnGammaFuel 53) 2 (Q "1/3") 53 .Nearest == P 2 "1/3" 53

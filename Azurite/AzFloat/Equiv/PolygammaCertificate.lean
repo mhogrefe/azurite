@@ -29,7 +29,7 @@ namespace Azurite.AzFloat
 /-- What `polygammaSpecial` says. -/
 theorem polygammaSpecial_spec {n : ℕ} {x : AzFloat} {xv : ℝ}
     (hx : x.toVal = some (xv : EReal)) (hc : polygammaSpecial n x = true) :
-    n % 2 = 1 ∧ (0 < xv ∨ ¬ isInteger x = true) ∧
+    (n % 2 = 1 ∨ n = 2) ∧ (0 < xv ∨ ¬ isInteger x = true) ∧
       ∃ N : ℤ, xv = (N : ℝ) / 2 ∧ (N % 2 = 1 ∨ 0 < N) := by
   unfold polygammaSpecial at hc
   simp only [Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq, Bool.not_eq_true'] at hc
@@ -71,7 +71,7 @@ theorem irrational_polygamma_of_special {n : ℕ} {x : AzFloat} {xv : ℝ}
     Irrational (polygammaR n xv) := by
   obtain ⟨hn, -, N, hxv, hN⟩ := polygammaSpecial_spec hx hc
   rw [hxv]
-  exact irrational_polygammaR_div_two (Nat.odd_iff.mpr hn) hN
+  exact irrational_polygammaR_div_two' hn hN
 
 /-- **The Ziv certificate of `ψ⁽ⁿ⁾(x)` at the arguments recognized by `polygammaSpecial`**:
 some level `w₀ 2^f` is accepted. -/

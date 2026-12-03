@@ -2834,6 +2834,11 @@ import Azurite.Texts.GathenGerhard.Chapter14.Lemma_14_6
 import Azurite.Texts.GathenGerhard.Chapter14.Lemma_14_7
 import Azurite.Texts.GathenGerhard.Chapter14.Theorem_14_2
 import Azurite.Theory.Airy.Series
+import Azurite.Theory.Apery.Casoratian
+import Azurite.Theory.Apery.Certificate
+import Azurite.Theory.Apery.Defs
+import Azurite.Theory.Apery.Integrality
+import Azurite.Theory.Apery.Theorem
 import Azurite.Theory.CatalanIrrational.Analysis.BlaschkeAnalytic
 import Azurite.Theory.CatalanIrrational.Analysis.BlaschkeCauchyAnalytic
 import Azurite.Theory.CatalanIrrational.Analysis.BlaschkeDensityLogDerivative
