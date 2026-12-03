@@ -291,6 +291,7 @@ import Azurite.AzNat.Tests.Conversion
 import Azurite.AzNat.Tests.Div
 import Azurite.AzNat.Tests.DivExact
 import Azurite.AzNat.Tests.DivNewton
+import Azurite.AzNat.Tests.DivPrecomputed
 import Azurite.AzNat.Tests.DivRound
 import Azurite.AzNat.Tests.DivVariants
 import Azurite.AzNat.Tests.Equiv.Compare
@@ -364,6 +365,7 @@ import Azurite.AzNat.Tests.ToStringBase
 import Azurite.AzNat.Tests.ToomCook
 import Azurite.AzNat.Tests.TrailingZeros
 import Azurite.AzPolyMod.Tests.Basic
+import Azurite.AzPolyMod.Tests.CycArith
 import Azurite.AzPolyMod.Tests.Cyclotomic
 import Azurite.AzPolyMod.Tests.GaussSumsTest
 import Azurite.AzPolyMod.Tests.GaussTower
