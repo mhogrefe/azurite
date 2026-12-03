@@ -184,21 +184,12 @@ def sumIsNonposInt (a b : AzFloat) : Bool :=
     let r := addPrecRound a b (a.precision?.getD 1 + b.precision?.getD 1 + 2) .Nearest
     if r.2 = .eq then isInteger r.1 && le r.1 zero else false
 
-/-- Is `a + b` a positive integer, for `a`, `b` that are not integers?  As in
-`sumIsNonposInt`: the sum is an integer exactly when the addition at `qa + qb + 2` bits is
-exact and gives one. -/
-def sumIsPosInt (a b : AzFloat) : Bool :=
-  let r := addPrecRound a b (a.precision?.getD 1 + b.precision?.getD 1 + 2) .Nearest
-  if r.2 = .eq then isInteger r.1 && lt zero r.1 else false
-
 /-- Arguments where `B(a, b)` is known to be irrational, so that Ziv's loop needs no fuel
-(`betaApprox_cert`, `Equiv/BetaCertificate.lean`): `a` and `b` are not integers, and either
-`a + b` is a positive integer — `B(a, b)` is then a rational multiple of `π / sin (π a)` — or
-both are quarter-integers, where `B(a, b)` is `Γ(1/4)^(±2)` times a number algebraic over
-`ℤ[π]` (Chudnovsky's theorem; `Azurite.Chudnovsky.irrational_beta_of_den`).  To be used off
+(`betaApprox_cert`, `Equiv/BetaCertificate.lean`): `a` and `b` are finite and not integers.
+If `a + b` is an integer, `B(a, b)` is a rational multiple of `π / sin (π a)`; otherwise it is
+transcendental by Schneider's theorem (`Azurite.Fermat.transcendental_beta`).  To be used off
 the zeros of `B` (`sumIsNonposInt`). -/
 def betaSpecial (a b : AzFloat) : Bool :=
   a.isFinite && b.isFinite && !isInteger a && !isInteger b
-    && (sumIsPosInt a b || (gammaSpecial a && gammaSpecial b))
 
 end Azurite.AzFloat

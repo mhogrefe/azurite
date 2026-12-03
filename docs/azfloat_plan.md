@@ -3460,7 +3460,9 @@ lemmas (`agm_top_of_pos (h)`) are best passed instantiated; `if_pos`/`if_neg` de
   by `setPrecRound`. `gaussConstantPrecRound p mode = zivLoop gaussApprox p mode (agmFuel p)
   (p + zivGuardBits)`; `gaussConstant p` nearest. Cost: one AGM at each Ziv level (≈ lg w steps,
   each an add, a mul and a sqrt at precision `w`) plus one division.
-* **Proofs** (`Equiv/GaussConstant.lean`). `gaussConstantPrecRound_eq_or : … = liftVal₀
+* **Proofs** (`Equiv/GaussConstant.lean`). (Historical: the disjunction below was replaced on
+  2026-11-19 by `gaussConstantPrecRound_eq_liftVal₀`, without the `NaN` alternative; the weak
+  form was removed on 2026-12-03.) `gaussConstantPrecRound_eq_or : … = liftVal₀
   (1/AGM(1, √2)) p mode ∨ … = (nan, .eq)` via `zivLoop_eq_of_ne_nan` and `gaussApprox_spec`
   (`lv ≤ G ≤ hv`, `lv < G` strictly so `lv = G → hv = G` holds vacuously). Two ingredients
   beyond `Equiv/Agm`: (a) `LowerGeOne` — both lower bounds stay `≥ 1` under `agmStep`
@@ -10482,3 +10484,17 @@ function at the argument, the bridge lemma; the example `3.141592653 < π < 3.14
 `AzFloat/Tests/KernelEval.lean`.  Not yet: a bound for `.Nearest` (half an ulp), and the value
 lemmas that turn a literal float argument (`ofAzNat …`) into its real value inside a
 specification with an argument.
+
+* 2026-12-03: **`B(a, b)` without fuel at all pairs of non-integers.**  With Schneider's theorem
+  formalized (`Azurite.Fermat.transcendental_beta`, `docs/schneider_beta_plan.md`),
+  `betaSpecial a b` (floats) is `a`, `b` finite and not integers, and `betaRatSpecial a b`
+  (rationals; the third argument is gone) is `a`, `b` not integers.
+  `irrational_beta_of_special` / `irrational_beta_of_ratSpecial`: Chudnovsky's file for
+  `a + b ∈ ℤ` (`π / sin (π a)`), `irrational_beta_of_den_ne_one` otherwise.  `sumIsPosInt` and
+  `sumIsPosInt_iff` removed.  The `ZivSpec`s (`betaPrecRoundFuel_zivSpec`,
+  `betaRatPrecRoundFuel_zivSpec`, `betaFloatRatPrecRoundFuel_zivSpec`) are unchanged in form;
+  their `N` sets grew with the predicates.  Fuel remains for `B(a, n)` at integers beyond the
+  exact values, and for the `ln` forms (the nature of `ln |B|` is not settled by the
+  transcendence of `B`).  Tests at fuel `0`: `B(1/5, 1/7)`, `B(2/3, 3/4)`, `B(−7/5, 22/9)`,
+  `B(0.125, 0.25)`, `B(0.1, 0.3)`, `B(−1.5, 0.3125)`.  UNTIMED (the certified loop runs the
+  same bracket; no change expected).

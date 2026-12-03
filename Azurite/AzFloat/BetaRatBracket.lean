@@ -23,7 +23,8 @@ import all Init.Data.BitVec.BasicAux
 The bracket of `B(a, b)` for `AzRat`s is that of the float function (`betaEnclOf`,
 `AzFloat/BetaBracket.lean`) with the arguments entering by the enclosures `lnGammaRatEncl` and
 the distances to the nearest integer `gammaRatFrac`; `betaRatSpecial` recognizes the arguments
-where `B(a, b)` is known to be irrational.  The functions are in `AzFloat/BetaRat.lean`.
+where `B(a, b)` is known to be irrational (`a`, `b` not integers).  The functions are in
+`AzFloat/BetaRat.lean`.
 -/
 
 namespace Azurite.AzFloat
@@ -43,21 +44,12 @@ def betaRatApprox (a b s : AzRat) (w : Nat) : Roundable × Roundable :=
     (betaEnclOf (lnGammaRatEncl a) (lnGammaRatEncl b) (lnGammaRatEncl s) (gammaRatExp a)
       (gammaRatExp b) (gammaRatExp s) (gammaRatFrac a) (gammaRatFrac b) (gammaRatFrac s) w) w
 
-/-- Arguments where `B(a, b)` is known to be irrational (`s = a + b`), so that Ziv's loop
-needs no fuel (`betaRatApprox_cert`, `Equiv/BetaRatCertificate.lean`): `a` and `b` are not
-integers, and `a + b` is an integer — `B(a, b)` is then a rational multiple of
-`π / sin (π a)` — or the denominators of `a` and `b` are both in `{2, 4}`, or both in
-`{2, 3, 6}`: `B(a, b)` is then `Γ(1/4)^(±2)`, or `Γ(1/3)^(±3)`, times a number algebraic over
-`ℤ[π]` (Chudnovsky's theorem; `Azurite.Chudnovsky.irrational_beta_of_den`).  To be used off
+/-- Arguments where `B(a, b)` is known to be irrational, so that Ziv's loop needs no fuel
+(`betaRatApprox_cert`, `Equiv/BetaRatCertificate.lean`): `a` and `b` are not integers.  If
+`a + b` is an integer, `B(a, b)` is a rational multiple of `π / sin (π a)`; otherwise it is
+transcendental by Schneider's theorem (`Azurite.Fermat.transcendental_beta`).  To be used off
 the zeros of `B`, where `a + b` is a non-positive integer. -/
-def betaRatSpecial (a b s : AzRat) : Bool :=
-  decide (a.den ≠ 1) && decide (b.den ≠ 1) &&
-    (decide (s.den = 1)
-      || ((decide (a.den = AzNat.ofNat 2) || decide (a.den = AzNat.ofNat 4))
-        && (decide (b.den = AzNat.ofNat 2) || decide (b.den = AzNat.ofNat 4)))
-      || ((decide (a.den = AzNat.ofNat 2) || decide (a.den = AzNat.ofNat 3)
-          || decide (a.den = AzNat.ofNat 6))
-        && (decide (b.den = AzNat.ofNat 2) || decide (b.den = AzNat.ofNat 3)
-          || decide (b.den = AzNat.ofNat 6))))
+def betaRatSpecial (a b : AzRat) : Bool :=
+  decide (a.den ≠ 1) && decide (b.den ≠ 1)
 
 end Azurite.AzFloat

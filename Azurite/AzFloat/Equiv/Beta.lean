@@ -531,8 +531,8 @@ theorem Spec.beta_eq_coe_cases {a b : EReal} {v : ℝ} (h : Spec.beta a b = some
 the fuel wherever the value is no rounding boundary (the bracket converges at every pair of
 arguments, `betaApprox_bracketConv`); and correct at every fuel on the special values (`NaN`,
 `+∞`, the zeros where `a + b` is a non-positive integer) and on the arguments recognized by
-`betaSpecial`, where the value is irrational: `a + b` a positive integer, or `a`, `b`
-quarter-integers. -/
+`betaSpecial`, where the value is irrational: `a` and `b` not integers (Schneider's theorem
+when `a + b` is not an integer either). -/
 theorem betaPrecRoundFuel_zivSpec :
     ZivSpec
       (fun xy : AzFloat × AzFloat => xy.1.toVal.bind fun a => xy.2.toVal.bind fun b =>
@@ -592,7 +592,7 @@ theorem betaPrecRoundFuel_zivSpec :
             exact isDyadic_zero
   nondyadic := fun xy h => by
     obtain ⟨hc, hs⟩ := h
-    obtain ⟨av, bv, ha, hb, hia, hib, -⟩ := betaSpecial_spec hc
+    obtain ⟨av, bv, ha, hb, hia, hib⟩ := betaSpecial_spec hc
     have hirr := irrational_beta_of_special ha hb hc hs
     have hpole : ¬ ((av < 0 ∧ ∃ k : ℤ, av = k) ∨ (bv < 0 ∧ ∃ k : ℤ, bv = k)) := by
       rintro (h | h)

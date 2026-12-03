@@ -149,7 +149,7 @@ private def tinyA : AzFloat := (X "3" 53) <<< AzInt.ofInt (-(2 ^ 30))
 #guard toString (beta (X "0.5" 24) (X "0.5" 53)) == "3.141592653589793"
 
 -- the fuel as an argument; no fuel is needed where the value is known to be irrational
--- (`a + b` a positive integer, or quarter-integers)
+-- (`a`, `b` not integers: `π / sin (π a)` or Schneider's theorem)
 #guard D (betaPrecRoundFuel 0 (X "0.25" 53) (X "0.75" 53) 53 .Nearest)
   == ("4.442882938158366", .lt)
 #guard D (betaPrecRoundFuel 0 (X "0.25" 53) (X "0.25" 53) 53 .Nearest)
@@ -158,6 +158,12 @@ private def tinyA : AzFloat := (X "3" 53) <<< AzInt.ofInt (-(2 ^ 30))
   == ("6.734254753911765", .lt)
 #guard D (betaPrecRoundFuel 0 (X "-0.75" 53) (X "0.5" 53) 53 .Nearest)
   == ("1.74803836952808", .gt)
+#guard D (betaPrecRoundFuel 0 (X "0.125" 53) (X "0.25" 53) 53 .Nearest)
+  == ("11.523251917996047", .gt)
+#guard D (betaPrecRoundFuel 0 (X "0.1" 53) (X "0.3" 53) 53 .Nearest)
+  == ("12.8305985363213", .gt)
+#guard D (betaPrecRoundFuel 0 (X "-1.5" 53) (X "0.3125" 53) 53 .Nearest)
+  == ("1.3108750452376619", .lt)
 #guard D (betaPrecRoundFuel 3 (X "0.3" 53) (X "0.7" 53) 53 .Nearest)
   == ("3.883222077450933", .lt)
 #guard betaPrecRoundFuel (gammaFuel 53) (X "0.3" 53) (X "2.75" 53) 53 .Nearest

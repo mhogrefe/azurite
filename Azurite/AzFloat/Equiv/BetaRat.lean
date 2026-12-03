@@ -114,7 +114,7 @@ theorem betaRatPrecRoundFuel_eq_or_loop (fuel : ℕ) (a b : AzRat) (p : ℕ) [Ne
         ((AzRat.toRat a : ℚ) : ℝ) ≠ 0 ∧ ((AzRat.toRat b : ℚ) : ℝ) ≠ 0 ∧
         ¬ (((AzRat.toRat a : ℚ) : ℝ) + ((AzRat.toRat b : ℚ) : ℝ) ≤ 0 ∧
           ∃ k : ℤ, ((AzRat.toRat a : ℚ) : ℝ) + ((AzRat.toRat b : ℚ) : ℝ) = k) ∧
-        betaRatSpecial a b (a + b) = false ∧
+        betaRatSpecial a b = false ∧
         betaRatPrecRoundFuel fuel a b p mode
           = zivLoop (betaRatApprox a b (a + b)) p mode fuel (max 64 (p + 32))) := by
   have hp := NeZero.ne p
@@ -159,7 +159,7 @@ theorem betaRatPrecRoundFuel_eq_or_loop (fuel : ℕ) (a b : AzRat) (p : ℕ) [Ne
     rw [hsum] at hle hk
     rw [gamma_eq_zero_of_nonpos_int hle hk, div_zero, EReal.coe_zero, roundVal_zero]
   rw [dite_eq_right hs]
-  by_cases hc : betaRatSpecial a b (a + b) = true
+  by_cases hc : betaRatSpecial a b = true
   · left
     rw [dite_eq_left hc]
     exact zivLoopBacked_eq p mode (betaRatApprox a b (a + b))
@@ -231,8 +231,8 @@ theorem betaRat_complete_aux (ab : AzRat × AzRat) (p : ℕ) [NeZero p] (mode : 
 /-- **The specification of `B` for rationals** (`ZivSpec`): sound at every fuel; complete in
 the limit of the fuel wherever the value is no rounding boundary; and correct at every fuel
 on the special values (`NaN`, `+∞`, the zeros) and on the arguments recognized by
-`betaRatSpecial`, where the value is irrational: `a + b` a positive integer, or the
-denominators of `a` and `b` both in `{2, 4}` or both in `{2, 3, 6}`. -/
+`betaRatSpecial`, where the value is irrational: `a` and `b` not integers (Schneider's
+theorem when `a + b` is not an integer either). -/
 theorem betaRatPrecRoundFuel_zivSpec :
     ZivSpec
       (fun ab : AzRat × AzRat => Spec.beta (((AzRat.toRat ab.1 : ℚ) : ℝ) : EReal)
@@ -243,7 +243,7 @@ theorem betaRatPrecRoundFuel_zivSpec :
         ((AzRat.toRat ab.1 : ℚ) : ℝ) = 0 ∨ ((AzRat.toRat ab.2 : ℚ) : ℝ) = 0 ∨
         (((AzRat.toRat ab.1 : ℚ) : ℝ) + ((AzRat.toRat ab.2 : ℚ) : ℝ) ≤ 0 ∧
           ∃ k : ℤ, ((AzRat.toRat ab.1 : ℚ) : ℝ) + ((AzRat.toRat ab.2 : ℚ) : ℝ) = k)}
-      {ab | betaRatSpecial ab.1 ab.2 (ab.1 + ab.2) = true ∧
+      {ab | betaRatSpecial ab.1 ab.2 = true ∧
         ¬ ((ab.1 + ab.2).den = 1 ∧ ((ab.1 + ab.2).num = 0 ∨ (ab.1 + ab.2).sign = false))} where
   sound := fun fuel ab p _ mode => betaRatPrecRoundFuel_eq_or fuel ab.1 ab.2 p mode
   complete := fun ab p _ mode hB => by
@@ -273,7 +273,7 @@ theorem betaRatPrecRoundFuel_zivSpec :
         exact isDyadic_zero
   nondyadic := fun ab h => by
     obtain ⟨hc, hs⟩ := h
-    obtain ⟨hda, hdb, -⟩ := betaRatSpecial_spec hc
+    obtain ⟨hda, hdb⟩ := betaRatSpecial_spec hc
     have hirr := irrational_beta_of_ratSpecial hc hs
     have hna := not_exists_int_of_den_ne_one ab.1 hda
     have hnb := not_exists_int_of_den_ne_one ab.2 hdb

@@ -23,7 +23,8 @@ public import Azurite.Texts.BrentZimmermann.Chapter4.BrentSalamin
 
 `gaussConstantPrecRound p mode` is `liftVal₀ (1/AGM(1, √2)) p mode`, unconditionally
 (**`gaussConstantPrecRound_eq_liftVal₀`**: the constant is irrational by Chudnovsky's theorem and
-the Ziv loop has a termination certificate, `Equiv/AgmConstants.lean`).  Besides the AGM enclosure, the proof keeps the lower bounds
+the Ziv loop has a termination certificate, `Equiv/AgmConstants.lean`).  Besides the AGM
+enclosure, the proof keeps the lower bounds
 `≥ 1` (`LowerGeOne`), so that the reciprocal `1/bLo` is a finite upper bound.  Also
 `gaussConstant_eq_ellipticK`: `1/AGM(1, √2) = √2 K(1/√2)/π`.
 -/
@@ -140,13 +141,6 @@ theorem gaussConstantPrecRound_eq_liftVal₀ (p : ℕ) [NeZero p] (mode : Roundi
       obtain ⟨lv, hv, h1, h2, h3, h4, -⟩ := gaussApprox_spec w
       exact ⟨lv, hv, h1, h2, h3, h4⟩))
     _ _ (by unfold zivGuardBits; omega) (by unfold zivGuardBits; omega) _
-
-/-- Gauss's constant is correctly rounded (the weaker form, kept for its users). -/
-theorem gaussConstantPrecRound_eq_or (p : ℕ) [NeZero p] (mode : RoundingMode) :
-    gaussConstantPrecRound p mode
-        = liftVal₀ (some (((AGM 1 (Real.sqrt 2))⁻¹ : ℝ) : EReal)) p mode ∨
-      gaussConstantPrecRound p mode = (nan, .eq) :=
-  Or.inl (gaussConstantPrecRound_eq_liftVal₀ p mode)
 
 /-- `G = 1/AGM(1, √2) = √2 K(1/√2)/π` (Gauss's theorem). -/
 theorem gaussConstant_eq_ellipticK :

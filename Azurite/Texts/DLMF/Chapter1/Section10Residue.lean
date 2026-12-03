@@ -370,10 +370,11 @@ namespace Azurite.DLMF
 /-! ### Logarithmic derivatives -/
 
 /-- At a zero (`n > 0`) or pole (`n < 0`) of order `|n|`, `f = (z − t)ⁿ g` with `g(t) ≠ 0`, the
-residue of `φ f′/f` is `n φ(t)`. -/
-theorem residue_mul_logDeriv {f φ g : ℂ → ℂ} {t : ℂ} {R : ℝ} {n : ℤ} (hR : 0 < R)
+residue of `φ f′/f` is `n φ(t)`, for a weight `φ` holomorphic on the disc. -/
+theorem residue_mul_logDeriv_of_differentiableOn {f φ g : ℂ → ℂ} {t : ℂ} {R : ℝ} {n : ℤ}
+    (hR : 0 < R)
     (hfd : DifferentiableOn ℂ f (annulus t 0 R)) (hf0 : ∀ z ∈ annulus t 0 R, f z ≠ 0)
-    (hφ : Differentiable ℂ φ) (hg : AnalyticAt ℂ g t) (hgt : g t ≠ 0)
+    (hφ : DifferentiableOn ℂ φ (ball t R)) (hg : AnalyticAt ℂ g t) (hgt : g t ≠ 0)
     (hfg : ∀ᶠ z in 𝓝[≠] t, f z = (z - t) ^ n * g z) :
     residue (fun z => φ z * (deriv f z / f z)) t R = n * φ t := by
   obtain ⟨ε₁, hε₁, hfac⟩ : ∃ ε > 0, ∀ z, dist z t < ε → z ≠ t → f z = (z - t) ^ n * g z := by
@@ -391,8 +392,11 @@ theorem residue_mul_logDeriv {f φ g : ℂ → ℂ} {t : ℂ} {R : ℝ} {n : ℤ
   have hε1 : ε ≤ ε₁ := min_le_left _ _
   have hε2 : ε ≤ ε₂ := min_le_right _ _
   have hAo := isOpen_annulus t 0 R
+  have hφ' : ∀ z ∈ closedBall t ρ, DifferentiableAt ℂ φ z := fun z hz =>
+    hφ.differentiableAt (isOpen_ball.mem_nhds (closedBall_subset_ball hρR hz))
   have hFd : DifferentiableOn ℂ (fun z => φ z * (deriv f z / f z)) (annulus t 0 R) :=
-    hφ.differentiableOn.mul ((hfd.deriv hAo).div hfd hf0)
+    (hφ.mono fun z hz => by rw [mem_ball, dist_eq_norm]; exact hz.2).mul
+      ((hfd.deriv hAo).div hfd hf0)
   rw [residue_eq hFd ⟨hρ, hρR⟩]
   have hderiv : ∀ z, dist z t < ε → z ≠ t →
       deriv f z = n * (z - t) ^ (n - 1) * g z + (z - t) ^ n * deriv g z := by
@@ -429,12 +433,13 @@ theorem residue_mul_logDeriv {f φ g : ℂ → ℂ} {t : ℂ} {R : ℝ} {n : ℤ
   have hgdc : ∀ z ∈ closedBall t ρ, AnalyticAt ℂ g z ∧ g z ≠ 0 := fun z hz =>
     hgd z (lt_of_lt_of_le (hcb hz) hε2)
   have hG : ∀ z ∈ closedBall t ρ, DifferentiableAt ℂ (fun z => φ z * (deriv g z / g z)) z :=
-    fun z hz => (hφ z).mul ((hgdc z hz).1.deriv.differentiableAt.div
+    fun z hz => (hφ' z hz).mul ((hgdc z hz).1.deriv.differentiableAt.div
       (hgdc z hz).1.differentiableAt (hgdc z hz).2)
   have h1 : (∮ z in C(t, ρ), (z - t)⁻¹ • ((n : ℂ) * φ z)) = (2 * π * I : ℂ) • ((n : ℂ) * φ t) :=
     circleIntegral_sub_inv_smul_of_differentiable_on_off_countable countable_empty
-      (mem_ball_self hρ) (continuous_const.mul hφ.continuous).continuousOn
-      fun z _ => (differentiableAt_const _).mul (hφ z)
+      (mem_ball_self hρ)
+      (fun z hz => ((differentiableAt_const _).mul (hφ' z hz)).continuousAt.continuousWithinAt)
+      fun z hz => (differentiableAt_const _).mul (hφ' z (ball_subset_closedBall hz.1))
   have h2 : (∮ z in C(t, ρ), φ z * (deriv g z / g z)) = 0 :=
     circleIntegral_eq_zero_of_differentiable_on_off_countable hρ.le countable_empty
       (fun z hz => (hG z hz).continuousAt.continuousWithinAt)
@@ -447,7 +452,8 @@ theorem residue_mul_logDeriv {f φ g : ℂ → ℂ} {t : ℂ} {R : ℝ} {n : ℤ
       rw [dist_eq_norm, h, norm_zero] at hzd
       linarith
     exact (((continuous_sub_right t).continuousAt.inv₀ hzt).smul
-      (continuous_const.mul hφ.continuous).continuousAt).continuousWithinAt
+      ((differentiableAt_const _).mul
+        (hφ' z (sphere_subset_closedBall hz))).continuousAt).continuousWithinAt
   have hi2 : CircleIntegrable (fun z => φ z * (deriv g z / g z)) t ρ :=
     ContinuousOn.circleIntegrable hρ.le fun z hz =>
       (hG z (sphere_subset_closedBall hz)).continuousAt.continuousWithinAt
@@ -455,6 +461,15 @@ theorem residue_mul_logDeriv {f φ g : ℂ → ℂ} {t : ℂ} {R : ℝ} {n : ℤ
     add_zero, smul_eq_mul]
   have h2pi : (2 * π * I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, I_ne_zero]
   field_simp
+
+/-- At a zero (`n > 0`) or pole (`n < 0`) of order `|n|`, `f = (z − t)ⁿ g` with `g(t) ≠ 0`, the
+residue of `φ f′/f` is `n φ(t)`. -/
+theorem residue_mul_logDeriv {f φ g : ℂ → ℂ} {t : ℂ} {R : ℝ} {n : ℤ} (hR : 0 < R)
+    (hfd : DifferentiableOn ℂ f (annulus t 0 R)) (hf0 : ∀ z ∈ annulus t 0 R, f z ≠ 0)
+    (hφ : Differentiable ℂ φ) (hg : AnalyticAt ℂ g t) (hgt : g t ≠ 0)
+    (hfg : ∀ᶠ z in 𝓝[≠] t, f z = (z - t) ^ n * g z) :
+    residue (fun z => φ z * (deriv f z / f z)) t R = n * φ t :=
+  residue_mul_logDeriv_of_differentiableOn hR hfd hf0 hφ.differentiableOn hg hgt hfg
 
 end Azurite.DLMF
 

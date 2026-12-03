@@ -22,7 +22,7 @@ the full entry (statements, proof outline, measurements) is on the page of its s
 | `AzFloat/Agm`, `AzFloat/AgmBracket`, `AzFloat/Equiv/AgmCertificate` | **The arithmetic–geometric mean** `agmPrecRound x y p mode`, `agm x y p` (MCA §4.8), correctly rounded without fuel since 2026-12-02 (`agmPrecRound_eq_liftVal₂`) … [details](module_map/core.md#core-1) |
 | `AzFloat/Equiv/AgmBracket`, `AzFloat/Equiv/Agm` | `Spec.agm` (extended-real specification) with its special-value lemmas; directed-rounding facts `roundVal_floor_spec`/`roundVal_ceiling_spec` and the operation versions (`addFloor_spec`, `mulCeiling_spec`, `sqrtFloor_spec`, …) … [details](module_map/core.md#core-2) |
 | `AzFloat/GaussConstant` | **Gauss's constant** `G = 1/AGM(1, √2) = Γ(1/4)²/(2π)^(3/2)`: `gaussConstantPrecRound p mode`, `gaussConstant p`. [details](module_map/core.md#core-3) |
-| `AzFloat/Equiv/GaussConstant` | `gaussConstantPrecRound_eq_or` (`= liftVal₀ (1/AGM(1, √2))` or `(nan, .eq)`) … [details](module_map/core.md#core-4) |
+| `AzFloat/Equiv/GaussConstant` | `gaussConstantPrecRound_eq_liftVal₀` (`= liftVal₀ (1/AGM(1, √2))`, never `NaN`) … [details](module_map/core.md#core-4) |
 | `AzFloat/Gelfond` | **Gelfond's constant `e^π`**: `gelfondPrecRound p mode`, `gelfond p`. [details](module_map/core.md#core-5) |
 | `AzFloat/Equiv/Gelfond` | `gelfondBracket_spec` (strict enclosure, from `piBracket_spec`, `piEps_le`, `expOfBracket_spec`), `gelfondApprox_spec`, **`gelfondPrecRound_eq_or`** (`= liftVal₀ (some (exp π))` or `(nan, .eq)`, via `zivLoop_eq_of_ne_nan_threshold`). |
 | `AzFloat/GelfondSchneider` | **The Gelfond–Schneider constant `2^√2`**: `gelfondSchneiderPrecRound p mode`, `gelfondSchneider p`. [details](module_map/core.md#core-6) |

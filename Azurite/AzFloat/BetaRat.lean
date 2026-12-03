@@ -37,8 +37,10 @@ arguments entering by enclosures: the roundings of `a`, of `b` and of the exact 
 * **Fuel**, as for floats: `betaRatPrecRoundFuel` has the fuel as an argument, and the
   specification is `betaRatPrecRoundFuel_zivSpec` (`Equiv/BetaRat.lean`).  **No fuel where
   the value is known to be irrational** (`betaRatSpecial`, `AzFloat/BetaRatBracket.lean`):
-  `a`, `b` not integers and `a + b` a positive integer, or the denominators of `a` and `b`
-  both in `{2, 4}` or both in `{2, 3, 6}` (Chudnovsky's theorem on `Γ(1/4)` and `Γ(1/3)`).
+  `a` and `b` not integers (off the zeros).  For `a + b` an integer the value is a rational
+  multiple of `π / sin (π a)`; otherwise it is transcendental by Schneider's theorem
+  (`Azurite.Fermat.transcendental_beta`).  Fuel remains only where `a` or `b` is an integer
+  beyond the range of the exact values.
 -/
 
 namespace Azurite.AzFloat
@@ -74,7 +76,7 @@ def betaRatPrecRoundFuel (fuel : Nat) (a b : AzRat) (p : Nat) (mode : RoundingMo
       | some r => r
       | none =>
         if hs : (a + b).den = 1 ∧ ((a + b).num = 0 ∨ (a + b).sign = false) then (zero, .eq)
-        else if hc : betaRatSpecial a b (a + b) = true then
+        else if hc : betaRatSpecial a b = true then
           haveI : NeZero p := ⟨hp⟩
           zivLoopBacked (betaRatApprox a b (a + b)) p mode fuel (max 64 (p + 32))
             (betaRatApprox_cert hc hs p mode _ (by omega))

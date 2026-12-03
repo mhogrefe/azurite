@@ -198,7 +198,7 @@ theorem betaFloatRatPrecRoundFuel_zivSpec :
         av = 0 ∨ ((AzRat.toRat ab.2 : ℚ) : ℝ) = 0 ∨
         (av + ((AzRat.toRat ab.2 : ℚ) : ℝ) ≤ 0 ∧
           ∃ k : ℤ, av + ((AzRat.toRat ab.2 : ℚ) : ℝ) = k)}
-      {ab | ∃ q, ab.1.toAzRat? = some q ∧ betaRatSpecial q ab.2 (q + ab.2) = true ∧
+      {ab | ∃ q, ab.1.toAzRat? = some q ∧ betaRatSpecial q ab.2 = true ∧
         ¬ ((q + ab.2).den = 1 ∧ ((q + ab.2).num = 0 ∨ (q + ab.2).sign = false))} :=
   (ZivSpec.floatRat betaRatPrecRoundFuel_zivSpec
     (fun fuel ab q p mode hq => by

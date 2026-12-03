@@ -15,12 +15,12 @@ The full entries behind the one-line rows of [`module_map.md`](../module_map.md)
 <a id="core-3"></a>
 ### `AzFloat/GaussConstant`
 
-**Gauss's constant** `G = 1/AGM(1, √2) = Γ(1/4)²/(2π)^(3/2)`: `gaussConstantPrecRound p mode`, `gaussConstant p`. The AGM engine of `AzFloat/Agm` seeded with `one` and the floor/ceiling of `√2` at the working precision (`sqrt2PrecRound`); the bracket is `⌊1/aHi⌋_w ≤ G ≤ ⌈1/bLo⌉_w` (`gaussApprox`); Ziv's loop with fuel `agmFuel p` (`G` is transcendental by Chudnovsky's algebraic independence of `π` and `Γ(1/4)`, the CM case of the general AGM theorem — not formalizable, so the spec is "correctly rounded or `NaN`"). Tests: `AzFloat/Tests/GaussConstant`. **Since 2026-11-19 free of fuel** (`zivLoopBacked`, `gaussApprox_cert`): `gaussConstantPrecRound_eq_liftVal₀`.
+**Gauss's constant** `G = 1/AGM(1, √2) = Γ(1/4)²/(2π)^(3/2)`: `gaussConstantPrecRound p mode`, `gaussConstant p`. The AGM engine of `AzFloat/Agm` seeded with `one` and the floor/ceiling of `√2` at the working precision (`sqrt2PrecRound`); the bracket is `⌊1/aHi⌋_w ≤ G ≤ ⌈1/bLo⌉_w` (`gaussApprox`); Ziv's loop with fuel `agmFuel p` (`G` is transcendental by Chudnovsky's algebraic independence of `π` and `Γ(1/4)`, the CM case of the general AGM theorem — at first not formalized, so the original spec was "correctly rounded or `NaN`"; superseded, see the end of this paragraph). Tests: `AzFloat/Tests/GaussConstant`. **Since 2026-11-19 free of fuel** (`zivLoopBacked`, `gaussApprox_cert`): `gaussConstantPrecRound_eq_liftVal₀`.
 
 <a id="core-4"></a>
 ### `AzFloat/Equiv/GaussConstant`
 
-`gaussConstantPrecRound_eq_or` (`= liftVal₀ (1/AGM(1, √2))` or `(nan, .eq)`), via `gaussApprox_spec` (enclosure + the lower end strictly below `G`, from the new `AGM_lt_agmA`) and the invariant `LowerGeOne` (lower bounds stay `≥ 1`, so `1/bLo` is finite); directed-rounding helpers `roundVal_floor_ge`, `addFloor_ge`, `mulFloor_ge`, `sqrtFloor_ge`, `divFloor_spec`, `divCeiling_spec`; `gaussConstant_eq_ellipticK : 1/AGM(1, √2) = √2 K(1/√2)/π`.
+`gaussConstantPrecRound_eq_liftVal₀` (`= liftVal₀ (1/AGM(1, √2))`, never `NaN`), via `gaussApprox_spec` (enclosure + the lower end strictly below `G`, from the new `AGM_lt_agmA`) and the invariant `LowerGeOne` (lower bounds stay `≥ 1`, so `1/bLo` is finite); directed-rounding helpers `roundVal_floor_ge`, `addFloor_ge`, `mulFloor_ge`, `sqrtFloor_ge`, `divFloor_spec`, `divCeiling_spec`; `gaussConstant_eq_ellipticK : 1/AGM(1, √2) = √2 K(1/√2)/π`.
 
 <a id="core-5"></a>
 ### `AzFloat/Gelfond`
@@ -288,6 +288,7 @@ Convergence: `exists_pos_le_abs_add`, `abs_log_barnesProd_le`, the level functio
 - Ziv's loop with fuel (`gammaFuel`). Proofs (`AzFloat/Equiv/Beta`): `Spec.beta` and its evaluation lemmas, `isInteger_iff_of_toVal`, `abs_lt_of_not_isInteger`, `sumIsNonposInt_iff`, `gamma_mul_gamma_one_div`, `gamma_add_nat_of_ne`, `beta_nat_eq`, `toInt_risingInt`, `factorial_mul_pow_div_prod`, `ne_neg_nat_of_not_pole`, `gamma_eq_zero_of_nonpos_int`, `betaIntQuot_eq`, `betaSmallInt?_eq`, `betaReal_eq_or`, **`betaPrecRound_eq_or`** (`= liftVal₂ Spec.beta a b p mode`, or `(nan, .eq)` when the fuel runs out).
 - Tests: `AzFloat/Tests/Beta`. Timed 2026-11-18: `B(1/3, 5/2)` 1.04 / 2.46 / 22.7 ms at 53 / 200 / 1000 bits; `B(1/3, 50)` 0.037 / 0.12 / 1.65.
 - **2026-11-19**: `betaPrecRoundFuel` (explicit fuel), the backed certified loop at `betaSpecial` arguments, and the specification `betaPrecRoundFuel_zivSpec` (`Equiv/Beta`); `betaSumFrac` rounds the sum at `betaSumPrec` bits (a negative sum beyond `2^64` gave `NaN` before).
+- **2026-12-03**: `betaSpecial a b` is now "`a`, `b` finite and not integers" — no fuel at any such pair, by Schneider's theorem (`Azurite.Fermat.irrational_beta_of_den_ne_one`) when `a + b` is not an integer; `sumIsPosInt` removed. The same for `betaRatSpecial a b` (two arguments now: `a`, `b` not integers), hence for `betaRat` and `betaFloatRat`.
 
 <a id="core-48"></a>
 ### `AzFloat/BetaBracket`
@@ -312,7 +313,7 @@ Convergence: `exists_pos_le_abs_add`, `abs_log_barnesProd_le`, the level functio
 <a id="core-52"></a>
 ### `AzFloat/Equiv/BetaWidth`, `AzFloat/Equiv/BetaCertificate`, `AzFloat/Equiv/BetaRatCertificate`
 
-**The bracket of `B` converges; Ziv certificates at irrational values** (2026-11-19). `BetaWidth`: `pcEps`, `stirlingShifted_width` (Stirling's series on a shared number of terms), `lnGammaPiece_pos_width`, `lnGammaPiece_neg_width`, `betaCombine_width`; `ArgConv` (a convergent argument: enclosures of width `O(2^(−V))` and a convergent sine when negative), `pieceAt_conv`, **`lnAbsBetaEncl_conv`**, `betaEnclOf_coreConv`; the integer next to a sum (`gammaNearInt_spec_nonpos`, `betaSumNear_spec`), `fracOfEncl_some`, `gammaSinOfFrac_some'`, `betaSumSin_conv`; `argConv_float`, `argConv_sum`, `betaCore_coreConv`, **`betaApprox_bracketConv`**. `BetaCertificate`: `sumIsNonposInt_iff`, `sumIsPosInt_iff`, `betaSpecial_spec`, **`irrational_beta_of_special`**, **`betaApprox_cert`**. `BetaRatCertificate`: `gammaRatFrac_spec`, `nonpos_int_iff`, `argConv_rat`, **`betaRatApprox_bracketConv`**, `betaRatSpecial_spec`, **`irrational_beta_of_ratSpecial`**, **`betaRatApprox_cert`**.
+**The bracket of `B` converges; Ziv certificates at irrational values** (2026-11-19). `BetaWidth`: `pcEps`, `stirlingShifted_width` (Stirling's series on a shared number of terms), `lnGammaPiece_pos_width`, `lnGammaPiece_neg_width`, `betaCombine_width`; `ArgConv` (a convergent argument: enclosures of width `O(2^(−V))` and a convergent sine when negative), `pieceAt_conv`, **`lnAbsBetaEncl_conv`**, `betaEnclOf_coreConv`; the integer next to a sum (`gammaNearInt_spec_nonpos`, `betaSumNear_spec`), `fracOfEncl_some`, `gammaSinOfFrac_some'`, `betaSumSin_conv`; `argConv_float`, `argConv_sum`, `betaCore_coreConv`, **`betaApprox_bracketConv`**. `BetaCertificate`: `sumIsNonposInt_iff`, `betaSpecial_spec`, **`irrational_beta_of_special`**, **`betaApprox_cert`**. `BetaRatCertificate`: `gammaRatFrac_spec`, `nonpos_int_iff`, `argConv_rat`, **`betaRatApprox_bracketConv`**, `betaRatSpecial_spec`, **`irrational_beta_of_ratSpecial`**, **`betaRatApprox_cert`**.
 
 <a id="core-53"></a>
 ### `AzFloat/Equiv/AltSeriesWidth`, `AzFloat/Equiv/PolygammaWidth`, `AzFloat/Equiv/PolygammaCertificate`, `AzFloat/Equiv/PolygammaRatCertificate`, `AzFloat/PolygammaRatBracket`, `Theory/Transcendental/PolygammaValues`

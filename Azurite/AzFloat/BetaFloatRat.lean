@@ -33,9 +33,8 @@ rationals (`AzFloat/BetaRat.lean`, `AzFloat/LnBetaRat.lean`) at that rational: t
 special values (`NaN` at a negative integer, `+∞` at `0`, `B = 0` exactly where `a + b` is a
 non-positive integer — the sum is formed exactly), the same exact values (`B(a, n)` and
 `B(n, b)` for a positive integer `n ≤ 64`), and no fuel where the value is known to be
-irrational (`betaRatSpecial`: `a + b` a positive integer; `a`, `b` both with denominators in
-`{2, 4}`, or both in `{2, 3, 6}`).  Rounding `b` to a float first and calling `betaPrecRound`
-would give `B` of another number.
+irrational (`betaRatSpecial`: `a` and `b` not integers; Schneider's theorem).  Rounding `b`
+to a float first and calling `betaPrecRound` would give `B` of another number.
 
 * **Not finite**: `NaN` for a `NaN` and for `−∞`; `B(+∞, b) = 0` for `b > 0`, `NaN` otherwise
   (`ln |B| = ln B = −∞` there).

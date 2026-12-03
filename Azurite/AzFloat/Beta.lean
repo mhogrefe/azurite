@@ -48,10 +48,12 @@ the larger of the two precisions.
   no rounding boundary (the bracket converges: `Equiv/BetaWidth.lean`).  Besides the unknown
   arithmetic nature of the values: for a tiny `a`, `B(a, b) = 1/a − (ψ(b) + γ) + O(a)` needs
   about `|e|` bits beyond the precision when `1/a` is a float.
-* **No fuel where the value is known to be irrational** (`betaSpecial`): `a`, `b` not integers
-  and `a + b` a positive integer (`B(a, b)` is a rational multiple of `π / sin (π a)`), or `a`
-  and `b` quarter-integers (Chudnovsky's theorem on `Γ(1/4)`).  There the loop is backed by a
-  certified one (`betaApprox_cert`, `Equiv/BetaCertificate.lean`).
+* **No fuel where the value is known to be irrational** (`betaSpecial`): `a` and `b` not
+  integers (off the zeros).  For `a + b` an integer `B(a, b)` is a rational multiple of
+  `π / sin (π a)`; otherwise it is transcendental by Schneider's theorem
+  (`Azurite.Fermat.transcendental_beta`).  There the loop is backed by a certified one
+  (`betaApprox_cert`, `Equiv/BetaCertificate.lean`).  Fuel remains only where `a` or `b` is an
+  integer beyond the range of the exact values.
 -/
 
 namespace Azurite.AzFloat

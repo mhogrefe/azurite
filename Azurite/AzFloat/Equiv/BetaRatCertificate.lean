@@ -164,41 +164,19 @@ theorem den_toRat_ne_one {q : AzRat} (h : q.den ≠ 1) : (AzRat.toRat q).den ≠
   exact h (AzNat.toNat_injective (by rw [h1, AzNat.toNat_one]))
 
 /-- What `betaRatSpecial` says. -/
-theorem betaRatSpecial_spec {a b s : AzRat} (hc : betaRatSpecial a b s = true) :
-    a.den ≠ 1 ∧ b.den ≠ 1 ∧
-      (s.den = 1 ∨ ((AzRat.toRat a).den ∣ 4 ∧ (AzRat.toRat b).den ∣ 4)
-        ∨ ((AzRat.toRat a).den ∣ 6 ∧ (AzRat.toRat b).den ∣ 6)) := by
-  have hden : ∀ q : AzRat, (AzRat.toRat q).den = q.den.toNat := fun _ => rfl
-  have h4 : ∀ q : AzRat, q.den = AzNat.ofNat 2 ∨ q.den = AzNat.ofNat 4 →
-      (AzRat.toRat q).den ∣ 4 := by
-    intro q h
-    rw [hden]
-    rcases h with h | h
-    · rw [h, AzNat.toNat_ofNat]
-      norm_num
-    · rw [h, AzNat.toNat_ofNat]
-  have h6 : ∀ q : AzRat,
-      (q.den = AzNat.ofNat 2 ∨ q.den = AzNat.ofNat 3) ∨ q.den = AzNat.ofNat 6 →
-      (AzRat.toRat q).den ∣ 6 := by
-    intro q h
-    rw [hden]
-    rcases h with (h | h) | h <;> rw [h, AzNat.toNat_ofNat] <;> norm_num
+theorem betaRatSpecial_spec {a b : AzRat} (hc : betaRatSpecial a b = true) :
+    a.den ≠ 1 ∧ b.den ≠ 1 := by
   unfold betaRatSpecial at hc
-  simp only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at hc
-  obtain ⟨⟨hda, hdb⟩, hcase⟩ := hc
-  refine ⟨hda, hdb, ?_⟩
-  rcases hcase with (h | ⟨ha, hb⟩) | ⟨ha, hb⟩
-  · exact Or.inl h
-  · exact Or.inr (Or.inl ⟨h4 a ha, h4 b hb⟩)
-  · exact Or.inr (Or.inr ⟨h6 a ha, h6 b hb⟩)
+  simpa only [Bool.and_eq_true, decide_eq_true_eq] using hc
 
 /-- **`B(a, b)` is irrational at the rationals recognized by `betaRatSpecial`**, off its
-zeros. -/
-theorem irrational_beta_of_ratSpecial {a b : AzRat} (hc : betaRatSpecial a b (a + b) = true)
+zeros: a rational multiple of `π / sin (π a)` when `a + b` is an integer, and transcendental
+by Schneider's theorem otherwise. -/
+theorem irrational_beta_of_ratSpecial {a b : AzRat} (hc : betaRatSpecial a b = true)
     (hs : ¬ ((a + b).den = 1 ∧ ((a + b).num = 0 ∨ (a + b).sign = false))) :
     Irrational (Real.Gamma ((AzRat.toRat a : ℚ) : ℝ) * Real.Gamma ((AzRat.toRat b : ℚ) : ℝ)
       / Real.Gamma (((AzRat.toRat a : ℚ) : ℝ) + ((AzRat.toRat b : ℚ) : ℝ))) := by
-  obtain ⟨hda, hdb, hcase⟩ := betaRatSpecial_spec hc
+  obtain ⟨hda, hdb⟩ := betaRatSpecial_spec hc
   have hsumq : AzRat.toRat (a + b) = AzRat.toRat a + AzRat.toRat b := AzRat.toRat_add a b
   have hsden : (AzRat.toRat a + AzRat.toRat b).den = (a + b).den.toNat := by
     rw [← hsumq]
@@ -215,12 +193,8 @@ theorem irrational_beta_of_ratSpecial {a b : AzRat} (hc : betaRatSpecial a b (a 
   · have hne : (AzRat.toRat a + AzRat.toRat b).den ≠ 1 := by
       rw [← hsumq]
       exact den_toRat_ne_one h1
-    rcases hcase with h | h | h
-    · exact absurd h h1
-    · exact Azurite.Chudnovsky.irrational_beta_of_den (den_toRat_ne_one hda)
-        (den_toRat_ne_one hdb) (Or.inr ⟨hne, Or.inl h⟩)
-    · exact Azurite.Chudnovsky.irrational_beta_of_den (den_toRat_ne_one hda)
-        (den_toRat_ne_one hdb) (Or.inr ⟨hne, Or.inr h⟩)
+    exact Azurite.Fermat.irrational_beta_of_den_ne_one (den_toRat_ne_one hda)
+      (den_toRat_ne_one hdb) hne
 
 /-- A rational with a denominator other than `1` is positive, or negative and not an
 integer. -/
@@ -232,12 +206,12 @@ theorem rat_arg_cases {q : AzRat} (hd : q.den ≠ 1) :
 
 /-- **The Ziv certificate of `B(a, b)` at the rationals recognized by `betaRatSpecial`**, off
 the zeros of `B`: some level `w₀ 2^f` is accepted. -/
-theorem betaRatApprox_cert {a b : AzRat} (hc : betaRatSpecial a b (a + b) = true)
+theorem betaRatApprox_cert {a b : AzRat} (hc : betaRatSpecial a b = true)
     (hs : ¬ ((a + b).den = 1 ∧ ((a + b).num = 0 ∨ (a + b).sign = false))) (p : ℕ) [NeZero p]
     (mode : RoundingMode) (w₀ : ℕ) (hw₀ : 0 < w₀) :
     ∃ f : ℕ, (roundingPossible (betaRatApprox a b (a + b) (w₀ * 2 ^ f)).1
       (betaRatApprox a b (a + b) (w₀ * 2 ^ f)).2 p mode).isSome = true := by
-  obtain ⟨hda, hdb, -⟩ := betaRatSpecial_spec hc
+  obtain ⟨hda, hdb⟩ := betaRatSpecial_spec hc
   have hirr := irrational_beta_of_ratSpecial hc hs
   have hsum : ((AzRat.toRat (a + b) : ℚ) : ℝ)
       = ((AzRat.toRat a : ℚ) : ℝ) + ((AzRat.toRat b : ℚ) : ℝ) := by

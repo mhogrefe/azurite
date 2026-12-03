@@ -125,6 +125,13 @@ private def D (r : AzFloat × Ordering) : String × Ordering := (toString r.1, r
   == ("5.344796660577976", .gt)
 #guard D (betaRatPrecRoundFuel 0 (Q "-1/3") (Q "5/6") 53 .Nearest)
   == ("-2.5871095592297904", .gt)
+-- any two non-integers (Schneider's theorem)
+#guard D (betaRatPrecRoundFuel 0 (Q "1/5") (Q "1/7") 53 .Nearest)
+  == ("11.555843762773156", .lt)
+#guard D (betaRatPrecRoundFuel 0 (Q "2/3") (Q "3/4") 53 .Nearest)
+  == ("1.8718468489914175", .lt)
+#guard D (betaRatPrecRoundFuel 0 (Q "-7/5") (Q "22/9") 53 .Nearest)
+  == ("3.4851047127702284", .gt)
 #guard D (betaRatPrecRoundFuel 2 (Q "1/5") (Q "1/5") 53 .Nearest)
   == ("9.501501389884368", .gt)
 #guard betaRatPrecRoundFuel (gammaFuel 53) (Q "1/5") (Q "1/5") 53 .Nearest == B "1/5" "1/5" 53
