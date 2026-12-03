@@ -10,6 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.AzFloat.Equiv.Ramanujan
+public import Azurite.AzFloat.Equiv.RatData
 public import Azurite.AzRat.Equiv.LogBase2
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
@@ -52,10 +53,6 @@ namespace Azurite
 
 open Real AzFloat
 
-/-- The data of a rounded float: the sign, numerator and denominator of its rational value. -/
-def ratData (r : AzFloat × Ordering) : Option (Bool × ℕ × ℕ) :=
-  r.1.toAzRat?.map fun q => (q.sign, q.num.toNat, q.den.toNat)
-
 /-! ### The kernel computations -/
 
 set_option maxRecDepth 100000 in
@@ -76,20 +73,10 @@ theorem ramanujan_ceiling_110 :
 
 /-! ### From the data to the real value -/
 
-/-- The value of a rounded float with positive rational data `n / d`. -/
-theorem toVal_of_ratData {r : AzFloat × Ordering} {n d : ℕ} (h : ratData r = some (true, n, d)) :
-    r.1.toVal = some (((n : ℝ) / d : ℝ) : EReal) := by
-  unfold ratData at h
-  rw [Option.map_eq_some_iff] at h
-  obtain ⟨q, hq, hqd⟩ := h
-  simp only [Prod.mk.injEq] at hqd
-  obtain ⟨hs, hn, hd⟩ := hqd
-  rw [toVal_of_toAzRat? _ _ hq, AzRat.toRat_cast_eq, hs, hn, hd]
-  simp
-
 theorem ramanujan_gt : (262537412640768744 : ℝ) - 1 / 10 ^ 12 < exp (π * √163) := by
   have hx : 0 ≤ exp (π * √163) := (exp_pos _).le
   have hval := toVal_of_ratData ramanujan_floor_110
+  rw [ratDataVal_true] at hval
   rcases ramanujanPrecRound_eq_or 110 .Floor with h | h
   · unfold liftVal₀ at h
     rw [h] at hval
@@ -106,6 +93,7 @@ theorem ramanujan_gt : (262537412640768744 : ℝ) - 1 / 10 ^ 12 < exp (π * √1
 theorem ramanujan_lt : exp (π * √163) < 262537412640768744 := by
   have hx : 0 ≤ exp (π * √163) := (exp_pos _).le
   have hval := toVal_of_ratData ramanujan_ceiling_110
+  rw [ratDataVal_true] at hval
   rcases ramanujanPrecRound_eq_or 110 .Ceiling with h | h
   · unfold liftVal₀ at h
     rw [h] at hval

@@ -33,10 +33,21 @@ def roundingPossible₂ (a : (Roundable × Roundable) × (Roundable × Roundable
   | some r₁, some r₂ => some (r₁, r₂)
   | _, _ => none
 
-/-- Ziv's loop for a pair of values with a **termination certificate**: `h` says that at some
-working precision `w₀ · 2^f` both roundings are determined; the loop doubles the working
-precision until the first such level. -/
-def zivLoopCertified₂ (approx : Nat → (Roundable × Roundable) × (Roundable × Roundable))
+/-- The joint loop with fuel: `none` when the fuel runs out.  Structurally recursive, so the
+kernel can evaluate it. -/
+def zivLoopOpt₂ (approx : Nat → (Roundable × Roundable) × (Roundable × Roundable)) (p : Nat)
+    (mode : RoundingMode) (fuel w : Nat) :
+    Option ((AzFloat × Ordering) × (AzFloat × Ordering)) :=
+  match roundingPossible₂ (approx w) p mode with
+  | some r => some r
+  | none =>
+    match fuel with
+    | 0 => none
+    | fuel + 1 => zivLoopOpt₂ approx p mode fuel (2 * w)
+
+/-- The joint loop with a termination certificate, by well-founded recursion: the part of
+`zivLoopCertified₂` that needs no fuel. -/
+def zivLoopWF₂ (approx : Nat → (Roundable × Roundable) × (Roundable × Roundable))
     (p : Nat) (mode : RoundingMode) (w₀ : Nat)
     (h : ∃ f : Nat, (roundingPossible₂ (approx (w₀ * 2 ^ f)) p mode).isSome = true) :
     (AzFloat × Ordering) × (AzFloat × Ordering) :=
@@ -62,5 +73,18 @@ where
       · rw [hf _ hlt'] at hspec; exact Bool.false_ne_true hspec
       · rw [heq, hr] at hspec; exact Bool.false_ne_true hspec
     omega
+
+/-- Ziv's loop for a pair of values with a **termination certificate**: `h` says that at some
+working precision `w₀ · 2^f` both roundings are determined; the loop doubles the working
+precision until the first such level.  As in `zivLoopCertified`, the first `zivDefaultFuel p`
+doublings are made by the structurally recursive `zivLoopOpt₂` (for kernel evaluation), the
+well-founded `zivLoopWF₂` takes over beyond them (`zivLoopCertified₂_eq_wf`). -/
+def zivLoopCertified₂ (approx : Nat → (Roundable × Roundable) × (Roundable × Roundable))
+    (p : Nat) (mode : RoundingMode) (w₀ : Nat)
+    (h : ∃ f : Nat, (roundingPossible₂ (approx (w₀ * 2 ^ f)) p mode).isSome = true) :
+    (AzFloat × Ordering) × (AzFloat × Ordering) :=
+  match zivLoopOpt₂ approx p mode (zivDefaultFuel p) w₀ with
+  | some r => r
+  | none => zivLoopWF₂ approx p mode w₀ h
 
 end Azurite.AzFloat

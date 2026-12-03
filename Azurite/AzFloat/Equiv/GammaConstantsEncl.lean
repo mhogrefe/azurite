@@ -10,7 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.AzFloat.AgmConstants
-public import Azurite.AzFloat.Equiv.Agm
+public import Azurite.AzFloat.Equiv.AgmBracket
 public import Azurite.AzFloat.Equiv.Cbrt
 public import Azurite.AzFloat.Equiv.GammaBracket
 public import Azurite.Theory.Transcendental.GammaAGM

@@ -69,6 +69,7 @@ import Azurite.AzFloat.AddMul
 import Azurite.AzFloat.AddMulRat
 import Azurite.AzFloat.AddSubRat
 import Azurite.AzFloat.Agm
+import Azurite.AzFloat.AgmBracket
 import Azurite.AzFloat.AgmConstants
 import Azurite.AzFloat.Asec
 import Azurite.AzFloat.AsecBracket
@@ -186,8 +187,9 @@ import Azurite.AzFloat.Equiv.AddMul
 import Azurite.AzFloat.Equiv.AddMulRat
 import Azurite.AzFloat.Equiv.AddSubRat
 import Azurite.AzFloat.Equiv.Agm
+import Azurite.AzFloat.Equiv.AgmBracket
+import Azurite.AzFloat.Equiv.AgmCertificate
 import Azurite.AzFloat.Equiv.AgmConstants
-import Azurite.AzFloat.Equiv.AgmSpec
 import Azurite.AzFloat.Equiv.AgmWidth
 import Azurite.AzFloat.Equiv.AltSeriesWidth
 import Azurite.AzFloat.Equiv.Asec
@@ -416,6 +418,7 @@ import Azurite.AzFloat.Equiv.QGamma
 import Azurite.AzFloat.Equiv.QGammaBracket
 import Azurite.AzFloat.Equiv.QGammaWidth
 import Azurite.AzFloat.Equiv.Ramanujan
+import Azurite.AzFloat.Equiv.RatData
 import Azurite.AzFloat.Equiv.RatPow
 import Azurite.AzFloat.Equiv.RatPowBracket
 import Azurite.AzFloat.Equiv.RatPowRat
@@ -601,6 +604,7 @@ import Azurite.AzFloat.QBeta
 import Azurite.AzFloat.QGamma
 import Azurite.AzFloat.QGammaBracket
 import Azurite.AzFloat.Ramanujan
+import Azurite.AzFloat.RatData
 import Azurite.AzFloat.RatPow
 import Azurite.AzFloat.RatPowBracket
 import Azurite.AzFloat.RatPowRat
@@ -3366,6 +3370,17 @@ import Azurite.Theory.JordanCurve.WindingNumber
 import Azurite.Theory.Kronecker
 import Azurite.Theory.Montgomery
 import Azurite.Theory.PerfectPower
+import Azurite.Theory.Schneider.AuxFunction
+import Azurite.Theory.Schneider.Core
+import Azurite.Theory.Schneider.CubicPeriod
+import Azurite.Theory.Schneider.Derivation
+import Azurite.Theory.Schneider.Injective
+import Azurite.Theory.Schneider.Modulus
+import Azurite.Theory.Schneider.Parameters
+import Azurite.Theory.Schneider.RectBounds
+import Azurite.Theory.Schneider.Rectangular
+import Azurite.Theory.Schneider.Start
+import Azurite.Theory.Schneider.Theorem
 import Azurite.Theory.Transcendental.BarnesG
 import Azurite.Theory.Transcendental.Catalan
 import Azurite.Theory.Transcendental.CatalanIrrational

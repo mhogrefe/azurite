@@ -113,13 +113,21 @@ end Azurite.AzFloat
 
 namespace Azurite.AzFloat
 
-/-- Ziv's loop with a **termination certificate**: `h` says that some attempt succeeds
-(`roundingPossible` answers at the working precision `w₀ · 2^f` for some `f`); the loop then
-doubles the working precision until the first success, which the certificate guarantees it
-reaches, so no fuel and no `NaN` fallback are needed.  The certificate is a proposition (erased
-at run time); it is typically derived from the irrationality of the value and the shrinking of
-the brackets.  Each level evaluates `approx` once. -/
-def zivLoopCertified (approx : Nat → Roundable × Roundable) (p : Nat) (mode : RoundingMode)
+/-- `zivLoop` with an optional result: `none` when the fuel runs out.  Structurally recursive,
+so the kernel can evaluate it. -/
+def zivLoopOpt (approx : Nat → Roundable × Roundable) (p : Nat) (mode : RoundingMode)
+    (fuel w : Nat) : Option (AzFloat × Ordering) :=
+  match roundingPossible (approx w).1 (approx w).2 p mode with
+  | some r => some r
+  | none =>
+    match fuel with
+    | 0 => none
+    | fuel + 1 => zivLoopOpt approx p mode fuel (2 * w)
+
+/-- Ziv's loop with a termination certificate, by well-founded recursion on the distance to the
+first success: the part of `zivLoopCertified` that needs no fuel.  The kernel cannot evaluate
+it. -/
+def zivLoopWF (approx : Nat → Roundable × Roundable) (p : Nat) (mode : RoundingMode)
     (w₀ : Nat)
     (h : ∃ f : Nat,
       (roundingPossible (approx (w₀ * 2 ^ f)).1 (approx (w₀ * 2 ^ f)).2 p mode).isSome = true) :
@@ -148,6 +156,27 @@ where
       · rw [heq, hr] at hspec; exact Bool.false_ne_true hspec
     omega
 
+/-- Ziv's loop with a **termination certificate**: `h` says that some attempt succeeds
+(`roundingPossible` answers at the working precision `w₀ · 2^f` for some `f`); the loop then
+doubles the working precision until the first success, which the certificate guarantees it
+reaches, so no `NaN` fallback is needed.  The certificate is a proposition (erased at run time);
+it is typically derived from the irrationality of the value and the shrinking of the brackets.
+Each level evaluates `approx` once.
+
+The first `zivDefaultFuel p` doublings are made by the structurally recursive `zivLoopOpt`, so
+that the kernel can evaluate the functions built on this loop (`decide +kernel` on a result);
+only beyond them — never in practice — does the well-founded `zivLoopWF` take over, from the
+same start.  The two return the same first success (`zivLoopCertified_eq_wf`,
+`Equiv/Ziv.lean`). -/
+def zivLoopCertified (approx : Nat → Roundable × Roundable) (p : Nat) (mode : RoundingMode)
+    (w₀ : Nat)
+    (h : ∃ f : Nat,
+      (roundingPossible (approx (w₀ * 2 ^ f)).1 (approx (w₀ * 2 ^ f)).2 p mode).isSome = true) :
+    AzFloat × Ordering :=
+  match zivLoopOpt approx p mode (zivDefaultFuel p) w₀ with
+  | some r => r
+  | none => zivLoopWF approx p mode w₀ h
+
 /-- `r`, or `f ()` when `r` is `NaN`: a fuel-bound loop that ran out hands over to a certified
 one. -/
 def nanOrElse (r : AzFloat × Ordering) (f : Unit → AzFloat × Ordering) : AzFloat × Ordering :=
@@ -157,10 +186,10 @@ def nanOrElse (r : AzFloat × Ordering) (f : Unit → AzFloat × Ordering) : AzF
 
 /-- **Ziv's loop with fuel, backed by the certified loop.**  The fuel loop is structurally
 recursive, so the kernel can evaluate it (`decide +kernel` on a result, as in
-`Theory/Transcendental/Ramanujan.lean`), which it cannot do with the well-founded recursion of
-`zivLoopCertified`; should the fuel run out, the certified loop takes over from the same
-start.  With a certificate the result is always the correctly rounded value
-(`zivLoopBacked_eq`, `Equiv/ZivSpec.lean`). -/
+`Theory/Transcendental/Ramanujan.lean`); should the fuel run out, the certified loop takes
+over from the same start.  (Since `zivLoopCertified` itself starts with a structural loop, this
+differs from it only in the explicit fuel.)  With a certificate the result is always the
+correctly rounded value (`zivLoopBacked_eq`, `Equiv/ZivSpec.lean`). -/
 def zivLoopBacked (approx : Nat → Roundable × Roundable) (p : Nat) (mode : RoundingMode)
     (fuel w₀ : Nat)
     (h : ∃ f : Nat,

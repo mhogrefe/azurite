@@ -693,6 +693,67 @@ end Azurite.AzFloat
 
 namespace Azurite.AzFloat
 
+/-- The structural loop gives up or returns what the well-founded loop returns. -/
+theorem zivLoopOpt_eq_none_or (p : ℕ) (mode : RoundingMode)
+    (approx : Nat → Roundable × Roundable) (w₀ : ℕ)
+    (h : ∃ f : Nat,
+      (roundingPossible (approx (w₀ * 2 ^ f)).1 (approx (w₀ * 2 ^ f)).2 p mode).isSome = true) :
+    ∀ (fuel f : ℕ) (hf : ∀ g < f,
+        (roundingPossible (approx (w₀ * 2 ^ g)).1 (approx (w₀ * 2 ^ g)).2 p mode).isSome = false),
+      zivLoopOpt approx p mode fuel (w₀ * 2 ^ f) = none ∨
+        zivLoopOpt approx p mode fuel (w₀ * 2 ^ f) = some (zivLoopWF.go approx p mode w₀ h f hf)
+  | fuel, f, hf => by
+    cases hr : roundingPossible (approx (w₀ * 2 ^ f)).1 (approx (w₀ * 2 ^ f)).2 p mode with
+    | some r =>
+      right
+      have h1 : zivLoopOpt approx p mode fuel (w₀ * 2 ^ f) = some r := by
+        unfold zivLoopOpt
+        simp only [hr]
+      have h2 : zivLoopWF.go approx p mode w₀ h f hf = r := by
+        rw [zivLoopWF.go.eq_def]
+        split
+        · rename_i r' hr'
+          rw [hr] at hr'
+          exact (Option.some.inj hr').symm
+        · rename_i hr'
+          rw [hr] at hr'
+          exact absurd hr' (by simp)
+      rw [h1, h2]
+    | none =>
+      cases fuel with
+      | zero =>
+        left
+        unfold zivLoopOpt
+        simp only [hr]
+      | succ fuel =>
+        have e : 2 * (w₀ * 2 ^ f) = w₀ * 2 ^ (f + 1) := by rw [pow_succ]; ring
+        have h1 : zivLoopOpt approx p mode (fuel + 1) (w₀ * 2 ^ f)
+            = zivLoopOpt approx p mode fuel (w₀ * 2 ^ (f + 1)) := by
+          rw [zivLoopOpt]
+          simp only [hr, e]
+        rw [h1, zivLoopWF.go.eq_def]
+        split
+        · rename_i r' hr'
+          rw [hr] at hr'
+          exact absurd hr' (by simp)
+        · exact zivLoopOpt_eq_none_or p mode approx w₀ h fuel (f + 1) _
+
+/-- **The certified loop is the well-founded loop**: the structural first stage returns the
+same first success. -/
+theorem zivLoopCertified_eq_wf (p : ℕ) (mode : RoundingMode)
+    (approx : Nat → Roundable × Roundable) (w₀ : ℕ)
+    (h : ∃ f : Nat,
+      (roundingPossible (approx (w₀ * 2 ^ f)).1 (approx (w₀ * 2 ^ f)).2 p mode).isSome = true) :
+    zivLoopCertified approx p mode w₀ h = zivLoopWF approx p mode w₀ h := by
+  unfold zivLoopCertified
+  have h0 := zivLoopOpt_eq_none_or p mode approx w₀ h (zivDefaultFuel p) 0
+    (fun _ hg => absurd hg (Nat.not_lt_zero _))
+  rw [pow_zero, mul_one] at h0
+  rcases h0 with h0 | h0
+  · rw [h0]
+  · rw [h0]
+    rfl
+
 /-- The certified loop returns the rounding of the exact value, at every stage. -/
 theorem zivLoopCertified_go_eq' (p : ℕ) [NeZero p] (mode : RoundingMode)
     (approx : Nat → Roundable × Roundable) (v : ℝ)
@@ -705,11 +766,11 @@ theorem zivLoopCertified_go_eq' (p : ℕ) [NeZero p] (mode : RoundingMode)
     ∀ (n f : ℕ) (hf : ∀ g < f,
         (roundingPossible (approx (w₀ * 2 ^ g)).1 (approx (w₀ * 2 ^ g)).2 p mode).isSome = false),
       Nat.find h - f = n →
-      zivLoopCertified.go approx p mode w₀ h f hf = roundVal p mode (some (v : EReal))
+      zivLoopWF.go approx p mode w₀ h f hf = roundVal p mode (some (v : EReal))
   | n, f, hf, hn => by
     have hw : w₀ ≤ w₀ * 2 ^ f := Nat.le_mul_of_pos_right _ (by positivity)
     obtain ⟨lv, hv, hl, hh, h₁, h₂⟩ := happrox _ hw
-    rw [zivLoopCertified.go.eq_def]
+    rw [zivLoopWF.go.eq_def]
     split
     · rename_i r hr
       exact roundingPossible_eq' p mode hl hh h₁ h₂ (Or.inr hvB) hr
@@ -739,11 +800,11 @@ theorem zivLoopCertified_go_eq (p : ℕ) [NeZero p] (mode : RoundingMode)
     ∀ (n f : ℕ) (hf : ∀ g < f,
         (roundingPossible (approx (w₀ * 2 ^ g)).1 (approx (w₀ * 2 ^ g)).2 p mode).isSome = false),
       Nat.find h - f = n →
-      zivLoopCertified.go approx p mode w₀ h f hf = roundVal p mode (some (v : EReal))
+      zivLoopWF.go approx p mode w₀ h f hf = roundVal p mode (some (v : EReal))
   | n, f, hf, hn => by
     have hw : w₀ ≤ w₀ * 2 ^ f := Nat.le_mul_of_pos_right _ (by positivity)
     obtain ⟨lv, hv, hl, hh, h₁, h₂, h₃⟩ := happrox _ hw
-    rw [zivLoopCertified.go.eq_def]
+    rw [zivLoopWF.go.eq_def]
     split
     · rename_i r hr
       exact roundingPossible_eq p mode hl hh h₁ h₂ h₃ hr
@@ -768,8 +829,10 @@ theorem zivLoopCertified_eq (p : ℕ) [NeZero p] (mode : RoundingMode)
     (w₀ : ℕ) (hw₀ : 0 < w₀)
     (h : ∃ f : Nat,
       (roundingPossible (approx (w₀ * 2 ^ f)).1 (approx (w₀ * 2 ^ f)).2 p mode).isSome = true) :
-    zivLoopCertified approx p mode w₀ h = roundVal p mode (some (v : EReal)) :=
-  zivLoopCertified_go_eq p mode approx v w₀ (fun w hw => happrox w (by omega)) hw₀ h _ 0 _ rfl
+    zivLoopCertified approx p mode w₀ h = roundVal p mode (some (v : EReal)) := by
+  rw [zivLoopCertified_eq_wf]
+  exact zivLoopCertified_go_eq p mode approx v w₀ (fun w hw => happrox w (by omega)) hw₀ h _ 0 _
+    rfl
 
 /-- The certified loop is correct when the bracket is only known to be valid from the starting
 precision `w₀` on (the loop never looks below `w₀`), for a value that is not a boundary: no
@@ -781,8 +844,9 @@ theorem zivLoopCertified_eq_threshold' (p : ℕ) [NeZero p] (mode : RoundingMode
       lv ≤ v ∧ v ≤ hv)
     (h : ∃ f : Nat,
       (roundingPossible (approx (w₀ * 2 ^ f)).1 (approx (w₀ * 2 ^ f)).2 p mode).isSome = true) :
-    zivLoopCertified approx p mode w₀ h = roundVal p mode (some (v : EReal)) :=
-  zivLoopCertified_go_eq' p mode approx v hvB w₀ happrox hw₀ h _ 0 _ rfl
+    zivLoopCertified approx p mode w₀ h = roundVal p mode (some (v : EReal)) := by
+  rw [zivLoopCertified_eq_wf]
+  exact zivLoopCertified_go_eq' p mode approx v hvB w₀ happrox hw₀ h _ 0 _ rfl
 
 /-- `zivLoopCertified_eq_threshold'` with the strictness side condition on the brackets instead
 of the non-boundary hypothesis. -/
@@ -792,8 +856,9 @@ theorem zivLoopCertified_eq_threshold (p : ℕ) [NeZero p] (mode : RoundingMode)
       lv ≤ v ∧ v ≤ hv ∧ (lv = v → hv = v))
     (h : ∃ f : Nat,
       (roundingPossible (approx (w₀ * 2 ^ f)).1 (approx (w₀ * 2 ^ f)).2 p mode).isSome = true) :
-    zivLoopCertified approx p mode w₀ h = roundVal p mode (some (v : EReal)) :=
-  zivLoopCertified_go_eq p mode approx v w₀ happrox hw₀ h _ 0 _ rfl
+    zivLoopCertified approx p mode w₀ h = roundVal p mode (some (v : EReal)) := by
+  rw [zivLoopCertified_eq_wf]
+  exact zivLoopCertified_go_eq p mode approx v w₀ happrox hw₀ h _ 0 _ rfl
 
 end Azurite.AzFloat
 

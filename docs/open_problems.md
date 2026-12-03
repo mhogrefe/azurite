@@ -35,7 +35,7 @@ kind of work as a new proof.
 
 | # | Theorem | Removes the fuel in | Notes |
 |---|---|---|---|
-| 2.1 | Schneider (1937): a nonzero period `ω` of an elliptic curve with algebraic invariants is transcendental, and so is `ω/π` | the general `agm`, `agmRat`, `agmFloatRat` (`AGM(1, b) = π / (2 K(k′))`) | Only the lemniscatic case is in (through Chudnovsky).  See the memory note on AGM transcendence. |
+| 2.1 | Schneider (1937): a nonzero period `ω` of an elliptic curve with algebraic invariants is transcendental, and so is `ω/π` | the general `agm`, `agmRat`, `agmFloatRat` (`AGM(1, b) = π / (2 K(k′))`) | **The case needed is formalized (2026-12-02):** `Azurite.Schneider.irrational_AGM` — the AGM of two distinct positive rationals is irrational (`Azurite/Theory/Schneider/`, ledger `docs/schneider_plan.md`).  The three functions are fuel-free since then (`agmPrecRound_eq_liftVal₂`, `agmRatPrecRound_eq_liftVal₀`, `agmFloatRatPrecRound_eq_roundVal`).  Algebraic irrational arguments and transcendence are not covered (not needed: floats and `AzRat`s are rational). |
 | 2.2 | Baker's theorem on linear forms in logarithms | `ψ(a/q) + γ` transcendental (Murty–Saradha); with 1.1 this is 1.7 | The quadratic Gelfond–Schneider case is formalized; Baker is the general tool. |
 | 2.3 | Schneider (1941): `B(a, b)` is transcendental for rational `a`, `b`, `a + b` not integers | `beta`, `betaRat` at all such arguments | Would replace the Chudnovsky-only list of `betaRatSpecial`. |
 | 2.4 | Gelfond–Schneider in general (beyond the quadratic case) | nothing on fuel at present | For completeness; needed if `pow` ever takes algebraic irrational arguments. |

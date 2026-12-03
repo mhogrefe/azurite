@@ -9,7 +9,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 module
 
-public import Azurite.AzFloat.Equiv.Agm
+public import Azurite.AzFloat.Equiv.AgmBracket
 public import Azurite.AzFloat.Equiv.FloorGe
 public import Azurite.AzFloat.Equiv.Ziv
 import all Init.Data.UInt.Log2

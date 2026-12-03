@@ -118,6 +118,7 @@ import Azurite.AzFloat.Tests.GenPochhammer
 import Azurite.AzFloat.Tests.GenPochhammerRat
 import Azurite.AzFloat.Tests.GlaisherKinkelin
 import Azurite.AzFloat.Tests.HexString
+import Azurite.AzFloat.Tests.KernelEval
 import Azurite.AzFloat.Tests.LambertW
 import Azurite.AzFloat.Tests.LambertWRat
 import Azurite.AzFloat.Tests.Lemniscate

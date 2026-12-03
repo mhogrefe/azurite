@@ -3370,6 +3370,12 @@ implementation uses fuel: **"correctly rounded or `NaN`"** (`agmPrecRound_eq_or`
 when four doublings of the working precision (`agmFuel p = zivFuel (16(p + 64))`) all fail —
 which the theorem says never happens for distinct inputs; `AGM(x, x) = x` is handled exactly
 (`setPrecRound`), since there the loop could not terminate (`x` may be a boundary).
+**2026-12-02: the case needed is now formal** — `Azurite.Schneider.irrational_AGM` (the AGM of two
+distinct positive rationals is irrational; `docs/schneider_plan.md`) — and `agmPrecRound`,
+`agmRatPrecRound`, `agmFloatRatPrecRound` are correctly rounded unconditionally
+(`agmPrecRound_eq_liftVal₂` etc., `Equiv/Agm.lean`): the loop is `zivLoopBacked`; the bracket is
+in `AzFloat/AgmBracket.lean` (proofs `Equiv/AgmBracket.lean`); the variants with explicit fuel,
+their `ZivSpec`s and the `…_eq_or` statements are gone.
 **Algorithm.** Interval iteration: `AgmBounds = (aLo, aHi, bLo, bHi)`, `agmStep w` computes
 `aLo' = ⌊(aLo + bLo)/2⌋_w`, `aHi' = ⌈(aHi + bHi)/2⌉_w` (the halving is an exact shift),
 `bLo' = ⌊√⌊aLo·bLo⌋_w⌋_w`, `bHi' = ⌈√⌈aHi·bHi⌉_w⌉_w`; since the step is monotone in both
@@ -9435,6 +9441,9 @@ argument is not positive or the two are equal; no pair of distinct positive argu
 to have a non-dyadic value (that is the transcendence of the AGM), so the non-dyadic sets are
 empty — except `AGM(q, q) = q` for a rational `q` that is not dyadic.  (`ZivSpec.dyadic` is
 about dyadic values, so an exactly produced non-dyadic rational belongs to the set `N`.)
+(2026-12-02: superseded — the AGM of distinct positive rationals is proven irrational, the three
+functions are correctly rounded unconditionally, and the variants with fuel and these three
+`ZivSpec`s are removed; see the AGM section above and `docs/schneider_plan.md`.)
 
 **4. Convergent enclosures** (`Equiv/EnclConv.lean`): `LConv b x` — the relative widths of the
 enclosures `b w` of `x > 0` tend to `0` — is closed under the operations at precision `w + c`
@@ -10443,3 +10452,33 @@ Slow spots found, and their fixes (2026-11-17, re-timed with the same benchmark)
 5. `sinPi`, `cosPi`, `secPi`, … at the float nearest `1/3` or `1/6`: 1.4 ms at 1000 bits against
    1.0 ms elsewhere — the value is within `2^(−p)` of the rational `±1/2` (or `±2`), so the
    loop needs one more doubling.  Inherent, not changed.
+
+## Kernel evaluation of the certified loops (2026-12-03)
+
+Goal (user): proofs that use AzFloat for numerics, without `native_decide` — that is kernel
+evaluation (`decide +kernel`), which needs structural recursion.  Survey: 100 definition files
+(131 uses) called `zivLoopCertified`, 6 (9 uses) `zivLoopCertified₂`, both by well-founded
+recursion on `Nat.find`; only the 13 files on `zivLoopBacked` and the 25 on the plain fuel loop
+were kernel-evaluable at the top level.  Fix in one place: `zivLoopCertified` is now
+`match zivLoopOpt … (zivDefaultFuel p) w₀ with | some r => r | none => zivLoopWF …`
+(`zivLoopOpt`: the fuel loop with an `Option` result; `zivLoopWF`: the former definition), and
+likewise `zivLoopCertified₂` (`zivLoopOpt₂`, `zivLoopWF₂`).  Both stages return the first
+success, so the function is unchanged (`zivLoopCertified_eq_wf`, `zivLoopCertified₂_eq_wf`); the
+generic correctness theorems rewrite with these, and no call site or specification changed.
+Checked in the kernel, three standard axioms only (`AzFloat/Tests/KernelEval.lean` and a scratch
+run): `exp 2`, `ln 3`, `sin 2`, `acos (1/2)`, `3^(1/2)`, `AGM(2, 3)`, `π`, `sinCos 2` at 53
+bits — 3–14 s each including about 3 s of imports.  `zivLoopBacked` now differs from
+`zivLoopCertified` only in its explicit fuel and could be merged into it; `const_eq_zivLoop`
+(`Equiv/ConstantKernel`) is no longer needed for evaluation.  Run time: unchanged on the normal
+path (same attempts), UNTIMED.
+
+**The public helper (2026-12-03).**  `AzFloat/RatData.lean`: `ratData r` (moved out of
+`Theory/Transcendental/Ramanujan`).  `AzFloat/Equiv/RatData.lean`: `ratDataVal s n d` (`n/d` or
+`−(n/d)`), `toVal_of_ratData` (any sign), `ratData_floor_le`, `le_ratData_ceiling` (from
+`r = roundVal p mode (some v)` — the specification of a correctly rounded function, `liftVal₀`
+being `roundVal` by definition — to a bound on `v`).  A numerical proof is three steps: the
+kernel fact (`decide +kernel`, `set_option maxRecDepth 100000`), the specification of the
+function at the argument, the bridge lemma; the example `3.141592653 < π < 3.141592654` is in
+`AzFloat/Tests/KernelEval.lean`.  Not yet: a bound for `.Nearest` (half an ulp), and the value
+lemmas that turn a literal float argument (`ofAzNat …`) into its real value inside a
+specification with an argument.
