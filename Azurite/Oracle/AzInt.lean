@@ -18,6 +18,7 @@ import Azurite.AzInt.ExtendedGcd
 import Azurite.AzInt.NormalizedGcd
 import Azurite.AzInt.Pow
 import Azurite.AzInt.Pow2
+import Azurite.AzInt.PerfectPower
 import Azurite.AzInt.LowMask
 import Azurite.AzInt.Parity
 import Azurite.AzInt.Size
@@ -267,6 +268,32 @@ def checkIntPredicate (pos neg : String) (f : AzInt → Bool) (line : String) : 
 
 def checkIntIsPowerOf2 : String → Verdict :=
   checkIntPredicate " is a power of 2" " is not a power of 2" AzInt.isPowerOfTwo
+
+/-- `n is a perfect power` or `n is not a perfect power`, for an `Integer`. -/
+def checkIntIsPower : String → Verdict :=
+  checkIntPredicate " is a perfect power" " is not a perfect power" AzInt.isPerfectPower
+
+/-- `(x).express_as_power() = Some((r, k))` or `None`, for an `Integer`.  Malachite promises
+`r ^ k = x` with `k > 1`, `k` odd when `x` is negative, and `None` exactly when `x` is not a
+perfect power.
+
+TODO: once Malachite documents that the exponent is the largest one (the largest odd one for a
+negative number), compare the result exactly with `AzInt.expressAsPower`. -/
+def checkIntExpressAsPower (line : String) : Verdict := do
+  let (x, args, res) ← expect "an `x.express_as_power() = r` line"
+    (methodCall line "express_as_power")
+  if !args.isEmpty then fail "express_as_power takes no arguments"
+  let x ← expect "x" (parseAzInt x)
+  let res ← expect "result" (parseOption res)
+  match res with
+  | none => expectEq "is a perfect power" (AzInt.isPerfectPower x) false
+  | some pair =>
+    let (r, k) ← expect "(root, exponent)" (parseTuple2 pair)
+    let r ← expect "root" (parseAzInt r)
+    let k ← expect "exponent" (parseNat k)
+    if k < 2 then fail s!"exponent {k} is not greater than 1"
+    if !x.sign && k % 2 == 0 then fail s!"even exponent {k} for a negative number"
+    expectEq "root ^ exponent" (AzInt.pow r k) x
 
 /-- The `even` and `odd` demos. -/
 def checkIntParity (line : String) : Verdict :=

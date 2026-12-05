@@ -57,7 +57,9 @@ The full entries behind the one-line rows of [`module_map.md`](../module_map.md)
 
 **Source.** Bernstein, *Detecting perfect powers in essentially linear time* (1998), §21–§22 (2-adic variant)
 
-**Module.** `AzNat/PerfectPower`, `Theory/PerfectPower`
+**Module.** `AzNat/PerfectPower`, `AzInt/PerfectPower`, `Theory/PerfectPower`
+
+**Integers** (2026-12-05). `AzInt.expressAsPower`/`AzInt.isPerfectPower` reuse the natural decomposition `|z| = b ^ K`: a negative `z` needs an odd exponent, and since every exponent of `b ^ K` divides `K` (`dvd_of_pow_eq_pow`, `AzNat.expressAsPower_exponent_dvd`), the largest odd one is the odd part `o` of `K`; `none` when `K` is a power of 2. PROVEN `AzInt.expressAsPower_eq_some` (incl. maximality), `expressAsPower_eq_none_iff`, `isPerfectPower_eq_true_iff`.
 
 **Complexity.** `n = 2^e m`: exponents are the primes dividing `e`, or below the bit length for odd `n`; per odd prime `p` a root modulo `2^⌈f/p⌉` by Newton and one power modulo `2^(2⌈f/p⌉)`; squares by `isSquare`; UNTIMED
 

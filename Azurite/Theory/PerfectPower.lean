@@ -35,6 +35,12 @@ algorithm on `AzNat` is in `Azurite/AzNat/PerfectPower.lean`.
 * **`odd_root_unique`** (the content of Lemma 21.5, case 2): for odd `k`, an odd `x < 2 ^ b` is
   determined by `x ^ k mod 2 ^ b`.  So a number `r < 2 ^ b` with `r ^ k ≡ n (mod 2 ^ b)` is
   the only possible `k`-th root of an odd `n < 2 ^ (b k)`, however `r` was found.
+* **`dvd_of_pow_eq_pow`** (the exponent-divisibility theorem): if `b` is not a perfect power
+  (so `b ≥ 2`) and `c ^ j = b ^ K` with `j > 0`, then `j ∣ K`; so the exponents of `b ^ K`
+  are exactly the divisors of `K`.  From Mathlib's `Nat.exists_eq_pow_of_pow_eq_pow`.
+* `IsPerfectPowerInt z`: `z = x ^ k` for an integer `x` and `k > 1`;
+  `isPerfectPowerInt_natCast_iff`, `isPerfectPowerInt_neg_iff` (a negative number needs an odd
+  exponent), `isPerfectPowerInt_neg_one`.
 * **`pow_eq_two_pow_mul_iff`** (§22, "if `n` has a prime divisor, find its order"): for odd
   `m`, `2 ^ e * m` is a `p`-th power exactly when `p ∣ e` and `m` is a `p`-th power.
 -/
@@ -175,5 +181,54 @@ theorem pow_eq_two_pow_mul_iff {e m p : ℕ} (hm : Odd m) (hp : 0 < p) :
     exact Nat.eq_of_mul_eq_mul_left (by positivity) hx
   · rintro ⟨⟨j, rfl⟩, r, rfl⟩
     exact ⟨2 ^ j * r, by rw [mul_pow, ← pow_mul, mul_comm j p]⟩
+
+/-- **The exponent-divisibility theorem**: if `b` is not a perfect power (so `b ≥ 2`) and
+`c ^ j = b ^ K` with `j > 0`, then `j ∣ K`. -/
+theorem dvd_of_pow_eq_pow {b c j K : ℕ} (hnp : ¬ IsPerfectPower b) (hj : 0 < j)
+    (h : c ^ j = b ^ K) : j ∣ K := by
+  obtain ⟨d, -, hbd⟩ := Nat.exists_eq_pow_of_pow_eq_pow (Or.inl hj.ne') h
+  have hg : 0 < Nat.gcd j K := Nat.gcd_pos_of_pos_left _ hj
+  have h1 : j / Nat.gcd j K = 1 := by
+    by_contra hne
+    have hpos : 0 < j / Nat.gcd j K := Nat.div_pos (Nat.gcd_le_left _ hj) hg
+    exact hnp ⟨d, _, by omega, hbd.symm⟩
+  have : j = Nat.gcd j K := by
+    have := Nat.div_mul_cancel (Nat.gcd_dvd_left j K)
+    rw [h1, one_mul] at this; exact this.symm
+  rw [this]; exact Nat.gcd_dvd_right _ _
+
+/-- `z` is a perfect power in `ℤ`: `z = x ^ k` with `k > 1`. -/
+def IsPerfectPowerInt (z : ℤ) : Prop := ∃ x : ℤ, ∃ k, 1 < k ∧ x ^ k = z
+
+/-- A natural number is a perfect power in `ℤ` iff it is one in `ℕ` (a negative base needs an
+even exponent, and its absolute value gives the same power). -/
+theorem isPerfectPowerInt_natCast_iff (n : ℕ) : IsPerfectPowerInt n ↔ IsPerfectPower n := by
+  constructor
+  · rintro ⟨x, k, hk, hx⟩
+    refine ⟨x.natAbs, k, hk, ?_⟩
+    have := congrArg Int.natAbs hx
+    rwa [Int.natAbs_pow, Int.natAbs_natCast] at this
+  · rintro ⟨x, k, hk, hx⟩
+    exact ⟨x, k, hk, by exact_mod_cast hx⟩
+
+/-- `-1 = (-1) ^ 3` is a perfect power. -/
+theorem isPerfectPowerInt_neg_one : IsPerfectPowerInt (-1) := ⟨-1, 3, by norm_num, by norm_num⟩
+
+/-- A negative number `-n` (`n ≥ 2`) is a perfect power iff `n` is an odd power. -/
+theorem isPerfectPowerInt_neg_iff {n : ℕ} (hn : 2 ≤ n) :
+    IsPerfectPowerInt (-(n : ℤ)) ↔ ∃ x k : ℕ, 1 < k ∧ Odd k ∧ x ^ k = n := by
+  constructor
+  · rintro ⟨x, k, hk, hx⟩
+    have hodd : Odd k := by
+      by_contra he
+      rw [Nat.not_odd_iff_even] at he
+      have := he.pow_nonneg x
+      omega
+    refine ⟨x.natAbs, k, hk, hodd, ?_⟩
+    have := congrArg Int.natAbs hx
+    rwa [Int.natAbs_pow, Int.natAbs_neg, Int.natAbs_natCast] at this
+  · rintro ⟨x, k, hk, hodd, hx⟩
+    exact ⟨-(x : ℤ), k, hk, by rw [hodd.neg_pow]; exact_mod_cast congrArg Neg.neg (by
+      exact_mod_cast hx : ((x : ℤ) ^ k) = n)⟩
 
 end Azurite

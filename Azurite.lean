@@ -714,6 +714,7 @@ import Azurite.AzInt.Equiv.MulSmall
 import Azurite.AzInt.Equiv.NormalizedGcd
 import Azurite.AzInt.Equiv.Parity
 import Azurite.AzInt.Equiv.Parse
+import Azurite.AzInt.Equiv.PerfectPower
 import Azurite.AzInt.Equiv.Pow
 import Azurite.AzInt.Equiv.Pow2
 import Azurite.AzInt.Equiv.RingEquiv
@@ -739,6 +740,7 @@ import Azurite.AzInt.NormalizedGcd
 import Azurite.AzInt.Parity
 import Azurite.AzInt.ParsableElement
 import Azurite.AzInt.Parse
+import Azurite.AzInt.PerfectPower
 import Azurite.AzInt.Pow
 import Azurite.AzInt.Pow2
 import Azurite.AzInt.ShiftLeft
@@ -1033,6 +1035,7 @@ import Azurite.AzNat.Equiv.MulModPow2.Schoolbook
 import Azurite.AzNat.Equiv.MulModPow2.ToomCook3
 import Azurite.AzNat.Equiv.MulNat
 import Azurite.AzNat.Equiv.MulShrRound
+import Azurite.AzNat.Equiv.NarrowDigits
 import Azurite.AzNat.Equiv.NormalizedCompare
 import Azurite.AzNat.Equiv.OfLimbDigits
 import Azurite.AzNat.Equiv.OfLimbDigitsPow2
@@ -1136,6 +1139,7 @@ import Azurite.AzNat.MulModPow2.Schoolbook
 import Azurite.AzNat.MulModPow2.ToomCook3
 import Azurite.AzNat.MulNat
 import Azurite.AzNat.MulShrRound
+import Azurite.AzNat.NarrowDigits
 import Azurite.AzNat.NormalizedCompare
 import Azurite.AzNat.OfLimbDigits
 import Azurite.AzNat.OfLimbDigitsPow2

@@ -194,4 +194,39 @@ lemma Int64.toInt_of_neg {i : Int64} (hi : ¬i ≥ 0) : i.toInt = (i.toBitVec.to
       rw [h_mod]
       omega
 
+/-! ### Narrower machine integers -/
+
+@[simp] theorem beqUInt32_eq (z : AzInt) (u : UInt32) :
+    z.beqUInt32 u = true ↔ z.toInt = (u.toNat : Int) := by
+  rw [beqUInt32, beqUInt64_eq, UInt32.toNat_toUInt64]
+
+@[simp] theorem beqUInt16_eq (z : AzInt) (u : UInt16) :
+    z.beqUInt16 u = true ↔ z.toInt = (u.toNat : Int) := by
+  rw [beqUInt16, beqUInt64_eq, UInt16.toNat_toUInt64]
+
+@[simp] theorem beqUInt8_eq (z : AzInt) (u : UInt8) :
+    z.beqUInt8 u = true ↔ z.toInt = (u.toNat : Int) := by
+  rw [beqUInt8, beqUInt64_eq, UInt8.toNat_toUInt64]
+
+@[simp] theorem beqUSize_eq (z : AzInt) (u : USize) :
+    z.beqUSize u = true ↔ z.toInt = (u.toNat : Int) := by
+  rw [beqUSize, beqUInt64_eq, USize.toNat_toUInt64]
+
+@[simp] theorem beqInt32_eq (z : AzInt) (i : Int32) :
+    z.beqInt32 i = true ↔ z.toInt = i.toInt := by
+  rw [beqInt32, beqInt64_eq, Int32.toInt_toInt64]
+
+@[simp] theorem beqInt16_eq (z : AzInt) (i : Int16) :
+    z.beqInt16 i = true ↔ z.toInt = i.toInt := by
+  rw [beqInt16, beqInt64_eq, Int16.toInt_toInt64]
+
+@[simp] theorem beqInt8_eq (z : AzInt) (i : Int8) :
+    z.beqInt8 i = true ↔ z.toInt = i.toInt := by
+  rw [beqInt8, beqInt64_eq, Int8.toInt_toInt64]
+
+@[simp] theorem beqISize_eq (z : AzInt) (i : ISize) :
+    z.beqISize i = true ↔ z.toInt = i.toInt := by
+  rw [beqISize, beqInt64_eq, ISize.toInt_toInt64]
+
+
 end Azurite.AzInt

@@ -59,4 +59,63 @@ def AzInt.compareInt64 (z : AzInt) (i : Int64) : Ordering :=
 def AzInt.compareAzNat (z : AzInt) (a : AzNat) : Ordering :=
   if z.sign then Ord.compare z.abs a else .lt
 
+
+/-! ### Narrower machine integers, by widening to 64 bits -/
+
+/-- `z` equals `u` (Malachite's `PartialEq<u32>`); widens `u` to a `UInt64`. -/
+def AzInt.beqUInt32 (z : AzInt) (u : UInt32) : Bool := z.beqUInt64 u.toUInt64
+
+/-- `z` equals `u` (Malachite's `PartialEq<u16>`); widens `u` to a `UInt64`. -/
+def AzInt.beqUInt16 (z : AzInt) (u : UInt16) : Bool := z.beqUInt64 u.toUInt64
+
+/-- `z` equals `u` (Malachite's `PartialEq<u8>`); widens `u` to a `UInt64`. -/
+def AzInt.beqUInt8 (z : AzInt) (u : UInt8) : Bool := z.beqUInt64 u.toUInt64
+
+/-- `z` equals `u` (Malachite's `PartialEq<usize>`); widens `u` to a `UInt64`. -/
+def AzInt.beqUSize (z : AzInt) (u : USize) : Bool := z.beqUInt64 u.toUInt64
+
+/-- `z` equals `i` (Malachite's `PartialEq<i32>`); widens `i` to an `Int64`. -/
+def AzInt.beqInt32 (z : AzInt) (i : Int32) : Bool := z.beqInt64 i.toInt64
+
+/-- `z` equals `i` (Malachite's `PartialEq<i16>`); widens `i` to an `Int64`. -/
+def AzInt.beqInt16 (z : AzInt) (i : Int16) : Bool := z.beqInt64 i.toInt64
+
+/-- `z` equals `i` (Malachite's `PartialEq<i8>`); widens `i` to an `Int64`. -/
+def AzInt.beqInt8 (z : AzInt) (i : Int8) : Bool := z.beqInt64 i.toInt64
+
+/-- `z` equals `i` (Malachite's `PartialEq<isize>`); widens `i` to an `Int64`. -/
+def AzInt.beqISize (z : AzInt) (i : ISize) : Bool := z.beqInt64 i.toInt64
+
+/-- `z` compared with `u` (Malachite's `PartialOrd<u32>`); widens `u` to a `UInt64`. -/
+def AzInt.compareUInt32 (z : AzInt) (u : UInt32) : Ordering :=
+  z.compareUInt64 u.toUInt64
+
+/-- `z` compared with `u` (Malachite's `PartialOrd<u16>`); widens `u` to a `UInt64`. -/
+def AzInt.compareUInt16 (z : AzInt) (u : UInt16) : Ordering :=
+  z.compareUInt64 u.toUInt64
+
+/-- `z` compared with `u` (Malachite's `PartialOrd<u8>`); widens `u` to a `UInt64`. -/
+def AzInt.compareUInt8 (z : AzInt) (u : UInt8) : Ordering :=
+  z.compareUInt64 u.toUInt64
+
+/-- `z` compared with `u` (Malachite's `PartialOrd<usize>`); widens `u` to a `UInt64`. -/
+def AzInt.compareUSize (z : AzInt) (u : USize) : Ordering :=
+  z.compareUInt64 u.toUInt64
+
+/-- `z` compared with `i` (Malachite's `PartialOrd<i32>`); widens `i` to an `Int64`. -/
+def AzInt.compareInt32 (z : AzInt) (i : Int32) : Ordering :=
+  z.compareInt64 i.toInt64
+
+/-- `z` compared with `i` (Malachite's `PartialOrd<i16>`); widens `i` to an `Int64`. -/
+def AzInt.compareInt16 (z : AzInt) (i : Int16) : Ordering :=
+  z.compareInt64 i.toInt64
+
+/-- `z` compared with `i` (Malachite's `PartialOrd<i8>`); widens `i` to an `Int64`. -/
+def AzInt.compareInt8 (z : AzInt) (i : Int8) : Ordering :=
+  z.compareInt64 i.toInt64
+
+/-- `z` compared with `i` (Malachite's `PartialOrd<isize>`); widens `i` to an `Int64`. -/
+def AzInt.compareISize (z : AzInt) (i : ISize) : Ordering :=
+  z.compareInt64 i.toInt64
+
 end Azurite

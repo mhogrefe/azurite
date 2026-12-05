@@ -518,6 +518,41 @@ theorem compareAbsUInt64_eq (a : AzNat) (u : UInt64) :
 theorem compareAbsInt64_eq (a : AzNat) (i : Int64) :
     a.compareAbsInt64 i = Ord.compare a.toNat i.toInt.natAbs := by
   rw [compareAbsInt64, compareUInt64_eq, toNat_unsignedAbsInt64]
+/-! ### Narrower machine integers -/
+
+theorem compareUInt32_eq (a : AzNat) (u : UInt32) :
+    a.compareUInt32 u = Ord.compare a.toNat u.toNat := by
+  rw [compareUInt32, compareUInt64_eq, UInt32.toNat_toUInt64]
+
+theorem compareUInt16_eq (a : AzNat) (u : UInt16) :
+    a.compareUInt16 u = Ord.compare a.toNat u.toNat := by
+  rw [compareUInt16, compareUInt64_eq, UInt16.toNat_toUInt64]
+
+theorem compareUInt8_eq (a : AzNat) (u : UInt8) :
+    a.compareUInt8 u = Ord.compare a.toNat u.toNat := by
+  rw [compareUInt8, compareUInt64_eq, UInt8.toNat_toUInt64]
+
+theorem compareUSize_eq (a : AzNat) (u : USize) :
+    a.compareUSize u = Ord.compare a.toNat u.toNat := by
+  rw [compareUSize, compareUInt64_eq, USize.toNat_toUInt64]
+
+theorem compareInt32_eq (a : AzNat) (i : Int32) :
+    a.compareInt32 i = Ord.compare (a.toNat : Int) i.toInt := by
+  rw [compareInt32, compareInt64_eq, Int32.toInt_toInt64]
+
+theorem compareInt16_eq (a : AzNat) (i : Int16) :
+    a.compareInt16 i = Ord.compare (a.toNat : Int) i.toInt := by
+  rw [compareInt16, compareInt64_eq, Int16.toInt_toInt64]
+
+theorem compareInt8_eq (a : AzNat) (i : Int8) :
+    a.compareInt8 i = Ord.compare (a.toNat : Int) i.toInt := by
+  rw [compareInt8, compareInt64_eq, Int8.toInt_toInt64]
+
+theorem compareISize_eq (a : AzNat) (i : ISize) :
+    a.compareISize i = Ord.compare (a.toNat : Int) i.toInt := by
+  rw [compareISize, compareInt64_eq, ISize.toInt_toInt64]
+
+
 
 instance : WellFoundedLT AzNat :=
   Subrelation.wf (fun {a b : AzNat} (hlt : a < b) => (lt_iff_toNat_lt a b).mp hlt)

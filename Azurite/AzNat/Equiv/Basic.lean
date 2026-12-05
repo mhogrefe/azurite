@@ -486,4 +486,39 @@ theorem toNat_lt_of_size_lt (U V : AzNat) (h : U.limbs.size < V.limbs.size) :
 @[reducible] def sliceVal (a : Array UInt64) (lo len : Nat) : Nat :=
   toNatLimbsList ((a.toList.drop lo).take len)
 
+/-! ### Narrower machine integers -/
+
+@[simp] theorem beqUInt32_eq (a : AzNat) (u : UInt32) :
+    a.beqUInt32 u = true ↔ a.toNat = u.toNat := by
+  rw [beqUInt32, beqUInt64_eq, UInt32.toNat_toUInt64]
+
+@[simp] theorem beqUInt16_eq (a : AzNat) (u : UInt16) :
+    a.beqUInt16 u = true ↔ a.toNat = u.toNat := by
+  rw [beqUInt16, beqUInt64_eq, UInt16.toNat_toUInt64]
+
+@[simp] theorem beqUInt8_eq (a : AzNat) (u : UInt8) :
+    a.beqUInt8 u = true ↔ a.toNat = u.toNat := by
+  rw [beqUInt8, beqUInt64_eq, UInt8.toNat_toUInt64]
+
+@[simp] theorem beqUSize_eq (a : AzNat) (u : USize) :
+    a.beqUSize u = true ↔ a.toNat = u.toNat := by
+  rw [beqUSize, beqUInt64_eq, USize.toNat_toUInt64]
+
+@[simp] theorem beqInt32_eq (a : AzNat) (i : Int32) :
+    a.beqInt32 i = true ↔ (a.toNat : Int) = i.toInt := by
+  rw [beqInt32, beqInt64_eq, Int32.toInt_toInt64]
+
+@[simp] theorem beqInt16_eq (a : AzNat) (i : Int16) :
+    a.beqInt16 i = true ↔ (a.toNat : Int) = i.toInt := by
+  rw [beqInt16, beqInt64_eq, Int16.toInt_toInt64]
+
+@[simp] theorem beqInt8_eq (a : AzNat) (i : Int8) :
+    a.beqInt8 i = true ↔ (a.toNat : Int) = i.toInt := by
+  rw [beqInt8, beqInt64_eq, Int8.toInt_toInt64]
+
+@[simp] theorem beqISize_eq (a : AzNat) (i : ISize) :
+    a.beqISize i = true ↔ (a.toNat : Int) = i.toInt := by
+  rw [beqISize, beqInt64_eq, ISize.toInt_toInt64]
+
+
 end Azurite.AzNat

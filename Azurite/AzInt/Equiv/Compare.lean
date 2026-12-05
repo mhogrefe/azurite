@@ -299,4 +299,39 @@ instance : LinearOrder AzInt where
   compare := compare
   compare_eq_compareOfLessAndEq := compare_eq_compareOfLessAndEq
 
+/-! ### Narrower machine integers -/
+
+theorem compareUInt32_eq (z : AzInt) (u : UInt32) :
+    z.compareUInt32 u = Ord.compare z.toInt (u.toNat : Int) := by
+  rw [compareUInt32, compareUInt64_eq, UInt32.toNat_toUInt64]
+
+theorem compareUInt16_eq (z : AzInt) (u : UInt16) :
+    z.compareUInt16 u = Ord.compare z.toInt (u.toNat : Int) := by
+  rw [compareUInt16, compareUInt64_eq, UInt16.toNat_toUInt64]
+
+theorem compareUInt8_eq (z : AzInt) (u : UInt8) :
+    z.compareUInt8 u = Ord.compare z.toInt (u.toNat : Int) := by
+  rw [compareUInt8, compareUInt64_eq, UInt8.toNat_toUInt64]
+
+theorem compareUSize_eq (z : AzInt) (u : USize) :
+    z.compareUSize u = Ord.compare z.toInt (u.toNat : Int) := by
+  rw [compareUSize, compareUInt64_eq, USize.toNat_toUInt64]
+
+theorem compareInt32_eq (z : AzInt) (i : Int32) :
+    z.compareInt32 i = Ord.compare z.toInt i.toInt := by
+  rw [compareInt32, compareInt64_eq, Int32.toInt_toInt64]
+
+theorem compareInt16_eq (z : AzInt) (i : Int16) :
+    z.compareInt16 i = Ord.compare z.toInt i.toInt := by
+  rw [compareInt16, compareInt64_eq, Int16.toInt_toInt64]
+
+theorem compareInt8_eq (z : AzInt) (i : Int8) :
+    z.compareInt8 i = Ord.compare z.toInt i.toInt := by
+  rw [compareInt8, compareInt64_eq, Int8.toInt_toInt64]
+
+theorem compareISize_eq (z : AzInt) (i : ISize) :
+    z.compareISize i = Ord.compare z.toInt i.toInt := by
+  rw [compareISize, compareInt64_eq, ISize.toInt_toInt64]
+
+
 end Azurite.AzInt

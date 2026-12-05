@@ -463,4 +463,12 @@ theorem isPerfectPower_ofNat_eq_true_iff (k : ℕ) :
     isPerfectPower (ofNat k) = true ↔ IsPerfectPower k := by
   rw [isPerfectPower_eq_true_iff, toNat_ofNat]
 
+/-- **`expressAsPower` gives the largest exponent**: for `n ≥ 2`, every exponent `j > 1` with
+`y ^ j = n` divides the returned `k`. -/
+theorem expressAsPower_exponent_dvd {n x : AzNat} {k j y : ℕ}
+    (h : expressAsPower n = some (x, k)) (hn : 2 ≤ n.toNat) (hj : 1 < j)
+    (hy : y ^ j = n.toNat) : j ∣ k := by
+  obtain ⟨-, hxk, hnp⟩ := expressAsPower_eq_some h
+  exact dvd_of_pow_eq_pow (hnp hn) (by omega) (hy.trans hxk.symm)
+
 end Azurite.AzNat

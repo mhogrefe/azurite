@@ -234,8 +234,10 @@ import Azurite.AzInt.Tests.DivMod
 import Azurite.AzInt.Tests.ExtendedGcd
 import Azurite.AzInt.Tests.ExtendedGcd.Binary
 import Azurite.AzInt.Tests.Instances
+import Azurite.AzInt.Tests.NarrowCompare
 import Azurite.AzInt.Tests.NormalizedGcd
 import Azurite.AzInt.Tests.Parse
+import Azurite.AzInt.Tests.PerfectPower
 import Azurite.AzInt.Tests.Pow
 import Azurite.AzInt.Tests.SumProduct
 import Azurite.AzInt.Tests.SweeneyHorner
@@ -333,6 +335,8 @@ import Azurite.AzNat.Tests.MulModPow2.Karatsuba
 import Azurite.AzNat.Tests.MulModPow2.Schoolbook
 import Azurite.AzNat.Tests.MulModPow2.ToomCook3
 import Azurite.AzNat.Tests.MulShrRound
+import Azurite.AzNat.Tests.NarrowCompare
+import Azurite.AzNat.Tests.NarrowDigits
 import Azurite.AzNat.Tests.NormalizedCompare
 import Azurite.AzNat.Tests.OfLimbDigits
 import Azurite.AzNat.Tests.OfLimbDigitsPow2
