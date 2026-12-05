@@ -227,6 +227,7 @@ import Azurite.AzFormula.Tests.LeafFormula
 import Azurite.AzFormula.Tests.Posgcd
 import Azurite.AzFormula.Tests.Prenex
 import Azurite.AzFormula.Tests.ProjBasic
+import Azurite.AzInt.Tests.BalancedMod
 import Azurite.AzInt.Tests.CompareProduct
 import Azurite.AzInt.Tests.CompareProducts
 import Azurite.AzInt.Tests.DivMod
@@ -348,6 +349,7 @@ import Azurite.AzNat.Tests.Prime.NMinusOneTest
 import Azurite.AzNat.Tests.Prime.Pratt
 import Azurite.AzNat.Tests.Prime.Primality
 import Azurite.AzNat.Tests.QuadraticSieve
+import Azurite.AzNat.Tests.RingUnits
 import Azurite.AzNat.Tests.RootInt
 import Azurite.AzNat.Tests.RoundToMultiple
 import Azurite.AzNat.Tests.SchonhageStrassen
@@ -458,6 +460,7 @@ import Azurite.AzZMod.Tests.Parse
 import Azurite.AzZMod.Tests.Pow
 import Azurite.AzZMod.Tests.Quad
 import Azurite.AzZMod.Tests.Sqrt
+import Azurite.AzZMod.Tests.SumProduct
 import Azurite.AzZMod.Tests.ToString
 import Azurite.AzZModPow2.Tests.Basic
 import Azurite.AzZModPow2.Tests.Conversion
@@ -466,6 +469,7 @@ import Azurite.AzZModPow2.Tests.ParsableElement
 import Azurite.AzZModPow2.Tests.Parse
 import Azurite.AzZModPow2.Tests.Pow
 import Azurite.AzZModPow2.Tests.Sqrt
+import Azurite.AzZModPow2.Tests.SumProduct
 import Azurite.AzZModPow2.Tests.ToString
 import Azurite.ExhaustiveGenerator.Tests.AzRanges
 import Azurite.ExhaustiveGenerator.Tests.Basic

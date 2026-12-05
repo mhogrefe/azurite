@@ -26,6 +26,7 @@ import Azurite.Algorithm.FastPow
 import Azurite.Algorithm.Named
 import Azurite.Algorithm.NormalizedGcd
 import Azurite.Algorithm.PrimeSieve
+import Azurite.Algorithm.RingUnits
 import Azurite.Algorithm.SlidingWindowPow
 import Azurite.Algorithm.SlidingWindowPowAzNat
 import Azurite.Algorithm.WindowPowAzNat
@@ -687,6 +688,7 @@ import Azurite.AzFormula.ProjBasic
 import Azurite.AzFormula.Realization
 import Azurite.AzFormula.ToString
 import Azurite.AzInt.Add
+import Azurite.AzInt.BalancedMod
 import Azurite.AzInt.Basic
 import Azurite.AzInt.Compare
 import Azurite.AzInt.CompareProduct
@@ -695,6 +697,7 @@ import Azurite.AzInt.Conversion
 import Azurite.AzInt.DivMod
 import Azurite.AzInt.DivRound
 import Azurite.AzInt.Equiv.Add
+import Azurite.AzInt.Equiv.BalancedMod
 import Azurite.AzInt.Equiv.Basic
 import Azurite.AzInt.Equiv.Compare
 import Azurite.AzInt.Equiv.CompareProduct
@@ -1048,6 +1051,7 @@ import Azurite.AzNat.Equiv.Prime.NMinusOneTest
 import Azurite.AzNat.Equiv.Prime.Pratt
 import Azurite.AzNat.Equiv.Prime.Primality
 import Azurite.AzNat.Equiv.RingEquiv
+import Azurite.AzNat.Equiv.RingUnits
 import Azurite.AzNat.Equiv.RootInt
 import Azurite.AzNat.Equiv.RoundToMultiple
 import Azurite.AzNat.Equiv.SetBit
@@ -1151,6 +1155,7 @@ import Azurite.AzNat.Prime.MillerRabin
 import Azurite.AzNat.Prime.NMinusOneTest
 import Azurite.AzNat.Prime.Pratt
 import Azurite.AzNat.Prime.Primality
+import Azurite.AzNat.RingUnits
 import Azurite.AzNat.RootInt
 import Azurite.AzNat.RoundToMultiple
 import Azurite.AzNat.SetBit
@@ -1431,6 +1436,7 @@ import Azurite.AzZMod.Equiv.Pow
 import Azurite.AzZMod.Equiv.Quad
 import Azurite.AzZMod.Equiv.RingEquiv
 import Azurite.AzZMod.Equiv.Sqrt
+import Azurite.AzZMod.Equiv.SumProduct
 import Azurite.AzZMod.Field
 import Azurite.AzZMod.Fintype
 import Azurite.AzZMod.Instances
@@ -1441,6 +1447,7 @@ import Azurite.AzZMod.Parse
 import Azurite.AzZMod.Pow
 import Azurite.AzZMod.Quad
 import Azurite.AzZMod.Sqrt
+import Azurite.AzZMod.SumProduct
 import Azurite.AzZMod.ToString
 import Azurite.AzZModPow2.Basic
 import Azurite.AzZModPow2.Conversion
@@ -1451,12 +1458,14 @@ import Azurite.AzZModPow2.Equiv.Parse
 import Azurite.AzZModPow2.Equiv.Pow
 import Azurite.AzZModPow2.Equiv.RingEquiv
 import Azurite.AzZModPow2.Equiv.Sqrt
+import Azurite.AzZModPow2.Equiv.SumProduct
 import Azurite.AzZModPow2.Instances
 import Azurite.AzZModPow2.Inv
 import Azurite.AzZModPow2.ParsableElement
 import Azurite.AzZModPow2.Parse
 import Azurite.AzZModPow2.Pow
 import Azurite.AzZModPow2.Sqrt
+import Azurite.AzZModPow2.SumProduct
 import Azurite.AzZModPow2.ToString
 import Azurite.ExhaustiveGenerator.AzRanges
 import Azurite.ExhaustiveGenerator.Basic

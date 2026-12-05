@@ -23,6 +23,7 @@ import Azurite.Benchmark.AzNatAddMul
 import Azurite.Benchmark.AzNatOpSites
 import Azurite.Benchmark.AzNatMulShrRound
 import Azurite.Benchmark.AzNatRoundToMultiple
+import Azurite.Benchmark.AzZModSumProduct
 import Azurite.Benchmark.AzNatDivExact
 import Azurite.Benchmark.AzNatDivPrecomputed
 import Azurite.Benchmark.AzNatMulAlgorithms
@@ -87,7 +88,7 @@ def validBenchmarks : List String :=
    "az_nat_add", "az_nat_add_mod_pow2", "az_nat_add_mod_pow2_residue",
    "az_nat_sub_mod_pow2_residue", "az_nat_mul_mod_pow2_residue",
    "az_nat_mul_mod_pow2_algorithms", "az_nat_square_mod_pow2_algorithms",
-   "az_nat_sub", "az_nat_add_mul", "az_nat_op_sites", "az_nat_mul_shr_round", "az_nat_round_to_multiple", "az_nat_div_exact", "az_nat_div_exact_multi", "az_nat_div_precomputed", "az_nat_div_precomputed_newton", "az_nat_mul_vs_nat", "az_nat_mul_algorithms",
+   "az_nat_sub", "az_nat_add_mul", "az_nat_op_sites", "az_nat_mul_shr_round", "az_nat_round_to_multiple", "az_zmod_sum_product", "az_nat_div_exact", "az_nat_div_exact_multi", "az_nat_div_precomputed", "az_nat_div_precomputed_newton", "az_nat_mul_vs_nat", "az_nat_mul_algorithms",
    "az_nat_mul_algorithms_toomcook3", "az_nat_div_algorithms", "az_nat_div_cross",
    "az_nat_div_newton",
    "az_float_to_string", "az_float_ln", "az_float_ln_series", "az_float_lnp1",
@@ -173,6 +174,7 @@ def main (args : List String) : IO Unit := do
       | "az_nat_op_sites" => Azurite.Benchmark.OpSites.run
       | "az_nat_mul_shr_round" => Azurite.Benchmark.MulShrRound.run
       | "az_nat_round_to_multiple" => Azurite.Benchmark.RoundToMultiple.run
+      | "az_zmod_sum_product" => Azurite.Benchmark.ZModSumProduct.run
       | "az_nat_div_exact" => Azurite.Benchmark.DivExact.run
       | "az_nat_div_exact_multi" => Azurite.Benchmark.DivExact.runMulti
       | "az_nat_div_precomputed" => Azurite.Benchmark.DivPrecomputed.run
