@@ -1424,11 +1424,15 @@ import Azurite.AzVector.GramSchmidt
 import Azurite.AzVector.Operations
 import Azurite.AzVector.ParsableElement
 import Azurite.AzVector.Parse
+import Azurite.AzZMod.AddMul
 import Azurite.AzZMod.Basic
 import Azurite.AzZMod.CastHom
 import Azurite.AzZMod.Conversion
+import Azurite.AzZMod.DivList
+import Azurite.AzZMod.Equiv.AddMul
 import Azurite.AzZMod.Equiv.Basic
 import Azurite.AzZMod.Equiv.Conversion
+import Azurite.AzZMod.Equiv.DivList
 import Azurite.AzZMod.Equiv.Field
 import Azurite.AzZMod.Equiv.Inv
 import Azurite.AzZMod.Equiv.Parse
@@ -1449,8 +1453,10 @@ import Azurite.AzZMod.Quad
 import Azurite.AzZMod.Sqrt
 import Azurite.AzZMod.SumProduct
 import Azurite.AzZMod.ToString
+import Azurite.AzZModPow2.AddMul
 import Azurite.AzZModPow2.Basic
 import Azurite.AzZModPow2.Conversion
+import Azurite.AzZModPow2.Equiv.AddMul
 import Azurite.AzZModPow2.Equiv.Basic
 import Azurite.AzZModPow2.Equiv.Conversion
 import Azurite.AzZModPow2.Equiv.Inv

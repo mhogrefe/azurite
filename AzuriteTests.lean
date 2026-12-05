@@ -451,8 +451,10 @@ import Azurite.AzVector.Tests.DotSign
 import Azurite.AzVector.Tests.DotSignInt
 import Azurite.AzVector.Tests.DotSignRat
 import Azurite.AzVector.Tests.GramSchmidt
+import Azurite.AzZMod.Tests.AddMul
 import Azurite.AzZMod.Tests.Basic
 import Azurite.AzZMod.Tests.Conversion
+import Azurite.AzZMod.Tests.DivList
 import Azurite.AzZMod.Tests.Equiv.Inv
 import Azurite.AzZMod.Tests.Field
 import Azurite.AzZMod.Tests.ParsableElement
@@ -462,6 +464,7 @@ import Azurite.AzZMod.Tests.Quad
 import Azurite.AzZMod.Tests.Sqrt
 import Azurite.AzZMod.Tests.SumProduct
 import Azurite.AzZMod.Tests.ToString
+import Azurite.AzZModPow2.Tests.AddMul
 import Azurite.AzZModPow2.Tests.Basic
 import Azurite.AzZModPow2.Tests.Conversion
 import Azurite.AzZModPow2.Tests.Equiv.Inv
