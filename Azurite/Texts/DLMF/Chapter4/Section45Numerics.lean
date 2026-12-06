@@ -10,9 +10,9 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.Texts.DLMF.Chapter4.Section45
-public import Azurite.AzFloat.Equiv.Interval
-public import Azurite.AzFloat.Equiv.SqrtPiBracket
-public import Azurite.AzFloat.Equiv.Ln10Bracket
+public import Azurite.AzBigExpFloat.Equiv.Interval
+public import Azurite.AzBigExpFloat.Equiv.SqrtPiBracket
+public import Azurite.AzBigExpFloat.Equiv.Ln10Bracket
 public import Mathlib.Analysis.CStarAlgebra.Classes
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
@@ -29,11 +29,11 @@ import all Init.Data.String.Pattern.String
 @[expose] public section
 
 /-!
-# DLMF §4.45(i): the numerical claims, computed by `AzFloat`
+# DLMF §4.45(i): the numerical claims, computed by `AzBigExpFloat`
 
 All numbers are computed by Azurite's own floating-point interval arithmetic at 64 bits
-(`AzFloat.Encl`); the kernel evaluates the enclosures (`decide +kernel`, no `native_decide`) and
-the soundness lemmas of `AzFloat/Equiv/Interval.lean` turn the endpoints into real bounds. DLMF's
+(`AzBigExpFloat.Encl`); the kernel evaluates the enclosures (`decide +kernel`, no `native_decide`) and
+the soundness lemmas of `AzBigExpFloat/Equiv/Interval.lean` turn the endpoints into real bounds. DLMF's
 "`…`" decimals are truncated, so each claim is `d ≤ value < d + 10⁻ᵏ`.
 
 * 4.45.12 (`x = 9.47376`): `x₁ = 0.90000…`, `x₂ = 0.38373…`, `x₃ = 0.18528…`, `x₄ = 0.09185…`
@@ -51,7 +51,7 @@ the soundness lemmas of `AzFloat/Equiv/Interval.lean` turn the endpoints into re
 
 namespace Azurite.DLMF
 
-open Azurite.AzFloat Encl
+open Azurite.AzBigExpFloat Encl
 open scoped Real
 
 /-! ### The enclosures (working precision `w`) -/

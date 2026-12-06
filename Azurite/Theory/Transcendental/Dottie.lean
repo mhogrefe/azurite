@@ -29,7 +29,7 @@ The Dottie number `d = 0.739085…` is the unique real solution of `cos x = x`.
 * `irrational_dottie`: a rational `d ≠ 0` would make `cos d = d` rational, against
   `irrational_cos_rat`.
 
-For `AzFloat/Dottie.lean`.
+For `AzBigExpFloat/Dottie.lean`.
 -/
 
 namespace Azurite

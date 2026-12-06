@@ -9,8 +9,8 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 module
 
-public import Azurite.AzFloat.Basic
-public import Azurite.AzFloat.Constants
+public import Azurite.AzBigExpFloat.Basic
+public import Azurite.AzBigExpFloat.Constants
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux
@@ -21,7 +21,7 @@ public import Azurite.Algorithm.Named
 /-!
 # `AzComplexFloat`: arbitrary-precision complex floating-point numbers
 
-A complex number in rectangular form: a pair of `AzFloat`s.  The two components are
+A complex number in rectangular form: a pair of `AzBigExpFloat`s.  The two components are
 independent floats (each with its own precision, each possibly `NaN` or `±∞`); there is no
 separate "complex infinity".
 
@@ -38,9 +38,9 @@ namespace Azurite
 /-- An arbitrary-precision complex floating-point number `re + im·i`. -/
 structure AzComplexFloat where
   /-- The real part. -/
-  re : AzFloat
+  re : AzBigExpFloat
   /-- The imaginary part. -/
-  im : AzFloat
+  im : AzBigExpFloat
   deriving DecidableEq
 
 /-- Malachite's `Named`. -/
@@ -49,19 +49,19 @@ instance : Named AzComplexFloat := ⟨"AzComplexFloat"⟩
 namespace AzComplexFloat
 
 /-- A real float as a complex one (imaginary part `0`). -/
-def ofFloat (x : AzFloat) : AzComplexFloat := ⟨x, AzFloat.zero⟩
+def ofFloat (x : AzBigExpFloat) : AzComplexFloat := ⟨x, AzBigExpFloat.zero⟩
 
 /-- `0`. -/
-def zero : AzComplexFloat := ⟨AzFloat.zero, AzFloat.zero⟩
+def zero : AzComplexFloat := ⟨AzBigExpFloat.zero, AzBigExpFloat.zero⟩
 
 /-- `1`. -/
-def one : AzComplexFloat := ⟨AzFloat.one, AzFloat.zero⟩
+def one : AzComplexFloat := ⟨AzBigExpFloat.one, AzBigExpFloat.zero⟩
 
 /-- The imaginary unit `i`. -/
-def i : AzComplexFloat := ⟨AzFloat.zero, AzFloat.one⟩
+def i : AzComplexFloat := ⟨AzBigExpFloat.zero, AzBigExpFloat.one⟩
 
 /-- `NaN` in both components. -/
-def nan : AzComplexFloat := ⟨AzFloat.nan, AzFloat.nan⟩
+def nan : AzComplexFloat := ⟨AzBigExpFloat.nan, AzBigExpFloat.nan⟩
 
 instance : Inhabited AzComplexFloat := ⟨zero⟩
 
@@ -72,7 +72,7 @@ def isFinite (z : AzComplexFloat) : Bool := z.re.isFinite && z.im.isFinite
 def isNaN (z : AzComplexFloat) : Bool := z.re.isNaN || z.im.isNaN
 
 /-- Is the number `0`? -/
-def isZero (z : AzComplexFloat) : Bool := decide (z.re = AzFloat.zero ∧ z.im = AzFloat.zero)
+def isZero (z : AzComplexFloat) : Bool := decide (z.re = AzBigExpFloat.zero ∧ z.im = AzBigExpFloat.zero)
 
 /-- Negation (exact). -/
 def neg (z : AzComplexFloat) : AzComplexFloat := ⟨-z.re, -z.im⟩

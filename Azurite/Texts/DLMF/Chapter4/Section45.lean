@@ -22,7 +22,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Base
 The section describes algorithms; what is formalized is the mathematics they rest on: the
 range reductions, identities and series, and (§4.45(iii)) the convergence of Newton's rule. The
 numerical example 4.45.12–4.45.14 and the constants `½ ln 10 = 1.15…`, `½π = 1.57…` are computed
-by `AzFloat` in `Section45Numerics.lean`.
+by `AzBigExpFloat` in `Section45Numerics.lean`.
 
 ## §4.45(i) Real variables
 

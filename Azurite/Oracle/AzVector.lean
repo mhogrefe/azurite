@@ -43,8 +43,8 @@ vectors, indexing, and the string forms, which the two libraries share, and, for
 the entrywise difference and negation and the cross product. For natural vectors, the modular
 operations `mod_*` and `mod_power_of_2_*` are checked against `AzVector (AzZMod m) n` and
 `AzVector (AzZModPow2 k) n`: the entrywise sum, difference, and negation, multiplication by a
-scalar, the dot product, the squared length, and the cross product. Each check reads the vectors of a
-line of Malachite's demo output, builds the `AzVector`s of their dimension, and compares Azurite's
+scalar, the dot product, the squared length, and the cross product. Each check reads the vectors of
+a line of Malachite's demo output, builds the `AzVector`s of their dimension, and compares Azurite's
 result, rendered by its own `toString`, with what Malachite printed. The checks are generic in the
 element type; each takes the parser of the elements' bodies and the elements themselves.
 (`dotSign` has its checks in `Azurite.Oracle.AzNatExtra`.)

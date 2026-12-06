@@ -49,7 +49,7 @@ Pochhammer's symbol `(a)ₙ` is `(ascPochhammer R n).eval a`; the falling factor
 
 * 5.2.3, `γ = lim (1 + 1/2 + ⋯ + 1/n − ln n)` (`dlmf_5_2_3`, Mathlib's
   `Real.tendsto_harmonic_sub_log`) and its 20 decimals `0.57721 56649 01532 86060…`
-  (`dlmf_5_2_3_decimals` = `dlmf_3_12_4`, evaluated in the kernel from AzFloat's enclosure).
+  (`dlmf_5_2_3_decimals` = `dlmf_3_12_4`, evaluated in the kernel from AzBigExpFloat's enclosure).
 
 ## §5.2(iii) Pochhammer's Symbol
 
@@ -340,7 +340,7 @@ theorem dlmf_5_2_3 :
       (𝓝 Real.eulerMascheroniConstant) :=
   Real.tendsto_harmonic_sub_log
 
-/-- **DLMF 5.2.3**: `γ = 0.57721 56649 01532 86060 …` (= `dlmf_3_12_4`, AzFloat's enclosure of
+/-- **DLMF 5.2.3**: `γ = 0.57721 56649 01532 86060 …` (= `dlmf_3_12_4`, AzBigExpFloat's enclosure of
 `γ` evaluated in the kernel). -/
 theorem dlmf_5_2_3_decimals :
     0.57721566490153286060 < Real.eulerMascheroniConstant ∧

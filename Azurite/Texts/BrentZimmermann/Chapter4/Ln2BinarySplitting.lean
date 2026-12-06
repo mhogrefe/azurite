@@ -19,7 +19,7 @@ public import Mathlib.Data.Nat.Cast.Field
 /-!
 # Brent–Zimmermann §4.9.1 (applied): `ln 2` by a Machin-like `atanh` formula
 
-The constant `ln 2` for `AzFloat` is computed from
+The constant `ln 2` for `AzBigExpFloat` is computed from
 
   `ln 2 = 18 atanh(1/26) − 2 atanh(1/4801) + 8 atanh(1/8749)`,
   `atanh(1/q) = ∑_{k≥0} 1/((2k+1) q^(2k+1)) = (1/2) ln((q+1)/(q−1))`,
@@ -43,7 +43,7 @@ What is formalized:
   `ln 2 ∈ [18 S₁ − 2 (S₂ + (4/3) t₂) + 8 S₃, 18 (S₁ + (4/3) t₁) − 2 S₂ + 8 (S₃ + (4/3) t₃)]`
   for any truncation orders `N₁, N₂, N₃`, of width `(4/3)(18 t₁ + 2 t₂ + 8 t₃)`.
 
-Not formalized here: the binary-splitting evaluator over `AzNat` and the `AzFloat` constant
+Not formalized here: the binary-splitting evaluator over `AzNat` and the `AzBigExpFloat` constant
 (next steps), and the irrationality of `ln 2` (not in Mathlib; the rounding loop takes fuel).
 -/
 

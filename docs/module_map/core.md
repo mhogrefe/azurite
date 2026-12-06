@@ -3,101 +3,101 @@
 The full entries behind the one-line rows of [`module_map.md`](../module_map.md).
 
 <a id="core-1"></a>
-### `AzFloat/Agm`
+### `AzBigExpFloat/Agm`
 
-**The arithmetic–geometric mean** `agmPrecRound x y p mode`, `agm x y p` (MCA §4.8): an interval iteration at working precision `w` (`AgmBounds`, `agmStep` rounds lower bounds down and upper bounds up, so `aLo ≤ a_n ≤ aHi`, `bLo ≤ b_n ≤ bHi`; also the rounded-down point iteration `agmStepLo`/`agmIterLoN` on a single pair, used by `AzFloat/LnBracket`), the bracket `bLo ≤ AGM ≤ aHi` after `≥ 1` steps (`agmApprox`, stopping test `agmConverged` for speed only), the backed Ziv loop (`agmFuel p` = four doublings from `p + 64`, then the certified loop), special values (`NaN` for negatives and `AGM(∞, 0)`, `0` for a zero argument, `∞` for an infinite one, `AGM(x, x) = x` exactly). Two more variants share the engine (`agmApproxFrom` from any initial enclosure, rationals seeded by `ratBounds q w = (⌊q⌋_w, ⌈q⌉_w)`): `agmRatPrecRound q₁ q₂` (two `AzRat`s; `q₁ = q₂` is exact `ofAzRatRound`) and `agmFloatRatPrecRound x q` (`AzFloat` and `AzRat`; the exact case `x = q` is detected by the correctly rounded `x − q` at one bit, no materialization of `x` as a rational). Tests: `AzFloat/Tests/Agm`. **2026-12-02, fuel-free**: the bracket is in `AzFloat/AgmBracket` (enclosure proofs in `AzFloat/Equiv/AgmBracket`, the former `Equiv/Agm`); `AzFloat/Agm` has `agmPrecRound`, `agmRatPrecRound`, `agmFloatRatPrecRound` (and `agm`, `agmRat`, `agmFloatRat`) with `zivLoopBacked` in the last branch: the AGM of two distinct positive rationals is irrational (`Azurite.Schneider.irrational_AGM`, `Theory/Schneider`), so the loop has a termination certificate from the negated branch conditions (`AzFloat/Equiv/AgmCertificate`: `agm_vals`, `agmApprox_cert`, `agmRatApprox_cert`, `agmFloatRatApprox_cert`) and the functions are correctly rounded unconditionally (`AzFloat/Equiv/Agm`: **`agmPrecRound_eq_liftVal₂`**, **`agmRatPrecRound_eq_liftVal₀`**, **`agmFloatRatPrecRound_eq_roundVal`**). The variants with explicit fuel (`…PrecRoundFuel`), their `ZivSpec`s (`Equiv/AgmSpec`) and the `…_eq_or` statements are removed. The run time is that of the fuel loop (the certified loop only runs if the fuel is exhausted), UNTIMED.
+**The arithmetic–geometric mean** `agmPrecRound x y p mode`, `agm x y p` (MCA §4.8): an interval iteration at working precision `w` (`AgmBounds`, `agmStep` rounds lower bounds down and upper bounds up, so `aLo ≤ a_n ≤ aHi`, `bLo ≤ b_n ≤ bHi`; also the rounded-down point iteration `agmStepLo`/`agmIterLoN` on a single pair, used by `AzBigExpFloat/LnBracket`), the bracket `bLo ≤ AGM ≤ aHi` after `≥ 1` steps (`agmApprox`, stopping test `agmConverged` for speed only), the backed Ziv loop (`agmFuel p` = four doublings from `p + 64`, then the certified loop), special values (`NaN` for negatives and `AGM(∞, 0)`, `0` for a zero argument, `∞` for an infinite one, `AGM(x, x) = x` exactly). Two more variants share the engine (`agmApproxFrom` from any initial enclosure, rationals seeded by `ratBounds q w = (⌊q⌋_w, ⌈q⌉_w)`): `agmRatPrecRound q₁ q₂` (two `AzRat`s; `q₁ = q₂` is exact `ofAzRatRound`) and `agmFloatRatPrecRound x q` (`AzBigExpFloat` and `AzRat`; the exact case `x = q` is detected by the correctly rounded `x − q` at one bit, no materialization of `x` as a rational). Tests: `AzBigExpFloat/Tests/Agm`. **2026-12-02, fuel-free**: the bracket is in `AzBigExpFloat/AgmBracket` (enclosure proofs in `AzBigExpFloat/Equiv/AgmBracket`, the former `Equiv/Agm`); `AzBigExpFloat/Agm` has `agmPrecRound`, `agmRatPrecRound`, `agmFloatRatPrecRound` (and `agm`, `agmRat`, `agmFloatRat`) with `zivLoopBacked` in the last branch: the AGM of two distinct positive rationals is irrational (`Azurite.Schneider.irrational_AGM`, `Theory/Schneider`), so the loop has a termination certificate from the negated branch conditions (`AzBigExpFloat/Equiv/AgmCertificate`: `agm_vals`, `agmApprox_cert`, `agmRatApprox_cert`, `agmFloatRatApprox_cert`) and the functions are correctly rounded unconditionally (`AzBigExpFloat/Equiv/Agm`: **`agmPrecRound_eq_liftVal₂`**, **`agmRatPrecRound_eq_liftVal₀`**, **`agmFloatRatPrecRound_eq_roundVal`**). The variants with explicit fuel (`…PrecRoundFuel`), their `ZivSpec`s (`Equiv/AgmSpec`) and the `…_eq_or` statements are removed. The run time is that of the fuel loop (the certified loop only runs if the fuel is exhausted), UNTIMED.
 
 <a id="core-2"></a>
-### `AzFloat/Equiv/Agm`
+### `AzBigExpFloat/Equiv/Agm`
 
-`Spec.agm` (extended-real specification) with its special-value lemmas; directed-rounding facts `roundVal_floor_spec`/`roundVal_ceiling_spec` and the operation versions (`addFloor_spec`, `mulCeiling_spec`, `sqrtFloor_spec`, …); the enclosure invariant `Encloses` preserved by `agmStep` (monotonicity of the AGM step) and `agmIter`; `agmApprox_spec` (strict lower end via `agmB_lt_AGM`); the main theorem `agmPrecRound_eq_or`: `agmPrecRound x y p mode = liftVal₂ Spec.agm x y p mode ∨ = (nan, .eq)`; for the variants `agmRatPrecRound_eq_or` (against `liftVal₀ (Spec.agm q₁ q₂)`) and `agmFloatRatPrecRound_eq_or` (against `roundVal p mode (x.toVal.bind fun a => Spec.agm a q)`), via `ratBounds_spec`, `agmApproxFrom_spec`, `azRat_lt_zero_iff`/`azRat_eq_zero_iff` (from `AzRat.cmp_eq_compare`, `toRat_injective`), `isZero_iff_toVal` and `subRat_isZero_iff` (`subRatPrecRound x q 1 .Floor` is zero iff `x = q`, by `eq_zero_of_roundFloor_eq_zero`). `AzFloat/Equiv/Ziv` gains `zivLoop_eq_of_ne_nan` (the fuel loop is correct whenever it does not give up).
+`Spec.agm` (extended-real specification) with its special-value lemmas; directed-rounding facts `roundVal_floor_spec`/`roundVal_ceiling_spec` and the operation versions (`addFloor_spec`, `mulCeiling_spec`, `sqrtFloor_spec`, …); the enclosure invariant `Encloses` preserved by `agmStep` (monotonicity of the AGM step) and `agmIter`; `agmApprox_spec` (strict lower end via `agmB_lt_AGM`); the main theorem `agmPrecRound_eq_or`: `agmPrecRound x y p mode = liftVal₂ Spec.agm x y p mode ∨ = (nan, .eq)`; for the variants `agmRatPrecRound_eq_or` (against `liftVal₀ (Spec.agm q₁ q₂)`) and `agmFloatRatPrecRound_eq_or` (against `roundVal p mode (x.toVal.bind fun a => Spec.agm a q)`), via `ratBounds_spec`, `agmApproxFrom_spec`, `azRat_lt_zero_iff`/`azRat_eq_zero_iff` (from `AzRat.cmp_eq_compare`, `toRat_injective`), `isZero_iff_toVal` and `subRat_isZero_iff` (`subRatPrecRound x q 1 .Floor` is zero iff `x = q`, by `eq_zero_of_roundFloor_eq_zero`). `AzBigExpFloat/Equiv/Ziv` gains `zivLoop_eq_of_ne_nan` (the fuel loop is correct whenever it does not give up).
 
 <a id="core-3"></a>
-### `AzFloat/GaussConstant`
+### `AzBigExpFloat/GaussConstant`
 
-**Gauss's constant** `G = 1/AGM(1, √2) = Γ(1/4)²/(2π)^(3/2)`: `gaussConstantPrecRound p mode`, `gaussConstant p`. The AGM engine of `AzFloat/Agm` seeded with `one` and the floor/ceiling of `√2` at the working precision (`sqrt2PrecRound`); the bracket is `⌊1/aHi⌋_w ≤ G ≤ ⌈1/bLo⌉_w` (`gaussApprox`); Ziv's loop with fuel `agmFuel p` (`G` is transcendental by Chudnovsky's algebraic independence of `π` and `Γ(1/4)`, the CM case of the general AGM theorem — at first not formalized, so the original spec was "correctly rounded or `NaN`"; superseded, see the end of this paragraph). Tests: `AzFloat/Tests/GaussConstant`. **Since 2026-11-19 free of fuel** (`zivLoopBacked`, `gaussApprox_cert`): `gaussConstantPrecRound_eq_liftVal₀`.
+**Gauss's constant** `G = 1/AGM(1, √2) = Γ(1/4)²/(2π)^(3/2)`: `gaussConstantPrecRound p mode`, `gaussConstant p`. The AGM engine of `AzBigExpFloat/Agm` seeded with `one` and the floor/ceiling of `√2` at the working precision (`sqrt2PrecRound`); the bracket is `⌊1/aHi⌋_w ≤ G ≤ ⌈1/bLo⌉_w` (`gaussApprox`); Ziv's loop with fuel `agmFuel p` (`G` is transcendental by Chudnovsky's algebraic independence of `π` and `Γ(1/4)`, the CM case of the general AGM theorem — at first not formalized, so the original spec was "correctly rounded or `NaN`"; superseded, see the end of this paragraph). Tests: `AzBigExpFloat/Tests/GaussConstant`. **Since 2026-11-19 free of fuel** (`zivLoopBacked`, `gaussApprox_cert`): `gaussConstantPrecRound_eq_liftVal₀`.
 
 <a id="core-4"></a>
-### `AzFloat/Equiv/GaussConstant`
+### `AzBigExpFloat/Equiv/GaussConstant`
 
 `gaussConstantPrecRound_eq_liftVal₀` (`= liftVal₀ (1/AGM(1, √2))`, never `NaN`), via `gaussApprox_spec` (enclosure + the lower end strictly below `G`, from the new `AGM_lt_agmA`) and the invariant `LowerGeOne` (lower bounds stay `≥ 1`, so `1/bLo` is finite); directed-rounding helpers `roundVal_floor_ge`, `addFloor_ge`, `mulFloor_ge`, `sqrtFloor_ge`, `divFloor_spec`, `divCeiling_spec`; `gaussConstant_eq_ellipticK : 1/AGM(1, √2) = √2 K(1/√2)/π`.
 
 <a id="core-5"></a>
-### `AzFloat/Gelfond`
+### `AzBigExpFloat/Gelfond`
 
-**Gelfond's constant `e^π`**: `gelfondPrecRound p mode`, `gelfond p`. `gelfondBracket w = expOfBracket (piBracket w) w` (`AzFloat/ExpApprox`); Ziv's loop with fuel `gelfondFuel p = zivFuel (16 (p + 64))` — the termination certificate would need the irrationality of `e^π` (Gelfond's theorem, not in Mathlib; see the pending-irrationality ledger in `docs/azfloat_plan.md`). `(nan, .eq)` at precision `0`. Tests: `AzFloat/Tests/Gelfond`. **Since 2026-11-19 free of fuel** (`irrational_exp_pi`, `zivLoopBacked`): `gelfondPrecRound_eq_liftVal₀`.
+**Gelfond's constant `e^π`**: `gelfondPrecRound p mode`, `gelfond p`. `gelfondBracket w = expOfBracket (piBracket w) w` (`AzBigExpFloat/ExpApprox`); Ziv's loop with fuel `gelfondFuel p = zivFuel (16 (p + 64))` — the termination certificate would need the irrationality of `e^π` (Gelfond's theorem, not in Mathlib; see the pending-irrationality ledger in `docs/azfloat_plan.md`). `(nan, .eq)` at precision `0`. Tests: `AzBigExpFloat/Tests/Gelfond`. **Since 2026-11-19 free of fuel** (`irrational_exp_pi`, `zivLoopBacked`): `gelfondPrecRound_eq_liftVal₀`.
 
 <a id="core-6"></a>
-### `AzFloat/GelfondSchneider`
+### `AzBigExpFloat/GelfondSchneider`
 
-**The Gelfond–Schneider constant `2^√2`**: `gelfondSchneiderPrecRound p mode`, `gelfondSchneider p`. `sqrt2Ln2Bracket w` = the floats below and above `√2` times the ends of `ln2Bracket w` (directed products), `gelfondSchneiderBracket = expOfBracket` of it; Ziv's loop with fuel `gelfondSchneiderFuel p = zivFuel (16 (p + 64))` — the termination certificate would need the irrationality of `2^√2` (the Gelfond–Schneider theorem, not in Mathlib; pending-irrationality ledger). `(nan, .eq)` at precision `0`. Tests: `AzFloat/Tests/GelfondSchneider`. **Since 2026-11-19 free of fuel** (`irrational_two_rpow_sqrt_two`): `gelfondSchneiderPrecRound_eq_liftVal₀`.
+**The Gelfond–Schneider constant `2^√2`**: `gelfondSchneiderPrecRound p mode`, `gelfondSchneider p`. `sqrt2Ln2Bracket w` = the floats below and above `√2` times the ends of `ln2Bracket w` (directed products), `gelfondSchneiderBracket = expOfBracket` of it; Ziv's loop with fuel `gelfondSchneiderFuel p = zivFuel (16 (p + 64))` — the termination certificate would need the irrationality of `2^√2` (the Gelfond–Schneider theorem, not in Mathlib; pending-irrationality ledger). `(nan, .eq)` at precision `0`. Tests: `AzBigExpFloat/Tests/GelfondSchneider`. **Since 2026-11-19 free of fuel** (`irrational_two_rpow_sqrt_two`): `gelfondSchneiderPrecRound_eq_liftVal₀`.
 
 <a id="core-7"></a>
-### `AzFloat/Equiv/GelfondSchneider`
+### `AzBigExpFloat/Equiv/GelfondSchneider`
 
 `sqrt2Ln2Bracket_spec` (strict enclosure of width `≤ 1`: the float below `√2` is rational, `irrational_sqrt_two`), `gelfondSchneiderBracket_spec` (`expOfBracket_spec`, `two_rpow_eq_exp`), `gelfondSchneiderApprox_spec`, **`gelfondSchneiderPrecRound_eq_or`** (`= liftVal₀ (some (2^√2))` or `(nan, .eq)`).
 
 <a id="core-8"></a>
-### `AzFloat/Ramanujan`
+### `AzBigExpFloat/Ramanujan`
 
-**Ramanujan's constant `e^(π √163)`**: `ramanujanPrecRound p mode`, `ramanujan p`. `piSqrt163Bracket w` = the `π` bracket times `sqrtBracket` at the exact float `163` (directed products), `ramanujanBracket = expOfBracket` of it; Ziv's loop with fuel `ramanujanFuel p` (irrationality pending: Gelfond–Schneider). The constant is within `7.5 · 10^(−13)` of `640320³ + 744`, so the first Ziv level succeeds only from precision about `100` on. `(nan, .eq)` at precision `0`. Tests: `AzFloat/Tests/Ramanujan`. **Since 2026-11-19 free of fuel** (`irrational_exp_pi_sqrt`): `ramanujanPrecRound_eq_liftVal₀`.
+**Ramanujan's constant `e^(π √163)`**: `ramanujanPrecRound p mode`, `ramanujan p`. `piSqrt163Bracket w` = the `π` bracket times `sqrtBracket` at the exact float `163` (directed products), `ramanujanBracket = expOfBracket` of it; Ziv's loop with fuel `ramanujanFuel p` (irrationality pending: Gelfond–Schneider). The constant is within `7.5 · 10^(−13)` of `640320³ + 744`, so the first Ziv level succeeds only from precision about `100` on. `(nan, .eq)` at precision `0`. Tests: `AzBigExpFloat/Tests/Ramanujan`. **Since 2026-11-19 free of fuel** (`irrational_exp_pi_sqrt`): `ramanujanPrecRound_eq_liftVal₀`.
 
 <a id="core-9"></a>
-### `AzFloat/DottieBracket`
+### `AzBigExpFloat/DottieBracket`
 
 **The bracket of the Dottie number**: `dottieMvt n W` (`[n − δ, n + δ]`, `δ ≥ \|n − cos n\|` from `cosBracket`), the unverified Newton candidate (`dottieNewtonStep`, `dottieRefine`, `dottieCandidate`), the contracting fallback `x ← cos x` (`dottieIterStep`, `dottieIter`), `dottieClamp`, `dottieBracket`, `dottieApprox`.
 
 <a id="core-10"></a>
-### `AzFloat/EulerGamma`
+### `AzBigExpFloat/EulerGamma`
 
-- **Euler's constant `γ`**: `eulerGammaPrecRound p mode`, `eulerGamma p`. **Sweeney's method**: `γ = ∑_{k≥0} (−1)^k n^(k+1)/((k+1)(k+1)!) − ln n − E₁(n)` with `0 ≤ E₁(n) ≤ e^(−n)/n` (`Theory/Transcendental/EulerGamma`); at working precision `w`, `n = eulerGammaArg w = nextSmooth (eulerGammaN w)`, the least integer with no prime factor above `7` from `eulerGammaN w = ⌊7(w+5)/10⌋ + 1` on (so `E₁(n) ≤ 2^(−w−5)`), `N = eulerGammaTermsOf n = 37⌈n/10⌉ − 1` terms (tail `≤ 2^(−w−8)`); the partial sum enclosed by the **truncated backward recurrence** `AzInt.sweeneyHornerEncl` (`AzInt/SweeneyHorner`) at `V = eulerGammaWork w n = w + 16 + ⌊13n/9⌋ + 2⌊lg n⌋` bits with long blocks of `eulerGammaBlockBits V` bits, its two fractions turned into floats by `fracFloor`/`fracCeil` at `k = eulerGammaBits w n` bits; `ln n` by `lnNatBracket` (`lnSmoothBracket` of `AzFloat/LnSmooth` for such `n`, else `lnBracketOf` = `lnBracket` with the float's own exponent); `eulerGammaBracket w = eulerGammaBracketAt w (eulerGammaArg w) = [⌊⌊S_lo − L_hi⌋ − 2^(−w−4)⌋, ⌈⌈S_hi + 2^(−w−4)⌉ − L_lo⌉]`.
+- **Euler's constant `γ`**: `eulerGammaPrecRound p mode`, `eulerGamma p`. **Sweeney's method**: `γ = ∑_{k≥0} (−1)^k n^(k+1)/((k+1)(k+1)!) − ln n − E₁(n)` with `0 ≤ E₁(n) ≤ e^(−n)/n` (`Theory/Transcendental/EulerGamma`); at working precision `w`, `n = eulerGammaArg w = nextSmooth (eulerGammaN w)`, the least integer with no prime factor above `7` from `eulerGammaN w = ⌊7(w+5)/10⌋ + 1` on (so `E₁(n) ≤ 2^(−w−5)`), `N = eulerGammaTermsOf n = 37⌈n/10⌉ − 1` terms (tail `≤ 2^(−w−8)`); the partial sum enclosed by the **truncated backward recurrence** `AzInt.sweeneyHornerEncl` (`AzInt/SweeneyHorner`) at `V = eulerGammaWork w n = w + 16 + ⌊13n/9⌋ + 2⌊lg n⌋` bits with long blocks of `eulerGammaBlockBits V` bits, its two fractions turned into floats by `fracFloor`/`fracCeil` at `k = eulerGammaBits w n` bits; `ln n` by `lnNatBracket` (`lnSmoothBracket` of `AzBigExpFloat/LnSmooth` for such `n`, else `lnBracketOf` = `lnBracket` with the float's own exponent); `eulerGammaBracket w = eulerGammaBracketAt w (eulerGammaArg w) = [⌊⌊S_lo − L_hi⌋ − 2^(−w−4)⌋, ⌈⌈S_hi + 2^(−w−4)⌉ − L_lo⌉]`.
 - Ziv's loop from `max (p + 16) 64` bits with fuel `eulerGammaFuel p = zivFuel (16 (p + 64))` — the termination certificate would need the irrationality of `γ`, an open problem.
 - `(nan, .eq)` at precision `0`. 2026-11-17: 2.7–5× faster than the exact binary splitting it replaced (0.10 ms at 53 bits, 1.48 ms at 1000, 212 ms at 20000).
 - The alternative of Brent–McMillan waits for the theory of `I₀`, `K₀` (DLMF Chapter 10).
-- Tests: `AzFloat/Tests/EulerGamma`. Benchmark: `az_float_euler_gamma`.
+- Tests: `AzBigExpFloat/Tests/EulerGamma`. Benchmark: `az_float_euler_gamma`.
 
 <a id="core-11"></a>
-### `AzFloat/LnSmooth`
+### `AzBigExpFloat/LnSmooth`
 
-**`ln` of an integer with no prime factor above `7`**: `lnSmoothBracket a b c d k` encloses `ln (2^a 3^b 5^c 7^d)` as an integer combination of four `atanh` series, `ln 2 = 2(72 A₂₅₁ + 27 A₄₄₉ − 19 A₄₈₀₁ + 31 A₈₇₄₉)`, `ln 3 = 2(114, 43, −30, 49)`, `ln 5 = 2(167, 63, −44, 72)`, `ln 7 = 2(202, 76, −53, 87)` with `A_x = atanh(1/x)` (`(x+1)/(x−1)` is `252/250`, `450/448`, `4802/4800`, `8750/8748`; exponent matrix of determinant `±1`); `atanhInvBracket q k` (one series: `AzNat.atanhNumDen`, `seriesBracket`, tail `2^(−k−5)`, `atanhInvTerms`), working at `k + ⌊lg ∑K⌋ + 8` bits; `divOut`, `smoothExps`, `isSmooth`, `nextSmooth` (least such integer `≥ n`). About the cost of `ln2Bracket`; `0.19` ms at 1000 bits and `10.6` ms at 20000 against `0.56` and `48.6` for the general `lnBracket`. Proofs (`AzFloat/Equiv/LnSmooth`): `atanhInvBracket_spec`, `two_mul_atanhInv_251/449/4801/8749`, `smooth_log_eq`, **`lnSmoothBracket_spec`** (validity; no width bound), `le_nextSmooth`. Tests: `AzFloat/Tests/LnSmooth`. Used by Euler's constant.
+**`ln` of an integer with no prime factor above `7`**: `lnSmoothBracket a b c d k` encloses `ln (2^a 3^b 5^c 7^d)` as an integer combination of four `atanh` series, `ln 2 = 2(72 A₂₅₁ + 27 A₄₄₉ − 19 A₄₈₀₁ + 31 A₈₇₄₉)`, `ln 3 = 2(114, 43, −30, 49)`, `ln 5 = 2(167, 63, −44, 72)`, `ln 7 = 2(202, 76, −53, 87)` with `A_x = atanh(1/x)` (`(x+1)/(x−1)` is `252/250`, `450/448`, `4802/4800`, `8750/8748`; exponent matrix of determinant `±1`); `atanhInvBracket q k` (one series: `AzNat.atanhNumDen`, `seriesBracket`, tail `2^(−k−5)`, `atanhInvTerms`), working at `k + ⌊lg ∑K⌋ + 8` bits; `divOut`, `smoothExps`, `isSmooth`, `nextSmooth` (least such integer `≥ n`). About the cost of `ln2Bracket`; `0.19` ms at 1000 bits and `10.6` ms at 20000 against `0.56` and `48.6` for the general `lnBracket`. Proofs (`AzBigExpFloat/Equiv/LnSmooth`): `atanhInvBracket_spec`, `two_mul_atanhInv_251/449/4801/8749`, `smooth_log_eq`, **`lnSmoothBracket_spec`** (validity; no width bound), `le_nextSmooth`. Tests: `AzBigExpFloat/Tests/LnSmooth`. Used by Euler's constant.
 
 <a id="core-12"></a>
-### `AzFloat/LnGamma`
+### `AzBigExpFloat/LnGamma`
 
 - **`ln Γ(x)` for `x > 0`** (DLMF §5.2, §5.11): `lnGammaPrecRound x p mode`, `lnGamma x`.
-- Bracket `lnGammaBracket x e w` (`AzFloat/LnGammaBracket`): shift `δ = lnGammaShift x e L` to `y = x + δ ≥ 2^L` (`2^L ∈ (w/4, w/2]`, `lnGammaShiftExp`), `ln Γ(x) = ln Γ(y) − ln P`, `P = x(x+1)⋯(x+δ−1)` (`risingEncl`; `½ ln 2π − ln P = ½ ln (2π/P²)` shares one `lnOfEncl`), and Stirling `ln Γ(y) = (y − ½) ln y − y + ½ ln 2π + ∑ (−1)^(k+1) a_k/y^(2k−1) + r` with `a_k = T_k/((2k−1)(4^(2k) − 2^(2k)))` from `AzNat.tangentNumbers` (`stirlingTermEncl`); `stirlingSumLoop` adds terms until one is below `2^(−w−16)` or the table (`lnGammaTerms`) ends, and that term bounds the remainder on its side — valid at any stopping index. All on `Encl` at `V = w + 2L + 8 + 2⌊lg w⌋` bits. Special values: `0` at `x = 1, 2`; `+∞` at `0` and `+∞`; `NaN` for `x < 0`. Ziv loop with fuel (`lnGammaFuel = 10` doublings) from `max 64 (p + 32 + lnGammaCancelBits)` (the bits lost near the zeros `1`, `2`). Proofs: `Theory/Transcendental/LogGammaStirling` (`stirlingCoeffT`, `bernoulli_div_eq_stirlingCoeffT`, **`stirlingMu_eq_sum_add`**: remainder between `0` and the first omitted term, from `DLMF.dlmf_5_11_ii_real`), `AzFloat/Equiv/LnGammaBracket` (`risingEncl_spec`, `stirlingTermEncl_spec`, `stirlingSumLoop_spec`, `lnGammaStirlingEncl_spec`, **`lnGammaBracket_spec`** — for every `e`, `w ≥ 64`; no width bound), `AzFloat/Equiv/LnGamma` (`Spec.lnGamma`, `lnGammaApprox_spec`, **`lnGammaPrecRound_eq_or`**: correctly rounded or `(nan, .eq)`). Tests: `AzFloat/Tests/LnGamma`. Benchmark: `az_float_ln_gamma` — 0.37 ms at 53 bits, 0.8–1.0 ms at 200, 9 ms at 1000, 60 ms at 2000 for `x` of order 1 (the tangent table is 60 % of it at 2000 bits); 0.22–0.26 ms at 53 bits for large `x`. **2026-11-19**: `lnGammaPrecRoundFuel` (explicit fuel; a certified loop at the integers `n ≥ 3`, `lnGammaPrecRound_eq_of_isInteger`), `lnGammaPrecRoundFuel_zivSpec`; `lnGammaApproxOf`, `lnGammaApprox` are now in `AzFloat/LnGammaBracket`.
+- Bracket `lnGammaBracket x e w` (`AzBigExpFloat/LnGammaBracket`): shift `δ = lnGammaShift x e L` to `y = x + δ ≥ 2^L` (`2^L ∈ (w/4, w/2]`, `lnGammaShiftExp`), `ln Γ(x) = ln Γ(y) − ln P`, `P = x(x+1)⋯(x+δ−1)` (`risingEncl`; `½ ln 2π − ln P = ½ ln (2π/P²)` shares one `lnOfEncl`), and Stirling `ln Γ(y) = (y − ½) ln y − y + ½ ln 2π + ∑ (−1)^(k+1) a_k/y^(2k−1) + r` with `a_k = T_k/((2k−1)(4^(2k) − 2^(2k)))` from `AzNat.tangentNumbers` (`stirlingTermEncl`); `stirlingSumLoop` adds terms until one is below `2^(−w−16)` or the table (`lnGammaTerms`) ends, and that term bounds the remainder on its side — valid at any stopping index. All on `Encl` at `V = w + 2L + 8 + 2⌊lg w⌋` bits. Special values: `0` at `x = 1, 2`; `+∞` at `0` and `+∞`; `NaN` for `x < 0`. Ziv loop with fuel (`lnGammaFuel = 10` doublings) from `max 64 (p + 32 + lnGammaCancelBits)` (the bits lost near the zeros `1`, `2`). Proofs: `Theory/Transcendental/LogGammaStirling` (`stirlingCoeffT`, `bernoulli_div_eq_stirlingCoeffT`, **`stirlingMu_eq_sum_add`**: remainder between `0` and the first omitted term, from `DLMF.dlmf_5_11_ii_real`), `AzBigExpFloat/Equiv/LnGammaBracket` (`risingEncl_spec`, `stirlingTermEncl_spec`, `stirlingSumLoop_spec`, `lnGammaStirlingEncl_spec`, **`lnGammaBracket_spec`** — for every `e`, `w ≥ 64`; no width bound), `AzBigExpFloat/Equiv/LnGamma` (`Spec.lnGamma`, `lnGammaApprox_spec`, **`lnGammaPrecRound_eq_or`**: correctly rounded or `(nan, .eq)`). Tests: `AzBigExpFloat/Tests/LnGamma`. Benchmark: `az_float_ln_gamma` — 0.37 ms at 53 bits, 0.8–1.0 ms at 200, 9 ms at 1000, 60 ms at 2000 for `x` of order 1 (the tangent table is 60 % of it at 2000 bits); 0.22–0.26 ms at 53 bits for large `x`. **2026-11-19**: `lnGammaPrecRoundFuel` (explicit fuel; a certified loop at the integers `n ≥ 3`, `lnGammaPrecRound_eq_of_isInteger`), `lnGammaPrecRoundFuel_zivSpec`; `lnGammaApproxOf`, `lnGammaApprox` are now in `AzBigExpFloat/LnGammaBracket`.
 
 <a id="core-13"></a>
-### `AzFloat/LnGammaRat`
+### `AzBigExpFloat/LnGammaRat`
 
-**`ln Γ(q)` for an `AzRat` `q > 0`**: `lnGammaRatPrecRound q p mode`, `lnGammaRat q p`. `lnGammaRatBracket q w` = `lnGammaBracketEncl` (the float bracket, generalised to an enclosure of the argument with a positive lower end; `lnGammaBracket x e w` is its instance at `Encl.exact x`) on `lnGammaRatEncl q w`, the directed roundings of `q` at `w + 32` bits — exact for a dyadic `q`, so the results then equal the float function's. Special values: `0` at `q = 1, 2` (tested as `(q − 1).num = 0`, `(q − 1 − 1).num = 0`); `+∞` at `0`; `NaN` for `q < 0`. Ziv loop with fuel (`lnGammaFuel`) from `max 64 (p + 32 + lnGammaRatCancelBits q)` (bits lost near `1` and `2`, from the exact `q − 1`, `q − 2`). Proofs: `AzFloat/Equiv/LnGammaBracket` (**`lnGammaBracketEncl_spec`**), `AzFloat/Equiv/LnGamma` (`lnGammaApproxOf_spec`), `AzFloat/Equiv/LnGammaRat` (`lnGammaRatEncl_spec`, `lnGammaRatBracket_spec`, **`lnGammaRatPrecRound_eq_or`**: correctly rounded `Spec.lnGamma q` or `(nan, .eq)`). Tests: `AzFloat/Tests/LnGammaRat`. UNTIMED. **2026-11-19**: `lnGammaRatPrecRoundFuel` (certified at the integers `n ≥ 3`, `lnGammaRatPrecRound_eq_of_den_one`), `lnGammaRatPrecRoundFuel_zivSpec`; `lnGammaRatBracket`, `lnGammaRatApprox` are now in `AzFloat/LnGammaBracket`.
+**`ln Γ(q)` for an `AzRat` `q > 0`**: `lnGammaRatPrecRound q p mode`, `lnGammaRat q p`. `lnGammaRatBracket q w` = `lnGammaBracketEncl` (the float bracket, generalised to an enclosure of the argument with a positive lower end; `lnGammaBracket x e w` is its instance at `Encl.exact x`) on `lnGammaRatEncl q w`, the directed roundings of `q` at `w + 32` bits — exact for a dyadic `q`, so the results then equal the float function's. Special values: `0` at `q = 1, 2` (tested as `(q − 1).num = 0`, `(q − 1 − 1).num = 0`); `+∞` at `0`; `NaN` for `q < 0`. Ziv loop with fuel (`lnGammaFuel`) from `max 64 (p + 32 + lnGammaRatCancelBits q)` (bits lost near `1` and `2`, from the exact `q − 1`, `q − 2`). Proofs: `AzBigExpFloat/Equiv/LnGammaBracket` (**`lnGammaBracketEncl_spec`**), `AzBigExpFloat/Equiv/LnGamma` (`lnGammaApproxOf_spec`), `AzBigExpFloat/Equiv/LnGammaRat` (`lnGammaRatEncl_spec`, `lnGammaRatBracket_spec`, **`lnGammaRatPrecRound_eq_or`**: correctly rounded `Spec.lnGamma q` or `(nan, .eq)`). Tests: `AzBigExpFloat/Tests/LnGammaRat`. UNTIMED. **2026-11-19**: `lnGammaRatPrecRoundFuel` (certified at the integers `n ≥ 3`, `lnGammaRatPrecRound_eq_of_den_one`), `lnGammaRatPrecRoundFuel_zivSpec`; `lnGammaRatBracket`, `lnGammaRatApprox` are now in `AzBigExpFloat/LnGammaBracket`.
 
 <a id="core-14"></a>
-### `AzFloat/Gamma`
+### `AzBigExpFloat/Gamma`
 
 - **`Γ(x)` and `1/Γ(x)`** (DLMF §5.2, §5.5): `gammaPrecRound x p mode`, `gamma x`, `reciprocalGammaPrecRound x p mode`, `reciprocalGamma x`.
 - Special values: `Γ(0) = Γ(+∞) = +∞`, `NaN` at the poles `−1, −2, …` and at `−∞`; `1/Γ = 0` at `0, −1, −2, …` and `+∞`, `NaN` at `−∞`.
 - Positive integers `n ≤ gammaIntBound p = 8p + 2048` exactly: `Γ(n)` = the rounded `AzNat.factorial (n − 1)` (`.eq` when it fits), `1/Γ(n)` by one division (`gammaSmallInt`).
 - Tiny arguments (`gammaTiny?`, `reciprocalGammaTiny?`): one `roundingPossible` test from `1/x − 2 < Γ(x) < 1/x` and `x < 1/Γ(x) < x + x²`, cost independent of the exponent.
-- Otherwise a Ziv loop with fuel (`gammaFuel = 10`) on `gammaApprox` (`AzFloat/GammaBracket`): `x > 0`: `exp (± ln Γ(x))` with `lnGammaBracket` at `gammaLnBits e` extra bits (`gammaExpEncl`, `expOfBracket`); `x < 0`: reflection `Γ(x) Γ(1 − x) = π / sin (π x)` with `Γ(1 − x)` from `lnGammaBracketEncl` and `sin (π x) = (−1)^k sin (π (x − k))` for an integer `k` next to `x` (`gammaNearInt`, `gammaFracEncl`, `sinOfEncl`, `gammaSinEncl`: relative accuracy next to the poles); `gammaCore` returns the sign and a positive enclosure or `none`, `gammaStrict` makes it strict, and `none` becomes the dummy bracket `[−1, 1]`.
-- No overflow (unbounded exponent). Proofs: `Theory/Transcendental/GammaNearZero` (`Gamma_lt_one_of_mem_Ioo`, **`gamma_near_zero`**, **`inv_gamma_near_zero`**), `AzFloat/Equiv/GammaBracket` (`zivLoop_eq_of_ne_nan_or_none`, `gammaExpEncl_spec`, `sinOfEncl_spec`, `gammaSinEncl_spec`, **`gammaCore_spec`**, `gammaApprox_valid_or_none`, `gammaTiny?_eq`, `reciprocalGammaTiny?_eq`), `AzFloat/Equiv/Gamma` (`Spec.gamma`, `Spec.reciprocalGamma`, **`gammaPrecRound_eq_or`**, **`reciprocalGammaPrecRound_eq_or`**: correctly rounded or `(nan, .eq)`).
-- Tests: `AzFloat/Tests/Gamma`. Benchmark: `az_float_gamma` — `Γ ≈ ln Γ + exp`: 0.4–0.55 ms at 53 bits, 0.7–1.1 ms at 200, 6–9.5 ms at 1000, 59 ms at 2000; `x < 0` 10–25 % more, also next to a pole (`sinLostBits`); exact integers 0.01 ms.
-- **No fuel at the quarter-integers** (2026-11-19): for `x = n/4` not an integer (`gammaSpecial`, `AzFloat/GammaBracket`) `Γ(x)` is irrational by Chudnovsky's theorem, the loop is `zivLoopCertified` with the certificate `gammaApprox_cert` (`AzFloat/Equiv/GammaCertificate`), and `Γ(1/4)` falls back to it if the AGM constant ever returns `NaN` (`nanOrElse`).
+- Otherwise a Ziv loop with fuel (`gammaFuel = 10`) on `gammaApprox` (`AzBigExpFloat/GammaBracket`): `x > 0`: `exp (± ln Γ(x))` with `lnGammaBracket` at `gammaLnBits e` extra bits (`gammaExpEncl`, `expOfBracket`); `x < 0`: reflection `Γ(x) Γ(1 − x) = π / sin (π x)` with `Γ(1 − x)` from `lnGammaBracketEncl` and `sin (π x) = (−1)^k sin (π (x − k))` for an integer `k` next to `x` (`gammaNearInt`, `gammaFracEncl`, `sinOfEncl`, `gammaSinEncl`: relative accuracy next to the poles); `gammaCore` returns the sign and a positive enclosure or `none`, `gammaStrict` makes it strict, and `none` becomes the dummy bracket `[−1, 1]`.
+- No overflow (unbounded exponent). Proofs: `Theory/Transcendental/GammaNearZero` (`Gamma_lt_one_of_mem_Ioo`, **`gamma_near_zero`**, **`inv_gamma_near_zero`**), `AzBigExpFloat/Equiv/GammaBracket` (`zivLoop_eq_of_ne_nan_or_none`, `gammaExpEncl_spec`, `sinOfEncl_spec`, `gammaSinEncl_spec`, **`gammaCore_spec`**, `gammaApprox_valid_or_none`, `gammaTiny?_eq`, `reciprocalGammaTiny?_eq`), `AzBigExpFloat/Equiv/Gamma` (`Spec.gamma`, `Spec.reciprocalGamma`, **`gammaPrecRound_eq_or`**, **`reciprocalGammaPrecRound_eq_or`**: correctly rounded or `(nan, .eq)`).
+- Tests: `AzBigExpFloat/Tests/Gamma`. Benchmark: `az_float_gamma` — `Γ ≈ ln Γ + exp`: 0.4–0.55 ms at 53 bits, 0.7–1.1 ms at 200, 6–9.5 ms at 1000, 59 ms at 2000; `x < 0` 10–25 % more, also next to a pole (`sinLostBits`); exact integers 0.01 ms.
+- **No fuel at the quarter-integers** (2026-11-19): for `x = n/4` not an integer (`gammaSpecial`, `AzBigExpFloat/GammaBracket`) `Γ(x)` is irrational by Chudnovsky's theorem, the loop is `zivLoopCertified` with the certificate `gammaApprox_cert` (`AzBigExpFloat/Equiv/GammaCertificate`), and `Γ(1/4)` falls back to it if the AGM constant ever returns `NaN` (`nanOrElse`).
 - **`gammaPrecRound_eq_of_special`**, **`reciprocalGammaPrecRound_eq_of_special`**: the correctly rounded value, unconditionally; `gammaSpecial_iff`.
 - **2026-11-19 (second round)**: `reciprocalGammaPrecRoundFuel` (certified at the integers beyond the factorial bound, `1/(n − 1)!` not dyadic: `gammaApprox_cert_int_recip`, `not_isDyadic_inv_factorial`), `reciprocalGammaPrecRoundFuel_zivSpec`, `reciprocalGammaPrecRound_eq_of_isInteger`.
 
 <a id="core-15"></a>
-### `AzFloat/GammaRat`
+### `AzBigExpFloat/GammaRat`
 
 - **`Γ(q)` and `1/Γ(q)` for an `AzRat` `q`**: `gammaRatPrecRound q p mode`, `gammaRat q p`, `reciprocalGammaRatPrecRound q p mode`, `reciprocalGammaRat q p`.
 - Special values as for the float functions (`Γ(0) = +∞`, `NaN` at the poles `den = 1`, `q < 0`; `1/Γ = 0` there); positive integers `n ≤ gammaIntBound p = 8p + 2048` by the exact factorial.
-- General path: the pieces of `AzFloat/GammaBracket` (`gammaReflect`, `gammaSinOfFrac`, `gammaExpEncl`, `gammaApproxOf`) on enclosures of rationals — `lnGammaRatEncl q` or `lnGammaRatEncl (1 − q)` for the bracket of `ln Γ`, and `|q − k|` (exact rational, `k = q.round .Nearest`) for the sine (`gammaRatSinEncl`, `gammaRatCore`).
+- General path: the pieces of `AzBigExpFloat/GammaBracket` (`gammaReflect`, `gammaSinOfFrac`, `gammaExpEncl`, `gammaApproxOf`) on enclosures of rationals — `lnGammaRatEncl q` or `lnGammaRatEncl (1 − q)` for the bracket of `ln Γ`, and `|q − k|` (exact rational, `k = q.round .Nearest`) for the sine (`gammaRatSinEncl`, `gammaRatCore`).
 - Tiny arguments (`gammaRatIsTiny`): `gammaRatTiny?` rounds `−Γ(q) ∈ (−1/q, −1/q + 2)` and `reciprocalGammaRatTiny?` rounds `1/Γ(q) ∈ (q, q + q²)` from outward roundings of the rational ends; when that test fails (a rounding boundary within `2` of `1/q`) the loop starts `|e|` bits higher (`gammaRatStart`).
-- Fuel `gammaFuel`. Proofs: `AzFloat/Equiv/GammaRat` (`gammaRatSinEncl_spec`, `gammaRatCore_spec`, `gammaRatTiny?_eq`, `reciprocalGammaRatTiny?_eq`, **`gammaRatPrecRound_eq_or`**, **`reciprocalGammaRatPrecRound_eq_or`**: the correctly rounded `Spec.gamma q` / `Spec.reciprocalGamma q`, or `(nan, .eq)`).
-- Tests: `AzFloat/Tests/GammaRat`. Benchmark: column `GammaRat` of `az_float_gamma` — the same as the float functions (0.36–0.69 ms at 53 bits, 9.3–11 ms at 1000); `q = 1/(2^200 + 1)` at 53 bits 1.4 ms.
-- **No fuel for the denominators `2, 3, 4, 6`** (2026-11-19): `gammaRatSpecial` (`AzFloat/GammaRatBracket`, which now holds `gammaRatExp`, `gammaRatSinEncl`, `gammaRatCore`, `gammaRatApprox`; proofs `AzFloat/Equiv/GammaRatBracket`), `gammaRatCertified` (`zivLoopCertified` with `gammaRatApprox_cert`), the constants `Γ(1/4)`, `Γ(1/3)` falling back to it.
+- Fuel `gammaFuel`. Proofs: `AzBigExpFloat/Equiv/GammaRat` (`gammaRatSinEncl_spec`, `gammaRatCore_spec`, `gammaRatTiny?_eq`, `reciprocalGammaRatTiny?_eq`, **`gammaRatPrecRound_eq_or`**, **`reciprocalGammaRatPrecRound_eq_or`**: the correctly rounded `Spec.gamma q` / `Spec.reciprocalGamma q`, or `(nan, .eq)`).
+- Tests: `AzBigExpFloat/Tests/GammaRat`. Benchmark: column `GammaRat` of `az_float_gamma` — the same as the float functions (0.36–0.69 ms at 53 bits, 9.3–11 ms at 1000); `q = 1/(2^200 + 1)` at 53 bits 1.4 ms.
+- **No fuel for the denominators `2, 3, 4, 6`** (2026-11-19): `gammaRatSpecial` (`AzBigExpFloat/GammaRatBracket`, which now holds `gammaRatExp`, `gammaRatSinEncl`, `gammaRatCore`, `gammaRatApprox`; proofs `AzBigExpFloat/Equiv/GammaRatBracket`), `gammaRatCertified` (`zivLoopCertified` with `gammaRatApprox_cert`), the constants `Γ(1/4)`, `Γ(1/3)` falling back to it.
 - **`gammaRatPrecRound_eq_of_special`**, **`reciprocalGammaRatPrecRound_eq_of_special`**: the correctly rounded value, unconditionally; `gammaRatSpecial_iff`.
-- **2026-11-19**: `gammaRatPrecRoundFuel`, `reciprocalGammaRatPrecRoundFuel` (certified loops at the integers beyond the factorial bound: `gammaRatPrecRound_eq_of_den_one`, `reciprocalGammaRatPrecRound_eq_of_den_one`), `gammaRatPrecRoundFuel_zivSpec`, `reciprocalGammaRatPrecRoundFuel_zivSpec`; `gammaRatSmallInt` is now in `AzFloat/GammaRatBracket`.
+- **2026-11-19**: `gammaRatPrecRoundFuel`, `reciprocalGammaRatPrecRoundFuel` (certified loops at the integers beyond the factorial bound: `gammaRatPrecRound_eq_of_den_one`, `reciprocalGammaRatPrecRound_eq_of_den_one`), `gammaRatPrecRoundFuel_zivSpec`, `reciprocalGammaRatPrecRoundFuel_zivSpec`; `gammaRatSmallInt` is now in `AzBigExpFloat/GammaRatBracket`.
 
 <a id="core-16"></a>
 ### `Theory/Transcendental/GelfondSchneider`
@@ -105,121 +105,121 @@ The full entries behind the one-line rows of [`module_map.md`](../module_map.md)
 **The Gelfond–Schneider theorem for a quadratic exponent and rational values** (2026-11-19): `GelfondSchneider.Data` (a hypothetical pair `e^ℓ = a/d`, `e^{βℓ} = r/d`, `β² = uβ + v` irrational), `Data.false`, `not_rational_exp_pair`; **`irrational_exp_pi`**, **`irrational_two_rpow_sqrt_two`**, **`irrational_exp_pi_sqrt`**. Gelfond's method: `ℤ[β]` in coordinates (`zb`, `mul`, `pw`, `sz`, `nrm`, `one_le_norm_zb_mul`), the auxiliary function `F` (`iteratedDeriv_F`, `deriv_node`), Siegel's lemma (`exists_coeffs`), Schwarz's lemma for a derivative (`norm_iteratedDeriv_mul_le_of_zeros`, on `Theory/Feldman/Hermite`), `final_ineq`, `step_false`, Vandermonde (`coeffs_eq_zero`).
 
 <a id="core-17"></a>
-### `AzFloat/GelfondBracket`, `AzFloat/Equiv/GelfondBracket`
+### `AzBigExpFloat/GelfondBracket`, `AzBigExpFloat/Equiv/GelfondBracket`
 
 The brackets of `e^π`, `2^√2`, `e^(π √163)` (moved out of the three files) and their convergence: `expOfBracket_bracketConv`, `piBracket_A`, `sqrt2Ln2Bracket_A`, `piSqrt163Bracket_A`, `gelfondApprox_bracketConv`, `gelfondSchneiderApprox_bracketConv`, `ramanujanApprox_bracketConv`, and the Ziv certificates `gelfondApprox_cert`, `gelfondSchneiderApprox_cert`, `ramanujanApprox_cert`.
 
 <a id="core-18"></a>
-### `AzFloat/Equiv/AgmWidth`
+### `AzBigExpFloat/Equiv/AgmWidth`
 
 **The width of the interval AGM** (2026-11-19): `LEncl.add'`, `lencl_sqrt`, `lencl_half`, `RelEnc`, `relEnc_agmStep`, `relEnc_agmIter`, `agmConverged_spec`, `agmEps`, **`agm_bracket_width`**, `tendsto_agmEps`, `agmApproxFrom_bracketConv`, `ratBounds_L`, `agmApprox_bracketConv`, `agmRatApprox_bracketConv`, `agmFloatRatApprox_bracketConv`.
 
 <a id="core-19"></a>
-### `AzFloat/Equiv/EnclConv`
+### `AzBigExpFloat/Equiv/EnclConv`
 
 **Convergent enclosures** (2026-11-19): `LConv b x` (relative widths → 0), closed under `const`, `nat`, `pi`, `mul`, `div`, `add`, `half`, `sqrt`, `cbrt` (`lencl_cbrt`), `agm`, `agmRaw` at precision `w + c`; `LConv.toA`, `LConv.ofA`; `LConv.lnGammaApproxOf_bracketConv`, `LConv.bracketConv`, `bracketConv_of_AEncl`.
 
 <a id="core-20"></a>
-### `AzFloat/AgmConstants`, `AzFloat/Equiv/AgmConstants`
+### `AzBigExpFloat/AgmConstants`, `AzBigExpFloat/Equiv/AgmConstants`
 
-The enclosures of `Γ(1/4)`, `Γ(1/3)`, Gauss's constant and the lemniscate constant (`Encl.sqrt`, `Encl.cbrt`, `Encl.agm`, `gammaOneQuarterEncl`, `gammaOneThirdEncl`, `gaussBracket`, `lemniscateBracket` and the `…Approx`), moved here from the files of the constants; their convergence (`gammaOneQuarterEncl_conv`, `gammaOneThirdEncl_conv`, `gaussBracket_conv`, `lemniscateBracket_conv`), **`irrational_gauss`**, **`irrational_lemniscate`** (`not_algOver_gauss`, from Chudnovsky's theorem) and the four Ziv certificates. `AzFloat/Equiv/GammaConstantsEncl`: the correctness of the `Γ` enclosures (the former first half of `Equiv/GammaConstants`). `AzFloat/Equiv/FloorGe`: `roundVal_floor_ge` and the directed quotients, out of `Equiv/GaussConstant`.
+The enclosures of `Γ(1/4)`, `Γ(1/3)`, Gauss's constant and the lemniscate constant (`Encl.sqrt`, `Encl.cbrt`, `Encl.agm`, `gammaOneQuarterEncl`, `gammaOneThirdEncl`, `gaussBracket`, `lemniscateBracket` and the `…Approx`), moved here from the files of the constants; their convergence (`gammaOneQuarterEncl_conv`, `gammaOneThirdEncl_conv`, `gaussBracket_conv`, `lemniscateBracket_conv`), **`irrational_gauss`**, **`irrational_lemniscate`** (`not_algOver_gauss`, from Chudnovsky's theorem) and the four Ziv certificates. `AzBigExpFloat/Equiv/GammaConstantsEncl`: the correctness of the `Γ` enclosures (the former first half of `Equiv/GammaConstants`). `AzBigExpFloat/Equiv/FloorGe`: `roundVal_floor_ge` and the directed quotients, out of `Equiv/GaussConstant`.
 
 <a id="core-21"></a>
-### `AzFloat/Equiv/LnGammaCertificate`
+### `AzBigExpFloat/Equiv/LnGammaCertificate`
 
-**Convergence of the brackets of `ln Γ`** (2026-11-19): `tendsto_lnW_add`, `lnGammaApproxOf_width`, `lnGammaApproxOf_bracketConv`, `lnGammaApprox_bracketConv`, `lnGammaRatApprox_bracketConv`; `irrational_log_gamma_nat` (`ln (n − 1)!`, `n ≥ 3`), `lnGammaInt_spec`, `lnGammaApprox_cert_int`, `lnGammaRatInt_spec`, `lnGammaRatApprox_cert_int`. The negative arguments are in `AzFloat/Equiv/LnGamma` (`lnAbsGammaReflect_width`, `lnAbsGammaReflect_conv`, `lnAbsGammaApprox_bracketConv`) and `AzFloat/Equiv/LnGammaRat`.
+**Convergence of the brackets of `ln Γ`** (2026-11-19): `tendsto_lnW_add`, `lnGammaApproxOf_width`, `lnGammaApproxOf_bracketConv`, `lnGammaApprox_bracketConv`, `lnGammaRatApprox_bracketConv`; `irrational_log_gamma_nat` (`ln (n − 1)!`, `n ≥ 3`), `lnGammaInt_spec`, `lnGammaApprox_cert_int`, `lnGammaRatInt_spec`, `lnGammaRatApprox_cert_int`. The negative arguments are in `AzBigExpFloat/Equiv/LnGamma` (`lnAbsGammaReflect_width`, `lnAbsGammaReflect_conv`, `lnAbsGammaApprox_bracketConv`) and `AzBigExpFloat/Equiv/LnGammaRat`.
 
 <a id="core-22"></a>
-### `AzInt/Equiv/SweeneyHornerWidth`, `AzFloat/Equiv/LnSmoothWidth`, `AzFloat/Equiv/EulerGammaWidth`
+### `AzInt/Equiv/SweeneyHornerWidth`, `AzBigExpFloat/Equiv/LnSmoothWidth`, `AzBigExpFloat/Equiv/EulerGammaWidth`
 
-**The bracket of Euler's constant converges** (2026-11-19). The radius of the truncated recurrence: `sweeneyRatio_zero_le_exp`, `sweeneyRatio_zero_mul_abs_partial_le`, `sweeneyU`, `SweeneyState.Rad` (`.apply`, `.mono`), `sweeneyTrim_rad`, `sweeneyFlush_rad`, `sweeneyApply_rad`, the two loops, **`sweeneyHorner_radius`**, `sweeneyHornerEncl_width`. The logarithm: `atanhInvBracket_width`, `AEncl.natMul`, **`lnSmoothBracket_width`**, `isSmooth_nextSmooth` (`divOut_spec`, `smoothExps_spec`, `isSmooth_spec`). Assembly: `lnNatBracket_width`, `exp_nat_le_two_pow`, `sweeneyU_eulerGamma_le`, **`eulerGammaBracket_width`** (`≤ 1000 · 2^(−w)`), `eulerGammaApprox_bracketConv`, `eulerGammaPrecRoundFuel_zivSpec` (`eulerGammaPrecRoundFuel` in `AzFloat/EulerGamma`).
+**The bracket of Euler's constant converges** (2026-11-19). The radius of the truncated recurrence: `sweeneyRatio_zero_le_exp`, `sweeneyRatio_zero_mul_abs_partial_le`, `sweeneyU`, `SweeneyState.Rad` (`.apply`, `.mono`), `sweeneyTrim_rad`, `sweeneyFlush_rad`, `sweeneyApply_rad`, the two loops, **`sweeneyHorner_radius`**, `sweeneyHornerEncl_width`. The logarithm: `atanhInvBracket_width`, `AEncl.natMul`, **`lnSmoothBracket_width`**, `isSmooth_nextSmooth` (`divOut_spec`, `smoothExps_spec`, `isSmooth_spec`). Assembly: `lnNatBracket_width`, `exp_nat_le_two_pow`, `sweeneyU_eulerGamma_le`, **`eulerGammaBracket_width`** (`≤ 1000 · 2^(−w)`), `eulerGammaApprox_bracketConv`, `eulerGammaPrecRoundFuel_zivSpec` (`eulerGammaPrecRoundFuel` in `AzBigExpFloat/EulerGamma`).
 
 <a id="core-23"></a>
-### `AzFloat/Equiv/ZivSpec`
+### `AzBigExpFloat/Equiv/ZivSpec`
 
 - **The specification of a fuel-bound Ziv loop** (2026-11-19): `BracketConv approx v` (the brackets enclose `v` from some level on, widths → 0), `BracketConv.exists_isSome`, `zivLoop_some_of_isSome`, `zivLoop_eventually_eq` (the fuel loop on a convergent bracket of a non-boundary value is correct for every large enough fuel), `IsDyadic`, `not_isDyadic_of_irrational`, `not_mem_floatSet_of_not_isDyadic`, and the structure **`ZivSpec val f D N`** (`sound`, `complete`, `dyadic`, `nondyadic`, `correct`; `ZivSpec.eq_of_univ`).
-- Fuel convention: `zivDefaultFuel` (`AzFloat/Ziv`). First instance: **`gammaPrecRoundFuel_zivSpec`** (`AzFloat/Equiv/Gamma`; `gammaPrecRoundFuel` in `AzFloat/Gamma`, `gammaPrecRoundFuel_eq_or_loop`, `gammaPrecRoundFuel_eq_or`, `gammaPrecRound_eq_of_isInteger`; `factorial_not_boundary`, `gammaBigInt_spec`, `gammaApprox_cert_int` in `AzFloat/Equiv/GammaCertificate`; `gammaApprox_bracketConv` in `AzFloat/Equiv/GammaWidth`).
-- **Second round (2026-11-19)**: `BracketConv.congr`, `zero_mem_floatSet`, `ne_zero_of_not_mem_floatSet`, `isDyadic_of_toVal`, `nanOrElse_eq`, `zivLoop_eq_nan_or_some`, `zivLoop_eq_or_nan_of_not_boundary`, **`zivLoopBacked_eq`** (`zivLoopBacked`, `nanOrElse` in `AzFloat/Ziv`).
-- Instances: `reciprocalGammaPrecRoundFuel_zivSpec`, `gammaRatPrecRoundFuel_zivSpec`, `reciprocalGammaRatPrecRoundFuel_zivSpec`, `lnGammaPrecRoundFuel_zivSpec`, `lnAbsGammaPrecRoundFuel_zivSpec`, `lnGammaRatPrecRoundFuel_zivSpec`, `lnAbsGammaRatPrecRoundFuel_zivSpec`, the three of `AzFloat/Equiv/AgmSpec`.
+- Fuel convention: `zivDefaultFuel` (`AzBigExpFloat/Ziv`). First instance: **`gammaPrecRoundFuel_zivSpec`** (`AzBigExpFloat/Equiv/Gamma`; `gammaPrecRoundFuel` in `AzBigExpFloat/Gamma`, `gammaPrecRoundFuel_eq_or_loop`, `gammaPrecRoundFuel_eq_or`, `gammaPrecRound_eq_of_isInteger`; `factorial_not_boundary`, `gammaBigInt_spec`, `gammaApprox_cert_int` in `AzBigExpFloat/Equiv/GammaCertificate`; `gammaApprox_bracketConv` in `AzBigExpFloat/Equiv/GammaWidth`).
+- **Second round (2026-11-19)**: `BracketConv.congr`, `zero_mem_floatSet`, `ne_zero_of_not_mem_floatSet`, `isDyadic_of_toVal`, `nanOrElse_eq`, `zivLoop_eq_nan_or_some`, `zivLoop_eq_or_nan_of_not_boundary`, **`zivLoopBacked_eq`** (`zivLoopBacked`, `nanOrElse` in `AzBigExpFloat/Ziv`).
+- Instances: `reciprocalGammaPrecRoundFuel_zivSpec`, `gammaRatPrecRoundFuel_zivSpec`, `reciprocalGammaRatPrecRoundFuel_zivSpec`, `lnGammaPrecRoundFuel_zivSpec`, `lnAbsGammaPrecRoundFuel_zivSpec`, `lnGammaRatPrecRoundFuel_zivSpec`, `lnAbsGammaRatPrecRoundFuel_zivSpec`, the three of `AzBigExpFloat/Equiv/AgmSpec`.
 
 <a id="core-24"></a>
-### `AzFloat/GammaSpecial`
+### `AzBigExpFloat/GammaSpecial`
 
-**`Γ` at the denominators `2, 3, 4, 6` through the constants** (2026-11-19): `gammaBaseEncl r d w` (enclosure of `Γ(r/d)` from `√π`, `gammaOneQuarterEncl`, `gammaOneThirdEncl` by reflection and duplication), `gammaAP r d m = ∏_{j<m}(r + jd)` (`AzNat.product`), `gammaSpecialEncl`, `gammaSpecialApprox`, **`gammaSpecialFast? recip pos n d p mode`** (`Γ(±n/d)` or its reciprocal by a fuel loop; `none` when the integer part exceeds `gammaIntBound p`). Called by `gammaPrecRound`, `reciprocalGammaPrecRound` (floats `n/4`), `gammaRatPrecRound`, `reciprocalGammaRatPrecRound`, with the certified Stirling loop as the fallback. Proofs: `AzFloat/Equiv/GammaSpecial` (`gamma_three_quarters`, `gamma_two_thirds`, `gamma_one_sixth`, `gamma_five_sixths`, `gamma_add_nat_prod`, `gamma_shift_pos`, `gamma_shift_neg`, `toNat_gammaAP`, `gammaOneQuarterEncl_pos`, `gammaOneThirdEncl_pos`, `gammaBaseEncl_spec`, `gammaSpecialEncl_spec`, `gammaSpecial_zivLoop`, **`gammaSpecialFast?_eq_or`**); `gammaSpecial_num` (`Equiv/Gamma`), `gammaRatSpecialFast_eq_or` (`Equiv/GammaRat`).
+**`Γ` at the denominators `2, 3, 4, 6` through the constants** (2026-11-19): `gammaBaseEncl r d w` (enclosure of `Γ(r/d)` from `√π`, `gammaOneQuarterEncl`, `gammaOneThirdEncl` by reflection and duplication), `gammaAP r d m = ∏_{j<m}(r + jd)` (`AzNat.product`), `gammaSpecialEncl`, `gammaSpecialApprox`, **`gammaSpecialFast? recip pos n d p mode`** (`Γ(±n/d)` or its reciprocal by a fuel loop; `none` when the integer part exceeds `gammaIntBound p`). Called by `gammaPrecRound`, `reciprocalGammaPrecRound` (floats `n/4`), `gammaRatPrecRound`, `reciprocalGammaRatPrecRound`, with the certified Stirling loop as the fallback. Proofs: `AzBigExpFloat/Equiv/GammaSpecial` (`gamma_three_quarters`, `gamma_two_thirds`, `gamma_one_sixth`, `gamma_five_sixths`, `gamma_add_nat_prod`, `gamma_shift_pos`, `gamma_shift_neg`, `toNat_gammaAP`, `gammaOneQuarterEncl_pos`, `gammaOneThirdEncl_pos`, `gammaBaseEncl_spec`, `gammaSpecialEncl_spec`, `gammaSpecial_zivLoop`, **`gammaSpecialFast?_eq_or`**); `gammaSpecial_num` (`Equiv/Gamma`), `gammaRatSpecialFast_eq_or` (`Equiv/GammaRat`).
 
 <a id="core-25"></a>
-### `AzFloat/Equiv/GammaWidth` and its sources
+### `AzBigExpFloat/Equiv/GammaWidth` and its sources
 
 - **The brackets of `Γ` converge** (2026-11-19; what the fuel-free loops at the denominators `2, 3, 4, 6` rest on besides `Chudnovsky.irrational_gamma_of_den`).
-- `AzFloat/Equiv/EnclWidth`: enclosures with widths — `AEncl a x ε` (absolute), `AEncl0`, `LEncl a x lam` (positive lower end `l`, upper end `≤ l e^lam`) and their calculus (`LEncl.mul/div/add_exact/pi/toA/lnOfEncl`, `AEncl.add/sub/subNonneg/half/clamp0`, `AEncl0.mul`, `lnW`).
+- `AzBigExpFloat/Equiv/EnclWidth`: enclosures with widths — `AEncl a x ε` (absolute), `AEncl0`, `LEncl a x lam` (positive lower end `l`, upper end `≤ l e^lam`) and their calculus (`LEncl.mul/div/add_exact/pi/toA/lnOfEncl`, `AEncl.add/sub/subNonneg/half/clamp0`, `AEncl0.mul`, `lnW`).
 - `Theory/Transcendental/StirlingTermBound`: `stirlingCoeffT_le`, `stirlingTerm_le` (`c_k / y^(2k−1) ≤ (9/10)^(2k−1)` for `k ≤ 2.7 y`).
-- `AzFloat/Equiv/LnGammaWidth`: the width of every piece of the Stirling bracket and **`lnGammaBracketEncl_width`** (width `lnGammaWidthBound` under explicit smallness hypotheses).
-- `AzFloat/Equiv/LnGammaEventually`: the shift and the number of terms (`lnGammaShift_le/ge`, `two_pow_shiftExp`, `lnGammaTerms_bounds`, `lnGammaTerms_tendsto`), polynomially bounded sequences (`PB`, `PB.tendsto`), `lgEps`, `tendsto_lgEps` and **`lnGammaBracketEncl_eventually`** (for fixed `x > 0` the width is at most `lgEps x e w → 0` for all large `w`, uniformly in enclosures of `x` of relative width `≤ 8 · 2^(−w)`).
-- `AzFloat/Equiv/GammaWidth`: `expEnclPos?_width`, `gammaStrict_width`, `gammaApproxOf_width`, `CoreConv` and **`gammaApproxOf_isSome_exists`** (a convergent core at an irrational value is accepted at some level), `coreConv_pos`, the sine (`roundVal_nearest_nonneg`, `gammaNearInt_spec`, `gammaFracEncl_some`, `sinEnv`, `sinOfEncl_width`, `gammaSinOfFrac_some`, `SinConv`, `gammaSinEncl_conv`), the reflection (`gammaReflect_width`, `coreConv_reflect`), `gammaCore_conv`, **`gammaApprox_isSome_exists`**.
-- `AzFloat/Equiv/GammaRatBracket`: `gammaRatCore_conv`, `gammaRatApprox_isSome_exists`.
-- `AzFloat/Equiv/GammaCertificate`: `irrational_gammaVal`, `gammaSpecial_spec`, **`gammaApprox_cert`**, `gammaRatSpecial_spec`, **`gammaRatApprox_cert`**.
+- `AzBigExpFloat/Equiv/LnGammaWidth`: the width of every piece of the Stirling bracket and **`lnGammaBracketEncl_width`** (width `lnGammaWidthBound` under explicit smallness hypotheses).
+- `AzBigExpFloat/Equiv/LnGammaEventually`: the shift and the number of terms (`lnGammaShift_le/ge`, `two_pow_shiftExp`, `lnGammaTerms_bounds`, `lnGammaTerms_tendsto`), polynomially bounded sequences (`PB`, `PB.tendsto`), `lgEps`, `tendsto_lgEps` and **`lnGammaBracketEncl_eventually`** (for fixed `x > 0` the width is at most `lgEps x e w → 0` for all large `w`, uniformly in enclosures of `x` of relative width `≤ 8 · 2^(−w)`).
+- `AzBigExpFloat/Equiv/GammaWidth`: `expEnclPos?_width`, `gammaStrict_width`, `gammaApproxOf_width`, `CoreConv` and **`gammaApproxOf_isSome_exists`** (a convergent core at an irrational value is accepted at some level), `coreConv_pos`, the sine (`roundVal_nearest_nonneg`, `gammaNearInt_spec`, `gammaFracEncl_some`, `sinEnv`, `sinOfEncl_width`, `gammaSinOfFrac_some`, `SinConv`, `gammaSinEncl_conv`), the reflection (`gammaReflect_width`, `coreConv_reflect`), `gammaCore_conv`, **`gammaApprox_isSome_exists`**.
+- `AzBigExpFloat/Equiv/GammaRatBracket`: `gammaRatCore_conv`, `gammaRatApprox_isSome_exists`.
+- `AzBigExpFloat/Equiv/GammaCertificate`: `irrational_gammaVal`, `gammaSpecial_spec`, **`gammaApprox_cert`**, `gammaRatSpecial_spec`, **`gammaRatApprox_cert`**.
 
 <a id="core-26"></a>
-### `AzFloat/LnGamma` (second part)
+### `AzBigExpFloat/LnGamma` (second part)
 
-**`ln \|Γ(x)\|` and the sign of `Γ(x)`** (the specification of MPFR's `mpfr_lgamma`): `lnAbsGammaPrecRound x p mode : (AzFloat × Ordering) × Bool`, `lnAbsGamma x`, `gammaSign x`. `lnGammaPrecRound` for `x > 0`; for `x < 0` the reflection formula `ln (π/\|sin πx\|) − ln Γ(1 − x)` on enclosures, fuel Ziv loop. `+∞` at `±∞` and the poles, `0` at `1`, `2`. | `Equiv/LnGamma`: `lnAbsGammaPrecRound_eq_or` (correctly rounded or `NaN`), `lnAbsGammaPrecRound_sign` (`true ↔ 0 < Γ(x)`) **2026-11-19**: `lnAbsGammaPrecRoundFuel`, `lnAbsGammaPrecRoundFuel_zivSpec`.
+**`ln \|Γ(x)\|` and the sign of `Γ(x)`** (the specification of MPFR's `mpfr_lgamma`): `lnAbsGammaPrecRound x p mode : (AzBigExpFloat × Ordering) × Bool`, `lnAbsGamma x`, `gammaSign x`. `lnGammaPrecRound` for `x > 0`; for `x < 0` the reflection formula `ln (π/\|sin πx\|) − ln Γ(1 − x)` on enclosures, fuel Ziv loop. `+∞` at `±∞` and the poles, `0` at `1`, `2`. | `Equiv/LnGamma`: `lnAbsGammaPrecRound_eq_or` (correctly rounded or `NaN`), `lnAbsGammaPrecRound_sign` (`true ↔ 0 < Γ(x)`) **2026-11-19**: `lnAbsGammaPrecRoundFuel`, `lnAbsGammaPrecRoundFuel_zivSpec`.
 
 <a id="core-27"></a>
-### `AzFloat/LnGammaRat` (second part)
+### `AzBigExpFloat/LnGammaRat` (second part)
 
-**`ln \|Γ(q)\|` and the sign of `Γ(q)` for an `AzRat` `q`**: `lnAbsGammaRatPrecRound q p mode : (AzFloat × Ordering) × Bool`, `lnAbsGammaRat q p`, `gammaRatSign q`. `lnGammaRatPrecRound` for `q > 0`; `+∞` at the poles; for `q < 0` the reflection step `lnAbsGammaReflect` with the exact rationals `q − k` and `1 − q`. | `Equiv/LnGammaRat`: `lnAbsGammaRatPrecRound_eq_or` (correctly rounded or `NaN`), `lnAbsGammaRatPrecRound_sign` (`true ↔ 0 < Γ(q)`) **2026-11-19**: `lnAbsGammaRatPrecRoundFuel`, `lnAbsGammaRatPrecRoundFuel_zivSpec`.
+**`ln \|Γ(q)\|` and the sign of `Γ(q)` for an `AzRat` `q`**: `lnAbsGammaRatPrecRound q p mode : (AzBigExpFloat × Ordering) × Bool`, `lnAbsGammaRat q p`, `gammaRatSign q`. `lnGammaRatPrecRound` for `q > 0`; `+∞` at the poles; for `q < 0` the reflection step `lnAbsGammaReflect` with the exact rationals `q − k` and `1 − q`. | `Equiv/LnGammaRat`: `lnAbsGammaRatPrecRound_eq_or` (correctly rounded or `NaN`), `lnAbsGammaRatPrecRound_sign` (`true ↔ 0 < Γ(q)`) **2026-11-19**: `lnAbsGammaRatPrecRoundFuel`, `lnAbsGammaRatPrecRoundFuel_zivSpec`.
 
 <a id="core-28"></a>
-### `AzFloat/Digamma`
+### `AzBigExpFloat/Digamma`
 
-**The digamma function `ψ(x)`** (DLMF §5.2(i), 5.11.2, 5.5.4): `digammaPrecRound x p mode`, `digamma x` (nearest at the precision of `x`). `ψ(+∞) = +∞`, `ψ(0) = −∞` (limit from the right), `NaN` at the negative integers, `−∞` and `NaN`. A tiny argument through `digammaTiny?`; otherwise Ziv's loop with fuel (`lnGammaFuel`) on `digammaApprox` = `lnAbsGammaApproxOf (digammaEncl …)`, started at `digammaStart`. Proofs (`AzFloat/Equiv/Digamma`): `Spec.digamma` and its evaluation lemmas, `digammaApprox_valid_or_none`, **`digammaPrecRound_eq_or`** (correctly rounded, or `(nan, .eq)` when the fuel runs out). Tests: `AzFloat/Tests/Digamma`. Timed 2026-11-18: 0.28 / 0.87 / 9.5 ms at 53 / 200 / 1000 bits (`az_float_families family:misc`).
+**The digamma function `ψ(x)`** (DLMF §5.2(i), 5.11.2, 5.5.4): `digammaPrecRound x p mode`, `digamma x` (nearest at the precision of `x`). `ψ(+∞) = +∞`, `NaN` at `0` (the one-sided limits differ; `digammaLimPrecRound` gives `−∞`, the limit from the right, for `AzFloat`), at the negative integers, `−∞` and `NaN`. A tiny argument through `digammaTiny?`; otherwise Ziv's loop with fuel (`lnGammaFuel`) on `digammaApprox` = `lnAbsGammaApproxOf (digammaEncl …)`, started at `digammaStart`. Proofs (`AzBigExpFloat/Equiv/Digamma`): `Spec.digamma` and its evaluation lemmas, `digammaApprox_valid_or_none`, **`digammaPrecRound_eq_or`** (correctly rounded, or `(nan, .eq)` when the fuel runs out). Tests: `AzBigExpFloat/Tests/Digamma`. Timed 2026-11-18: 0.28 / 0.87 / 9.5 ms at 53 / 200 / 1000 bits (`az_float_families family:misc`).
 
 <a id="core-29"></a>
-### `AzFloat/DigammaBracket`
+### `AzBigExpFloat/DigammaBracket`
 
-**The brackets of `ψ`**: signed enclosure operations `Encl.mulPos`, `Encl.divPos` (any sign times/over a nonnegative/positive enclosure); `psiTermEncl` (`c_k / y^(2k)`, `c_k = T_k / (4^(2k) − 2^(2k))` from the tangent numbers), `psiSumLoop` (the series of `−ν(y) = ln y − 1/(2y) − ψ(y)`, closed by the term it stops at), `digammaStirlingEncl`, `harmonicLoop`, `harmonicEncl` (`∑_{j<i} 1/(x + j)`: one division, rounded down, for two terms; the upper end is the sum of the quotients times `⌈b/a⌉(1 + 2^(6−V))`), `digammaPosEncl X e w` (shift, table size and working precision of `lnGammaBracketEncl`); `digammaCot` (`π cot (π a)` from one `sinCosBracket`), `digammaReflect`, `digammaNegEncl` (`ψ(x) = ψ(1 − x) − π cot (π x)`), `digammaEncl`; `digammaTiny?` (`−ψ(x) ∈ (1/x, 1/x + 2)`). Proofs (`AzFloat/Equiv/DigammaBracket`): `mul_lower_of_nonneg`, `mul_upper_of_nonneg`, `IsEncl.mulPos`, `IsEncl.divPos`, `psiTermEncl_spec`, `psiSumLoop_spec`, `digammaStirlingEncl_spec`, `one_div_add_le_mul`, `gamma_cube_le`, `harmonic_single`, `harmonic_pair`, `harmonicLoop_spec`, `harmonicEncl_spec`, **`digammaPosEncl_spec`**, `cot_pi_mul_sub_int`, `digammaCot_spec`, `digammaReflect_spec`, `digammaNegEncl_spec`, **`digammaEncl_spec`**, `digammaTiny?_eq`.
+**The brackets of `ψ`**: signed enclosure operations `Encl.mulPos`, `Encl.divPos` (any sign times/over a nonnegative/positive enclosure); `psiTermEncl` (`c_k / y^(2k)`, `c_k = T_k / (4^(2k) − 2^(2k))` from the tangent numbers), `psiSumLoop` (the series of `−ν(y) = ln y − 1/(2y) − ψ(y)`, closed by the term it stops at), `digammaStirlingEncl`, `harmonicLoop`, `harmonicEncl` (`∑_{j<i} 1/(x + j)`: one division, rounded down, for two terms; the upper end is the sum of the quotients times `⌈b/a⌉(1 + 2^(6−V))`), `digammaPosEncl X e w` (shift, table size and working precision of `lnGammaBracketEncl`); `digammaCot` (`π cot (π a)` from one `sinCosBracket`), `digammaReflect`, `digammaNegEncl` (`ψ(x) = ψ(1 − x) − π cot (π x)`), `digammaEncl`; `digammaTiny?` (`−ψ(x) ∈ (1/x, 1/x + 2)`). Proofs (`AzBigExpFloat/Equiv/DigammaBracket`): `mul_lower_of_nonneg`, `mul_upper_of_nonneg`, `IsEncl.mulPos`, `IsEncl.divPos`, `psiTermEncl_spec`, `psiSumLoop_spec`, `digammaStirlingEncl_spec`, `one_div_add_le_mul`, `gamma_cube_le`, `harmonic_single`, `harmonic_pair`, `harmonicLoop_spec`, `harmonicEncl_spec`, **`digammaPosEncl_spec`**, `cot_pi_mul_sub_int`, `digammaCot_spec`, `digammaReflect_spec`, `digammaNegEncl_spec`, **`digammaEncl_spec`**, `digammaTiny?_eq`.
 
 <a id="core-30"></a>
-### `AzFloat/DigammaRat`
+### `AzBigExpFloat/DigammaRat`
 
-**`ψ(q)` for an `AzRat`**: `digammaRatPrecRound q p mode`, `digammaRat q p`; `digammaRatFrac` (sign and enclosure of `\|q − k\|`, `k` the nearest integer), `digammaRatEncl` (the float pieces at enclosures of `q`, or of the exact rational `1 − q`), `digammaRatIsTiny`, `digammaRatTiny?`, `digammaRatStart`. `ψ(0) = −∞`, `NaN` at the negative integers. Proofs (`AzFloat/Equiv/DigammaRat`): `digammaRatFrac_spec`, `digammaRatEncl_spec`, `abs_le_quarter_of_digammaRatIsTiny`, `digammaRatTiny?_eq`, **`digammaRatPrecRound_eq_or`**. Tests: `AzFloat/Tests/DigammaRat`.
+**`ψ(q)` for an `AzRat`**: `digammaRatPrecRound q p mode`, `digammaRat q p`; `digammaRatFrac` (sign and enclosure of `\|q − k\|`, `k` the nearest integer), `digammaRatEncl` (the float pieces at enclosures of `q`, or of the exact rational `1 − q`), `digammaRatIsTiny`, `digammaRatTiny?`, `digammaRatStart`. `NaN` at `0` (`digammaRatLimPrecRound`: `−∞`) and at the negative integers. Proofs (`AzBigExpFloat/Equiv/DigammaRat`): `digammaRatFrac_spec`, `digammaRatEncl_spec`, `abs_le_quarter_of_digammaRatIsTiny`, `digammaRatTiny?_eq`, **`digammaRatPrecRound_eq_or`**. Tests: `AzBigExpFloat/Tests/DigammaRat`.
 
 <a id="core-31"></a>
-### `AzFloat/PsiZero`
+### `AzBigExpFloat/PsiZero`
 
 - **The real zeros of `ψ`** (DLMF §5.4(iii), Table 5.4.1): `psiZeroPrecRound n p mode`, `psiZero n p` — `x₀ = 1.4616…` and, for `n ≥ 1`, the zero in `(−n, −n + 1)`.
 - Unverified candidate `psiZeroCandidate` (`psiZeroFloatSeed`: Newton in `Float` on `psiFloat`, `psi1Float`, giving a 48-bit seed and the slope; one step with that slope to about 90 bits (`psiZeroFirst`); fallback `psiZeroSeed` from 5.4.20, `psiZeroSecant`, `psiZeroLow`, `psiZeroPlan`, `psiZeroHigh`: the secant method on the midpoints `psiZeroEval` of `digammaEncl`); fast enclosure `psiZeroFast` = `psiZeroAround` (`c ± max \|D\|`, `D` the enclosure of `ψ(c)`; `4 max \|D\|` for `n = 0`) at a candidate placed in the interval by `psiZeroInside`; **verified fallback** (2026-11-19) `psiZeroFallback`: `w + 8` steps of bisection `psiZeroBisect` on the unit interval (`psiZeroLo`) by the sign of `ψ` at the exact middles `psiZeroMid`, used by `psiZeroEncl` when the fast enclosure is missing or not `psiZeroNarrow`; Ziv's loop with fuel on `psiZeroApprox` (`psiZeroPrecRoundFuel`).
-- Proofs (`AzFloat/Equiv/PsiZero`): `psiZeroInside_zero`, `psiZeroInside_pos`, `psiZeroAround_spec`, `psiZeroFast_spec`, `psiZeroBisect_sound`, `psiZeroFallback_spec`, `psiZeroEncl_spec`, `psiZeroBisect_complete`, `psiZeroMid_digamma_unif`, `psiZeroAround_width`, `psiZeroFallback_conv`, `psiZeroEncl_conv`, `psiZeroApprox_bracketConv`, `psiZeroPrecRound_eq_or`, **`psiZeroPrecRoundFuel_zivSpec`** (sound at every fuel, complete in the limit of the fuel).
-- Tests: `AzFloat/Tests/PsiZero`. Timed 2026-11-18: `x₀` 0.72 / 3.6 / 33 ms at 53 / 200 / 1000 bits.
+- Proofs (`AzBigExpFloat/Equiv/PsiZero`): `psiZeroInside_zero`, `psiZeroInside_pos`, `psiZeroAround_spec`, `psiZeroFast_spec`, `psiZeroBisect_sound`, `psiZeroFallback_spec`, `psiZeroEncl_spec`, `psiZeroBisect_complete`, `psiZeroMid_digamma_unif`, `psiZeroAround_width`, `psiZeroFallback_conv`, `psiZeroEncl_conv`, `psiZeroApprox_bracketConv`, `psiZeroPrecRound_eq_or`, **`psiZeroPrecRoundFuel_zivSpec`** (sound at every fuel, complete in the limit of the fuel).
+- Tests: `AzBigExpFloat/Tests/PsiZero`. Timed 2026-11-18: `x₀` 0.72 / 3.6 / 33 ms at 53 / 200 / 1000 bits.
 - Timed 2026-11-19: unchanged (`x₀` 0.73 / 3.6 / 33 ms); the fallback alone 33 / 244 / 10300 ms for `x₀`, 33 / 154 / 4950 ms for `x₁₀₀₀` at 53 / 200 / 1000 bits.
 
 <a id="core-32"></a>
-### `AzFloat/GammaExtremum`
+### `AzBigExpFloat/GammaExtremum`
 
-**The local extrema of `Γ`** (2026-11-19): `gammaExtremumPrecRound n p mode`, `gammaExtremum n p` — `Γ(xₙ)` at the `n`-th zero of `ψ` (`Γ(x₀) = 0.8856…`, the minimum on `(0, ∞)`; for `n ≥ 1` the extremum between the poles `−n`, `−n + 1`; DLMF Table 5.4.1). `psiZeroEnclAt n V`: an enclosure of `xₙ` narrower than `2^(−V)` by a certified search over the Ziv levels (`searchCertified`, `psiZeroTightAt`, `AzFloat/GammaExtremumBracket`; `psiZeroTightAt_exists`, `searchCertified_eq`, `AzFloat/Equiv/GammaExtremumCertificate`); `gammaExtremumCore`: `exp ∘ lnGammaBracketEncl` on the enclosure (`n = 0`), `gammaReflect` with `gammaSinOfFrac` (`n ≥ 1`); Ziv's loop with fuel (`gammaExtremumPrecRoundFuel`). Proofs (`AzFloat/Equiv/GammaExtremum`): `psiZeroEnclAt_spec`, `gammaExtremum_lencl_zero`, `gammaExtremum_lencl_one_sub`, `gammaExtremum_aencl_frac`, `gammaExtremumCore_spec`, `gammaExtremumCore_coreConv`, **`gammaExtremumPrecRoundFuel_zivSpec`** (sound, complete in the limit of the fuel), `gammaExtremumPrecRound_eq_or`, `gamma_psiZeroAt_ne_zero`. Tests: `AzFloat/Tests/GammaExtremum`. Timed 2026-11-20: `Γ(x₀)` 1.87 / 5.27 / 45.2 ms, `Γ(x₁₀₀₀)` 2.20 / 3.99 / 23.6 ms at 53 / 200 / 1000 bits (the zero plus one `Γ`).
+**The local extrema of `Γ`** (2026-11-19): `gammaExtremumPrecRound n p mode`, `gammaExtremum n p` — `Γ(xₙ)` at the `n`-th zero of `ψ` (`Γ(x₀) = 0.8856…`, the minimum on `(0, ∞)`; for `n ≥ 1` the extremum between the poles `−n`, `−n + 1`; DLMF Table 5.4.1). `psiZeroEnclAt n V`: an enclosure of `xₙ` narrower than `2^(−V)` by a certified search over the Ziv levels (`searchCertified`, `psiZeroTightAt`, `AzBigExpFloat/GammaExtremumBracket`; `psiZeroTightAt_exists`, `searchCertified_eq`, `AzBigExpFloat/Equiv/GammaExtremumCertificate`); `gammaExtremumCore`: `exp ∘ lnGammaBracketEncl` on the enclosure (`n = 0`), `gammaReflect` with `gammaSinOfFrac` (`n ≥ 1`); Ziv's loop with fuel (`gammaExtremumPrecRoundFuel`). Proofs (`AzBigExpFloat/Equiv/GammaExtremum`): `psiZeroEnclAt_spec`, `gammaExtremum_lencl_zero`, `gammaExtremum_lencl_one_sub`, `gammaExtremum_aencl_frac`, `gammaExtremumCore_spec`, `gammaExtremumCore_coreConv`, **`gammaExtremumPrecRoundFuel_zivSpec`** (sound, complete in the limit of the fuel), `gammaExtremumPrecRound_eq_or`, `gamma_psiZeroAt_ne_zero`. Tests: `AzBigExpFloat/Tests/GammaExtremum`. Timed 2026-11-20: `Γ(x₀)` 1.87 / 5.27 / 45.2 ms, `Γ(x₁₀₀₀)` 2.20 / 3.99 / 23.6 ms at 53 / 200 / 1000 bits (the zero plus one `Γ`).
 
 <a id="core-33"></a>
-### `AzFloat/OmegaConstant`
+### `AzBigExpFloat/OmegaConstant`
 
 **The omega constant** `Ω = W₀(1) = 0.5671432904…` (`Ω e^Ω = 1`): `omegaConstantPrecRound p mode`, `omegaConstant p`. Computed as the Wright function at `0` (`Ω = ω(0)`: a Newton candidate for `y + ln y = 0` at half the bits, one enclosure of the residual at full precision), not by the general `W₀`. Fuel-free. `Equiv/OmegaConstant`: `wrightOmegaReal_zero`, `lambertW0_one_mul_exp`, `exp_neg_lambertW0_one`, `lambertW0_one_add_log`, `lambertW0_one_pos`, `irrational_lambertW0_one`, **`omegaConstantPrecRound_eq`** (`= roundVal p mode (W₀ 1)`). Tests `Tests/OmegaConstant` (agreement with `lambertW0PrecRound` at `1`). Timed 2026-11-20: 0.39 / 0.54 / 1.51 / 7.03 / 25.2 ms at 53 / 200 / 1000 / 4000 / 10000 bits, against 0.63 / 1.19 / 3.05 / 11.9 / 43.0 for `lambertW0PrecRound` at `1` (rows `omegaConstant`, `omegaConstant: lambertW0 1` in `az_float_families family:misc`).
 
 <a id="core-34"></a>
-### `AzFloat/BarnesG`
+### `AzBigExpFloat/BarnesG`
 
 **The Barnes `G`-function** (DLMF §5.17): `barnesGPrecRound x p mode`, `barnesG x`, `barnesGPrecRoundFuel`. `NaN`, `G(+∞) = +∞`, `G(−∞) = NaN`; zeros at `0, −1, −2, …` exactly; positive integers up to `max 64 ⌊√(4p+64)⌋` exactly (`barnesGNat n = ∏_{k≤n−2} k!`, `barnesGExactBound`); else Ziv's loop on `barnesGApprox` with fuel `barnesGFuel` (`64` more doublings for a negative argument: no spurious `NaN`). Cost linear in `\|x\|` for negative `x`. Timed 2026-11-20: `G(1/2)` 1.60 / 3.05 / 19.8 / 387 ms at 53 / 200 / 1000 / 4000 bits after Perf 1 (was 1.91 / 3.68 / 25.4 / 526; ≈ 2.4 Glaisher–Kinkelin constants; row `barnesG` in `az_float_families family:misc`).
 
 <a id="core-35"></a>
-### `AzFloat/QGamma`
+### `AzBigExpFloat/QGamma`
 
 **The `q`-gamma function `Γ_q(x)`** (DLMF §5.18; 2026-11-23) for a base `q > 0` (`Γ` at `q = 1`, `Γ_{1/q}(x) q^((x−1)(x−2)/2)` for `q > 1`), the base and the argument each a float or a rational: `qGammaPrecRound q x p mode`, `qGamma`; `qGammaFloatRatPrecRound`, `qGammaFloatRat`; `qGammaRatFloatPrecRound`, `qGammaRatFloat`; `qGammaRatPrecRound`, `qGammaRat`; `…Fuel` variants.  `QBase`, `QArg`, `QArgKind`, `qGammaOf` (the one function behind the four), `qGammaExact?` and `qFactorialRat` (the exact `q`-factorials at a positive integer), `qBaseFloat`, `qBaseRat`, `qArgFloat`, `qArgRat`, `qGammaFuel`.  `Equiv/QGamma`: `Spec.qGamma`, `QBaseSpec`, `QArgSpec`, `QExact`, `qGammaOf_eq_or_loop`, `qGammaOf_main`, `qGammaOf_complete`, **`qGammaOf_exact`**, `qGamma_zivSpec_of`, `qGamma_zivSpec_sides`, **`qGammaPrecRoundFuel_zivSpec`**, **`qGammaFloatRatPrecRoundFuel_zivSpec`**, **`qGammaRatFloatPrecRoundFuel_zivSpec`**, **`qGammaRatPrecRoundFuel_zivSpec`**, `…_eq_or`; `IsDyadic.add`, `IsDyadic.mul`, `IsDyadic.pow`, `isDyadic_qFactorial`. Tests `Tests/QGamma`. TIMED 2026-11-23 (ms at 53 / 200 / 1000 / 4000 bits, `x = 1/3`): base `1/2` 1.92 / 3.88 / 24.9 / 428, base `2` 2.07 / 4.12 / 31.7 / 731, base `15/16` 14.2 / 31.1 / 233 / 4326, base `1/1024` 0.77 / 1.27 / 5.32 / 60.6, rational base `1/3` 1.54 / 3.09 / 21.5 / 453; exact `q`-factorials ≈ 0.03 ms.
 
 <a id="core-36"></a>
-### `AzFloat/QGammaBracket`
+### `AzBigExpFloat/QGammaBracket`
 
 **The bracket of `Γ_q(x)`**: `QGammaIn`, `qProdLoop` (the `K` factors as enclosures, with the parity of the negative ones), `qGammaTerms`, `qGammaTailLo`, `qGammaFinL`, `qGammaLnEnclOf` (the sign and an enclosure of `ln \|Γ_q(x)\|`), `qGammaCoreOf`, `qGammaApproxOf`.  `Equiv/QGammaBracket`: `qGammaVal`, `QGammaArg`, `qProdLoop_spec`, **`qGammaLnEnclOf_spec`**, **`qGammaCoreOf_spec`**.  `Equiv/QGammaWidth`: additions to the width calculus (`PB.of_eventually_le`, `AW.neg`, `AW.toLW_of_pos`, `LW.congr'`, `AW.of_level`, `GS.congr`), `exists_pos_le_abs_one_sub_rpow`, `qFactor_lencl`, `qProdLoop_lencl`, the level functions `qgV`, `qgK`, `qgLoop`, `qgL`, `qgK_bounds`, `gs_pow_qgK`, `qgLoop_spec`, `qTail_lw`, **`qGammaLnEnclOf_conv`**, **`qGammaCoreOf_coreConv`**.
 
 <a id="core-37"></a>
-### `AzFloat/LnQGamma`
+### `AzBigExpFloat/LnQGamma`
 
 - **`ln \|Γ_q(x)\|` with the sign of `Γ_q(x)`, and `ln Γ_q(x)`** (2026-11-23), the base and the argument each a float or a rational: `lnAbsQGammaPrecRound`, `lnAbsQGamma`, `lnQGammaPrecRound`, `lnQGamma`; `…FloatRat…`, `…RatFloat…`, `…Rat…`; `…Fuel` variants.
 - One driver `lnAbsQGammaOf` on a `QBase` and a `QArg`: `+∞` at `0` and the poles, `lnRatPrecRound` of the exact `q`-factorial where `qGammaExact?` forms it, else `lnAbsLoop` on `qGammaLnEnclOf` (the enclosure behind the bracket of `Γ_q`).
@@ -228,7 +228,7 @@ The enclosures of `Γ(1/4)`, `Γ(1/3)`, Gauss's constant and the lemniscate cons
 - Tests `Tests/LnQGamma`. TIMED 2026-11-23 (ms at 53 / 200 / 1000 / 4000 bits, `x = 1/3`): `lnAbsQGamma` base `1/2` 1.68 / 3.57 / 24.0 / 428, base `2` 1.83 / 3.89 / 30.3 / 701, `lnAbsQGammaRat` base `1/3` 1.44 / 2.89 / 20.8 / 454 — the cost of `Γ_q`, 0–13 % below; exact integers (one `ln` of a rational) 0.12 / 0.17 / 0.58 / 3.7.
 
 <a id="core-38"></a>
-### `AzFloat/QBeta`
+### `AzBigExpFloat/QBeta`
 
 - **The `q`-beta function `B_q(a, b) = Γ_q(a) Γ_q(b) / Γ_q(a + b)`** (DLMF 5.18.11; 2026-11-23), six functions by the kinds of `(q; a, b)`: `qBetaPrecRound`, `qBeta` (floats); `qBetaFloatFloatRat…`, `qBetaFloatRatRat…`, `qBetaRatFloatFloat…`, `qBetaRatFloatRat…`; `qBetaRatPrecRound`, `qBetaRat` (rationals); `…Fuel` variants.
 - `qBetaOf` (the one driver, on a `QBase` and three `QArg`s), `qBetaLnEnclOf` (the three enclosures of `ln \|Γ_q\|` added, with the signs), `lnCoreExp` (the exponential of a log enclosure with a sign, generic), `qBetaApproxOf`, `qBetaExact?`, `qArgSumFloat` (the sum of two floats as an argument), `qBetaInfinite`, `qBetaFloatArgs`, `qBetaRatArgs`, `qBetaMixedArgs` (a float argument as the rational it is), `QArgKind.isPole`, `QArgKind.isZero`.
@@ -237,7 +237,7 @@ The enclosures of `Γ(1/4)`, `Γ(1/3)`, Gauss's constant and the lemniscate cons
 - Tests `Tests/QBeta`. TIMED 2026-11-23 (ms at 53 / 200 / 1000 / 4000 bits): `qBeta 1/2 1/3 1/2` 5.41 / 11.4 / 72.9 / 1283, base `2` 5.88 / 12.9 / 94.3 / 2209, `qBetaRat 1/3 1/3 1/2` 4.38 / 8.91 / 63.5 / 1360 — three `Γ_q`; exact integers 0.06 ms.
 
 <a id="core-39"></a>
-### `AzFloat/LnQBeta`
+### `AzBigExpFloat/LnQBeta`
 
 - **`ln \|B_q(a, b)\|` with the sign of `B_q(a, b)`, and `ln B_q(a, b)`** (2026-11-23), twelve functions for the six kinds of `(q; a, b)`: `lnAbsQBeta…PrecRound`, `lnQBeta…PrecRound` with the suffixes ``, `FloatFloatRat`, `FloatRatRat`, `RatFloatFloat`, `RatFloatRat`, `Rat`; `…Fuel` variants.
 - `lnAbsQBetaOf` (the driver: `+∞` at `a = 0` or `b = 0`, `−∞` at the zeros, `lnRatPrecRound` of the exact rational at positive integers, else `lnAbsLoop` on `qBetaLnEnclOf`), `lnOfSigned`, `lnOfZeroOrNan`, `lnAbsQBetaFloatArgs`, `lnAbsQBetaRatArgs`, `lnAbsQBetaMixedArgs`.
@@ -245,166 +245,166 @@ The enclosures of `Γ(1/4)`, `Γ(1/3)`, Gauss's constant and the lemniscate cons
 - Tests `Tests/LnQBeta`. TIMED 2026-11-23 (ms at 53 / 200 / 1000 / 4000 bits): `lnAbsQBeta 1/2 1/3 1/2` 5.30 / 11.0 / 71.8 / 1300, `lnAbsQBetaRat 1/3 1/3 1/2` 4.28 / 8.69 / 62.6 / 1363 — the cost of `B_q`; exact integers (one `ln` of a rational) 0.16 / 0.21 / 0.64 / 3.8.
 
 <a id="core-40"></a>
-### `AzFloat/LnBarnesG`
+### `AzBigExpFloat/LnBarnesG`
 
 **`ln \|G(x)\|` with the sign of `G`, and `ln G(x)`** for the Barnes `G`-function (2026-11-23): `lnAbsBarnesGPrecRound`, `lnAbsBarnesG`, `lnBarnesGPrecRound`, `lnBarnesG` (floats), `lnAbsBarnesGRatPrecRound`, `lnAbsBarnesGRat`, `lnBarnesGRatPrecRound`, `lnBarnesGRat` (rationals), `…Fuel` variants; one driver `lnAbsBarnesGKind` on the class of the argument (`barnesKind`, `barnesRatKind`): `−∞` at the zeros, `lnPrecRound` of the exact integer at `n ≤ 64`, else `lnAbsLoop` on `barnesGLnEnclOf`. `Equiv/LnBarnesG`: `Spec.lnAbsBarnesG`, `Spec.lnBarnesG`, `BarnesKindSpec`, `lnAbsBarnesGKind_exact/_main/_complete`, `lnBarnesGKind_main/_complete`, `barnesGR_ne_zero`, `irrational_log_barnesGR_int`, `lnAbsBarnesG_zivSpec_of`, `lnBarnesG_zivSpec_of`, the four **`…_zivSpec`** (correct at every fuel at the integers up to `64`), `…_sign`. Tests `Tests/LnBarnesG`. TIMED 2026-11-23 (rows `lnAbsBarnesG`, `lnAbsBarnesGRat`): 2–9 % below `barnesG`.
 
 <a id="core-41"></a>
-### `AzFloat/BarnesGRat`
+### `AzBigExpFloat/BarnesGRat`
 
 **The Barnes `G`-function of a rational** (2026-11-22): `barnesGRatPrecRound q p mode`, `barnesGRat q p`, `barnesGRatPrecRoundFuel`, `barnesGRatFuel`; the argument as a `BarnesIn` (`barnesRatIn`: `barnesRatShift`, `barnesRatFrac` — `\|N + kD\|` exact times a lower bound of `1/D` —, `barnesRatExp`). Zeros and integers exact as for floats. `Equiv/BarnesGRat`: `barnesArg_rat`, `abs_coe_toRat_lt_two_pow`, `coe_toRat_add_nat`, `barnesGRatPrecRoundFuel_eq_or_loop`, **`barnesGRatPrecRoundFuel_zivSpec`**, `barnesGRatPrecRound_eq_or`. Tests `Tests/BarnesGRat`. Timed 2026-11-23: `G(1/3)` 1.54 / 3.20 / 20.9 / 388 ms at 53 / 200 / 1000 / 4000 bits, 4–7 % above the float function (row `barnesGRat`).
 
 <a id="core-42"></a>
-### `AzFloat/BarnesGBracket`
+### `AzBigExpFloat/BarnesGBracket`
 
 **The bracket of `G`**: `barnesShift` (`N` with `x + N > n + 1`), `barnesFrac` (the sign and a lower bound of `\|x + j\|`, exact when short), `barnesProdLo` (lower bounds of the suffix products, rounded down, and the parity of the negative factors; the upper end by `glaisherUpper`), `barnesGLnEncl` (`ln \|G(x)\| = y²/4 + (x−1) ln Γ(Y) − (y(y+1)/2 + 1/12) ln y − ln A − μ(y) + ln P`, DLMF 5.17.5 at `y = x + N − 1`, on `stirlingEnclWith`, `altSumLoop`/`glaisherTermEncl`, `glaisherKinkelinLnEncl`), `barnesGCore`, `barnesGApprox`, `azIntPos`; generic in the argument since 2026-11-22: `BarnesIn`, `barnesIn`, `barnesGLnEnclOf`, `barnesGCoreOf`, `barnesGApproxOf` (proof side: `BarnesArg`, `barnesArg_float`, `barnesGLnEnclOf_spec`, `barnesGCoreOf_spec`, `barnesGCoreOf_coreConv`).
 
 <a id="core-43"></a>
-### `AzFloat/Equiv/BarnesGBracket`
+### `AzBigExpFloat/Equiv/BarnesGBracket`
 
 Soundness at every level: `altSumLoop_isEncl` (generic), `barnesMu_alt`, `glaisherTermEncl_spec`, `barnesShift_spec`, `barnesFrac_spec`, `barnesProdLo_llow`, `sq_mul_half_pow_le`, `barnesProdLo_lencl`, **`barnesGLnEncl_spec`**, **`barnesGCore_spec`**, `AEncl.toPos`, `one_le_gamma_of_two_le`.
 
 <a id="core-44"></a>
-### `AzFloat/Equiv/EnclGeom`
+### `AzBigExpFloat/Equiv/EnclGeom`
 
 **Enclosures of level-dependent numbers with geometrically small widths** (2026-11-20): `GS f` (`\|f w\| ≤ P(w) ρ^w`, `P` polynomially bounded, `ρ < 1`; `GS.add`, `GS.mul_pb`, `GS.tendsto`, `GS.geom`, `GS.half_pow`, `PB.tendsto_mul_pow`), `AW a v` / `LW a v` / `TW a v` (absolute `GS` widths of polynomially bounded values, relative `GS` widths, widths tending to `0`) and the operations at a precision `V w ≥ w + 64`: `AW.exact/nat/add/sub/half/mulPosClamp`, `LW.exact/nat/pi/mul/div/ln`, `LW.toAW`, `AW.toLW`, `AW.toTW`, `TW.add/sub`. Makes a width proof with growing intermediate values compositional.
 
 <a id="core-45"></a>
-### `AzFloat/Equiv/BarnesGWidth`
+### `AzBigExpFloat/Equiv/BarnesGWidth`
 
 Convergence: `exists_pos_le_abs_add`, `abs_log_barnesProd_le`, the level functions `bgN`, `bgV`, `bgy`, `bgy2`, `bgInv2`, `bgW`, `bgL` with `pb_bgN`, `pb_bgV`, `GS.max`, `abs_logGamma_sub_le`, `barnesStirling_aw`, `glaisherTermEncl_lencl'`, `barnesSum_aw`, `bgN_sq_le`, `barnesGLnEncl_eq_bgL`, `bgL_tw`, **`barnesGCore_coreConv`**.
 
 <a id="core-46"></a>
-### `AzFloat/GlaisherKinkelin`
+### `AzBigExpFloat/GlaisherKinkelin`
 
-**The Glaisher–Kinkelin constant** `A = 1.28242…` (2026-11-20; Glaisher's constant of DLMF 5.17.6–5.17.7, `ln A = 1/12 − ζ′(−1)`): `glaisherKinkelinPrecRound p mode`, `glaisherKinkelin p`. Euler–Maclaurin: `glaisherTerms`, `glaisherArg` (`j = ⌊w/12⌋ + 3` terms at `n = 8j`), `glaisherProdLo`, `glaisherUpper`, `glaisherProd` (`n!` and `∏_{k<n} k!`: products rounded down, one full multiplication a step, upper bounds from the count of the roundings — since 2026-11-20; `∑ k ln k = ln ((n!)ⁿ/∏ k!)`), the alternating terms on enclosures from the tangent numbers (`glaisherTermEncl`, summed by `altSumLoop`; since 2026-11-20, before that exact rationals), the enclosure `glaisherKinkelinLnEncl` of `ln A`, `gammaExpEncl`, Ziv's loop with fuel (`glaisherKinkelinPrecRoundFuel`). Proofs (`AzFloat/Equiv/GlaisherKinkelin`): `LLow`, `LLow.mulFloor`, `glaisherProdLo_llow`, `LLow.toEncl`, `glaisherProd_lencl`, `glaisherTermEncl_lencl`, `glaisher_alt`, **`glaisherKinkelinLnEncl_aencl`** (contains `C`, width `glaisherDelta w`), `tendsto_glaisherDelta`, `glaisherKinkelinCore_coreConv`, **`glaisherKinkelinPrecRoundFuel_zivSpec`**, `glaisherKinkelinPrecRound_eq_or`. Tests: `AzFloat/Tests/GlaisherKinkelin`. Timed 2026-11-20: 0.57 / 1.19 / 8.0 / 157 / 1670 ms at 53 / 200 / 1000 / 4000 / 10000 bits (first version 0.74 / 1.59 / 14.2 / 350 / 4245; the table of tangent numbers is 36 % at 10000 bits) (`Γ(1/3)`: 0.52 / 1.24 / 10.5 / 384 / 3446). Used by `Texts/DLMF/Chapter5/Section17Numerics`.
+**The Glaisher–Kinkelin constant** `A = 1.28242…` (2026-11-20; Glaisher's constant of DLMF 5.17.6–5.17.7, `ln A = 1/12 − ζ′(−1)`): `glaisherKinkelinPrecRound p mode`, `glaisherKinkelin p`. Euler–Maclaurin: `glaisherTerms`, `glaisherArg` (`j = ⌊w/12⌋ + 3` terms at `n = 8j`), `glaisherProdLo`, `glaisherUpper`, `glaisherProd` (`n!` and `∏_{k<n} k!`: products rounded down, one full multiplication a step, upper bounds from the count of the roundings — since 2026-11-20; `∑ k ln k = ln ((n!)ⁿ/∏ k!)`), the alternating terms on enclosures from the tangent numbers (`glaisherTermEncl`, summed by `altSumLoop`; since 2026-11-20, before that exact rationals), the enclosure `glaisherKinkelinLnEncl` of `ln A`, `gammaExpEncl`, Ziv's loop with fuel (`glaisherKinkelinPrecRoundFuel`). Proofs (`AzBigExpFloat/Equiv/GlaisherKinkelin`): `LLow`, `LLow.mulFloor`, `glaisherProdLo_llow`, `LLow.toEncl`, `glaisherProd_lencl`, `glaisherTermEncl_lencl`, `glaisher_alt`, **`glaisherKinkelinLnEncl_aencl`** (contains `C`, width `glaisherDelta w`), `tendsto_glaisherDelta`, `glaisherKinkelinCore_coreConv`, **`glaisherKinkelinPrecRoundFuel_zivSpec`**, `glaisherKinkelinPrecRound_eq_or`. Tests: `AzBigExpFloat/Tests/GlaisherKinkelin`. Timed 2026-11-20: 0.57 / 1.19 / 8.0 / 157 / 1670 ms at 53 / 200 / 1000 / 4000 / 10000 bits (first version 0.74 / 1.59 / 14.2 / 350 / 4245; the table of tangent numbers is 36 % at 10000 bits) (`Γ(1/3)`: 0.52 / 1.24 / 10.5 / 384 / 3446). Used by `Texts/DLMF/Chapter5/Section17Numerics`.
 
 <a id="core-47"></a>
-### `AzFloat/Beta`
+### `AzBigExpFloat/Beta`
 
 - **The Beta function `B(a, b) = Γ(a)Γ(b)/Γ(a + b)`** (DLMF §5.12) for floats: `betaPrecRound a b p mode`, `beta a b` (nearest at the larger precision).
-- `NaN` at `NaN`, `−∞` and the negative integers; `B(+∞, b) = 0` for `b > 0`; `B(0, b) = +∞`; **`0` exactly when `a + b` is a non-positive integer** (`sumIsNonposInt`, decided without forming the exact sum); `B(a, 1) = 1/a` exactly; `B(a, n)` for a positive integer `n ≤ 64` and a short `a` as the rational `(n−1)! Dⁿ / ∏ (N + jD)` by one correctly rounded division (`betaSmallInt?`, `betaIntQuot`, `risingInt`, `betaIntModerate`).
+- `NaN` at `NaN`, `−∞` and the negative integers; `B(+∞, b) = 0` for `b > 0`; `B(0, b) = NaN` (`betaLimPrecRound`: `+∞`, the limit from the right); **`0` exactly when `a + b` is a non-positive integer** (`sumIsNonposInt`, decided without forming the exact sum); `B(a, 1) = 1/a` exactly; `B(a, n)` for a positive integer `n ≤ 64` and a short `a` as the rational `(n−1)! Dⁿ / ∏ (N + jD)` by one correctly rounded division (`betaSmallInt?`, `betaIntQuot`, `risingInt`, `betaIntModerate`).
 - Helpers `isZeroVal`, `isOneVal`, `isNegInt`, `betaApprox`, `betaReal`, `betaInfinite`.
-- Ziv's loop with fuel (`gammaFuel`). Proofs (`AzFloat/Equiv/Beta`): `Spec.beta` and its evaluation lemmas, `isInteger_iff_of_toVal`, `abs_lt_of_not_isInteger`, `sumIsNonposInt_iff`, `gamma_mul_gamma_one_div`, `gamma_add_nat_of_ne`, `beta_nat_eq`, `toInt_risingInt`, `factorial_mul_pow_div_prod`, `ne_neg_nat_of_not_pole`, `gamma_eq_zero_of_nonpos_int`, `betaIntQuot_eq`, `betaSmallInt?_eq`, `betaReal_eq_or`, **`betaPrecRound_eq_or`** (`= liftVal₂ Spec.beta a b p mode`, or `(nan, .eq)` when the fuel runs out).
-- Tests: `AzFloat/Tests/Beta`. Timed 2026-11-18: `B(1/3, 5/2)` 1.04 / 2.46 / 22.7 ms at 53 / 200 / 1000 bits; `B(1/3, 50)` 0.037 / 0.12 / 1.65.
+- Ziv's loop with fuel (`gammaFuel`). Proofs (`AzBigExpFloat/Equiv/Beta`): `Spec.beta` and its evaluation lemmas, `isInteger_iff_of_toVal`, `abs_lt_of_not_isInteger`, `sumIsNonposInt_iff`, `gamma_mul_gamma_one_div`, `gamma_add_nat_of_ne`, `beta_nat_eq`, `toInt_risingInt`, `factorial_mul_pow_div_prod`, `ne_neg_nat_of_not_pole`, `gamma_eq_zero_of_nonpos_int`, `betaIntQuot_eq`, `betaSmallInt?_eq`, `betaReal_eq_or`, **`betaPrecRound_eq_or`** (`= liftVal₂ Spec.beta a b p mode`, or `(nan, .eq)` when the fuel runs out).
+- Tests: `AzBigExpFloat/Tests/Beta`. Timed 2026-11-18: `B(1/3, 5/2)` 1.04 / 2.46 / 22.7 ms at 53 / 200 / 1000 bits; `B(1/3, 50)` 0.037 / 0.12 / 1.65.
 - **2026-11-19**: `betaPrecRoundFuel` (explicit fuel), the backed certified loop at `betaSpecial` arguments, and the specification `betaPrecRoundFuel_zivSpec` (`Equiv/Beta`); `betaSumFrac` rounds the sum at `betaSumPrec` bits (a negative sum beyond `2^64` gave `NaN` before).
 - **2026-12-03**: `betaSpecial a b` is now "`a`, `b` finite and not integers" — no fuel at any such pair, by Schneider's theorem (`Azurite.Fermat.irrational_beta_of_den_ne_one`) when `a + b` is not an integer; `sumIsPosInt` removed. The same for `betaRatSpecial a b` (two arguments now: `a`, `b` not integers), hence for `betaRat` and `betaFloatRat`.
 
 <a id="core-48"></a>
-### `AzFloat/BetaBracket`
+### `AzBigExpFloat/BetaBracket`
 
-**The bracket of `B(a, b)`, in the logarithm**: `fracOfEncl`, `gammaFloatFrac`, `betaSumFrac` (`(a − k) + b` on enclosures: the distance of the sum to an integer); `stirlingEnclWith` (`lnGammaStirlingEncl` on a given table of tangent numbers), `stirlingShifted` (Stirling value at the shifted argument and the rising product); `lnGammaPiece` (`(neg, t, q)` with `ln \|Γ(v)\| = t + ½ ln q` and `neg` the sign of `Γ(v)`: `q = 2π/P²` for `v > 0`, `π P²/(2 sin² πv)` by reflection for `v < 0`); `betaBits`; **`lnAbsBetaEncl`** for arguments given by enclosure functions `A B S` and distance functions `Fa Fb Fs`, `betaEnclOf` (its exponential), and the float instance **`lnAbsBetaCore a b w ws`** (the sign of `B` and an enclosure of `ln \|B(a, b)\| = t_a + t_b − t_s + ½ ln (q_a q_b / q_s)`: one table, one `π`, one logarithm); `betaCore` (its exponential). Proofs (`AzFloat/Equiv/BetaBracket`): `fracOfEncl_spec`, `gammaFloatFrac_spec`, `betaSumFrac_spec`, `stirlingEnclWith_eq`, `stirlingShifted_spec`, `lnGammaPiece_spec`, **`lnAbsBetaEncl_spec`**, `betaEnclOf_spec`, `lnAbsBetaCore_spec`, **`betaCore_spec`** (every answer is the sign and a positive enclosure of `\|Γ(a)Γ(b)/Γ(a + b)\|`, whatever `a`, `b`).
+**The bracket of `B(a, b)`, in the logarithm**: `fracOfEncl`, `gammaFloatFrac`, `betaSumFrac` (`(a − k) + b` on enclosures: the distance of the sum to an integer); `stirlingEnclWith` (`lnGammaStirlingEncl` on a given table of tangent numbers), `stirlingShifted` (Stirling value at the shifted argument and the rising product); `lnGammaPiece` (`(neg, t, q)` with `ln \|Γ(v)\| = t + ½ ln q` and `neg` the sign of `Γ(v)`: `q = 2π/P²` for `v > 0`, `π P²/(2 sin² πv)` by reflection for `v < 0`); `betaBits`; **`lnAbsBetaEncl`** for arguments given by enclosure functions `A B S` and distance functions `Fa Fb Fs`, `betaEnclOf` (its exponential), and the float instance **`lnAbsBetaCore a b w ws`** (the sign of `B` and an enclosure of `ln \|B(a, b)\| = t_a + t_b − t_s + ½ ln (q_a q_b / q_s)`: one table, one `π`, one logarithm); `betaCore` (its exponential). Proofs (`AzBigExpFloat/Equiv/BetaBracket`): `fracOfEncl_spec`, `gammaFloatFrac_spec`, `betaSumFrac_spec`, `stirlingEnclWith_eq`, `stirlingShifted_spec`, `lnGammaPiece_spec`, **`lnAbsBetaEncl_spec`**, `betaEnclOf_spec`, `lnAbsBetaCore_spec`, **`betaCore_spec`** (every answer is the sign and a positive enclosure of `\|Γ(a)Γ(b)/Γ(a + b)\|`, whatever `a`, `b`).
 
 <a id="core-49"></a>
-### `AzFloat/BetaRat`
+### `AzBigExpFloat/BetaRat`
 
-**`B(a, b)` for two `AzRat`s**: `betaRatPrecRound a b p mode`, `betaRat a b p`; `gammaRatFrac` (nearest integer, sign and enclosure of the distance), `betaRatPole`, `betaRatSmallInt?` (a positive integer `b ≤ 64`: `betaIntQuot`), `betaRatApprox` (`betaEnclOf` at the roundings of `a`, `b` and of the exact rational `a + b`). `NaN` at the negative integers, `+∞` at `0`, **`0` exactly when `a + b` is a non-positive integer**. Proofs (`AzFloat/Equiv/BetaRat`): `lnGammaRatEncl_isEncl`, `gammaRatFrac_spec`, `betaRatPole_iff`, `nonpos_int_iff`, `betaRatSmallInt?_eq`, **`betaRatPrecRound_eq_or`**. Tests: `AzFloat/Tests/BetaRat`. Timed 2026-11-18: as the float function; exact integer cases 0.02 ms. **2026-11-19**: `betaRatPrecRoundFuel`, the backed certified loop at `betaRatSpecial` arguments, `betaRatPrecRoundFuel_zivSpec` (`Equiv/BetaRat`).
+**`B(a, b)` for two `AzRat`s**: `betaRatPrecRound a b p mode`, `betaRat a b p`; `gammaRatFrac` (nearest integer, sign and enclosure of the distance), `betaRatPole`, `betaRatSmallInt?` (a positive integer `b ≤ 64`: `betaIntQuot`), `betaRatApprox` (`betaEnclOf` at the roundings of `a`, `b` and of the exact rational `a + b`). `NaN` at the negative integers and at `0` (`betaRatLimPrecRound`: `+∞`), **`0` exactly when `a + b` is a non-positive integer**. Proofs (`AzBigExpFloat/Equiv/BetaRat`): `lnGammaRatEncl_isEncl`, `gammaRatFrac_spec`, `betaRatPole_iff`, `nonpos_int_iff`, `betaRatSmallInt?_eq`, **`betaRatPrecRound_eq_or`**. Tests: `AzBigExpFloat/Tests/BetaRat`. Timed 2026-11-18: as the float function; exact integer cases 0.02 ms. **2026-11-19**: `betaRatPrecRoundFuel`, the backed certified loop at `betaRatSpecial` arguments, `betaRatPrecRoundFuel_zivSpec` (`Equiv/BetaRat`).
 
 <a id="core-50"></a>
-### `AzFloat/BetaFloatRat`
+### `AzBigExpFloat/BetaFloatRat`
 
-**`B(a, b)`, `ln \|B(a, b)\|` (with the sign of `B`) and `ln B(a, b)` for an `AzFloat` `a` and an `AzRat` `b`**: `betaFloatRatPrecRound a b p mode`, `betaFloatRat a b p`, `lnAbsBetaFloatRatPrecRound`, `lnAbsBetaFloatRat`, `lnBetaFloatRatPrecRound`, `lnBetaFloatRat`, and the `…Fuel` variants. A finite float is a rational exactly (`toAzRat?`), so these are the functions of two rationals there (exact zeros, exact small-integer values, no fuel where `betaRatSpecial` holds), plus `NaN`/`±∞` (`betaFloatRatInfinite`, `lnAbsBetaFloatRatInfinite`, `ratIsPos`). An `a` below `2^(−10⁸)` is a rational of that many bits (slow). `Equiv/BetaFloatRat`: `ZivSpec.floatRat` (transfer of a specification from two rationals to a float and a rational), `ZivSpec.mono`, `toRat_of_toAzRat?`, `exists_toAzRat?`, `ratIsPos_iff`, **`betaFloatRatPrecRoundFuel_zivSpec`**, **`lnAbsBetaFloatRatPrecRoundFuel_zivSpec`**, `lnAbsBetaFloatRatPrecRoundFuel_sign`, **`lnBetaFloatRatPrecRoundFuel_zivSpec`**, `…_eq_or`. Tests `Tests/BetaFloatRat`. TIMED 2026-11-23 (rows `betaFloatRat …` in `az_float_families`): the cost of `betaRat`, within 6 % of `beta`.
+**`B(a, b)`, `ln \|B(a, b)\|` (with the sign of `B`) and `ln B(a, b)` for an `AzBigExpFloat` `a` and an `AzRat` `b`**: `betaFloatRatPrecRound a b p mode`, `betaFloatRat a b p`, `lnAbsBetaFloatRatPrecRound`, `lnAbsBetaFloatRat`, `lnBetaFloatRatPrecRound`, `lnBetaFloatRat`, and the `…Fuel` variants. A finite float is a rational exactly (`toAzRat?`), so these are the functions of two rationals there (exact zeros, exact small-integer values, no fuel where `betaRatSpecial` holds), plus `NaN`/`±∞` (`betaFloatRatInfinite`, `lnAbsBetaFloatRatInfinite`, `ratIsPos`). An `a` below `2^(−10⁸)` is a rational of that many bits (slow). `Equiv/BetaFloatRat`: `ZivSpec.floatRat` (transfer of a specification from two rationals to a float and a rational), `ZivSpec.mono`, `toRat_of_toAzRat?`, `exists_toAzRat?`, `ratIsPos_iff`, **`betaFloatRatPrecRoundFuel_zivSpec`**, **`lnAbsBetaFloatRatPrecRoundFuel_zivSpec`**, `lnAbsBetaFloatRatPrecRoundFuel_sign`, **`lnBetaFloatRatPrecRoundFuel_zivSpec`**, `…_eq_or`. Tests `Tests/BetaFloatRat`. TIMED 2026-11-23 (rows `betaFloatRat …` in `az_float_families`): the cost of `betaRat`, within 6 % of `beta`.
 
 <a id="core-51"></a>
-### `AzFloat/BetaRatBracket`
+### `AzBigExpFloat/BetaRatBracket`
 
-**The bracket of `B(a, b)` for two `AzRat`s** (2026-11-19, split from `AzFloat/BetaRat` so that the Ziv certificate can sit below the function): `gammaRatFrac`, `betaRatApprox`, and `betaRatSpecial a b s` — `a`, `b` not integers and `s = a + b` an integer, or denominators both in `{2, 4}` or both in `{2, 3, 6}`: the arguments where `B(a, b)` is known to be irrational.
+**The bracket of `B(a, b)` for two `AzRat`s** (2026-11-19, split from `AzBigExpFloat/BetaRat` so that the Ziv certificate can sit below the function): `gammaRatFrac`, `betaRatApprox`, and `betaRatSpecial a b s` — `a`, `b` not integers and `s = a + b` an integer, or denominators both in `{2, 4}` or both in `{2, 3, 6}`: the arguments where `B(a, b)` is known to be irrational.
 
 <a id="core-52"></a>
-### `AzFloat/Equiv/BetaWidth`, `AzFloat/Equiv/BetaCertificate`, `AzFloat/Equiv/BetaRatCertificate`
+### `AzBigExpFloat/Equiv/BetaWidth`, `AzBigExpFloat/Equiv/BetaCertificate`, `AzBigExpFloat/Equiv/BetaRatCertificate`
 
 **The bracket of `B` converges; Ziv certificates at irrational values** (2026-11-19). `BetaWidth`: `pcEps`, `stirlingShifted_width` (Stirling's series on a shared number of terms), `lnGammaPiece_pos_width`, `lnGammaPiece_neg_width`, `betaCombine_width`; `ArgConv` (a convergent argument: enclosures of width `O(2^(−V))` and a convergent sine when negative), `pieceAt_conv`, **`lnAbsBetaEncl_conv`**, `betaEnclOf_coreConv`; the integer next to a sum (`gammaNearInt_spec_nonpos`, `betaSumNear_spec`), `fracOfEncl_some`, `gammaSinOfFrac_some'`, `betaSumSin_conv`; `argConv_float`, `argConv_sum`, `betaCore_coreConv`, **`betaApprox_bracketConv`**. `BetaCertificate`: `sumIsNonposInt_iff`, `betaSpecial_spec`, **`irrational_beta_of_special`**, **`betaApprox_cert`**. `BetaRatCertificate`: `gammaRatFrac_spec`, `nonpos_int_iff`, `argConv_rat`, **`betaRatApprox_bracketConv`**, `betaRatSpecial_spec`, **`irrational_beta_of_ratSpecial`**, **`betaRatApprox_cert`**.
 
 <a id="core-53"></a>
-### `AzFloat/Equiv/AltSeriesWidth`, `AzFloat/Equiv/PolygammaWidth`, `AzFloat/Equiv/PolygammaCertificate`, `AzFloat/Equiv/PolygammaRatCertificate`, `AzFloat/PolygammaRatBracket`, `Theory/Transcendental/PolygammaValues`
+### `AzBigExpFloat/Equiv/AltSeriesWidth`, `AzBigExpFloat/Equiv/PolygammaWidth`, `AzBigExpFloat/Equiv/PolygammaCertificate`, `AzBigExpFloat/Equiv/PolygammaRatCertificate`, `AzBigExpFloat/PolygammaRatBracket`, `Theory/Transcendental/PolygammaValues`
 
 **The bracket of `ψ⁽ⁿ⁾` converges; Ziv certificates at irrational values** (2026-11-19; 2026-12-03: `polygammaSpecial` and `polygammaRatSpecial` also accept `n = 2` — `ψ″(1) = −2ζ(3)` is irrational by Apéry's theorem, `Theory/Apery`, `irrational_polygammaR_div_two'` — so `polygamma 2` and `polygammaRat 2` need no fuel at the positive integers and the half-integers). `AltSeriesWidth`: `altSumLoop` (the loop of an alternating asymptotic series on enclosures, with the term as a parameter), `altPartial`, **`altSumLoop_width`**. `PolygammaWidth`: `LEncl.powBin`, `AEncl.mulPos`, `psiTermEncl_width`, `polyTermEncl_width`, `polySumLoop_eq`, `polyT`, `polyStirlingEncl_width`, `polyShiftLoop_ratio`, **`polyShiftSum_width`**, `polyT_le`, `tendsto_polyTail`, `polyShift_le`, `polyShift_ge`, the sizes `pgM`, `pgT`, `pgB`, `pgEpsS`, `pgWS`, `pgE` (`tendsto_pgE`), **`polygammaPosEncl_conv`**, `polyNegCore_conv`, `polygammaNegEncl_conv`, `polygammaEncl_conv`, `exists_tail_bound`, `enclRefine_conv`, **`polygammaApprox_bracketConv`**. `PolygammaCertificate`: `polygammaSpecial_spec`, `irrational_polygamma_of_special`, **`polygammaApprox_cert`**. `PolygammaRatBracket`: `polygammaRatNegEncl`, `polygammaRatEncl`, `polygammaRatApprox`, `polygammaRatSpecial`. `PolygammaRatCertificate`: the enclosure specs, `polygammaRatNegEncl_conv`, **`polygammaRatApprox_bracketConv`**, `irrational_polygamma_of_ratSpecial`, **`polygammaRatApprox_cert`**. `PolygammaValues`: `irrational_pi_pow`, `polygammaR_one_eq`, `irrational_polygammaR_one`, `polygammaR_half` (`ψ⁽ⁿ⁾(1/2) = (2^(n+1) − 1) ψ⁽ⁿ⁾(1)`), **`irrational_polygammaR_nat`**, **`irrational_polygammaR_half`**, **`irrational_polygammaR_div_two`** (odd `n`).
 
 <a id="core-54"></a>
-### `AzFloat/Equiv/DigammaWidth`
+### `AzBigExpFloat/Equiv/DigammaWidth`
 
 **The bracket of `ψ` converges** (2026-11-19): `psiSumLoop_eq`, `digammaStirlingEncl_width`, `harmonicLoop_ratio`, **`harmonicEncl_width`**, the sizes `dgEpsS`, `dgWS`, `dgE` (`tendsto_dgE`), **`digammaPosEncl_conv`**, `div_sub_div_le`, `AEncl.divPos`, `cotW`, **`digammaCot_width`**, **`digammaReflect_conv`**, `digammaNegEncl_conv`, `digammaEncl_conv`, **`digammaApprox_bracketConv`**. Uniform versions for the zeros of `ψ`: `dgEU`, **`digammaPosEncl_conv_unif`** (on `[α, β]`), `cotW_anti`, **`digammaReflect_unif`**. The specifications `digammaPrecRoundFuel_zivSpec` and `digammaRatPrecRoundFuel_zivSpec` are in `Equiv/Digamma`, `Equiv/DigammaRat`.
 
 <a id="core-55"></a>
-### `AzFloat/Equiv/PochhammerWidth`
+### `AzBigExpFloat/Equiv/PochhammerWidth`
 
 **The bracket of Pochhammer's symbol converges** (2026-11-19): `expOf_abs_le_of_lencl` (the exponent handed to `stirlingShifted` stays bounded), `LEncl.toA_of_isEnclPos`, `AEncl.add_level`/`sub_level`, **`lnGammaDiff_conv`** (`t` in an absolute, `q` in a relative width), `risingPiece_conv`, **`pochCoreOf_coreConv`**; `pochSplit_facts`, `pochCore_coreConv`, **`pochhammerPrecRoundFuel_zivSpec`**. Exact-or-loop infrastructure for functions with several loops: **`ZivCases`** (`.congr`, `.sound`, `.complete`, `.of_core`), **`ZivSpec.of_zivCases`**, `CoreConv.ne_zero`, **`CoreConv.recip`**, `pochRealFuel_zivCases`.
 
 <a id="core-56"></a>
-### `AzFloat/Equiv/PochhammerDyadic`
+### `AzBigExpFloat/Equiv/PochhammerDyadic`
 
 **Rising factorials of rationals that are not dyadic** (2026-11-19), for `q = a/d` with `d` not a power of two: `not_isDyadic_of_padicValRat_neg`, `rat_add_nat_eq`, `not_dvd_num_add`, **`not_isDyadic_prod_rat`** (`(q)ₙ`, `n ≥ 1`), `exists_odd_prime_dvd_num_add`, **`not_isDyadic_inv_prod_rat`** (`1/(q)ₙ`, `n ≥ 4`).
 
 <a id="core-57"></a>
-### `AzFloat/LnBeta`
+### `AzBigExpFloat/LnBeta`
 
-**`ln \|B(a, b)\|` and the sign of `B(a, b)`** for floats: `lnAbsBetaPrecRound a b p mode : (AzFloat × Ordering) × Bool`, `lnAbsBeta a b`; and **`ln B(a, b)`** itself, `lnBetaPrecRound a b p mode`, `lnBeta a b` (`NaN` where `B < 0`). `NaN` where `B` is, `+∞` at a zero argument, `−∞` where `B = 0` (`B(+∞, b)`, `a + b` a non-positive integer); `ln \|B(a, 1)\| = −ln \|a\|` by `lnPrecRound` (`negLnAbs`). The generic loop `lnAbsStep`, `lnAbsLoop` (Ziv with fuel on a core giving the sign and an enclosure of the logarithm; the sign returned is that of the level that rounded) on `lnAbsBetaCore`. Proofs (`AzFloat/Equiv/LnBeta`): `Spec.lnAbsE`, `Spec.lnAbsBeta`, `lnAbsStep_spec`, `lnAbsLoop_spec`, `negLnAbs_eq`, `log_abs_one_div`, `beta_ne_zero`, `lnAbsBetaReal_main`, `lnAbsBetaReal_eq_or`, **`lnAbsBetaPrecRound_eq_or`**, **`lnAbsBetaPrecRound_sign`** (the sign whenever the value is not `NaN`); `Spec.lnBeta`, `Spec.beta_ne_bot`, `Spec.lnAbsBeta_eq_lnBeta`, `Spec.beta_neg_cases`, **`lnBetaPrecRound_eq_or`**. Tests: `AzFloat/Tests/LnBeta`. Timed 2026-11-18: 0.93 / 2.30 / 22.6 ms at 53 / 200 / 1000 bits. **2026-11-19**: explicit-fuel variants (`…PrecRoundFuel`) and `ZivSpec` instances (`lnAbsBetaPrecRoundFuel_zivSpec`, `lnBetaPrecRoundFuel_zivSpec`, and the `Rat` ones; sound + complete) through `lnAbsLoop_fst`, `lnAbsLoop_eventually` (`Equiv/LnBeta`).
+**`ln \|B(a, b)\|` and the sign of `B(a, b)`** for floats: `lnAbsBetaPrecRound a b p mode : (AzBigExpFloat × Ordering) × Bool`, `lnAbsBeta a b`; and **`ln B(a, b)`** itself, `lnBetaPrecRound a b p mode`, `lnBeta a b` (`NaN` where `B < 0`). `NaN` where `B` is, `+∞` at a zero argument, `−∞` where `B = 0` (`B(+∞, b)`, `a + b` a non-positive integer); `ln \|B(a, 1)\| = −ln \|a\|` by `lnPrecRound` (`negLnAbs`). The generic loop `lnAbsStep`, `lnAbsLoop` (Ziv with fuel on a core giving the sign and an enclosure of the logarithm; the sign returned is that of the level that rounded) on `lnAbsBetaCore`. Proofs (`AzBigExpFloat/Equiv/LnBeta`): `Spec.lnAbsE`, `Spec.lnAbsBeta`, `lnAbsStep_spec`, `lnAbsLoop_spec`, `negLnAbs_eq`, `log_abs_one_div`, `beta_ne_zero`, `lnAbsBetaReal_main`, `lnAbsBetaReal_eq_or`, **`lnAbsBetaPrecRound_eq_or`**, **`lnAbsBetaPrecRound_sign`** (the sign whenever the value is not `NaN`); `Spec.lnBeta`, `Spec.beta_ne_bot`, `Spec.lnAbsBeta_eq_lnBeta`, `Spec.beta_neg_cases`, **`lnBetaPrecRound_eq_or`**. Tests: `AzBigExpFloat/Tests/LnBeta`. Timed 2026-11-18: 0.93 / 2.30 / 22.6 ms at 53 / 200 / 1000 bits. **2026-11-19**: explicit-fuel variants (`…PrecRoundFuel`) and `ZivSpec` instances (`lnAbsBetaPrecRoundFuel_zivSpec`, `lnBetaPrecRoundFuel_zivSpec`, and the `Rat` ones; sound + complete) through `lnAbsLoop_fst`, `lnAbsLoop_eventually` (`Equiv/LnBeta`).
 
 <a id="core-58"></a>
-### `AzFloat/LnBetaRat`
+### `AzBigExpFloat/LnBetaRat`
 
-**`ln \|B(a, b)\|` and the sign of `B(a, b)`** for two `AzRat`s: `lnAbsBetaRatPrecRound`, `lnAbsBetaRat`, `negLnAbsRat`, and `lnBetaRatPrecRound`, `lnBetaRat` (`NaN` where `B < 0`); `lnAbsLoop` on `lnAbsBetaEncl` at the enclosures of the rationals. Proofs (`AzFloat/Equiv/LnBetaRat`): `negLnAbsRat_eq`, `lnAbsBetaRatPrecRound_main`, **`lnAbsBetaRatPrecRound_eq_or`**, **`lnAbsBetaRatPrecRound_sign`**, **`lnBetaRatPrecRound_eq_or`**. Tests: `AzFloat/Tests/LnBetaRat`. **2026-11-19**: explicit-fuel variants (`…PrecRoundFuel`) and `ZivSpec` instances (`lnAbsBetaPrecRoundFuel_zivSpec`, `lnBetaPrecRoundFuel_zivSpec`, and the `Rat` ones; sound + complete) through `lnAbsLoop_fst`, `lnAbsLoop_eventually` (`Equiv/LnBeta`).
+**`ln \|B(a, b)\|` and the sign of `B(a, b)`** for two `AzRat`s: `lnAbsBetaRatPrecRound`, `lnAbsBetaRat`, `negLnAbsRat`, and `lnBetaRatPrecRound`, `lnBetaRat` (`NaN` where `B < 0`); `lnAbsLoop` on `lnAbsBetaEncl` at the enclosures of the rationals. Proofs (`AzBigExpFloat/Equiv/LnBetaRat`): `negLnAbsRat_eq`, `lnAbsBetaRatPrecRound_main`, **`lnAbsBetaRatPrecRound_eq_or`**, **`lnAbsBetaRatPrecRound_sign`**, **`lnBetaRatPrecRound_eq_or`**. Tests: `AzBigExpFloat/Tests/LnBetaRat`. **2026-11-19**: explicit-fuel variants (`…PrecRoundFuel`) and `ZivSpec` instances (`lnAbsBetaPrecRoundFuel_zivSpec`, `lnBetaPrecRoundFuel_zivSpec`, and the `Rat` ones; sound + complete) through `lnAbsLoop_fst`, `lnAbsLoop_eventually` (`Equiv/LnBeta`).
 
 <a id="core-59"></a>
-### `AzFloat/Pochhammer`
+### `AzBigExpFloat/Pochhammer`
 
 - **Pochhammer's symbol `(x)ₙ = x (x+1) ⋯ (x+n−1)`** (DLMF 5.2.4–5.2.5) for a float `x` and `n : Nat`: `pochhammerPrecRound x n p mode`, `pochhammer x n`.
 - `(x)₀ = 1`; `(±∞)ₙ`; `0` exactly when a factor vanishes (`pochHasZero`); `pochExact?` (`n ≤ 128`, short `x = N/D`: `∏ (N + jD)/Dⁿ` by one division, on `risingInt`); otherwise Ziv's loop with fuel on `pochCore`: `(x)ₙ = (−1)^k (1 − x − k)_k (x + k)_{n−k}` with `k = pochSplit x n`, each rising factorial as `Γ(y+m)/Γ(y) = exp (ΔSt) · P/P′` (`lnGammaDiff`) — cost independent of `n`, no reflection formula.
 - Generic core `pochCoreOf X k n bits w` (argument as enclosures, any split `k ≤ n`), shared exact quotient `pochIntQuot`; `pochCore`, `pochApprox`, `pochRealFuel`.
-- Proofs (`AzFloat/Equiv/Pochhammer`): `ascPochhammer_eval_eq_prod`, `prod_add_eq_neg_one_pow`, `prod_add_eq_split`, `lnGammaDiff_spec`, `risingPiece_spec`, `pochSplit_le`, `pochCoreOf_spec`, `pochCore_spec`, `pochHasZero_spec`, `prod_div_pow_eq`, `pochIntQuot_eq`, `mkNorm_div_den_eq`, `pochExact?_eq`, `Spec.pochhammer` (`(ascPochhammer ℝ n).eval`), `pochRealFuel_eq_or`, **`pochhammerPrecRound_eq_or`**.
-- Tests: `AzFloat/Tests/Pochhammer`. Timed 2026-11-18: `(1/3)₂₀₀` 0.59 / 1.45 / 15.3 ms at 53 / 200 / 1000 bits; exact path `(1/3)₁₀` 0.009 ms.
-- **Specification (2026-11-19)**: `pochhammerPrecRoundFuel` (explicit fuel) and `pochhammerPrecRoundFuel_zivSpec` (`AzFloat/Equiv/PochhammerWidth`): sound, complete in the limit of the fuel, correct at every fuel for `n = 0`, non-finite arguments and vanishing factors.
+- Proofs (`AzBigExpFloat/Equiv/Pochhammer`): `ascPochhammer_eval_eq_prod`, `prod_add_eq_neg_one_pow`, `prod_add_eq_split`, `lnGammaDiff_spec`, `risingPiece_spec`, `pochSplit_le`, `pochCoreOf_spec`, `pochCore_spec`, `pochHasZero_spec`, `prod_div_pow_eq`, `pochIntQuot_eq`, `mkNorm_div_den_eq`, `pochExact?_eq`, `Spec.pochhammer` (`(ascPochhammer ℝ n).eval`), `pochRealFuel_eq_or`, **`pochhammerPrecRound_eq_or`**.
+- Tests: `AzBigExpFloat/Tests/Pochhammer`. Timed 2026-11-18: `(1/3)₂₀₀` 0.59 / 1.45 / 15.3 ms at 53 / 200 / 1000 bits; exact path `(1/3)₁₀` 0.009 ms.
+- **Specification (2026-11-19)**: `pochhammerPrecRoundFuel` (explicit fuel) and `pochhammerPrecRoundFuel_zivSpec` (`AzBigExpFloat/Equiv/PochhammerWidth`): sound, complete in the limit of the fuel, correct at every fuel for `n = 0`, non-finite arguments and vanishing factors.
 
 <a id="core-60"></a>
-### `AzFloat/PochhammerRat`
+### `AzBigExpFloat/PochhammerRat`
 
-**Pochhammer's symbol of a rational**: `pochhammerRatPrecRound q n p mode`, `pochhammerRat q n p` for an `AzRat` `q`. `(q)₀ = 1`; `0` exactly when a factor vanishes (`pochRatHasZero`); `pochRatExact?` (`n ≤ 128`, short `q`: `pochIntQuot`); otherwise Ziv's loop with fuel on `pochRatCore` = `pochCoreOf` at `lnGammaRatEncl q`, split `pochRatSplit`. `pochRatApprox`. Proofs (`AzFloat/Equiv/PochhammerRat`): `pochRatHasZero_spec`, `pochRatSplit_le`, `pochRatCore_spec`, **`pochhammerRatPrecRound_eq_or`** (against `Spec.pochhammer`). Tests: `AzFloat/Tests/PochhammerRat` (against exact `AzRat` products). Untimed. **Specification (2026-11-19)**: `pochhammerRatPrecRoundFuel`, `pochRatSplit_facts`, `pochRatCore_coreConv`, `pochhammerRatPrecRoundFuel_zivCases`, **`pochhammerRatPrecRoundFuel_zivSpec`** (`AzFloat/Equiv/PochhammerRat`). **Fuel-free (2026-11-19)** when the denominator is not a power of two (`pochRatSpecial`, `AzFloat/PochhammerRatBracket`): `zivLoopBacked` with `pochRatApprox_cert` (`AzFloat/Equiv/PochhammerRatCertificate`); `pochRatBacked_eq`, `pochhammerRatPrecRoundFuel_eq_of_special`, `ZivSpec.withN`; the specification now has the non-dyadic set `n ≠ 0 ∧ pochRatSpecial q`.
+**Pochhammer's symbol of a rational**: `pochhammerRatPrecRound q n p mode`, `pochhammerRat q n p` for an `AzRat` `q`. `(q)₀ = 1`; `0` exactly when a factor vanishes (`pochRatHasZero`); `pochRatExact?` (`n ≤ 128`, short `q`: `pochIntQuot`); otherwise Ziv's loop with fuel on `pochRatCore` = `pochCoreOf` at `lnGammaRatEncl q`, split `pochRatSplit`. `pochRatApprox`. Proofs (`AzBigExpFloat/Equiv/PochhammerRat`): `pochRatHasZero_spec`, `pochRatSplit_le`, `pochRatCore_spec`, **`pochhammerRatPrecRound_eq_or`** (against `Spec.pochhammer`). Tests: `AzBigExpFloat/Tests/PochhammerRat` (against exact `AzRat` products). Untimed. **Specification (2026-11-19)**: `pochhammerRatPrecRoundFuel`, `pochRatSplit_facts`, `pochRatCore_coreConv`, `pochhammerRatPrecRoundFuel_zivCases`, **`pochhammerRatPrecRoundFuel_zivSpec`** (`AzBigExpFloat/Equiv/PochhammerRat`). **Fuel-free (2026-11-19)** when the denominator is not a power of two (`pochRatSpecial`, `AzBigExpFloat/PochhammerRatBracket`): `zivLoopBacked` with `pochRatApprox_cert` (`AzBigExpFloat/Equiv/PochhammerRatCertificate`); `pochRatBacked_eq`, `pochhammerRatPrecRoundFuel_eq_of_special`, `ZivSpec.withN`; the specification now has the non-dyadic set `n ≠ 0 ∧ pochRatSpecial q`.
 
 <a id="core-61"></a>
-### `AzFloat/Factorial`
+### `AzBigExpFloat/Factorial`
 
-**The factorial as a float**: `factorialPrecRound (n : AzNat) p mode`, `factorial n p`. The exact `AzNat.factorial` rounded once for `n ≤ gammaIntBound p = 8p + 2048`; `gammaPrecRound` at the exact float `n + 1` beyond. Proof (`AzFloat/Equiv/Factorial`): **`factorialPrecRound_eq_or`** (correct rounding of `n.toNat !`, or `(nan, .eq)`). Tests: `AzFloat/Tests/Factorial`. Timed 2026-11-18: `150!` 0.011 ms, `2000!` 0.18 ms, `(10¹⁸)!` 0.49 / 0.74 / 2.8 ms at 53 / 200 / 1000 bits.
+**The factorial as a float**: `factorialPrecRound (n : AzNat) p mode`, `factorial n p`. The exact `AzNat.factorial` rounded once for `n ≤ gammaIntBound p = 8p + 2048`; `gammaPrecRound` at the exact float `n + 1` beyond. Proof (`AzBigExpFloat/Equiv/Factorial`): **`factorialPrecRound_eq_or`** (correct rounding of `n.toNat !`, or `(nan, .eq)`). Tests: `AzBigExpFloat/Tests/Factorial`. Timed 2026-11-18: `150!` 0.011 ms, `2000!` 0.18 ms, `(10¹⁸)!` 0.49 / 0.74 / 2.8 ms at 53 / 200 / 1000 bits.
 
 <a id="core-62"></a>
-### `AzFloat/FallingFactorial`
+### `AzBigExpFloat/FallingFactorial`
 
-**The falling factorial `x (x−1) ⋯ (x−n+1)`** for a float (`fallingFactorialPrecRound x n p mode`, `fallingFactorial x n`) and an `AzRat` (`fallingFactorialRatPrecRound q n p mode`, `fallingFactorialRat q n p`): `(−1)ⁿ (−x)ₙ` — Pochhammer's symbol at `−x`, negated in the opposite rounding mode for odd `n` (`negRounded`, `fallingRealFuel`). Proofs (`AzFloat/Equiv/FallingFactorial`): `prod_sub_eq`, `negRounded_roundVal`, `ZivSpec.reflect`, `Spec.fallingFactorial` (`(descPochhammer ℝ n).eval`), `fallingFactorialPrecRoundFuel_eq`, **`fallingFactorialPrecRound_eq_or`**, **`fallingFactorialRatPrecRound_eq_or`**. Tests: `AzFloat/Tests/FallingFactorial`. **Specification (2026-11-19)**: `fallingFactorialPrecRoundFuel`, `fallingFactorialRatPrecRoundFuel`; `negRounded_roundVal_opt`, the generic `ZivSpec.reflect` (negated value, opposite mode) and `ZivSpec.comap`, `Spec.fallingFactorial_eq`, `fallingFactorialPrecRoundFuel_eq`, **`fallingFactorialPrecRoundFuel_zivSpec`**, **`fallingFactorialRatPrecRoundFuel_zivSpec`** — Pochhammer's specifications at `−x`, reflected for odd `n`. Since 2026-11-19 the rational version is fuel-free when the denominator is not a power of two (inherited from `pochhammerRat`).
+**The falling factorial `x (x−1) ⋯ (x−n+1)`** for a float (`fallingFactorialPrecRound x n p mode`, `fallingFactorial x n`) and an `AzRat` (`fallingFactorialRatPrecRound q n p mode`, `fallingFactorialRat q n p`): `(−1)ⁿ (−x)ₙ` — Pochhammer's symbol at `−x`, negated in the opposite rounding mode for odd `n` (`negRounded`, `fallingRealFuel`). Proofs (`AzBigExpFloat/Equiv/FallingFactorial`): `prod_sub_eq`, `negRounded_roundVal`, `ZivSpec.reflect`, `Spec.fallingFactorial` (`(descPochhammer ℝ n).eval`), `fallingFactorialPrecRoundFuel_eq`, **`fallingFactorialPrecRound_eq_or`**, **`fallingFactorialRatPrecRound_eq_or`**. Tests: `AzBigExpFloat/Tests/FallingFactorial`. **Specification (2026-11-19)**: `fallingFactorialPrecRoundFuel`, `fallingFactorialRatPrecRoundFuel`; `negRounded_roundVal_opt`, the generic `ZivSpec.reflect` (negated value, opposite mode) and `ZivSpec.comap`, `Spec.fallingFactorial_eq`, `fallingFactorialPrecRoundFuel_eq`, **`fallingFactorialPrecRoundFuel_zivSpec`**, **`fallingFactorialRatPrecRoundFuel_zivSpec`** — Pochhammer's specifications at `−x`, reflected for odd `n`. Since 2026-11-19 the rational version is fuel-free when the denominator is not a power of two (inherited from `pochhammerRat`).
 
 <a id="core-63"></a>
-### `AzFloat/GenPochhammer`
+### `AzBigExpFloat/GenPochhammer`
 
 - **The generalized Pochhammer symbol `Γ(x + y)/Γ(x)`** for floats: `genPochhammerPrecRound x y p mode`, `genPochhammer x y`.
 - Integer `y ≥ 0`: `pochRealFuel`; integer `y < 0`: `genPochNegIntFuel` (`genPochPole`, `recipPochIntQuot`, `recipPochExact?`, `recipPochSplit`, generic `recipPochCoreOf`, `recipPochCore`); otherwise `0` at the poles of `Γ(x)`, `NaN` at those of `Γ(x + y)`, and Ziv's loop with fuel on `genPochCore` (`lnAbsGammaQuotEncl`, `gammaQuotEnclOf`: two `lnGammaPiece`s, one logarithm, one exponential; generic over enclosures).
-- `genPochRealFuel`. Infinite arguments: `NaN`. Proofs (`AzFloat/Equiv/GenPochhammer`): `Spec.genPochhammerReal`, `Spec.genPochhammer`, `Spec.genPochhammerReal_nat`, `Spec.genPochhammerReal_neg_nat`, `Spec.genPochhammerReal_eq_of_not_pole`, `truncToAzInt_abs_of_int`, `genPochPole_iff`, `recipPochIntQuot_eq`, `recipPochExact?_eq`, `recipPochCoreOf_spec`, `recipPochCore_spec`, `genPochNegIntFuel_zivCases`, `lnAbsGammaQuotEncl_spec`, `gammaQuotEnclOf_spec`, `genPochCore_spec`, `genPochRealFuel_zivCases`, **`genPochhammerPrecRound_eq_or`**.
-- Tests: `AzFloat/Tests/GenPochhammer`. Timed 2026-11-18: `(1/3)_{5/2}` 0.79 / 1.83 / 16.7 ms at 53 / 200 / 1000 bits.
+- `genPochRealFuel`. Infinite arguments: `NaN`. Proofs (`AzBigExpFloat/Equiv/GenPochhammer`): `Spec.genPochhammerReal`, `Spec.genPochhammer`, `Spec.genPochhammerReal_nat`, `Spec.genPochhammerReal_neg_nat`, `Spec.genPochhammerReal_eq_of_not_pole`, `truncToAzInt_abs_of_int`, `genPochPole_iff`, `recipPochIntQuot_eq`, `recipPochExact?_eq`, `recipPochCoreOf_spec`, `recipPochCore_spec`, `genPochNegIntFuel_zivCases`, `lnAbsGammaQuotEncl_spec`, `gammaQuotEnclOf_spec`, `genPochCore_spec`, `genPochRealFuel_zivCases`, **`genPochhammerPrecRound_eq_or`**.
+- Tests: `AzBigExpFloat/Tests/GenPochhammer`. Timed 2026-11-18: `(1/3)_{5/2}` 0.79 / 1.83 / 16.7 ms at 53 / 200 / 1000 bits.
 - **Specification (2026-11-19)**: `genPochhammerPrecRoundFuel`; `recipPochSplit_facts`, `recipPochCore_coreConv`, `genPochNegIntFuel_zivCases`; `quotCombine_width`, `quotTerms`, `lnAbsGammaQuotEncl_conv`, **`gammaQuotEnclOf_coreConv`**, `genPochCore_coreConv`; `genPochRealFuel_zivCases`, **`genPochhammerPrecRoundFuel_zivSpec`** (correct at every fuel where the value is undefined or `0`).
 
 <a id="core-64"></a>
-### `AzFloat/GenPochhammerRat`
+### `AzBigExpFloat/GenPochhammerRat`
 
-**`Γ(x + y)/Γ(x)` for `AzRat`s `x`, `y`**: `genPochhammerRatPrecRound x y p mode`, `genPochhammerRat x y p`; the cases of the float function on the reduced fractions: `pochhammerRatPrecRound` (integer `y ≥ 0`), `genPochRatNegIntFuel` (`genPochRatPole`, `recipPochIntQuot`, `recipPochRatApprox` on `recipPochCoreOf`), `genPochRatApprox` on `gammaQuotEnclOf`. Proofs (`AzFloat/Equiv/GenPochhammerRat`): `genPochRatPole_iff`, `genPochRatNegIntFuel_zivCases`, **`genPochhammerRatPrecRound_eq_or`** (against `Spec.genPochhammerReal`). Tests: `AzFloat/Tests/GenPochhammerRat`. Timed 2026-11-18: `(1/3)_{5/2}` 0.84 / 1.89 / 17.1 ms at 53 / 200 / 1000 bits; integer `y = −200` 0.04 ms. **Specification (2026-11-19)**: `genPochhammerRatPrecRoundFuel`, `genPochRatNegIntFuel_zivCases`, `genPochhammerRatPrecRoundFuel_zivCases`, **`genPochhammerRatPrecRoundFuel_zivSpec`**. **Fuel-free for an integer `y` (2026-11-19)** when the denominator of `x` is not a power of two (`n = −y ≥ 4` for `y < 0`, `recipPochRatSpecial`, `AzFloat/GenPochhammerRatBracket`): `recipPochRatApprox_cert`, `recipPochRat_coreConv` (`AzFloat/Equiv/GenPochhammerRatCertificate`); `genPochRatNegIntFuel_eq_of_special`, `genPochRatSpecial`, `genPochhammerRat_of_special`.
+**`Γ(x + y)/Γ(x)` for `AzRat`s `x`, `y`**: `genPochhammerRatPrecRound x y p mode`, `genPochhammerRat x y p`; the cases of the float function on the reduced fractions: `pochhammerRatPrecRound` (integer `y ≥ 0`), `genPochRatNegIntFuel` (`genPochRatPole`, `recipPochIntQuot`, `recipPochRatApprox` on `recipPochCoreOf`), `genPochRatApprox` on `gammaQuotEnclOf`. Proofs (`AzBigExpFloat/Equiv/GenPochhammerRat`): `genPochRatPole_iff`, `genPochRatNegIntFuel_zivCases`, **`genPochhammerRatPrecRound_eq_or`** (against `Spec.genPochhammerReal`). Tests: `AzBigExpFloat/Tests/GenPochhammerRat`. Timed 2026-11-18: `(1/3)_{5/2}` 0.84 / 1.89 / 17.1 ms at 53 / 200 / 1000 bits; integer `y = −200` 0.04 ms. **Specification (2026-11-19)**: `genPochhammerRatPrecRoundFuel`, `genPochRatNegIntFuel_zivCases`, `genPochhammerRatPrecRoundFuel_zivCases`, **`genPochhammerRatPrecRoundFuel_zivSpec`**. **Fuel-free for an integer `y` (2026-11-19)** when the denominator of `x` is not a power of two (`n = −y ≥ 4` for `y < 0`, `recipPochRatSpecial`, `AzBigExpFloat/GenPochhammerRatBracket`): `recipPochRatApprox_cert`, `recipPochRat_coreConv` (`AzBigExpFloat/Equiv/GenPochhammerRatCertificate`); `genPochRatNegIntFuel_eq_of_special`, `genPochRatSpecial`, `genPochhammerRat_of_special`.
 
 <a id="core-65"></a>
-### `AzFloat/Polygamma`
+### `AzBigExpFloat/Polygamma`
 
 - **The polygamma functions `ψ⁽ⁿ⁾(x)`** (DLMF §5.15): `polygammaPrecRound n x p mode`, `polygamma n x`, `trigammaPrecRound`, `trigamma` (`n = 1`; one algorithm for all `n ≥ 1`; `n = 0` is `digammaPrecRound`).
 - `ψ⁽ⁿ⁾(+∞) = 0`; at `0` `(−1)ⁿ⁺¹∞`; at the negative integers `+∞` (odd `n`) or `NaN` (even `n`).
 - `polygammaTiny?` (one test next to the pole at `0`, cost independent of the exponent); Ziv's loop with fuel on `polygammaEncl` from `polygammaStart` bits.
-- Bracket (`AzFloat/PolygammaBracket`): `Encl.powBin` (powers by repeated squaring), `polyTermEncl`, `polySumLoop`, `polyStirlingEncl` (asymptotic series 5.15.8–9 in tangent numbers), `powUp`, `polyShiftLoop`, `polyShiftSum` (shift sum taken once, rounded down, upper end by a factor), `polyShift`, `polyWork`, `polygammaPosEncl` (`x > 0`), `polygammaNegEncl` (`x < 0`: the recurrence in positive terms for a short shift, else three positive arguments; no reflection formula), `polygammaEncl`, `enclAccuracy`, `polygammaEnclFor` (a second evaluation with the missing bits where digits cancel).
+- Bracket (`AzBigExpFloat/PolygammaBracket`): `Encl.powBin` (powers by repeated squaring), `polyTermEncl`, `polySumLoop`, `polyStirlingEncl` (asymptotic series 5.15.8–9 in tangent numbers), `powUp`, `polyShiftLoop`, `polyShiftSum` (shift sum taken once, rounded down, upper end by a factor), `polyShift`, `polyWork`, `polygammaPosEncl` (`x > 0`), `polygammaNegEncl` (`x < 0`: the recurrence in positive terms for a short shift, else three positive arguments; no reflection formula), `polygammaEncl`, `enclAccuracy`, `polygammaEnclFor` (a second evaluation with the missing bits where digits cancel).
 - Theory (`Theory/Transcendental/PolygammaStirling`): `polygammaR`, `polygamma_ofReal`, `hasSum_polygammaR`, `polygammaR_add_one`, `polygammaR_add_nat`, `polygammaR_reflect`, `polygammaR_neg_sum`, `polyStirRem`, `polyStirRem_eq` (remainder as an integral of `B̃_{2N} − B_{2N}`), `polyTermT`, `polygammaR_eq_sum_add` (series with remainder bound), `polyNu`, `polyVTerm`, `polyNu_eq_sum_add`, `polygammaR_near_zero`.
-- Proofs (`AzFloat/Equiv/PolygammaBracket`, `AzFloat/Equiv/Polygamma`): `polyTermEncl_spec`, `polySumLoop_spec`, `polyStirlingEncl_spec`, `powUpAux_spec`, `powUp_spec`, `poly_single`, `shift_factor_le`, `polyShiftLoop_spec`, `polyShiftSum_spec`, `polyWork_bounds`, `polygammaEnclFor_spec`, `polygammaPosEncl_spec`, `polygammaNegEncl_spec`, `IsEnclPos.powBin`, `polygammaEncl_spec`, `Spec.polygamma`, `polygammaTiny?_eq`, **`polygammaPrecRound_eq_or`**.
-- Tests: `AzFloat/Tests/Polygamma`. Timed 2026-11-18: `ψ′(1/3)` 0.34 / 1.04 / 12.5 ms at 53 / 200 / 1000 bits; tiny path 0.008 ms.
+- Proofs (`AzBigExpFloat/Equiv/PolygammaBracket`, `AzBigExpFloat/Equiv/Polygamma`): `polyTermEncl_spec`, `polySumLoop_spec`, `polyStirlingEncl_spec`, `powUpAux_spec`, `powUp_spec`, `poly_single`, `shift_factor_le`, `polyShiftLoop_spec`, `polyShiftSum_spec`, `polyWork_bounds`, `polygammaEnclFor_spec`, `polygammaPosEncl_spec`, `polygammaNegEncl_spec`, `IsEnclPos.powBin`, `polygammaEncl_spec`, `Spec.polygamma`, `polygammaTiny?_eq`, **`polygammaPrecRound_eq_or`**.
+- Tests: `AzBigExpFloat/Tests/Polygamma`. Timed 2026-11-18: `ψ′(1/3)` 0.34 / 1.04 / 12.5 ms at 53 / 200 / 1000 bits; tiny path 0.008 ms.
 - **2026-11-19**: `…PrecRoundFuel` (explicit fuel), the backed certified loop for an odd `n` at positive integers and half-integers, and the `ZivSpec` instances `polygammaPrecRoundFuel_zivSpec`, `polygammaRatPrecRoundFuel_zivSpec` (`n ≠ 0`).
 
 <a id="core-66"></a>
-### `AzFloat/PolygammaRat`
+### `AzBigExpFloat/PolygammaRat`
 
-**`ψ⁽ⁿ⁾(q)` for an `AzRat` `q`**: `polygammaRatPrecRound n q p mode`, `polygammaRat n q p`, `trigammaRatPrecRound`, `trigammaRat` (`n = 0` is `digammaRatPrecRound`). The pieces of the float function on roundings of exact rationals: `q` for `q > 0`; for `q < 0` the rationals `q + m`, `1 − q − m` in `(0, 1)` and `1 − q` (`polygammaRatNegEncl`: recurrence in positive terms for small `m`, three positive arguments beyond). Special values as for a float (`(−1)ⁿ⁺¹ ∞` at `0`; negative integers `+∞` for odd `n`, `NaN` for even). Tiny path `polygammaRatTiny?` = `polygammaTinyOf` on the roundings of `|q|`; second evaluation `enclRefine`. Fuel-based: `polygammaRatPrecRound_eq_or` (`Equiv/PolygammaRat`). **2026-11-19**: `…PrecRoundFuel` (explicit fuel), the backed certified loop for an odd `n` at positive integers and half-integers, and the `ZivSpec` instances `polygammaPrecRoundFuel_zivSpec`, `polygammaRatPrecRoundFuel_zivSpec` (`n ≠ 0`).
+**`ψ⁽ⁿ⁾(q)` for an `AzRat` `q`**: `polygammaRatPrecRound n q p mode`, `polygammaRat n q p`, `trigammaRatPrecRound`, `trigammaRat` (`n = 0` is `digammaRatPrecRound`). The pieces of the float function on roundings of exact rationals: `q` for `q > 0`; for `q < 0` the rationals `q + m`, `1 − q − m` in `(0, 1)` and `1 − q` (`polygammaRatNegEncl`: recurrence in positive terms for small `m`, three positive arguments beyond). Special values as for a float (at `0` and the negative integers `+∞` for odd `n`, `NaN` for even; `polygammaRatLimPrecRound` gives `−∞` at `0` for even `n`). Tiny path `polygammaRatTiny?` = `polygammaTinyOf` on the roundings of `|q|`; second evaluation `enclRefine`. Fuel-based: `polygammaRatPrecRound_eq_or` (`Equiv/PolygammaRat`). **2026-11-19**: `…PrecRoundFuel` (explicit fuel), the backed certified loop for an odd `n` at positive integers and half-integers, and the `ZivSpec` instances `polygammaPrecRoundFuel_zivSpec`, `polygammaRatPrecRoundFuel_zivSpec` (`n ≠ 0`).
 
 <a id="core-67"></a>
-### `AzFloat/GammaConstants`
+### `AzBigExpFloat/GammaConstants`
 
-**The constants `Γ(1/4)` and `Γ(1/3)`** by the AGM: `gammaOneQuarterPrecRound p mode`, `gammaOneQuarter p`, `gammaOneThirdPrecRound p mode`, `gammaOneThird p`. `Γ(1/4)² = 2π√(2π)/AGM(1, √2)`, `Γ(1/3)³ = 2∛2 π²/AGM(√((√3 + 3/2)/2), √√3)` (`Theory/Transcendental/GammaAGM`: one substitution `t = (1 + s²)ⁿ − 1` in the Beta integral DLMF 5.12.3, and a Landen step with complex-conjugate parameters, `integral_quarticKernel`). Enclosure operations `Encl.sqrt`, `Encl.cbrt`, `Encl.agm`. Fast paths of `gammaPrecRound` (float `1/4`, `isQuarter`) and `gammaRatPrecRound` (`1/4`, `1/3`, `isUnitFraction`). Fuel-based (`agmFuel`; irrationality needs Chudnovsky's theorem): `gammaOneQuarterPrecRound_eq_or`, `gammaOneThirdPrecRound_eq_or` (`Equiv/GammaConstants`, which also holds `lnGammaApproxOf_spec`). **Since 2026-11-19 free of fuel** (`zivLoopBacked`, the certificates of `Equiv/AgmConstants`): `gammaOneQuarterPrecRound_eq`, `gammaOneThirdPrecRound_eq`; the enclosures are in `AzFloat/AgmConstants`.
+**The constants `Γ(1/4)` and `Γ(1/3)`** by the AGM: `gammaOneQuarterPrecRound p mode`, `gammaOneQuarter p`, `gammaOneThirdPrecRound p mode`, `gammaOneThird p`. `Γ(1/4)² = 2π√(2π)/AGM(1, √2)`, `Γ(1/3)³ = 2∛2 π²/AGM(√((√3 + 3/2)/2), √√3)` (`Theory/Transcendental/GammaAGM`: one substitution `t = (1 + s²)ⁿ − 1` in the Beta integral DLMF 5.12.3, and a Landen step with complex-conjugate parameters, `integral_quarticKernel`). Enclosure operations `Encl.sqrt`, `Encl.cbrt`, `Encl.agm`. Fast paths of `gammaPrecRound` (float `1/4`, `isQuarter`) and `gammaRatPrecRound` (`1/4`, `1/3`, `isUnitFraction`). Fuel-based (`agmFuel`; irrationality needs Chudnovsky's theorem): `gammaOneQuarterPrecRound_eq_or`, `gammaOneThirdPrecRound_eq_or` (`Equiv/GammaConstants`, which also holds `lnGammaApproxOf_spec`). **Since 2026-11-19 free of fuel** (`zivLoopBacked`, the certificates of `Equiv/AgmConstants`): `gammaOneQuarterPrecRound_eq`, `gammaOneThirdPrecRound_eq`; the enclosures are in `AzBigExpFloat/AgmConstants`.
 
 <a id="core-68"></a>
 ### `Theory/Feldman/Dirichlet`, `Theory/Feldman/Liouville`
@@ -482,809 +482,809 @@ Periods as Gamma values. `AlgOver ϖ x` (algebraic over `ℤ[ϖ]`; closure under
 **Irrational values of the Beta function** (2026-11-19): `gamma_add_int_eq` (`Γ(x + n) = ρ Γ(x)`, `ρ ∈ ℚ^×`); `irrational_beta_of_add_eq_nat` (`a + b` a positive integer: `π / sin (π a)`); the degree `GDeg ϖ g x d` (`x = g^d ·` a nonzero number algebraic over `ℤ[ϖ]`) with `GDeg.mul`, `.div`, `.rat_mul`, **`GDeg.irrational`**; `gdeg_gamma_three_quarters`, `gdeg_gamma_two_thirds`, `gamma_third_sq`, `gdeg_gamma_one_sixth`, `gdeg_gamma_five_sixths`, `gdeg_gamma_div_four`, `gdeg_gamma_div_six` (`deg4`, `deg6`); **`irrational_beta_div_four`**, **`irrational_beta_div_six`**, **`irrational_beta_of_den`** (rational `a`, `b` not integers; `a + b` a positive integer, or not an integer with denominators both dividing `4` or both dividing `6`).
 
 <a id="core-83"></a>
-### `AzFloat/Catalan`
+### `AzBigExpFloat/Catalan`
 
-**Catalan's constant `G`**: `catalanConstantPrecRound p mode`, `catalanConstant p`. `G = √3·π·(A/4) + 3S/8` with `A = ∑ 1/((2k+1)3^{k+1})`, `S = ∑ 1/((2k+1)²C(2k,k))` (`Theory/Transcendental/Catalan`); `catalanBracket w` (`AzFloat/CatalanBracket`): `⌊(w+10)/2⌋+1` terms of `S` and `2(⌊(w+10)/3⌋+1)` terms of `A` summed exactly by binary splitting (`AzNat/HypSplit`), bracketed at `w+16` bits (`seriesBracket`), `√3` by floor/ceiling, `π` by `piBracket`, upper end `+2^(−w−10)` for the tails. **Fuel-free**: certified Ziv loop from the irrationality of `G` (`Theory/Transcendental/CatalanIrrational`). UNTIMED. Benchmark: `az_float_catalan`.
+**Catalan's constant `G`**: `catalanConstantPrecRound p mode`, `catalanConstant p`. `G = √3·π·(A/4) + 3S/8` with `A = ∑ 1/((2k+1)3^{k+1})`, `S = ∑ 1/((2k+1)²C(2k,k))` (`Theory/Transcendental/Catalan`); `catalanBracket w` (`AzBigExpFloat/CatalanBracket`): `⌊(w+10)/2⌋+1` terms of `S` and `2(⌊(w+10)/3⌋+1)` terms of `A` summed exactly by binary splitting (`AzNat/HypSplit`), bracketed at `w+16` bits (`seriesBracket`), `√3` by floor/ceiling, `π` by `piBracket`, upper end `+2^(−w−10)` for the tails. **Fuel-free**: certified Ziv loop from the irrationality of `G` (`Theory/Transcendental/CatalanIrrational`). UNTIMED. Benchmark: `az_float_catalan`.
 
 <a id="core-84"></a>
-### `AzFloat/LambertW`
+### `AzBigExpFloat/LambertW`
 
-**The real Lambert `W` function** (DLMF §4.13): `lambertW0PrecRound x p mode` (`W₀`, `x ≥ −e⁻¹`), `lambertWm1PrecRound x p mode` (`W₋₁`, `−e⁻¹ ≤ x < 0`), `lambertW0Float x`, `lambertWm1Float x` (nearest at the precision of `x`; the unsuffixed names are the real functions of `Texts/DLMF/Chapter4/Section13Real`); **for an `AzRat`** `lambertW0RatPrecRound q p mode`, `lambertWm1RatPrecRound q p mode`, `lambertW0Rat q p`, `lambertWm1Rat q p`. The float and rational drivers share the three Ziv loops `lambertW0Pos xAt h`, `lambertW0Neg xAt h`, `lambertWm1Neg xAt h` over an enclosure function `xAt` of the target (`floatAt x`, `ratAt q`) and a bundled proposition `h : PosTarget xAt`/`NegTarget xAt` (the target is real, rational, enclosed, of the right sign). Special values: `W₀ (+∞) = +∞`, `W₀ 0 = 0`, `W₋₁ (0⁻) = −∞`, `NaN` below `−e⁻¹` (decided by the certified search `qEncl` on the sign of `1 + e x`; a float is never `−e⁻¹`) and outside the domains. Ziv's loop without fuel on `lambertApprox`, certified by the irrationality of the roots for rational `x ≠ 0`. Tests: `AzFloat/Tests/LambertW`, `AzFloat/Tests/LambertWRat`. Benchmark: `az_float_lambert`.
+**The real Lambert `W` function** (DLMF §4.13): `lambertW0PrecRound x p mode` (`W₀`, `x ≥ −e⁻¹`), `lambertWm1PrecRound x p mode` (`W₋₁`, `−e⁻¹ ≤ x < 0`), `lambertW0Float x`, `lambertWm1Float x` (nearest at the precision of `x`; the unsuffixed names are the real functions of `Texts/DLMF/Chapter4/Section13Real`); **for an `AzRat`** `lambertW0RatPrecRound q p mode`, `lambertWm1RatPrecRound q p mode`, `lambertW0Rat q p`, `lambertWm1Rat q p`. The float and rational drivers share the three Ziv loops `lambertW0Pos xAt h`, `lambertW0Neg xAt h`, `lambertWm1Neg xAt h` over an enclosure function `xAt` of the target (`floatAt x`, `ratAt q`) and a bundled proposition `h : PosTarget xAt`/`NegTarget xAt` (the target is real, rational, enclosed, of the right sign). Special values: `W₀ (+∞) = +∞`, `W₀ 0 = 0`, `W₋₁ (0⁻) = −∞`, `NaN` below `−e⁻¹` (decided by the certified search `qEncl` on the sign of `1 + e x`; a float is never `−e⁻¹`) and outside the domains. Ziv's loop without fuel on `lambertApprox`, certified by the irrationality of the roots for rational `x ≠ 0`. Tests: `AzBigExpFloat/Tests/LambertW`, `AzBigExpFloat/Tests/LambertWRat`. Benchmark: `az_float_lambert`.
 
 <a id="core-85"></a>
-### `AzFloat/Equiv/LambertW`
+### `AzBigExpFloat/Equiv/LambertW`
 
 `Spec.lambertW0`, `Spec.lambertWm1 : EReal → Option EReal` and their evaluation lemmas; `lambertW0Pos_eq`, `lambertW0Neg_eq`, `lambertWm1Neg_eq` (the shared loops for any enclosed rational target); **`lambertW0PrecRound_eq`**, **`lambertWm1PrecRound_eq`** (`= liftVal Spec.… x p mode`), **`lambertW0RatPrecRound_eq`**, **`lambertWm1RatPrecRound_eq`** (`= roundVal p mode (Spec.… q)`), every mode, no fuel.
 
 <a id="core-86"></a>
-### `AzFloat/TreeT`
+### `AzBigExpFloat/TreeT`
 
-**The tree function** `T(x) = −W(−x)` (DLMF §4.13, `T e^(−T) = x`), both real branches, named after those of `W`: `T₀(x) = −W₀(−x)` (`x ≤ e⁻¹`, values `≤ 1`): `treeT0PrecRound x p mode`, `treeT0Float x`, `treeT0RatPrecRound q p mode`, `treeT0Rat q p`; `T₋₁(x) = −W₋₁(−x)` (`0 < x ≤ e⁻¹`, values `≥ 1`): `treeTm1PrecRound`, `treeTm1Float`, `treeTm1RatPrecRound`, `treeTm1Rat` — `W` of the negated argument in the negated mode, negated, the comparison swapped. `T₀`: `NaN` above `e⁻¹` and at `+∞`, `T₀(−∞) = −∞`, `T₀(0) = 0`; `T₋₁`: `NaN` outside `[0, e⁻¹]`, `T₋₁(0) = +∞`. Fuel-free like `W`. Proofs (`AzFloat/Equiv/TreeT`): `Spec.treeT0`, `Spec.treeTm1` (`= (Spec.lambertW… (−a)).map (−·)`; `Spec.treeT0_coe_of_le` ties `T₀` to `Azurite.DLMF.treeT`, `Spec.treeTm1_coe_of_mem`, and the `NaN`/`±∞` cases), `roundVal_map_neg` (`roundVal_neg` for every value, `NaN` and `±∞` included), **`treeT0PrecRound_eq`**, **`treeTm1PrecRound_eq`**, **`treeT0RatPrecRound_eq`**, **`treeTm1RatPrecRound_eq`**. Tests: `AzFloat/Tests/TreeT`.
+**The tree function** `T(x) = −W(−x)` (DLMF §4.13, `T e^(−T) = x`), both real branches, named after those of `W`: `T₀(x) = −W₀(−x)` (`x ≤ e⁻¹`, values `≤ 1`): `treeT0PrecRound x p mode`, `treeT0Float x`, `treeT0RatPrecRound q p mode`, `treeT0Rat q p`; `T₋₁(x) = −W₋₁(−x)` (`0 < x ≤ e⁻¹`, values `≥ 1`): `treeTm1PrecRound`, `treeTm1Float`, `treeTm1RatPrecRound`, `treeTm1Rat` — `W` of the negated argument in the negated mode, negated, the comparison swapped. `T₀`: `NaN` above `e⁻¹` and at `+∞`, `T₀(−∞) = −∞`, `T₀(0) = 0`; `T₋₁`: `NaN` outside `[0, e⁻¹]`, `T₋₁(0) = +∞`. Fuel-free like `W`. Proofs (`AzBigExpFloat/Equiv/TreeT`): `Spec.treeT0`, `Spec.treeTm1` (`= (Spec.lambertW… (−a)).map (−·)`; `Spec.treeT0_coe_of_le` ties `T₀` to `Azurite.DLMF.treeT`, `Spec.treeTm1_coe_of_mem`, and the `NaN`/`±∞` cases), `roundVal_map_neg` (`roundVal_neg` for every value, `NaN` and `±∞` included), **`treeT0PrecRound_eq`**, **`treeTm1PrecRound_eq`**, **`treeT0RatPrecRound_eq`**, **`treeTm1RatPrecRound_eq`**. Tests: `AzBigExpFloat/Tests/TreeT`.
 
 <a id="core-87"></a>
-### `AzFloat/WrightOmega`
+### `AzBigExpFloat/WrightOmega`
 
-**The Wright `ω` function on the real line** (DLMF 4.13.1_2): `ω(x) = W₀(eˣ)`, the positive root of `y + ln y = x`: `wrightOmegaPrecRound x p mode`, `wrightOmegaFloat x` (nearest at the precision of `x`; the unsuffixed `wrightOmega` is the complex function of `Texts/DLMF/Chapter4/Section13Omega`), `wrightOmegaRatPrecRound q p mode`, `wrightOmegaRat q p`. One Ziv loop `wrightOmegaLoop xAt eAt h` (`zivLoopCertified`, no fuel) over the enclosure functions of `x` and of `eˣ` and a bundled `h : OmegaTarget xAt eAt`. `ω(+∞) = +∞`, `ω(−∞) = 0`, `ω(1) = 1` exactly (the only rational argument with a rational value); large arguments through `wrightOmegaHuge?`. `eˣ` is never formed on the main path: the cost is about two logarithms. Proofs (`AzFloat/Equiv/WrightOmega`): `Spec.wrightOmega`, `wrightOmegaLoop_eq`, **`wrightOmegaPrecRound_eq`** (`= liftVal Spec.wrightOmega x p mode`), **`wrightOmegaRatPrecRound_eq`**. Tests: `AzFloat/Tests/WrightOmega`, `AzFloat/Tests/WrightOmegaRat`. Timed 2026-11-18: 0.32 / 0.53 / 1.52 ms at 53 / 200 / 1000 bits (`az_float_families family:misc`).
+**The Wright `ω` function on the real line** (DLMF 4.13.1_2): `ω(x) = W₀(eˣ)`, the positive root of `y + ln y = x`: `wrightOmegaPrecRound x p mode`, `wrightOmegaFloat x` (nearest at the precision of `x`; the unsuffixed `wrightOmega` is the complex function of `Texts/DLMF/Chapter4/Section13Omega`), `wrightOmegaRatPrecRound q p mode`, `wrightOmegaRat q p`. One Ziv loop `wrightOmegaLoop xAt eAt h` (`zivLoopCertified`, no fuel) over the enclosure functions of `x` and of `eˣ` and a bundled `h : OmegaTarget xAt eAt`. `ω(+∞) = +∞`, `ω(−∞) = 0`, `ω(1) = 1` exactly (the only rational argument with a rational value); large arguments through `wrightOmegaHuge?`. `eˣ` is never formed on the main path: the cost is about two logarithms. Proofs (`AzBigExpFloat/Equiv/WrightOmega`): `Spec.wrightOmega`, `wrightOmegaLoop_eq`, **`wrightOmegaPrecRound_eq`** (`= liftVal Spec.wrightOmega x p mode`), **`wrightOmegaRatPrecRound_eq`**. Tests: `AzBigExpFloat/Tests/WrightOmega`, `AzBigExpFloat/Tests/WrightOmegaRat`. Timed 2026-11-18: 0.32 / 0.53 / 1.52 ms at 53 / 200 / 1000 bits (`az_float_families family:misc`).
 
 <a id="core-88"></a>
-### `AzFloat/WrightOmegaBracket`
+### `AzBigExpFloat/WrightOmegaBracket`
 
-**The brackets of `ω`**: `enclOfFloor`, `expAt x`, `expRatAt q` (enclosures of `eˣ` from one rounding down at `P + 2` bits), `isOne`; the *unverified* candidate `omegaCandidate` (`omegaSeed`: `Float` Newton steps or `eˣ`/`x − ln x` at 64 bits; `omegaRefine`: `logSeedStep` on a schedule planned backwards, to half the bits wanted); `omegaEncl X n P` = `n − [D]·[c₁, c₂]` with `D` the enclosure of the residual `n + ln n − x` (one `lnOfEncl`) and `[c₁, c₂]` enclosing `t/(1 + t)` between `n` and `ω` — width of order `d²`; `omegaWork`; `wrightBracketMain` (the enclosure when narrower than `2^(−w)` relative, else `lambertBracket` at `eˣ`, for the termination proof only); `omegaNegTest`, `omegaNegEncl` (a very negative `x`: `[eˣ − e^(2x), eˣ − e^(2x) + 2e^(3x)]` directly); `wrightBracket` (the latter when the test holds), `wrightApprox`; `wrightOmegaHuge?` (`x − ln x < ω(x) < x`, the exact end at the open side). Proofs (`AzFloat/Equiv/WrightOmegaBracket`): `enclOfFloor_spec`, `expAt_encl`, `expRatAt_encl`, `isOne_iff`, `omegaMul_upper/lower`, **`omegaEncl_spec`** (any positive candidate), `omegaEps`, `tendsto_omegaEps`, `wrightBracketMain_spec`, `nonpos_of_omegaNegTest`, `exists_omegaNegTest_false`, `omegaNegEncl_spec`, `omegaNegWidth`, `wrightEps`, `tendsto_wrightEps`, `wrightBracket_spec`, `wrightApprox_spec`, `OmegaTarget`, `omegaSideCert`, `omegaZivCert`, `wrightOmegaHuge?_eq`.
+**The brackets of `ω`**: `enclOfFloor`, `expAt x`, `expRatAt q` (enclosures of `eˣ` from one rounding down at `P + 2` bits), `isOne`; the *unverified* candidate `omegaCandidate` (`omegaSeed`: `Float` Newton steps or `eˣ`/`x − ln x` at 64 bits; `omegaRefine`: `logSeedStep` on a schedule planned backwards, to half the bits wanted); `omegaEncl X n P` = `n − [D]·[c₁, c₂]` with `D` the enclosure of the residual `n + ln n − x` (one `lnOfEncl`) and `[c₁, c₂]` enclosing `t/(1 + t)` between `n` and `ω` — width of order `d²`; `omegaWork`; `wrightBracketMain` (the enclosure when narrower than `2^(−w)` relative, else `lambertBracket` at `eˣ`, for the termination proof only); `omegaNegTest`, `omegaNegEncl` (a very negative `x`: `[eˣ − e^(2x), eˣ − e^(2x) + 2e^(3x)]` directly); `wrightBracket` (the latter when the test holds), `wrightApprox`; `wrightOmegaHuge?` (`x − ln x < ω(x) < x`, the exact end at the open side). Proofs (`AzBigExpFloat/Equiv/WrightOmegaBracket`): `enclOfFloor_spec`, `expAt_encl`, `expRatAt_encl`, `isOne_iff`, `omegaMul_upper/lower`, **`omegaEncl_spec`** (any positive candidate), `omegaEps`, `tendsto_omegaEps`, `wrightBracketMain_spec`, `nonpos_of_omegaNegTest`, `exists_omegaNegTest_false`, `omegaNegEncl_spec`, `omegaNegWidth`, `wrightEps`, `tendsto_wrightEps`, `wrightBracket_spec`, `wrightApprox_spec`, `OmegaTarget`, `omegaSideCert`, `omegaZivCert`, `wrightOmegaHuge?_eq`.
 
 <a id="core-89"></a>
-### `AzFloat/LambertWBracket`
+### `AzBigExpFloat/LambertWBracket`
 
-- **The brackets of `W₀`, `W₋₁`** for a target given by an enclosure function `xAt : Nat → AzFloat × AzFloat` (precision ↦ floats below and above `x`: `floatAt x = fun _ => (x, x)`, `ratAt q` = the `Floor`/`Ceiling` roundings): an *unverified* Halley candidate (`halleyCandidate`: `Float` seed or the branch-point series `−1 ± p − p²/3 + 11p³/72 − 43p⁴/540`, `p = √(2q)`, refined by `lambertHalleyStep` at precisions `64 + ℓ, 128 + ℓ, …, W + ℓ`, the loss margin `ℓ = 2 compBits + 16`) verified by the mean value theorem — `mulExpBracket n P` encloses `n eⁿ`, `mvtDelta ≥ \|x − n eⁿ\|`, and `mvtRound` intersects the interval with `[n ± δ/D]` for a lower bound `D = dist(−1, I) · derivLowerExp` of the derivative `\|(1 + t) eᵗ\|` on it (`derivLowerExp a n elo0 = elo0 (1 + a − n) ≤ eⁿ e^(a−n) = eᵃ` from the candidate's own exponential, or `eᵃ` at 64 bits when that factor is not positive; three rounds, `mvtRounds`); if the result misses the target width `max(\|a₀\|, \|b₀\|) 2^(−w−1)` the fallback is `bisectGrid`, a bisection on the dyadic grid `2^e ℤ` (`gridBisectStep`, `gridOf`, `gridFloats`) whose sides are decided by the certified search `sideOf`/`sideAt`.
+- **The brackets of `W₀`, `W₋₁`** for a target given by an enclosure function `xAt : Nat → AzBigExpFloat × AzBigExpFloat` (precision ↦ floats below and above `x`: `floatAt x = fun _ => (x, x)`, `ratAt q` = the `Floor`/`Ceiling` roundings): an *unverified* Halley candidate (`halleyCandidate`: `Float` seed or the branch-point series `−1 ± p − p²/3 + 11p³/72 − 43p⁴/540`, `p = √(2q)`, refined by `lambertHalleyStep` at precisions `64 + ℓ, 128 + ℓ, …, W + ℓ`, the loss margin `ℓ = 2 compBits + 16`) verified by the mean value theorem — `mulExpBracket n P` encloses `n eⁿ`, `mvtDelta ≥ \|x − n eⁿ\|`, and `mvtRound` intersects the interval with `[n ± δ/D]` for a lower bound `D = dist(−1, I) · derivLowerExp` of the derivative `\|(1 + t) eᵗ\|` on it (`derivLowerExp a n elo0 = elo0 (1 + a − n) ≤ eⁿ e^(a−n) = eᵃ` from the candidate's own exponential, or `eᵃ` at 64 bits when that factor is not positive; three rounds, `mvtRounds`); if the result misses the target width `max(\|a₀\|, \|b₀\|) 2^(−w−1)` the fallback is `bisectGrid`, a bisection on the dyadic grid `2^e ℤ` (`gridBisectStep`, `gridOf`, `gridFloats`) whose sides are decided by the certified search `sideOf`/`sideAt`.
 - **Certified searches** `findSome f h` (the first `f k = some _`, the certificate `h` erased).
 - **Domain**: `qBounds`, `qAt`, `qEncl`, `qTight` (the sign and an enclosure of `q = 1 + e x` from the bracket of `e`; `qTight` re-encloses at `128 + 2 compBits` bits only near the branch point), `compBits` (`≈ −lg(q)/2 + 2` extra bits near the branch point), `lambertWork w = max (w + 10 + compBits) 64`.
 - **A priori enclosures**: `aprioriW0Pos` (`[x/(1+x), x]` for `x < 3`, `[ln x − ln ln x, ln x]` above), `aprioriW0Neg` (`[−1 + √(2q/e), min(0, −1 + √(2q))]`), `aprioriWm1` (`[−1 − √(2eq), −1 − √(2q)]` for `q ≤ 1/4`, else `[ln y − ln(−ln y) − 1, −1 − √(2q)]`, `y = −x`).
 - Extreme arguments: `lambertW0Tiny?` (tiny arguments of `W₀`: one negated `roundingPossible` test on `(−x, −x + 4x²]`, for a float or a rational through a `Roundable` of `−x`; `lambertW0Tiny?_eq` in `Equiv/LambertW`, bounds `lambertW0_tiny_bounds` in `Theory/Transcendental/LambertW`) and `logSeed`/`logSeedStep` (the candidate's seed outside the `Float` range: the root of `w + ln \|w\| = ln \|x\|`).
 
 <a id="core-90"></a>
-### `AzFloat/Equiv/LambertWBracket`
+### `AzBigExpFloat/Equiv/LambertWBracket`
 
 `XEncl xAt x` (enclosed within `4\|x\| 2^(−P)` at every `P ≥ 64`; `floatAt_encl`, `ratAt_encl`), `PosTarget`/`NegTarget`; `findSome_spec`; `mulExpBracket_spec` (width `mulExpEps`), `sideAt_eq_some_true/false`, `exists_sideAt_isSome` (a test point with `m eᵐ ≠ x` is decided at some precision), `sideOf_true/false`; `qBounds_spec` (error `(177\|x\| + 2)(expEps 1 P + 2^(−P))`, the enclosure of `x` included), `qAt_eq_some_none/some`, `exists_qAt_isSome`, `qEncl_eq_none/some`, `qTight_spec`, `neg_exp_neg_one_lt_iff`; `aprioriW0Pos_spec`, `aprioriW0Neg_spec`, `aprioriWm1_spec`; `mvtDelta_spec`, `derivLowerExp_spec` (`Real.add_one_le_exp`), `mvtRound_spec` (both branches, from `Theory/Transcendental/LambertW`'s inverse Lipschitz bounds), `mvtRounds_spec`; `GridInv`, `gridBisectStep_spec` (invariant kept, width `× 3/4`), `bisectGrid_spec`, `gridOf_spec` (width `≤ b − a + 4`), `clampInto_spec`, `halleyCandidate_spec` (the candidate is never trusted: only its membership in `[a₀, b₀]` is used); **`lambertBracket_spec`** (width `≤ lambertEps`), `lambertApprox_spec`, `lambertApprox_isSome_exists`; the drivers' certificates `sideCert_pos/neg`, `qCert`, `zivCert_W0_pos/neg`, `zivCert_Wm1` for any enclosed rational target (`exists_sideAt_isSome_grid`), and their primed forms over `PosTarget`/`NegTarget`.
 
 <a id="core-91"></a>
-### `AzFloat/Cos`
+### `AzBigExpFloat/Cos`
 
-**The cosine**: `cosPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `cos x` (nearest at the precision of `x`) — the certified Ziv loop (`zivLoopCertified`, no fuel) on `cosApprox`, total because `cos x` is irrational for every nonzero float `x` (`Theory/Transcendental/Cos`). `cos NaN = cos (±∞) = NaN`, `cos 0 = 1` exactly. Tests: `AzFloat/Tests/Cos`.
+**The cosine**: `cosPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `cos x` (nearest at the precision of `x`) — the certified Ziv loop (`zivLoopCertified`, no fuel) on `cosApprox`, total because `cos x` is irrational for every nonzero float `x` (`Theory/Transcendental/Cos`). `cos NaN = cos (±∞) = NaN`, `cos 0 = 1` exactly. Tests: `AzBigExpFloat/Tests/Cos`.
 
 <a id="core-92"></a>
-### `AzFloat/ExpM1Tiny`
+### `AzBigExpFloat/ExpM1Tiny`
 
 **The tiny-exponent path of `b^x − 1`**: `expM1TinyCore`, `expM1Tiny? pos xlo xhi L E p mode` (`exp (xλ) − 1 ∈ (⌊xλ⌋, ⌈⌈xλ⌉ + 2^(2E)⌉]` from outward products with a bracket `L` of `λ = ln b` at `p + 72` bits, one `roundingPossible` test), `expM1TinyRat?` for a rational `x`. Used by `pow2M1`, `pow2M1Rat`, `powBaseM1`, `powBaseM1Rat`, whose ordinary brackets need a precision growing with the exponent.
 
 <a id="core-93"></a>
-### `AzFloat/CosBracket`
+### `AzBigExpFloat/CosBracket`
 
-**Shared tools of the brackets of `cos x` and `sin x`**: the reduction precision `cosWork ex w = w + 12 + max(ex, 0)`, `enclClamp0`, `enclAbs`, the double-angle step `cosDouble`, and the tiny-argument path `cosTiny?`. (The interval Taylor series bracket that lived here was deleted on 2026-11-13; `cosBracket` is in `AzFloat/SinCosBracket`.)
+**Shared tools of the brackets of `cos x` and `sin x`**: the reduction precision `cosWork ex w = w + 12 + max(ex, 0)`, `enclClamp0`, `enclAbs`, the double-angle step `cosDouble`, and the tiny-argument path `cosTiny?`. (The interval Taylor series bracket that lived here was deleted on 2026-11-13; `cosBracket` is in `AzBigExpFloat/SinCosBracket`.)
 
 <a id="core-94"></a>
-### `AzFloat/Equiv/CosBracket`
+### `AzBigExpFloat/Equiv/CosBracket`
 
 Width-tracking enclosures `IsEnclW`/`IsEncl0W` with `IsEncl0W.mul`, `IsEncl0W.div_nat`, `IsEnclW.sub0`, `IsEnclW.add0`, `IsEnclW.widen0`, `enclClamp0_spec`, `enclAbs_spec`, `cosDouble_spec`; the series terms `cosTerm` (nonnegative, antitone for `\|m\| ≤ 1`); `two_zpow_mul_half_pow_cosWork`; `irrational_cos_of_toVal`; `cosTiny?_eq`.
 
 <a id="core-95"></a>
-### `AzFloat/Sin`
+### `AzBigExpFloat/Sin`
 
-**The sine**: `sinPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `sin x` — tiny arguments by `sinTiny?`, otherwise the certified Ziv loop (no fuel) on `sinApprox`, total because `sin x` is irrational for every nonzero float (`irrational_sin_rat`). `sin NaN = sin (±∞) = NaN`, `sin 0 = 0`. Tests: `AzFloat/Tests/Sin`.
+**The sine**: `sinPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `sin x` — tiny arguments by `sinTiny?`, otherwise the certified Ziv loop (no fuel) on `sinApprox`, total because `sin x` is irrational for every nonzero float (`irrational_sin_rat`). `sin NaN = sin (±∞) = NaN`, `sin 0 = 0`. Tests: `AzBigExpFloat/Tests/Sin`.
 
 <a id="core-96"></a>
-### `AzFloat/SinCos`
+### `AzBigExpFloat/SinCos`
 
-**The sine and the cosine together**: `sinCosPrecRound x p mode : (AzFloat × Ordering) × (AzFloat × Ordering)` = `(sinPrecRound x p mode, cosPrecRound x p mode)` from **one** computation, `sinCos x : AzFloat × AzFloat` — the certified joint Ziv loop (`zivLoopCertified₂`, no fuel) on `sinCosApprox`, total because `sin x` and `cos x` are both irrational for every nonzero float; tiny arguments, zero, `NaN`, `±∞` delegated to `sinPrecRound`/`cosPrecRound`. Tests: `AzFloat/Tests/SinCos`. Benchmark: `az_float_sin_cos`.
+**The sine and the cosine together**: `sinCosPrecRound x p mode : (AzBigExpFloat × Ordering) × (AzBigExpFloat × Ordering)` = `(sinPrecRound x p mode, cosPrecRound x p mode)` from **one** computation, `sinCos x : AzBigExpFloat × AzBigExpFloat` — the certified joint Ziv loop (`zivLoopCertified₂`, no fuel) on `sinCosApprox`, total because `sin x` and `cos x` are both irrational for every nonzero float; tiny arguments, zero, `NaN`, `±∞` delegated to `sinPrecRound`/`cosPrecRound`. Tests: `AzBigExpFloat/Tests/SinCos`. Benchmark: `az_float_sin_cos`.
 
 <a id="core-97"></a>
-### `AzFloat/SinCosBracket`
+### `AzBigExpFloat/SinCosBracket`
 
 **The joint bracket of `sin \|x\|` and `cos x`** by MCA Algorithm 4.4 (SinCos, §4.9.1): the reduction of `cosBracket`, the fixed-point number `θ = ⌊r' 2^(T−3)⌋ / 2^T ≤ r'/8` (`T = V + 4`), its bit blocks of `g, 2g, 4g, …` bits (`sinCosCut`, `sinCosDigit`, `g = sinCosBlockBase = 4`), `sinCosBlock` (`sin y`, `cos y` of a block `y = d/2^c` from the exact partial sums of `AzInt.altSplit` by `enclFraction`: one division at `V + 8` bits each, the tail bounded by the last term), `sinCosTerms` (the number of terms, by counting certified bits), `sinCosRotate` (the addition formulae in interval arithmetic), `sinCosFixLoop`/`sinCosFix` (from the lowest block up, zero blocks skipped), `sinCosTail` (three double-angle steps — `enclDouble`, `enclMulNonnegSigned`, `cosDouble` — and the Lipschitz widening), `sinCosBracket`, `sinCosApprox`. Also the components alone: `sinCosReduce`, `sinCosTailSin`, `sinCosTailCos`, **`sinBracket`**, **`cosBracket`** (`sinBracket_eq`, `cosBracket_eq`), `sinApprox`, `cosApprox` — the brackets behind `sin`, `cos` and the rational, with-period, `π x` and Dottie families.
 
 <a id="core-98"></a>
-### `AzFloat/Equiv/SinCosBracket`
+### `AzBigExpFloat/Equiv/SinCosBracket`
 
 `cos_partial_bounds`, `sin_partial_bounds`, `abs_sub_partial_le`, `alternating_partial_nonneg` (alternating series), `cosTerm_sinCosTerms_le`, `enclFraction_spec`, **`sinCosBlock_spec`**, `sinCosY`/`sum_Ico_sinCosY`/`sum_range_sinCosY` (the blocks telescope to `M/2^T`), `sinCosRotate_spec`, `sinCosFixLoop_spec`, **`sinCosFix_spec`** (width `296 T 2^(−V)`), `enclMulNonnegSigned_spec`, `sinCosTail_spec`, **`sinCosBracket_spec`** (width `sinCosEps`), `tendsto_sinCosEps`, `sinCosApprox_spec_sin`/`_cos`, `sinCosApprox_isSome_exists` (the joint certificate). `sinBracket_spec`, `cosBracket_spec` (widths `sinEps`, `cosEps` = `sinCosEps`), `tendsto_sinEps`, `tendsto_cosEps`, `sinEps_le_one`, `cosEps_le_one`, `sinApprox_spec`, `cosApprox_spec`, `sinApprox_isSome_exists`, `cosApprox_isSome_exists`.
 
 <a id="core-99"></a>
-### `AzFloat/Equiv/ZivPair`
+### `AzBigExpFloat/Equiv/ZivPair`
 
 `roundingPossible₂_eq`, **`zivLoopCertified₂_eq`**, `eventually_isSome_of_not_mem_threshold` (rounding possible at every sufficiently large level), `exists_isSome₂_of_irrational_threshold` (the joint certificate for two irrational values). Also `zivLoopCertified_eq_or_none`: the single-value certified loop is correct when every bracket either encloses the value or is rejected by `roundingPossible` (placeholders, e.g. next to a pole).
 
 <a id="core-100"></a>
-### `AzFloat/Tan`
+### `AzBigExpFloat/Tan`
 
-**The tangent**: `tanPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `tan x` — tiny arguments by `tanTiny?`, otherwise the certified Ziv loop (no fuel) on `tanApprox`, total because `tan x` is irrational for every nonzero float (`irrational_tan_rat`). `tan NaN = tan (±∞) = NaN`, `tan 0 = 0`. Tests: `AzFloat/Tests/Tan`. Benchmark: `az_float_tan`.
+**The tangent**: `tanPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `tan x` — tiny arguments by `tanTiny?`, otherwise the certified Ziv loop (no fuel) on `tanApprox`, total because `tan x` is irrational for every nonzero float (`irrational_tan_rat`). `tan NaN = tan (±∞) = NaN`, `tan 0 = 0`. Tests: `AzBigExpFloat/Tests/Tan`. Benchmark: `az_float_tan`.
 
 <a id="core-101"></a>
-### `AzFloat/TanBracket`
+### `AzBigExpFloat/TanBracket`
 
 **The bracket of `tan \|x\|`**: `tanOfSinCos b V` (the quotient step from enclosures of a sine and a cosine: `enclDivSignedPos` — sine of any sign over `\|cos\|`, two directed divisions with the divisor chosen by the sign of each end, negated for `cos < 0` — or the placeholder `[−1, 1]`, never accepted by `roundingPossible`, while the cosine bracket contains `0`), `negSwapApprox neg` (a bracket as `Roundable`s, negated and swapped), `tanBracket x ex w = tanOfSinCos (sinCosBracket x ex w) (w + 12)`, `tanApprox neg`; `tanTiny?` (`\|x\| < tan \|x\| ≤ \|x\| + \|x\|³`, one test).
 
 <a id="core-102"></a>
-### `AzFloat/Equiv/TanBracket`
+### `AzBigExpFloat/Equiv/TanBracket`
 
 `irrational_tan_rat`, `irrational_tan_of_toVal`, `tan_eq_of_neg_iff`, `roundingPossible_none_of_neg_one_one`, `enclDivSignedPos_spec`, **`tanOfSinCos_spec`** (placeholder or enclosure of `s / c`, width for every lower bound of the `\|c\|` bracket), `tanOfSinCos_width`, `tanOfSinCos_valid_or_none`, `negSwapApprox_of_isEnclW`, `tanEps`, `tendsto_tanEps`, `tanBracket_width`, `tanApprox_valid_or_none`, `tanApprox_isSome_exists`, `tan_bounds_of_small`, `tanTiny?_eq_of` (generic in an odd `f` with `a < f a ≤ a + a³` for `0 < a ≤ 1`), `tanTiny?_eq`.
 
 <a id="core-103"></a>
-### `AzFloat/Equiv/TanRatBracket`
+### `AzBigExpFloat/Equiv/TanRatBracket`
 
 `sinRatEps_le_one`, `irrational_tan_toRat`, `tan_toRat_eq`, `tanRatEps`, `tendsto_tanRatEps`, `tanRatBracket_width`, `tanRatApprox_valid_or_none`, `tanRatApprox_isSome_exists`, `tanTinyCore?_eq_of`/`tanTinyRat?_eq_of` (generic in an odd `f` with `a < f a ≤ a + a³` on `(0, 1]`), `tanTinyCore?_eq`, `tanTinyRat?_eq`.
 
 <a id="core-104"></a>
-### `AzFloat/TanWithPeriod`
+### `AzBigExpFloat/TanWithPeriod`
 
-**The tangent with a period**: `tanWithPeriodPrecRound x u p mode` = `tan (2π x / u)` for a float `x` and a `UInt64` period `u` (correctly rounded, with the exact comparison), `tanWithPeriod x u` — exact reduction `periodFrac`, then `tanPeriodCore` (shared with the rational variant): `0` for the reduced denominators `1, 2`, `±1` for `8`, **the signed infinity of IEEE 754 `tanPi` at the poles** (denominator `4`: `+∞` at `x/u ≡ 1/4`, `−∞` at `3/4`), otherwise the certified Ziv loop on `tanPeriodApprox` (Niven for the tangent); tiny arguments by `tanPeriodTiny?`. Tests: `AzFloat/Tests/TanWithPeriod`.
+**The tangent with a period**: `tanWithPeriodPrecRound x u p mode` = `tan (2π x / u)` for a float `x` and a `UInt64` period `u` (correctly rounded, with the exact comparison), `tanWithPeriod x u` — exact reduction `periodFrac`, then `tanPeriodCore` (shared with the rational variant): `0` for the reduced denominators `1, 2`, `±1` for `8`, **the signed infinity of IEEE 754 `tanPi` at the poles** (denominator `4`: `+∞` at `x/u ≡ 1/4`, `−∞` at `3/4`), otherwise the certified Ziv loop on `tanPeriodApprox` (Niven for the tangent); tiny arguments by `tanPeriodTiny?`. Tests: `AzBigExpFloat/Tests/TanWithPeriod`.
 
 <a id="core-105"></a>
-### `AzFloat/Equiv/TanWithPeriodBracket`
+### `AzBigExpFloat/Equiv/TanWithPeriodBracket`
 
 **`Spec.tanPole`** (the tangent with IEEE 754 poles: `±∞` with the sign of the sine where the cosine vanishes), `tanPole_pi_mul_int_add_half` (IEEE: `tanPi (n + 1/2) = +∞` for even `n`, `−∞` for odd `n`), `tanPole_neg`, `tanPole_add_nat_mul_two_pi`, `tanPole_two_pi_div`; `tanPeriodBracket_width`, `tanPeriodApprox_valid_or_none`, `irrational_tan_two_pi_mul_toRat`, `tanPeriodApprox_isSome_exists`, `tan_two_pi_mul_toRat_of_den_eq_eight`, `tanPole_two_pi_mul_toRat_of_den_eq_four`, `tanPeriodTinyBracket_spec`, `tanPeriodTiny?_eq`.
 
 <a id="core-106"></a>
-### `AzFloat/TanPi`
+### `AzBigExpFloat/TanPi`
 
-**`tan (π x)`**: `tanPiPrecRound x p mode`, `tanPi x` for a float, `tanPiRatPrecRound q p mode`, `tanPiRat q p` for an `AzRat` — the period-`2` cases; IEEE 754 `tanPi` without signed zeros: `0` at the integers, `+∞`/`−∞` at `n + 1/2` for even/odd `n`, `±1` at the odd quarters. Tests: `AzFloat/Tests/TanPi`.
+**`tan (π x)`**: `tanPiPrecRound x p mode`, `tanPi x` for a float, `tanPiRatPrecRound q p mode`, `tanPiRat q p` for an `AzRat` — the period-`2` cases; IEEE 754 `tanPi` without signed zeros: `0` at the integers, `+∞`/`−∞` at `n + 1/2` for even/odd `n`, `±1` at the odd quarters. Tests: `AzBigExpFloat/Tests/TanPi`.
 
 <a id="core-107"></a>
-### `AzFloat/Sec`
+### `AzBigExpFloat/Sec`
 
-**The secant**: `secPrecRound x p mode` (`1 / cos x` correctly rounded in every mode, with the exact comparison), `sec x` — tiny arguments by `secTiny?`, otherwise the certified Ziv loop on `secApprox`, total because `sec x` is irrational for every nonzero float. `sec NaN = sec (±∞) = NaN`, `sec 0 = 1`. Tests: `AzFloat/Tests/Sec`.
+**The secant**: `secPrecRound x p mode` (`1 / cos x` correctly rounded in every mode, with the exact comparison), `sec x` — tiny arguments by `secTiny?`, otherwise the certified Ziv loop on `secApprox`, total because `sec x` is irrational for every nonzero float. `sec NaN = sec (±∞) = NaN`, `sec 0 = 1`. Tests: `AzBigExpFloat/Tests/Sec`.
 
 <a id="core-108"></a>
-### `AzFloat/SecWithPeriod`
+### `AzBigExpFloat/SecWithPeriod`
 
-**The secant with a period, of a rational, and `sec (π x)`**: `secWithPeriodPrecRound x u p mode`/`secWithPeriod x u` (`sec (2π x / u)`), `secRatWithPeriodPrecRound q u p mode`/`secRatWithPeriod q u p`, `secRatPrecRound q p mode`/`secRat q p` (`sec q`), `secPiPrecRound`/`secPi`, `secPiRatPrecRound`/`secPiRat` (period `2`). After the exact reduction, `secPeriodCore` decides by the reduced denominator: `1` → `1`, `2` → `−1`, `4` → **the pole, exactly `+∞`** (the cosine is the unsigned zero there; Malachite's convention), `3` → `−2`, `6` → `2`, otherwise the certified Ziv loop on `secPeriodApprox` (e.g. `±√2` at the odd eighths). `u = 0` or `p = 0` → `NaN`, `x = 0` → `1`. Tests: `AzFloat/Tests/SecWithPeriod`.
+**The secant with a period, of a rational, and `sec (π x)`**: `secWithPeriodPrecRound x u p mode`/`secWithPeriod x u` (`sec (2π x / u)`), `secRatWithPeriodPrecRound q u p mode`/`secRatWithPeriod q u p`, `secRatPrecRound q p mode`/`secRat q p` (`sec q`), `secPiPrecRound`/`secPi`, `secPiRatPrecRound`/`secPiRat` (period `2`). After the exact reduction, `secPeriodCore` decides by the reduced denominator: `1` → `1`, `2` → `−1`, `4` → **the pole, exactly `+∞`** (the cosine is the unsigned zero there; Malachite's convention), `3` → `−2`, `6` → `2`, otherwise the certified Ziv loop on `secPeriodApprox` (e.g. `±√2` at the odd eighths). `u = 0` or `p = 0` → `NaN`, `x = 0` → `1`. Tests: `AzBigExpFloat/Tests/SecWithPeriod`.
 
 <a id="core-109"></a>
-### `AzFloat/Equiv/SecWithPeriodBracket`
+### `AzBigExpFloat/Equiv/SecWithPeriodBracket`
 
 **`Spec.secPole`** (`1 / cos θ`, `+∞` where the cosine vanishes), `secPole_congr`, `secPole_two_pi_div`; the generic `reciprocal_valid_or_none`, `reciprocal_isSome_exists` (reciprocal of any cosine bracket family with width `→ 0`), `secPeriodApprox_valid_or_none`, `secPeriodApprox_isSome_exists`, `secRatApprox_valid_or_none`, `secRatApprox_isSome_exists`.
 
 <a id="core-110"></a>
-### `AzFloat/Cot`
+### `AzBigExpFloat/Cot`
 
-**The cotangent family**: `cotPrecRound x p mode`/`cot x`, `cotRatPrecRound q p mode`/`cotRat q p`, `cotWithPeriodPrecRound x u p mode`/`cotWithPeriod x u` (`cot (2π x / u)`), `cotRatWithPeriodPrecRound`/`cotRatWithPeriod`, `cotPiPrecRound`/`cotPi`, `cotPiRatPrecRound`/`cotPiRat` — each a certified Ziv loop on the quotient `cos / sin` of one `sinCos` bracket, preceded by a tiny-argument test. **Poles**: `cot 0 = +∞`; with a period, a multiple of `1/2` gives exactly `±∞` with the sign of `x` times the sign of the cosine (the reciprocal of IEEE 754 `tanPi`'s signed zeros; `cotPeriodCore`: reduced denominator `1` → `±∞` with the sign of `x`, `2` → the opposite one, `4` → `0`, `8` → `±1`, otherwise the loop). `u = 0` → `NaN`. Tests: `AzFloat/Tests/Cot`.
+**The cotangent family**: `cotPrecRound x p mode`/`cot x`, `cotRatPrecRound q p mode`/`cotRat q p`, `cotWithPeriodPrecRound x u p mode`/`cotWithPeriod x u` (`cot (2π x / u)`), `cotRatWithPeriodPrecRound`/`cotRatWithPeriod`, `cotPiPrecRound`/`cotPi`, `cotPiRatPrecRound`/`cotPiRat` — each a certified Ziv loop on the quotient `cos / sin` of one `sinCos` bracket, preceded by a tiny-argument test. **Poles**: `cot 0 = +∞`; with a period, a multiple of `1/2` gives exactly `±∞` with the sign of `x` times the sign of the cosine (the reciprocal of IEEE 754 `tanPi`'s signed zeros; `cotPeriodCore`: reduced denominator `1` → `±∞` with the sign of `x`, `2` → the opposite one, `4` → `0`, `8` → `±1`, otherwise the loop). `u = 0` → `NaN`. Tests: `AzBigExpFloat/Tests/Cot`.
 
 <a id="core-111"></a>
-### `AzFloat/CotBracket`
+### `AzBigExpFloat/CotBracket`
 
 `cotBracket`, `cotRatBracket`, `cotPeriodBracket` (`tanOfSinCos` on the swapped `sinCosBracket` / `sinCosRatBracket` / `sinCosPeriodBracket`) and their `…Approx`; the tiny-argument test `cotTinyCore?` (`1/a − a < cot a < 1/a` for `alo ≤ a ≤ ahi`; tested on `−cot a` so that an exact `−1/\|x\|` sits at the open side) with `cotTiny?`, `cotTinyRat?`, `cotPeriodTiny?`.
 
 <a id="core-112"></a>
-### `AzFloat/Equiv/CotBracket`
+### `AzBigExpFloat/Equiv/CotBracket`
 
 **`Spec.cotSigned`** (`cos θ / sin θ`, at a pole the infinity with the sign of the argument times the sign of the cosine, `+∞` at `0`), `Spec.cotCore`, `cotSigned_two_pi_div`, `cotSigned_self`; `quotient_isSome_exists` (`quotEps`); the instances `cotApprox_*`, `cotRatApprox_*`, `cotPeriodApprox_*`; `cot_bounds_of_small`, `cotTinyCore?_eq`, `cotTiny?_eq`, `cotTinyRat?_eq`, `cotPeriodTiny?_eq`.
 
 <a id="core-113"></a>
-### `AzFloat/AcosBracket`
+### `AzBigExpFloat/AcosBracket`
 
 **The bracket of `arccos x`** by the half-angle identity `arccos a = 2 arctan √((1 − a)/(1 + a))` (`0 < a < 1`) and `arccos (−a) = π − arccos a`: `diffQuot`, `diffQuotSqrt` (`(x − y)/(x + y)` and its square root for floats `0 < y < x`, with relative accuracy; shared with the arcsecant), `acosQuot`, `acosArg` (the instances `x = 1`, `y = a`), `acosWork` (the arctangent level: relative accuracy for the small result next to `1`), `acosBracket` (width `≤ 2^(−w)`), `acosApprox`.
 
 <a id="core-114"></a>
-### `AzFloat/Equiv/AcosBracket`
+### `AzBigExpFloat/Equiv/AcosBracket`
 
 `arccos_eq_two_arctan`, `irrational_arccos_rat` (from `irrational_cos_rat`: `arccos q` is irrational for every rational `q ∈ [−1, 1)`), `diffQuot_spec`, `diffQuotSqrt_spec` (width `≤ 40·2^(−P)`), `acosArg_spec`, `atanDouble_spec` (the doubled `atanWiden`), **`acosBracket_spec`**, `acosApprox_spec`, `irrational_arccos_of_toVal`, `acosApprox_isSome_exists`.
 
 <a id="core-115"></a>
-### `AzFloat/Acos`
+### `AzBigExpFloat/Acos`
 
-**The arccosine**: `acosPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `acos x` — the certified Ziv loop (no fuel) on `acosApprox`. `acos NaN = NaN`, `acos x = NaN` for `\|x\| > 1` (in particular `±∞`), `acos 1 = 0` (the only exact case), `acos 0 = π/2` and `acos (−1) = π` correctly rounded. Tests: `AzFloat/Tests/Acos`.
+**The arccosine**: `acosPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `acos x` — the certified Ziv loop (no fuel) on `acosApprox`. `acos NaN = NaN`, `acos x = NaN` for `\|x\| > 1` (in particular `±∞`), `acos 1 = 0` (the only exact case), `acos 0 = π/2` and `acos (−1) = π` correctly rounded. Tests: `AzBigExpFloat/Tests/Acos`.
 
 <a id="core-116"></a>
-### `AzFloat/AcosWithPeriodBracket`
+### `AzBigExpFloat/AcosWithPeriodBracket`
 
 **The bracket of `arccos (x) u / (2π)`**: `acosPeriodOf` (the generic combination over lazy enclosures of `arcsin a` and `arccos a`: `u/4 ∓ S_s` for `a ≤ 1/2`, `S_c` or `u/2 − S_c` above, with exact quarter and half turns), `acosPeriodOrientOf` (the orientation of the Ziv loop), the float instance `acosPeriodBracket`/`acosPeriodApprox` and the rational instance `ratAbsLeHalf`, `acosRatPeriodBracket`/`acosRatPeriodApprox`.
 
 <a id="core-117"></a>
-### `AzFloat/Equiv/AcosWithPeriodBracket`
+### `AzBigExpFloat/Equiv/AcosWithPeriodBracket`
 
 **`irrational_arccos_rat_mul_div_two_pi`** (`arccos (q) U / (2π)` is irrational for a rational `q ∈ [−1, 1]` other than `0`, `±1/2`, `±1`, by Niven's theorem for the cosine), `irrational_acosPeriod_of_toVal`, `irrational_acosPeriod_toRat`, `atanPeriodScale_level8_spec`, `acosAbsEncl_spec`, **`acosPeriodOf_spec`** (width `≤ 4U 2^(−w)`), `acosPeriodBracket_spec`, `acosPeriodApprox_spec`, `acosPeriodApprox_isSome_exists`, `acosRatPeriodBracket_spec`, `acosRatPeriodApprox_spec`, `acosRatPeriodApprox_isSome_exists`.
 
 <a id="core-118"></a>
-### `AzFloat/AcosWithPeriod`
+### `AzBigExpFloat/AcosWithPeriod`
 
-**The arccosine with a period**: `acosWithPeriodPrecRound x u p mode` = `arccos (x) u / (2π)` for a `UInt64` `u`, in `[0, u/2]`, correctly rounded in every mode with the exact comparison, `acosWithPeriod x u`; `turnRatio` (`n u / d` as the correctly rounded rational). `NaN` for `NaN`, `±∞`, `\|x\| > 1` (also for `u = 0`); `0 ↦ u/4`; `u = 0 ↦ 0`; `1 ↦ 0`; `−1 ↦ u/2`; `1/2 ↦ u/6`; `−1/2 ↦ u/3`; otherwise the certified Ziv loop (no fuel) on `acosPeriodApprox`, oriented. Tests: `AzFloat/Tests/AcosWithPeriod`.
+**The arccosine with a period**: `acosWithPeriodPrecRound x u p mode` = `arccos (x) u / (2π)` for a `UInt64` `u`, in `[0, u/2]`, correctly rounded in every mode with the exact comparison, `acosWithPeriod x u`; `turnRatio` (`n u / d` as the correctly rounded rational). `NaN` for `NaN`, `±∞`, `\|x\| > 1` (also for `u = 0`); `0 ↦ u/4`; `u = 0 ↦ 0`; `1 ↦ 0`; `−1 ↦ u/2`; `1/2 ↦ u/6`; `−1/2 ↦ u/3`; otherwise the certified Ziv loop (no fuel) on `acosPeriodApprox`, oriented. Tests: `AzBigExpFloat/Tests/AcosWithPeriod`.
 
 <a id="core-119"></a>
-### `AzFloat/AcosPi`
+### `AzBigExpFloat/AcosPi`
 
-**`arccos (x) / π`** (IEEE 754 `acosPi`): `acosPiPrecRound x p mode`, `acosPi x` for a float, `acosPiRatPrecRound q p mode`, `acosPiRat q p` for an `AzRat` — the period-`2` cases. `1 ↦ 0`, `0 ↦ 1/2`, `−1 ↦ 1`, `1/2 ↦ 1/3`, `−1/2 ↦ 2/3` (correctly rounded), `NaN` outside `[−1, 1]`. Tests: `AzFloat/Tests/AcosPi`.
+**`arccos (x) / π`** (IEEE 754 `acosPi`): `acosPiPrecRound x p mode`, `acosPi x` for a float, `acosPiRatPrecRound q p mode`, `acosPiRat q p` for an `AzRat` — the period-`2` cases. `1 ↦ 0`, `0 ↦ 1/2`, `−1 ↦ 1`, `1/2 ↦ 1/3`, `−1/2 ↦ 2/3` (correctly rounded), `NaN` outside `[−1, 1]`. Tests: `AzBigExpFloat/Tests/AcosPi`.
 
 <a id="core-120"></a>
-### `AzFloat/AcotBracket`
+### `AzBigExpFloat/AcotBracket`
 
 **The bracket of the odd `arccot x = arctan (1/x)`**: `acotBracket x e w` encloses `arctan (1/\|x\|)` with width `≤ 2^(−w)` — `π/2 − arctan \|x\|` for `\|x\| < 1` (level `w + 8`), `atanWiden` of the directed quotients at level `w + 8 + e` for `\|x\| ≥ 1`, and `acotTinyEncl` (`[(1/a)(1 − 2^(−w−14)), 1/a]`, the upper end exact for a power of two) when `2e ≥ w + 16`; `acotApprox` (the negated enclosure).
 
 <a id="core-121"></a>
-### `AzFloat/Acot`
+### `AzBigExpFloat/Acot`
 
-**The arccotangent** (odd branch, range `(−π/2, π/2]`): `acotPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `acot x` — the certified Ziv loop (no fuel) on `acotApprox`, always on `−arccot \|x\|` (negated mode and result for `x > 0`). `acot NaN = NaN`, `acot (±∞) = 0`, `acot 0 = π/2` correctly rounded (one zero only). Tests: `AzFloat/Tests/Acot`.
+**The arccotangent** (odd branch, range `(−π/2, π/2]`): `acotPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `acot x` — the certified Ziv loop (no fuel) on `acotApprox`, always on `−arccot \|x\|` (negated mode and result for `x > 0`). `acot NaN = NaN`, `acot (±∞) = 0`, `acot 0 = π/2` correctly rounded (one zero only). Tests: `AzBigExpFloat/Tests/Acot`.
 
 <a id="core-122"></a>
-### `AzFloat/AcotWithPeriod`
+### `AzBigExpFloat/AcotWithPeriod`
 
-**The arccotangent with a period** (odd branch): `acotWithPeriodPrecRound x u p mode` = `arctan (1/x) u / (2π)` for a `UInt64` `u`, in `[−u/4, u/4]`, correctly rounded in every mode with the exact comparison, `acotWithPeriod x u`. `NaN ↦ NaN`; `±∞ ↦ 0`; `0 ↦ u/4` (one zero only); a finite `x ≠ 0` is `atan2WithPeriodPrecRound (±1) \|x\|` (`u = 0 ↦ 0`, `±1 ↦ ±u/8`, exact quarter turn next to a tiny `x`, relative accuracy for a huge one). Tests: `AzFloat/Tests/AcotWithPeriod`.
+**The arccotangent with a period** (odd branch): `acotWithPeriodPrecRound x u p mode` = `arctan (1/x) u / (2π)` for a `UInt64` `u`, in `[−u/4, u/4]`, correctly rounded in every mode with the exact comparison, `acotWithPeriod x u`. `NaN ↦ NaN`; `±∞ ↦ 0`; `0 ↦ u/4` (one zero only); a finite `x ≠ 0` is `atan2WithPeriodPrecRound (±1) \|x\|` (`u = 0 ↦ 0`, `±1 ↦ ±u/8`, exact quarter turn next to a tiny `x`, relative accuracy for a huge one). Tests: `AzBigExpFloat/Tests/AcotWithPeriod`.
 
 <a id="core-123"></a>
-### `AzFloat/AcotRat`
+### `AzBigExpFloat/AcotRat`
 
-**The arccotangent of a rational, plain and with a period**: `acotRatPrecRound q p mode`, `acotRat q p` = `atanRatPrecRound q⁻¹` for `q ≠ 0`, the rounded `π/2` at `0`; `acotRatWithPeriodPrecRound q u p mode`, `acotRatWithPeriod q u p` = `atanRatWithPeriodPrecRound q⁻¹ u`, the rounded `u/4` at `0`. Tests: `AzFloat/Tests/AcotRat`.
+**The arccotangent of a rational, plain and with a period**: `acotRatPrecRound q p mode`, `acotRat q p` = `atanRatPrecRound q⁻¹` for `q ≠ 0`, the rounded `π/2` at `0`; `acotRatWithPeriodPrecRound q u p mode`, `acotRatWithPeriod q u p` = `atanRatWithPeriodPrecRound q⁻¹ u`, the rounded `u/4` at `0`. Tests: `AzBigExpFloat/Tests/AcotRat`.
 
 <a id="core-124"></a>
-### `AzFloat/SinhBracket`
+### `AzBigExpFloat/SinhBracket`
 
 **The bracket of `sinh x`**: `sinhOfExpM1 u W` = `(u + u/(1 + u))/2` on an enclosure of `u = exp \|x\| − 1`, rounded outwards (no cancellation); `sinhBracket a e w` applies it to `expM1Bracket`; `sinhApprox` (negated and swapped for `x < 0`). Tiny arguments use `tanTiny?` (`\|x\| < sinh \|x\| ≤ \|x\| + \|x\|³`).
 
 <a id="core-125"></a>
-### `AzFloat/CoshBracket`
+### `AzBigExpFloat/CoshBracket`
 
 **The brackets of `cosh x` and `cosh q`**: `coshOfExp b W` = `(E + 1/E)/2` on an enclosure of `E = exp \|x\| ≥ 1`, rounded outwards; `coshBracket`, `coshApprox` (on `expBracket`), `coshRatBracket`, `coshRatApprox` (on `expRatBracket`); the tiny-test exponents `coshTinyExp e = 2e − 1`, `coshRatTinyExp`.
 
 <a id="core-126"></a>
-### `AzFloat/Equiv/CoshBracket`
+### `AzBigExpFloat/Equiv/CoshBracket`
 
 `coshStep_bounds`, `coshOfExp_spec`, `coshWidth`, `tendsto_coshWidth`, `coshOfExp_width`, **`coshBracket_spec`**, `coshApprox_spec`, `irrational_cosh_of_toVal`, `coshApprox_isSome_exists`, **`coshRatBracket_spec`**, `coshRatApprox_spec`, `irrational_cosh_toRat`, `coshRatApprox_isSome_exists`, `coshNearOne?_eq` (`cosh x = exp v`, `0 < v ≤ x²/2`), `coshTiny_eq`, `coshRatTiny_eq`.
 
 <a id="core-127"></a>
-### `AzFloat/Cosh`
+### `AzBigExpFloat/Cosh`
 
-**The hyperbolic cosine**: `coshPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `cosh x` — `expNearOne?` at exponent `2e − 1` for tiny arguments, then the certified Ziv loop (no fuel) on `coshApprox`. `cosh NaN = NaN`, `cosh (±∞) = +∞`, `cosh 0 = 1`; even. Tests: `AzFloat/Tests/Cosh`.
+**The hyperbolic cosine**: `coshPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `cosh x` — `expNearOne?` at exponent `2e − 1` for tiny arguments, then the certified Ziv loop (no fuel) on `coshApprox`. `cosh NaN = NaN`, `cosh (±∞) = +∞`, `cosh 0 = 1`; even. Tests: `AzBigExpFloat/Tests/Cosh`.
 
 <a id="core-128"></a>
-### `AzFloat/TanhBracket`
+### `AzBigExpFloat/TanhBracket`
 
 **The brackets of `tanh x` and `tanh q`**: `tanhOfExpM1 v W` = `v/(2 + v)` on an enclosure of `v = exp (2\|x\|) − 1`, rounded outwards; `tanhBracket`, `tanhApprox` (on `expM1Bracket (2\|x\|)`), `tanhRatBracket`, `tanhRatApprox` (on `expM1RatBracket (2\|q\|)`); **`tanhNearOne?`**, the large-argument path (`expNearOne? false` at exponent `2 − min N 2^62` for a natural `N ≤ 2\|x\|`: `tanhFloatN`, `tanhRatN`).
 
 <a id="core-129"></a>
-### `AzFloat/Equiv/TanhBracket`
+### `AzBigExpFloat/Equiv/TanhBracket`
 
 `tanh_eq_expm1`, `tanhStep_bounds`, `tanhOfExpM1_spec`, `tanhWidth`, `tanhOfExpM1_width`, **`tanhBracket_spec`**, `tanhApprox_spec`, `irrational_tanh_of_toVal`, `tanhApprox_isSome_exists`, **`tanhRatBracket_spec`**, `toRat_neg_iff`, `tanhRatApprox_spec`, `irrational_tanh_toRat`, `tanhRatApprox_isSome_exists`, `tanh_lt_self`, `sub_cube_le_tanh`, `log_tanh_bound` (`\|ln tanh a\| < 2^(2 − M)` for `1 ≤ M ≤ 2a`), **`tanhNearOne?_eq`**, `tanhFloatN_le`, `tanhRatN_le`.
 
 <a id="core-130"></a>
-### `AzFloat/Tanh`
+### `AzBigExpFloat/Tanh`
 
-**The hyperbolic tangent**: `tanhPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `tanh x` — `sinTiny?` for tiny arguments, `tanhNearOne?` for large ones, then the certified Ziv loop (no fuel) on `tanhApprox`. `tanh NaN = NaN`, `tanh (±∞) = ±1`, `tanh 0 = 0`; odd. Tests: `AzFloat/Tests/Tanh`.
+**The hyperbolic tangent**: `tanhPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `tanh x` — `sinTiny?` for tiny arguments, `tanhNearOne?` for large ones, then the certified Ziv loop (no fuel) on `tanhApprox`. `tanh NaN = NaN`, `tanh (±∞) = ±1`, `tanh 0 = 0`; odd. Tests: `AzBigExpFloat/Tests/Tanh`.
 
 <a id="core-131"></a>
-### `AzFloat/SechBracket`
+### `AzBigExpFloat/SechBracket`
 
 **The brackets of `sech x` and `sech q`**: `sechOfCosh c W` = the reciprocal of an enclosure of `cosh x ≥ 1`, rounded outwards; `sechBracket`, `sechApprox` (on `coshBracket`), `sechRatBracket`, `sechRatApprox` (on `coshRatBracket`). Tiny arguments use `expNearOne? false` at `coshTinyExp e` / `coshRatTinyExp q`.
 
 <a id="core-132"></a>
-### `AzFloat/Equiv/SechBracket`
+### `AzBigExpFloat/Equiv/SechBracket`
 
 `sechOfCosh_spec`, `sechEps`, `tendsto_sechEps`, **`sechBracket_spec`**, `sechApprox_spec`, `irrational_sech_of_toVal`, `sechApprox_isSome_exists`, `sechNearOne?_eq` (`sech x = exp v`, `−x²/2 ≤ v < 0`), `sechTiny_eq`, `sechRatTiny_eq`, `sechRatEps`, **`sechRatBracket_spec`**, `sechRatApprox_spec`, `irrational_sech_toRat`, `sechRatApprox_isSome_exists`.
 
 <a id="core-133"></a>
-### `AzFloat/CschBracket`
+### `AzBigExpFloat/CschBracket`
 
 **The brackets of `csch x` and `csch q`**: `cschOfSinh s lb W` = the reciprocal of an enclosure of `sinh a ≥ lb > 0`, rounded outwards (`lb = a` for a float, `⌊\|q\|⌋` for a rational); `cschBracket`, `cschApprox` (on `sinhBracket`), `cschRatBracket`, `cschRatApprox` (on `sinhRatBracket`); the tiny-argument test **`cschTinyCore?`** on `−csch a ∈ (−1/a, −1/a + a]`, `cschTiny?`, `cschTinyRat?`.
 
 <a id="core-134"></a>
-### `AzFloat/Equiv/CschBracket`
+### `AzBigExpFloat/Equiv/CschBracket`
 
 `cschWidth`, `tendsto_cschWidth`, `cschOfSinh_spec`, `csch_abs_eq`, `csch_sign_eq`, **`cschBracket_spec`**, `cschApprox_spec`, `irrational_csch_of_toVal`, `cschApprox_isSome_exists`, **`cschRatBracket_spec`**, `cschRatApprox_spec`, `irrational_csch_toRat`, `cschRatApprox_isSome_exists`, `csch_bounds_of_small` (`1/a − a ≤ csch a < 1/a`), **`cschTinyCore?_eq`**, `cschTiny?_eq`, `cschTinyRat?_eq`.
 
 <a id="core-135"></a>
-### `AzFloat/Csch`
+### `AzBigExpFloat/Csch`
 
-**The hyperbolic cosecant**: `cschPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `csch x` — `cschTiny?` for tiny arguments, then the certified Ziv loop (no fuel) on `cschApprox`. `csch NaN = NaN`, `csch (±∞) = 0`, `csch 0 = +∞` (one zero only); odd. Tests: `AzFloat/Tests/Csch`.
+**The hyperbolic cosecant**: `cschPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `csch x` — `cschTiny?` for tiny arguments, then the certified Ziv loop (no fuel) on `cschApprox`. `csch NaN = NaN`, `csch (±∞) = 0`, `csch 0 = +∞` (one zero only); odd. Tests: `AzBigExpFloat/Tests/Csch`.
 
 <a id="core-136"></a>
-### `AzFloat/CothBracket`
+### `AzBigExpFloat/CothBracket`
 
 **The brackets of `coth x` and `coth q`**: `cothOfExpM1 v lb W` = `1 + 2/v` on an enclosure of `v = exp (2\|x\|) − 1 ≥ lb > 0`, rounded outwards (`lb = 2a` for a float, `⌊2\|q\|⌋` for a rational); `cothBracket`, `cothApprox`, `cothRatBracket`, `cothRatApprox`; **`cothNearOne?`**, the large-argument path (`expNearOne? true` at exponent `2 − min N 2^62`). Tiny arguments use `cscTiny?` / `cscTinyRat?`.
 
 <a id="core-137"></a>
-### `AzFloat/Equiv/CothBracket`
+### `AzBigExpFloat/Equiv/CothBracket`
 
 `coth_eq_expm1`, `cothWidth`, `tendsto_cothWidth`, `cothStep_bounds`, `cothOfExpM1_spec`, `cothOfExpM1_width`, `coth_abs_eq`, `coth_sign_eq`, **`cothBracket_spec`**, `cothApprox_spec`, `irrational_coth_of_toVal`, `cothApprox_isSome_exists`, **`cothRatBracket_spec`**, `cothRatApprox_spec`, `irrational_coth_toRat`, `cothRatApprox_isSome_exists`, `coth_bounds_of_small` (`1/a < coth a ≤ 1/a + a`), `cothTiny?_eq`, `cothTinyRat?_eq`, **`cothNearOne?_eq`**.
 
 <a id="core-138"></a>
-### `AzFloat/Coth`
+### `AzBigExpFloat/Coth`
 
-**The hyperbolic cotangent**: `cothPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `coth x` — `cscTiny?` for tiny arguments, `cothNearOne?` for large ones, then the certified Ziv loop (no fuel) on `cothApprox`. `coth NaN = NaN`, `coth (±∞) = ±1`, `coth 0 = +∞` (one zero only); odd. Tests: `AzFloat/Tests/Coth`.
+**The hyperbolic cotangent**: `cothPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `coth x` — `cscTiny?` for tiny arguments, `cothNearOne?` for large ones, then the certified Ziv loop (no fuel) on `cothApprox`. `coth NaN = NaN`, `coth (±∞) = ±1`, `coth 0 = +∞` (one zero only); odd. Tests: `AzBigExpFloat/Tests/Coth`.
 
 <a id="core-139"></a>
-### `AzFloat/Equiv/SinhCoshBracket`
+### `AzBigExpFloat/Equiv/SinhCoshBracket`
 
 `jointExpWidth`, `jointCoshWidth`, `tendsto_jointCoshWidth`, `expOfExpM1_spec`, `coshOfExpM1_width`, `sinhCoshApprox_fst` (`rfl`: the `sinh` part is `sinhApprox`), `sinhCoshApprox_spec_cosh`, **`sinhCoshApprox_isSome_exists`**, `sinhCoshRatApprox_fst`, `sinhCoshRatApprox_spec_cosh`, **`sinhCoshRatApprox_isSome_exists`**.
 
 <a id="core-140"></a>
-### `AzFloat/AsinhBracket`
+### `AzBigExpFloat/AsinhBracket`
 
 **The brackets of `asinh x` and `asinh q`**: `asinhArg alo W` = a float just below `a + √(a² + 1)` (product, sum, square root, sum, all rounded down); `asinhBracket a w` = `lnFloorBracket` of it; `asinhApprox`, `asinhRatBracket`, `asinhRatApprox`. Tiny arguments use `sinTiny?` / `sinTinyRat?`.
 
 <a id="core-141"></a>
-### `AzFloat/Equiv/AsinhBracket`
+### `AzBigExpFloat/Equiv/AsinhBracket`
 
 `asinhArg_lower`, `asinhArg_bounds` (within a relative `8·2^(−W)`), `asinhArg_spec`, `asinhEps`, `asinhLn_spec`, `asinh_abs_eq`, **`asinhBracket_spec`**, `asinhApprox_spec`, `irrational_asinh_of_toVal`, `asinhApprox_isSome_exists`, **`asinhRatBracket_spec`**, `asinhRatApprox_spec`, `irrational_asinh_toRat`, `asinhRatApprox_isSome_exists`, `arsinh_lt_self`, `sub_cube_le_arsinh`.
 
 <a id="core-142"></a>
-### `AzFloat/Asinh`
+### `AzBigExpFloat/Asinh`
 
-**The inverse hyperbolic sine**: `asinhPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `asinh x` — `sinTiny?` for tiny arguments, then the certified Ziv loop (no fuel) on `asinhApprox`, started with the leading zero bits of a small `x`. `asinh NaN = NaN`, `asinh (±∞) = ±∞`, `asinh 0 = 0`; odd. Tests: `AzFloat/Tests/Asinh`.
+**The inverse hyperbolic sine**: `asinhPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `asinh x` — `sinTiny?` for tiny arguments, then the certified Ziv loop (no fuel) on `asinhApprox`, started with the leading zero bits of a small `x`. `asinh NaN = NaN`, `asinh (±∞) = ±∞`, `asinh 0 = 0`; odd. Tests: `AzBigExpFloat/Tests/Asinh`.
 
 <a id="core-143"></a>
-### `AzFloat/AcoshBracket`
+### `AzBigExpFloat/AcoshBracket`
 
 **The brackets of `acosh x` and `acosh q`**: `acoshArg xl dl sl W` = a float just below `x + √((x − 1)(x + 1))` from floats just below `x`, `x − 1`, `x + 1` (all rounded down); `acoshBracket x w` = `lnFloorBracket` of it; `acoshApprox`, `acoshRatBracket` (exact rationals `q ∓ 1`), `acoshRatApprox`; `acoshExtra` (half the leading zero bits of `x − 1`).
 
 <a id="core-144"></a>
-### `AzFloat/Equiv/AcoshBracket`
+### `AzBigExpFloat/Equiv/AcoshBracket`
 
 `acoshArg_lower`, `acoshArg_bounds`, `acoshEps`, `acoshLn_spec`, **`acoshBracket_spec`**, `acoshApprox_spec`, `irrational_acosh_of_toVal`, `acoshApprox_isSome_exists`, `one_lt_of_acosh_cond`, `one_lt_toRat_of_acosh_cond`, `toRat_lt_one_of_not_acosh_cond`, **`acoshRatBracket_spec`**, `acoshRatApprox_spec`, `irrational_acosh_toRat`, `acoshRatApprox_isSome_exists`.
 
 <a id="core-145"></a>
-### `AzFloat/Acosh`
+### `AzBigExpFloat/Acosh`
 
-**The inverse hyperbolic cosine**: `acoshPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `acosh x` — the certified Ziv loop (no fuel) on `acoshApprox`, started with `acoshExtra` more bits. `NaN` for `NaN` and `x < 1` (incl. `0`, `−∞`); `acosh (+∞) = +∞`; `acosh 1 = 0`. Tests: `AzFloat/Tests/Acosh`.
+**The inverse hyperbolic cosine**: `acoshPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `acosh x` — the certified Ziv loop (no fuel) on `acoshApprox`, started with `acoshExtra` more bits. `NaN` for `NaN` and `x < 1` (incl. `0`, `−∞`); `acosh (+∞) = +∞`; `acosh 1 = 0`. Tests: `AzBigExpFloat/Tests/Acosh`.
 
 <a id="core-146"></a>
-### `AzFloat/AtanhBracket`
+### `AzBigExpFloat/AtanhBracket`
 
 **The brackets of `atanh x` and `atanh q`**: `atanhArg su df W` = a float just below `(1 + a)/(1 − a)` from floats just below `1 + a` and just above `1 − a`; `atanhOfArg` = half of `lnFloorBracket`; `atanhBracket`, `atanhApprox`, `atanhRatBracket` (exact rationals `1 ± \|q\|`), `atanhRatApprox`. Tiny arguments use `tanTiny?` / `tanTinyRat?`.
 
 <a id="core-147"></a>
-### `AzFloat/Equiv/AtanhBracket`
+### `AzBigExpFloat/Equiv/AtanhBracket`
 
 `atanhArg_bounds`, `atanhEps`, `atanhOfArg_spec`, `artanh_neg'` (oddness), `atanh_abs_eq`, **`atanhBracket_spec`**, `atanhApprox_spec`, `irrational_atanh_of_toVal`, `atanhApprox_isSome_exists`, `abs_toRat_lt_one_of`, **`atanhRatBracket_spec`**, `atanhRatApprox_spec`, `irrational_atanh_toRat`, `atanhRatApprox_isSome_exists`, `artanh_tiny_bounds` (`a < atanh a ≤ a + a³` on `(0, 1/4]`), `atanhTinyFn`, `two_zpow_le_quarter`, `atanhTiny?_eq`, `atanhTinyRat?_eq`.
 
 <a id="core-148"></a>
-### `AzFloat/Atanh`
+### `AzBigExpFloat/Atanh`
 
-**The inverse hyperbolic tangent**: `atanhPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `atanh x` — `tanTiny?` for tiny arguments, then the certified Ziv loop (no fuel) on `atanhApprox`, started with the leading zero bits of a small `x`. `NaN` for `NaN`, `±∞`, `\|x\| > 1`; `atanh (±1) = ±∞`; `atanh 0 = 0`; odd. Tests: `AzFloat/Tests/Atanh`.
+**The inverse hyperbolic tangent**: `atanhPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `atanh x` — `tanTiny?` for tiny arguments, then the certified Ziv loop (no fuel) on `atanhApprox`, started with the leading zero bits of a small `x`. `NaN` for `NaN`, `±∞`, `\|x\| > 1`; `atanh (±1) = ±∞`; `atanh 0 = 0`; odd. Tests: `AzBigExpFloat/Tests/Atanh`.
 
 <a id="core-149"></a>
-### `AzFloat/Asech`
+### `AzBigExpFloat/Asech`
 
-**The inverse hyperbolic secant**: `asechPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `asech x` — the certified Ziv loop (no fuel) on `asechApprox`, started with `acoshExtra` more bits. `NaN` for `NaN`, `±∞`, `x < 0`, `x > 1`; `asech 0 = +∞`; `asech 1 = 0`. Tests: `AzFloat/Tests/Asech`.
+**The inverse hyperbolic secant**: `asechPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `asech x` — the certified Ziv loop (no fuel) on `asechApprox`, started with `acoshExtra` more bits. `NaN` for `NaN`, `±∞`, `x < 0`, `x > 1`; `asech 0 = +∞`; `asech 1 = 0`. Tests: `AzBigExpFloat/Tests/Asech`.
 
 <a id="core-150"></a>
-### `AzFloat/AcschBracket`
+### `AzBigExpFloat/AcschBracket`
 
 **The bracket of `acsch x`**: `acschArg a W` = a float just below `(1 + √(1 + a²))/a` (five operations rounded down); `acschBracket a e w` = `lnFloorBracket` of it, or `acotTinyEncl a w` (`[(1/a)(1 − 2^(−w−14)), 1/a]`) for a huge `a` (`2e ≥ w + 16`); `acschApprox` = `enclApprox true` (the loop runs on `−acsch \|x\|`); `acschExtra`.
 
 <a id="core-151"></a>
-### `AzFloat/Acsch`
+### `AzBigExpFloat/Acsch`
 
-**The inverse hyperbolic cosecant**: `acschPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `acsch x` — the certified Ziv loop (no fuel) on `acschApprox`, always on `−acsch \|x\|` (negated mode and result for `x > 0`). `acsch NaN = NaN`, `acsch (±∞) = 0`, `acsch 0 = +∞` (one zero only); odd. Tests: `AzFloat/Tests/Acsch`.
+**The inverse hyperbolic cosecant**: `acschPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `acsch x` — the certified Ziv loop (no fuel) on `acschApprox`, always on `−acsch \|x\|` (negated mode and result for `x > 0`). `acsch NaN = NaN`, `acsch (±∞) = 0`, `acsch 0 = +∞` (one zero only); odd. Tests: `AzBigExpFloat/Tests/Acsch`.
 
 <a id="core-152"></a>
-### `AzFloat/Acoth`
+### `AzBigExpFloat/Acoth`
 
-**The inverse hyperbolic cotangent**: `acothPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `acoth x` — the certified Ziv loop (no fuel) on `acothApprox`, always on `acoth \|x\|` (negated mode and result for `x < 0`). `NaN` for `NaN` and `\|x\| < 1` (incl. `0`); `acoth (±∞) = 0`; `acoth (±1) = ±∞`; odd. Tests: `AzFloat/Tests/Acoth`.
+**The inverse hyperbolic cotangent**: `acothPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `acoth x` — the certified Ziv loop (no fuel) on `acothApprox`, always on `acoth \|x\|` (negated mode and result for `x < 0`). `NaN` for `NaN` and `\|x\| < 1` (incl. `0`); `acoth (±∞) = 0`; `acoth (±1) = ±∞`; odd. Tests: `AzBigExpFloat/Tests/Acoth`.
 
 <a id="core-153"></a>
-### `AzFloat/GdBracket`
+### `AzBigExpFloat/GdBracket`
 
 **The bracket of the Gudermannian** `gd a = 2 arctan (tanh (a/2)) = π/2 − 2 arctan (e^(−a))`: `atanAltLoop`/`atanAlt` (the alternating series of the arctangent on enclosures, valid for every fuel), `enclNarrow?` (accept an enclosure by its measured width), `gdSmallSeries?` (`z = tanh (a/2)`), `gdLargeSeries?` (`z = e^(−a)` at reduced precision, with `π`), `gdHuge` (`[π/2 − 2^(1−N), π/2]` for `a ≥ N ≥ w + 8`), `gdCore` (`tanhBracket` + `atanWiden`), `gdBracket`, `gdApprox`. The shared steps `gdSmallOf`, `gdLargeOf`, `gdCoreOf` take the enclosure of `tanh (a/2)` or `e^(−a)`; **`gdRatBracket q w`** runs them on `tanhRatBracket`/`expRatBracket`, `gdRatApprox`.
 
 <a id="core-154"></a>
-### `AzFloat/Equiv/GdBracket`
+### `AzBigExpFloat/Equiv/GdBracket`
 
 `gd_eq_two_arctan_tanh`, `gd_eq_pi_div_two_sub`, `gd_neg`, `gd_lt_self`, `sub_cube_le_gd`; `arctan_eq_altSum_add`, `arctan_altSum_bounds` (partial sums enclose `arctan`), `atanAltLoop_spec`, `atanAlt_spec`; `enclNarrow?_spec`, `gdSmallSeries?_spec`, `gdLargeSeries?_spec`, `gdHuge_spec`, `atanWiden_spec_of_le_one`, `gdCore_spec`, **`gdBracket_spec`** (width `gdEps → 0`), `gdApprox_spec`, `irrational_gd_of_toVal`, `gdApprox_isSome_exists`. `gdSmallOf_spec`, `gdLargeOf_spec`, `gdCoreOf_spec`; **`gdRatBracket_spec`** (width `gdRatEps`), `gdRatApprox_spec`, `irrational_gd_toRat`, `gdRatApprox_isSome_exists`.
 
 <a id="core-155"></a>
-### `AzFloat/GdInvBracket`
+### `AzBigExpFloat/GdInvBracket`
 
 **The bracket of the inverse Gudermannian** `gd⁻¹ a = ln ((1 + sin a)/cos a)`: `gdInvNum` (`(1 + s)/2`), `lnOfEncl` (the logarithm of an enclosure with a positive lower end, dummy `[−1, 1]` otherwise), `gdInvBracket` (on `sinCosBracket` and `tanOfSinCos`), `gdInvApprox`, `gdInvInDomain` (`|x| < π/2` by `⌊π/2⌋` at the precision of `x`). The shared step `gdInvOfSinCos b w`; **`gdInvRatBracket q w`** (on `sinCosRatBracket`), `gdInvRatApprox`, `gdInvRatInDomain` (`|q| ≤ 1`, `|q| ≥ 2`, else the sign of `cos q` at one bit).
 
 <a id="core-156"></a>
-### `AzFloat/Equiv/GdInvBracket`
+### `AzBigExpFloat/Equiv/GdInvBracket`
 
 `gdInv_neg_of`, **`irrational_gdInv_rat`**, `gdInv_tiny_bounds`, `gdInvPatch`; `gdInvNum_spec`, `lnOfEncl_core`, `lnOfEncl_valid`, `lnOfEncl_width`; `gdInvBracket_valid_or_dummy`, `gdInvApprox_valid_or_none`, `gdInvBracket_width` (width `gdInvEps → 0`), `gdInvApprox_isSome_exists`; **`gdInvInDomain_iff`**. `gdInvOfSinCos_valid_or_dummy`, `gdInvOfSinCos_width` (`gdInvQEpsOf`, `gdInvEpsOf`); `gdInvRatApprox_valid_or_none`, `irrational_gdInv_toRat`, `gdInvRatApprox_isSome_exists`, **`gdInvRatInDomain_iff`**.
 
 <a id="core-157"></a>
-### `AzFloat/AcscBracket`
+### `AzBigExpFloat/AcscBracket`
 
 **The bracket of `arccsc x = arcsin (1/x)`** (`\|x\| > 1`): `arccsc a = 2 arctan (1/(a + √(a² − 1)))` for `a > 1`; `acscArg` (the argument, from `diffQuotSqrt a 1`, width `≤ 40·2^(−P)`), `acscTinyEncl` (huge `a`: `[1/a, (1/a)(1 + 2^(−w−14))]`, the lower end exact for a power of two), `acscBracket` (tiny enclosure when `2 en ≥ w + 16`, else the arctangent at level `w + 8 + en`; width `≤ 2^(−w)`), `acscApprox`.
 
 <a id="core-158"></a>
-### `AzFloat/Equiv/AcscBracket`
+### `AzBigExpFloat/Equiv/AcscBracket`
 
 `arcsin_inv_eq_two_arctan`, `acscArg_sum`, `acscArg_quot`, `acscArg_spec`, `acscTinyEncl_spec_of` (any `v` with `y ≤ v ≤ y + y³`, `y = 1/a`), `acscTinyEncl_spec`, **`acscBracket_spec`**, `acscApprox_spec`, `irrational_acsc_of_toVal`, `acscApprox_isSome_exists`, `two_pow_le_of_exponent`, `acsc_abs_eq`.
 
 <a id="core-159"></a>
-### `AzFloat/Acsc`
+### `AzBigExpFloat/Acsc`
 
-**The arccosecant**: `acscPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `acsc x` — the certified Ziv loop (no fuel) on `acscApprox`, always on `\|x\|` (negated mode and result for `x < 0`). `acsc NaN = NaN`, `acsc x = NaN` for `\|x\| < 1` (including `0`), `acsc (±∞) = 0`, `acsc (±1) = ±π/2` correctly rounded. Tests: `AzFloat/Tests/Acsc`.
+**The arccosecant**: `acscPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `acsc x` — the certified Ziv loop (no fuel) on `acscApprox`, always on `\|x\|` (negated mode and result for `x < 0`). `acsc NaN = NaN`, `acsc x = NaN` for `\|x\| < 1` (including `0`), `acsc (±∞) = 0`, `acsc (±1) = ±π/2` correctly rounded. Tests: `AzBigExpFloat/Tests/Acsc`.
 
 <a id="core-160"></a>
-### `AzFloat/AcscRat`
+### `AzBigExpFloat/AcscRat`
 
-**The arccosecant of a rational, plain and with a period**: `acscRatPrecRound q p mode`, `acscRat q p` = `asinRatPrecRound q⁻¹` for `\|q\| ≥ 1` (`den ≤ num`), `NaN` otherwise; `acscRatWithPeriodPrecRound q u p mode`, `acscRatWithPeriod q u p` = `asinRatWithPeriodPrecRound q⁻¹ u` likewise. Tests: `AzFloat/Tests/AcscRat`.
+**The arccosecant of a rational, plain and with a period**: `acscRatPrecRound q p mode`, `acscRat q p` = `asinRatPrecRound q⁻¹` for `\|q\| ≥ 1` (`den ≤ num`), `NaN` otherwise; `acscRatWithPeriodPrecRound q u p mode`, `acscRatWithPeriod q u p` = `asinRatWithPeriodPrecRound q⁻¹ u` likewise. Tests: `AzBigExpFloat/Tests/AcscRat`.
 
 <a id="core-161"></a>
-### `AzFloat/AcscWithPeriod`
+### `AzBigExpFloat/AcscWithPeriod`
 
-**The arccosecant with a period**: `acscWithPeriodPrecRound x u p mode` = `arccsc (x) u / (2π)` for a `UInt64` `u`, in `[−u/4, u/4]`, odd in `x`, correctly rounded in every mode with the exact comparison, `acscWithPeriod x u`. `NaN` for `NaN` and `\|x\| < 1` (also for `u = 0`); `±∞ ↦ 0`; `u = 0 ↦ 0`; `±1 ↦ ±u/4`; `±2 ↦ ±u/12` (correctly rounded rational); otherwise the certified Ziv loop (no fuel) on `acscPeriodApprox`. Tests: `AzFloat/Tests/AcscWithPeriod`.
+**The arccosecant with a period**: `acscWithPeriodPrecRound x u p mode` = `arccsc (x) u / (2π)` for a `UInt64` `u`, in `[−u/4, u/4]`, odd in `x`, correctly rounded in every mode with the exact comparison, `acscWithPeriod x u`. `NaN` for `NaN` and `\|x\| < 1` (also for `u = 0`); `±∞ ↦ 0`; `u = 0 ↦ 0`; `±1 ↦ ±u/4`; `±2 ↦ ±u/12` (correctly rounded rational); otherwise the certified Ziv loop (no fuel) on `acscPeriodApprox`. Tests: `AzBigExpFloat/Tests/AcscWithPeriod`.
 
 <a id="core-162"></a>
-### `AzFloat/AsecBracket`
+### `AzBigExpFloat/AsecBracket`
 
 **The bracket of `arcsec x = arccos (1/x)`** (`\|x\| > 1`): `arcsec a = 2 arctan √((a − 1)/(a + 1))` for `a > 1` — no reciprocal — and `arcsec (−a) = π − arcsec a`; `asecWork` (the arctangent level: relative accuracy for the small result next to `1`), `asecBracket` (width `≤ 2^(−w)`), `asecApprox`.
 
 <a id="core-163"></a>
-### `AzFloat/Asec`
+### `AzBigExpFloat/Asec`
 
-**The arcsecant**: `asecPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `asec x` — the certified Ziv loop (no fuel) on `asecApprox`. `asec NaN = NaN`, `asec x = NaN` for `\|x\| < 1` (including `0`), `asec (±∞) = π/2` correctly rounded, `asec 1 = 0` (the only exact case), `asec (−1) = π` correctly rounded. Tests: `AzFloat/Tests/Asec`.
+**The arcsecant**: `asecPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `asec x` — the certified Ziv loop (no fuel) on `asecApprox`. `asec NaN = NaN`, `asec x = NaN` for `\|x\| < 1` (including `0`), `asec (±∞) = π/2` correctly rounded, `asec 1 = 0` (the only exact case), `asec (−1) = π` correctly rounded. Tests: `AzBigExpFloat/Tests/Asec`.
 
 <a id="core-164"></a>
-### `AzFloat/AsecRat`
+### `AzBigExpFloat/AsecRat`
 
-**The arcsecant of a rational, plain and with a period**: `asecRatPrecRound q p mode`, `asecRat q p` = `acosRatPrecRound q⁻¹` for `\|q\| ≥ 1` (`den ≤ num`), `NaN` otherwise; `asecRatWithPeriodPrecRound q u p mode`, `asecRatWithPeriod q u p` = `acosRatWithPeriodPrecRound q⁻¹ u` likewise (the reciprocal of a rational is exact). Tests: `AzFloat/Tests/AsecRat`.
+**The arcsecant of a rational, plain and with a period**: `asecRatPrecRound q p mode`, `asecRat q p` = `acosRatPrecRound q⁻¹` for `\|q\| ≥ 1` (`den ≤ num`), `NaN` otherwise; `asecRatWithPeriodPrecRound q u p mode`, `asecRatWithPeriod q u p` = `acosRatWithPeriodPrecRound q⁻¹ u` likewise (the reciprocal of a rational is exact). Tests: `AzBigExpFloat/Tests/AsecRat`.
 
 <a id="core-165"></a>
-### `AzFloat/AsecWithPeriodBracket`
+### `AzBigExpFloat/AsecWithPeriodBracket`
 
 **The bracket of `arcsec (x) u / (2π)`** for a float `\|x\| > 1`: `acosPeriodOf` at `a = 1/\|x\|` without forming the reciprocal — `asecBracket false x` for `arccos (1/\|x\|)` and `asecComplement` (its complement in `π/2`, clamped at `0`) for `arcsin (1/\|x\|)`; `asecPeriodBracket`, `asecPeriodApprox`.
 
 <a id="core-166"></a>
-### `AzFloat/AsecWithPeriod`
+### `AzBigExpFloat/AsecWithPeriod`
 
-**The arcsecant with a period**: `asecWithPeriodPrecRound x u p mode` = `arcsec (x) u / (2π)` for a `UInt64` `u`, in `[0, u/2]`, correctly rounded in every mode with the exact comparison, `asecWithPeriod x u`. `NaN` for `NaN` and `\|x\| < 1` (also for `u = 0`); `±∞ ↦ u/4`; `u = 0 ↦ 0`; `1 ↦ 0`; `−1 ↦ u/2`; `2 ↦ u/6`; `−2 ↦ u/3` (correctly rounded rationals); otherwise the certified Ziv loop (no fuel) on `asecPeriodApprox`, oriented. Tests: `AzFloat/Tests/AsecWithPeriod`.
+**The arcsecant with a period**: `asecWithPeriodPrecRound x u p mode` = `arcsec (x) u / (2π)` for a `UInt64` `u`, in `[0, u/2]`, correctly rounded in every mode with the exact comparison, `asecWithPeriod x u`. `NaN` for `NaN` and `\|x\| < 1` (also for `u = 0`); `±∞ ↦ u/4`; `u = 0 ↦ 0`; `1 ↦ 0`; `−1 ↦ u/2`; `2 ↦ u/6`; `−2 ↦ u/3` (correctly rounded rationals); otherwise the certified Ziv loop (no fuel) on `asecPeriodApprox`, oriented. Tests: `AzBigExpFloat/Tests/AsecWithPeriod`.
 
 <a id="core-167"></a>
-### `AzFloat/AsinBracket`
+### `AzBigExpFloat/AsinBracket`
 
 **The bracket of `arcsin \|x\|`** by the half-angle identity `arcsin a = 2 arctan (a/(1 + √(1 − a²)))` (an arctangent argument in `(0, 1)` for every `a`, no case distinction, no `π`): `asinSqrt` (`√(1 − a²)` with relative accuracy from the correctly rounded `1 − a`, `1 + a`), `asinArgOf` (the quotient `a/(1 + s)` from enclosures of `a` and `s`), `asinArg` (the enclosure of the argument), `asinBracket` (the doubled `atanWiden`, relative accuracy, width `≤ 2^(−w)`), `asinApprox`, `asinTiny?` (the test of `tanTiny?`).
 
 <a id="core-168"></a>
-### `AzFloat/Equiv/AsinBracket`
+### `AzBigExpFloat/Equiv/AsinBracket`
 
 `arcsin_eq_two_arctan`, `arcsin_bounds_of_small` (`a < arcsin a ≤ a + a³` for `0 < a ≤ 1/2`), `irrational_arcsin_rat` (from `irrational_sin_rat`), `asinSqrt_spec`, `asinArgOf_spec`, `asinArg_spec` (width `≤ 40·2^(−P)`), `asinDouble_spec`, **`asinBracket_spec`**, `arcsin_eq_of_neg_iff`, `asinApprox_spec`, `irrational_arcsin_of_toVal`, `abs_lt_one_of_exponent`, `asinApprox_isSome_exists`, `asinPatch` (+ `_neg`, `_bounds`, `_eq`: the arcsine patched above `1/2` for the generic tiny lemmas), `two_zpow_le_half`, `asinTiny?_eq`, `eq_signed_of_abs_eq`.
 
 <a id="core-169"></a>
-### `AzFloat/Asin`
+### `AzBigExpFloat/Asin`
 
-**The arcsine**: `asinPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `asin x` — tiny arguments by `asinTiny?`, otherwise the certified Ziv loop (no fuel) on `asinApprox`, total because `arcsin x` is irrational for every nonzero float in `[−1, 1]`. `asin NaN = NaN`, `asin x = NaN` for `\|x\| > 1` (in particular `±∞`), `asin (±1) = ±π/2`, `asin 0 = 0`. Tests: `AzFloat/Tests/Asin`.
+**The arcsine**: `asinPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `asin x` — tiny arguments by `asinTiny?`, otherwise the certified Ziv loop (no fuel) on `asinApprox`, total because `arcsin x` is irrational for every nonzero float in `[−1, 1]`. `asin NaN = NaN`, `asin x = NaN` for `\|x\| > 1` (in particular `±∞`), `asin (±1) = ±π/2`, `asin 0 = 0`. Tests: `AzBigExpFloat/Tests/Asin`.
 
 <a id="core-170"></a>
-### `AzFloat/AsinRat`
+### `AzBigExpFloat/AsinRat`
 
-**The arcsine of a rational**: `asinRatPrecRound q p mode` (correctly rounded in every mode, with the exact comparison), `asinRat q p` — `0` at `0`, `±π/2` at `±1`, `NaN` for `\|q\| > 1`, tiny arguments by `asinTinyRat?`, otherwise the certified Ziv loop (no fuel) on `asinRatApprox`. Tests: `AzFloat/Tests/AsinRat`.
+**The arcsine of a rational**: `asinRatPrecRound q p mode` (correctly rounded in every mode, with the exact comparison), `asinRat q p` — `0` at `0`, `±π/2` at `±1`, `NaN` for `\|q\| > 1`, tiny arguments by `asinTinyRat?`, otherwise the certified Ziv loop (no fuel) on `asinRatApprox`. Tests: `AzBigExpFloat/Tests/AsinRat`.
 
 <a id="core-171"></a>
-### `AzFloat/Equiv/AsinWithPeriodBracket`
+### `AzBigExpFloat/Equiv/AsinWithPeriodBracket`
 
 `arcsin_one_half`, **`irrational_arcsin_rat_mul_div_two_pi`** (`arcsin (q) U / (2π)` is irrational for a rational `q ∈ [−1, 1]` other than `0`, `±1/2`, `±1`, by Niven's theorem for the sine), `irrational_asinPeriod_of_toVal`, `asinAbsEncl_spec`, `asinPeriodScale_spec` (width `≤ 3U 2^(−w)`), `asinPeriodApprox_spec`, `asinPeriod_eq_of_neg_iff`, `asinPeriodApprox_isSome_exists`.
 
 <a id="core-172"></a>
-### `AzFloat/AsinWithPeriod`
+### `AzBigExpFloat/AsinWithPeriod`
 
-**The arcsine with a period**: `asinWithPeriodPrecRound x u p mode` = `arcsin (x) u / (2π)` for a `UInt64` `u`, correctly rounded in every mode with the exact comparison, `asinWithPeriod x u`; `turnTwelfth` (`±u/12` as the correctly rounded rational). `NaN` for `NaN`, `±∞`, `\|x\| > 1` (also for `u = 0`); `0 ↦ 0`; `u = 0 ↦ 0`; `±1 ↦ ±u/4`; `±1/2 ↦ ±u/12`; otherwise the certified Ziv loop (no fuel) on `asinPeriodApprox`. Tests: `AzFloat/Tests/AsinWithPeriod`.
+**The arcsine with a period**: `asinWithPeriodPrecRound x u p mode` = `arcsin (x) u / (2π)` for a `UInt64` `u`, correctly rounded in every mode with the exact comparison, `asinWithPeriod x u`; `turnTwelfth` (`±u/12` as the correctly rounded rational). `NaN` for `NaN`, `±∞`, `\|x\| > 1` (also for `u = 0`); `0 ↦ 0`; `u = 0 ↦ 0`; `±1 ↦ ±u/4`; `±1/2 ↦ ±u/12`; otherwise the certified Ziv loop (no fuel) on `asinPeriodApprox`. Tests: `AzBigExpFloat/Tests/AsinWithPeriod`.
 
 <a id="core-173"></a>
-### `AzFloat/AsinPi`
+### `AzBigExpFloat/AsinPi`
 
-**`arcsin (x) / π`** (IEEE 754 `asinPi`, without signed zeros): `asinPiPrecRound x p mode`, `asinPi x` for a float, `asinPiRatPrecRound q p mode`, `asinPiRat q p` for an `AzRat` — the period-`2` cases. `0 ↦ 0`, `±1 ↦ ±1/2`, `±1/2 ↦ ±1/6` (correctly rounded), `NaN` outside `[−1, 1]`. Tests: `AzFloat/Tests/AsinPi`.
+**`arcsin (x) / π`** (IEEE 754 `asinPi`, without signed zeros): `asinPiPrecRound x p mode`, `asinPi x` for a float, `asinPiRatPrecRound q p mode`, `asinPiRat q p` for an `AzRat` — the period-`2` cases. `0 ↦ 0`, `±1 ↦ ±1/2`, `±1/2 ↦ ±1/6` (correctly rounded), `NaN` outside `[−1, 1]`. Tests: `AzBigExpFloat/Tests/AsinPi`.
 
 <a id="core-174"></a>
-### `AzFloat/Atan`
+### `AzBigExpFloat/Atan`
 
-**The arctangent**: `atanPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `atan x` — tiny arguments by `atanTiny?`, otherwise the certified Ziv loop (no fuel) on `atanApprox`, total because `arctan x` is irrational for every nonzero float (`irrational_arctan_rat`). `arctan NaN = NaN`, `arctan (±∞) = ±π/2` (rounded), `arctan 0 = 0`. Tests: `AzFloat/Tests/Atan`. Benchmark: `az_float_atan`.
+**The arctangent**: `atanPrecRound x p mode` (correctly rounded in every mode, with the exact comparison), `atan x` — tiny arguments by `atanTiny?`, otherwise the certified Ziv loop (no fuel) on `atanApprox`, total because `arctan x` is irrational for every nonzero float (`irrational_arctan_rat`). `arctan NaN = NaN`, `arctan (±∞) = ±π/2` (rounded), `arctan 0 = 0`. Tests: `AzBigExpFloat/Tests/Atan`. Benchmark: `az_float_atan`.
 
 <a id="core-175"></a>
-### `AzFloat/AtanBracket`
+### `AzBigExpFloat/AtanBracket`
 
 **The bracket of `arctan \|x\|`** from the sine and the cosine, by a certified order-five iteration: `atanBase` (`[t − t³/3, t]`), `atanStepAt`/`atanStep` (`arctan t = y + arctan δ`, `δ = (t cos y − sin y)/(cos y + t sin y)` with `sin y`, `cos y` from `sinCosFix`, result `[y + δ_lo − (δ³/3)_hi, y + δ_hi − (δ³/3)_lo + (δ⁵/5)_hi]`, plus a flag certifying `y ≤ arctan t`), the **unverified machine-word seed** `atanSeedFix`/`atanSeed` (62-bit fixed point, Euler's series) and `atanSeeded?` (one step from the seed for levels `K ≤ 256`, accepted only when the flag holds and the measured width is `≤ (3/4) 2^(−K)`), `atanLoop` (level `K ≤ 256` from the seed, otherwise and as the proven fallback from level `⌈K/5⌉`; width `≤ (3/4) 2^(−K)`), `atanWork`, `atanBracket` (`\|x\| < 1`: relative accuracy; `\|x\| ≥ 1`: `π/2 − arctan (1/\|x\|)` with the Lipschitz widening), `atanApprox`, `atanTiny?` (the test of `sinTiny?`).
 
 <a id="core-176"></a>
-### `AzFloat/Equiv/AtanBracket`
+### `AzBigExpFloat/Equiv/AtanBracket`
 
 `sub_cube_div_three_le_arctan`, `arctan_le_sub_cube_add_fifth`, `arctan_sub_arctan_le` (`1`-Lipschitz), `tan_le_five_fourths_mul`, `arctan_sub_eq_arctan_div` (the addition formula), `irrational_arctan_rat`, `irrational_arctan_of_toVal`, `arctan_eq_of_neg_iff`; `IsEncl0W.div_pos` (quotient of enclosures with a width bound); `atanBase_spec`, `atanStep_prec`, `atanStep_num`, `atanStep_encl`, `atanStep_cube`, `atanStep_assemble`, `atanStepAt_spec`, `atanStep_spec`, `atanSeeded?_spec`, `atanLoop_spec`, **`atanBracket_spec`** (width `≤ 2^(−w)`), `atanApprox_spec`, `atanApprox_isSome_exists`, `atanTiny?_eq`.
 
 <a id="core-177"></a>
-### `AzFloat/Atan2Bracket`
+### `AzBigExpFloat/Atan2Bracket`
 
 **The bracket of `atan2 (y, x)`** for finite nonzero floats: `enclApprox` (the ends of an enclosure as `Roundable`s, negated and swapped on demand), `piShiftEncl` (`π ± A`, `π/2 ± A`), `atanQuot` (`arctan (n/d)` for `0 < n ≤ d` by two divisions and `atanWiden`), `atanQuotRel` (the same with relative accuracy; a tiny quotient `q` gives `[q − q 2^(2e), q']`), `atan2Bracket` (the arctangent of the smaller of `\|y\|`, `\|x\|` over the larger, shifted by `π/2` or `π` according to the octant; width `≤ 2^(−w)`), `atan2Approx`, `piThreeQuartersApprox`.
 
 <a id="core-178"></a>
-### `AzFloat/Equiv/Atan2Bracket`
+### `AzBigExpFloat/Equiv/Atan2Bracket`
 
 `arg_of_re_pos`, `atan2Abs`, **`arg_eq_atan2Abs`** (`Complex.arg (x + iy) = ± atan2Abs \|y\| \|x\|`), `irrational_arg_of_rat` (the angle of a rational point off the real axis is irrational), `enclApprox_spec`, `piShiftEncl_spec`, `divPrecRound_unit`, `atanQuot_spec`, `atanQuotRel_spec`, **`atan2Bracket_spec`**, `atan2Approx_spec`, `irrational_arg_of_toVal`, `irrational_atan2Abs_of_toVal`, `atan2Approx_isSome_exists`, `irrational_three_pi_div_four`, `piThreeQuartersApprox_spec`, `piThreeQuartersApprox_isSome_exists`.
 
 <a id="core-179"></a>
-### `AzFloat/Atan2Rat`
+### `AzBigExpFloat/Atan2Rat`
 
-**`atan2 (y, x)` for `AzRat` arguments**: `atan2RatPrecRound y x p mode` (correctly rounded in every mode, with the exact comparison), `atan2Rat y x p`. `y = 0` gives `0` for `x ≥ 0` and `π` for `x < 0`; `x = 0` gives `±π/2`; otherwise the certified Ziv loop (no fuel) on `atan2RatApprox`. Tests: `AzFloat/Tests/Atan2Rat`.
+**`atan2 (y, x)` for `AzRat` arguments**: `atan2RatPrecRound y x p mode` (correctly rounded in every mode, with the exact comparison), `atan2Rat y x p`. `y = 0` gives `0` for `x ≥ 0` and `π` for `x < 0`; `x = 0` gives `±π/2`; otherwise the certified Ziv loop (no fuel) on `atan2RatApprox`. Tests: `AzBigExpFloat/Tests/Atan2Rat`.
 
 <a id="core-180"></a>
-### `AzFloat/Atan2WithPeriodBracket`
+### `AzBigExpFloat/Atan2WithPeriodBracket`
 
 **The bracket of `atan2 (y, x) u / (2π)`** for finite nonzero floats: `turnShift` (`c ± S` for an exact float `c`), `atan2PeriodBracket` (`S`, `u/4 ∓ S`, `u/2 − S` by octant with `S = arctan (r) u/(2π)` from `atanPeriodScale`; the quarter and half turns are exact floats), `atan2PeriodOrient` (the orientation of the Ziv loop: an exact end of the enclosure must be the lower one), `atan2PeriodApprox`.
 
 <a id="core-181"></a>
-### `AzFloat/Equiv/Atan2WithPeriodBracket`
+### `AzBigExpFloat/Equiv/Atan2WithPeriodBracket`
 
 **`irrational_arg_mul_div_two_pi`** (the angle of a rational point off the axes and the diagonals is an irrational fraction of a turn), `irrational_atan2Period_of_toVal`, `turnShift_spec`, `atanPeriodScale_atanQuot_spec`, **`atan2PeriodBracket_spec`** (width `≤ 4U 2^(−w)`), `atan2PeriodApprox_spec`, `arg_period_eq`, `irrational_atan2AbsPeriod_of_toVal`, `atan2PeriodApprox_isSome_exists`.
 
 <a id="core-182"></a>
-### `AzFloat/Atan2WithPeriod`
+### `AzBigExpFloat/Atan2WithPeriod`
 
-**`atan2 (y, x) u / (2π)`**: `atan2WithPeriodPrecRound y x u p mode` (the angle of `(x, y)` in `u`ths of a turn, in `(−u/2, u/2]`, correctly rounded in every mode with the exact comparison), `atan2WithPeriod y x u`; `turnFracN` (`± n u 2^(−k)`). Rational values, returned as roundings of the exact value: `±u/8`, `±3u/8`, `±u/4` for `y = ±∞`; `0`, `±u/2` for `x = ±∞`; `0`, `u/2` for `y = 0`; `±u/4` for `x = 0`; `±u/8`, `±3u/8` on the diagonals `\|y\| = \|x\|`; `0` for `u = 0`. Otherwise the certified Ziv loop (no fuel) on `atan2PeriodApprox`. No negative zero. Tests: `AzFloat/Tests/Atan2WithPeriod`.
+**`atan2 (y, x) u / (2π)`**: `atan2WithPeriodPrecRound y x u p mode` (the angle of `(x, y)` in `u`ths of a turn, in `(−u/2, u/2]`, correctly rounded in every mode with the exact comparison), `atan2WithPeriod y x u`; `turnFracN` (`± n u 2^(−k)`). Rational values, returned as roundings of the exact value: `±u/8`, `±3u/8`, `±u/4` for `y = ±∞`; `0`, `±u/2` for `x = ±∞`; `0`, `u/2` for `y = 0`; `±u/4` for `x = 0`; `±u/8`, `±3u/8` on the diagonals `\|y\| = \|x\|`; `0` for `u = 0`. Otherwise the certified Ziv loop (no fuel) on `atan2PeriodApprox`. No negative zero. Tests: `AzBigExpFloat/Tests/Atan2WithPeriod`.
 
 <a id="core-183"></a>
-### `AzFloat/Atan2RatWithPeriodBracket`
+### `AzBigExpFloat/Atan2RatWithPeriodBracket`
 
 **The bracket of `atan2 (y, x) u / (2π)` for rationals**: `atan2RatPeriodBracket t xpos u w` for the rational quotient `t = \|y\|/\|x\|` (`S`, `u/4 ∓ S`, `u/2 − S` with `S` = `atanPeriodScale` of `atanRatAbsEncl` of `t` or `1/t`; exact quarter and half turns), `atan2RatPeriodOrient`, `atan2RatPeriodApprox`.
 
 <a id="core-184"></a>
-### `AzFloat/Atan2RatWithPeriod`
+### `AzBigExpFloat/Atan2RatWithPeriod`
 
-**`atan2 (y, x) u / (2π)` for `AzRat` arguments**: `atan2RatWithPeriodPrecRound y x u p mode`, `atan2RatWithPeriod y x u p`. Rational values (`0`, `u/2` for `y = 0`; `±u/4` for `x = 0`; `±u/8`, `±3u/8` for `\|y\| = \|x\|`; `0` for `u = 0`) as roundings of the exact value; otherwise the certified Ziv loop (no fuel) on `atan2RatPeriodApprox`. Tests: `AzFloat/Tests/Atan2RatWithPeriod`.
+**`atan2 (y, x) u / (2π)` for `AzRat` arguments**: `atan2RatWithPeriodPrecRound y x u p mode`, `atan2RatWithPeriod y x u p`. Rational values (`0`, `u/2` for `y = 0`; `±u/4` for `x = 0`; `±u/8`, `±3u/8` for `\|y\| = \|x\|`; `0` for `u = 0`) as roundings of the exact value; otherwise the certified Ziv loop (no fuel) on `atan2RatPeriodApprox`. Tests: `AzBigExpFloat/Tests/Atan2RatWithPeriod`.
 
 <a id="core-185"></a>
-### `AzFloat/Atan2Pi`
+### `AzBigExpFloat/Atan2Pi`
 
-**`atan2 (y, x) / π`** (IEEE 754 `atan2Pi`, without signed zeros): `atan2PiPrecRound y x p mode`, `atan2Pi y x` for floats, `atan2PiRatPrecRound y x p mode`, `atan2PiRat y x p` for `AzRat` arguments — the period-`2` cases of `atan2WithPeriodPrecRound` and `atan2RatWithPeriodPrecRound`. Tests: `AzFloat/Tests/Atan2Pi`.
+**`atan2 (y, x) / π`** (IEEE 754 `atan2Pi`, without signed zeros): `atan2PiPrecRound y x p mode`, `atan2Pi y x` for floats, `atan2PiRatPrecRound y x p mode`, `atan2PiRat y x p` for `AzRat` arguments — the period-`2` cases of `atan2WithPeriodPrecRound` and `atan2RatWithPeriodPrecRound`. Tests: `AzBigExpFloat/Tests/Atan2Pi`.
 
 <a id="core-186"></a>
-### `AzFloat/Atan2`
+### `AzBigExpFloat/Atan2`
 
-**`atan2 (y, x)`**: `atan2PrecRound y x p mode` (the angle of `(x, y)` in `(−π, π]`, correctly rounded in every mode with the exact comparison), `atan2 y x`; `piThreeQuartersPrecRound` (`3π/4`), `signedRound`. The IEEE 754 table without negative zero: `NaN`; `y = 0` gives `0` for `x ≥ 0`, `+∞` and `π` for `x < 0`, `−∞`; `x = 0` gives `±π/2`; `y = ±∞` gives `±π/2`, `±π/4` (`x = +∞`), `±3π/4` (`x = −∞`); finite `y ≠ 0` gives `0` at `x = +∞` and `±π` at `x = −∞`. Otherwise the certified Ziv loop (no fuel) on `atan2Approx`, run on the negative angle (an exact end of the enclosure must be the lower one). Tests: `AzFloat/Tests/Atan2`.
+**`atan2 (y, x)`**: `atan2PrecRound y x p mode` (the angle of `(x, y)` in `(−π, π]`, correctly rounded in every mode with the exact comparison), `atan2 y x`; `piThreeQuartersPrecRound` (`3π/4`), `signedRound`. The IEEE 754 table without negative zero: `NaN`; `y = 0` gives `0` for `x ≥ 0`, `+∞` and `π` for `x < 0`, `−∞`; `x = 0` gives `±π/2`; `y = ±∞` gives `±π/2`, `±π/4` (`x = +∞`), `±3π/4` (`x = −∞`); finite `y ≠ 0` gives `0` at `x = +∞` and `±π` at `x = −∞`. Otherwise the certified Ziv loop (no fuel) on `atan2Approx`, run on the negative angle (an exact end of the enclosure must be the lower one). Tests: `AzBigExpFloat/Tests/Atan2`.
 
 <a id="core-187"></a>
-### `AzFloat/AtanRatBracket`
+### `AzBigExpFloat/AtanRatBracket`
 
 **The bracket of `arctan \|q\|` for an `AzRat` `q`**: `atanWiden` (the levels of `atanLoop` at a float `r_lo` with `r_lo ≤ t ≤ r_hi`, upper end widened by `r_hi − r_lo`), `atanRatBracket` (`\|q\| ≤ 1`: the widening at `⌊\|q\|⌋_V`, `⌈\|q\|⌉_V` with relative accuracy; `\|q\| > 1`: `π/2 − arctan (1/\|q\|)` through the rational reciprocal), `atanRatApprox`, `atanTinyRat?` (the test of `sinTinyRat?`).
 
 <a id="core-188"></a>
-### `AzFloat/AtanRat`
+### `AzBigExpFloat/AtanRat`
 
-**The arctangent of a rational**: `atanRatPrecRound q p mode` (correctly rounded in every mode, with the exact comparison), `atanRat q p` — `arctan 0 = 0`, tiny arguments by `atanTinyRat?`, otherwise the certified Ziv loop (no fuel) on `atanRatApprox`, total because `arctan q` is irrational for every rational `q ≠ 0`. Tests: `AzFloat/Tests/AtanRat`.
+**The arctangent of a rational**: `atanRatPrecRound q p mode` (correctly rounded in every mode, with the exact comparison), `atanRat q p` — `arctan 0 = 0`, tiny arguments by `atanTinyRat?`, otherwise the certified Ziv loop (no fuel) on `atanRatApprox`, total because `arctan q` is irrational for every rational `q ≠ 0`. Tests: `AzBigExpFloat/Tests/AtanRat`.
 
 <a id="core-189"></a>
-### `AzFloat/AtanWithPeriod`
+### `AzBigExpFloat/AtanWithPeriod`
 
-**The arctangent with a period**: `atanWithPeriodPrecRound x u p mode` = `arctan (x) u / (2π)` for a `UInt64` `u` (degrees for `u = 360`), correctly rounded in every mode with the exact comparison, `atanWithPeriod x u`; `turnFraction`. `NaN ↦ NaN`, `±∞ ↦ ±u/4`, `0 ↦ 0`, `u = 0 ↦ 0`, `±1 ↦ ±u/8` (the only rational values, rounded when the precision does not hold them); otherwise `atan2WithPeriodPrecRound x 1 u` (which keeps the quarter turn exact, so a huge `x` costs nothing extra). No negative zero. Tests: `AzFloat/Tests/AtanWithPeriod`.
+**The arctangent with a period**: `atanWithPeriodPrecRound x u p mode` = `arctan (x) u / (2π)` for a `UInt64` `u` (degrees for `u = 360`), correctly rounded in every mode with the exact comparison, `atanWithPeriod x u`; `turnFraction`. `NaN ↦ NaN`, `±∞ ↦ ±u/4`, `0 ↦ 0`, `u = 0 ↦ 0`, `±1 ↦ ±u/8` (the only rational values, rounded when the precision does not hold them); otherwise `atan2WithPeriodPrecRound x 1 u` (which keeps the quarter turn exact, so a huge `x` costs nothing extra). No negative zero. Tests: `AzBigExpFloat/Tests/AtanWithPeriod`.
 
 <a id="core-190"></a>
-### `AzFloat/AtanRatWithPeriod`
+### `AzBigExpFloat/AtanRatWithPeriod`
 
-**The arctangent of a rational with a period**: `atanRatWithPeriodPrecRound q u p mode` = `arctan (q) u / (2π)` for an `AzRat` `q` and a `UInt64` `u`, correctly rounded in every mode with the exact comparison, `atanRatWithPeriod q u p`. `q = 0 ↦ 0`, `u = 0 ↦ 0`, `q = ±1 ↦ ±u/8` (rounded); otherwise `atan2RatWithPeriodPrecRound q 1 u` (which keeps the quarter turn exact, so a huge `q` costs nothing extra). Tests: `AzFloat/Tests/AtanRatWithPeriod`.
+**The arctangent of a rational with a period**: `atanRatWithPeriodPrecRound q u p mode` = `arctan (q) u / (2π)` for an `AzRat` `q` and a `UInt64` `u`, correctly rounded in every mode with the exact comparison, `atanRatWithPeriod q u p`. `q = 0 ↦ 0`, `u = 0 ↦ 0`, `q = ±1 ↦ ±u/8` (rounded); otherwise `atan2RatWithPeriodPrecRound q 1 u` (which keeps the quarter turn exact, so a huge `q` costs nothing extra). Tests: `AzBigExpFloat/Tests/AtanRatWithPeriod`.
 
 <a id="core-191"></a>
-### `AzFloat/AtanPi`
+### `AzBigExpFloat/AtanPi`
 
-**`arctan (x) / π`** (IEEE 754 `atanPi`, without signed zeros): `atanPiPrecRound x p mode`, `atanPi x` for a float, `atanPiRatPrecRound q p mode`, `atanPiRat q p` for an `AzRat` — the period-`2` cases of `atanWithPeriodPrecRound` and `atanRatWithPeriodPrecRound`. Exact values `0`, `±1/4` at `±1`, `±1/2` at `±∞`. Tests: `AzFloat/Tests/AtanPi`.
+**`arctan (x) / π`** (IEEE 754 `atanPi`, without signed zeros): `atanPiPrecRound x p mode`, `atanPi x` for a float, `atanPiRatPrecRound q p mode`, `atanPiRat q p` for an `AzRat` — the period-`2` cases of `atanWithPeriodPrecRound` and `atanRatWithPeriodPrecRound`. Exact values `0`, `±1/4` at `±1`, `±1/2` at `±∞`. Tests: `AzBigExpFloat/Tests/AtanPi`.
 
 <a id="core-192"></a>
-### `AzFloat/Csc`
+### `AzBigExpFloat/Csc`
 
-**The cosecant family**: `cscPrecRound x p mode`/`csc x`, `cscRatPrecRound q p mode`/`cscRat q p`, `cscWithPeriodPrecRound x u p mode`/`cscWithPeriod x u` (`csc (2π x / u)`), `cscRatWithPeriodPrecRound`/`cscRatWithPeriod`, `cscPiPrecRound`/`cscPi`, `cscPiRatPrecRound`/`cscPiRat` — each a certified Ziv loop on the reciprocal of a sine bracket, preceded by a tiny-argument test. **Poles** (Malachite's convention): `csc 0 = +∞`; with a period, a multiple of `1/2` gives exactly `±∞` with the sign of `x` (`cscPeriodCore`: reduced denominators `1, 2` → pole, `4` → `±1`, `12` → `±2`, otherwise the loop). `u = 0` → `NaN`. Tests: `AzFloat/Tests/Csc`.
+**The cosecant family**: `cscPrecRound x p mode`/`csc x`, `cscRatPrecRound q p mode`/`cscRat q p`, `cscWithPeriodPrecRound x u p mode`/`cscWithPeriod x u` (`csc (2π x / u)`), `cscRatWithPeriodPrecRound`/`cscRatWithPeriod`, `cscPiPrecRound`/`cscPi`, `cscPiRatPrecRound`/`cscPiRat` — each a certified Ziv loop on the reciprocal of a sine bracket, preceded by a tiny-argument test. **Poles** (Malachite's convention): `csc 0 = +∞`; with a period, a multiple of `1/2` gives exactly `±∞` with the sign of `x` (`cscPeriodCore`: reduced denominators `1, 2` → pole, `4` → `±1`, `12` → `±2`, otherwise the loop). `u = 0` → `NaN`. Tests: `AzBigExpFloat/Tests/Csc`.
 
 <a id="core-193"></a>
-### `AzFloat/CscBracket`
+### `AzBigExpFloat/CscBracket`
 
 `cscBracket`, `cscRatBracket`, `cscPeriodBracket` (`tanOfSinCos` with the exact numerator `1` over `sinBracket` / `sinRatBracket` / `sinPeriodBracket`) and their `…Approx`; the tiny-argument test `cscTinyCore?` (`1/a < csc a ≤ 1/a + a` for `alo ≤ a ≤ ahi`; always tested on the positive value so that an exact `1/\|x\|` sits at the open side) with `cscTiny?`, `cscTinyRat?`, `cscPeriodTiny?`, `periodTinyArg`.
 
 <a id="core-194"></a>
-### `AzFloat/Equiv/CscBracket`
+### `AzBigExpFloat/Equiv/CscBracket`
 
 **`Spec.cscSigned`** (`1 / sin θ`, at a pole the infinity with the sign of the argument, `+∞` at `0`), `Spec.cscCore`, `cscSigned_two_pi_div`, `cscSigned_self`; `reciprocalNeg_valid_or_none`, `reciprocalNeg_isSome_exists`; the instances `cscApprox_*`, `cscRatApprox_*`, `cscPeriodApprox_*`; `csc_bounds_of_small`, `cscTinyCore?_eq`, `periodTinyArg_spec`, `cscTiny?_eq`, `cscTinyRat?_eq`, `cscPeriodTiny?_eq`.
 
 <a id="core-195"></a>
-### `AzFloat/SinCosRat`
+### `AzBigExpFloat/SinCosRat`
 
-**The sine and the cosine of a rational together**: `sinCosRatPrecRound q p mode : (AzFloat × Ordering) × (AzFloat × Ordering)` = `(sinRatPrecRound q p mode, cosRatPrecRound q p mode)` from **one** computation, `sinCosRat q p : AzFloat × AzFloat` — the certified joint Ziv loop (`zivLoopCertified₂`) on `sinCosRatApprox`; `q = 0`, `p = 0` and tiny arguments delegated to `sinRatPrecRound`/`cosRatPrecRound`. Tests: `AzFloat/Tests/SinCosRat`.
+**The sine and the cosine of a rational together**: `sinCosRatPrecRound q p mode : (AzBigExpFloat × Ordering) × (AzBigExpFloat × Ordering)` = `(sinRatPrecRound q p mode, cosRatPrecRound q p mode)` from **one** computation, `sinCosRat q p : AzBigExpFloat × AzBigExpFloat` — the certified joint Ziv loop (`zivLoopCertified₂`) on `sinCosRatApprox`; `q = 0`, `p = 0` and tiny arguments delegated to `sinRatPrecRound`/`cosRatPrecRound`. Tests: `AzBigExpFloat/Tests/SinCosRat`.
 
 <a id="core-196"></a>
-### `AzFloat/SinCosRatBracket`
+### `AzBigExpFloat/SinCosRatBracket`
 
 `sinCosRatBracket q w` (`sinCosBracket` at the float next to `q` on the side of zero, both components widened by the Lipschitz bound), `sinCosRatApprox`; components equal to `sinRatBracket`/`cosRatBracket` and `sinRatApprox`/`cosRatApprox` by `rfl` (`sinCosRatBracket_fst`/`_snd`, `sinCosRatApprox_fst`/`_snd`) — `cosRatBracket` uses the same centre as `sinRatBracket` since 2026-11-13.
 
 <a id="core-197"></a>
-### `AzFloat/SinCosWithPeriod`
+### `AzBigExpFloat/SinCosWithPeriod`
 
-**The sine and the cosine with a period together**: `sinCosWithPeriodPrecRound x u p mode : (AzFloat × Ordering) × (AzFloat × Ordering)` = `(sinWithPeriodPrecRound x u p mode, cosWithPeriodPrecRound x u p mode)` from **one** computation, `sinCosWithPeriod x u : AzFloat × AzFloat` — after the exact reduction `periodFrac`, the certified joint Ziv loop (`zivLoopCertified₂`) on `sinCosPeriodApprox` when the reduced denominator is none of `1, 2, 3, 4, 6, 12` (both values irrational); `u = 0`, special values, `p = 0`, tiny arguments and those denominators delegated to the separate functions. Tests: `AzFloat/Tests/SinCosWithPeriod`.
+**The sine and the cosine with a period together**: `sinCosWithPeriodPrecRound x u p mode : (AzBigExpFloat × Ordering) × (AzBigExpFloat × Ordering)` = `(sinWithPeriodPrecRound x u p mode, cosWithPeriodPrecRound x u p mode)` from **one** computation, `sinCosWithPeriod x u : AzBigExpFloat × AzBigExpFloat` — after the exact reduction `periodFrac`, the certified joint Ziv loop (`zivLoopCertified₂`) on `sinCosPeriodApprox` when the reduced denominator is none of `1, 2, 3, 4, 6, 12` (both values irrational); `u = 0`, special values, `p = 0`, tiny arguments and those denominators delegated to the separate functions. Tests: `AzBigExpFloat/Tests/SinCosWithPeriod`.
 
 <a id="core-198"></a>
-### `AzFloat/SinCosWithPeriodBracket`
+### `AzBigExpFloat/SinCosWithPeriodBracket`
 
 `sinCosPeriodBracket r w` (`sinCosBracket` at the float `t` of `sinPeriodBracket`/`cosPeriodBracket`, both components widened by `2^(6−W)`), `sinCosPeriodApprox neg`; components equal to the separate brackets and approximations by `rfl` (`sinCosPeriodBracket_fst`/`_snd`, `sinCosPeriodApprox_fst`/`_snd`).
 
 <a id="core-199"></a>
-### `AzFloat/SinCosRatWithPeriod`
+### `AzBigExpFloat/SinCosRatWithPeriod`
 
-**The sine and the cosine with a period of a rational together**: `sinCosRatWithPeriodPrecRound q u p mode : (AzFloat × Ordering) × (AzFloat × Ordering)` = `(sinRatWithPeriodPrecRound q u p mode, cosRatWithPeriodPrecRound q u p mode)` from **one** computation, `sinCosRatWithPeriod q u p : AzFloat × AzFloat` — the reduction `periodFracRat` and the joint loop on `sinCosPeriodApprox` of `sinCosWithPeriodPrecRound`; `u = 0`, `q = 0`, `p = 0`, tiny arguments and the denominators `1, 2, 3, 4, 6, 12` delegated. Tests: `AzFloat/Tests/SinCosRatWithPeriod`.
+**The sine and the cosine with a period of a rational together**: `sinCosRatWithPeriodPrecRound q u p mode : (AzBigExpFloat × Ordering) × (AzBigExpFloat × Ordering)` = `(sinRatWithPeriodPrecRound q u p mode, cosRatWithPeriodPrecRound q u p mode)` from **one** computation, `sinCosRatWithPeriod q u p : AzBigExpFloat × AzBigExpFloat` — the reduction `periodFracRat` and the joint loop on `sinCosPeriodApprox` of `sinCosWithPeriodPrecRound`; `u = 0`, `q = 0`, `p = 0`, tiny arguments and the denominators `1, 2, 3, 4, 6, 12` delegated. Tests: `AzBigExpFloat/Tests/SinCosRatWithPeriod`.
 
 <a id="core-200"></a>
-### `AzFloat/SinWithPeriod`
+### `AzBigExpFloat/SinWithPeriod`
 
-**The sine with a period**: `sinWithPeriodPrecRound x u p mode` = `sin (2π x / u)` for a float `x` and a `UInt64` period `u` (correctly rounded, with the exact comparison), `sinWithPeriod x u` — exact reduction `periodFrac`, the rational values (`0`, `±1`, `±1/2` at the reduced denominators `1, 2`, `4`, `12`) returned exactly, tiny arguments by `sinPeriodTiny?` before any reduction, otherwise the certified Ziv loop on `sinPeriodApprox`, total by Niven's theorem for the sine. Tests: `AzFloat/Tests/SinWithPeriod`.
+**The sine with a period**: `sinWithPeriodPrecRound x u p mode` = `sin (2π x / u)` for a float `x` and a `UInt64` period `u` (correctly rounded, with the exact comparison), `sinWithPeriod x u` — exact reduction `periodFrac`, the rational values (`0`, `±1`, `±1/2` at the reduced denominators `1, 2`, `4`, `12`) returned exactly, tiny arguments by `sinPeriodTiny?` before any reduction, otherwise the certified Ziv loop on `sinPeriodApprox`, total by Niven's theorem for the sine. Tests: `AzBigExpFloat/Tests/SinWithPeriod`.
 
 <a id="core-201"></a>
-### `AzFloat/SinWithPeriodBracket`
+### `AzBigExpFloat/SinWithPeriodBracket`
 
 **The brackets of `sin (2π x / u)`**: `sinPeriodBracket r w` (`sinBracket` at `t = ⌊2⌊r⌋_W·lo⌋_W`, widened by `2^(6−W)`), `sinPeriodApprox neg`, the tiny bracket `sinPeriodTinyBracket m u E e' W` (`m/u` and `π` in floats, the exponent by exact shifts, `y − y·2^(2e') < sin y < y`), `sinPeriodTiny?`, `signedPow2`.
 
 <a id="core-202"></a>
-### `AzFloat/Equiv/SinWithPeriodBracket`
+### `AzBigExpFloat/Equiv/SinWithPeriodBracket`
 
 **`sinPeriodBracket_spec`** (width `sinPeriodEps`), `tendsto_sinPeriodEps`, `sinPeriodApprox_spec`, `irrational_sign_mul`, `irrational_sin_two_pi_mul_toRat`, `sinPeriodApprox_isSome_exists`, `num_eq_ofNat_iff`, `sin_two_pi_mul_toRat_of_den_eq_four`/`_twelve`, `toVal_signedPow2`, `sinPeriodTinyBracket_spec`, `sinPeriodTiny?_cond`, `sinPeriodTiny?_eq`.
 
 <a id="core-203"></a>
-### `AzFloat/SinRatWithPeriod`
+### `AzBigExpFloat/SinRatWithPeriod`
 
-**The sine with a period of a rational**: `sinRatWithPeriodPrecRound q u p mode` = `sin (2π q / u)` for an `AzRat` `q` and a `UInt64` period `u` (correctly rounded, with the exact comparison), `sinRatWithPeriod q u p` — `periodFracRat`, the exact values at the reduced denominators `1, 2`, `4`, `12`, `sinPeriodTiny?` (numerator `num q`, denominator `den q · u`, no shift) before the reduction, otherwise the certified Ziv loop on `sinPeriodApprox`. Tests: `AzFloat/Tests/SinRatWithPeriod`.
+**The sine with a period of a rational**: `sinRatWithPeriodPrecRound q u p mode` = `sin (2π q / u)` for an `AzRat` `q` and a `UInt64` period `u` (correctly rounded, with the exact comparison), `sinRatWithPeriod q u p` — `periodFracRat`, the exact values at the reduced denominators `1, 2`, `4`, `12`, `sinPeriodTiny?` (numerator `num q`, denominator `den q · u`, no shift) before the reduction, otherwise the certified Ziv loop on `sinPeriodApprox`. Tests: `AzBigExpFloat/Tests/SinRatWithPeriod`.
 
 <a id="core-204"></a>
-### `AzFloat/SinPi`
+### `AzBigExpFloat/SinPi`
 
-**`sin (π x)`**: `sinPiPrecRound x p mode`, `sinPi x` for a float, `sinPiRatPrecRound q p mode`, `sinPiRat q p` for an `AzRat` — the period-`2` cases of `sinWithPeriodPrecRound` and `sinRatWithPeriodPrecRound` (exact reduction; exact values at integers, half-integers and rational odd sixths). Tests: `AzFloat/Tests/SinPi`.
+**`sin (π x)`**: `sinPiPrecRound x p mode`, `sinPi x` for a float, `sinPiRatPrecRound q p mode`, `sinPiRat q p` for an `AzRat` — the period-`2` cases of `sinWithPeriodPrecRound` and `sinRatWithPeriodPrecRound` (exact reduction; exact values at integers, half-integers and rational odd sixths). Tests: `AzBigExpFloat/Tests/SinPi`.
 
 <a id="core-205"></a>
-### `AzFloat/SinRatBracket`
+### `AzBigExpFloat/SinRatBracket`
 
 **The bracket of `sin \|q\|` for a rational `q`**: `sinRatBracket q w` = `sinBracket` at the float of `⌊q⌋_W`, `⌈q⌉_W` nearer zero, widened by `⌈⌈q⌉_W − ⌊q⌋_W⌉₆₄` (Lipschitz); `sinRatApprox` (ends negated and swapped for `q < 0`); `sinTinyCore?`, `negAbsRat`, `sinTinyRat?` (one `roundingPossible` test next to `−\|q\|`).
 
 <a id="core-206"></a>
-### `AzFloat/Equiv/SinRatBracket`
+### `AzBigExpFloat/Equiv/SinRatBracket`
 
 `sinEps_le_one`, **`sinRatBracket_spec`** (width `sinRatEps`), `tendsto_sinRatEps`, `sin_toRat_eq`, `sinRatApprox_spec`, `irrational_sin_toRat`, `sinRatApprox_isSome_exists`, `sinTinyCore?_eq_of`/`sinTinyRat?_eq_of` (generic in an odd `f` with `a − a³ ≤ f a < a`), `sinTinyCore?_eq`, `toRat_negAbsRat`, `sinTinyRat?_eq`.
 
 <a id="core-207"></a>
-### `AzFloat/CosWithPeriod`
+### `AzBigExpFloat/CosWithPeriod`
 
-**`cos (2π x / u)` for an integer period `u : UInt64`** (degrees for `u = 360`): `cosWithPeriodPrecRound x u p mode` (correctly rounded, with the exact comparison), `cosWithPeriod x u`. Exact reduction `periodFrac` of `x/u = m 2^E / u` to `r ∈ [0, 1)`; the reduced denominator decides rationality (Niven, `Theory/Transcendental/Niven`): `1, 2, 4, 3, 6` give `1, −1, 0, −1/2, 1/2` exactly, otherwise the certified Ziv loop on `cosPeriodApprox r`. `u = 0`, `NaN`, `±∞` give `NaN`. Tests: `AzFloat/Tests/CosWithPeriod`.
+**`cos (2π x / u)` for an integer period `u : UInt64`** (degrees for `u = 360`): `cosWithPeriodPrecRound x u p mode` (correctly rounded, with the exact comparison), `cosWithPeriod x u`. Exact reduction `periodFrac` of `x/u = m 2^E / u` to `r ∈ [0, 1)`; the reduced denominator decides rationality (Niven, `Theory/Transcendental/Niven`): `1, 2, 4, 3, 6` give `1, −1, 0, −1/2, 1/2` exactly, otherwise the certified Ziv loop on `cosPeriodApprox r`. `u = 0`, `NaN`, `±∞` give `NaN`. Tests: `AzBigExpFloat/Tests/CosWithPeriod`.
 
 <a id="core-208"></a>
-### `AzFloat/CosWithPeriodBracket`
+### `AzBigExpFloat/CosWithPeriodBracket`
 
 `periodFrac m E u` (the fractional part of `m 2^E / u` as a reduced `AzRat`; for `E ≥ 0` via `powTwoMod u E = 2^E mod u` by square-and-multiply, never forming `m 2^E`); **`cosPeriodBracket r w`**: `cosBracket t 3 w` at `t = ⌊2 ⌊r⌋_W lo⌋_W` (`lo` from `piBracket W`, `W = cosWork 3 w`) widened by `2^(6−W)`; `cosPeriodApprox`.
 
 <a id="core-209"></a>
-### `AzFloat/Equiv/CosWithPeriodBracket`
+### `AzBigExpFloat/Equiv/CosWithPeriodBracket`
 
-`powTwoMod_toNat`, `periodFrac_spec`, `den_toRat_eq`/`den_toRat_ne`; **`cosPeriodBracket_spec`** (width `cosPeriodEps w`, `0 ≤ r < 1`, `w ≥ 64`), `tendsto_cosPeriodEps`, `cosPeriodApprox_spec`, `irrational_cos_two_pi_mul_toRat`, `cosPeriodApprox_isSome_exists`. Also `periodFracRat q u` (the fractional part of `\|q\|/u` for a rational `q`, in `AzFloat/CosWithPeriodBracket`) with `periodFracRat_spec`.
+`powTwoMod_toNat`, `periodFrac_spec`, `den_toRat_eq`/`den_toRat_ne`; **`cosPeriodBracket_spec`** (width `cosPeriodEps w`, `0 ≤ r < 1`, `w ≥ 64`), `tendsto_cosPeriodEps`, `cosPeriodApprox_spec`, `irrational_cos_two_pi_mul_toRat`, `cosPeriodApprox_isSome_exists`. Also `periodFracRat q u` (the fractional part of `\|q\|/u` for a rational `q`, in `AzBigExpFloat/CosWithPeriodBracket`) with `periodFracRat_spec`.
 
 <a id="core-210"></a>
-### `AzFloat/CosRatWithPeriod`
+### `AzBigExpFloat/CosRatWithPeriod`
 
-**`cos (2π q / u)` for an `AzRat` `q` and a period `u : UInt64`**: `cosRatWithPeriodPrecRound q u p mode` (correctly rounded, with the exact comparison), `cosRatWithPeriod q u p`. Exact reduction `periodFracRat`, the Niven denominators for the exact values `1, −1, 0, ∓1/2`, otherwise the certified Ziv loop on `cosPeriodApprox`; tiny arguments by `cosTiny?`. `u = 0`, `p = 0` give `NaN`. Tests: `AzFloat/Tests/CosRatWithPeriod`.
+**`cos (2π q / u)` for an `AzRat` `q` and a period `u : UInt64`**: `cosRatWithPeriodPrecRound q u p mode` (correctly rounded, with the exact comparison), `cosRatWithPeriod q u p`. Exact reduction `periodFracRat`, the Niven denominators for the exact values `1, −1, 0, ∓1/2`, otherwise the certified Ziv loop on `cosPeriodApprox`; tiny arguments by `cosTiny?`. `u = 0`, `p = 0` give `NaN`. Tests: `AzBigExpFloat/Tests/CosRatWithPeriod`.
 
 <a id="core-211"></a>
-### `AzFloat/CosPi`
+### `AzBigExpFloat/CosPi`
 
-**`cos (π x)`**: `cosPiPrecRound x p mode`, `cosPi x` for a float, `cosPiRatPrecRound q p mode`, `cosPiRat q p` for an `AzRat` — the period-`2` cases of `cosWithPeriodPrecRound` and `cosRatWithPeriodPrecRound` (exact reduction; exact values at integers, half-integers and rational thirds). Tests: `AzFloat/Tests/CosPi`.
+**`cos (π x)`**: `cosPiPrecRound x p mode`, `cosPi x` for a float, `cosPiRatPrecRound q p mode`, `cosPiRat q p` for an `AzRat` — the period-`2` cases of `cosWithPeriodPrecRound` and `cosRatWithPeriodPrecRound` (exact reduction; exact values at integers, half-integers and rational thirds). Tests: `AzBigExpFloat/Tests/CosPi`.
 
 <a id="core-212"></a>
-### `AzFloat/Equiv/EulerGamma`
+### `AzBigExpFloat/Equiv/EulerGamma`
 
 `lnBracketOf_spec`, `lnNatBracket_spec`, `toVal_eulerGamma_tail`, `eulerGammaN_le_arg`, `exp_neg_div_le_of_eulerGammaN_le` (`e^(−n)/n ≤ 2^(−w−5)` for `n ≥ eulerGammaN w`, from `Real.log_two_lt_d9`), `abs_tail_eulerGamma_le`, `eulerGammaBracketAt_spec`, `eulerGammaBracket_spec` (strict enclosure of `γ`: `AzInt.sweeneyHornerEncl_spec`, `seriesBracket_spec_of`, `lnNatBracket_spec`, `expIntegralE1_le`, `abs_tsum_sweeneyTerm_sub_sum_le_of_le`, and `one_half_lt_eulerMascheroniConstant` for the signs), `eulerGammaApprox_spec`, **`eulerGammaPrecRound_eq_or`** (`= liftVal₀ (some γ)` or `(nan, .eq)`).
 
 <a id="core-213"></a>
-### `AzFloat/PiBracket`
+### `AzBigExpFloat/PiBracket`
 
-**The bracket of `π`**: `piBracket w = piMachinBracket w`, **Machin's formula** `π = 16 arctan(1/5) − 4 arctan(1/239)` (`PiBinarySplitting.lean`) with the two series summed exactly by binary splitting in pairs (`AzNat.atanNumDen`, `piMachinN₁ w = ⌊(w+5)/8⌋ + 1` and `piMachinN₂ w = ⌊(w+5)/28⌋ + 1` pairs), each a `seriesBracket` at `w + 8` bits, the tails `2^(−w−5)` added on the appropriate side and the combination with exact shifts and directed rounding; `4.6×` faster than Brent–Salamin at 53 bits, `1.3×` at 20000. The former method is kept as `piAgmBracket` (MCA §4.8.2, `BrentSalamin.lean`): the Gauss–Legendre iteration `a' = (a+b)/2`, `b' = √(ab)`, `s' = s − 2^(n+1)((a−b)/2)²` from `a₀ = 1`, `b₀ = 1/√2`, `s₀ = 1/2`, run `piSteps w = ⌊lg w⌋ + 1` times on a single triple `PiPt = ⟨a, b, s⟩` with every operation rounded down (`piStep`, `piIter`, `piInit`), then the point quotient `q = ⌊2⌊a_{N+1}²⌋/s_N⌋` widened on both sides by the a priori slack `piErr w = 2^(3N + 13 − w)` (`piBracketAt`); `piAgmBracket w = piBracketAt (piWork w)` runs this at `piWork w = w + 3 piSteps w + 16` bits so that the bracket is at most `2^(3−w)` wide; `piApprox` is `piBracket` as `Roundable`s; `clampNonneg` (lower end of a difference clamped at `0`) is kept for `AzFloat/Interval`.
+**The bracket of `π`**: `piBracket w = piMachinBracket w`, **Machin's formula** `π = 16 arctan(1/5) − 4 arctan(1/239)` (`PiBinarySplitting.lean`) with the two series summed exactly by binary splitting in pairs (`AzNat.atanNumDen`, `piMachinN₁ w = ⌊(w+5)/8⌋ + 1` and `piMachinN₂ w = ⌊(w+5)/28⌋ + 1` pairs), each a `seriesBracket` at `w + 8` bits, the tails `2^(−w−5)` added on the appropriate side and the combination with exact shifts and directed rounding; `4.6×` faster than Brent–Salamin at 53 bits, `1.3×` at 20000. The former method is kept as `piAgmBracket` (MCA §4.8.2, `BrentSalamin.lean`): the Gauss–Legendre iteration `a' = (a+b)/2`, `b' = √(ab)`, `s' = s − 2^(n+1)((a−b)/2)²` from `a₀ = 1`, `b₀ = 1/√2`, `s₀ = 1/2`, run `piSteps w = ⌊lg w⌋ + 1` times on a single triple `PiPt = ⟨a, b, s⟩` with every operation rounded down (`piStep`, `piIter`, `piInit`), then the point quotient `q = ⌊2⌊a_{N+1}²⌋/s_N⌋` widened on both sides by the a priori slack `piErr w = 2^(3N + 13 − w)` (`piBracketAt`); `piAgmBracket w = piBracketAt (piWork w)` runs this at `piWork w = w + 3 piSteps w + 16` bits so that the bracket is at most `2^(3−w)` wide; `piApprox` is `piBracket` as `Roundable`s; `clampNonneg` (lower end of a difference clamped at `0`) is kept for `AzBigExpFloat/Interval`.
 
 <a id="core-214"></a>
-### `AzFloat/Interval`
+### `AzBigExpFloat/Interval`
 
-**Interval evaluation with directed rounding**: `Encl = AzFloat × AzFloat` with `add`, `sub`, `subNonneg` (lower end clamped at `0`), `mul`, `div`, `pow`, `widen`, `neg`, `nat`, `pi` (`piBracket`) and `exp` (`expBracketAt`); `valData` (sign, numerator, denominator of a float) and `toDecimalPlaces` (fixed-point decimal rendering), for kernel-checked numerics (`decide +kernel`).
+**Interval evaluation with directed rounding**: `Encl = AzBigExpFloat × AzBigExpFloat` with `add`, `sub`, `subNonneg` (lower end clamped at `0`), `mul`, `div`, `pow`, `widen`, `neg`, `nat`, `pi` (`piBracket`) and `exp` (`expBracketAt`); `valData` (sign, numerator, denominator of a float) and `toDecimalPlaces` (fixed-point decimal rendering), for kernel-checked numerics (`decide +kernel`).
 
 <a id="core-215"></a>
-### `AzFloat/Equiv/DirectedRounding`
+### `AzBigExpFloat/Equiv/DirectedRounding`
 
 Quantitative directed rounding: `FloorOf w x r` / `CeilOf w x r` (`r` within `2x·2^(−w)` of `x ≥ 0` on the right side, from `truncError_spec`), with the operation-level versions `addFloor_err`, `subFloor_le/err`, `mulFloor_err`, `sqrFloor_err`, `sqrtFloor_err`, `divFloor_err` and the `Ceiling` counterparts, the signed `addFloor_abs`, `divFloor_abs`/`divCeiling_abs` (error `≤ 2|x|·2^(−w)`, any sign), the precision changes `setPrecFloor_err`/`setPrecCeiling_err`; `toVal_shiftLeft_of_toVal`, `toVal_sign_of_isNegative`. The raw material for width analyses of interval iterations.
 
 <a id="core-216"></a>
-### `AzFloat/Equiv/PiBracket`
+### `AzBigExpFloat/Equiv/PiBracket`
 
 Brent–Salamin: the point invariant `PiPoint w n p` (`|a − a_n|, |b − b_n| ≤ 2^(2n+4) 2^(−w)`, `|s − s_n| ≤ 2^(3n+7) 2^(−w)`), established by `piPoint_init` and preserved by `piStep` (`piPoint_step` from the absolute-error steps `mean_step` (`+3u`), `geo_step` (`×4`, via `|√m − √(ab)| ≤ 3/2 |m − ab|`), `diffsq_step`) for `w ≥ 64`; `piPoint_iter`, `toVal_piErr`, `piBracketAt_spec` (`|q − π_N| ≤ 27·2^(3N+7) u`, width `≤ 2^(3N+16) u`); `three_mul_add_lt_two_pow`, `piWork_le_two_mul`, `piSteps_piWork_le`, `piAgmBracket_spec` (width `≤ 8 · 2^(−w)`); **`piMachinBracket_spec`** (from `seriesBracket_spec_of`, `arctan_inv_bounds`, `atanTerm_le_half_pow`, `pi_eq_machin`: `0 ≤ lo < π ≤ hi`, width `≤ 8 · 2^(−w)`), hence `piBracket_spec_width` and `piBracket_spec` (width `≤ piEps w`), `piEps_succ_le`/`piEps_antitone` (`piEps` decreasing from `w = 4`); `piApprox_spec` (bracket of `π`, strict below, width `≤ piEps w = 2^19 w³ 2^(−w)`), `tendsto_piEps`, and the Ziv certificate `piApprox_isSome_exists` from `irrational_pi`.
 
 <a id="core-217"></a>
-### `AzFloat/Equiv/Interval`
+### `AzBigExpFloat/Equiv/Interval`
 
 Soundness of `Encl`: `IsEncl`/`IsEncl0`/`IsEnclPos` (ends with real values `l ≤ x ≤ h`, with `0 ≤ l`/`0 < l`) preserved by every operation (from `DirectedRounding`; `FloorOf.pos`, generic `addFloor_le`, `addCeiling_ge`, `subCeiling_ge`), `enclosesPos_pi`, `encloses0_exp`, and `IsEncl.bounds` (real bounds from kernel-computed `valData`).
 
 <a id="core-218"></a>
-### `AzFloat/SqrtPiBracket`
+### `AzBigExpFloat/SqrtPiBracket`
 
 `sqrtBracket B w` (square roots of the ends, outward) and `rsqrtBracket B w` (reciprocal square roots, swapped, outward — one `rsqrtPrecRound` per end, no division); `piBracket2` (the `π` bracket with lower end `≥ 2`), `sqrtPiBracket`/`sqrtPiApprox`, `oneDivSqrtPiBracket`/`oneDivSqrtPiApprox`, `oneDivSqrtTauBracket`/`oneDivSqrtTauApprox` (`rsqrtBracket` of the bracket shifted by one bit).
 
 <a id="core-219"></a>
-### `AzFloat/Equiv/SqrtPiBracket`
+### `AzBigExpFloat/Equiv/SqrtPiBracket`
 
 `irrational_sqrt_of_irrational` (a rational square root would make the radicand rational), `irrational_sqrt_pi`, `irrational_sqrt_two_mul_pi`; `rsqrtFloor_err`/`rsqrtCeiling_err` (directed `rsqrtPrecRound`); `sqrt_facts`, `sqrtBracket_spec` (width `≤ (hi − lo)/2 + 4 hi 2^(−w)`, lower end `≥ 1`), `rsqrtBracket_spec` (width `≤ (hi − lo)/4 + 4 · 2^(−w)`); `sqrtPiEps`, `oneDivSqrtPiEps`, `oneDivSqrtTauEps` with limits; the three `…Approx_spec` and `…Approx_isSome_exists`.
 
 <a id="core-220"></a>
-### `AzFloat/PiConstants`
+### `AzBigExpFloat/PiConstants`
 
-**The constants `τ = 2π`, `π/2`, `π/3`, `π/4`, `π/6`, `π/8`, `1/π`, `2/π`, `√π`, `1/√π`, `2/√π`, `1/√τ`**: `tauPrecRound`/`tau`, `piDiv2PrecRound`/`piDiv2`, `piDiv4…`, `piDiv8…` are exact shifts of `piPrecRound` (rounding and comparison carry over); `piDiv3PrecRound`/`piDiv3` is a certified Ziv loop (no fuel) over `piDiv3Approx`; `piDiv6…` is its exact shift; `oneDivPiPrecRound`/`oneDivPi` is the Ziv loop over `oneDivPiApprox` and `twoDivPi…` its exact shift; `sqrtPiPrecRound`/`sqrtPi`, `oneDivSqrtPiPrecRound`/`oneDivSqrtPi`, `oneDivSqrtTauPrecRound`/`oneDivSqrtTau` are Ziv loops over the brackets of `AzFloat/SqrtPiBracket`, and `twoDivSqrtPi…` the exact shift of `1/√π`. `(nan, .eq)` at precision `0` like every `…PrecRound`. Tests: `AzFloat/Tests/PiConstants`.
+**The constants `τ = 2π`, `π/2`, `π/3`, `π/4`, `π/6`, `π/8`, `1/π`, `2/π`, `√π`, `1/√π`, `2/√π`, `1/√τ`**: `tauPrecRound`/`tau`, `piDiv2PrecRound`/`piDiv2`, `piDiv4…`, `piDiv8…` are exact shifts of `piPrecRound` (rounding and comparison carry over); `piDiv3PrecRound`/`piDiv3` is a certified Ziv loop (no fuel) over `piDiv3Approx`; `piDiv6…` is its exact shift; `oneDivPiPrecRound`/`oneDivPi` is the Ziv loop over `oneDivPiApprox` and `twoDivPi…` its exact shift; `sqrtPiPrecRound`/`sqrtPi`, `oneDivSqrtPiPrecRound`/`oneDivSqrtPi`, `oneDivSqrtTauPrecRound`/`oneDivSqrtTau` are Ziv loops over the brackets of `AzBigExpFloat/SqrtPiBracket`, and `twoDivSqrtPi…` the exact shift of `1/√π`. `(nan, .eq)` at precision `0` like every `…PrecRound`. Tests: `AzBigExpFloat/Tests/PiConstants`.
 
 <a id="core-221"></a>
-### `AzFloat/Equiv/PiConstants`
+### `AzBigExpFloat/Equiv/PiConstants`
 
 `shift_liftVal₀` (a correctly rounded constant shifted by `2^k` is the correctly rounded `v · 2^k`, from `roundVal_mul_two_zpow`), `tauPrecRound_eq_liftVal₀` (`2π`), `piDiv2PrecRound_eq_liftVal₀`, `piDiv3PrecRound_eq_liftVal₀`, `piDiv4PrecRound_eq_liftVal₀`, `piDiv6PrecRound_eq_liftVal₀`, `piDiv8PrecRound_eq_liftVal₀`, `oneDivPiPrecRound_eq_liftVal₀` (`π⁻¹`), `twoDivPiPrecRound_eq_liftVal₀` (`2/π`), `sqrtPiPrecRound_eq_liftVal₀`, `oneDivSqrtPiPrecRound_eq_liftVal₀`, `twoDivSqrtPiPrecRound_eq_liftVal₀`, `oneDivSqrtTauPrecRound_eq_liftVal₀`.
 
 <a id="core-222"></a>
-### `AzFloat/Lemniscate`
+### `AzBigExpFloat/Lemniscate`
 
-**The lemniscate constant** `ϖ = 2∫₀¹ dt/√(1 − t⁴) = π·G = π/AGM(1, √2)`: `lemniscateConstantPrecRound p mode`, `lemniscateConstant p`. The bracket is the outward-rounded product of the brackets of `π` (`piBracket`) and of Gauss's constant (`gaussBracket`) at the working precision (`lemniscateBracket`); Ziv's loop with fuel `agmFuel p` (`ϖ` is transcendental by Schneider's theorem on elliptic periods, not in Mathlib — spec "correctly rounded or `NaN`"). Tests: `AzFloat/Tests/Lemniscate`. **Since 2026-11-19 free of fuel** (`irrational_lemniscate`): `lemniscateConstantPrecRound_eq_liftVal₀`.
+**The lemniscate constant** `ϖ = 2∫₀¹ dt/√(1 − t⁴) = π·G = π/AGM(1, √2)`: `lemniscateConstantPrecRound p mode`, `lemniscateConstant p`. The bracket is the outward-rounded product of the brackets of `π` (`piBracket`) and of Gauss's constant (`gaussBracket`) at the working precision (`lemniscateBracket`); Ziv's loop with fuel `agmFuel p` (`ϖ` is transcendental by Schneider's theorem on elliptic periods, not in Mathlib — spec "correctly rounded or `NaN`"). Tests: `AzBigExpFloat/Tests/Lemniscate`. **Since 2026-11-19 free of fuel** (`irrational_lemniscate`): `lemniscateConstantPrecRound_eq_liftVal₀`.
 
 <a id="core-223"></a>
-### `AzFloat/Ln2Bracket`
+### `AzBigExpFloat/Ln2Bracket`
 
 **The bracket of `ln 2`** as a pair of floats: `ln 2 = 18 atanh(1/26) − 2 atanh(1/4801) + 8 atanh(1/8749)`, the three series by binary splitting (`AzNat.atanhNumDen`) with term counts `ln2N₁/₂/₃ w` (`(2N+1)⌊lg q⌋ ≥ w + 6`); each exact series fraction becomes a float pair by `seriesBracket` (numerator and denominator rounded to `k = w + 8` bits, down/up for the lower end and up/down for the upper, then one directed division each — `O(M(w))` whatever the fraction's size; no GCD, no large products), the tail bounds `(4/3) t_N` are replaced by the power of two `2^(−w−5)`, and the Machin combination is evaluated on floats with directed rounding at `k` bits: `ln2Bracket w = (lo, hi)`; `ln2Approx w` (the ends as `Roundable`s); `log2EBracket w = (⌊1/hi⌋_w, ⌈1/lo⌉_w)`, `log2EApprox w`.
 
 <a id="core-224"></a>
-### `AzFloat/Ln2`
+### `AzBigExpFloat/Ln2`
 
-**The constant `ln 2`**: `ln2PrecRound p mode`, `ln2 p` — the certified Ziv loop `zivLoopCertified` (in `AzFloat/Ziv`: doubles the working precision until `roundingPossible` answers, termination by a certificate `∃ f, …` instead of fuel, measure `Nat.find h − f`) over `ln2Approx`, started at `p + 64`; the certificate is `ln2Approx_isSome_exists` (irrationality of `ln 2`). Also `log2EPrecRound`/`log2E`: `log₂ e = 1/ln 2` from the reciprocal bracket `log2EBracket w` (two directed divisions, no new series), certified by `irrational_log_two.inv`. Tests: `AzFloat/Tests/Ln2`.
+**The constant `ln 2`**: `ln2PrecRound p mode`, `ln2 p` — the certified Ziv loop `zivLoopCertified` (in `AzBigExpFloat/Ziv`: doubles the working precision until `roundingPossible` answers, termination by a certificate `∃ f, …` instead of fuel, measure `Nat.find h − f`) over `ln2Approx`, started at `p + 64`; the certificate is `ln2Approx_isSome_exists` (irrationality of `ln 2`). Also `log2EPrecRound`/`log2E`: `log₂ e = 1/ln 2` from the reciprocal bracket `log2EBracket w` (two directed divisions, no new series), certified by `irrational_log_two.inv`. Tests: `AzBigExpFloat/Tests/Ln2`.
 
 <a id="core-225"></a>
-### `AzFloat/Equiv/Ln2Bracket`
+### `AzBigExpFloat/Equiv/Ln2Bracket`
 
 The exact ends `ln2Lo w ≤ ln 2 ≤ ln2Hi w` (`log_two_mem_Icc`) of width `≤ 2^(−w)` (`ln2Hi_sub_ln2Lo`); `sum_atanhTerm_le` (a partial sum of `atanh(1/q)` is `≤ 1/(q−1)`, from `log x ≤ x − 1`), `seriesBracket_spec_of` (any exact fraction `n/d = S ≥ 0`) and its instance `seriesBracket_spec` (`S (1 − 6·2^(−k)) ≤ lv ≤ S ≤ hv ≤ S (1 + 8·2^(−k))` for `k ≥ 4`, from `setPrecFloor/Ceiling_err` and `divFloor/Ceiling_err`; `(1 − 4x)(1 + 2x) ≤ 1 − 2x` and `(1 + 5x)(1 − 2x) ≥ 1 + 2x` for `x ≤ 1/10`), `toVal_tail`, `ln2Bracket_spec` (floats `lv ≤ ln 2 ≤ hv`, `hv − lv ≤ 8·2^(−w)` — in fact `≤ 2·2^(−w)` —, `lv ≥ 1/5` for `w ≥ 2`; every rounding of the combination within `4·2^(−k)` since all magnitudes are `≤ 2`), `exists_rat_of_toVal` (float values are rational), `ln2Approx_spec` (`Rounds`, strict by `irrational_log_two`), the certificate `ln2Approx_isSome_exists` (`exists_isSome_of_irrational`, `C = 8`); the reciprocal `log2EBracket_spec` (width `≤ 80·2^(−w)` for `w ≥ 2`), `log2EApprox_spec`, `log2EApprox_isSome_exists` (threshold form, `W₀ = 2`).
 
 <a id="core-226"></a>
-### `AzFloat/Equiv/Ln2`
+### `AzBigExpFloat/Equiv/Ln2`
 
-`ln2PrecRound_eq_liftVal₀ : ln2PrecRound p mode = liftVal₀ (ln 2) p mode` for `p ≠ 0`; `AzFloat/Equiv/Ziv` gains `zivLoopCertified_eq` (the certified loop is the correctly rounded value), `not_mem_floatSet_of_irrational` and the generic certificate `exists_isSome_of_irrational` (irrational value + brackets of width `≤ C (1/2)^w` ⇒ rounding possible at some `w₀·2^f`). `Equiv/Ln2` adds `log2EPrecRound_eq_liftVal₀` (and the `Real.logb 2 (exp 1)` form).
+`ln2PrecRound_eq_liftVal₀ : ln2PrecRound p mode = liftVal₀ (ln 2) p mode` for `p ≠ 0`; `AzBigExpFloat/Equiv/Ziv` gains `zivLoopCertified_eq` (the certified loop is the correctly rounded value), `not_mem_floatSet_of_irrational` and the generic certificate `exists_isSome_of_irrational` (irrational value + brackets of width `≤ C (1/2)^w` ⇒ rounding possible at some `w₀·2^f`). `Equiv/Ln2` adds `log2EPrecRound_eq_liftVal₀` (and the `Real.logb 2 (exp 1)` form).
 
 <a id="core-227"></a>
-### `AzFloat/Ln10Bracket`
+### `AzBigExpFloat/Ln10Bracket`
 
 **Brackets of `ln 10`, `log₁₀ e`, `log₂ 10`, `log₁₀ 2`**: `ln10Bracket w` = `lnFloorBracket` at the float `tenF = 10` (one AGM run; the floor is exact), the lower end raised to `2 < ln 10` by `maxOf` so that the proven width bound never pushes it below `0`; `log10EBracket = divBracketByPosBracket (one, one) ln10Bracket`, `log2TenBracket = ln10Bracket / ln2Bracket`, `log10TwoBracket = ln2Bracket / ln10Bracket`; each with its `…Approx` pair of `Roundable`s.
 
 <a id="core-228"></a>
-### `AzFloat/Equiv/Ln10Bracket`
+### `AzBigExpFloat/Equiv/Ln10Bracket`
 
 `two_lt_log_ten` (from `exp_one_lt_d9`), `irrational_log_ten`, `irrational_log_ten_div_log_two` (`irrational_log_div_log_of_rat` with base `2`: `maxRootBase 2 = 2`, `10 ≠ 2^r`), `irrational_log_two_div_log_ten`; `ln10Bracket_spec` (width `ln10Eps w = lnRatEps …`), the quotient specs through `divBracketByPosBracket_spec` + `divEps_mono` (`K ≤ 1/2` or `5`), `…Approx_spec` and `…Approx_isSome_exists` for the four constants.
 
 <a id="core-229"></a>
-### `AzFloat/ExpConstants`
+### `AzBigExpFloat/ExpConstants`
 
-**The constants `e`, `ln 10`, `log₁₀ e`, `log₂ 10`, `log₁₀ 2`**: `ePrecRound p mode` (= `expPrecRound one`), `e p`; `ln10PrecRound`/`ln10`, `log10EPrecRound`/`log10E`, `log2TenPrecRound`/`log2Ten`, `log10TwoPrecRound`/`log10Two` — certified Ziv loops (no fuel) over the brackets of `AzFloat/Ln10Bracket`, started at `p + 64`; `(nan, .eq)` at precision `0` like every `…PrecRound`. Tests: `AzFloat/Tests/ExpConstants`.
+**The constants `e`, `ln 10`, `log₁₀ e`, `log₂ 10`, `log₁₀ 2`**: `ePrecRound p mode` (= `expPrecRound one`), `e p`; `ln10PrecRound`/`ln10`, `log10EPrecRound`/`log10E`, `log2TenPrecRound`/`log2Ten`, `log10TwoPrecRound`/`log10Two` — certified Ziv loops (no fuel) over the brackets of `AzBigExpFloat/Ln10Bracket`, started at `p + 64`; `(nan, .eq)` at precision `0` like every `…PrecRound`. Tests: `AzBigExpFloat/Tests/ExpConstants`.
 
 <a id="core-230"></a>
-### `AzFloat/Equiv/ConstantKernel`
+### `AzBigExpFloat/Equiv/ConstantKernel`
 
 Kernel certification of correctly rounded constants: `const_eq_zivLoop` (a `…PrecRound` constant equals Ziv's loop with fuel, which `decide +kernel` evaluates, once the loop does not give up), `le_of_floor_data`/`ge_of_ceiling_data` (real bounds from `valData` of the values rounded down/up), bracket hypotheses `eApprox_ok`, `ln10Approx_ok`, `log10EApprox_ok`.
 
 <a id="core-231"></a>
-### `AzFloat/LnBracket`
+### `AzBigExpFloat/LnBracket`
 
-- **The bracket of `ln x`** (MCA §4.8.2, `Chapter4/AGMLog.lean`, `AGMLogBound.lean`): with `h = lnH w = ⌊w/4⌋ + 2`, the argument `x = m·2^e` is scaled to `y = x·2^ℓ ∈ [2^(2h+1), 2^(2h+2))`, `k = 4/y` by directed division, the rounded-down point AGM of `AzFloat/Agm` (`agmIterLoN`) run for `lnSteps w = 2⌈lg 2h⌉ + 3` steps from `(1, ⌊k⌋_w)`, the upper end raised by the exact a priori relative slack `lnAgmDelta w S = (8S + 2) 2^(−w)`, `π/(2·AGM)` from a bracket of `π` with outward division, the AGM–logarithm error `2^(size(2h+2) − 4h)` added on both sides, and `ℓ·ln 2` as `|ℓ|` times the ends of the float `ln2Bracket`, rounded outward, the signs restored by negation; this is the **AGM path** `lnAgmBracket pb lb x e w = (lo, hi)`, with the brackets `pb` of `π` and `lb` of `ln 2` as parameters. The **series path** `lnSeriesBracket lb x e w` (DLMF 4.45.1–4.45.2 + 4.6.4): `x = m₀ 2^ℓ`, `m₀ ∈ [1, 2)`, `ℓ = e − 1`; `k = lnSeriesK w = ⌊lg w⌋ − 1` rounded-down square roots clamped at `1` (`lnSqrtIter`; `lnSeriesBracketK k` takes `k` as a parameter), `t = ⌊⌊y − 1⌋/⌈y + 1⌉⌋ ≤ 2^(−k−1)`, at most `J = lnSeriesTerms (kr + c₀) w` terms of `Σ t^(2j+1)/(2j+1)` all rounded down (`lnSeriesLoop`: one product, one small division, one addition per term, stopping early once the power is below `2^(−w−3)`), where `c₀ = lnSeriesLead (m₀ − 1)` counts the leading zero bits of `m₀ − 1` from its exponent and only `kr = k − min k c₀` of the `k` roots are taken, `A = 2^(k+1) s ≤ ln m₀ ≤ A + E` with the exact float `E = (20J + 18) 2^(k−w)`, then `± ℓ ln 2` as in the AGM path. `lnBracketCore pb lb x e w` dispatches on `w ≤ lnSeriesThreshold` (= 2048, tuned 2026-11-08) and `lnBracket x e w` is the same with the constants computed at `w` (`lnBracket_eq_core`; `piBracket w` only on the AGM path); the structure `LnConsts` (`W`, `pi`, `ln2`, with the proof fields `lnSeriesThreshold < W → pi = piBracket W`, `ln2 = ln2Bracket W`; `LnConsts.make W` computes `pi` only above the threshold) stores them for reuse, and `lnBracketWith c x e w` uses them when `w ≤ c.W` (falling back to `lnBracket` at the later Ziv levels); `lnApprox`, `lnApproxWith` (the ends as `Roundable`s); `LnConsts.ln2At c w` (the bracket of `ln 2` from `c` when `w ≤ c.W`, computed otherwise); `lnFloorBracketBy L` (the floor bracket over any `ln` bracket function `L`; `lnFloorBracket = lnFloorBracketBy lnBracket`, `lnFloorBracketWith c = lnFloorBracketBy (lnBracketWith c)`), `lnFloorApproxWith`, `lnRatApproxWith`, `lnP1ApproxWith`. Also `lnFloorBracket y w` (`ln` of a float `y = ⌊q⌋_w` below the argument, the upper end widened by `2^(2−w)`), `lnFloorApprox`, `lnRatApprox`, `lnP1Approx`.
+- **The bracket of `ln x`** (MCA §4.8.2, `Chapter4/AGMLog.lean`, `AGMLogBound.lean`): with `h = lnH w = ⌊w/4⌋ + 2`, the argument `x = m·2^e` is scaled to `y = x·2^ℓ ∈ [2^(2h+1), 2^(2h+2))`, `k = 4/y` by directed division, the rounded-down point AGM of `AzBigExpFloat/Agm` (`agmIterLoN`) run for `lnSteps w = 2⌈lg 2h⌉ + 3` steps from `(1, ⌊k⌋_w)`, the upper end raised by the exact a priori relative slack `lnAgmDelta w S = (8S + 2) 2^(−w)`, `π/(2·AGM)` from a bracket of `π` with outward division, the AGM–logarithm error `2^(size(2h+2) − 4h)` added on both sides, and `ℓ·ln 2` as `|ℓ|` times the ends of the float `ln2Bracket`, rounded outward, the signs restored by negation; this is the **AGM path** `lnAgmBracket pb lb x e w = (lo, hi)`, with the brackets `pb` of `π` and `lb` of `ln 2` as parameters. The **series path** `lnSeriesBracket lb x e w` (DLMF 4.45.1–4.45.2 + 4.6.4): `x = m₀ 2^ℓ`, `m₀ ∈ [1, 2)`, `ℓ = e − 1`; `k = lnSeriesK w = ⌊lg w⌋ − 1` rounded-down square roots clamped at `1` (`lnSqrtIter`; `lnSeriesBracketK k` takes `k` as a parameter), `t = ⌊⌊y − 1⌋/⌈y + 1⌉⌋ ≤ 2^(−k−1)`, at most `J = lnSeriesTerms (kr + c₀) w` terms of `Σ t^(2j+1)/(2j+1)` all rounded down (`lnSeriesLoop`: one product, one small division, one addition per term, stopping early once the power is below `2^(−w−3)`), where `c₀ = lnSeriesLead (m₀ − 1)` counts the leading zero bits of `m₀ − 1` from its exponent and only `kr = k − min k c₀` of the `k` roots are taken, `A = 2^(k+1) s ≤ ln m₀ ≤ A + E` with the exact float `E = (20J + 18) 2^(k−w)`, then `± ℓ ln 2` as in the AGM path. `lnBracketCore pb lb x e w` dispatches on `w ≤ lnSeriesThreshold` (= 2048, tuned 2026-11-08) and `lnBracket x e w` is the same with the constants computed at `w` (`lnBracket_eq_core`; `piBracket w` only on the AGM path); the structure `LnConsts` (`W`, `pi`, `ln2`, with the proof fields `lnSeriesThreshold < W → pi = piBracket W`, `ln2 = ln2Bracket W`; `LnConsts.make W` computes `pi` only above the threshold) stores them for reuse, and `lnBracketWith c x e w` uses them when `w ≤ c.W` (falling back to `lnBracket` at the later Ziv levels); `lnApprox`, `lnApproxWith` (the ends as `Roundable`s); `LnConsts.ln2At c w` (the bracket of `ln 2` from `c` when `w ≤ c.W`, computed otherwise); `lnFloorBracketBy L` (the floor bracket over any `ln` bracket function `L`; `lnFloorBracket = lnFloorBracketBy lnBracket`, `lnFloorBracketWith c = lnFloorBracketBy (lnBracketWith c)`), `lnFloorApproxWith`, `lnRatApproxWith`, `lnP1ApproxWith`. Also `lnFloorBracket y w` (`ln` of a float `y = ⌊q⌋_w` below the argument, the upper end widened by `2^(2−w)`), `lnFloorApprox`, `lnRatApprox`, `lnP1Approx`.
 
 <a id="core-232"></a>
-### `AzFloat/Ln`
+### `AzBigExpFloat/Ln`
 
-**The natural logarithm**: `lnPrecRound x p mode`, `ln x` — the certified Ziv loop (`zivLoopCertified`, no fuel) on `lnApprox`, total because `ln x` is irrational for every float `x ≠ 1` and the bracket shrinks; IEEE/MPFR special values (`ln NaN = NaN`, `ln ∞ = ∞`, `ln 0 = −∞`, negatives `NaN`, `ln 1 = 0` exactly). **Precomputed constants**: `LnConsts.forPrecision p` (= `LnConsts.make (p + 64)`, the brackets of `π` and `ln 2` at the first Ziv level), `lnPrecRoundWith c x p mode`, `lnWith c x` — the same results, about half the cost when many logarithms share one `c`; the same constants serve `lnRatWith`, `lnP1With`, `log2With`, `log2RatWith`, `log2P1With` (their modules). Tests: `AzFloat/Tests/Ln`.
+**The natural logarithm**: `lnPrecRound x p mode`, `ln x` — the certified Ziv loop (`zivLoopCertified`, no fuel) on `lnApprox`, total because `ln x` is irrational for every float `x ≠ 1` and the bracket shrinks; IEEE/MPFR special values (`ln NaN = NaN`, `ln ∞ = ∞`, `ln 0 = −∞`, negatives `NaN`, `ln 1 = 0` exactly). **Precomputed constants**: `LnConsts.forPrecision p` (= `LnConsts.make (p + 64)`, the brackets of `π` and `ln 2` at the first Ziv level), `lnPrecRoundWith c x p mode`, `lnWith c x` — the same results, about half the cost when many logarithms share one `c`; the same constants serve `lnRatWith`, `lnP1With`, `log2With`, `log2RatWith`, `log2P1With` (their modules). Tests: `AzBigExpFloat/Tests/Ln`.
 
 <a id="core-233"></a>
-### `AzFloat/Equiv/LnBracket`
+### `AzBigExpFloat/Equiv/LnBracket`
 
 - The fitness predicates `PiBracketFor w pb` (`0 ≤ pl < π ≤ ph`, width `≤ piEps w`) and `Ln2BracketFor w lb` (`1/5 ≤ ll ≤ ln 2 ≤ lh`, width `≤ 8·2^(−w)`), satisfied by `piBracket w`/`ln2Bracket w` and inherited from any finer `W ≥ w` (`PiBracketFor.of_le` via `piEps_antitone`, `Ln2BracketFor.of_le`); the relative lower-bound invariant `RelLower a b n δ s` of the rounded-down AGM (`A_n(1 − δ) ≤ a ≤ A_n`, `B_n(1 − δ) ≤ b ≤ B_n`; `relLower_agmStepLo`: one step adds `8·2^(−w)` to `δ`, by homogeneity; `relLower_agmIterLoN`, `lnAgm_spec`, `ln_agm_widen`), the step count (`agm_log_gap`: gap `≤ 8·2^(−5h)` after `lnSteps`, from `agm_log_iterations` and two quadratic steps), the scaling (`ln_scale`), the AGM–logarithm bounds (`agmLog_bounds`), the pure-real width budget `ln_final_bounds`, `lnAgmBracket_spec` (enclosure of `ln x` for any fit `pb`, `lb`, width `≤ lnEps e w = 2^40 (w + |e| + 8)^5 2^(−w)` for `w ≥ 64`); the series path: `lnSeriesTerms_spec` (`(k+1)(2J+1) ≥ w+1`), `lnSeriesPartial` and `log_atanh_series_bounds` (DLMF 4.6.4 from `Real.hasSum_log_sub_log_of_abs_lt_one`: `2 S_J ≤ ln((1+t)/(1−t)) ≤ 2 S_J + (8/3) t^(2J+1)` for `t ≤ 1/2`), `lnSqrtIter_spec` (`1 ≤ y`, `L/2^i − 6u ≤ ln y ≤ L/2^i` through `k` rounded-down roots, via `−ln(1 − 2u) ≤ 3u`), `lnSeriesLoop_spec` (`S_j(1 − (10 + 20j)u) ≤ s ≤ S_j`, `t^(2j+1)(1 − (8 + 20j)u) ≤ p ≤ t^(2j+1)` at the stopping index `jf ≤ J`, with `jf = J` or `p < τ`), `lnSeriesLead_spec` (`m₀ − 1 ≤ 2^(−c₀−1)` unless `c₀ = 0`), `lnSeries_final_bounds` (all slacks `O(W²)u`), `lnSeriesBracketK_spec` (any `k` with `2^k ≤ w`) and `lnSeriesBracket_spec` (same conclusion as the AGM path, so `lnEps` is shared); `lnBracketCore_spec` (dispatch; `pb` only needed above the threshold), `lnBracket_eq_core`, and the instances `lnBracket_spec` and `lnBracketWith_spec`, `tendsto_lnEps`, `exists_rat_of_toVal`, `lnApprox_spec`/`lnApproxWith_spec` (strict, via `irrational_log_rat`) and the Ziv certificates `lnApprox_isSome_exists`/`lnApproxWith_isSome_exists`.
 - Also the brackets from a float below the argument: `eq_finite_true_of_toVal_pos`, `lnEps_mono`, `lnRatEps`/`tendsto_lnRatEps`, `LnBracketFn L` (the conclusion of `lnBracket_spec` for a bracket function `L`, held by `lnBracket` and `lnBracketWith c`), the generic `lnFloorBracketBy_spec` with its instances `lnFloorBracket_spec`/`lnFloorBracketWith_spec` (float ends, for `y ≤ q ≤ y (1 + 2·2^(−w))`; the exponent of `y` is bounded by `⌊2 |ln q|⌋ + 2` via `(e − 1) ln 2 ≤ ln ⌊q⌋_w ≤ ln q < (e + 1) ln 2`; `ln (q/y) ≤ q/y − 1 ≤ 4·2^(−w)`), `lnFloorApprox_spec` (strict, `Rounds`), its instances `lnRatApprox_spec` (`y = ⌊q⌋_w`) and `lnP1Approx_spec` (`y = ⌊1 + x⌋_w`, `irrational_log_one_add_of_toVal`) with the certificates `lnRatApprox_isSome_exists`, `lnP1Approx_isSome_exists`; `lnEps_succ_le`/`lnEps_antitone` (`lnEps e` decreasing in `w`); `rounds_pair_of_bracket` (ends as `Roundable`s + strictness from irrationality), the `With` versions `lnFloorApproxWith_spec`, `lnRatApproxWith_spec`/`_isSome_exists`, `lnP1ApproxWith_spec`/`_isSome_exists`, `LnConsts.ln2At_fit`; `toRat_pos_of_sign`, `toRat_neg_of_sign`, `toRat_eq_one_of_num_eq_den`, `toRat_ne_one_of_num_ne_den` on `AzRat`.
 
 <a id="core-234"></a>
-### `AzFloat/Equiv/Ln`
+### `AzBigExpFloat/Equiv/Ln`
 
 `Spec.log` (extended-real logarithm: `NaN` on negatives and `−∞`, `log 0 = −∞`, `log ∞ = ∞`) and `lnPrecRound_eq_liftVal : lnPrecRound x p mode = liftVal Spec.log x p mode` — `ln` is correctly rounded in every mode, without fuel; `lnPrecRoundWith_eq_liftVal`, `lnPrecRoundWith_eq_lnPrecRound`, `lnWith_eq_ln` for the versions with precomputed constants.
 
 <a id="core-235"></a>
-### `AzFloat/LnRat`
+### `AzBigExpFloat/LnRat`
 
-**The natural logarithm of a rational**: `lnRatPrecRound q p mode`, `lnRat q p` — the certified Ziv loop on `lnRatApprox` (in `AzFloat/LnBracket`: `lnFloorApprox` of the float `⌊q⌋_w` — `ln` by one AGM run of `lnBracket`, the upper end widened by `2^(2−w) ≥ ln (q/⌊q⌋_w)`), total because `ln q` is irrational for every rational `q ≠ 1`; `ln 0 = −∞`, negatives `NaN`, `ln 1 = 0` exactly. Tests: `AzFloat/Tests/LnRat`. `lnRatPrecRoundCore`, `lnRatPrecRoundWith c`/`lnRatWith c`.
+**The natural logarithm of a rational**: `lnRatPrecRound q p mode`, `lnRat q p` — the certified Ziv loop on `lnRatApprox` (in `AzBigExpFloat/LnBracket`: `lnFloorApprox` of the float `⌊q⌋_w` — `ln` by one AGM run of `lnBracket`, the upper end widened by `2^(2−w) ≥ ln (q/⌊q⌋_w)`), total because `ln q` is irrational for every rational `q ≠ 1`; `ln 0 = −∞`, negatives `NaN`, `ln 1 = 0` exactly. Tests: `AzBigExpFloat/Tests/LnRat`. `lnRatPrecRoundCore`, `lnRatPrecRoundWith c`/`lnRatWith c`.
 
 <a id="core-236"></a>
-### `AzFloat/LnP1`
+### `AzBigExpFloat/LnP1`
 
-**`ln (1 + x)`** (MCA's `log1p`): `lnP1PrecRound x p mode`, `lnP1 x` — the certified Ziv loop on `lnP1Approx` (`lnFloorApprox` of `⌊1 + x⌋_w`: one rounded addition, one AGM run of `lnBracket`, the upper end widened by `2^(2−w)`), started at `p + 64 + leadingZeroBits e` so that small `|x|` keeps its leading bits in `1 + x`; total since `ln (1 + x)` is irrational for every float `x ≠ 0`. `lnP1 0 = 0` exactly, `lnP1 (−1) = −∞`, `NaN` below `−1`, `lnP1 (+∞) = +∞`. Tests: `AzFloat/Tests/LnP1`. `lnP1PrecRoundCore`, `lnP1PrecRoundWith c`/`lnP1With c`. **Tiny arguments** (`e ≤ −(max p q + 72)`): `lnP1Tiny?` rounds directly from `x − 2x² ≤ ln (1 + x) < x` (negated `roundingPossible` test), cost independent of `e`; `lnP1Start e p` is the start precision of the `log_b (1 + x)` loops (`p + 64` for tiny arguments, which use the cheap bracket `lnP1BracketOf` of `AzFloat/LnBracket`).
+**`ln (1 + x)`** (MCA's `log1p`): `lnP1PrecRound x p mode`, `lnP1 x` — the certified Ziv loop on `lnP1Approx` (`lnFloorApprox` of `⌊1 + x⌋_w`: one rounded addition, one AGM run of `lnBracket`, the upper end widened by `2^(2−w)`), started at `p + 64 + leadingZeroBits e` so that small `|x|` keeps its leading bits in `1 + x`; total since `ln (1 + x)` is irrational for every float `x ≠ 0`. `lnP1 0 = 0` exactly, `lnP1 (−1) = −∞`, `NaN` below `−1`, `lnP1 (+∞) = +∞`. Tests: `AzBigExpFloat/Tests/LnP1`. `lnP1PrecRoundCore`, `lnP1PrecRoundWith c`/`lnP1With c`. **Tiny arguments** (`e ≤ −(max p q + 72)`): `lnP1Tiny?` rounds directly from `x − 2x² ≤ ln (1 + x) < x` (negated `roundingPossible` test), cost independent of `e`; `lnP1Start e p` is the start precision of the `log_b (1 + x)` loops (`p + 64` for tiny arguments, which use the cheap bracket `lnP1BracketOf` of `AzBigExpFloat/LnBracket`).
 
 <a id="core-237"></a>
-### `AzFloat/Equiv/LnP1`
+### `AzBigExpFloat/Equiv/LnP1`
 
 `lnP1PrecRound_eq_liftVal : lnP1PrecRound x p mode = liftVal (fun a => Spec.log (a + 1)) x p mode` for `p ≠ 0` — `ln (1 + x)` is correctly rounded in every mode, without fuel (the sign and exponent tests of the driver are justified by `finiteVal_false_gt_neg_one`, `finiteVal_false_le_neg_one`, `toVal_neg_one`). `lnP1PrecRoundCore_eq_liftVal`, `lnP1PrecRoundWith_eq_liftVal`, `lnP1PrecRoundWith_eq_lnP1PrecRound`, `lnP1With_eq_lnP1`.
 
 <a id="core-238"></a>
-### `AzFloat/Log2Bracket`
+### `AzBigExpFloat/Log2Bracket`
 
 The brackets of `log₂ = ln / ln 2`: `log2Quotients b w` divides the ends of a bracket `b` of `ln x` by those of `ln2Bracket` with directed rounding, the sign of each end choosing the outer end of the `ln 2` bracket (`⌊a/d⌋` for `a ≥ 0`, `⌊a/c⌋` for `a < 0`, symmetrically above); `log2Approx x e w` applies it to `lnBracket`, `log2RatApprox q w` to `lnFloorBracket ⌊q⌋_w`. Also `log2P1Approx x w` (the quotient of `lnFloorBracket ⌊1 + x⌋_w`) and the exactness test `onePlusPow2Exponent? x w`. `log2QuotientsWith c b w` takes the bracket of `ln 2` as a parameter (`log2Quotients` computes it at `w`); `log2ApproxWith`, `log2RatApproxWith`, `log2P1ApproxWith` with an `LnConsts`.
 
 <a id="core-239"></a>
-### `AzFloat/Log2`
+### `AzBigExpFloat/Log2`
 
-**The base-2 logarithm**: `log2PrecRound x p mode`, `log2 x`. A significand that is a power of two means `x = 2^(e−1)` and the result is the integer `e − 1`, exact (`setPrecRound (ofAzInt (e − 1))`); otherwise `log₂ x` is irrational and the certified Ziv loop runs on `log2Approx`. `log₂ 0 = −∞`, negatives `NaN`, `log₂ (+∞) = +∞`. Tests: `AzFloat/Tests/Log2`. `log2PrecRoundCore A hA` (the loop over any bracket function with its certificate), `log2PrecRound = log2PrecRoundCore log2Approx _`, `log2PrecRoundWith c`/`log2With c` with precomputed constants.
+**The base-2 logarithm**: `log2PrecRound x p mode`, `log2 x`. A significand that is a power of two means `x = 2^(e−1)` and the result is the integer `e − 1`, exact (`setPrecRound (ofAzInt (e − 1))`); otherwise `log₂ x` is irrational and the certified Ziv loop runs on `log2Approx`. `log₂ 0 = −∞`, negatives `NaN`, `log₂ (+∞) = +∞`. Tests: `AzBigExpFloat/Tests/Log2`. `log2PrecRoundCore A hA` (the loop over any bracket function with its certificate), `log2PrecRound = log2PrecRoundCore log2Approx _`, `log2PrecRoundWith c`/`log2With c` with precomputed constants.
 
 <a id="core-240"></a>
-### `AzFloat/Equiv/Log2Bracket`
+### `AzBigExpFloat/Equiv/Log2Bracket`
 
 - `irrational_logb_two_of_odd` (`log₂ n` irrational for odd `n ≠ 1`: `log₂ n = p/q` gives `n^q = 2^p`, impossible by parity), `irrational_logb_two_finiteVal` (via `Nat.exists_eq_two_pow_mul_odd`), `finiteVal_true_of_isPowerOfTwo` (`= 2^(e−1)`), `logb_two_zpow`, the sign-split quotient bounds `log2Lower_spec`/`log2Upper_spec` (loss `≤ |a| (1/c − 1/d) + 2 (|a|/c) 2^(−w)` against `a/c`), `log2Quotients_spec` (any bracket `[a, b] ∋ L` of width `ε`: the quotient ends enclose `L / ln 2` within `5ε + 140 (|L| + ε) 2^(−w)`, using `1/c − 1/d ≤ 60·2^(−w)`), `log2Approx_spec` (width `≤ log2Eps e |ln x| w`), `tendsto_log2Eps`, the certificate `log2Approx_isSome_exists`; for rationals `irrational_logb_two_of_odd_div` (odd coprime `n, d` not both `1`: `n^q = 2^p d^q` is impossible by parity, `p = 0` forcing `n = d = 1`), `irrational_logb_two_div`, `irrational_logb_two_toRat`, `toRat_of_isPowerOfTwo` (`q = 2^(powerOfTwoExponent q)`), `toRat_ne_one_of_not_isPowerOfTwo`, `log2RatEps`/`tendsto_log2RatEps`, `log2RatApprox_spec`, `log2RatApprox_isSome_exists`.
 - For `log₂ (1 + x)`: `irrational_logb_two_of_rat` (a positive rational that is no power of two), `isPowerOfTwo_of_finiteVal_eq_zpow`, `toVal_onePlus_floor/ceiling`, `onePlusPow2Exponent?_some` (`1 + x = 2^k`), `onePlusPow2Exponent?_none` (`1 + x` is no power of two: one is representable at every precision, `mem_floatSet_mul_zpow`, `val_round_of_mem`), `irrational_logb_two_one_add_of_none`, `log2P1Approx_spec`, `log2P1Approx_isSome_exists`.
 - `log2QuotientsWith_spec` (any bracket of `ln 2` fit for `w`, `Ln2BracketFor`) with the instance `log2Quotients_spec`; `log2ApproxWith_spec`, `log2RatApproxWith_spec`, `log2P1ApproxWith_spec` and their Ziv certificates.
 
 <a id="core-241"></a>
-### `AzFloat/Equiv/Log2`
+### `AzBigExpFloat/Equiv/Log2`
 
 `Spec.log2` (extended-real `log₂`) and `log2PrecRound_eq_liftVal : log2PrecRound x p mode = liftVal Spec.log2 x p mode` — `log₂` is correctly rounded in every mode, without fuel; the exact branch by `setPrecRound_eq_roundVal` and `logb_two_zpow`, the other by `Real.log_div_log`. `log2PrecRoundCore_eq_liftVal` (for any `A` with the conclusion of `log2Approx_spec`), hence `log2PrecRound_eq_liftVal`, `log2PrecRoundWith_eq_liftVal`, `log2PrecRoundWith_eq_log2PrecRound`, `log2With_eq_log2`.
 
 <a id="core-242"></a>
-### `AzFloat/LogBase`, `AzFloat/LogBaseBracket`, `AzFloat/LogBaseExact`
+### `AzBigExpFloat/LogBase`, `AzBigExpFloat/LogBaseBracket`, `AzBigExpFloat/LogBaseExact`
 
 - **`log_b x` for a float `x` and a 64-bit natural base `b ≥ 2`**: `logBasePrecRound x b p mode = ln x / ln b` correctly rounded.
 - A power-of-two base `b = 2^k` (`AzNat.checkedLogBase2`) delegates to `logBasePow2PrecRound x k`; otherwise `logBaseExact? x b` finds the primitive root `c` of `b = c^s` (`maxRootBase`, perfect-power tests downward from `s = min 63 (size b − 1)` — larger exponents cannot work since `2^s ≤ c^s = b < 2^(size b)`) and returns `r/s` when `x` is the positive integer `c^r` (`AzNat.checkedLogBase`), rounded once (`ofAzRatRound`); every other positive float has an irrational `log_b x`, computed by the certified Ziv loop on `logBaseApprox` (the `ln x` bracket divided by the `ln b` bracket with directed rounding, `quotientBracket`; the divisor's lower end is clamped at `1/2`).
@@ -1293,7 +1293,7 @@ The brackets of `log₂ = ln / ln 2`: `log2Quotients b w` divides the ends of a 
 - **Precomputed constants**: `LogBaseConsts` (`base`, an `LnConsts`, the bracket `lnB` of `ln base` at its precision with the proof field `lnB_eq`; `LogBaseConsts.make b W`, `LogBaseConsts.forPrecision b p`, `lnBAt`), `logBaseApproxWith`, and the driver refactored into `logBasePrecRoundCore b P2 A hA` (over a power-of-two driver `P2` and a bracket function `A` with its certificate) with `logBasePrecRound` and `logBasePrecRoundWith cb`/`logBaseWith cb` (base `cb.base`) as instances.
 
 <a id="core-243"></a>
-### `AzFloat/Equiv/LogBase`, `AzFloat/Equiv/LogBaseBracket`, `AzFloat/Equiv/LogBaseExact`
+### `AzBigExpFloat/Equiv/LogBase`, `AzBigExpFloat/Equiv/LogBaseBracket`, `AzBigExpFloat/Equiv/LogBaseExact`
 
 - `Spec.logBase b a = (Spec.log2 a).map (· * ↑((logb 2 b)⁻¹))`, `Spec.logBase_two_pow` (`= Spec.logBasePow2 k` for `b = 2^k`); **`logBasePrecRound_eq_liftVal`** (`= liftVal (Spec.logBase b.toNat) x p mode` for `2 ≤ b`).
 - Bracket: `quotientBracket_spec` (a bracket of `L` divided by a bracket `(c, d)` of `M` with `0 < c` gives a bracket of `L / M`, strict for irrational `L / M`, of width `2ε + 8 (|L| + ε) (δ + 2^-w)`), `lnBaseBracket_spec` (`1/2 ≤ c ≤ ln b ≤ d` for `b ≥ 2`), `logBaseApprox_spec` (width `logBaseEps`), certificate `logBaseApprox_isSome_exists`.
@@ -1304,97 +1304,97 @@ The brackets of `log₂ = ln / ln 2`: `log2Quotients b w` divides the ends of a 
 - The exactness tests never materialise a huge integer: `logBaseExactSkip`, `logBaseP1ExactSkip` (exponent and significand only), `finiteVal_big_int`, `logBaseExactSkip_spec`, `logBaseP1ExactSkip_spec`; `logBaseExactCore?`, `logBaseP1ExactCore?` are the converting versions.
 
 <a id="core-244"></a>
-### `AzFloat/LogBaseRat`
+### `AzBigExpFloat/LogBaseRat`
 
-**`log_b q` for a rational `q` and a 64-bit natural base `b ≥ 2`**, returning an `AzFloat`: `logBaseRatPrecRound q b p mode = ln q / ln b` correctly rounded.  A power-of-two base delegates to `logBasePow2RatPrecRound`; otherwise `logBaseExactRat? q b` detects `q = c^r` (`r ∈ ℤ`) for the primitive root `c` of `b = c^s` and rounds `r/s` once, and every other positive rational has an irrational `log_b q`, computed by the certified Ziv loop on `logBaseRatApprox`.  `NaN` for `q < 0` and `b < 2`; `log_b 0 = −∞`.  `logBaseRat q b p` to nearest. `logBaseRatPrecRoundCore`, `logBaseRatPrecRoundWith cb`/`logBaseRatWith cb`. `logBaseRatPrecRoundCore b P2 A hA`, `logBaseRatPrecRoundWith cb`/`logBaseRatWith cb`; `logBaseRatApproxWith` lives in `LogBaseBracket`.
+**`log_b q` for a rational `q` and a 64-bit natural base `b ≥ 2`**, returning an `AzBigExpFloat`: `logBaseRatPrecRound q b p mode = ln q / ln b` correctly rounded.  A power-of-two base delegates to `logBasePow2RatPrecRound`; otherwise `logBaseExactRat? q b` detects `q = c^r` (`r ∈ ℤ`) for the primitive root `c` of `b = c^s` and rounds `r/s` once, and every other positive rational has an irrational `log_b q`, computed by the certified Ziv loop on `logBaseRatApprox`.  `NaN` for `q < 0` and `b < 2`; `log_b 0 = −∞`.  `logBaseRat q b p` to nearest. `logBaseRatPrecRoundCore`, `logBaseRatPrecRoundWith cb`/`logBaseRatWith cb`. `logBaseRatPrecRoundCore b P2 A hA`, `logBaseRatPrecRoundWith cb`/`logBaseRatWith cb`; `logBaseRatApproxWith` lives in `LogBaseBracket`.
 
 <a id="core-245"></a>
-### `AzFloat/Equiv/LogBaseRat`
+### `AzBigExpFloat/Equiv/LogBaseRat`
 
 **`logBaseRatPrecRound_eq`** (`= roundVal p mode (Spec.logBase b.toNat (toRat q))` for `2 ≤ b`), from `logBaseExactRat?_some` for the exact branch and `logBaseRatApprox_spec` with `irrational_of_logBaseExactRat?_none` for the Ziv branch. `logBaseRatPrecRoundCore_eq`, `logBaseRatPrecRoundWith_eq`, `logBaseRatPrecRoundWith_eq_logBaseRatPrecRound`, `logBaseRatWith_eq_logBaseRat`. `logBaseRatPrecRoundCore_eq`, `logBaseRatPrecRoundWith_eq`, `logBaseRatPrecRoundWith_eq_logBaseRatPrecRound`, `logBaseRatWith_eq_logBaseRat`.
 
 <a id="core-246"></a>
-### `AzFloat/LogBaseFloat`, `AzFloat/LogBaseFloatBracket`
+### `AzBigExpFloat/LogBaseFloat`, `AzBigExpFloat/LogBaseFloatBracket`
 
 **`log_b x` for floats `x` and `b`** (Malachite's `log_base_float_base`): `logBaseFloatPrecRound x b p mode = ln x / ln b` correctly rounded, with the special-case table (`NaN` for negatives, for `x ∈ {∞, 0}` with `b ∈ {∞, 0}`, and for `x = b = 1`; `0` for finite `x > 0` with `b ∈ {∞, 0}` or `x = 1`; `log_1 x = ±∞` by the side of `x`; `log_b ∞` and `log_b 0` are `±∞` by the side of `b`).  Exact branch `logBaseFloatExact?` on the odd parts and dyadic exponents (`oddPart`, `dyadicExp`, `twoAdic`): `log_b x` is rational iff `x` and `b` are integer powers of a common rational; for an odd integer base the primitive root (`maxRootBaseBounded`), otherwise the value can only be `i/j` and `x^e = b^a` is checked by perfect-power tests on the reduced fraction `a/e`.  Ziv branch `logBaseFloatApprox` (`logBaseFloatQuot` of the `ln x` bracket): the `ln x` bracket divided (`divBracketByPosBracket`, shifting the divisor to `[1/2, ∞)` by `normShift`) by `lnBaseFloatBracket`, the `ln b` bracket clamped by the exact-sign bounds `(b − 1)/b ≤ ln b` and `ln b ≤ b − 1`, so it is valid at every working precision; negated and swapped for `b < 1`.  `logBaseFloat x b` at the precision of `x`.
 
 <a id="core-247"></a>
-### `AzFloat/Equiv/LogBaseFloat`, `AzFloat/Equiv/LogBaseFloatBracket`
+### `AzBigExpFloat/Equiv/LogBaseFloat`, `AzBigExpFloat/Equiv/LogBaseFloatBracket`
 
 `Spec.logBaseFloat a b` (the extended-real table); **`logBaseFloatPrecRound_eq_liftVal₂`** (`= liftVal₂ Spec.logBaseFloat x b p mode`) through `logBaseFloatFinite_eq`.  Bracket: `lnBaseFloatBracket_spec` (width `lnEps`, end on the side of `ln b` at least `lnKappa b` = `(b − 1)/(4b)` or `(1 − b)/2`), `normShift_spec`, `divBracketByPosBracket_spec` (width `divEps (1/c) |L| ε δ w`), `logBaseFloatQuot_spec` (any bracket of `L` divided by the clamped `ln b` bracket), its instances `logBaseFloatApprox_spec` (width `logBaseFloatEps`) and `logBaseFloatP1Approx_spec` (width `logBaseFloatP1Eps`), certificates `logBaseFloatApprox_isSome_exists`/`logBaseFloatP1Approx_isSome_exists`.  Exactness (in `Equiv/LogBaseExact`): `oddPart_spec`, `finiteVal_eq_oddPart`, `odd_mul_two_zpow_inj`, `pow_eq_zpow_sep` (`x^d = b^n` separates into `o^d = s^n` and `i d = j n`), `logBaseFloatExact?_some`, `irrational_of_logBaseFloatExact?_none` (a rational `n/d` is the reduced form of `i/j`, so the perfect-power check would have passed, or the base is an odd integer and `exists_eq_pow_maxRootBounded_of_pow_eq_pow` applies).
 
 <a id="core-248"></a>
-### `AzFloat/LogBaseFloatP1`
+### `AzBigExpFloat/LogBaseFloatP1`
 
-**`log_b (1 + x)` for floats `x` and `b`**: `logBaseFloatP1PrecRound x b p mode = ln (1 + x) / ln b` correctly rounded, working precision from `p + 64 + leadingZeroBits e` as `lnP1`.  The odd part and dyadic exponent of `1 + x` come directly from those of `x` (`onePlusDyadic`: `o · 2^i + 1` for `i ≥ 0`, `(2^t ± o) / 2^t` otherwise), then `logBaseFloatExact?` decides exactness and the Ziv loop runs on `logBaseFloatP1Approx` (the `lnP1` bracket divided by the clamped `ln b` bracket, `logBaseFloatQuot`).  Special values are those of `log_b` at `1 + x` (`x ∈ {∞, 0, −1}` delegate to `logBaseFloatPrecRound` at `∞`, `1`, `0`; `NaN` below `−1`; `log_1 (1 + x) = ±∞` by the sign of `x`).  `logBaseFloatP1 x b` at the precision of `x`.  The exactness test is `logBaseFloatP1Exact?` (`AzFloat/LogBaseExact`): the cheap `onePlusSkip` (parity, lifting the exponent, `c^a mod 2^64` by `upow64`) first, so `1 + x` is never built in full for a huge or tiny `x`; proven equal to the test on `onePlusDyadic` (`logBaseFloatP1Exact?_eq`, `logBaseRatBaseP1Exact?_eq`, `onePlusSkip_spec`).  For an odd integer base the common-power test is `mulDepExps` (Euclid on the exponents of a multiplicative relation, no root extraction; `mulDepExps_some`, `mulDepExps_isSome`, `dep_step`).
+**`log_b (1 + x)` for floats `x` and `b`**: `logBaseFloatP1PrecRound x b p mode = ln (1 + x) / ln b` correctly rounded, working precision from `p + 64 + leadingZeroBits e` as `lnP1`.  The odd part and dyadic exponent of `1 + x` come directly from those of `x` (`onePlusDyadic`: `o · 2^i + 1` for `i ≥ 0`, `(2^t ± o) / 2^t` otherwise), then `logBaseFloatExact?` decides exactness and the Ziv loop runs on `logBaseFloatP1Approx` (the `lnP1` bracket divided by the clamped `ln b` bracket, `logBaseFloatQuot`).  Special values are those of `log_b` at `1 + x` (`x ∈ {∞, 0, −1}` delegate to `logBaseFloatPrecRound` at `∞`, `1`, `0`; `NaN` below `−1`; `log_1 (1 + x) = ±∞` by the sign of `x`).  `logBaseFloatP1 x b` at the precision of `x`.  The exactness test is `logBaseFloatP1Exact?` (`AzBigExpFloat/LogBaseExact`): the cheap `onePlusSkip` (parity, lifting the exponent, `c^a mod 2^64` by `upow64`) first, so `1 + x` is never built in full for a huge or tiny `x`; proven equal to the test on `onePlusDyadic` (`logBaseFloatP1Exact?_eq`, `logBaseRatBaseP1Exact?_eq`, `onePlusSkip_spec`).  For an odd integer base the common-power test is `mulDepExps` (Euclid on the exponents of a multiplicative relation, no root extraction; `mulDepExps_some`, `mulDepExps_isSome`, `dep_step`).
 
 <a id="core-249"></a>
-### `AzFloat/Equiv/LogBaseFloatP1`
+### `AzBigExpFloat/Equiv/LogBaseFloatP1`
 
 **`logBaseFloatP1PrecRound_eq_liftVal₂`** (`= liftVal₂ (fun a bv => Spec.logBaseFloat (a + 1) bv) x b p mode`) through `logBaseFloatP1Pos_eq` and `logBaseFloatP1Finite_eq`; `onePlusDyadic_spec`, `logBaseFloatP1_exact_value` and `irrational_logBaseFloatP1_of_none` are in `Equiv/LogBaseExact`, the bracket `logBaseFloatP1Approx_spec` (width `logBaseFloatP1Eps`) in `Equiv/LogBaseFloatBracket`.
 
 <a id="core-250"></a>
-### `AzFloat/LogBaseP1`
+### `AzBigExpFloat/LogBaseP1`
 
 **`log_b (1 + x)` for a float `x` and a 64-bit natural base `b ≥ 2`** (the natural-base `log2P1`): `logBaseP1PrecRound x b p mode = ln (1 + x) / ln b` correctly rounded, working precision from `p + 64 + leadingZeroBits e` as `lnP1`.  Exact cases rounded once: `1 + x = 2^j` for `b = 2^k` (`onePlusPow2Exponent?`, value `j/k`) and `1 + x = c^r` for a positive integer `x` and the primitive root `c` of `b = c^s` (`logBaseP1Exact?`, value `r/s`); otherwise the certified Ziv loop on `logBaseP1Approx`.  Specials as `lnP1`: `0 ↦ 0`, `−1 ↦ −∞`, `NaN` below `−1`, `NaN` for `b < 2`.  `logBaseP1 x b` at the precision of `x`. `logBaseP1Finite b A hA`/`logBaseP1PrecRoundCore b A hA`, `logBaseP1PrecRoundWith cb`/`logBaseP1With cb`. `logBaseP1Finite b A hA`/`logBaseP1PrecRoundCore b A hA`, `logBaseP1PrecRoundWith cb`/`logBaseP1With cb`. Huge integer arguments: the exactness test goes through `AzNat.checkedLogBase`, which rejects `m 2^t + 1` for large `t` by the 2-adic guard `AzNat.notPowGuard` (`v₂(n − 1) + 3 > 2 size b + size (size n)`; `notPowGuard_spec`, `checkedLogBaseCore` in `AzNat/LogBase`) without computing a power.
 
 <a id="core-251"></a>
-### `AzFloat/Equiv/LogBaseP1`
+### `AzBigExpFloat/Equiv/LogBaseP1`
 
 **`logBaseP1PrecRound_eq_liftVal`** (`= liftVal (fun a => Spec.logBase b.toNat (a + 1)) x p mode` for `2 ≤ b`), through `logBaseP1Finite_eq` for the finite case (`x > −1`). `LogBaseP1ApproxFn`, `logBaseP1PrecRoundCore_eq_liftVal`, `logBaseP1PrecRoundWith_eq_liftVal`, `logBaseP1PrecRoundWith_eq_logBaseP1PrecRound`, `logBaseP1With_eq_logBaseP1`. `LogBaseP1ApproxFn`, `logBaseP1PrecRoundCore_eq_liftVal`, `logBaseP1PrecRoundWith_eq_liftVal`, `logBaseP1PrecRoundWith_eq_logBaseP1PrecRound`, `logBaseP1With_eq_logBaseP1`.
 
 <a id="core-252"></a>
-### `AzFloat/LogBaseRatBase`
+### `AzBigExpFloat/LogBaseRatBase`
 
 **`log_b x` for a float `x` and a rational base `b`** (Malachite's `log_base_rational_base`): `logBaseRatBasePrecRound x b p mode = ln x / ln b` correctly rounded.  With `b = (n/d) · 2^j` (odd coprime `n`, `d`), `log_b x` is rational only in the float cases `d = 1` (base `n · 2^j`) and `n = 1` (base `d · 2^(−j)`, negated) (`logBaseRatBaseExact?`); otherwise the certified Ziv loop on `logBaseRatBaseApprox` (the `ln x` bracket divided by `lnRatBaseBracket`, the rational `ln b` bracket clamped by `⌊⌊b − 1⌋ / ⌈b⌉⌋ ≤ (b − 1)/b ≤ ln b` and `ln b ≤ b − 1 ≤ −⌊1 − b⌋`).  `b = 0` and `b = 1` delegate to `logBaseFloatPrecRound` with the bases `zero` and `one`; `NaN` for `b < 0`; `log_b ∞ = ±∞` and `log_b 0 = ∓∞` by `b.den < b.num`.  `logBaseRatBase x b` at the precision of `x`.
 
 <a id="core-253"></a>
-### `AzFloat/Equiv/LogBaseRatBase`
+### `AzBigExpFloat/Equiv/LogBaseRatBase`
 
 **`logBaseRatBasePrecRound_eq`** (`= roundVal p mode (x.toVal.bind fun a => Spec.logBaseFloat a (toRat b))`) through `logBaseRatBasePos_eq`/`logBaseRatBaseFinite_eq`.  In `Equiv/LogBaseExact`: `logBaseRatBaseExact?_some`, `irrational_of_logBaseRatBaseExact?_none` (for `n, d > 1`, `x^e = b^a` separates into `o^e d^a = n^a` or `o^e n^(−a) = d^(−a)`, impossible for coprime `n, d > 1` unless `a = 0`, which forces `x = 1`); in `Equiv/LogBaseFloatBracket`: `logBaseQuotCore_spec`/`logBaseQuotWith_spec` (the generic sign-dispatched quotient, shared with the float base), `lnRatKappa` (`(b − 1)/(6b)` or `(1 − b)/2`), `lnRatBaseBracket_spec`, `logBaseRatBaseApprox_spec` (width `logBaseRatBaseEps`).
 
 <a id="core-254"></a>
-### `AzFloat/LogBaseRatBaseP1`
+### `AzBigExpFloat/LogBaseRatBaseP1`
 
 **`log_b (1 + x)` for a float `x` and a rational base `b`**: `logBaseRatBaseP1PrecRound x b p mode = ln (1 + x) / ln b` correctly rounded, working precision from `p + 64 + leadingZeroBits e` as `lnP1`; `onePlusDyadic` feeds `logBaseRatBaseExact?`, and the Ziv loop runs on `logBaseRatBaseP1Approx` (the `lnP1` bracket divided by `lnRatBaseBracket`).  `b = 0` and `b = 1` delegate to `logBaseFloatP1PrecRound`; `NaN` for `b < 0` and below `−1`; `x ∈ {∞, −1}` give `±∞` by `b.den < b.num`, `x = 0` gives `0`.  `logBaseRatBaseP1 x b` at the precision of `x`.
 
 <a id="core-255"></a>
-### `AzFloat/Equiv/LogBaseRatBaseP1`
+### `AzBigExpFloat/Equiv/LogBaseRatBaseP1`
 
 **`logBaseRatBaseP1PrecRound_eq`** (`= roundVal p mode (x.toVal.bind fun a => Spec.logBaseFloat (a + 1) (toRat b))`) through `logBaseRatBaseP1Dispatch_eq`/`logBaseRatBaseP1Pos_eq`/`logBaseRatBaseP1Finite_eq`; `logBaseRatBaseP1_exact_value` and `irrational_logBaseRatBaseP1_of_none` in `Equiv/LogBaseExact`, `logBaseRatBaseP1Approx_spec` (width `logBaseRatBaseP1Eps`) in `Equiv/LogBaseFloatBracket`.
 
 <a id="core-256"></a>
-### `AzFloat/LogBaseRatFloat`
+### `AzBigExpFloat/LogBaseRatFloat`
 
-**`log_b q` for a rational `q` and a float base `b`** (Malachite's `log_base_rational_float_base`), returning an `AzFloat`: `logBaseRatFloatPrecRound q b p mode = ln q / ln b` correctly rounded.  With `q = (n/d) · 2^i` (`ratDyadicExp`, odd parts of numerator and denominator), `log_b q` is rational only in the float cases `d = 1` (on `n · 2^i`) and `n = 1` (on `d · 2^(−i)`, negated) (`logBaseRatFloatExact?`); otherwise the certified Ziv loop on `logBaseRatFloatApprox` (the rational `ln` bracket divided by the clamped `ln b` bracket).  `q = 0` and `q = 1` delegate to `logBaseFloatPrecRound`; `NaN` for `q < 0` and bad bases; `log_1 q = ±∞` by the side of `q` (`q.den < q.num`).  `logBaseRatFloat q b p` to nearest.
+**`log_b q` for a rational `q` and a float base `b`** (Malachite's `log_base_rational_float_base`), returning an `AzBigExpFloat`: `logBaseRatFloatPrecRound q b p mode = ln q / ln b` correctly rounded.  With `q = (n/d) · 2^i` (`ratDyadicExp`, odd parts of numerator and denominator), `log_b q` is rational only in the float cases `d = 1` (on `n · 2^i`) and `n = 1` (on `d · 2^(−i)`, negated) (`logBaseRatFloatExact?`); otherwise the certified Ziv loop on `logBaseRatFloatApprox` (the rational `ln` bracket divided by the clamped `ln b` bracket).  `q = 0` and `q = 1` delegate to `logBaseFloatPrecRound`; `NaN` for `q < 0` and bad bases; `log_1 q = ±∞` by the side of `q` (`q.den < q.num`).  `logBaseRatFloat q b p` to nearest.
 
 <a id="core-257"></a>
-### `AzFloat/Equiv/LogBaseRatFloat`
+### `AzBigExpFloat/Equiv/LogBaseRatFloat`
 
 **`logBaseRatFloatPrecRound_eq`** (`= roundVal p mode (b.toVal.bind fun bv => Spec.logBaseFloat (toRat q) bv)`) through `logBaseRatFloatPos_eq`/`logBaseRatFloatFinite_eq`, `one_lt_toRat_iff`.  In `Equiv/LogBaseExact`: `toRat_eq_oddParts`, `logBaseRatFloatExact?_some`, `irrational_of_logBaseRatFloatExact?_none` (for `n, d > 1` a rational `n'/d'` gives `q^d' = b^n'`, whose odd parts force `d^d' ∣ n^d'` or the reverse, impossible for coprime `n, d > 1`), `toRat_eq_one_iff`, `sign_eq_true_of_toRat_pos`; in `Equiv/LogBaseFloatBracket`: `logBaseRatFloatApprox_spec` (width `logBaseFloatP1Eps`).
 
 <a id="core-258"></a>
-### `AzFloat/LogBaseRatRat`
+### `AzBigExpFloat/LogBaseRatRat`
 
-**`log_b q` for rationals `q` and `b`**, returning an `AzFloat`: `logBaseRatRatPrecRound q b p mode = ln q / ln b` correctly rounded.  With `q = (n₁/d₁) · 2^i` and `b = (n₂/d₂) · 2^j` (odd coprime pairs), `logBaseRatRatExact?` reduces to the float cases when one odd part is `1`, and otherwise to `logOddPairExact?`: `log_{n₂} n₁ = log_{d₂} d₁` (`logOddExact?`, the odd-integer-base case of `logBaseFloatExact?`) or crosswise `log_{d₂} n₁ = log_{n₂} d₁` with the value negated, together with the 2-adic condition `dyadicOK i j v` (`i = 0` for `j = 0`, `v = i/j` otherwise).  The Ziv loop runs on `logBaseRatRatApprox` (the rational `ln` bracket divided by `lnRatBaseBracket`).  `b = 0` and `b = 1` delegate to `logBaseRatFloatPrecRound`; `NaN` for `q < 0` or `b < 0`; `log_b 0 = ∓∞` by `b.den < b.num`; `log_b 1 = 0`.  `logBaseRatRat q b p` to nearest.
+**`log_b q` for rationals `q` and `b`**, returning an `AzBigExpFloat`: `logBaseRatRatPrecRound q b p mode = ln q / ln b` correctly rounded.  With `q = (n₁/d₁) · 2^i` and `b = (n₂/d₂) · 2^j` (odd coprime pairs), `logBaseRatRatExact?` reduces to the float cases when one odd part is `1`, and otherwise to `logOddPairExact?`: `log_{n₂} n₁ = log_{d₂} d₁` (`logOddExact?`, the odd-integer-base case of `logBaseFloatExact?`) or crosswise `log_{d₂} n₁ = log_{n₂} d₁` with the value negated, together with the 2-adic condition `dyadicOK i j v` (`i = 0` for `j = 0`, `v = i/j` otherwise).  The Ziv loop runs on `logBaseRatRatApprox` (the rational `ln` bracket divided by `lnRatBaseBracket`).  `b = 0` and `b = 1` delegate to `logBaseRatFloatPrecRound`; `NaN` for `q < 0` or `b < 0`; `log_b 0 = ∓∞` by `b.den < b.num`; `log_b 1 = 0`.  `logBaseRatRat q b p` to nearest.
 
 <a id="core-259"></a>
-### `AzFloat/Equiv/LogBaseRatRat`
+### `AzBigExpFloat/Equiv/LogBaseRatRat`
 
 **`logBaseRatRatPrecRound_eq`** (`= roundVal p mode (Spec.logBaseFloat (toRat q) (toRat b))`) through `logBaseRatRatPos_eq`/`logBaseRatRatFinite_eq`.  In `Equiv/LogBaseExact`: `pow_eq_zpow_sep_rat` (`q^e = b^a` separates into `n₁^e = n₂^a ∧ d₁^e = d₂^a`, crosswise for `a < 0`, and `i e = j a`, by `Nat.Coprime.dvd_of_dvd_mul_left/right` and `Nat.dvd_antisymm`), `log_div_log_of_pair`, `dyadicOK_eq_true_iff`, `logOddExact?_eq_some_of_rat` (a rational `log_{n₂} n₁` is found), `logBaseRatRatExact?_some`, `irrational_of_logBaseRatRatExact?_none`, `coprime_oddParts`; in `Equiv/LogBaseFloatBracket`: `logBaseRatRatApprox_spec` (width `logBaseRatBaseP1Eps`).
 
 <a id="core-260"></a>
-### `AzFloat/ExpBracket`
+### `AzBigExpFloat/ExpBracket`
 
 **Brackets of `exp` at dyadic rationals by bit-burst binary splitting** (MCA §4.9): `expChunkBracket p s e w` encloses `exp (p/2^s)` for `p/2^s ≤ 2^(−e)` — `expTermCount e w` series terms (`n e + ⌊n/2⌋ ⌊lg ⌊n/2⌋⌋ ≥ w + 2`, from `n! ≥ (n/2)^(n/2)`, tail `≤ 2^(−w−1)`), the sum as an exact fraction by `AzNat.expNumDen`, `natQuotBracket` (= `seriesBracket`) at `w + 8` bits, an exact shift and the tail added outward; `expChunks M K` splits `M/2^(2^K)` into chunks of `2^i` bits at scale `2^(−2^(i+1))` (coarse to fine), `expChunksBracket` multiplies the chunk brackets with directed rounding, `expDyadicBracket M K w`.
 
 <a id="core-261"></a>
-### `AzFloat/Equiv/ExpBracket`
+### `AzBigExpFloat/Equiv/ExpBracket`
 
 `expTermCount_spec`, `exp_tail_le` (`Real.exp_bound` with `n! ≥ (n/2)^(n/2)`: `half_pow_half_le_factorial`, `two_pow_le_pow_mul_factorial`), `natQuotBracket_spec`, `expChunkBracket_spec` (width `≤ 2·2^(−w)`, lower end `≥ 1/2`), `expChunks_spec` (the chunk values sum to `M/2^(2^K)`, each `≤ 2^(−e)`), `expChunksBracket_spec` (relative errors `(1 ± 8·2^(−w))^length`), `pow_width_le`, `expDyadicBracket_spec`.
 
 <a id="core-262"></a>
-### `AzFloat/ExpApprox`
+### `AzBigExpFloat/ExpApprox`
 
 - **The bracket of `exp x`** (MCA §4.3.1): `floorScaled x N = ⌊|x| 2^N⌋` and `truncToAzInt` by shifts of the significand; `expReduce x W` — `k = ⌊⌊x/ln 2⌋⌋` against the lower end of `ln2Bracket W`, the bracket of `r = x − k ln 2` from `|k|` times the ends of `ln 2` (sign of `k` by subtraction or addition), at `W = expWork e w = w + 16 + max(e, 0)`; `expK w = size (w + 8)`; `expSmallBracket rl rh w` for `0 ≤ rl ≤ rh ≤ 3/4` — `expDyadicBracket` at the truncation `t = M/2^(2^K)` of `rl`, the upper end times `⌈1 + 2⌈rh − t⌉⌉` (`exp d ≤ 1 + 2d`); `expSignedBracket` (negative `r` through `exp (−r)` and a reciprocal, a bracket straddling `0` through `1 + r ≤ exp r ≤ 1 + 2r`); `expBracket x e w` (the exact shift by `k`), `expApprox` (the ends as `Roundable`s); `expBracketAt` (at the float's own exponent), `expRatBracket`/`expRatApprox` for a rational argument; `expM1Comp e = max(−e, 0)`, `expM1Bracket`/`expM1Approx` for `exp x − 1`; `expM1RatBracket`/`expM1RatApprox` for `exp q − 1`, `q` rational; `expOfBracket X w` (the exponential of a bracket of width `≤ 1`: `expBracketAt` at the lower end, the upper end widened by `⌈b · 2⌈hi − lo⌉⌉`; moved here from `Gelfond`).
 - **Tiny exponents**: `expNearOne? pos E p mode` (the rounding of `exp v` for `v ≠ 0` of known sign with `\|v\| < 2^E`, `E ≤ −(p + 72)`: one `roundingPossible` test next to `±1`, nothing computed from `v`), `nearOneExp`, `ratTinyExp`, `ratNearOne?`; used by `exp`, `expRat`, `pow2*`, `powBase*`, `pow`, `ratPow`, `powRat`, `ratPowRat` (`expNearOne?_eq`, `expNearOne?_rpow_eq`, `expNearOne?_natBase_eq`, `abs_toRat_lt_ratTinyExp`, `toRat_sign_iff`, `finiteVal_sign_iff` in the Equiv).
@@ -1402,62 +1402,62 @@ The brackets of `log₂ = ln / ln 2`: `log2Quotients b w` divides the ends of a 
 - **Large-negative path of `exp v − 1`** (2026-11-16): `expM1NearNegOne? neg N p mode` rounds `exp v − 1 ∈ (−1, −1 + 2^(−N)]` by one `expNearOne?` test (negated mode, result negated), `floatAbsFloorN`, `ratAbsFloorN` supply `N ≤ |v|`; used by the six `− 1` functions (`expM1`, `pow2M1`, `powBaseM1` and their rational forms).
 
 <a id="core-263"></a>
-### `AzFloat/Equiv/ExpApprox`
+### `AzBigExpFloat/Equiv/ExpApprox`
 
 `floorScaled_spec`, `truncToAzInt_spec`, `expK_spec`; `expReduce_spec` (`|k − x/ln 2| < 1.01` from the `ln 2` bracket at `W` bits, `|r| ≤ 0.71`, the bracket of `r` of width `≤ 2^(−w−10)` inside `[−3/4, 3/4]`, via `reduce_bounds`); `expSmallBracket_spec` (relative errors `9(K+1)u` below and `18(K+1)u` above, `u = 2^(−w)`), `expSignedBracket_spec` (`40(K+1)u` either side; `one_div_ge_of_le`/`one_div_le_of_ge` for the reciprocal), `expBracket_spec` (width `≤ expEps x w = exp x · 80(w + 9) · 2^(−w)`, `tendsto_expEps`), `irrational_exp_finiteVal` (`irrational_exp_rat`), `expApprox_spec` (strict enclosure), `expApprox_isSome_exists` (the Ziv certificate). `expOfBracket_spec` (strict lower end) and `expOfBracket_spec_width` (width `expOfBracketEps v (hi − lo) w = expEps v w + exp v (24 (hi − lo) + 2^(−w)/4)`). The specs are proven for a fit bracket or supplier of `ln 2` (`Ln2BracketFor`, `Ln2Supplier` in `Equiv/Ln2Bracket`): `expReduceBy_spec`, `expBracketBy_spec`, `expBracketAtBy_spec`, `expOfBracketBy_spec(_width)`, `expM1BracketBy_spec`, `ln2Supplier_ln2Reuse`; the unsuffixed ones are corollaries. `log_one_sub_bound`, `expM1NearNegOne?_eq`, `floatAbsFloorN_le`, `ratAbsFloorN_le`, `half_le_abs_mul`.
 
 <a id="core-264"></a>
-### `AzFloat/Exp`
+### `AzBigExpFloat/Exp`
 
-**The exponential function**: `expPrecRound x p mode`, `exp x` — the certified Ziv loop (`zivLoopCertified`, no fuel) on `expApprox`, total because `exp x` is irrational for every finite float `x` and the bracket shrinks; IEEE/MPFR special values (`exp NaN = NaN`, `exp ∞ = ∞`, `exp (−∞) = 0`, `exp 0 = 1` exactly). Tests: `AzFloat/Tests/Exp`.
+**The exponential function**: `expPrecRound x p mode`, `exp x` — the certified Ziv loop (`zivLoopCertified`, no fuel) on `expApprox`, total because `exp x` is irrational for every finite float `x` and the bracket shrinks; IEEE/MPFR special values (`exp NaN = NaN`, `exp ∞ = ∞`, `exp (−∞) = 0`, `exp 0 = 1` exactly). Tests: `AzBigExpFloat/Tests/Exp`.
 
 <a id="core-265"></a>
-### `AzFloat/ExpRat`
+### `AzBigExpFloat/ExpRat`
 
-**The exponential of a rational**: `expRatPrecRound q p mode`, `expRat q p` — the certified Ziv loop on `expRatApprox` (in `AzFloat/ExpApprox`: `expBracketAt` of the float `⌊q⌋_W` below `q` at `W = w + 16 + size (num q)`, one run of `expBracket`, the upper end widened by the factor `1 + 2^(−w−14) ≥ exp (q − ⌊q⌋_W)` as `⌈hi + hi >>> (w + 14)⌉`), total because `exp q` is irrational for every rational `q ≠ 0`; `exp 0 = 1` exactly. Tests: `AzFloat/Tests/ExpRat`.
+**The exponential of a rational**: `expRatPrecRound q p mode`, `expRat q p` — the certified Ziv loop on `expRatApprox` (in `AzBigExpFloat/ExpApprox`: `expBracketAt` of the float `⌊q⌋_W` below `q` at `W = w + 16 + size (num q)`, one run of `expBracket`, the upper end widened by the factor `1 + 2^(−w−14) ≥ exp (q − ⌊q⌋_W)` as `⌈hi + hi >>> (w + 14)⌉`), total because `exp q` is irrational for every rational `q ≠ 0`; `exp 0 = 1` exactly. Tests: `AzBigExpFloat/Tests/ExpRat`.
 
 <a id="core-266"></a>
-### `AzFloat/Equiv/ExpRat`
+### `AzBigExpFloat/Equiv/ExpRat`
 
 **`expRatPrecRound_eq`** (`= roundVal p mode (Spec.exp (toRat q))`). In `Equiv/ExpApprox`: `expBracketAt_spec`, `expRatBracket_spec` (`q − ⌊q⌋_W ≤ 2^(−w−15)` from `abs_toRat_lt`, width `≤ expRatEps q w = 2 expEps q w`, `tendsto_expRatEps`), `irrational_exp_toRat`, `expRatApprox_spec`, `expRatApprox_isSome_exists`.
 
 <a id="core-267"></a>
-### `AzFloat/ExpM1`
+### `AzBigExpFloat/ExpM1`
 
-**`exp x − 1`** (MPFR's `expm1`): `expM1PrecRound x p mode`, `expM1 x` — the certified Ziv loop on `expM1Approx` (in `AzFloat/ExpApprox`: `expM1Bracket x e w` — for `w ≤ max(−e, 0)`, so `|x| < 2^(−w)`, the bracket `[x, ⌈x + |x| 2^e⌉]` from `x ≤ exp x − 1 ≤ x + x²`, no series; otherwise `expBracket` at the compensated working precision `w + max(−e, 0)` with `1` subtracted outward, against the cancellation), total because `exp x − 1` is irrational for every finite float `x`; specials `expM1 (+∞) = +∞`, `expM1 (−∞) = −1`, `expM1 0 = 0` exactly. Tests: `AzFloat/Tests/ExpM1`.
+**`exp x − 1`** (MPFR's `expm1`): `expM1PrecRound x p mode`, `expM1 x` — the certified Ziv loop on `expM1Approx` (in `AzBigExpFloat/ExpApprox`: `expM1Bracket x e w` — for `w ≤ max(−e, 0)`, so `|x| < 2^(−w)`, the bracket `[x, ⌈x + |x| 2^e⌉]` from `x ≤ exp x − 1 ≤ x + x²`, no series; otherwise `expBracket` at the compensated working precision `w + max(−e, 0)` with `1` subtracted outward, against the cancellation), total because `exp x − 1` is irrational for every finite float `x`; specials `expM1 (+∞) = +∞`, `expM1 (−∞) = −1`, `expM1 0 = 0` exactly. Tests: `AzBigExpFloat/Tests/ExpM1`.
 
 <a id="core-268"></a>
-### `AzFloat/Equiv/ExpM1`
+### `AzBigExpFloat/Equiv/ExpM1`
 
 `Spec.expM1` (`∞ ↦ ∞`, `−∞ ↦ −1`, `expM1_coe/top/bot`); **`expM1PrecRound_eq_liftVal`**. In `Equiv/ExpApprox`: `expM1Bracket_spec` (width `≤ expM1Eps x c w = (2 exp x · 80 (w + c + 9) + |exp x − 1| + 2|x|) 2^(−w)`, `tendsto_expM1Eps`), `irrational_exp_sub_one_finiteVal`, `expM1Approx_spec`, `expM1Approx_isSome_exists`.
 
 <a id="core-269"></a>
-### `AzFloat/ExpM1Rat`
+### `AzBigExpFloat/ExpM1Rat`
 
-**`exp q − 1` for a rational `q`**: `expM1RatPrecRound q p mode`, `expM1Rat q p` — the certified Ziv loop on `expM1RatApprox` (in `AzFloat/ExpApprox`: `expM1Bracket` at the float `⌊q⌋_W` below `q`, `W = w + 16 + size (num q)`, with the exponent `⌊log₂ |q|⌋ + 2` of `q` itself for the cancellation compensation, the upper end widened by `⌈hi + 1⌉ <<< (e + 2 − W) ≥ 2 (q − ⌊q⌋_W) exp ⌊q⌋_W`, a correction proportional to `|q|`), total because `exp q − 1` is irrational for every rational `q ≠ 0`; `exp 0 − 1 = 0` exactly. Tests: `AzFloat/Tests/ExpM1Rat`.
+**`exp q − 1` for a rational `q`**: `expM1RatPrecRound q p mode`, `expM1Rat q p` — the certified Ziv loop on `expM1RatApprox` (in `AzBigExpFloat/ExpApprox`: `expM1Bracket` at the float `⌊q⌋_W` below `q`, `W = w + 16 + size (num q)`, with the exponent `⌊log₂ |q|⌋ + 2` of `q` itself for the cancellation compensation, the upper end widened by `⌈hi + 1⌉ <<< (e + 2 − W) ≥ 2 (q − ⌊q⌋_W) exp ⌊q⌋_W`, a correction proportional to `|q|`), total because `exp q − 1` is irrational for every rational `q ≠ 0`; `exp 0 − 1 = 0` exactly. Tests: `AzBigExpFloat/Tests/ExpM1Rat`.
 
 <a id="core-270"></a>
-### `AzFloat/Equiv/ExpM1Rat`
+### `AzBigExpFloat/Equiv/ExpM1Rat`
 
 **`expM1RatPrecRound_eq`** (`= roundVal p mode (Spec.expM1 (toRat q))`). In `Equiv/ExpApprox`: `expM1Rat_width` (the real arithmetic of the widened end), `expM1Eps_le` (the bound at `⌊q⌋_W` in terms of `q`), `expM1RatBracket_spec` (width `≤ expM1RatEps q c w`, `tendsto_expM1RatEps`; `Int.zpow_log_le_self`/`Int.lt_zpow_succ_log_self` for the exponent), `irrational_exp_sub_one_toRat`, `expM1RatApprox_spec`, `expM1RatApprox_isSome_exists`.
 
 <a id="core-271"></a>
-### `AzFloat/Pow2Bracket`
+### `AzBigExpFloat/Pow2Bracket`
 
 **The bracket of `2^x`**: `absLn2Bracket x W` (`|x|` times the ends of `ln2Bracket W`), `ln2MulBracket x e w` (at `expWork e w`, ends swapped and negated for `x < 0`), `pow2Bracket = expOfBracket` of it, `pow2Approx`; for a rational `q`, `absLn2RatBracket q W` (the floats below and above `|q|` times the ends of `ln2Bracket W`), `ln2MulRatBracket q w` (at `w + 16 + size (num q)`), `pow2RatBracket`, `pow2RatApprox`; for `2^x − 1`, `expM1OfBracket X e w` (the `exp v − 1` analogue of `expOfBracket`: `expM1Bracket` at the lower end, the upper end widened by `⌈(b + 1) · 2d⌉`), `pow2M1Bracket x e w` (`expM1OfBracket` of the bracket of `x ln 2` at the compensated precision `w + max(−e, 0)`), `pow2M1Approx`; for a rational `q`, `pow2M1RatExp q = ⌊log₂ \|q\|⌋ + 1`, `pow2M1RatBracket` (`expM1OfBracket` of `ln2MulRatBracket` at the compensated precision), `pow2M1RatApprox`. Since 2026-11-16 `absLn2Bracket`, `ln2MulBracket`, `ln2MulRatBracket` take the bracket `L` of `ln 2`, computed once per Ziv step and passed on to the exponential through `ln2Reuse` (`expOfBracketBy`, `expM1OfBracketBy`).
 
 <a id="core-272"></a>
-### `AzFloat/Equiv/Pow2Bracket`
+### `AzBigExpFloat/Equiv/Pow2Bracket`
 
 - `irrational_two_rpow_of_dyadic` (`2^x` irrational for a non-integer dyadic `x`: `2^x = 2^⌊x⌋ · 2^f`, `(2^f)^(2^J)` an integer, `1 < 2^f < 2`, `irrational_nrt_of_notint_nrt`), `exists_dyadic_of_finiteVal`, `ln2MulBracket_spec` (width `≤ 2^(−w)`), `two_rpow_eq_exp`, `pow2Bracket_spec` (width `pow2Eps x w = expOfBracketEps (x ln 2) 2^(−w) w`, `tendsto_exp2Eps`), `pow2Approx_spec`, `pow2Approx_isSome_exists`; `irrational_two_rpow_of_rat` (the general `x = N/D`, of which the dyadic lemma is the case `D = 2^J`), `ln2MulRatBracket_spec` (width `≤ 2^(−w)` from `|q| < 2^(size (num q))` and the rounding errors `≤ 2 |q| 2^(−W)` of `ofAzRatRound`), `pow2RatBracket_spec` (width `pow2Eps q w`), `irrational_two_rpow_toRat` (`den ≠ 1`), `pow2RatApprox_spec`, `pow2RatApprox_isSome_exists`; `expM1OfBracket_width` (the real arithmetic: the upper end encloses `exp v − 1`, width `≤ 2D + 32 exp lo · δ + \|exp lo − 1\| u` for a bracket of width `δ ≤ 1/64`), `half_pow_comp_le` (`2^(−w−c) ≤ 2^(−64) 2^e`), `expM1RatEps_slack`, the generic `expM1OfBracket_spec_of_bounds` (any bracket `[lo, hi]` of `v` of width `δ ≤ 1/64` with `\|lo\| < 2^e`, `\|lo\| ≤ 2\|v\|`: width `(2/3) expM1RatEps v c w + (\|exp v − 1\| + exp v) 2^(−w) + 32 exp v · δ`, via `expM1Eps_le`), `expM1OfBracket_spec` (a bracket of `x ln 2` of width `≤ 2^(−w−c)` with `2^(e−1) ≤ \|x\| < 2^e`: width `expM1RatEps (x ln 2) c w`), `pow2M1Bracket_spec` (width `pow2M1Eps x c w = expM1RatEps (x ln 2) c w`), `irrational_two_rpow_sub_one_finiteVal`, `pow2M1Approx_spec`, `pow2M1Approx_isSome_exists`; `pow2M1RatExp_bounds`, `pow2M1RatBracket_spec`, `irrational_two_rpow_sub_one_toRat`, `pow2M1RatApprox_spec`, `pow2M1RatApprox_isSome_exists`.
 
 <a id="core-273"></a>
-### `AzFloat/Pow2M1`
+### `AzBigExpFloat/Pow2M1`
 
-**`2^x − 1`**: `pow2M1PrecRound x p mode`, `pow2M1 x` — an integer `x` gives the exact `2^n − 1` (`subPrecRound (powerOf2 (truncToAzInt x)) one`, one correctly rounded subtraction); otherwise the certified Ziv loop (no fuel) over `pow2M1Approx`; specials `+∞ ↦ +∞`, `−∞ ↦ −1`, `0 ↦ 0`. Tests: `AzFloat/Tests/Pow2M1`.
+**`2^x − 1`**: `pow2M1PrecRound x p mode`, `pow2M1 x` — an integer `x` gives the exact `2^n − 1` (`subPrecRound (powerOf2 (truncToAzInt x)) one`, one correctly rounded subtraction); otherwise the certified Ziv loop (no fuel) over `pow2M1Approx`; specials `+∞ ↦ +∞`, `−∞ ↦ −1`, `0 ↦ 0`. Tests: `AzBigExpFloat/Tests/Pow2M1`.
 
 <a id="core-274"></a>
-### `AzFloat/PowBaseBracket`
+### `AzBigExpFloat/PowBaseBracket`
 
 - **The bracket of `u^x`** for a 64-bit natural base `u ≥ 2`: `absMulBracket`/`mulBracketSigned` (`x` times a nonnegative bracket, directed products, ends swapped and negated for `x < 0`), `lnBaseMulBracket x e u w` (`x` times `lnBaseBracket u` at `expWork e w`), `powBaseBracket = expOfBracket` of it, `powBaseApprox`; `powBaseW₀ e u = 88 + max(e, 0) + \|exponent of u\|` and `powBaseStart e u p = max (p + zivGuardBits) (powBaseW₀ e u)` (the Ziv loop starts at the guard-bit precision, or at `W₀` when that is larger — the start precisions of the whole family were retuned to this form 2026-11-09); `powBaseExact? x u` (`some (r, n)` with `u^x = r^n` when `s x` is an integer, `u = r^s` with `r` the primitive root `maxRootBase`); for a rational `q`: `absMulRatBracket` (the floats below and above `\|q\|` times a nonnegative bracket), `lnBaseMulRatBracket q u w` (at `w + 16 + size (num q)` bits), `powBaseRatBracket`, `powBaseRatApprox`, `powBaseRatW₀`/`powBaseRatStart` (`88 + size (num q) + \|eb\|`), `powBaseRatExact?`; for `u^x − 1`: `powBaseM1Exp e = e + 6`, `powBaseM1Bracket x e u w` (`expM1OfBracket` at the exponent `e + 6` of the bracket of `x ln u` at the compensated precision `w + max(−e − 6, 0)`), `powBaseM1Approx`, `powBaseM1W₀`/`powBaseM1Start` (`88 + \|e\| + \|eb\|`); for a rational `q`: `powBaseM1RatBracket q u w` (at the exponent `pow2M1RatExp q + 6`), `powBaseM1RatApprox`, `powBaseM1RatW₀`/`powBaseM1RatStart` (`88 + \|pow2M1RatExp q\| + size (num q) + \|eb\|`).
 - The starting precisions (`powBaseW₀`, `powBaseRatW₀`, `powBaseM1W₀`, `powBaseM1RatW₀`, and `powW₀` of `x^y`) are `lnMulW₀ n = min (88 + n) (110 + 6 size (n + 24))` (`ExpApprox`), logarithmic in the exponent of `x`: a huge `x` raises the precision of the bracket of `x ln u` once, not that of the final exponential.
@@ -1465,234 +1465,234 @@ The brackets of `log₂ = ln / ln 2`: `log2Quotients b w` divides the ends of a 
 - Since 2026-11-16 `lnBaseMulBracket B x e w` and `lnBaseMulRatBracket B q w` take the bracket `B` of `ln u` (`lnBaseBracketWith K u W`), and the four brackets share one `LnConsts` `K = powLnConsts W` (`LnBracket.lean`) between the logarithm and the reduction of the exponential (`K.ln2At`).
 
 <a id="core-275"></a>
-### `AzFloat/Equiv/PowBaseBracket`
+### `AzBigExpFloat/Equiv/PowBaseBracket`
 
 - `pow_ne_pow_of_not_pow` (`M^D ≠ r^N` for `0 < N < D`, `r` not a perfect power: divide the exponents by their gcd, `Nat.exists_eq_pow_of_exponent_coprime_of_pow_eq_pow`), `irrational_rpow_of_rat_of_not_pow` (`r^y` irrational for a non-integer rational `y`: `r^fract y` is not an integer, `irrational_nrt_of_notint_nrt`), `lnBaseMulBracket_spec` (width `mulLnEps e eb w = lnEps (\|eb\| + 16 + max(e, 0)) w + 2^(−w)`: the `|x| < 2^max(e, 0)` factor is absorbed by the `expWork` precision), `two_pow_54_mul_pow5_le`, `mulLnEps_le_inv256`/`mulLnEps_le_one`, `powBaseBracket_spec` (width `powBaseEps`), `powBaseExact?_some`, `irrational_of_powBaseExact?_none`, `powBaseApprox_spec`, `powBaseApprox_isSome_exists`; `lnBaseMulRatBracket_spec` (width `mulLnEps (size (num q)) eb w`: `b d − a c = b (d − c) + (b − a) c` with the floats `a ≤ \|q\| ≤ b` of relative error `2^(1−W)`), `powBaseRatBracket_spec`, `powBaseRatExact?_some`, `irrational_of_powBaseRatExact?_none` (`irrational_rpow_of_rat_of_not_pow` at `D = den (s q)`), `powBaseRatApprox_spec`, `powBaseRatApprox_isSome_exists`; `expM1Comp_powBaseM1Exp_le` (`c + max(e, 0) ≤ \|e\|`), `mulLnEps_comp_le_of`/`mulLnEps_comp_le` (the compensated bracket of `x ln u` has width `≤ 2^e / 4` from `88 + B + \|eb\|` bits, `B ≥ c + max(E, 0)`: `(1/2)^max(−e−6, 0) ≤ 64 · 2^e`, `2^53 w^5 + 2^8 ≤ 2^w`), `powBaseM1Eps`, `powBaseM1Bracket_spec` (through `expM1OfBracket_spec_of_bounds`), `powBaseM1Approx_spec`, `powBaseM1Approx_isSome_exists`, `irrational_sub_one_of_powBaseExact?_none`; `powBaseM1RatBracket_spec` (`B = \|pow2M1RatExp q\| + size (num q)`), `powBaseM1RatApprox_spec`, `powBaseM1RatApprox_isSome_exists`, `irrational_sub_one_of_powBaseRatExact?_none`.
 - `mulLnEps_le_inv256_of_lnMulW₀`, `mulLnEps_comp_le_of_lnMulW₀` (the logarithmic thresholds, from `mulLnEps_le_inv256_of_size'`, `mulLnEps_comp_le_of_size`); `powBaseExactSkip_spec`, `odd_mul_small_ne`.
 
 <a id="core-276"></a>
-### `AzFloat/Pow`
+### `AzBigExpFloat/Pow`
 
 - **`x^y` for floats `x` and `y`**: `powPrecRound x y p mode`, `pow x y`; `powIntPrecRound x n p mode`, `powInt x n` (an `AzInt` exponent: `powIntOrZiv` for a finite `x`, `n ≠ 0`; the exact `powIntExactPrecRound` for the special values; huge `\|n\|` never forms `m^\|n\|`, 2026-11-10); `isOddInteger y` (parity read off the exponent and trailing zeros), `negOnePow`, `powIntOfFloat` (integer `y`: `±1` for `x = −1` without converting `y`, else `powIntOrZiv`); `natPowOrZiv r n` (`r^n` for a natural `r` through `powIntOrZiv`, used by the natural-base powers).
 - Integer exponents (`isInteger`/`truncToAzInt`): `powIntOrZiv` — the exact `powIntExactPrecRound` when `|n| (size m' − 1) ≤ p + 1` for the odd part `m'` of the significand (`powIntCheap`; the power may then be a float or a midpoint), otherwise Ziv's loop on `powApprox` (`exp (n ln |x|)`, sign `(−1)^n`), certified because such a power is never a rounding boundary.
 - Non-integer exponents with `x > 0`: `powExact?` (`x = m 2^t`, `y = N/2^J`; rational iff `2^J ∣ t` and `m = u^(2^J)`, then `x^y = (u 2^(t/2^J))^N` as an integer power), Ziv's loop certified by irrationality otherwise; `x < 0` gives `NaN`.
 - Special values after IEEE 754 / Malachite without negative zero: `x^0 = 1`, `1^y = 1` even for `NaN`; `x^(±∞)` by `\|x\|` against `1` (`(±1)^(±∞) = 1`); `(±∞)^y`, `0^y` by the sign of `y`, `(−∞)^y = −∞` for positive odd integers `y`.
 - `3^(10^11)` at 10 bits takes 34 ms (no exact power of a huge exponent is ever formed).
-- Tests: `AzFloat/Tests/Pow`. All start precisions of the family are `max (p + zivGuardBits) W₀` (tuning pass 2026-11-09).
+- Tests: `AzBigExpFloat/Tests/Pow`. All start precisions of the family are `max (p + zivGuardBits) W₀` (tuning pass 2026-11-09).
 - Benchmarks: `az_float_pow` (the five drivers and the pieces of a bracket), `az_float_pow_width` (bits lost per piece), `az_float_pow_first` (first-attempt success).
 
 <a id="core-277"></a>
-### `AzFloat/Equiv/Pow`
+### `AzBigExpFloat/Equiv/Pow`
 
 `Spec.powVal`, `Spec.pow` (on `Option EReal`: `x^0 = 1`, `1^y = 1`, `NaN` propagation, IEEE infinities and zeros, the real `rpow` for `a > 0` or an integer `b`, `none` for a negative `a` and a non-integer `b`), `eqIEEE_one_iff`, `eqIEEE_abs_one_iff`, `sign_and_ne_zero_iff`, `abs_finiteVal_lt_one_iff`, `finiteVal_zpow_eq_sign_mul`, `isInteger_and_odd_iff`, `powIntOrZiv_eq`, `isOddInteger_iff`, `negOnePow_eq`, `powIntOfFloat_eq`, **`powIntPrecRound_eq_liftVal`** (the public `x^n`), **`powPrecRound_eq`** (`= roundVal p mode (Spec.pow x.toVal y.toVal)`, every mode, no fuel).
 
 <a id="core-278"></a>
-### `AzFloat/PowBracket`
+### `AzBigExpFloat/PowBracket`
 
 **The bracket of `b^y`**: `mulBracketAny y B W` (`y` times a bracket of any signs, ends swapped for `y < 0`), `lnMulBracket b eb y ey w` (`y` times `lnBracket b eb` at `W = expWork ey w`), `powBracket = expOfBracket` of it, `powApprox neg` (the ends as `Roundable`s, negated and swapped for a negative result), `powW₀ ey eb = 88 + max(ey, 0) + \|eb\|`, `powStart`. **Exact powers**: `splitOdd m = (odd part, 2-adic valuation)`, `iterSqrt`/`oddPow2Root m J` (the `2^J`-th root of an odd `m` by `J` square roots, impossible for `J ≥ size m`, `m ≥ 3`), `powExact? ex mx sy ey my`, `powIntCheap m n p` (`\|n\| (size m' − 1) ≤ p + 1`), `natPowM1Cheap r n p` (`\|n\| (size m' − 1) ≤ p + 3 + 2 size r + size \|n\|`, the test for `r^n − 1`).
 
 <a id="core-279"></a>
-### `AzFloat/Equiv/PowBracket`
+### `AzBigExpFloat/Equiv/PowBracket`
 
 `mulFloor_abs`/`mulCeiling_abs` (directed products of any sign), `abs_log_finiteVal_le` (`\|ln b\| ≤ \|eb\| + 1`), `lnMulBracket_spec` (width `≤ mulLnEps ey eb w`, the natural-base bound), `powBracket_spec`, `powApprox_spec`, `powApprox_isSome_exists` (certificate for any result outside `floatSet (p+1)`); non-boundaries `odd_mul_two_pow_inj`, `odd_eq_of_mul_two_zpow_eq`, `not_mem_floatSet_of_odd_mul` (`±a 2^k`, `a ≥ 2^(p+1)` odd), `not_mem_floatSet_of_div_odd` (`±2^k/a`, `a ≥ 3` odd), `not_mem_floatSet_of_not_cheap`; `splitOdd_spec`, `iterSqrt_some/none`, `oddPow2Root_some/none`; `irrational_natCast_rpow_div_of_not_pow` (`M^(N/D)` irrational for `M` not a `D`-th power, `gcd(D, N) = 1`: `irrational_nrt_of_notint_nrt` + `Nat.exists_eq_pow_of_exponent_coprime_of_pow_eq_pow`), **`irrational_dyadic_rpow`** (`(m 2^t)^(N/2^J)` irrational unless `2^J ∣ t` and `m` is a `2^J`-th power; the base is scaled to a natural number and the exponent sign handled by `irrational_inv_iff`), `powExact?_some`, `irrational_of_powExact?_none`; for the natural-base `r^n − 1`: `not_mem_floatSet_of_div_odd_coprime`, `padicValNat_two_pow_sub_one_le` (**lifting the exponent**: `v₂(r^a − 1) + 3 ≤ 2 size r + size a` for odd `r ≥ 3`, from Mathlib's `padicValNat.pow_two_sub_pow` at `2a`), `not_mem_floatSet_natPow_sub_one`, the non-strict `powBaseM1Approx_spec'`/`powBaseM1RatApprox_spec'` and the certificates `powBaseM1Approx_isSome_exists_of_not_cheap`/`powBaseM1RatApprox_isSome_exists_of_not_cheap`.
 
 <a id="core-280"></a>
-### `AzFloat/RatPow`
+### `AzBigExpFloat/RatPow`
 
-**`q^y` for a rational `q` and a float `y`**: `ratPowPrecRound q y p mode`, `ratPowFloat q y p`. The structure of `powPrecRound` with the base `±a/b` in lowest terms: integer exponents through `ratPowIntOrZiv` (one correctly rounded division of the exact floats `a'^|n| 2^(c_a|n| − c_b|n|)` and `b'^|n|` when both `a^n`, `b^n` pass `powIntCheap`, Ziv's loop on `ratPowApprox` otherwise, certified by `not_mem_floatSet_ratPow_of_not_cheap`); non-integer exponents with `q > 0` through `ratPowExact?` (rational iff `a`, `b` are both `2^J`-th powers, then `(u/v)^N`) or Ziv's loop certified by irrationality; `q < 0` gives `NaN`; the special values of `powPrecRound` (`q^(±∞)` by `num` against `den`). `mkPosRat a b` builds the positive rational of coprime `a`, `b`. Tests: `AzFloat/Tests/RatPow`.
+**`q^y` for a rational `q` and a float `y`**: `ratPowPrecRound q y p mode`, `ratPowFloat q y p`. The structure of `powPrecRound` with the base `±a/b` in lowest terms: integer exponents through `ratPowIntOrZiv` (one correctly rounded division of the exact floats `a'^|n| 2^(c_a|n| − c_b|n|)` and `b'^|n|` when both `a^n`, `b^n` pass `powIntCheap`, Ziv's loop on `ratPowApprox` otherwise, certified by `not_mem_floatSet_ratPow_of_not_cheap`); non-integer exponents with `q > 0` through `ratPowExact?` (rational iff `a`, `b` are both `2^J`-th powers, then `(u/v)^N`) or Ziv's loop certified by irrationality; `q < 0` gives `NaN`; the special values of `powPrecRound` (`q^(±∞)` by `num` against `den`). `mkPosRat a b` builds the positive rational of coprime `a`, `b`. Tests: `AzBigExpFloat/Tests/RatPow`.
 
 <a id="core-281"></a>
-### `AzFloat/RatPowBracket`
+### `AzBigExpFloat/RatPowBracket`
 
 **The bracket of `q^y`** for a rational `q > 0`: `lnRatMulBracket q y ey w` (`y` times the bracket of `ln q` from `⌊q⌋_W`, `lnFloorBracket`, at `W = expWork ey w`), `ratPowBracket = expOfBracket` of it, `ratPowApprox neg`, `ratPowE q = 2 (size num + size den) + 2 ≥ ⌊2 \|ln q\|⌋ + 2`, `ratPowW₀ ey q = 88 + max(ey, 0) + ratPowE q`, `ratPowStart`. **Exact powers**: `natPow2Root? m J` (the `2^J`-th root of any natural: `oddPow2Root` of the odd part and divisibility of the power-of-two exponent), `ratPowExact? a b sy ey my`, `ratPowIntCheap a b n p = powIntCheap a n p && powIntCheap b n p`. Since 2026-11-16 `ratPowW₀ = lnMulW₀ (max(ey, 0) + ratPowE q)` (logarithmic), and `lnRatMulBracket K` uses `lnFloorBracketWith K` with the constants `ratPowLnConsts q W` shared with the exponential; `powBracket`, `powRatBracket`, `ratPowRatBracket` likewise.
 
 <a id="core-282"></a>
-### `AzFloat/Equiv/RatPowBracket`
+### `AzBigExpFloat/Equiv/RatPowBracket`
 
 `mulBracketAny_spec` (`y` times any bracket, width `\|y\| (d − c) + 2 \|y\| (\|c\| + \|d\|) 2^(−W)`), `log_nat_lt_size`, `abs_log_div_le` (`\|ln (a/b)\| ≤ size a + size b`), `lnRatMulBracket_spec` (width `≤ mulLnEps ey (ratPowE q) w`, from `lnFloorBracket_spec` and `lnRatEps`), `ratPowBracket_spec`, `ratPowApprox_spec`, `ratPowApprox_isSome_exists`; `natPow2Root?_some/none`; **`irrational_div_rpow_of_not_pow`** (`(a/b)^(N/2^J)` irrational for coprime `a`, `b` not both `2^J`-th powers: `a/b = a b^(2^J−1) / (b^(2^J))`, `irrational_natCast_rpow_div_of_not_pow` and `exists_eq_pow_of_mul_eq_pow`), `ratPowExact?_some` (roots nonzero and coprime, `(a/b)^y = (u/v)^N`), `irrational_of_ratPowExact?_none`, `not_mem_floatSet_ratPow_of_not_cheap` (odd denominator `≥ 3`, or an odd numerator part of more than `p + 1` bits).
 
 <a id="core-283"></a>
-### `AzFloat/PowRat`
+### `AzBigExpFloat/PowRat`
 
-**`x^q` for a float `x` and a rational `q`**: `powRatPrecRound x q p mode`, `powRat x q p`. The structure of `powPrecRound` with the exponent `±num/den` in lowest terms: `den = 1` through `powIntOrZiv` with `n = ±num`; `den ≥ 2` and `x > 0` through `powRatExact?` (rational iff `den ∣ t` and the odd part of the significand is a `den`-th power, then `(u 2^(t/den))^(±num)` as an integer power) or Ziv's loop on `powRatApprox` certified by irrationality; `x < 0` gives `NaN`; the special values of `powPrecRound` (`(−∞)^q = −∞` iff `den = 1` and `num` odd). Tests: `AzFloat/Tests/PowRat`.
+**`x^q` for a float `x` and a rational `q`**: `powRatPrecRound x q p mode`, `powRat x q p`. The structure of `powPrecRound` with the exponent `±num/den` in lowest terms: `den = 1` through `powIntOrZiv` with `n = ±num`; `den ≥ 2` and `x > 0` through `powRatExact?` (rational iff `den ∣ t` and the odd part of the significand is a `den`-th power, then `(u 2^(t/den))^(±num)` as an integer power) or Ziv's loop on `powRatApprox` certified by irrationality; `x < 0` gives `NaN`; the special values of `powPrecRound` (`(−∞)^q = −∞` iff `den = 1` and `num` odd). Tests: `AzBigExpFloat/Tests/PowRat`.
 
 <a id="core-284"></a>
-### `AzFloat/PowRatBracket`
+### `AzBigExpFloat/PowRatBracket`
 
 **The bracket of `b^q`** for a rational exponent: the rational enters through the float `⌊q⌋_W` below it — `lnMulRatBracket b eb q w` is `lnMulBracket b eb ⌊q⌋_W eq w` (`eq = ratExpBound q = size num − size den + 2`, an exponent bound for `|q|`) widened by the slack `powRatSlack q eb W = 2^(eq + size(\|eb\| + 1) + 1 − W)` covering `\|q − ⌊q⌋_W\| \|ln b\|`; `powRatBracket = expOfBracket` of it, `powRatApprox neg`, `powRatW₀ q eb = powW₀ eq eb + size(\|eb\| + 1) + 1`, `powRatStart`. **Exact powers**: `oddRootD m D` (the `D`-th root of an odd `m` by `AzNat.rootInt` and a check; `1` for `m = 1`, none for `D ≥ size m`), `powRatExact? ex mx q`.
 
 <a id="core-285"></a>
-### `AzFloat/Equiv/PowRatBracket`
+### `AzBigExpFloat/Equiv/PowRatBracket`
 
 `abs_toRat_lt_two_zpow` (`\|q\| < 2^(eq − 1)`), `abs_add_one_lt_two_pow_size`, `toVal_powRatSlack`, `powRatEps q eb w = 2 mulLnEps eq eb w + 2^(size(\|eb\|+1)) 2^(−w)` with `tendsto_powRatEps`, `powRatEps_le_one`, `lnMulRatBracket_spec` (from `lnMulBracket_spec` at `⌊q⌋_W`, `subFloor_abs`/`addCeiling_abs` for the widened ends), `powRatBracket_spec`, `tendsto_powRatBracketEps`, `powRatApprox_spec`, `powRatApprox_isSome_exists`; `oddRootD_some/none` (`AzNat.rootIntNat_pow_eq_iff`), **`irrational_dyadic_rpow_gen`** (`(m 2^t)^(N/D)` irrational for odd `m`, `gcd(D, N) = 1`, `D ≥ 2`, unless `D ∣ t` and `m` is a `D`-th power), `mkNorm_ne_zero`, `coe_toRat_eq_mkNorm_div`, `powRatExact?_some`, `irrational_of_powRatExact?_none`.
 
 <a id="core-286"></a>
-### `AzFloat/RatPowRat`
+### `AzBigExpFloat/RatPowRat`
 
-**`q^r` for rationals `q` and `r`**: `ratPowRatPrecRound q r p mode`, `ratPowRat q r p`. `ratPowPrecRound` and `powRatPrecRound` combined, with `q = ±a/b`, `r = ±N/D` in lowest terms: `D = 1` through `ratPowIntOrZiv` with `n = ±N` (sign `(−1)^n` for `q < 0`); `D ≥ 2` and `q > 0` through `ratPowRatExact?` (rational iff `a`, `b` are both `D`-th powers, then `(u/v)^(±N)` as an integer power) or Ziv's loop on `ratPowRatApprox` certified by irrationality; `q < 0` gives `NaN`; the special values of `powPrecRound`. Tests: `AzFloat/Tests/RatPowRat`.
+**`q^r` for rationals `q` and `r`**: `ratPowRatPrecRound q r p mode`, `ratPowRat q r p`. `ratPowPrecRound` and `powRatPrecRound` combined, with `q = ±a/b`, `r = ±N/D` in lowest terms: `D = 1` through `ratPowIntOrZiv` with `n = ±N` (sign `(−1)^n` for `q < 0`); `D ≥ 2` and `q > 0` through `ratPowRatExact?` (rational iff `a`, `b` are both `D`-th powers, then `(u/v)^(±N)` as an integer power) or Ziv's loop on `ratPowRatApprox` certified by irrationality; `q < 0` gives `NaN`; the special values of `powPrecRound`. Tests: `AzBigExpFloat/Tests/RatPowRat`.
 
 <a id="core-287"></a>
-### `AzFloat/RatPowRatBracket`
+### `AzBigExpFloat/RatPowRatBracket`
 
 **The bracket of `q^r`** for rationals: `lnRatMulRatBracket q r w` is the rational-base `lnRatMulBracket q ⌊r⌋_W er w` (`er = ratExpBound r`) widened by the slack `ratPowRatSlack r q W = 2^(er + size(size a + size b) + 1 − W)` covering `\|r − ⌊r⌋_W\| \|ln q\|`; `ratPowRatBracket = expOfBracket` of it, `ratPowRatApprox neg`, `ratPowRatW₀ r q = ratPowW₀ er q + size(size a + size b) + 1`, `ratPowRatStart`. **Exact powers**: `natRootD? m D` (the `D`-th root of any natural: `oddRootD` of the odd part and `D ∣` the power-of-two exponent), `ratPowRatExact? a b r` (`some (u, v, ±N)` when both roots exist).
 
 <a id="core-288"></a>
-### `AzFloat/Equiv/RatPowRatBracket`
+### `AzBigExpFloat/Equiv/RatPowRatBracket`
 
 `toVal_ratPowRatSlack`, `ratPowRatEps r q w = 2 mulLnEps er (ratPowE q) w + 2^(size(size a + size b)) 2^(−w)` with `tendsto_ratPowRatEps`, `ratPowRatEps_le_one`, `lnRatMulRatBracket_spec` (from `lnRatMulBracket_spec` at `⌊r⌋_W` and `abs_log_div_le`), `ratPowRatBracket_spec`, `tendsto_ratPowRatBracketEps`, `ratPowRatApprox_spec`, `ratPowRatApprox_isSome_exists`; `natRootD?_some/none`; **`irrational_div_rpow_of_not_pow_gen`** (`(a/b)^(N/D)` irrational for coprime `a`, `b` not both `D`-th powers, `gcd(D, N) = 1`, `D ≥ 2`), `ratPowRatExact?_some` (roots nonzero and coprime, `(a/b)^r = (u/v)^N`), `irrational_of_ratPowRatExact?_none`.
 
 <a id="core-289"></a>
-### `AzFloat/PowBase`
+### `AzBigExpFloat/PowBase`
 
-**`u^x` for a natural base**: `powBasePrecRound u x p mode`, `powBase u x` — a rational `u^x` (`powBaseExact?`) is the exact `r^n` rounded once (`setPrecRound (ofAzNat (r^n))`, or `divPrecRound one (r^\|n\|)` for `n < 0`); otherwise the certified Ziv loop (no fuel) from `powBaseStart e u p` bits; specials `0^x = 0`/`+∞` by the sign of `x`, `u^0 = 1`, `1^x = 1`, `1^(±∞) = NaN`, `u^(±∞) = +∞`/`0` (swapped for `u = 0`). Tests: `AzFloat/Tests/PowBase`. The exact case `u^x = r^n` goes through `natPowOrZiv` (2026-11-09): the power is formed only when `powIntCheap` allows, otherwise Ziv's loop certified by the non-boundary lemmas, so `3^(10^9)` at 10 bits takes 48 ms.
+**`u^x` for a natural base**: `powBasePrecRound u x p mode`, `powBase u x` — a rational `u^x` (`powBaseExact?`) is the exact `r^n` rounded once (`setPrecRound (ofAzNat (r^n))`, or `divPrecRound one (r^\|n\|)` for `n < 0`); otherwise the certified Ziv loop (no fuel) from `powBaseStart e u p` bits; specials `0^x = 0`/`+∞` by the sign of `x`, `u^0 = 1`, `1^x = 1`, `1^(±∞) = NaN`, `u^(±∞) = +∞`/`0` (swapped for `u = 0`). Tests: `AzBigExpFloat/Tests/PowBase`. The exact case `u^x = r^n` goes through `natPowOrZiv` (2026-11-09): the power is formed only when `powIntCheap` allows, otherwise Ziv's loop certified by the non-boundary lemmas, so `3^(10^9)` at 10 bits takes 48 ms.
 
 <a id="core-290"></a>
-### `AzFloat/PowBaseRat`
+### `AzBigExpFloat/PowBaseRat`
 
-**`u^q` for a natural base and a rational `q`**: `powBaseRatPrecRound u q p mode`, `powBaseRat u q p` — a rational `u^q` (`powBaseRatExact?`, including `q = 0` and every integer `q`) is the exact `r^n` rounded once; otherwise the certified Ziv loop (no fuel) from `powBaseRatStart q u p` bits; `0^q = 0`/`+∞` by the sign of `q`, `0^0 = 1`, `1^q = 1`. Tests: `AzFloat/Tests/PowBaseRat`. The exact case goes through `natPowOrZiv` (2026-11-09), as `powBase`.
+**`u^q` for a natural base and a rational `q`**: `powBaseRatPrecRound u q p mode`, `powBaseRat u q p` — a rational `u^q` (`powBaseRatExact?`, including `q = 0` and every integer `q`) is the exact `r^n` rounded once; otherwise the certified Ziv loop (no fuel) from `powBaseRatStart q u p` bits; `0^q = 0`/`+∞` by the sign of `q`, `0^0 = 1`, `1^q = 1`. Tests: `AzBigExpFloat/Tests/PowBaseRat`. The exact case goes through `natPowOrZiv` (2026-11-09), as `powBase`.
 
 <a id="core-291"></a>
-### `AzFloat/PowBaseM1`
+### `AzBigExpFloat/PowBaseM1`
 
-**`u^x − 1` for a natural base**: `powBaseM1PrecRound u x p mode`, `powBaseM1 u x` — a rational `u^x = r^n` (`powBaseExact?`) gives the exact `r^n − 1` by one correctly rounded subtraction, or `(1 − r^\|n\|) / r^\|n\|` by one division for `n < 0`; otherwise the certified Ziv loop (no fuel) from `powBaseM1Start e u p` bits over `powBaseM1Approx`; `negOneRound`; specials `0^x − 1 = −1`/`+∞` by the sign of `x`, `u^0 − 1 = 0`, `1^x − 1 = 0`, `1^(±∞) = NaN`, `u^(±∞) − 1 = +∞`/`−1` (swapped for `u = 0`). Tests: `AzFloat/Tests/PowBaseM1`. The exact case `r^n − 1` is formed only when `natPowM1Cheap` allows (2026-11-09), otherwise Ziv's loop certified by `powBaseM1Approx_isSome_exists_of_not_cheap`.
+**`u^x − 1` for a natural base**: `powBaseM1PrecRound u x p mode`, `powBaseM1 u x` — a rational `u^x = r^n` (`powBaseExact?`) gives the exact `r^n − 1` by one correctly rounded subtraction, or `(1 − r^\|n\|) / r^\|n\|` by one division for `n < 0`; otherwise the certified Ziv loop (no fuel) from `powBaseM1Start e u p` bits over `powBaseM1Approx`; `negOneRound`; specials `0^x − 1 = −1`/`+∞` by the sign of `x`, `u^0 − 1 = 0`, `1^x − 1 = 0`, `1^(±∞) = NaN`, `u^(±∞) − 1 = +∞`/`−1` (swapped for `u = 0`). Tests: `AzBigExpFloat/Tests/PowBaseM1`. The exact case `r^n − 1` is formed only when `natPowM1Cheap` allows (2026-11-09), otherwise Ziv's loop certified by `powBaseM1Approx_isSome_exists_of_not_cheap`.
 
 <a id="core-292"></a>
-### `AzFloat/PowBaseM1Rat`
+### `AzBigExpFloat/PowBaseM1Rat`
 
-**`u^q − 1` for a natural base and a rational `q`**: `powBaseM1RatPrecRound u q p mode`, `powBaseM1Rat u q p` — `q = 0` gives `0`; a rational `u^q = r^n` (`powBaseRatExact?`) the exact `r^n − 1` by one subtraction or one division; otherwise the certified Ziv loop (no fuel) from `powBaseM1RatStart q u p` bits; `0^q − 1 = −1`/`+∞` by the sign of `q`, `1^q − 1 = 0`. Tests: `AzFloat/Tests/PowBaseM1Rat`. The exact case goes through `natPowM1Cheap` (2026-11-09), as `powBaseM1`.
+**`u^q − 1` for a natural base and a rational `q`**: `powBaseM1RatPrecRound u q p mode`, `powBaseM1Rat u q p` — `q = 0` gives `0`; a rational `u^q = r^n` (`powBaseRatExact?`) the exact `r^n − 1` by one subtraction or one division; otherwise the certified Ziv loop (no fuel) from `powBaseM1RatStart q u p` bits; `0^q − 1 = −1`/`+∞` by the sign of `q`, `1^q − 1 = 0`. Tests: `AzBigExpFloat/Tests/PowBaseM1Rat`. The exact case goes through `natPowM1Cheap` (2026-11-09), as `powBaseM1`.
 
 <a id="core-293"></a>
-### `AzFloat/Pow10`
+### `AzBigExpFloat/Pow10`
 
-**The base-`10` powers**: `pow10PrecRound`/`pow10`, `pow10RatPrecRound`/`pow10Rat`, `pow10M1PrecRound`/`pow10M1`, `pow10M1RatPrecRound`/`pow10M1Rat` — the instances `u = 10` of `powBase`, `powBaseRat`, `powBaseM1`, `powBaseM1Rat` (the primitive root of `10` is `10`, so `10^x` is rational exactly for integer `x`). Tests: `AzFloat/Tests/Pow10`.
+**The base-`10` powers**: `pow10PrecRound`/`pow10`, `pow10RatPrecRound`/`pow10Rat`, `pow10M1PrecRound`/`pow10M1`, `pow10M1RatPrecRound`/`pow10M1Rat` — the instances `u = 10` of `powBase`, `powBaseRat`, `powBaseM1`, `powBaseM1Rat` (the primitive root of `10` is `10`, so `10^x` is rational exactly for integer `x`). Tests: `AzBigExpFloat/Tests/Pow10`.
 
 <a id="core-294"></a>
-### `AzFloat/PowInt`
+### `AzBigExpFloat/PowInt`
 
-**`x^n` through the exact power**: `powIntExactPrecRound x n p mode` — a finite `x = ±m 2^E` has the exact dyadic power `±m^n 2^(E n)` (`n ≥ 0`: the exact floats `±m^n` (`AzNat.pow`) and `powerOf2 (E n)` multiplied with one rounding; `n < 0`: `±2^(−E n) / m^\|n\|`, one correctly rounded division); `x^0 = 1`, `0^n = 0`/`+∞` and `(±∞)^n = +∞`/`±∞` (parity)/`0` by the sign of `n`, `NaN` propagates. `powOdd` skips the powering for odd part `1`. Costs about `\|n\| bits(m)` bits: the public `powIntPrecRound` (`AzFloat/Pow`) uses it only when cheap. Tests: `AzFloat/Tests/PowInt`.
+**`x^n` through the exact power**: `powIntExactPrecRound x n p mode` — a finite `x = ±m 2^E` has the exact dyadic power `±m^n 2^(E n)` (`n ≥ 0`: the exact floats `±m^n` (`AzNat.pow`) and `powerOf2 (E n)` multiplied with one rounding; `n < 0`: `±2^(−E n) / m^\|n\|`, one correctly rounded division); `x^0 = 1`, `0^n = 0`/`+∞` and `(±∞)^n = +∞`/`±∞` (parity)/`0` by the sign of `n`, `NaN` propagates. `powOdd` skips the powering for odd part `1`. Costs about `\|n\| bits(m)` bits: the public `powIntPrecRound` (`AzBigExpFloat/Pow`) uses it only when cheap. Tests: `AzBigExpFloat/Tests/PowInt`.
 
 <a id="core-295"></a>
-### `AzFloat/Cbrt`
+### `AzBigExpFloat/Cbrt`
 
-**Cube root**: `cbrtPrecRound x p mode`, `cbrt x` — `cbrtCore` is the cube-root analogue of `sqrtCore` (MCA §3.5): `M = n · 2^t ∈ [2^(3p−3), 2^(3p))` with `t = 3p − q − δ`, `δ = (−e) mod 3`, the integer cube root `c = ⌊∛⌊M⌋⌋` (`AzNat.rootInt`), exactness from `c³ = ⌊M⌋` and no shifted-out bits, the midpoint comparison `8M` vs `(2c + 1)³` (`compareScaled`), then `roundFromFloor` and `normalizeCarry`; a negative `x` by symmetry with the mode negated (`RoundingMode.neg`) and the comparison swapped; `∛(±∞) = ±∞`, `∛0 = 0`, `NaN` propagates. Tests: `AzFloat/Tests/Cbrt`.
+**Cube root**: `cbrtPrecRound x p mode`, `cbrt x` — `cbrtCore` is the cube-root analogue of `sqrtCore` (MCA §3.5): `M = n · 2^t ∈ [2^(3p−3), 2^(3p))` with `t = 3p − q − δ`, `δ = (−e) mod 3`, the integer cube root `c = ⌊∛⌊M⌋⌋` (`AzNat.rootInt`), exactness from `c³ = ⌊M⌋` and no shifted-out bits, the midpoint comparison `8M` vs `(2c + 1)³` (`compareScaled`), then `roundFromFloor` and `normalizeCarry`; a negative `x` by symmetry with the mode negated (`RoundingMode.neg`) and the comparison swapped; `∛(±∞) = ±∞`, `∛0 = 0`, `NaN` propagates. Tests: `AzBigExpFloat/Tests/Cbrt`.
 
 <a id="core-296"></a>
-### `AzFloat/Equiv/Cbrt`
+### `AzBigExpFloat/Equiv/Cbrt`
 
 `realCbrt` (the odd real cube root: `realCbrt_pow_three`, `realCbrt_neg`, `realCbrt_eq_of_pow_three`), `Spec.cbrt`, **`cbrtCore_eq`** (the integer cube root gives the floor, exactness and midpoint comparison for `roundFromFloor`; `pow_le_pow_iff_left₀`/`pow_lt_pow_iff_left₀` for the comparisons), **`cbrtPrecRound_eq_liftVal`** (negative inputs through `roundVal_neg`).
 
 <a id="core-297"></a>
-### `AzFloat/CbrtRat`
+### `AzBigExpFloat/CbrtRat`
 
-**Cube root of a rational**: `cbrtRatPrecRound q p mode`, `cbrtRat q p` — `cbrtRatCore n d` is the cube-root analogue of `sqrtRatCore`: `e = ⌊log₂ (n / d)⌋` from the sizes and one normalized comparison, `h = ⌊e / 3⌋`, the shift `3k` with `k = p − 1 − h` on `n` or `d` so that `A / D ∈ [2^(3p−3), 2^(3p))`, the integer cube root of the integer quotient `⌊A / D⌋` (`⌊∛⌊x⌋⌋ = ⌊∛x⌋`), exactness `c³ · D = A` and the midpoint `8A` vs `(2c + 1)³ · D` by `AzNat.compareProduct`, `roundFromFloor`, `normalizeCarry` at exponent `h + 1`; negative `q` by symmetry (mode negated, comparison swapped), `∛0 = 0`. Tests: `AzFloat/Tests/CbrtRat`.
+**Cube root of a rational**: `cbrtRatPrecRound q p mode`, `cbrtRat q p` — `cbrtRatCore n d` is the cube-root analogue of `sqrtRatCore`: `e = ⌊log₂ (n / d)⌋` from the sizes and one normalized comparison, `h = ⌊e / 3⌋`, the shift `3k` with `k = p − 1 − h` on `n` or `d` so that `A / D ∈ [2^(3p−3), 2^(3p))`, the integer cube root of the integer quotient `⌊A / D⌋` (`⌊∛⌊x⌋⌋ = ⌊∛x⌋`), exactness `c³ · D = A` and the midpoint `8A` vs `(2c + 1)³ · D` by `AzNat.compareProduct`, `roundFromFloor`, `normalizeCarry` at exponent `h + 1`; negative `q` by symmetry (mode negated, comparison swapped), `∛0 = 0`. Tests: `AzBigExpFloat/Tests/CbrtRat`.
 
 <a id="core-298"></a>
-### `AzFloat/LogBasePow2`, `AzFloat/LogBasePow2Bracket`
+### `AzBigExpFloat/LogBasePow2`, `AzBigExpFloat/LogBasePow2Bracket`
 
 **`log_{2^k} x` for a float `x` and an integer `k ≠ 0`** (possibly negative): `logBasePow2PrecRound x k p mode = log₂ x / k` correctly rounded; a power-of-two significand gives the rational `(e − 1)/k` rounded once (`ofAzRatRound`), otherwise the certified Ziv loop on `logBasePow2Approx` (the `log₂` bracket divided by the exact float `|k|` with directed rounding, ends swapped for `k < 0`).  `NaN` for `k = 0`; `log_{2^k} (+∞) = ±∞` and `log_{2^k} 0 = ∓∞` by the sign of `k`.  `logBasePow2 x k` at the precision of `x`. `logBasePow2ApproxWith`, `logBasePow2RatApproxWith`, `logBasePow2P1ApproxWith` with an `LnConsts`; `logBasePow2PrecRoundCore A hA`, `logBasePow2PrecRoundWith c`/`logBasePow2With c`.
 
 <a id="core-299"></a>
-### `AzFloat/Equiv/LogBasePow2`, `AzFloat/Equiv/LogBasePow2Bracket`
+### `AzBigExpFloat/Equiv/LogBasePow2`, `AzBigExpFloat/Equiv/LogBasePow2Bracket`
 
 `Spec.logBasePow2 k a = (Spec.log2 a).map (· * ↑(k⁻¹))`; **`logBasePow2PrecRound_eq_liftVal`** (`= liftVal (Spec.logBasePow2 k.toInt) x p mode` for `k ≠ 0`).  Bracket: `divBracketByInt_spec` (dividing a bracket of `L` by `k ≠ 0` with the exact float `|k|` and directed rounding, ends negated and swapped for `k < 0`, gives a bracket of `L / k`, strict for irrational `L / k`, of width `ε + 4 (|L| + ε) 2^-w`, from `log2Lower_spec`/`log2Upper_spec` with the constant divisor bracket `(|k|, |k|)`), instantiated as `logBasePow2Approx_spec` (width `logBasePow2Eps e |ln x| w`, `|log₂ x| ≤ 2 |ln x|`) and `logBasePow2RatApprox_spec` (width `logBasePow2RatEps`), with the certificates `logBasePow2Approx_isSome_exists`/`logBasePow2RatApprox_isSome_exists`. `logBasePow2ApproxWith_spec`, `logBasePow2RatApproxWith_spec`, `logBasePow2P1ApproxWith_spec` (+ certificates); `logBasePow2PrecRoundCore_eq_liftVal`, `logBasePow2PrecRoundWith_eq_liftVal`, `logBasePow2PrecRoundWith_eq_logBasePow2PrecRound`, `logBasePow2With_eq_logBasePow2`.
 
 <a id="core-300"></a>
-### `AzFloat/LogBasePow2P1`
+### `AzBigExpFloat/LogBasePow2P1`
 
 **`log_{2^k} (1 + x)` for a float `x` and an integer `k ≠ 0`** (possibly negative): `logBasePow2P1PrecRound x k p mode = log₂ (1 + x) / k` correctly rounded, working precision from `p + 64 + leadingZeroBits e` as `lnP1`; `1 + x = 2^j` (`onePlusPow2Exponent?`) gives the rational `j/k` rounded once, otherwise the certified Ziv loop on `logBasePow2P1Approx` (the `lnP1` bracket as a `log₂` bracket, `divBracketByInt` by `k`).  Specials: `0 ↦ 0`, `+∞ ↦ ±∞` and `−1 ↦ ∓∞` by the sign of `k`, `NaN` below `−1` and for `k = 0`.  `logBasePow2P1 x k` at the precision of `x`. `logBasePow2P1Finite A hA`/`logBasePow2P1PrecRoundCore`, `logBasePow2P1PrecRoundWith c`/`logBasePow2P1With c`. `logBasePow2P1Finite A hA`/`logBasePow2P1PrecRoundCore`, `logBasePow2P1PrecRoundWith c`/`logBasePow2P1With c`.
 
 <a id="core-301"></a>
-### `AzFloat/Equiv/LogBasePow2P1`
+### `AzBigExpFloat/Equiv/LogBasePow2P1`
 
 **`logBasePow2P1PrecRound_eq_liftVal`** (`= liftVal (fun a => Spec.logBasePow2 k.toInt (a + 1)) x p mode` for `k ≠ 0`), through `logBasePow2P1Finite_eq`; the bracket `logBasePow2P1Approx_spec` (width `logBasePow2RatEps`, from `lnFloorBracket_spec`, `log2Quotients_spec` and `divBracketByInt_spec`) and certificate `logBasePow2P1Approx_isSome_exists` live in `Equiv/LogBasePow2Bracket`. `LogBasePow2P1ApproxFn`, `logBasePow2P1PrecRoundCore_eq_liftVal`, `logBasePow2P1PrecRoundWith_eq_liftVal`, `logBasePow2P1PrecRoundWith_eq_logBasePow2P1PrecRound`, `logBasePow2P1With_eq_logBasePow2P1`. `LogBasePow2P1ApproxFn`, `logBasePow2P1PrecRoundCore_eq_liftVal`, `logBasePow2P1PrecRoundWith_eq_liftVal`, `logBasePow2P1PrecRoundWith_eq_logBasePow2P1PrecRound`, `logBasePow2P1With_eq_logBasePow2P1`.
 
 <a id="core-302"></a>
-### `AzFloat/LogBasePow2Rat`
+### `AzBigExpFloat/LogBasePow2Rat`
 
-**`log_{2^k} q` for a rational `q` and an integer `k ≠ 0`** (possibly negative), returning an `AzFloat`: `logBasePow2RatPrecRound q k p mode = log₂ q / k` correctly rounded; a rational power of two (`AzRat.checkedLogBase2 q = some j`) gives the rational `j/k` rounded once (`ofAzRatRound`), otherwise the certified Ziv loop on `logBasePow2RatApprox` (the rational `log₂` bracket divided by `|k|`, `divBracketByInt`).  `NaN` for `k = 0` and `q < 0`; `log_{2^k} 0 = ∓∞` by the sign of `k`.  `logBasePow2Rat q k p` to nearest. `logBasePow2RatPrecRoundCore`, `logBasePow2RatPrecRoundWith c`/`logBasePow2RatWith c`. `logBasePow2RatPrecRoundCore`, `logBasePow2RatPrecRoundWith c`/`logBasePow2RatWith c`.
+**`log_{2^k} q` for a rational `q` and an integer `k ≠ 0`** (possibly negative), returning an `AzBigExpFloat`: `logBasePow2RatPrecRound q k p mode = log₂ q / k` correctly rounded; a rational power of two (`AzRat.checkedLogBase2 q = some j`) gives the rational `j/k` rounded once (`ofAzRatRound`), otherwise the certified Ziv loop on `logBasePow2RatApprox` (the rational `log₂` bracket divided by `|k|`, `divBracketByInt`).  `NaN` for `k = 0` and `q < 0`; `log_{2^k} 0 = ∓∞` by the sign of `k`.  `logBasePow2Rat q k p` to nearest. `logBasePow2RatPrecRoundCore`, `logBasePow2RatPrecRoundWith c`/`logBasePow2RatWith c`. `logBasePow2RatPrecRoundCore`, `logBasePow2RatPrecRoundWith c`/`logBasePow2RatWith c`.
 
 <a id="core-303"></a>
-### `AzFloat/Equiv/LogBasePow2Rat`
+### `AzBigExpFloat/Equiv/LogBasePow2Rat`
 
 **`logBasePow2RatPrecRound_eq`** (`= roundVal p mode (Spec.logBasePow2 k.toInt (toRat q))` for `k ≠ 0`), from `AzRat.checkedLogBase2_eq_some`/`toRat_of_isPowerOfTwo` for the exact branch and `logBasePow2RatApprox_spec` (width `logBasePow2RatEps`) for the Ziv branch. `logBasePow2RatPrecRoundCore_eq`, `logBasePow2RatPrecRoundWith_eq`, `logBasePow2RatPrecRoundWith_eq_logBasePow2RatPrecRound`, `logBasePow2RatWith_eq_logBasePow2Rat`. `logBasePow2RatPrecRoundCore_eq`, `logBasePow2RatPrecRoundWith_eq`, `logBasePow2RatPrecRoundWith_eq_logBasePow2RatPrecRound`, `logBasePow2RatWith_eq_logBasePow2Rat`.
 
 <a id="core-304"></a>
-### `AzFloat/Log2Rat`
+### `AzBigExpFloat/Log2Rat`
 
-**The base-2 logarithm of a rational**: `log2RatPrecRound q p mode`, `log2Rat q p`. A rational power of two (`AzRat.isPowerOfTwo`) gives the integer `powerOfTwoExponent q` exactly; otherwise `log₂ q` is irrational and the certified Ziv loop runs on `log2RatApprox` (the quotient of the `ln q` bracket from `⌊q⌋_w` by the `ln 2` bracket). `log₂ 0 = −∞`, negatives `NaN`. Tests: `AzFloat/Tests/Log2Rat`. `log2RatPrecRoundCore`, `log2RatPrecRoundWith c`/`log2RatWith c`.
+**The base-2 logarithm of a rational**: `log2RatPrecRound q p mode`, `log2Rat q p`. A rational power of two (`AzRat.isPowerOfTwo`) gives the integer `powerOfTwoExponent q` exactly; otherwise `log₂ q` is irrational and the certified Ziv loop runs on `log2RatApprox` (the quotient of the `ln q` bracket from `⌊q⌋_w` by the `ln 2` bracket). `log₂ 0 = −∞`, negatives `NaN`. Tests: `AzBigExpFloat/Tests/Log2Rat`. `log2RatPrecRoundCore`, `log2RatPrecRoundWith c`/`log2RatWith c`.
 
 <a id="core-305"></a>
-### `AzFloat/Log2P1`
+### `AzBigExpFloat/Log2P1`
 
-**`log₂ (1 + x)`** (C23 `log2P1`): `log2P1PrecRound x p mode`, `log2P1 x`. If `1 + x = 2^k` — `onePlusPow2Exponent?` (in `AzFloat/Log2Bracket`): floor and ceiling of `1 + x` at the starting precision coincide and the significand is a power of two — the integer `k` is returned exactly; otherwise `log₂ (1 + x)` is irrational and the certified Ziv loop runs on `log2P1Approx` (the `lnP1` bracket divided by the `ln 2` bracket), started at `p + 64 + leadingZeroBits e`. Special values as `lnP1`. Tests: `AzFloat/Tests/Log2P1`. `log2P1PrecRoundCore`, `log2P1PrecRoundWith c`/`log2P1With c` (the loop starts at `p + 64 + leadingZeroBits e`, so small `|x|` needs finer constants to profit). **Huge powers of two** `x = 2^K`: `log2P1Pow2Fast?` (`AzFloat/Log2Bracket`; `pow2P1Core`, `pow2P1Fast?`) rounds `(K + ε)/k`, `0 < ε ≤ 2^(1−K)`, by one test at `p + 72` bits (the Ziv loop would need `K` bits when `K/k` is a boundary); used by `log2P1`, `logBasePow2P1`, `logBaseP1` (power-of-two bases), `logBaseFloatP1`, `logBaseRatBaseP1`; `log2P1Pow2Fast?_eq`, `logb_two_one_add_zpow` in the Equiv.
+**`log₂ (1 + x)`** (C23 `log2P1`): `log2P1PrecRound x p mode`, `log2P1 x`. If `1 + x = 2^k` — `onePlusPow2Exponent?` (in `AzBigExpFloat/Log2Bracket`): floor and ceiling of `1 + x` at the starting precision coincide and the significand is a power of two — the integer `k` is returned exactly; otherwise `log₂ (1 + x)` is irrational and the certified Ziv loop runs on `log2P1Approx` (the `lnP1` bracket divided by the `ln 2` bracket), started at `p + 64 + leadingZeroBits e`. Special values as `lnP1`. Tests: `AzBigExpFloat/Tests/Log2P1`. `log2P1PrecRoundCore`, `log2P1PrecRoundWith c`/`log2P1With c` (the loop starts at `p + 64 + leadingZeroBits e`, so small `|x|` needs finer constants to profit). **Huge powers of two** `x = 2^K`: `log2P1Pow2Fast?` (`AzBigExpFloat/Log2Bracket`; `pow2P1Core`, `pow2P1Fast?`) rounds `(K + ε)/k`, `0 < ε ≤ 2^(1−K)`, by one test at `p + 72` bits (the Ziv loop would need `K` bits when `K/k` is a boundary); used by `log2P1`, `logBasePow2P1`, `logBaseP1` (power-of-two bases), `logBaseFloatP1`, `logBaseRatBaseP1`; `log2P1Pow2Fast?_eq`, `logb_two_one_add_zpow` in the Equiv.
 
 <a id="core-306"></a>
-### `AzFloat/Equiv/Log2P1`
+### `AzBigExpFloat/Equiv/Log2P1`
 
 `log2P1PrecRound_eq_liftVal : log2P1PrecRound x p mode = liftVal (fun a => Spec.log2 (a + 1)) x p mode` for `p ≠ 0` (through `log2P1_finite_eq`, the exact branch by `onePlusPow2Exponent?_some`, the loop by `irrational_logb_two_one_add_of_none`). `Log2P1ApproxFn`, `log2P1PrecRoundCore_eq_liftVal`, `log2P1PrecRoundWith_eq_liftVal`, `log2P1PrecRoundWith_eq_log2P1PrecRound`, `log2P1With_eq_log2P1`.
 
 <a id="core-307"></a>
-### `AzFloat/Rem`
+### `AzBigExpFloat/Rem`
 
 **The remainder** (`%` on primitive floats, C's `fmod`): `remPrecRound x y p mode = x − y·trunc(x/y)` rounded once to `p` bits, with the comparison against the exact remainder; `x % y` to nearest at the larger precision.  The exact remainder is a float (`remExact`): `|x| < |y|` gives `x`, otherwise the significands are brought to the smaller exponent and reduced with one `AzNat` mod, shift-free when the dividend's exponent is far above the divisor's (`AzNat.shiftLeftMod a k n = (a·2^k) mod n` via `AzZMod` exponentiation).  `NaN` for a `NaN`, an infinite `x`, or a zero `y`; `x` for an infinite `y`; `zero` for a zero `x` or an exact zero remainder (the sign of `x` is not carried).
 
 <a id="core-308"></a>
-### `AzFloat/Equiv/Rem`
+### `AzBigExpFloat/Equiv/Rem`
 
 `Spec.rem a b = a − b·trunc(a/b)` with `trunc = round intSet .Down`; **`remPrecRound_eq_liftVal₂`** from `toVal_remExact`, the integer identity `rem_scaled` (`±X·2^c mod ±Y·2^c = ±(X mod Y)·2^c`, sign of the dividend, via `toInt_round_down_sign_div`), `AzNat.toNat_shiftLeftMod`, and `toInt_round_down_of_abs_lt_one` for `|x| < |y|`.
 
 <a id="core-309"></a>
-### `AzFloat/RoundToInteger`
+### `AzBigExpFloat/RoundToInteger`
 
-**Rounding to an integer**: `roundToIntegerPrecRound x p mode : AzFloat × Ordering × Bool`, `x` rounded in `mode` to an integer representable at precision `p` in one step (`10.5` to nearest at 2 bits is `12`), with the comparison against `x` and whether `x` was an integer (`(.eq, true)` unchanged, `(.lt/.gt, true)` an integer rounded to fit, `(.lt/.gt, false)` a non-integer; `NaN`, `±∞`, zero unchanged with `.eq`, only zero an integer); `isInteger`; `roundToIntegerPrec`, `roundToIntegerRound`, `roundToInteger` (nearest, own precision).  Implementation: `setPrecRound` when the exponent is at least `p` or `x` is an integer, else the rounded shift `AzInt.shiftRightRound`.  `roundToIntegerThenPrecRound x irm p rm` is the composition of two roundings instead (MPFR's `mpfr_rint_*`): the exact integer rounding in `irm` (`roundToIntegerPrecRound` at the float's own precision, always exact), then `setPrecRound` in `rm`, with the comparison against the exact integer (`10.5 → 10 → 8` at 2 bits, where the single rounding gives `12`); `roundToIntegerThenPrec`.
+**Rounding to an integer**: `roundToIntegerPrecRound x p mode : AzBigExpFloat × Ordering × Bool`, `x` rounded in `mode` to an integer representable at precision `p` in one step (`10.5` to nearest at 2 bits is `12`), with the comparison against `x` and whether `x` was an integer (`(.eq, true)` unchanged, `(.lt/.gt, true)` an integer rounded to fit, `(.lt/.gt, false)` a non-integer; `NaN`, `±∞`, zero unchanged with `.eq`, only zero an integer); `isInteger`; `roundToIntegerPrec`, `roundToIntegerRound`, `roundToInteger` (nearest, own precision).  Implementation: `setPrecRound` when the exponent is at least `p` or `x` is an integer, else the rounded shift `AzInt.shiftRightRound`.  `roundToIntegerThenPrecRound x irm p rm` is the composition of two roundings instead (MPFR's `mpfr_rint_*`): the exact integer rounding in `irm` (`roundToIntegerPrecRound` at the float's own precision, always exact), then `setPrecRound` in `rm`, with the comparison against the exact integer (`10.5 → 10 → 8` at 2 bits, where the single rounding gives `12`); `roundToIntegerThenPrec`.
 
 <a id="core-310"></a>
-### `AzFloat/Equiv/RoundToInteger`
+### `AzBigExpFloat/Equiv/RoundToInteger`
 
 **`roundToIntegerPrecRound_spec`**: for a float of value `v`, the result's value is `round (intPrecisionSet p) mode v` (the target of `Rounding/IntPrecision`), the `Ordering` is `compare` of that with `v`, and the `Bool` is `∃ n : ℤ, v = n` (`isInteger_finite`); the two branches are `val_round_intPrecision_large`/`_small`.  `toVal_roundToIntegerPrecRound_self` (at the float's own precision the result is exactly `round intSet irm v`) and **`roundToIntegerThenPrecRound_eq_liftE`** (`= liftE (Spec.rint irm)`, `Spec.rint irm v = (round intSet irm v).val` with `±∞` passing through).
 
 <a id="core-311"></a>
-### `AzFloat/AddMul`
+### `AzBigExpFloat/AddMul`
 
 **Fused multiply-add / multiply-subtract**: `addMulPrecRound x y z p mode` (`x + y·z`, one rounding) and `subMulPrecRound` (`x − y·z`), as an exact product (`exactMul y z = mulPrecRound y z (q_y + q_z) .Floor`, which loses nothing) followed by one `addPrecRound`/`subPrecRound`; `addMul`/`subMul` at the largest operand precision (`fusedPrecision`); `addMulFloat64`/`subMulFloat64`, the correctly rounded `Float` versions (IEEE `fma`) via `emulate₃`.
 
 <a id="core-312"></a>
-### `AzFloat/Equiv/AddMul`
+### `AzBigExpFloat/Equiv/AddMul`
 
 `toVal_exactMul` (the product of two floats of precisions `q₁`, `q₂` is `k · 2^j` with `|k| < 2^(q₁+q₂)`, so `exactMul` is exact on every input, special values included; via `toVal_fst_roundVal`, rounding a value that is `NaN`, infinite, or already in `floatSet p` is the identity); `liftVal₃`, `Spec.addMul a b c = (Spec.mul b c).bind (Spec.add a)`, `Spec.subMul`; **`addMulPrecRound_eq_liftVal₃`**, **`subMulPrecRound_eq_liftVal₃`**; `toVal_addMulFloat64`/`toVal_subMulFloat64` (binary64 rounding of the exact `x ± y·z`).
 
 <a id="core-313"></a>
-### `AzFloat/AddMulRat`
+### `AzBigExpFloat/AddMulRat`
 
 **Fused multiply-add / multiply-subtract with a rational factor**: `addMulRatPrecRound x y z p mode` (`x + y·z` for floats `x`, `y` and a rational `z`, one rounding) and `subMulRatPrecRound`, via the common shape `fusedMulRat opF opR`: a finite `y` becomes a rational exactly (`toAzRat?`), `y·z` is exact in `AzRat`, and `addRatPrecRound`/`subRatPrecRound` does the one rounding; an infinite `y` gives `±∞` (`NaN` for `z = 0`) added with `addPrecRound`/`subPrecRound`.  `addMulRat`/`subMulRat` at the larger float precision; `addMulRatFloat64`/`subMulRatFloat64`, the correctly rounded `Float` versions via `emulate₂Rat`. Since 2026-11-16 a finite `y = ±m·2^k` is not converted to a rational: the operation runs on `x·2^(−k)` and `±m·z` and the result is shifted by `k` (`shift_roundVal_add/sub` in the `Equiv` file), so the cost is independent of the exponent of `y`.
 
 <a id="core-314"></a>
-### `AzFloat/Equiv/AddMulRat`
+### `AzBigExpFloat/Equiv/AddMulRat`
 
 `fusedMulRat_eq` (if `opF = liftVal₂ opE` and `opR x q = liftVal (fun a => opE a q)` then `fusedMulRat opF opR = liftVal₂ (fun a b => (Spec.mul b z).bind (opE a))`), hence **`addMulRatPrecRound_eq_liftVal₂`** and **`subMulRatPrecRound_eq_liftVal₂`** with `Spec.addMul`/`Spec.subMul` at the rational `z`; `toVal_addMulRatFloat64`/`toVal_subMulRatFloat64` (binary64 rounding of the exact `x ± y·z`).
 
 <a id="core-315"></a>
-### `AzFloat/MulAddMul`
+### `AzBigExpFloat/MulAddMul`
 
 **Sums and differences of two products**: `mulAddMulPrecRound x y z w p mode` (`x·y + z·w`, one rounding) and `mulSubMulPrecRound` (`x·y − z·w`), as two exact products (`exactMul`) and one `addPrecRound`/`subPrecRound`; `mulAddMul`/`mulSubMul` at the largest operand precision; `mulAddMulFloat64`/`mulSubMulFloat64`, the correctly rounded `Float` versions via `emulate₄`.
 
 <a id="core-316"></a>
-### `AzFloat/Equiv/MulAddMul`
+### `AzBigExpFloat/Equiv/MulAddMul`
 
 `liftVal₄`, `Spec.mulAddMul a b c d = (mul a b).bind fun ab => (mul c d).bind fun cd => add ab cd`, `Spec.mulSubMul`; **`mulAddMulPrecRound_eq_liftVal₄`**, **`mulSubMulPrecRound_eq_liftVal₄`** (from `toVal_exactMul` and the add/sub specs, with `bind_products` commuting the independent product binds); `toVal_mulAddMulFloat64`/`toVal_mulSubMulFloat64`.
 
 <a id="core-317"></a>
-### `AzFloat/MulAddMulRat`
+### `AzBigExpFloat/MulAddMulRat`
 
 **A product plus or minus a product with a rational factor**: `mulAddMulRatPrecRound x y z w p mode` (`x·y + z·w` for floats `x`, `y`, `z` and a rational `w`, one rounding) and `mulSubMulRatPrecRound`, as the exact product `exactMul x y` fed to `addMulRatPrecRound`/`subMulRatPrecRound`; `mulAddMulRat`/`mulSubMulRat` at the largest float precision; `mulAddMulRatFloat64`/`mulSubMulRatFloat64` via `emulate₃Rat`.
 
 <a id="core-318"></a>
-### `AzFloat/Float64Emulate`
+### `AzBigExpFloat/Float64Emulate`
 
-**Correctly rounded `Float` functions through `AzFloat`** (the author's Malachite recipe for primitive floats): `toUnpackedTernary x o` is `toUnpacked x .Nearest` with the subnormal shift resolved by the ternary `o` (`AzInt.shiftRightNearestTernary`), so a 53-bit round-to-nearest result plus its ternary packs to the binary64 rounding of the *exact* value (no double-rounding error below `2^-1022`); `emulateFinish`, and the wrappers `emulate` / `emulate₂` / `emulate₃` / `emulate₄` / `emulate₂Rat` / `emulate₃Rat` / `emulateRat` / `emulateList` (`ofFloat64` in, 53-bit `.Nearest` computation, `emulateFinish` out); the emulated functions themselves live next to the operations they wrap (`sumFloat64` in `AzFloat/Sum`, `productFloat64` in `AzFloat/Product`).  Exact zeros become `+0.0` (`AzFloat` has one zero).
+**Correctly rounded `Float` functions through `AzBigExpFloat`** (the author's Malachite recipe for primitive floats): `toUnpackedTernary x o` is `toUnpacked x .Nearest` with the subnormal shift resolved by the ternary `o` (`AzInt.shiftRightNearestTernary`), so a 53-bit round-to-nearest result plus its ternary packs to the binary64 rounding of the *exact* value (no double-rounding error below `2^-1022`); `emulateFinish`, and the wrappers `emulate` / `emulate₂` / `emulate₃` / `emulate₄` / `emulate₂Rat` / `emulate₃Rat` / `emulateRat` / `emulateList` (`ofFloat64` in, 53-bit `.Nearest` computation, `emulateFinish` out); the emulated functions themselves live next to the operations they wrap (`sumFloat64` in `AzBigExpFloat/Sum`, `productFloat64` in `AzBigExpFloat/Product`).  Exact zeros become `+0.0` (`AzBigExpFloat` has one zero).
 
 <a id="core-319"></a>
-### `AzFloat/Equiv/Float64Emulate`
+### `AzBigExpFloat/Equiv/Float64Emulate`
 
 `roundBinary64 v` (IEEE 754 nearest-even to binary64 as an `EReal`: multiples of `2^-1074` below `2^-1022`, else the 53-bit rounding with `±∞` at or beyond `±2^1024`) and `roundBinary64Val` on specification values; **`toVal_emulateFinish_roundVal : (emulateFinish (roundVal 53 .Nearest w)).toModel.unpack.toVal = roundBinary64Val w`**, hence `toVal_emulate`/`toVal_emulate₂`/`toVal_emulate₃`/`toVal_emulate₄`/`toVal_emulate₂Rat`/`toVal_emulate₃Rat`/`toVal_emulateRat`/`toVal_emulateList` for any operation proven equal to a `liftVal`/`roundVal` (used by `toVal_sumFloat64` in `Equiv/Sum`).  Proof: `toUnpackedTernary_finite` (`NearestTernary` of the shifted value), normal range exact via the core significand, overflow via `toVal_finishUnpacked_overflow`, subnormal range via `toInt_round_nearest_of_ternary` with the 53-bit grid containing the subnormal grid and its midpoints (`abs_toInt_round_nearest_sub_le`).
 
@@ -1795,37 +1795,37 @@ Computable integers as a sign-magnitude pair `(sign : Bool, abs : AzNat)` with a
 - `ParsableElement` and `ParsableCoeff` instances (both routing through the limb-level `toChars`/`parse`, with the proven char-set facts `mem_toChars_digit_or_dash_or_slash` etc.), so `AzRat` works as an entry type for `AzVector`/`AzMatrix` and as a coefficient type for `AzPolynomial`/`AzMvPolynomial` string conversion — e.g. `"[1/2, -1/3; 0, 2]"` parses as an `AzMatrix AzRat 2 2` and `"3/2*x^2-1/3*x+5"` as an `AzPolynomial AzRat`, both round-tripping.
 - Scientific-notation output `toSci` (`Sci/`, `AzRat/ToSci.lean`), a port of the author's own Malachite `Rational::to_sci`: `SciOptions` (base `2`–`36`, rounding mode, `complete` / `precision p` / `scale s`, formatting flags) → `toSciNumber : AzRat → SciOptions → Option SciNumber` (sign, base, digits, scale; all the arithmetic: `floorLogBaseAbs`, `lengthAfterPoint`, one signed division) → `SciNumber.toString` (digits only); `toSciExact` is Malachite's `Exact` mode as a predicate.
 - The inverse `fromSci` (`AzRat/FromSci.lean`, the author's `Rational::from_sci_string`) parses the notation in any base `2`–`36`: an optional exponent suffix (`e`/`E` for bases below `15`, a signed exponent after `e`/`E` from base `15` on, where `e` is a digit), at most one point, an optional sign and base-`b` digits, with the exponent confined to the `i64` range as in Malachite; `fromSci "123.4" = some 617/5`.
-- `Pow2`: `isPowerOfTwo q` (positive, numerator and denominator powers of two — reduced, so `q = 2^k`) and `powerOfTwoExponent q = size num − size den` (`isPowerOfTwo_iff`; the value lemma `toRat_of_isPowerOfTwo` lives in `AzFloat/Equiv/Log2Bracket`); tests `AzRat/Tests/Pow2`.
+- `Pow2`: `isPowerOfTwo q` (positive, numerator and denominator powers of two — reduced, so `q = 2^k`) and `powerOfTwoExponent q = size num − size den` (`isPowerOfTwo_iff`; the value lemma `toRat_of_isPowerOfTwo` lives in `AzBigExpFloat/Equiv/Log2Bracket`); tests `AzRat/Tests/Pow2`.
 
 <a id="core-333"></a>
-### `AzFloat/`
+### `AzBigExpFloat/`
 
 - Arbitrary-precision binary floating point, representation after the author's Malachite `Float` (algorithms are not from Malachite, which is MPFR-derived; see `docs/azfloat_plan.md`): constructors `nan`, `infinity sign`, `zero` (no negative zero: with an unbounded exponent nothing underflows) and `finite sign exponent precision significand`, where the exponent is an `AzInt` (no minimum or maximum, no overflow or underflow), the precision a `Nat`, and the significand is **left-aligned** at a limb boundary (`FiniteValid`: bit length `alignedBits p = 64·⌈p/64⌉`, low `alignedBits p − p` bits zero); value `± m · 2^(e − m.size)`, so `2^(e−1) ≤ |x| < 2^e`.
 - The smart constructor `mkFinite` left-aligns any significand of at most the requested precision (establishing the invariant once); classification (`isNaN`/`isInfinite`/`isZero`/`isFinite`/`isNormal`/`isPositive`/`isNegative`), accessors (`sign?`/`exponent?`/`precision?`/`significand?`), `neg`/`abs`, constants (`powerOf2`, `one`, `two`, `oneHalf`).
-- Conversions: `ofAzNat`/`ofAzInt` (exact), `ofAzRatRound q p mode : AzFloat × Ordering` (first principles: the `p`-bit significand is the integer rounding of `q · 2^(p−1−⌊log₂\|q\|⌋)`, one signed division, with a carry to `2^p` halved) and `ofAzRat` (nearest), `toAzRat?` (exact value of a finite float).
-- Precision changes (`Precision.lean`): `setPrecRound x p mode : AzFloat × Ordering` (raising is exact, lowering is one signed `shiftRightRound` of the padding-free significand with the carry to `2^p` halved), `setPrec` (nearest), `ulp?` (`2^(exponent − precision)` at precision 1).
-- Comparison (`Compare.lean`): `partialCompare : AzFloat → AzFloat → Option Ordering` (`none` iff a `NaN` is involved), `maxOf`/`minOf` (the larger/smaller of two floats by value; exponents first, then the left-aligned significands padded with whole zero limbs), and the Boolean `eqIEEE`/`lt`/`le`/`gt`/`ge` (all `false` on `NaN`; `=` stays structural and sees the precision).
+- Conversions: `ofAzNat`/`ofAzInt` (exact), `ofAzRatRound q p mode : AzBigExpFloat × Ordering` (first principles: the `p`-bit significand is the integer rounding of `q · 2^(p−1−⌊log₂\|q\|⌋)`, one signed division, with a carry to `2^p` halved) and `ofAzRat` (nearest), `toAzRat?` (exact value of a finite float).
+- Precision changes (`Precision.lean`): `setPrecRound x p mode : AzBigExpFloat × Ordering` (raising is exact, lowering is one signed `shiftRightRound` of the padding-free significand with the carry to `2^p` halved), `setPrec` (nearest), `ulp?` (`2^(exponent − precision)` at precision 1).
+- Comparison (`Compare.lean`): `partialCompare : AzBigExpFloat → AzBigExpFloat → Option Ordering` (`none` iff a `NaN` is involved), `maxOf`/`minOf` (the larger/smaller of two floats by value; exponents first, then the left-aligned significands padded with whole zero limbs), and the Boolean `eqIEEE`/`lt`/`le`/`gt`/`ge` (all `false` on `NaN`; `=` stays structural and sees the precision).
 - Shifts (`Shift.lean`): `shiftLeft`/`shiftRight` by an `AzInt` (notations `<<<`/`>>>`, also with a `Nat`) only move the exponent — exact, no rounding, no precision change, specials fixed.
 - Debug format (`HexString.lean`), the author's Malachite `{:#x}` of a `ComparableFloat`: `toHexString` writes the exact value in hexadecimal with `#precision` (`0x1.0#1`, `0x0.8#5`, `-0x1.8#2`, `0xff.0#8`, `0x0.0050df15a4acf314#53`, `0x6.f70E+25#13`, `0x1.0E-250000000#1`; specials `NaN`, `Infinity`, `-Infinity`, `0x0.0`), with scientific layout when the hexadecimal exponent is `≤ −6` or exceeds the digit count, and `ofHexString` reads it back (strict: exactly the writer's language, either digit case).
 - Decimal output (`ToString.lean`, the `ToString` instance): `toDecimalString` prints the **shortest round-tripping decimal** — the smallest `p` such that the exact value rounded to nearest at `p` significant decimal digits (`AzRat.toSci`) converts back to the float at its precision, found below the bound `⌈P·log₁₀ 2⌉ + 2` by galloping down from it and bisecting the last step (`searchLeastFromTop`, `searchLeast`, `expandUntil`), two or three probes in the usual case; each probe rounds the unreduced fraction `mantissa / 10^scale` with `ofFractionRound` instead of building a reduced `AzRat`, whose gcd dominated the cost; lossy by design, with the `.0` convention and `toSci`'s exponent layout (`1.0`, `0.5`, `0.3333333333333333`, `1.2676506002282294e30`, `8.0e-6`).
 - `toDecimalAt x p` renders at a given `p`; `SciNumber.toAzRat` is the computable value of a `SciNumber`.
-- Decimal input (`OfString.lean`): `ofDecimalStringRound s p mode` reads `AzRat.fromSci`'s language plus `NaN`/`Infinity`/`-Infinity` and rounds the exact rational with `ofAzRatRound`; `ofDecimalString` rounds to nearest.
+- Decimal input (`OfString.lean`): `ofDecimalStringRound s p mode` reads `AzRat.fromSci`'s language with an exponent of any size (`parseSciBig`) plus `NaN`/`Infinity`/`-Infinity`, and rounds `± n · 10^e` with `ofSciRound` (`OfSci.lean`): the exact rational (`ofAzRatRound`) when `|e|` is at most `sciExactExponent n p` (`max (p + bits of n) (16384 + 32 p)`: the certificate's bound and the measured crossover, benchmark `az_float_of_sci`), otherwise the certified Ziv loop on `sciApprox` (`SciBracket.lean`), which never forms `10^|e|` and needs no fuel; `ofDecimalString` rounds to nearest.
 - Output with options (`Sci.lean`): `toSci x o`/`toSciNumber` render the exact value with `AzRat.toSci`'s `SciOptions`.
 - Literals (`Literals.lean`): `OfNat` (exact), `OfScientific` (nearest at `literalPrecision = 53`), `Repr` (the exact hexadecimal debug format).
 - Lean's `Float` (`Float64.lean`): `ofFloat64` (exact, through the model's unpacked form) and `toFloat64 x mode` (53-bit rounding in the normal range, multiples of `2^-1074` below it, IEEE overflow by mode), assembled from `toUnpacked`/`finishUnpacked` and the model's `pack`.
-- Arithmetic, one module per operation as for `AzInt` — `RoundScaled.lean` (shared primitives `roundScaled`, `normalizeCarry`, `roundFromFloor`, `combinedPrecision`), `Add.lean`, `Mul.lean`, `Div.lean`, `Sqrt.lean`, `Rsqrt.lean` (MCA §3.2–3.5 reorganized): `addPrecRound x y p mode : AzFloat × Ordering` and `subPrecRound` round the exact sum or difference once — `roundScaled` rounds an exact `±S · 2^w`; operands within `T + 1 = max(p_B, p) + 1` exponents of each other are combined exactly on the common scale (cancellation included), farther ones through the representative `8B ± 2^(e_B − T − 3)`, which rounds the same way as `B ± C` in every mode; `∞ + (−∞)` is `NaN`, a zero operand re-rounds the other.
+- Arithmetic, one module per operation as for `AzInt` — `RoundScaled.lean` (shared primitives `roundScaled`, `normalizeCarry`, `roundFromFloor`, `combinedPrecision`), `Add.lean`, `Mul.lean`, `Div.lean`, `Sqrt.lean`, `Rsqrt.lean` (MCA §3.2–3.5 reorganized): `addPrecRound x y p mode : AzBigExpFloat × Ordering` and `subPrecRound` round the exact sum or difference once — `roundScaled` rounds an exact `±S · 2^w`; operands within `T + 1 = max(p_B, p) + 1` exponents of each other are combined exactly on the common scale (cancellation included), farther ones through the representative `8B ± 2^(e_B − T − 3)`, which rounds the same way as `B ± C` in every mode; `∞ + (−∞)` is `NaN`, a zero operand re-rounds the other.
 - `Add`/`Sub` instances round to nearest at the larger operand precision. `mulPrecRound` multiplies the two cores in full and rounds once (MCA Algorithm FPmultiply, no truncation), `sqrPrecRound` squares with `AzNat.square`; `0 · (±∞)` is `NaN`; `Mul` instance and `sqr`.
 - `divPrecRound` (MCA §3.4.2) shifts the dividend's core so the integer quotient has exactly `p` bits (one comparison of the aligned significands picks the shift), takes one `AzInt.divRound`, whose remainder decides the rounding and the comparison tag, and normalizes a carry with `normalizeCarry`; `∞ / ∞` and `0 / 0` are `NaN`, `x / 0 = ±∞` by the sign of `x`; `Div` instance.
 - `sqrtPrecRound` (MCA §3.5 FPSqrt plus a nearest mode): scales the core so the integer square root `AzNat.sqrtRem` has exactly `p` bits, decides exactness from the remainder and the shifted-out bits and the midpoint from the exact comparison of `4M` with `(2s+1)²`, and rounds with the generic `roundFromFloor`; negatives give `NaN`, `√∞ = ∞`; `sqrt`.
 - `sqrtRatPrecRound q p mode` (square root of an `AzRat` as a float, with the comparison tag): `e = ⌊log₂ (n/d)⌋` from the sizes and one normalized comparison, an even shift `2k` with `k = p − 1 − ⌊e/2⌋` applied to `n` or `d` so that `√(A/D) ∈ [2^(p−1), 2^p)`, floor = `AzNat.sqrt (A / D)` (one division, no reduction, since `⌊√⌊x⌋⌋ = ⌊√x⌋`), exactness `s²·D = A` and midpoint `4A ⋚ (2s+1)²·D` both by `AzNat.compareProduct`, then `roundFromFloor` and `normalizeCarry`; negatives give `NaN`. `rsqrtRatPrecRound q p mode`: the same core on the reciprocal fraction (`1/√(n/d) = √(d/n)` exactly), `0 ↦ +∞`. `rsqrtPrecRound` (MCA §3.5.1 by the same exact-integer method, with the scaling chosen by the exponent's parity and the power-of-two boundary case): `1/√x` correctly rounded, `0 ↦ +∞`, `+∞ ↦ 0`; `rsqrt`. `ofFractionRound s num den p mode` rounds an unreduced fraction with the same machinery (no gcd; used by the decimal round-trip test). **Mixed operations with `AzRat` by Ziv's strategy** (`Ziv.lean`, MCA §3.1.10 and Algorithm 3.1): `zivLoop approx p mode fuel w` brackets the exact result `v` at a working precision `w` between two exact values `l ≤ v ≤ h`, with `h = l` whenever the approximation is exact; the ends are not materialized but given by their rounding procedures (`Roundable`: the correct rounding at any precision in any mode, which the exact operations of the library provide cheaply in every regime). `roundingPossible` is MCA's RoundingPossible in bracket form — rounding is determined when no boundary (no float of precision `p + 1`, which covers the floats of precision `p` and the midpoints) lies in `(l, h]`, i.e. when the two ends have the same `(p + 1)`-bit truncation, the result being the rounding of `h` — and otherwise `w` doubles.
 - The fuel is proven sufficient for each operation, so there is no exact fallback (`zivGuardBits = 64`; `zivFuel W`, the bit length of `W`, is the number of doublings reaching the working precision `W`; `truncError` is the one-ulp error of a truncation, `0` if exact, so that a truncation plus its error is the next float up).
-- `AddSubRat.lean`: `addRatPrecRound x q p mode` (`x + q` correctly rounded; at working precision `w` the bracket is `x + lo ≤ x + q ≤ x + hi` with `lo` the `w`-bit truncation of `q` — the only division — and `hi` the next float up, both ends rounded by `addPrecRound`; the first working precision `zivStart` is `p + 64`, or the numerator's bit length for a dyadic `q`, which is then exact at once; the fuel `addRatFuel` reaches the working precision `p + |num| + 2|den| + |m| + |e| + 2`, from which rounding is always possible), `subRatPrecRound` (`x − q`), `ratSubPrecRound` (`q − x`); the `+`/`−` instances between an `AzFloat` and an `AzRat` round to nearest at the float's precision (`ratOpPrecision`: `1` for a special float, as `combinedPrecision` does — so `zero + 1/3 = 1/4`).
+- `AddSubRat.lean`: `addRatPrecRound x q p mode` (`x + q` correctly rounded; at working precision `w` the bracket is `x + lo ≤ x + q ≤ x + hi` with `lo` the `w`-bit truncation of `q` — the only division — and `hi` the next float up, both ends rounded by `addPrecRound`; the first working precision `zivStart` is `p + 64`, or the numerator's bit length for a dyadic `q`, which is then exact at once; the fuel `addRatFuel` reaches the working precision `p + |num| + 2|den| + |m| + |e| + 2`, from which rounding is always possible), `subRatPrecRound` (`x − q`), `ratSubPrecRound` (`q − x`); the `+`/`−` instances between an `AzBigExpFloat` and an `AzRat` round to nearest at the float's precision (`ratOpPrecision`: `1` for a special float, as `combinedPrecision` does — so `zero + 1/3 = 1/4`).
 - `MulRat.lean` and `DivRat.lean`: for a product or a quotient the exponent of `x` factors out as a pure shift — `x · q = ±(m · num / den) · 2^(e − |m|)`, `x / q = ±(m · den / num) · 2^(e − |m|)`, `q / x = ±(num / (den · m)) · 2^(|m| − e)` — so `mulRatPrecRound`, `divRatPrecRound` (`x / q`) and `ratDivPrecRound` (`q / x`) are one `ofFractionRound` of the small unreduced fraction (a single division, no gcd) followed by an exact shift, with no approximation loop (Ziv is needed only for sums, whose exact value involves the exponent); special values follow `Spec.mul`/`Spec.div`; `*` and `/` instances at the float's precision.
 - **Constants** (`Constants.lean`, after the author's Malachite `Float` constants): functions of a destination precision and a rounding mode returning the correctly rounded constant and its comparison tag — the quadratic irrationals `sqrt2PrecRound`, `sqrt3PrecRound`, `sqrt5PrecRound` (square roots of exact floats), `cbrt2PrecRound` (`∛2`, the cube root of the exact float `two`), `sqrt2Over2PrecRound`, `sqrt3Over3PrecRound`, `sqrt5Over5PrecRound` (`√n/n = 1/√n`, reciprocal square roots), and the golden ratio `phiPrecRound` (`φ = (1 + √5)/2`, through Ziv's loop with the bracket `(1 + l)/2 ≤ φ ≤ (1 + h)/2` from a truncation `l ≤ √5 ≤ h` and its successor, both ends exact floats plus one half; rounding is always possible from working precision `2p + 6` since `φ` is irrational and at distance at least `2^(−2p−4)` from every boundary), each with a nearest-rounding companion (`sqrt2 p`, …, `phi p`).
 - The Prouhet–Thue–Morse constant (`ProuhetThueMorse.lean`, one of Malachite's just-for-fun constants): `τ = Σ tₙ/2^(n+1) = 0.0110100110010110…₂ ≈ 0.4124540336` with `tₙ` the Thue–Morse sequence (`prouhetThueMorseSeq`, the parity of the number of ones in `n`); its binary expansion *is* the sequence, and `t (64j + l) = t j xor t l`, so the first `64N` bits form an `AzNat` whose limbs take only two values, the word `0x6996966996696996` and its complement (`prouhetThueMorseLimb`, `prouhetThueMorseLimbs`); `prouhetThueMorsePrecRound p mode` extracts the first `p + 1` significant bits and rounds with `roundFromFloor`, the truncation being never exact and the value never a midpoint since the sequence is not eventually constant; `prouhetThueMorse p` rounds to nearest.
 - The prime constant (`PrimeConstant.lean`): `ρ = Σ_{n prime} 2^(−n) = 0.011010100010100010…₂ ≈ 0.4146825099`, whose bit `n` is `1` iff `n` is prime; the first `64 N` bits are the prime sieve up to `64 N` (`primeSieve`, the existing bitmap sieve) read backwards, assembled word by word from its `testBit`s (`wordOfBits`, `primeConstantLimbs`), and `primeConstantPrecRound p mode` rounds like the Prouhet–Thue–Morse constant (never exact, never a midpoint, since there are infinitely many primes and composites); `primeConstant p` rounds to nearest.
-- **Sums of lists** (`Sum.lean`, first principles): `sumPrecRound xs p mode : AzFloat × Ordering` rounds the exact sum of a list once — `NaN` for a `NaN` term or infinities of both signs, the infinity for one sign; otherwise the terms within `W = p + ⌈log₂ n⌉ + 3 + 64` exponents of the largest are summed exactly (`exactAdd`/`exactSum` at a precision holding the whole sum, `exactSumPrec`), the rest `R` is bounded by `T = 2^(e_max(R) + ⌈log₂ |R|⌉)` (`tailBound`); a window sum below `2^(p+4) T` has cancelled and replaces its terms (a shorter list, so the fuel is the length); otherwise the bracket `(S₁ − T, S₁ + T)`, with its ends rounded outward at precision `W` by `addPrecRound`, is handed to `roundingPossible`, and when a boundary lies inside — exactly one `(p + 1)`-bit float `b`, the truncation of the upper end, since the bracket is narrower than their spacing — the sign of the exact `(S₁ − b) + ΣR` (`signSum`, the same windowing) picks `b` or the midpoint of the half-bracket, which rounds like the sum.
-- **Products of lists** (`Product.lean`): `productPrecRound xs p mode : AzFloat × Ordering` rounds the exact product once — `NaN` for a `NaN` factor or a zero with an infinity, the infinity with the sign of the product (`productSign`, the parity of the negative factors), zero for a zero; a finite nonzero product is formed exactly, since the value of a finite float is `±core · 2^scale` (`coreParts`): a balanced product tree of the cores (`AzNat.product`), a sum of the scales, and one `roundScaled`.
+- **Sums of lists** (`Sum.lean`, first principles): `sumPrecRound xs p mode : AzBigExpFloat × Ordering` rounds the exact sum of a list once — `NaN` for a `NaN` term or infinities of both signs, the infinity for one sign; otherwise the terms within `W = p + ⌈log₂ n⌉ + 3 + 64` exponents of the largest are summed exactly (`exactAdd`/`exactSum` at a precision holding the whole sum, `exactSumPrec`), the rest `R` is bounded by `T = 2^(e_max(R) + ⌈log₂ |R|⌉)` (`tailBound`); a window sum below `2^(p+4) T` has cancelled and replaces its terms (a shorter list, so the fuel is the length); otherwise the bracket `(S₁ − T, S₁ + T)`, with its ends rounded outward at precision `W` by `addPrecRound`, is handed to `roundingPossible`, and when a boundary lies inside — exactly one `(p + 1)`-bit float `b`, the truncation of the upper end, since the bracket is narrower than their spacing — the sign of the exact `(S₁ − b) + ΣR` (`signSum`, the same windowing) picks `b` or the midpoint of the half-bracket, which rounds like the sum.
+- **Products of lists** (`Product.lean`): `productPrecRound xs p mode : AzBigExpFloat × Ordering` rounds the exact product once — `NaN` for a `NaN` factor or a zero with an infinity, the infinity with the sign of the product (`productSign`, the parity of the negative factors), zero for a zero; a finite nonzero product is formed exactly, since the value of a finite float is `±core · 2^scale` (`coreParts`): a balanced product tree of the cores (`AzNat.product`), a sum of the scales, and one `roundScaled`.
 - The empty product is `1`.
 
 <a id="core-334"></a>

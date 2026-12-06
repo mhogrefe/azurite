@@ -29,7 +29,7 @@ Brent–Zimmermann (4.62)) the coefficients are
 
 (`stirlingCoeffT`, `bernoulli_div_eq_stirlingCoeffT`): a positive integer over a positive
 integer, with the sign explicit — the form the enclosure arithmetic of
-`AzFloat/LnGammaBracket.lean` consumes.  `stirlingMu_eq_sum_add` is the statement used there:
+`AzBigExpFloat/LnGammaBracket.lean` consumes.  `stirlingMu_eq_sum_add` is the statement used there:
 `μ(x) = ln Γ(x) − (x − ½) ln x + x − ½ ln (2π) = ∑_{i<n−1} t_{i+1}(x) + r` with
 `0 ≤ (−1)^(n+1) r ≤ a_n / x^(2n−1)`, for every `n ≥ 1`.
 -/

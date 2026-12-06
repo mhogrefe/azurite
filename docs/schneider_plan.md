@@ -2,7 +2,7 @@
 
 Started 2026-12-02.  Goal: remove the fuel from `agm`, `agmRat`, `agmFloatRat` at distinct
 positive arguments (item 2.1 of `docs/open_problems.md`).  The bracket convergence is already
-proven (`agmApprox_bracketConv` and its two variants, `AzFloat/Equiv/AgmWidth.lean`), so the only
+proven (`agmApprox_bracketConv` and its two variants, `AzBigExpFloat/Equiv/AgmWidth.lean`), so the only
 missing statement is
 
 > **Target.**  For rational `0 < b < 1`, `AGM 1 b` is irrational.
@@ -74,7 +74,7 @@ are in `aⁿ·ℚ(i)` — decide in T1 which normalization is lighter.)
 | parallelograms, `℘` bounded away from the lattice | `Chudnovsky/Bounds` — **assumes `‖τ‖ = 1`, `|Re τ| ≤ 1/2`**; needs a version for `τ = it` |
 | polynomial derivation and degree/size bounds | `Chudnovsky/Derivation` (pattern; variables differ) |
 | Siegel's lemma, `ℤ[i]` coordinates, parameter-inequality pattern | Mathlib; `Transcendental/GelfondSchneider` |
-| bracket convergence for the AGM loops | `AzFloat/Equiv/AgmWidth` |
+| bracket convergence for the AGM loops | `AzBigExpFloat/Equiv/AgmWidth` |
 
 ## Milestones
 
@@ -85,7 +85,7 @@ are in `aⁿ·ℚ(i)` — decide in T1 which normalization is lighter.)
 * M3. T1 (derivation, values at `z₀`, sizes).
 * M4. T2 + T3 + T4 (auxiliary function, extrapolation, induction), parameters.
 * M5. T5 and the theorem `irrational_AGM_one_rat`, `irrational_AGM_of_rat`.
-* M6. AzFloat: `zivLoopCertified` in `agmPrecRound`, `agmRatPrecRound`,
+* M6. AzBigExpFloat: `zivLoopCertified` in `agmPrecRound`, `agmRatPrecRound`,
   `agmFloatRatPrecRound` at distinct positive arguments; unconditional specs; `ZivSpec`s; tests;
   docs (`open_problems.md` 2.1, `azfloat_plan.md`, module map).
 
@@ -139,19 +139,19 @@ are in `aⁿ·ℚ(i)` — decide in T1 which normalization is lighter.)
 * 2026-12-02: **M6 DONE — `agm`, `agmRat`, `agmFloatRat` are fuel-free.**  (A first version
   wrapped the functions with fuel from outside; at the user's request the functions with fuel,
   their `ZivSpec`s and the loop-case predicates were then removed.)  Final layout:
-  * `AzFloat/AgmBracket.lean` — the bracket (`agmStep` … `agmFloatRatApprox`, `agmFuel`), the
-    former `AzFloat/Agm.lean` without the functions; imported by `LnBracket`, `PiBracket`,
-    `AgmConstants`.  `AzFloat/Equiv/AgmBracket.lean` — `Spec.agm` and the enclosure proofs (the
+  * `AzBigExpFloat/AgmBracket.lean` — the bracket (`agmStep` … `agmFloatRatApprox`, `agmFuel`), the
+    former `AzBigExpFloat/Agm.lean` without the functions; imported by `LnBracket`, `PiBracket`,
+    `AgmConstants`.  `AzBigExpFloat/Equiv/AgmBracket.lean` — `Spec.agm` and the enclosure proofs (the
     former `Equiv/Agm.lean` without the function theorems); imported by `AgmWidth`, `FloorGe`,
     `GaussConstant`, `ConstantKernel`, `DirectedRounding`, `GammaConstantsEncl`.
-  * `AzFloat/Equiv/AgmCertificate.lean` — `irrational_AGM_of_isDyadic`; `agm_vals`,
+  * `AzBigExpFloat/Equiv/AgmCertificate.lean` — `irrational_AGM_of_isDyadic`; `agm_vals`,
     `agmRat_vals`, `agmFloatRat_vals` (the negated branch conditions give finite, positive,
     distinct values); the certificates `agmApprox_cert`, `agmRatApprox_cert`,
     `agmFloatRatApprox_cert` (irrationality + `…_bracketConv`).
-  * `AzFloat/Agm.lean` — `agmPrecRound`, `agmRatPrecRound`, `agmFloatRatPrecRound` with dependent
+  * `AzBigExpFloat/Agm.lean` — `agmPrecRound`, `agmRatPrecRound`, `agmFloatRatPrecRound` with dependent
     branches and `zivLoopBacked … (cert)` in the last one (at `p = 0`, where nothing is
     specified, the plain fuel loop as before).  Same names and module as before for the oracle.
-  * `AzFloat/Equiv/Agm.lean` — **`agmPrecRound_eq_liftVal₂`**, **`agmRatPrecRound_eq_liftVal₀`**,
+  * `AzBigExpFloat/Equiv/Agm.lean` — **`agmPrecRound_eq_liftVal₂`**, **`agmRatPrecRound_eq_liftVal₀`**,
     **`agmFloatRatPrecRound_eq_roundVal`**, unconditional.
   * Removed: `agmPrecRoundFuel`, `agmRatPrecRoundFuel`, `agmFloatRatPrecRoundFuel`,
     `Equiv/AgmSpec.lean` (three `ZivSpec`s, `isDyadic_of_agm`), the `…_eq_or(_loop)` theorems.

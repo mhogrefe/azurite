@@ -9,223 +9,200 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 module
 
-public import Azurite.AzInt.Add
-public import Azurite.AzNat.Equiv.IsMultipleOfPow2
-public import Azurite.AzNat.Equiv.ShiftLeft
-public import Azurite.AzNat.Equiv.Size
-public import Mathlib.Data.Nat.Size
-public import Azurite.Algorithm.Named
+public import Azurite.AzBigExpFloat.Basic
+public import Azurite.AzNat.Pow2
+public import Azurite.AzInt.Equiv.Basic
+public import Azurite.Rounding.Mode
 
 @[expose] public section
 
 /-!
-# `AzFloat`: arbitrary-precision binary floating-point numbers
+# `AzFloat`: floats with a bounded exponent and a signed zero
 
-A computable floating-point type whose *representation* follows the author's Malachite `Float`
-(`docs/azfloat_plan.md`; the algorithms do not — see the plan for the provenance rule): a sign,
-an **unbounded** exponent (`AzInt`, so there is no overflow or underflow and no minimum or
-maximum exponent), a precision, and a limb-aligned significand.  The special values `NaN`,
-`±∞` and `0` are separate constructors.  There is no negative zero: its purpose in IEEE 754
-arithmetic is to remember the sign of a value that underflowed to zero, and with an unbounded
-exponent nothing underflows (a nonzero value rounded to any positive precision stays nonzero).
+The representation of Malachite's `Float`: like `AzBigExpFloat` (Malachite's
+`BigExponentFloat`), but the exponent `e` of a finite nonzero value (`2^(e−1) ≤ |x| < 2^e`) lies
+in `[minExponent, maxExponent] = [−(2^30 − 1), 2^30 − 1]`, and zero carries a sign. The smallest
+positive value is `2^(−2^30)` and the largest finite one is `(1 − 2^(−p)) · 2^(2^30 − 1)` at
+precision `p`; there are no subnormals.
 
-A finite nonzero value `finite s e p m _` denotes `(−1)^(¬s) · m · 2^(e − m.size)`, where the
-significand `m` is **left-aligned**: its bit length is `alignedBits p`, the least multiple of
-`64` that is at least the precision `p`, and its low `alignedBits p − p` bits are zero.  So
-`m.size = 64 · ⌈p / 64⌉`, the top bit of the top limb is set, and `2^(e−1) ≤ |x| < 2^e`: the
-exponent is `⌊log₂ |x|⌋ + 1`.  Keeping the significand left-aligned at a limb boundary lets
-comparisons and same-exponent additions work limb by limb from the top and keeps the rounding
-position inside the lowest limb; the price is the invariant `FiniteValid`, established once in
-the smart constructor `mkFinite`.  `1.0` at precision `53` is
-`finite true 1 53 (2^63)`.
-
-This file holds the type, its classification predicates, the accessors and the sign-only
-operations.  Conversions live in `AzFloat/Conversion.lean`; the value model `toVal :
-AzFloat → Option EReal` (`none` for `NaN`) and all correctness proofs live under
-`AzFloat/Equiv/`.
+An `AzFloat` is an `AzBigExpFloat` in that range together with a flag for `−0`. Every operation
+computes the correctly rounded `AzBigExpFloat` result with its `Ordering` and passes it through
+`fitRange`, which applies the overflow and underflow rules of Malachite's documentation: a
+result too large in magnitude becomes `±∞` or the largest finite value, one too small becomes
+`±0` or the smallest positive value, depending on the rounding mode.
 -/
 
 namespace Azurite
 
-namespace AzFloat
+namespace AzBigExpFloat
 
-/-- The bit length of a significand of precision `p`: the least multiple of `64` that is at
-least `p` (and at least `64` when `0 < p`). -/
-def alignedBits (p : Nat) : Nat := (p + 63) / 64 * 64
+/-- Whether the exponent of a finite nonzero value lies in `[−(2^30 − 1), 2^30 − 1]`; `true` for
+`NaN`, the infinities and zero. -/
+def inRange : AzBigExpFloat → Bool
+  | finite _ e _ _ _ =>
+    e.compareInt64 (-1073741823) != .lt && e.compareInt64 1073741823 != .gt
+  | _ => true
 
-/-- The representation invariant of a finite nonzero value of precision `p` with significand
-`m`: the precision is positive, `m` has exactly `alignedBits p` bits (so its top bit is the top
-bit of its top limb), and its low `alignedBits p − p` bits are zero. -/
-structure FiniteValid (p : Nat) (m : AzNat) : Prop where
-  /-- The precision is positive. -/
-  pos : 0 < p
-  /-- The significand is left-aligned at a limb boundary. -/
-  size_eq : m.size = alignedBits p
-  /-- Only the top `p` bits of the significand may be nonzero. -/
-  dvd : 2 ^ (alignedBits p - p) ∣ m.toNat
+/-- A value built by `mkFinite` from an in-range exponent is in range. -/
+theorem inRange_mkFinite (s : Bool) (e : AzInt) (p : Nat) (m : AzNat)
+    (h1 : e.compareInt64 (-1073741823) ≠ .lt) (h2 : e.compareInt64 1073741823 ≠ .gt) :
+    (mkFinite s e p m).inRange = true := by
+  unfold mkFinite
+  split
+  · rfl
+  · simp [inRange, h1, h2]
 
-end AzFloat
+end AzBigExpFloat
 
-/-- An arbitrary-precision binary floating-point number: `NaN`, a signed infinity, zero, or
-a finite nonzero value `(−1)^(¬sign) · significand · 2^(exponent − significand.size)`
-of the given precision.  The sign is `true` for positive. -/
-inductive AzFloat where
-  /-- Not a number. -/
-  | nan
-  /-- `+∞` (`sign = true`) or `−∞`. -/
-  | infinity (sign : Bool)
-  /-- Zero (unsigned). -/
-  | zero
-  /-- A finite nonzero value with a left-aligned significand (`AzFloat.FiniteValid`). -/
-  | finite (sign : Bool) (exponent : AzInt) (precision : Nat) (significand : AzNat)
-      (valid : AzFloat.FiniteValid precision significand)
+/-- A binary floating-point number with Malachite `Float`'s exponent range and a signed zero:
+an in-range `AzBigExpFloat` `big`, and `negZero`, set only when `big` is zero, for `−0`. -/
+structure AzFloat where
+  /-- The value, as an unbounded-exponent float. -/
+  big : AzBigExpFloat
+  /-- Whether this is `−0`. -/
+  negZero : Bool
+  inRange : big.inRange = true
+  negZero_zero : negZero = true → big = .zero
   deriving DecidableEq
+
+namespace AzFloat
 
 /-- Malachite's `Named`. -/
 instance : Named AzFloat := ⟨"AzFloat"⟩
 
-namespace AzFloat
+/-- The largest exponent, `2^30 − 1` (Malachite's `Float::MAX_EXPONENT`). -/
+def maxExponent : Int := 1073741823
 
-instance : Inhabited AzFloat := ⟨nan⟩
+/-- The smallest exponent, `−(2^30 − 1)` (Malachite's `Float::MIN_EXPONENT`). -/
+def minExponent : Int := -1073741823
 
-theorem le_alignedBits (p : Nat) : p ≤ alignedBits p := by
-  unfold alignedBits; omega
+/-! ### Special values -/
 
-theorem alignedBits_lt (p : Nat) : alignedBits p < p + 64 := by
-  unfold alignedBits; omega
-
-theorem alignedBits_mod (p : Nat) : alignedBits p % 64 = 0 := by
-  unfold alignedBits; omega
-
-/-- Build a finite value from a sign, an exponent, a requested precision and a significand `m`
-with at most that many bits: the significand is left-aligned and the value is
-`(−1)^(¬sign) · m · 2^(exponent − m.size)`.  A zero significand gives `zero`.  The
-precision of the result is `max p m.size`, which is `p` whenever `m.size ≤ p`. -/
-def mkFinite (sign : Bool) (exponent : AzInt) (p : Nat) (m : AzNat) : AzFloat :=
-  if hm : m = 0 then zero
-  else
-    let p' := max p m.size
-    have hm0 : m.toNat ≠ 0 := fun h => hm (AzNat.toNat_injective (h.trans AzNat.toNat_zero.symm))
-    have hsize : 0 < m.size := by
-      rw [← AzNat.size_toNat]; exact Nat.size_pos.mpr (Nat.pos_of_ne_zero hm0)
-    have hle : m.size ≤ alignedBits p' := le_trans (le_max_right _ _) (le_alignedBits _)
-    finite sign exponent p' (m.shiftLeft (alignedBits p' - m.size))
-      { pos := lt_of_lt_of_le hsize (le_max_right _ _)
-        size_eq := by
-          rw [← AzNat.size_toNat, AzNat.toNat_shiftLeft, ← Nat.shiftLeft_eq,
-            Nat.size_shiftLeft hm0, AzNat.size_toNat]
-          omega
-        dvd := by
-          rw [AzNat.toNat_shiftLeft]
-          exact Dvd.dvd.mul_left (pow_dvd_pow 2 (by omega)) _ }
-
-/-! ### Classification -/
-
-/-- `NaN`? -/
-def isNaN : AzFloat → Bool
-  | nan => true
-  | _ => false
-
-/-- `±∞`? -/
-def isInfinite : AzFloat → Bool
-  | infinity _ => true
-  | _ => false
-
-/-- Zero? -/
-def isZero : AzFloat → Bool
-  | zero => true
-  | _ => false
-
-/-- Finite (zero or not)? -/
-def isFinite : AzFloat → Bool
-  | zero => true
-  | finite _ _ _ _ _ => true
-  | _ => false
-
-/-- Finite and nonzero?  (With an unbounded exponent every finite nonzero value is normal.) -/
-def isNormal : AzFloat → Bool
-  | finite _ _ _ _ _ => true
-  | _ => false
-
-/-- Strictly positive (`+∞` or a positive finite value)? -/
-def isPositive : AzFloat → Bool
-  | infinity s => s
-  | finite s _ _ _ _ => s
-  | _ => false
-
-/-- Strictly negative (`−∞` or a negative finite value)? -/
-def isNegative : AzFloat → Bool
-  | infinity s => !s
-  | finite s _ _ _ _ => !s
-  | _ => false
-
-/-! ### Accessors -/
-
-/-- The sign (`true` = positive) of a nonzero non-`NaN` value, `none` for `NaN` and zero. -/
-def sign? : AzFloat → Option Bool
-  | infinity s => some s
-  | finite s _ _ _ _ => some s
-  | _ => none
-
-/-- The exponent `⌊log₂ |x|⌋ + 1` of a finite nonzero value, `none` otherwise. -/
-def exponent? : AzFloat → Option AzInt
-  | finite _ e _ _ _ => some e
-  | _ => none
-
-/-- The precision of a finite nonzero value, `none` otherwise. -/
-def precision? : AzFloat → Option Nat
-  | finite _ _ p _ _ => some p
-  | _ => none
-
-/-- The (left-aligned) significand of a finite nonzero value, `none` otherwise. -/
-def significand? : AzFloat → Option AzNat
-  | finite _ _ _ m _ => some m
-  | _ => none
-
-/-! ### Sign operations -/
-
-/-- Negation: flips the sign; `NaN` stays `NaN`. -/
-def neg : AzFloat → AzFloat
-  | nan => nan
-  | infinity s => infinity (!s)
-  | zero => zero
-  | finite s e p m h => finite (!s) e p m h
-
-instance : Neg AzFloat := ⟨neg⟩
-
-/-- Absolute value: sets the sign positive; `NaN` stays `NaN`. -/
-def abs : AzFloat → AzFloat
-  | nan => nan
-  | infinity _ => infinity true
-  | zero => zero
-  | finite _ e p m h => finite true e p m h
-
-/-! ### Constants -/
+/-- Not a number. -/
+def nan : AzFloat := ⟨.nan, false, rfl, fun h => nomatch h⟩
 
 /-- `+∞`. -/
-def posInfinity : AzFloat := infinity true
+def posInfinity : AzFloat := ⟨.infinity true, false, rfl, fun h => nomatch h⟩
 
 /-- `−∞`. -/
-def negInfinity : AzFloat := infinity false
+def negInfinity : AzFloat := ⟨.infinity false, false, rfl, fun h => nomatch h⟩
 
-instance : Zero AzFloat := ⟨zero⟩
+/-- `+∞` (`s = true`) or `−∞`. -/
+def infinity (s : Bool) : AzFloat := ⟨.infinity s, false, rfl, fun h => nomatch h⟩
 
-/-- `2^e` at precision `1`. -/
-def powerOf2 (e : AzInt) : AzFloat := mkFinite true (e + 1) 1 1
+/-- `+0`. -/
+def posZero : AzFloat := ⟨.zero, false, rfl, fun h => nomatch h⟩
 
-/-- `1` at precision `1`. -/
-def one : AzFloat := powerOf2 0
+/-- `−0`. -/
+def negZero' : AzFloat := ⟨.zero, true, rfl, fun _ => rfl⟩
 
-instance : One AzFloat := ⟨one⟩
+/-- `+0` (`s = true`) or `−0`. -/
+def zero (s : Bool) : AzFloat := ⟨.zero, !s, rfl, fun _ => rfl⟩
 
-/-- `−1` at precision `1`. -/
-def negOne : AzFloat := -one
+instance : Inhabited AzFloat := ⟨nan⟩
+instance : Zero AzFloat := ⟨posZero⟩
 
-/-- `2` at precision `1`. -/
-def two : AzFloat := powerOf2 1
+/-! ### Classification and accessors -/
 
-/-- `1/2` at precision `1`. -/
-def oneHalf : AzFloat := powerOf2 (-1)
+/-- `NaN`? -/
+def isNaN (x : AzFloat) : Bool := x.big.isNaN
+
+/-- `±∞`? -/
+def isInfinite (x : AzFloat) : Bool := x.big.isInfinite
+
+/-- `±0`? -/
+def isZero (x : AzFloat) : Bool := x.big.isZero
+
+/-- Finite (zero or a finite nonzero value)? -/
+def isFinite (x : AzFloat) : Bool := x.big.isFinite
+
+/-- `−0`? -/
+def isNegZero (x : AzFloat) : Bool := x.negZero
+
+/-- The sign: `true` for `+0`, positive values and `+∞`; `false` for `−0`, negative values and
+`−∞`; `none` for `NaN` (Malachite's `is_sign_positive`/`is_sign_negative`). -/
+def signBit? (x : AzFloat) : Option Bool :=
+  match x.big with
+  | .nan => none
+  | .infinity s => some s
+  | .zero => some (!x.negZero)
+  | .finite s _ _ _ _ => some s
+
+/-- The exponent of a finite nonzero value. -/
+def exponent? (x : AzFloat) : Option AzInt := x.big.exponent?
+
+/-- The precision of a finite nonzero value. -/
+def precision? (x : AzFloat) : Option Nat := x.big.precision?
+
+/-! ### Range fitting -/
+
+/-- The largest finite value of precision `p` and the given sign:
+`±(1 − 2^(−p)) · 2^maxExponent`. -/
+def maxFiniteBig (s : Bool) (p : Nat) : AzBigExpFloat :=
+  AzBigExpFloat.mkFinite s (AzInt.ofInt 1073741823) p (AzNat.ofNat (2 ^ p - 1))
+
+/-- The smallest positive value `2^(minExponent − 1) = 2^(−2^30)`, at precision `p`, with the
+given sign. -/
+def minPositiveBig (s : Bool) (p : Nat) : AzBigExpFloat :=
+  AzBigExpFloat.mkFinite s (AzInt.ofInt (-1073741823)) p 1
+
+/-- Whether the overflow of a value with sign `s` goes to infinity in `mode` (otherwise it goes
+to the largest finite value): away from zero, or `Nearest`. -/
+def overflowsToInfinity (s : Bool) : RoundingMode → Bool
+  | .Up | .Nearest => true
+  | .Down => false
+  | .Ceiling => s
+  | .Floor => !s
+
+/-- Whether the underflow of a value with sign `s` goes to the smallest positive value in a
+directed `mode` (otherwise to zero): away from zero. -/
+def underflowsAway (s : Bool) : RoundingMode → Bool
+  | .Up => true
+  | .Down | .Nearest => false
+  | .Ceiling => s
+  | .Floor => !s
+
+/-- The comparison tag of a result of sign `s` that lies above (`up = true`) or below the exact
+value's magnitude: for a positive value, moving away from zero is `.gt`. -/
+def tagAway (s up : Bool) : Ordering :=
+  if s == up then .gt else .lt
+
+/-- Fit a correctly rounded unbounded-exponent result `r` (with its `Ordering` against the exact
+value) into the range of `AzFloat`, following Malachite's overflow and underflow rules for
+precision `p` and `mode`; a zero result gets the sign `zeroSign` (`true` for `+0`).
+
+* exponent above `maxExponent`: `±∞` if `mode` rounds away from zero or is `Nearest`, else
+  the largest finite value of precision `p`;
+* exponent below `minExponent`: in a directed mode, the smallest positive value (away from
+  zero) or `±0` (toward zero); in `Nearest`, the smallest positive value if
+  `|r| > 2^(minExponent − 2)`, or if `|r| = 2^(minExponent − 2)` and the tag shows `|r|` below
+  the exact magnitude (so the exact value is above the halfway point), and `±0` otherwise;
+* anything else is kept, with its tag. -/
+def fitRange (r : AzBigExpFloat × Ordering) (p : Nat) (mode : RoundingMode) (zeroSign : Bool) :
+    AzFloat × Ordering :=
+  match r.1 with
+  | .finite s e q m v =>
+    if h1 : e.compareInt64 1073741823 = .gt then
+      if overflowsToInfinity s mode then (infinity s, tagAway s true)
+      else
+        (⟨maxFiniteBig s p, false, AzBigExpFloat.inRange_mkFinite _ _ _ _ (by decide +kernel)
+          (by decide +kernel), fun h => nomatch h⟩, tagAway s false)
+    else if h2 : e.compareInt64 (-1073741823) = .lt then
+      let away : Bool := match mode with
+        | .Nearest =>
+          -- exponent `minExponent − 1`, and `|r| > 2^(minExponent − 2)` (not a power of two)
+          -- or `|r| = 2^(minExponent − 2)` below the exact magnitude
+          e.compareInt64 (-1073741824) == .eq && (!m.isPowerOfTwo || r.2 == tagAway s false)
+        | _ => underflowsAway s mode
+      if away = true then
+        (⟨minPositiveBig s p, false, AzBigExpFloat.inRange_mkFinite _ _ _ _ (by decide +kernel)
+          (by decide +kernel), fun h => nomatch h⟩, tagAway s true)
+      else (zero s, tagAway s false)
+    else (⟨.finite s e q m v, false, by simp [AzBigExpFloat.inRange, h1, h2],
+      fun h => nomatch h⟩, r.2)
+  | .zero => (zero zeroSign, r.2)
+  | .nan => (nan, r.2)
+  | .infinity s => (infinity s, r.2)
 
 end AzFloat
 

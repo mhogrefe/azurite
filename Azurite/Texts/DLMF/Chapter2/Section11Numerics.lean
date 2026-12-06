@@ -11,7 +11,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.Texts.DLMF.Chapter2.Section11
-public import Azurite.AzFloat.Equiv.Interval
+public import Azurite.AzBigExpFloat.Equiv.Interval
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux
@@ -27,12 +27,12 @@ import all Init.Data.String.Pattern.String
 @[expose] public section
 
 /-!
-# DLMF §2.11(i): the numerical claims, computed by `AzFloat`
+# DLMF §2.11(i): the numerical claims, computed by `AzBigExpFloat`
 
 All numbers are computed by Azurite's own floating-point arithmetic: interval evaluation with
-directed rounding at 64 bits (`AzFloat.Encl`), from the Brent–Salamin bracket of `π` and the
+directed rounding at 64 bits (`AzBigExpFloat.Encl`), from the Brent–Salamin bracket of `π` and the
 bracket of `e^{−10}`. The kernel evaluates the enclosures (`decide +kernel`, no `native_decide`)
-and their decimal renderings, and the soundness lemmas of `AzFloat/Equiv/Interval.lean` turn the
+and their decimal renderings, and the soundness lemmas of `AzBigExpFloat/Equiv/Interval.lean` turn the
 computed endpoints into real bounds.
 
 * "On rounding to 5D, `q₁(π) = −0.05318`, `q₂(π) = 0.04791`, `q₃(π) = −0.08985`"
@@ -48,7 +48,7 @@ computed endpoints into real bounds.
 
 namespace Azurite.DLMF
 
-open Azurite.AzFloat Encl
+open Azurite.AzBigExpFloat Encl
 open scoped Real
 
 /-! ### The enclosures (working precision `w`) -/

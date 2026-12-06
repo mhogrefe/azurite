@@ -38,13 +38,14 @@ import Azurite.Benchmark.AzNatDivAlgorithms
 import Azurite.Benchmark.AzNatDivCross
 import Azurite.Benchmark.AzNatDivNewton
 import Azurite.Benchmark.AzNatGcd
-import Azurite.Benchmark.AzFloatToString
-import Azurite.Benchmark.AzFloatLn
-import Azurite.Benchmark.AzFloatEulerGamma
+import Azurite.Benchmark.AzBigExpFloatOfSci
+import Azurite.Benchmark.AzBigExpFloatToString
+import Azurite.Benchmark.AzBigExpFloatLn
+import Azurite.Benchmark.AzBigExpFloatEulerGamma
 import Azurite.Benchmark.AzRatBernoulli
-import Azurite.Benchmark.AzFloatLnGamma
-import Azurite.Benchmark.AzFloatGamma
-import Azurite.Benchmark.AzFloatFamilies
+import Azurite.Benchmark.AzBigExpFloatLnGamma
+import Azurite.Benchmark.AzBigExpFloatGamma
+import Azurite.Benchmark.AzBigExpFloatFamilies
 import Azurite.Benchmark.Ecpp
 import Azurite.Benchmark.Factor
 import Azurite.Benchmark.PerfectPower
@@ -53,12 +54,12 @@ import Azurite.Benchmark.PolyKronecker
 import Azurite.Benchmark.PolyFactor
 import Azurite.Benchmark.Barrett
 import Azurite.Benchmark.DivParts
-import Azurite.Benchmark.AzFloatPow
-import Azurite.Benchmark.AzFloatLambert
-import Azurite.Benchmark.AzFloatSinCos
-import Azurite.Benchmark.AzFloatTan
-import Azurite.Benchmark.AzFloatAtan
-import Azurite.Benchmark.AzFloatCatalan
+import Azurite.Benchmark.AzBigExpFloatPow
+import Azurite.Benchmark.AzBigExpFloatLambert
+import Azurite.Benchmark.AzBigExpFloatSinCos
+import Azurite.Benchmark.AzBigExpFloatTan
+import Azurite.Benchmark.AzBigExpFloatAtan
+import Azurite.Benchmark.AzBigExpFloatCatalan
 import Azurite.Benchmark.AzRatProfile
 import Azurite.Benchmark.AzNatDivMod
 import Azurite.Benchmark.AzNatDivVsDivMod
@@ -91,7 +92,8 @@ def validBenchmarks : List String :=
    "az_nat_sub", "az_nat_add_mul", "az_nat_op_sites", "az_nat_mul_shr_round", "az_nat_round_to_multiple", "az_zmod_sum_product", "az_nat_div_exact", "az_nat_div_exact_multi", "az_nat_div_precomputed", "az_nat_div_precomputed_newton", "az_nat_mul_vs_nat", "az_nat_mul_algorithms",
    "az_nat_mul_algorithms_toomcook3", "az_nat_div_algorithms", "az_nat_div_cross",
    "az_nat_div_newton",
-   "az_float_to_string", "az_float_ln", "az_float_ln_series", "az_float_lnp1",
+   "az_float_of_sci", "az_float_to_string", "az_float_to_string_big", "az_float_ln",
+   "az_float_ln_series", "az_float_lnp1",
    "az_float_ln2_breakdown", "az_float_euler_gamma", "az_rat_bernoulli", "az_float_ln_gamma",
    "az_float_gamma", "az_float_families",
    "az_float_pow",
@@ -185,26 +187,29 @@ def main (args : List String) : IO Unit := do
       | "az_nat_div_algorithms" => runAzNatDivAlgorithms limit cfg seed
       | "az_nat_div_cross" => Azurite.Benchmark.runAzNatDivCross limit cfg seed
       | "az_nat_div_newton" => Azurite.Benchmark.runAzNatDivNewton limit cfg seed
-      | "az_float_to_string" => Azurite.Benchmark.runAzFloatToString limit cfg seed
-      | "az_float_ln" => Azurite.Benchmark.runAzFloatLn limit cfg seed
-      | "az_float_ln_series" => Azurite.Benchmark.runAzFloatLnSeries limit cfg seed
-      | "az_float_lnp1" => Azurite.Benchmark.runAzFloatLnP1 limit cfg seed
-      | "az_float_ln2_breakdown" => Azurite.Benchmark.runAzFloatLn2Breakdown limit cfg seed
-      | "az_float_euler_gamma" => Azurite.Benchmark.runAzFloatEulerGamma limit cfg seed
+      | "az_float_of_sci" => Azurite.Benchmark.runAzBigExpFloatOfSci limit cfg seed
+      | "az_float_to_string_big" =>
+        Azurite.Benchmark.runAzBigExpFloatToStringBig limit cfg seed
+      | "az_float_to_string" => Azurite.Benchmark.runAzBigExpFloatToString limit cfg seed
+      | "az_float_ln" => Azurite.Benchmark.runAzBigExpFloatLn limit cfg seed
+      | "az_float_ln_series" => Azurite.Benchmark.runAzBigExpFloatLnSeries limit cfg seed
+      | "az_float_lnp1" => Azurite.Benchmark.runAzBigExpFloatLnP1 limit cfg seed
+      | "az_float_ln2_breakdown" => Azurite.Benchmark.runAzBigExpFloatLn2Breakdown limit cfg seed
+      | "az_float_euler_gamma" => Azurite.Benchmark.runAzBigExpFloatEulerGamma limit cfg seed
       | "az_rat_bernoulli" => Azurite.Benchmark.runAzRatBernoulli limit cfg seed
-      | "az_float_ln_gamma" => Azurite.Benchmark.runAzFloatLnGamma limit cfg seed
-      | "az_float_gamma" => Azurite.Benchmark.runAzFloatGamma limit cfg seed
+      | "az_float_ln_gamma" => Azurite.Benchmark.runAzBigExpFloatLnGamma limit cfg seed
+      | "az_float_gamma" => Azurite.Benchmark.runAzBigExpFloatGamma limit cfg seed
       | "az_float_families" => Azurite.Benchmark.Families.run limit cfg seed
-      | "az_float_pow" => Azurite.Benchmark.runAzFloatPow limit cfg seed
-      | "az_float_pow_width" => Azurite.Benchmark.runAzFloatPowWidth limit cfg seed
-      | "az_float_pow_first" => Azurite.Benchmark.runAzFloatPowFirst limit cfg seed
-      | "az_float_lambert" => Azurite.Benchmark.runAzFloatLambert limit cfg seed
+      | "az_float_pow" => Azurite.Benchmark.runAzBigExpFloatPow limit cfg seed
+      | "az_float_pow_width" => Azurite.Benchmark.runAzBigExpFloatPowWidth limit cfg seed
+      | "az_float_pow_first" => Azurite.Benchmark.runAzBigExpFloatPowFirst limit cfg seed
+      | "az_float_lambert" => Azurite.Benchmark.runAzBigExpFloatLambert limit cfg seed
       | "az_float_lambert_extreme" =>
-        Azurite.Benchmark.runAzFloatLambertExtreme limit cfg seed
-      | "az_float_sin_cos" => Azurite.Benchmark.runAzFloatSinCos limit cfg seed
-      | "az_float_tan" => Azurite.Benchmark.runAzFloatTan limit cfg seed
-      | "az_float_atan" => Azurite.Benchmark.runAzFloatAtan limit cfg seed
-      | "az_float_catalan" => Azurite.Benchmark.runAzFloatCatalan limit cfg seed
+        Azurite.Benchmark.runAzBigExpFloatLambertExtreme limit cfg seed
+      | "az_float_sin_cos" => Azurite.Benchmark.runAzBigExpFloatSinCos limit cfg seed
+      | "az_float_tan" => Azurite.Benchmark.runAzBigExpFloatTan limit cfg seed
+      | "az_float_atan" => Azurite.Benchmark.runAzBigExpFloatAtan limit cfg seed
+      | "az_float_catalan" => Azurite.Benchmark.runAzBigExpFloatCatalan limit cfg seed
       | "az_rat_profile" => Azurite.Benchmark.runAzRatProfile limit cfg seed
       | "az_nat_gcd" => Azurite.Benchmark.runAzNatGcd limit cfg seed
       | "az_nat_gcd_breakdown" => Azurite.Benchmark.runAzNatGcdBreakdown limit cfg seed

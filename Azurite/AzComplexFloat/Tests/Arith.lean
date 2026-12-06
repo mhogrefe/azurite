@@ -8,8 +8,8 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 import Azurite.AzComplexFloat.Arith
-import Azurite.AzFloat.OfString
-import Azurite.AzFloat.ToString
+import Azurite.AzBigExpFloat.OfString
+import Azurite.AzBigExpFloat.ToString
 
 /-!
 # Tests for the arithmetic on `AzComplexFloat`
@@ -20,12 +20,12 @@ outputs of the two components with the two comparison tags.
 
 open Azurite Azurite.AzComplexFloat
 
-private def X (s : String) (p : Nat := 53) : AzFloat := (AzFloat.ofDecimalString s p).get!
+private def X (s : String) (p : Nat := 53) : AzBigExpFloat := (AzBigExpFloat.ofDecimalString s p).get!
 private def C (a b : String) (p : Nat := 53) : AzComplexFloat := ⟨X a p, X b p⟩
 private def D (r : Rounded) : String × String × Ordering × Ordering :=
   (toString r.1.re, toString r.1.im, r.2.1, r.2.2)
-private def DR (r : AzFloat × Ordering) : String × Ordering := (toString r.1, r.2)
-private def inf : AzFloat := .infinity true
+private def DR (r : AzBigExpFloat × Ordering) : String × Ordering := (toString r.1, r.2)
+private def inf : AzBigExpFloat := .infinity true
 
 /-! ## Exact operations and predicates -/
 
@@ -94,8 +94,9 @@ private def inf : AzFloat := .infinity true
 #guard D (divPrecRound ⟨.nan, .zero⟩ one 10 10 .Nearest .Nearest) == ("NaN", "NaN", .eq, .eq)
 #guard D (divFloatPrecRound (C "1" "2") (X "3") 20 20 .Nearest .Nearest)
   == ("0.3333335", "0.666667", .gt, .gt)
+-- division by zero is `NaN`, as for `AzBigExpFloat`
 #guard D (divFloatPrecRound (C "1" "2") (X "0") 20 20 .Nearest .Nearest)
-  == ("Infinity", "Infinity", .eq, .eq)
+  == ("NaN", "NaN", .eq, .eq)
 
 /-! ## Different precisions and modes for the two components -/
 

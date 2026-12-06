@@ -13,10 +13,10 @@ import Azurite.AzNat.Instances
 import Azurite.AzNat.Factor.QuadraticSieve.Polynomial
 import Azurite.AzVector.DotSignInt
 import Azurite.AzVector.DotSignRat
-import Azurite.AzFloat.Catalan
-import Azurite.AzFloat.Ln2
-import Azurite.AzFloat.Pi
-import Azurite.AzFloat.Exp
+import Azurite.AzBigExpFloat.Catalan
+import Azurite.AzBigExpFloat.Ln2
+import Azurite.AzBigExpFloat.Pi
+import Azurite.AzBigExpFloat.Exp
 import Azurite.AzRat.Instances
 import Azurite.Benchmark.Common
 import Azurite.Benchmark.AzNatAddMul
@@ -93,11 +93,11 @@ def run : IO Unit := do
   -- binary-splitting constants
   for p in [1000, 10000, 50000] do
     let it := max 3 (100000000 / (p * 20))
-    report s!"catalan,{p}" it (fun i => AzFloat.catalanConstant (p + i)) (fun x => (AzFloat.toAzRat? x).isSome.toNat)
-    report s!"ln2,{p}" it (fun i => AzFloat.ln2 (p + i)) (fun x => (AzFloat.toAzRat? x).isSome.toNat)
-    report s!"pi,{p}" it (fun i => AzFloat.pi (p + i)) (fun x => (AzFloat.toAzRat? x).isSome.toNat)
-    let x : AzFloat := AzFloat.ofAzRat ((1 : AzRat) / (3 : AzRat)) p
-    report s!"exp,{p}" it (fun i => AzFloat.exp (if i = 0 then x else -x)) (fun x => (AzFloat.toAzRat? x).isSome.toNat)
+    report s!"catalan,{p}" it (fun i => AzBigExpFloat.catalanConstant (p + i)) (fun x => (AzBigExpFloat.toAzRat? x).isSome.toNat)
+    report s!"ln2,{p}" it (fun i => AzBigExpFloat.ln2 (p + i)) (fun x => (AzBigExpFloat.toAzRat? x).isSome.toNat)
+    report s!"pi,{p}" it (fun i => AzBigExpFloat.pi (p + i)) (fun x => (AzBigExpFloat.toAzRat? x).isSome.toNat)
+    let x : AzBigExpFloat := AzBigExpFloat.ofAzRat ((1 : AzRat) / (3 : AzRat)) p
+    report s!"exp,{p}" it (fun i => AzBigExpFloat.exp (if i = 0 then x else -x)) (fun x => (AzBigExpFloat.toAzRat? x).isSome.toNat)
   -- sums of products, fractions, sieve polynomial
   for n in [10, 100, 1000] do
     let l := #[(List.range n).map fun i => (AzNat.ofNat (i + 3), AzNat.ofNat (limbsNat 8 (i + 1))),

@@ -24,7 +24,7 @@ For `0 < |x| ≤ 1/2`:
 Both follow from `Γ(x) = Γ(1 + x) / x` and the position of `Γ` relative to `1`:
 `Γ < 1` on `(1, 2)` (`Real.Gamma_lt_one`, by convexity through `Γ(3/2) < 1`), `Γ > 1` on
 `(0, 1)` and beyond `2` (Mathlib's strict monotonicity).  They are what the tiny-argument paths
-of `AzFloat.gammaPrecRound` and `AzFloat.reciprocalGammaPrecRound` use.
+of `AzBigExpFloat.gammaPrecRound` and `AzBigExpFloat.reciprocalGammaPrecRound` use.
 -/
 
 namespace Azurite

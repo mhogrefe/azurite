@@ -37,7 +37,7 @@ theorem add_quotLimbCount_le (a : Array UInt64) {nU n : Nat} (h : n ≤ nU) :
 
 /-- The array `a` cut to its first `n` elements, in place.  This is `Array.shrink`
 (`shrinkLimbs_eq_shrink`), written out here because the body of `Array.shrink` is not exposed by
-core, and the kernel must be able to evaluate division (`decide +kernel` on `AzFloat`
+core, and the kernel must be able to evaluate division (`decide +kernel` on `AzBigExpFloat`
 enclosures). -/
 def shrinkLimbs (a : Array UInt64) (n : Nat) : Array UInt64 :=
   go (a.size - n) a

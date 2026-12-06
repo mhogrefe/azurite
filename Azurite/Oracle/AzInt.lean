@@ -273,27 +273,25 @@ def checkIntIsPowerOf2 : String → Verdict :=
 def checkIntIsPower : String → Verdict :=
   checkIntPredicate " is a perfect power" " is not a perfect power" AzInt.isPerfectPower
 
-/-- `(x).express_as_power() = Some((r, k))` or `None`, for an `Integer`.  Malachite promises
-`r ^ k = x` with `k > 1`, `k` odd when `x` is negative, and `None` exactly when `x` is not a
-perfect power.
-
-TODO: once Malachite documents that the exponent is the largest one (the largest odd one for a
-negative number), compare the result exactly with `AzInt.expressAsPower`. -/
+/-- `(x).express_as_power() = Some((r, k))` or `None`, for an `Integer`, compared exactly with
+the proven `AzInt.expressAsPower`: both give the largest exponent (the largest odd one for a
+negative number), `(x, 2)` for `0` and `1`, and `(-1, 3)` for `-1`. -/
 def checkIntExpressAsPower (line : String) : Verdict := do
   let (x, args, res) ← expect "an `x.express_as_power() = r` line"
     (methodCall line "express_as_power")
   if !args.isEmpty then fail "express_as_power takes no arguments"
   let x ← expect "x" (parseAzInt x)
   let res ← expect "result" (parseOption res)
-  match res with
-  | none => expectEq "is a perfect power" (AzInt.isPerfectPower x) false
-  | some pair =>
+  match AzInt.expressAsPower x, res with
+  | none, none => .ok ()
+  | none, some pair => disagree s!"Azurite computed none, Malachite printed Some({pair})"
+  | some (r', k'), none => disagree s!"Azurite computed ({r'}, {k'}), Malachite printed None"
+  | some (r', k'), some pair =>
     let (r, k) ← expect "(root, exponent)" (parseTuple2 pair)
     let r ← expect "root" (parseAzInt r)
     let k ← expect "exponent" (parseNat k)
-    if k < 2 then fail s!"exponent {k} is not greater than 1"
-    if !x.sign && k % 2 == 0 then fail s!"even exponent {k} for a negative number"
-    expectEq "root ^ exponent" (AzInt.pow r k) x
+    expectEq "root" r' r
+    expectEq "exponent" k' k
 
 /-- The `even` and `odd` demos. -/
 def checkIntParity (line : String) : Verdict :=
@@ -618,8 +616,9 @@ def roundedShrWithOrdering (natural : Bool) (x : AzInt) (sh : Nat) (rm : Roundin
     let t := AzInt.shiftLeft x 2 - AzInt.ofInt (match o with | .lt => -1 | _ => 1)
     pure (AzInt.shiftRightRound t m (sh + 2))
 
-/-- `(x).shr_round_with_ordering(sh, rm, o) = (v, p)`, with `x` possibly borrowed, or `x := x;
-x.shr_round_with_ordering_assign(sh, rm, o) = p; x = v`; `natural` reads the values as `Natural`s. -/
+/-- `(x).shr_round_with_ordering(sh, rm, o) = (v, p)`, with `x` possibly borrowed, or
+`x := x; x.shr_round_with_ordering_assign(sh, rm, o) = p; x = v`; `natural` reads the values as
+`Natural`s. -/
 def checkShrRoundWithOrdering (natural : Bool) (line : String) : Verdict := do
   let parseValue (what s : String) : Except Failure AzInt :=
     if natural then do pure (← expect what (parseAzNat s)).toAzInt

@@ -106,7 +106,7 @@ theorem inverse_interpolation_zero {n : ℕ} (fv : Fin (n + 1) → ℝ) (hfv : F
 /-! ### Example: the first negative zero of `Ai`
 
 The Airy-function values `f_k = Ai(x_k)` and the zero `a₁` are not yet available in Azurite (the
-AzFloat Airy functions need `Γ(1/3)`); the steps below are the exact arithmetic on the numbers
+AzBigExpFloat Airy functions need `Γ(1/3)`); the steps below are the exact arithmetic on the numbers
 DLMF prints. -/
 
 /-- 3.3.40 at `f = 0`: `x = −2.33823 2462` (to the printed ten digits). -/

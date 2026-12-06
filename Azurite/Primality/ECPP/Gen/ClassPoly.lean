@@ -11,12 +11,12 @@ module
 
 public import Azurite.Primality.ECPP.Gen.Forms
 public import Azurite.AzComplexFloat.Arith
-public import Azurite.AzFloat.Pi
-public import Azurite.AzFloat.Exp
-public import Azurite.AzFloat.Sqrt
-public import Azurite.AzFloat.RoundToInteger
-public import Azurite.AzFloat.Conversion
-public import Azurite.AzFloat.Compare
+public import Azurite.AzBigExpFloat.Pi
+public import Azurite.AzBigExpFloat.Exp
+public import Azurite.AzBigExpFloat.Sqrt
+public import Azurite.AzBigExpFloat.RoundToInteger
+public import Azurite.AzBigExpFloat.Conversion
+public import Azurite.AzBigExpFloat.Compare
 
 @[expose] public section
 
@@ -47,11 +47,11 @@ open AzComplexFloat
 
 def N' : RoundingMode := .Nearest
 
-def fmul (x y : AzFloat) (p : Nat) : AzFloat := (AzFloat.mulPrecRound x y p N').1
-def fadd (x y : AzFloat) (p : Nat) : AzFloat := (AzFloat.addPrecRound x y p N').1
-def fsub (x y : AzFloat) (p : Nat) : AzFloat := (AzFloat.subPrecRound x y p N').1
-def fdiv (x y : AzFloat) (p : Nat) : AzFloat := (AzFloat.divPrecRound x y p N').1
-def fnat (n : Nat) : AzFloat := AzFloat.ofAzNat (AzNat.ofNat n)
+def fmul (x y : AzBigExpFloat) (p : Nat) : AzBigExpFloat := (AzBigExpFloat.mulPrecRound x y p N').1
+def fadd (x y : AzBigExpFloat) (p : Nat) : AzBigExpFloat := (AzBigExpFloat.addPrecRound x y p N').1
+def fsub (x y : AzBigExpFloat) (p : Nat) : AzBigExpFloat := (AzBigExpFloat.subPrecRound x y p N').1
+def fdiv (x y : AzBigExpFloat) (p : Nat) : AzBigExpFloat := (AzBigExpFloat.divPrecRound x y p N').1
+def fnat (n : Nat) : AzBigExpFloat := AzBigExpFloat.ofAzNat (AzNat.ofNat n)
 
 def cmul (z w : AzComplexFloat) (p : Nat) : AzComplexFloat := (mulPrecRound z w p p N' N').1
 def csqr (z : AzComplexFloat) (p : Nat) : AzComplexFloat := (sqrPrecRound z p p N' N').1
@@ -82,9 +82,9 @@ def eulerProduct (q : AzComplexFloat) (bitsPerPower p : Nat) : AzComplexFloat :=
 
 /-- `j(τ)` for the form `(A, B, ·)` of discriminant `−D`, at precision `p`. -/
 def jOfForm (D A B p : Nat) : AzComplexFloat :=
-  let pi := AzFloat.pi p
-  let sqrtD := (AzFloat.sqrtPrecRound (fnat D) p N').1
-  let r := (AzFloat.expPrecRound (-(fdiv (fmul pi sqrtD p) (fnat A) p)) p N').1
+  let pi := AzBigExpFloat.pi p
+  let sqrtD := (AzBigExpFloat.sqrtPrecRound (fnat D) p N').1
+  let r := (AzBigExpFloat.expPrecRound (-(fdiv (fmul pi sqrtD p) (fnat A) p)) p N').1
   let θ := -(fdiv (fmul pi (fnat B) p) (fnat A) p)
   let q := (mulFloatPrecRound (cisPrecRound θ p p N' N').1 r p p N' N').1
   let bits := 4 * Nat.sqrt D / A
@@ -95,35 +95,35 @@ def jOfForm (D A B p : Nat) : AzComplexFloat :=
   cdiv (cmul g (csqr g p) p) f p
 
 /-- Multiply a real polynomial (constant term first) by `X² + s X + t`. -/
-def mulQuadratic (c : List AzFloat) (s t : AzFloat) (p : Nat) : List AzFloat :=
+def mulQuadratic (c : List AzBigExpFloat) (s t : AzBigExpFloat) (p : Nat) : List AzBigExpFloat :=
   let n := c.length
-  let get (i : Int) : AzFloat := if i < 0 then AzFloat.zero else c.getD i.toNat AzFloat.zero
+  let get (i : Int) : AzBigExpFloat := if i < 0 then AzBigExpFloat.zero else c.getD i.toNat AzBigExpFloat.zero
   (List.range (n + 2)).map fun i =>
     fadd (get ((i : Int) - 2)) (fadd (fmul s (get ((i : Int) - 1)) p) (fmul t (get i) p) p) p
 
 /-- Multiply a real polynomial (constant term first) by `X − r`. -/
-def mulLinear (c : List AzFloat) (r : AzFloat) (p : Nat) : List AzFloat :=
+def mulLinear (c : List AzBigExpFloat) (r : AzBigExpFloat) (p : Nat) : List AzBigExpFloat :=
   let n := c.length
-  let get (i : Int) : AzFloat := if i < 0 then AzFloat.zero else c.getD i.toNat AzFloat.zero
+  let get (i : Int) : AzBigExpFloat := if i < 0 then AzBigExpFloat.zero else c.getD i.toNat AzBigExpFloat.zero
   (List.range (n + 1)).map fun i => fsub (get ((i : Int) - 1)) (fmul r (get i) p) p
 
 /-- A float that is within `2^(−8)` of an integer, as that integer. -/
-def nearInteger? (x : AzFloat) : Option AzInt :=
-  let r := AzFloat.roundToInteger x
-  let d := (AzFloat.subPrecRound x r 64 N').1.abs
-  if AzFloat.partialCompare d (AzFloat.powerOf2 (AzInt.ofInt (-8))) == some .lt then
+def nearInteger? (x : AzBigExpFloat) : Option AzInt :=
+  let r := AzBigExpFloat.roundToInteger x
+  let d := (AzBigExpFloat.subPrecRound x r 64 N').1.abs
+  if AzBigExpFloat.partialCompare d (AzBigExpFloat.powerOf2 (AzInt.ofInt (-8))) == some .lt then
     r.toAzRat?.map fun v => AzInt.mkNorm v.sign v.num
   else none
 
 /-- The real polynomial `∏ (X − inv f)` over the forms, a form `(A, B, C)` marked `paired`
 standing for `(A, ±B, C)` with conjugate values. -/
 def formsPoly (forms : List RedForm) (inv : RedForm → AzComplexFloat) (p : Nat) :
-    List AzFloat :=
+    List AzBigExpFloat :=
   forms.foldl (fun c f =>
     let j := inv f
     if f.paired then
       mulQuadratic c (-(j.re <<< AzInt.ofInt 1)) (normSqrPrecRound j p N').1 p
-    else mulLinear c j.re p) [AzFloat.one]
+    else mulLinear c j.re p) [AzBigExpFloat.one]
 
 /-- `g` at the precisions `p₀`, `2p₀`, `4p₀`, until it gives a result. -/
 def retry3 {α : Type} (p₀ : Nat) (g : Nat → Option α) : Option α :=
@@ -178,16 +178,16 @@ def weberKind (D : Nat) : Option Nat :=
 
 /-- `ζ₄₈^k = e^(2πik/48)`. -/
 def zeta48 (k : Int) (p : Nat) : AzComplexFloat :=
-  let θ := fdiv (fmul (AzFloat.pi p) (fnat (k % 48).toNat) p) (fnat 24) p
+  let θ := fdiv (fmul (AzBigExpFloat.pi p) (fnat (k % 48).toNat) p) (fnat 24) p
   (cisPrecRound θ p p N' N').1
 
 /-- A Weber function at `τ = (−B + √−D)/(2A)`: `𝔣`, `𝔣₁`, `𝔣₂` for `which = 0, 1, 2`.  All
 the powers of `q` come from `w = e^(2πiτ/48)`. -/
 def weberFn (which D A B p : Nat) : AzComplexFloat :=
-  let pi := AzFloat.pi p
-  let sqrtD := (AzFloat.sqrtPrecRound (fnat D) p N').1
+  let pi := AzBigExpFloat.pi p
+  let sqrtD := (AzBigExpFloat.sqrtPrecRound (fnat D) p N').1
   let den := fnat (48 * A)
-  let r := (AzFloat.expPrecRound (-(fdiv (fmul pi sqrtD p) den p)) p N').1
+  let r := (AzBigExpFloat.expPrecRound (-(fdiv (fmul pi sqrtD p) den p)) p N').1
   let θ := -(fdiv (fmul pi (fnat B) p) den p)
   let w := (mulFloatPrecRound (cisPrecRound θ p p N' N').1 r p p N' N').1
   let h := cpow w 24 p
@@ -196,7 +196,7 @@ def weberFn (which D A B p : Nat) : AzComplexFloat :=
   let Pq := eulerProduct q bits p
   if which = 2 then
     let v := cmul (csqr w p) (cdiv (eulerProduct (csqr q p) (2 * bits) p) Pq p) p
-    (mulFloatPrecRound v (AzFloat.sqrtPrecRound (fnat 2) p N').1 p p N' N').1
+    (mulFloatPrecRound v (AzBigExpFloat.sqrtPrecRound (fnat 2) p N').1 p p N' N').1
   else
     cdiv (cdiv (eulerProduct (if which = 0 then -h else h) (bits / 2) p) Pq p) w p
 
@@ -278,7 +278,7 @@ def genusPolyAt (inv : RedForm → AzComplexFloat) (D p : Nat) : Option GenusPol
   let keyOf (f : RedForm) : List Int := ds.map fun d => genusChar d f
   let keys := (forms.map keyOf).eraseDups
   -- the real factor of every genus
-  let factors : List (List Int × List AzFloat) := keys.map fun key =>
+  let factors : List (List Int × List AzBigExpFloat) := keys.map fun key =>
     (key, formsPoly (forms.filter fun f => keyOf f == key) inv p)
   let len := (factors.headD ([], [])).2.length
   if factors.any fun x => x.2.length != len then none
@@ -286,12 +286,12 @@ def genusPolyAt (inv : RedForm → AzComplexFloat) (D p : Nat) : Option GenusPol
     let sel := (ds.zip S).filter (·.2)
     let dS : Nat := sel.foldl (fun acc x => acc * x.1.natAbs) 1
     let negs := (sel.filter fun x => x.1 < 0).length
-    let root := (AzFloat.sqrtPrecRound (fnat dS) p N').1
+    let root := (AzBigExpFloat.sqrtPrecRound (fnat dS) p N').1
     let coeffs ← (List.range len).mapM fun k =>
       let sum := factors.foldl (fun acc x =>
         let chi := (x.1.zip S).foldl (fun s y => if y.2 then s * y.1 else s) (1 : Int)
-        let c := x.2.getD k AzFloat.zero
-        if chi == 1 then fadd acc c p else fsub acc c p) AzFloat.zero
+        let c := x.2.getD k AzBigExpFloat.zero
+        if chi == 1 then fadd acc c p else fsub acc c p) AzBigExpFloat.zero
       let v := fdiv (sum <<< AzInt.ofInt 1) root p
       nearInteger? (if negs / 2 % 2 == 1 then -v else v)
     pure (S, coeffs)

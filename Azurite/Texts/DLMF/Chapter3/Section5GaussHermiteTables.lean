@@ -10,7 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.Texts.DLMF.Chapter3.Section5GaussHermite
-public import Azurite.AzFloat.Equiv.Interval
+public import Azurite.AzBigExpFloat.Equiv.Interval
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux
@@ -36,7 +36,7 @@ correctly rounded.
   `S_k = 2ᵏ k! D^{2k} ∑_{j≤k} H_j(x)²/(2^j j!)` (`hermRH_spec`).
 * `hermAC`: integer majorants on `[−R, R]` of `|H_k|`, of the Lipschitz constant of `H_k`, and of
   that of `2ᵏ k! ∑_{j≤k} H_j²/(2^j j!)` (`hermAC_spec`).
-* `herm_pi_bounds`: rational bounds on `π` from the 128-bit AzFloat enclosure (`enclosesPos_pi`,
+* `herm_pi_bounds`: rational bounds on `π` from the 128-bit AzBigExpFloat enclosure (`enclosesPos_pi`,
   kernel-evaluated); `hermWOK`/`hermWOK_sound` check a printed weight of `√π/g` by squaring.
 * `hermRowOK`/`hermRowOK_sound`: a sign change of `H_n` across a bracket `(a/D, (a+1)/D)`, the
   bracket inside the rounding interval of the printed node, and the weight
@@ -179,7 +179,7 @@ theorem hermAC_spec (R k : ℕ) : ∀ x y : ℝ, |x| ≤ R → |y| ≤ R →
 
 /-! ### A bracket for `π` -/
 
-/-- Rational bounds `L = L₁/L₂ ≤ π ≤ U₁/U₂` (the 128-bit AzFloat enclosure). -/
+/-- Rational bounds `L = L₁/L₂ ≤ π ≤ U₁/U₂` (the 128-bit AzBigExpFloat enclosure). -/
 def hermPiL : ℕ × ℕ :=
   (68417829380157871863019543882359730131231,
     21778071482940061661655974875633165533184)
@@ -187,7 +187,7 @@ def hermPiU : ℕ × ℕ :=
   (68417829380157871863019543882359730131275,
     21778071482940061661655974875633165533184)
 
-open Azurite.AzFloat in
+open Azurite.AzBigExpFloat in
 set_option maxRecDepth 100000 in
 theorem herm_pi_bounds :
     (hermPiL.1 : ℝ) / hermPiL.2 ≤ π ∧ π ≤ (hermPiU.1 : ℝ) / hermPiU.2 := by

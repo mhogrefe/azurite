@@ -28,7 +28,7 @@ magnitude.  With the tangent numbers `T_k` the coefficients are
   `B_{2k} / (2k) = (−1)^(k+1) c_k`,   `c_k = T_k / (4^(2k) − 2^(2k)) > 0`
 
 (`psiCoeffT`, `bernoulli_div_eq_psiCoeffT`).  `psiNu_eq_sum_add` is the statement used by
-`AzFloat/DigammaBracket.lean`: `ν(x) = ψ(x) − ln x + 1/(2x) = ∑_{i<n−1} t_{i+1}(x) + r` with
+`AzBigExpFloat/DigammaBracket.lean`: `ν(x) = ψ(x) − ln x + 1/(2x) = ∑_{i<n−1} t_{i+1}(x) + r` with
 `t_k(x) = (−1)^k c_k / x^(2k)`, `0 ≤ (−1)^n r ≤ c_n / x^(2n)`, for every `n ≥ 1`.
 
 `psiR_near_zero`: `−1/x − 2 < ψ(x) < −1/x` for `0 < |x| ≤ 1/4`, the pole of `ψ` at `0`.

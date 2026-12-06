@@ -29,7 +29,7 @@ theorem); and a rational `tanh q = r` gives the rational `e^(2q) = (1 + r)/(1 âˆ
 and `arcosh q` for a rational `q > 1` (`irrational_arcosh_rat`): its hyperbolic cosine is `q`;
 and `artanh q` for a rational `0 < |q| < 1` (`irrational_artanh_rat`): its hyperbolic tangent
 is `q`.
-This makes the rounding loops of the `AzFloat` hyperbolic functions provably terminating.
+This makes the rounding loops of the `AzBigExpFloat` hyperbolic functions provably terminating.
 -/
 
 open Polynomial

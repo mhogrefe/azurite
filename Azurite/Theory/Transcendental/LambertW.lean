@@ -19,8 +19,8 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 /-!
 # The real Lambert `W` function: enclosures, Lipschitz bounds, irrationality
 
-The analytic facts behind `AzFloat.lambertW0PrecRound`/`lambertWm1PrecRound`
-(`AzFloat/LambertW.lean`), for `W₀` and `W₋₁` of `Texts/DLMF/Chapter4/Section13Real.lean`:
+The analytic facts behind `AzBigExpFloat.lambertW0PrecRound`/`lambertWm1PrecRound`
+(`AzBigExpFloat/LambertW.lean`), for `W₀` and `W₋₁` of `Texts/DLMF/Chapter4/Section13Real.lean`:
 
 * **A priori enclosures.**  `W₀`: `x/(1+x) ≤ W₀ x ≤ x` for `x ≥ 0`;
   `ln x − ln ln x ≤ W₀ x ≤ ln x` for `x ≥ e`; near the branch point, with `q = 1 + e x ∈ (0, 1)`,

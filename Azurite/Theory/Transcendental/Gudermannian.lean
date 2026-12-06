@@ -38,7 +38,7 @@ whose roots are those four numbers:
   `p ∣ 4 nₚ N^{4p}`, impossible for a prime `p > max 4 N` not dividing `nₚ`
   (`cos_mul_cosh_ne_one`).
 
-Hence `irrational_gd_rat`: with it the Ziv loop of the Gudermannian of `AzFloat` needs no fuel.
+Hence `irrational_gd_rat`: with it the Ziv loop of the Gudermannian of `AzBigExpFloat` needs no fuel.
 -/
 
 namespace Azurite

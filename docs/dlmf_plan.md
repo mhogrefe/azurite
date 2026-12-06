@@ -1046,7 +1046,7 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 
 ### §2.11 Remainder Terms; Stokes Phenomenon
 
-Numerical claims are computed by `AzFloat` (interval evaluation with directed rounding, `AzFloat/Interval.lean`), checked in the kernel (`decide +kernel`), and turned into real bounds by `AzFloat/Equiv/Interval.lean`.
+Numerical claims are computed by `AzBigExpFloat` (interval evaluation with directed rounding, `AzBigExpFloat/Interval.lean`), checked in the kernel (`decide +kernel`), and turned into real bounds by `AzBigExpFloat/Equiv/Interval.lean`.
 
 | DLMF | Azurite | Mathlib |
 |---|---|---|
@@ -1055,7 +1055,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 2.11.1 | `cosIntI` | |
 | 2.11.2 | `dlmf_2_11_2` (remainder after `n` terms `≤ (\|q_{n+1}(π)\| + ∫_0^π \|φ^{(2n+2)}\|)/m^{2n+2}` for every integer `m ≥ 1`), from the exact form `dlmf_2_11_2_exact` (`ibp_two`, two integrations by parts per step); `q_s = (−1)^{s−1}φ^{(2s−1)}` (`cosIntQ`) | `intervalIntegral.integral_mul_deriv_eq_deriv_mul` |
 | 2.11.3 | `dlmf_2_11_3` | |
-| "On rounding to 5D, `q₁(π) = −0.05318`, …" | `dlmf_2_11_i_q_decimals` (AzFloat decimal rendering of both ends of each enclosure), `dlmf_2_11_i_q_values` (`\|q_s(π) − v_s\| < 5·10^{−6}`) (`Section11Numerics.lean`) | |
+| "On rounding to 5D, `q₁(π) = −0.05318`, …" | `dlmf_2_11_i_q_decimals` (AzBigExpFloat decimal rendering of both ends of each enclosure), `dlmf_2_11_i_q_values` (`\|q_s(π) − v_s\| < 5·10^{−6}`) (`Section11Numerics.lean`) | |
 | 2.11.4 | `dlmf_2_11_4_term_decimals`, `dlmf_2_11_4_decimals` (the terms and the sum to 7D), `dlmf_2_11_4` (`\|S₃ + 0.0005271\| < 5·10^{−8}`) | |
 | "to 7D `I(10) = −0.0004558`" | `dlmf_2_11_i_I10_decimal`, `dlmf_2_11_i_I10`, via `cosIntI_add_tail` (`I(m) + ∫_π^∞ = ½πe^{−m}`, from §1.14 `integral_poisson_kernel_cos`) and `dlmf_2_11_i_shifted` with `n = 3` | `integral_Ioi_mul_deriv_eq_deriv_mul` |
 | "approximately 700 times the last term" | `dlmf_2_11_i_ratio` (`713 < (I(10) + 0.0005271)/10^{−7} < 714`) | |
@@ -1094,14 +1094,14 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | §2.11(vi) "the transformations in §3.9 … can also be very effective when applied to divergent asymptotic series" | Not formalized (no mathematical content) | |
 | 2.11.24 | `expIntE1` (6.2.1, real `x > 0`); `dlmf_2_11_24` (remainder after `n` terms has sign `(−1)^n` and modulus `≤ n!/x^{n+1}`), from the exact `expIntE1_expansion` (`expIntJ`, integration by parts `expIntJ_succ`) (`Section11Euler.lean`) | `integral_Ioi_of_hasDerivAt_of_tendsto`, `integral_exp_neg_Ioi` |
 | 2.11.25 | `dlmf_2_11_25_decimals` (the eleven terms at `x = 5` to 5D, `AzRat.toSci`, kernel); `dlmf_2_11_vi_smallest` (5th and 6th terms smallest); `dlmf_2_11_vi_trunc5` (truncation after 5 terms `= 0.17408`) | |
-| 2.11.26 | `dlmf_2_11_26` (`0.17042 21463 ≤ e⁵E₁(5) ≤ 0.17042 21770`, AzFloat: `E₁(5) = E₁(20) + ln 4 + ∑_{k=1}^{80} (−1)^k(20^k − 5^k)/(k·k!) + E`, `integral_exp_neg_div_approx` via the Taylor bound `abs_exp_neg_sub_taylor_le`, `ln2Bracket`, `Encl.exp`, exact `ℚ` sum in the kernel; `e1Scaled_decimals`) | `integral_inv_of_pos`, `integral_pow`, `monotoneOn_of_deriv_nonneg` |
+| 2.11.26 | `dlmf_2_11_26` (`0.17042 21463 ≤ e⁵E₁(5) ≤ 0.17042 21770`, AzBigExpFloat: `E₁(5) = E₁(20) + ln 4 + ∑_{k=1}^{80} (−1)^k(20^k − 5^k)/(k·k!) + E`, `integral_exp_neg_div_approx` via the Taylor bound `abs_exp_neg_sub_taylor_le`, `ln2Bracket`, `Encl.exp`, exact `ℚ` sum in the kernel; `e1Scaled_decimals`) | `integral_inv_of_pos`, `integral_pow`, `monotoneOn_of_deriv_nonneg` |
 | 2.11.27 | `dlmf_2_11_27_decimals` (kernel), `dlmf_2_11_27` (exact) | |
 | 2.11.28 | `dlmf_2_11_28_decimals` (rounded to 5D, ties to even: `−0.000385 → −0.00038`), `dlmf_2_11_28` (exact products; rounded sum `0.00363`, unrounded `0.00362 21875`); "yields 0.17045, which is much closer": `dlmf_2_11_vi_euler_estimate` | |
 | "equivalent to re-expanding the remainder … in powers of `1/(x+5)`", second application, Aitken / Wynn, Weniger survey | Not formalized (description / references) | |
 | 2.11.29 | DEFERRED: the expansion of `W_{κ,μ}(z)` (§13.19) needs the Whittaker functions of Chapter 13. Plan: define `W_{κ,μ}` (13.14.3 via Kummer `U`), prove 13.19.3 | |
 | 2.11.30 | `whitA` (`Section11Levin.lean`); `whitA_example` (`a_n = e^{−1/2} r_n`, `whitR` exact rationals at `z = 1`, `κ = 2.3`, `μ = 0.5`) | |
-| Table 2.11.1 | `dlmf_table_2_11_1_a`, `dlmf_table_2_11_1_s`, `dlmf_table_2_11_1_d` (all 33 entries to 8D, both ends of 64-bit AzFloat enclosures `halfEncl`, sound by `isEncl_halfEncl`); "optimum truncation … at `s₄`": `dlmf_2_11_vi_smallest_a` | |
-| 2.11.31 | DEFERRED: the value of `W_{2.3,0.5}(1.0)` needs the Whittaker function (plan: AzFloat evaluation from a convergent representation once Chapter 13 exists). The claims comparing with the quoted value are proved: `dlmf_2_11_vi_s4` ("correct to almost 3D": error in `(0.0029, 0.003)`), `dlmf_2_11_vi_d10` (8D), `dlmf_2_11_vi_d20` (13D; `d₂₀ = −0.83299 50268 27501 4`, `levin_d20_decimals`) | |
+| Table 2.11.1 | `dlmf_table_2_11_1_a`, `dlmf_table_2_11_1_s`, `dlmf_table_2_11_1_d` (all 33 entries to 8D, both ends of 64-bit AzBigExpFloat enclosures `halfEncl`, sound by `isEncl_halfEncl`); "optimum truncation … at `s₄`": `dlmf_2_11_vi_smallest_a` | |
+| 2.11.31 | DEFERRED: the value of `W_{2.3,0.5}(1.0)` needs the Whittaker function (plan: AzBigExpFloat evaluation from a convergent representation once Chapter 13 exists). The claims comparing with the quoted value are proved: `dlmf_2_11_vi_s4` ("correct to almost 3D": error in `(0.0029, 0.003)`), `dlmf_2_11_vi_d10` (8D), `dlmf_2_11_vi_d20` (13D; `d₂₀ = −0.83299 50268 27501 4`, `levin_d20_decimals`) | |
 | 2.11.32 | `levinD` (over any field; `levinW` weights `(−1)^j C(n,j)(j+1)^{n−1}`, `zpow`), `levinD_const_mul` (homogeneity), `levinD_cast` | |
 | "extrapolated values may converge to an accurate value on one side of a Stokes line …" | Not formalized (cautionary remark) | |
 
@@ -1121,7 +1121,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | 3.1.4, 3.1.5 | `roundChop` (`x₋`), `roundChopUp` (`x₊`), `roundChop_bounds`, `roundChop_mem` (machine numbers when `N_min ≤ x ≤ N_max`, `x₊` when `x < N_max`); `roundFloor_eq_roundChop` (Azurite's `round (precisionSet 2 p) .Floor` is chopping), `roundNearest_spec` (`.Nearest` gives the nearer of `x₋`, `x₊`; ties to even), `roundNearest_neg` | `Int.log`, `Int.zpow_log_le_self` |
 | "maximum relative error `ε_M`" (chopping) | `roundChop_rel_err` (`< ε_M/(1+ε_M)`), `roundChop_rel_err_lt` (`< ε_M`), `roundChop_rel_err_sharp` (supremum `ε_M/(1+ε_M)`, not attained); see errata | |
 | "maximum relative error equal to the machine precision `2^{−p}`" (nearest) | `roundNearest_rel_err` (`≤ 2^{−p}/(1+2^{−p})`), `roundNearest_rel_err_attained` (at `1 + 2^{−p}`); see errata | |
-| 3.1.6 | `intervalOp`; `intervalOp_add`, `intervalOp_sub`, `intervalOp_mul` (`min4`/`max4`), `intervalOp_div` (`image_inv_Icc`), `intervalOp_div_unbounded` ("only if the divisor interval does not contain zero"), `encl_intervalOp_add_sub` (rounded end points: `AzFloat.Encl`) (`Section1Interval.lean`) | `Set.image_uncurry_prod`, `IsPreconnected.Icc_subset` |
+| 3.1.6 | `intervalOp`; `intervalOp_add`, `intervalOp_sub`, `intervalOp_mul` (`min4`/`max4`), `intervalOp_div` (`image_inv_Icc`), `intervalOp_div_unbounded` ("only if the divisor interval does not contain zero"), `encl_intervalOp_add_sub` (rounded end points: `AzBigExpFloat.Encl`) (`Section1Interval.lean`) | `Set.image_uncurry_prod`, `IsPreconnected.Icc_subset` |
 | §3.1(iii) exact rational arithmetic | Realized by `AzRat` (lowest terms over `AzNat`, `AzRat.toSci`); nothing further to formalize | |
 | 3.1.7 | `genLog`, `existsUnique_level` (with `ln_k x ≥ 1` for `k < ℓ`), `levelIndex`, `levelIndexInv_levelIndex` (`Section1LevelIndex.lean`); generalized precision is undefined in the text (not formalized) | `Real.log_le_sub_one_of_pos` |
 | 3.1.8–3.1.11 | `absErr`, `relErr`, `relPrec`, `mollErr`; `dlmf_3_1_9`, `mollErr_eq`, `relPrec_ofReal`, `relPrec_symm`, `relErr_relPrec` | |
@@ -1275,7 +1275,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | "solving a nonlinear scalar equation `f(z) = 0`" | `inverse_interpolation_zero` (error of `x(0)` via 3.3.5 for the inverse function) | |
 | "combine the methods of §3.8 with direct interpolation and §3.4" | Not formalized (pointer; §3.4, §3.8 not yet available) | |
 | 3.3.39 | `dlmf_3_3_39` | |
-| Example: `a₁ = −2.33810 7410…`, `f_k = Ai(x_k)` | **Deferred**: needs certified AzFloat `Ai` (Airy arc T3–T8; blocked on `Γ(1/3)` for `c₁ = Ai(0)`, `c₂ = −Ai′(0)`). Python 60-digit series check: `Ai(−2.2) = 0.09614 53780 08`, `Ai(−2.3) = 0.02670 63330 57`, `Ai(−2.4) = −0.04333 41404 4`, `a₁ = −2.33810 74104 6` | |
+| Example: `a₁ = −2.33810 7410…`, `f_k = Ai(x_k)` | **Deferred**: needs certified AzBigExpFloat `Ai` (Airy arc T3–T8; blocked on `Γ(1/3)` for `c₁ = Ai(0)`, `c₂ = −Ai′(0)`). Python 60-digit series check: `Ai(−2.2) = 0.09614 53780 08`, `Ai(−2.3) = 0.02670 63330 57`, `Ai(−2.4) = −0.04333 41404 4`, `a₁ = −2.33810 74104 6` | |
 | 3.3.40 | `dlmf_3_3_40_zero` (`x = −2.33823 2462` from the printed polynomial). **Deferred**: the coefficients `1.44011 1973`, `0.08865 85832` as divided differences of the `Ai` data (they need the unrounded `Ai` values; the 10-digit rounded values give `…3659`, `…5910`) | |
 | second inverse step (`[f₀, …, f₃] x = 1.12388 6190`, `x = −2.33810 7409`) | **Deferred** (needs `Ai(x₃)`); correct-digit count proved in `dlmf_3_3_v_correct_digits` | |
 | 3.3.41 | `airyNewton2`, `dlmf_3_3_41` (corrected first factor `x + 2.2`, see errata) | |
@@ -1388,7 +1388,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | Hypothesis `f ∈ C^{2k+2}(a, b)` in 3.5.13 | Formalized with `f ∈ C^{2k+2}` on an open set containing `[a, b]` (as in §3.5(i)–(ii)) | |
 | "the Romberg method affords … high accuracy … adaptive algorithm" | Not formalized (remark) | |
 | Example: coefficient of `f^{(16)}(ξ)` in 3.5.13 with `j = 2`, `k = 7` is `(0.14…) × 10⁻¹³` | `dlmf_3_5_iii_example_coeff` (absolute value; the coefficient carries a minus sign), `bernoulli'_six` … `bernoulli'_sixteen`, `bernoulli_sixteen` | `bernoulli'_def`, `bernoulli_eq_bernoulli'_of_ne_one` |
-| 3.5.14 (`∫₀^∞ e^{−pt} J₀(t) dt = 1/√(p² + 1)`), "`G₇(h)` with 14 correct digits" (`p = 1`, `[0, 30]`, `h = 7.5`) | Deferred: needs `J₀` (Chapter 10); the 14 digits would then be an AzFloat enclosure of `G₇(7.5)` plus a bound on the tail `∫₃₀^∞` | |
+| 3.5.14 (`∫₀^∞ e^{−pt} J₀(t) dt = 1/√(p² + 1)`), "`G₇(h)` with 14 correct digits" (`p = 1`, `[0, 30]`, `h = 7.5`) | Deferred: needs `J₀` (Chapter 10); the 14 digits would then be an AzBigExpFloat enclosure of `G₇(7.5)` plus a bound on the tail `∫₃₀^∞` | |
 | "About `2⁹ = 512` function evaluations" | Not formalized (`G₇(30/4)` uses the `4 · 2⁷ + 1 = 513` nodes of `G₀(30/2⁹)`) | |
 | 20-point Gauss–Laguerre, 15 evaluations | Deferred to Chapter 10 (needs `J₀`; the 20-point nodes and weights are certified in `dlmf_table_3_5_9`) | |
 | Davis and Rabinowitz (singular `f`) | Not formalized (reference) | |
@@ -1492,7 +1492,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 | Table 3.5.11 (`n = 10`, 18S) | `dlmf_table_3_5_11` | |
 | Table 3.5.12 (`n = 15`, 21S) | `dlmf_table_3_5_12` | |
 | Table 3.5.13 (`n = 20`, 21S) | `dlmf_table_3_5_13` | |
-| Certificate method | `hermRH`, `hermAC_spec`, `herm_pi_bounds` (128-bit AzFloat `Encl.pi`, `decide +kernel`), `hermWOK_sound`, `hermRowOK_sound`, `hermZeroOK_sound`, `hermTableOK_sound`, `HermTableSpec`, `hermNodes`, `hermWeight` (exact `Nat`/`Int` kernel arithmetic, `D = 10^100`) | `intermediate_value_Ioo`, `Real.le_sqrt`, `Real.sqrt_le_left` |
+| Certificate method | `hermRH`, `hermAC_spec`, `herm_pi_bounds` (128-bit AzBigExpFloat `Encl.pi`, `decide +kernel`), `hermWOK_sound`, `hermRowOK_sound`, `hermZeroOK_sound`, `hermTableOK_sound`, `HermTableSpec`, `hermNodes`, `hermWeight` (exact `Nat`/`Int` kernel arithmetic, `D = 10^100`) | `intermediate_value_Ioo`, `Real.le_sqrt`, `Real.sqrt_le_left` |
 
 ### §3.5(v) Gauss Formula for a Logarithmic Weight Function (`Azurite/Texts/DLMF/Chapter3/Section5GaussLog.lean`, `Section5GaussLogTables.lean`)
 
@@ -2080,10 +2080,10 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
-| 3.12.1 (`π = 3.14159 26535 89793 23846 …`) | `dlmf_3_12_1` (all 20 decimals; AzFloat enclosure `Encl.pi 128`, `pi128_data` by `decide +kernel`) | |
+| 3.12.1 (`π = 3.14159 26535 89793 23846 …`) | `dlmf_3_12_1` (all 20 decimals; AzBigExpFloat enclosure `Encl.pi 128`, `pi128_data` by `decide +kernel`) | |
 | 3.12.2 | `dlmf_3_12_2` | `integral_one_div_one_add_sq`, `Real.arctan_one` |
-| 3.12.3 (`e = 2.71828 18284 59045 23536 …`, §4.2(ii)) | `dlmf_3_12_3` (all 20 decimals; `e = exp 1`, AzFloat's correctly rounded `ePrecRound 80` rounded down/up via `const_eq_zivLoop`, `e80_data` by `decide +kernel`) | |
-| 3.12.4 (`γ = 0.57721 56649 01532 86060 …`, §5.2(ii)) | `dlmf_3_12_4_def` (`γ = lim (Hₙ − ln n)`), `dlmf_3_12_4` (all 20 decimals, 2026-11-09: AzFloat's enclosure `eulerGammaBracket 72` evaluated in the kernel — `eulerGamma72_data` — through Sweeney's formula (the series by the truncated backward recurrence of `AzInt/SweeneyHorner` since 2026-11-17) and `ln n`, `eulerGammaBracket_spec` + `toVal_of_valData`); `dlmf_3_12_4_partial` (first five decimals, from `euler_bounds`) kept | `Real.tendsto_harmonic_sub_log`, `Real.eulerMascheroniConstant_eq_neg_integral_log` |
+| 3.12.3 (`e = 2.71828 18284 59045 23536 …`, §4.2(ii)) | `dlmf_3_12_3` (all 20 decimals; `e = exp 1`, AzBigExpFloat's correctly rounded `ePrecRound 80` rounded down/up via `const_eq_zivLoop`, `e80_data` by `decide +kernel`) | |
+| 3.12.4 (`γ = 0.57721 56649 01532 86060 …`, §5.2(ii)) | `dlmf_3_12_4_def` (`γ = lim (Hₙ − ln n)`), `dlmf_3_12_4` (all 20 decimals, 2026-11-09: AzBigExpFloat's enclosure `eulerGammaBracket 72` evaluated in the kernel — `eulerGamma72_data` — through Sweeney's formula (the series by the truncated backward recurrence of `AzInt/SweeneyHorner` since 2026-11-17) and `ln n`, `eulerGammaBracket_spec` + `toVal_of_valData`); `dlmf_3_12_4_partial` (first five decimals, from `euler_bounds`) kept | `Real.tendsto_harmonic_sub_log`, `Real.eulerMascheroniConstant_eq_neg_integral_log` |
 | Sloane (2003), Finch (2003) | Not formalized (references) | |
 
 ## Chapter 4: Elementary Functions
@@ -2108,7 +2108,7 @@ Numerical claims are computed by `AzFloat` (interval evaluation with directed ro
 
 ### §4.2(ii) Logarithms to a General Base (`Azurite/Texts/DLMF/Chapter4/Section2Base.lean`)
 
-`log_a z = ln z / ln a` is `logBase` (principal `ln = Complex.log`).  The constants are certified with AzFloat's correctly rounded `ePrecRound`, `log10EPrecRound`, `ln10PrecRound` at 80 bits, rounded down and up, each identified with Ziv's loop with fuel (`const_eq_zivLoop` in `AzFloat/Equiv/ConstantKernel.lean`, via `zivLoop_eq_of_ne_nan_threshold`) and evaluated by `decide +kernel`.
+`log_a z = ln z / ln a` is `logBase` (principal `ln = Complex.log`).  The constants are certified with AzBigExpFloat's correctly rounded `ePrecRound`, `log10EPrecRound`, `ln10PrecRound` at 80 bits, rounded down and up, each identified with Ziv's loop with fuel (`const_eq_zivLoop` in `AzBigExpFloat/Equiv/ConstantKernel.lean`, via `zivLoop_eq_of_ne_nan_threshold`) and evaluated by `decide +kernel`.
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -2329,7 +2329,7 @@ The simplest choice is `simpleGenExp` (`φ`) / `simpleGenLog` (`ψ`) (`genLog` i
 | "Both `φ(x)` and `ψ(x)` are continuously differentiable" | `contDiffOn_genExp` (on `(−1, ∞)`), `contDiff_genLog` (gluing lemma `contDiffOn_glue`) | |
 | Clenshaw et al., Walker, Kneser | references only | |
 
-### §4.13 Lambert W-Function (`Azurite/Texts/DLMF/Chapter4/Section13Real.lean`, `Section13OmegaAux.lean`, `Section13Omega.lean`, `Section13Branch.lean`, `Section13Cut.lean`, `Section13Deriv.lean`, `Section13Abel.lean`, `Section13Taylor.lean`, `Section13BranchPoint.lean`, `Section13Series.lean`, `Section13SeriesD.lean`, `Section13Asymp.lean`, `Section13Figure.lean`, `Section13Zero.lean`, `Section13Moments.lean`, `Section13Integrals.lean`, `Section13Lagrange.lean`, `Section13AsympSeries.lean`, `Section13Converge.lean`) — COMPLETE (full complex scope; 4.13.9 added 2026-11-11 after §5.11); **numerics** (2026-11-09): correctly rounded `W₀`, `W₋₁` in `Azurite/AzFloat/LambertW.lean` (`lambertW0PrecRound`, `lambertWm1PrecRound`, fuel-free, see `docs/azfloat_plan.md`), and the tree function `T(x) = −W(−x)`, both real branches, in `Azurite/AzFloat/TreeT.lean` (`treeT0PrecRound`, `treeTm1PrecRound`, 2026-11-17)
+### §4.13 Lambert W-Function (`Azurite/Texts/DLMF/Chapter4/Section13Real.lean`, `Section13OmegaAux.lean`, `Section13Omega.lean`, `Section13Branch.lean`, `Section13Cut.lean`, `Section13Deriv.lean`, `Section13Abel.lean`, `Section13Taylor.lean`, `Section13BranchPoint.lean`, `Section13Series.lean`, `Section13SeriesD.lean`, `Section13Asymp.lean`, `Section13Figure.lean`, `Section13Zero.lean`, `Section13Moments.lean`, `Section13Integrals.lean`, `Section13Lagrange.lean`, `Section13AsympSeries.lean`, `Section13Converge.lean`) — COMPLETE (full complex scope; 4.13.9 added 2026-11-11 after §5.11); **numerics** (2026-11-09): correctly rounded `W₀`, `W₋₁` in `Azurite/AzBigExpFloat/LambertW.lean` (`lambertW0PrecRound`, `lambertWm1PrecRound`, fuel-free, see `docs/azfloat_plan.md`), and the tree function `T(x) = −W(−x)`, both real branches, in `Azurite/AzBigExpFloat/TreeT.lean` (`treeT0PrecRound`, `treeTm1PrecRound`, 2026-11-17)
 
 `W_k(z) = ω(ln z + 2πik)` via the Wright `ω`-function, the unique solution of `y + ln y = z` (off the half-lines `L± = {t ± iπ : t ≤ −1}`; existence/uniqueness via `y = ρe^{iα}` and the strictly monotone `omegaG`). Values on the cuts are limits from above (counterclockwise continuity). Real branches: `lambertW0`, `lambertWm1`. Erratum: 4.13.1_2 on `L₋`.
 
@@ -2852,11 +2852,11 @@ Formalized in DLMF's corrected form (erratum V1.0.10 rewrote cases (a)–(c)). "
 | Equation | Theorem | Mathlib |
 |---|---|---|
 | 4.45.1–4.45.3 | `dlmf_4_45_1_2`, `dlmf_4_45_1_tendsto`, `dlmf_4_45_3`, `dlmf_4_45_3_exists` | `Real.log_rpow`, `Real.rpow_logb` |
-| 4.45.4–4.45.5 | `dlmf_4_45_4_5`; `½ ln 10 = 1.15…` in `dlmf_4_45_i_constants` (AzFloat `ln10Bracket`) | `Real.rpow_def_of_pos` |
+| 4.45.4–4.45.5 | `dlmf_4_45_4_5`; `½ ln 10 = 1.15…` in `dlmf_4_45_i_constants` (AzBigExpFloat `ln10Bracket`) | `Real.rpow_def_of_pos` |
 | 4.45.6–4.45.7 | `dlmf_4_45_6_7`; `½π = 1.57…` in `dlmf_4_45_i_constants` | `Real.sin_add_int_mul_pi` |
 | 4.45.8–4.45.10 | `dlmf_4_45_8` (all real `x`), `arctanSeq`, `dlmf_4_45_9_10` | `Real.arctan_tan`, `Real.sin_arctan` |
 | 4.45.11 | `dlmf_4_45_11` (`x > 1`) | `Complex.hasSum_arctan`, `Real.arctan_inv_of_pos` |
-| 4.45.12–4.45.14 | `dlmf_4_45_12`, `dlmf_4_45_12_arctan`, `dlmf_4_45_13`, `dlmf_4_45_14` (AzFloat enclosures, `decide +kernel`; `isEncl0_sqrtBracket`, `arctan_alternating_bounds`) | `Antitone.alternating_series_le_tendsto` |
+| 4.45.12–4.45.14 | `dlmf_4_45_12`, `dlmf_4_45_12_arctan`, `dlmf_4_45_13`, `dlmf_4_45_14` (AzBigExpFloat enclosures, `decide +kernel`; `isEncl0_sqrtBracket`, `arctan_alternating_bounds`) | `Antitone.alternating_series_le_tendsto` |
 | Table 4.16.3 example | `dlmf_4_45_arcsin` | `Real.arcsin_eq_arctan` |
 | 4.45.15–4.45.16 | `dlmf_4_45_15`, **imprecision** `dlmf_4_45_15_cut`, `dlmf_4_45_16` | `Complex.tendsto_log_nhdsWithin_im_neg_of_re_neg_of_im_zero` |
 | §4.45(iii) Newton's rule | `lambertNewton`, `lambertNewtonSeq`, `dlmf_4_45_iii_W0`, `dlmf_4_45_iii_Wm1` (`convexOn_mul_exp`) | `ConvexOn.slope_le_of_hasDerivAt`, `tendsto_atTop_ciInf` |
@@ -2890,7 +2890,7 @@ Formalized in DLMF's corrected form (erratum V1.0.10 rewrote cases (a)–(c)). "
 
 Figure content only, as in §4.3. Mathlib's `Real.exists_isMinOn_Gamma_Ioi` gives a minimizer in `(1, 2)` and leaves uniqueness as a TODO; uniqueness is proved here by the identity theorem (two minimizers ⇒ `Γ` constant on an interval ⇒ constant off the poles, contradicting `Γ(3/2) < 1 = Γ(1)`).
 
-**Deferred:** "`x₀ = 1.46…`" and the lower half of "`Γ(x₀) = 0.88…`" (proved: `1 < x₀ < 3/2`, `Γ(x₀) < 0.89`). Closed forms available (`ψ(1) = −γ`, `ψ(3/2) = 2 − 2 ln 2 − γ`, `ψ(5/4)`, `Γ(3/2) = √π/2`) with log-convexity only give `x₀ ∈ (1.25, 1.5)` and `Γ(x₀) > 0.877`. Plan for §5.4(iii) (15 digits of both): either the concavity of `ψ` and `ψ′(3/2) = π²/2 − 4` (needs the series 5.15.1 for `ψ′`) to bracket the zero of `ψ`, or an AzFloat `Γ`/`ψ` with kernel-evaluated enclosures (as for `γ` in 3.12.4).
+**Deferred:** "`x₀ = 1.46…`" and the lower half of "`Γ(x₀) = 0.88…`" (proved: `1 < x₀ < 3/2`, `Γ(x₀) < 0.89`). Closed forms available (`ψ(1) = −γ`, `ψ(3/2) = 2 − 2 ln 2 − γ`, `ψ(5/4)`, `Γ(3/2) = √π/2`) with log-convexity only give `x₀ ∈ (1.25, 1.5)` and `Γ(x₀) > 0.877`. Plan for §5.4(iii) (15 digits of both): either the concavity of `ψ` and `ψ′(3/2) = π²/2 − 4` (needs the series 5.15.1 for `ψ′`) to bracket the zero of `ψ`, or an AzBigExpFloat `Γ`/`ψ` with kernel-evaluated enclosures (as for `γ` in 3.12.4).
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -2908,7 +2908,7 @@ Figure content only, as in §4.3. Mathlib's `Real.exists_isMinOn_Gamma_Ioi` give
 
 | Item | Value to certify | Status |
 |---|---|---|
-| 5.4.6 | `Γ(½) = π^{1/2} = 1.77245 38509 05516 02729…` | closed form proved (`dlmf_5_4_6`); decimals TODO (AzFloat `sqrt` of the `π` bracket would do) |
+| 5.4.6 | `Γ(½) = π^{1/2} = 1.77245 38509 05516 02729…` | closed form proved (`dlmf_5_4_6`); decimals TODO (AzBigExpFloat `sqrt` of the `π` bracket would do) |
 | 5.4.7 | `Γ(⅓) = 2.67893 85347 07747 63365…` | TODO (needs a `Γ` evaluator) |
 | 5.4.8 | `Γ(⅔) = 1.35411 79394 26400 41694…` | TODO (or from 5.4.7 by reflection `Γ(⅓)Γ(⅔) = 2π/√3`) |
 | 5.4.9 | `Γ(¼) = 3.62560 99082 21908 31193…` | TODO |
@@ -2925,7 +2925,7 @@ Figure content only, as in §4.3. Mathlib's `Real.exists_isMinOn_Gamma_Ioi` give
 | Table 5.4.1, `n = 9` | `x₉ = −8.69576 41638 16401 26649`, `Γ(x₉) = −0.00002 09252 90446 52667` | TODO |
 | Table 5.4.1, `n = 10` | `x₁₀ = −9.70267 25400 01863 73608`, `Γ(x₁₀) = 0.00000 21574 16104 52285` | TODO |
 
-Table caption: `Γ′(xₙ) = ψ(xₙ) = 0`. A certified table needs: an AzFloat (or exact-rational) enclosure of `ψ` and `Γ` near each `xₙ` (e.g. via the recurrence to `x + N` and the asymptotic series §5.11 with error bounds, or the series 5.7.6), a sign change of `ψ` bracketing each `xₙ`, and uniqueness of the zero in `(−n − 1, −n)` from `ψ′ > 0` (5.15.1).
+Table caption: `Γ′(xₙ) = ψ(xₙ) = 0`. A certified table needs: an AzBigExpFloat (or exact-rational) enclosure of `ψ` and `Γ` near each `xₙ` (e.g. via the recurrence to `x + N` and the asymptotic series §5.11 with error bounds, or the series 5.7.6), a sign change of `ψ` bracketing each `xₙ`, and uniqueness of the zero in `(−n − 1, −n)` from `ψ′ > 0` (5.15.1).
 
 **5.4.19 and 5.4.20 (DONE 2026-11-10, user: "Please work on the two deferred items")** without §5.7/§5.11/§5.15: the limit form of 5.7.6, `ψ(x) = lim (ln N − ∑_{k<N} 1/(x + k))` for `x > 0` (`tendsto_psiR_series`), follows from the recurrence and the monotonicity of `ψ` (§5.3) with `ln n < ψ(n + 1) < ln(n + 1)` (Mathlib's Euler–Mascheroni sequences). Gauss: roots-of-unity filter + `∑_{m≤M} zᵐ/m → −ln(1 − z)` on the unit circle by `∫₀¹ z/(1 − zt) dt` with the explicit error `1/(δ(M + 1))` (no Abel/Dirichlet test needed). Zeros: strict monotonicity on `(−n, −n + 1)` from `ψ(x) = ψ(x + n) − ∑_{k<n} 1/(x + k)` (no `ψ′`), existence by reflection + IVT; 5.4.20 with the explicit constant `4` for `n ≥ 3` (DLMF cites Walker (2007) for error bounds; ours is self-contained).
 
@@ -3207,7 +3207,7 @@ Reusable tools: vertical-line decay `|Γ(w + it)| ≤ C_ε e^{−(π/2−ε)|t|}
 | 5.17.3 | `dlmf_5_17_3` (definition; unconditional convergence `multipliable_barnesFactor`, `|ℓₖ| ≤ ⅔|z|³/k²` `norm_barnesLogTerm_le`) | `Complex.norm_log_sub_logTaylor_le`, `Complex.multipliable_one_add_of_summable` |
 | 5.17.4 | `dlmf_5_17_4` (`(Ln G)′ = ½ ln 2π − z − ½ + zψ(z + 1)` `hasDerivAt_barnesLog` by termwise differentiation + 5.7.6; `(Ln Γ)′ = ψ`; segment FTC `segInt_eq_sub`) | `hasDerivAt_tsum_of_isPreconnected`, `HasSum.cexp` |
 | 5.17.5 | `dlmf_5_17_5` (`R = Ln G − ¼z² − z Ln Γ(z+1) + (½z(z+1) + 1/12) ln z`, `R′ = ½K₂`, `R + Q/6` constant with `Q = ∫B̃₃/(z+t)²`, `R(n) = −Cₙ`; repeated IBP `bernInt_rec`; coefficients `glaisherCoeff_zero/_even/_odd`) | `stirlingJ_eq_K2`, `stirlingK_rec`, `IsOpen.is_const_of_deriv_eq_zero` |
-| 5.17.6 | `dlmf_5_17_6` (`ln A = C`); decimals `1.28242 71291 00622 63687…`: `dlmf_5_17_6_numerics` (`1.28242712910062263687 < A < 1.28242712910062263688`, `Section17Numerics.lean`, 2026-11-20) — from the enclosure of AzFloat's Glaisher–Kinkelin constant (`glaisherKinkelinCore 72`, `decide +kernel`, about a minute) and `glaisherKinkelinCore_spec`; the expansion behind it is `abs_glaisherC_sub_le` (`Theory/Transcendental/GlaisherKinkelin.lean`). Also `glaisherA_eq_exp_zeta`: `A = exp (1/12 − ζ′(−1))` | |
+| 5.17.6 | `dlmf_5_17_6` (`ln A = C`); decimals `1.28242 71291 00622 63687…`: `dlmf_5_17_6_numerics` (`1.28242712910062263687 < A < 1.28242712910062263688`, `Section17Numerics.lean`, 2026-11-20) — from the enclosure of AzBigExpFloat's Glaisher–Kinkelin constant (`glaisherKinkelinCore 72`, `decide +kernel`, about a minute) and `glaisherKinkelinCore_spec`; the expansion behind it is `abs_glaisherC_sub_le` (`Theory/Transcendental/GlaisherKinkelin.lean`). Also `glaisherA_eq_exp_zeta`: `A = exp (1/12 − ζ′(−1))` | |
 | 5.17.7 | `dlmf_5_17_7`: limit `tendsto_glaisherSeq` (existence from 5.17.5's argument); `C = 1/12 − ζ′(−1)` (`deriv_zeta_neg_one`: Euler–Maclaurin form `zetaEM n` of `ζ` on `ℜs > −3`, `zeta_em_real` from `em_tail`, holomorphy `hasDerivAt_emInt`, identity theorem `zeta_eqOn_zetaEM`, derivative at `−1` `hasDerivAt_zetaEM_neg_one`); `ζ′(2)` form `zeta_deriv_neg_one_eq` (functional equation differentiated at `s = 2`) | `riemannZeta_one_sub`, `differentiableAt_riemannZeta`, `hasDerivAt_integral_of_dominated_loc_of_deriv_le`, `Complex.digamma_nat_add_one` |
 | Notes (Nemes error bounds, references) | reference only | |
 
@@ -3216,7 +3216,7 @@ Reusable tools: vertical-line decay `|Γ(w + it)| ≤ C_ε e^{−(π/2−ε)|t|}
 
 `a`, `q` complex. `qFactorial` is DLMF's defining product `1 (1 + q) ⋯ (1 + q + ⋯ + q^{n−1})`; 5.18.2's `(1 − q)^{−n}` form needs `q ≠ 1` (at `q = 1` the product is `n!`, `qFactorial_one`). 5.18.3 for `|q| < 1`.
 
-Computation (2026-11-23): `Γ_q(x)` for real `x` and every base `q > 0` is in AzFloat (`AzFloat/QGamma.lean`, four float/rational variants; real function `qGammaReal` with `qGamma_ofReal_eq` in `Theory/Transcendental/QGamma.lean`); `ln |Γ_q(x)|` with the sign and `ln Γ_q(x)` in `AzFloat/LnQGamma.lean`; see `docs/azfloat_plan.md`.
+Computation (2026-11-23): `Γ_q(x)` for real `x` and every base `q > 0` is in AzBigExpFloat (`AzBigExpFloat/QGamma.lean`, four float/rational variants; real function `qGammaReal` with `qGamma_ofReal_eq` in `Theory/Transcendental/QGamma.lean`); `ln |Γ_q(x)|` with the sign and `ln Γ_q(x)` in `AzBigExpFloat/LnQGamma.lean`; see `docs/azfloat_plan.md`.
 
 | Equation | Lean | Main tools |
 |---|---|---|
@@ -3231,7 +3231,7 @@ Computation (2026-11-23): `Γ_q(x)` for real `x` and every base `q > 0` is in Az
 | "the analog of the Bohr–Mollerup theorem holds" | `dlmf_5_18_ii_bohr_mollerup` (via the general convexity squeeze `eq_of_convexOn_of_add_one`: two convex functions with equal increments `λ(x)`, equal at `1`, `λ(n+1) − λ(n) → 0`) | `ConvexOn.secant_mono` |
 | 5.18.8, 5.18.9 | `dlmf_5_18_8`, `dlmf_5_18_9` (order of `ℂ`, both sides real): `ln Γ_r − ln Γ_q` strictly convex (`strictConvexOn_lnGammaQ_sub`, `w/sinh w` decreasing `div_sinh_lt` via strict convexity of `sinh`) and zero at `1`, `2` (`strictConvexOn_one_two`) | `StrictConvexOn.secant_strict_mono`, `Complex.real_lt_real` |
 | 5.18.10 | `dlmf_5_18_10` (all `z`; at `z = −n` both sides `0`): `q = e^{−h}`, `Γ_q(z) = exp ∑ L_k(h)` (`qGamma_exp_neg_eq`), `|L_k(h)| ≤ K/(k+1)²` uniformly (`norm_qLogTerm_le`, from `Ln(1 − w) = −∑ wᵐ/m` and `y²e^{−y} ≤ (1 − e^{−y})²`), `L_k(h) → ℓ_k` (`tendsto_qLogTerm`), `exp ∑ ℓ_k = Γ(z)` (`cexp_tsum_gammaLogTerm`, Euler's limit); Tannery for `ℜz ≥ 1` (`tendsto_qGamma_of_one_le_re`), then 5.18.7 and `(1 − q^w)/(1 − q) → w` | `tendsto_tsum_of_dominated_convergence`, `Complex.hasSum_taylorSeries_neg_log`, `Complex.GammaSeq_tendsto_Gamma`, `hasSum_coe_mul_geometric_of_norm_lt_one` |
-| 5.18.11 | `qBeta` (definition), `dlmf_5_18_11`; computed for real arguments and every base `q > 0` in `AzFloat/QBeta.lean` (six float/rational variants, 2026-11-23), with `ln \|B_q\|` and `ln B_q` in `AzFloat/LnQBeta.lean`.  With this the functions of Chapter 5 are all computed in AzFloat; the decimals of §5.4 and Figure 5.3.1 remain BACKFILL | |
+| 5.18.11 | `qBeta` (definition), `dlmf_5_18_11`; computed for real arguments and every base `q > 0` in `AzBigExpFloat/QBeta.lean` (six float/rational variants, 2026-11-23), with `ln \|B_q\|` and `ln B_q` in `AzBigExpFloat/LnQBeta.lean`.  With this the functions of Chapter 5 are all computed in AzBigExpFloat; the decimals of §5.4 and Figure 5.3.1 remain BACKFILL | |
 | 5.18.12 | `dlmf_5_18_12` (`0 < q < 1`, `ℜa, ℜb > 0`), with Jackson's `q`-integral `jacksonIntegral q c f = c(1 − q) ∑ f(cqⁿ) qⁿ` and integrand `qBetaIntegrand`; convergence `hasSum_dlmf_5_18_12`. Proof: `(tq; q)_∞` split at `t = qⁿ` (`qPochhammerInf_eq_mul`), then the `q`-binomial theorem `hasSum_qBinomial` (`∑ (α; q)ₙ/(q; q)ₙ xⁿ = (αx; q)_∞/(x; q)_∞`, `|x| < 1`, real `0 < q < 1`; functional equation `qBinom_functional`, iteration `qBinom_iterate`, `S(qᴺx) → 1`, uniform coefficient bound `exists_norm_qBinomCoeff_le`) | `Multipliable.prod_mul_tprod_nat_mul'`, `Antitone.le_of_tendsto`, `Complex.norm_cpow_eq_rpow_re_of_pos` |
 
 ### §5.19 Methods of Computation (`Section19.lean`, `Section19Sphere.lean`) — COMPLETE 2026-11-13
@@ -3272,7 +3272,7 @@ DLMF content (paraphrased):
   rational arguments via complete elliptic integrals of the first kind, §19.2); Gabutti & Allasia
   (2008; `Γ_q`, `B_q`).
 
-Formalized ingredients (for a future proven AzFloat `Γ` / `ln Γ` / `ψ`; see also
+Formalized ingredients (for a future proven AzBigExpFloat `Γ` / `ln Γ` / `ψ`; see also
 `docs/azfloat_plan.md` §4.5 and Ex. 4.21):
 * Recurrence/reflection: `dlmf_5_5_1`, `dlmf_5_5_3`; real `ln Γ` shift `log_Gamma_add_nat` (§5.6).
 * Exact Stirling remainder on the slit plane: `Gamma_eq_exp_stirlingJ` (`Γ = exp((z − ½) ln z − z
@@ -3296,7 +3296,7 @@ Error bounds (both options, 2026-11-13):
   remainder after the `B_{2n}` term `≤ |B_{2n}|/(2n(2n − 1) sin^{2n}(½δ)|z|^{2n−1})`
   (`norm_stirlingJ_sub_sum_le`) (`Section11StirlingK.lean`). Weaker than (B) by one term; kept for
   sector estimates.
-Remaining for a certified AzFloat `Γ`: the algorithm itself (shift, Bernoulli numbers to `p`
+Remaining for a certified AzBigExpFloat `Γ`: the algorithm itself (shift, Bernoulli numbers to `p`
 bits via MCA §4.7.2, Horner in `1/x'²`, product, `exp`) and its rounding analysis.
 
 ## Chapter 6: Exponential, Logarithmic, Sine, and Cosine Integrals
@@ -3609,7 +3609,7 @@ Sums `∑_{n=1}^∞` as `HasSum` over `n : ℕ` with `n + 1`.
 | §6.18(iii) Newton from 6.13.2 | `dlmf_6_18_iii` (`k ≥ K₀`: `|x_{j+1} − ζ| ≤ 3|x_j − ζ|²`, `x_j → ζ`, for `c_k` and `s_k`) | `newton_sq_estimate` (§3.8), `newton_trig_zero`, `newton_iter_quadratic`, `zero_location`, `dlmf_6_13_2` |
 | §6.18(iv) van der Laan and Temme (1984, Ch. IV) | reference | |
 
-**Computation status for a certified `AzFloat` `E₁`, `Ei`, `li`, `Si`, `Ci`, `f`, `g` (2026-11-15).**
+**Computation status for a certified `AzBigExpFloat` `E₁`, `Ei`, `li`, `Si`, `Ci`, `f`, `g` (2026-11-15).**
 Formalized ingredients:
 * Real `E₁(x)`: power series 6.6.2 (`dlmf_6_6_2`; alternating, cancellation ≈ `x/ln 2` bits for
   `E₁ ≈ e^{−x}/x`); asymptotic 6.12.1 with remainder ≤ first neglected term and of its sign for
@@ -3626,12 +3626,12 @@ Formalized ingredients:
   (`dlmf_6_9_1`); inverse factorial series 6.10.1 converges for `ℜz > 0` (`dlmf_6_10_1`).
 * `f`, `g`: Laplace forms (6.7.13–14), Acton's recurrence (6.18.2).
 * Zeros: brackets (§6.3, §6.13), asymptotics 6.13.2 (O-form), Newton convergence for `k ≥ K₀`.
-* AzFloat already has `exp`, `ln`, `sin`/`cos`, `π`, `γ` (Euler's constant), `ln 2`.
+* AzBigExpFloat already has `exp`, `ln`, `sin`/`cos`, `π`, `γ` (Euler's constant), `ln 2`.
 
 Gaps (in rough order of usefulness):
 1. ~~Explicit tail bounds for the power series 6.6.1–6.6.6~~ — DONE 2026-11-15
    (`Chapter6/Section6Tail.lean`, see the §6.6 tail entry below).
-2. The AzFloat algorithms themselves (real `E₁`, `Ei`, `li`, `Si`, `Ci`): series below `≈ p ln 2`,
+2. The AzBigExpFloat algorithms themselves (real `E₁`, `Ei`, `li`, `Si`, `Ci`): series below `≈ p ln 2`,
    asymptotics above, interval brackets, Ziv loops, and the bridge to `expIntE₁`, `Ei`, `SiR`, `CiR`.
 3. ~~A computable upper bound for `χ(n)`~~ — DONE 2026-11-15 (`Chapter6/Section12Chi.lean`:
    `√(πa/2) ≤ χ(a) ≤ √(π(a+1)/2)`, `χ(a) ≤ a + 1`; `dlmf_6_12_2_remainder_sqrt`,
@@ -3639,7 +3639,7 @@ Gaps (in rough order of usefulness):
 4. ~~Explicit constants in 6.13.2 and `K₀`~~ — DONE 2026-11-15: `|zeroPolyR| ≤ 31627` on
    `[0, 1/100]` (`abs_zeroPolyR_le`), residual constant `zeroK = 434831`, 6.13.2 with constant
    `4·434831` for `k ≥ 32` (`dlmf_6_13_2_explicit`), Newton from 6.13.2 for every `k ≥ 32`
-   (`dlmf_6_18_iii_explicit`).  Still open (numerical, AzFloat stage): the 64 small zeros
+   (`dlmf_6_18_iii_explicit`).  Still open (numerical, AzBigExpFloat stage): the 64 small zeros
    `c₀ … c₃₁`, `s₀ … s₃₁`, whose proven brackets have width `π`.
 5. Complex `E₁` near the negative axis: explicit sector constants, or exponential improvement (§2.11).
 6. Truncation bounds for the continued fraction 6.9.1 / inverse factorial series 6.10.1 (speed only).

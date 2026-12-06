@@ -395,7 +395,7 @@ DLMF §2.11(i), the example `I(m) = ∫_0^π cos(mt)/(t² + 1) dt` (2.11.1): the
 <a id="texts-527"></a>
 ### `Texts/DLMF/Chapter2/Section11Euler`
 
-DLMF §2.11(vi), Euler's transformation: the real exponential integral `E₁` (6.2.1), the expansion 2.11.24 with exact signed remainder, a convergent Euler-constant-free evaluation of `E₁(a) − E₁(b)` with Taylor remainder bound, the AzFloat enclosure `e⁵E₁(5) ∈ [0.1704221463, 0.1704221770]`, and the kernel-computed decimals of 2.11.25, 2.11.27, 2.11.28 (exact rationals by `AzRat.toSci`)
+DLMF §2.11(vi), Euler's transformation: the real exponential integral `E₁` (6.2.1), the expansion 2.11.24 with exact signed remainder, a convergent Euler-constant-free evaluation of `E₁(a) − E₁(b)` with Taylor remainder bound, the AzBigExpFloat enclosure `e⁵E₁(5) ∈ [0.1704221463, 0.1704221770]`, and the kernel-computed decimals of 2.11.25, 2.11.27, 2.11.28 (exact rationals by `AzRat.toSci`)
 
 <a id="texts-528"></a>
 ### `Texts/DLMF/Chapter2/Section11Expint`
@@ -410,7 +410,7 @@ DLMF §2.11(ii): the ray representation of `∫_z^∞ e^{−t}t^{−p}dt` (path 
 <a id="texts-530"></a>
 ### `Texts/DLMF/Chapter2/Section11Levin`
 
-DLMF §2.11(vi), Levin's transformation: the Whittaker-expansion terms 2.11.30, the transformation 2.11.32 over any field (homogeneous), Table 2.11.1 to 8D (exact rationals times the AzFloat enclosure of `e^{−1/2}`), and the accuracy claims for `s₄`, `d₁₀`, `d₂₀` against 2.11.31; the expansion 2.11.29 and the value 2.11.31 deferred to Chapter 13
+DLMF §2.11(vi), Levin's transformation: the Whittaker-expansion terms 2.11.30, the transformation 2.11.32 over any field (homogeneous), Table 2.11.1 to 8D (exact rationals times the AzBigExpFloat enclosure of `e^{−1/2}`), and the accuracy claims for `s₄`, `d₁₀`, `d₂₀` against 2.11.31; the expansion 2.11.29 and the value 2.11.31 deferred to Chapter 13
 
 <a id="texts-531"></a>
 ### `Texts/DLMF/Chapter2/Section11Resurgence`
@@ -740,7 +740,7 @@ Good's proof of Dyson's constant-term identity as a torus integral (`good_identi
 <a id="texts-596"></a>
 ### `Texts/DLMF/Chapter5/Section17Numerics`
 
-DLMF 5.17.6, the decimals (2026-11-20): **`dlmf_5_17_6_numerics`** — `1.28242712910062263687 < A < 1.28242712910062263688` — from `glaisherKinkelinEnds_data` (the enclosure `glaisherKinkelinCore 72` of AzFloat's Glaisher–Kinkelin constant, evaluated in the kernel) and `glaisherKinkelinCore_spec`.
+DLMF 5.17.6, the decimals (2026-11-20): **`dlmf_5_17_6_numerics`** — `1.28242712910062263687 < A < 1.28242712910062263688` — from `glaisherKinkelinEnds_data` (the enclosure `glaisherKinkelinCore 72` of AzBigExpFloat's Glaisher–Kinkelin constant, evaluated in the kernel) and `glaisherKinkelinCore_spec`.
 
 <a id="texts-597"></a>
 ### `Texts/DLMF/Chapter6/Section2`
@@ -895,8 +895,8 @@ Formalization of Crandall & Pomerance, *Prime Numbers: A Computational Perspecti
 - Exercise 4.51: sample reductions for `S_{2j,k}` of (4.86) — conjugation to `r ≤ k/2` (`sample_reduce_conj`), evenness to `r ≤ k/4` for even `k` (`exp_two_pi_div_pow_half`, `sample_reduce_even`); odd `k`: `S_{2j,k} = S_{2j,2k}` (`bernoulli_aliasSum_odd`) and the `O((2π)^(−2k))` bound (`norm_bernoulli_aliasSum_sub_le_odd`).
 - `EllipticEAGM.lean` (§4.8.2, towards Brent–Salamin): Gauss's formula for the second-kind integral along the AGM — `agmK`/`agmE` (`I(1,x)`, `J(1,x)`), `agmK_landen` (`f(x) = (2/(1+x)) f(2√x/(1+x))`), `agmE_eq_sub_deriv` (`g = x²f − (1−x²)x f'`), `agmE_landen`, `agmJ`/`agmJ_landen` (`J(a,b) = 2J(a₁,b₁) − ab·π/(2AGM)`), `agmDeficit_succ`/`agmDeficit_zero_eq` (telescoping), `agmDeficit_bounds`, `tendsto_two_pow_mul_agm_gap`, `summable_agm_c_sq`, and `agmJ_eq_tsum`: `J(a,b) = (a² − ∑ 2^(j−1) c_j²) π/(2AGM(a,b))`, `ellipticE_eq_AGM_sum`: `E(k) = (1 − ∑ 2^(j−1) c_j²) K(k)`.
 - `BrentSalamin.lean` (§4.8.2): `agmCsq` (`c_j² = a_j² − b_j²`, `agmCsq_succ`: `c_{j+1} = (a_j − b_j)/2`), `salaminB0 = 1/√2` (self-complementary, `ellipticK_salaminB0`: `K = π/(2AGM)`), `salaminSum = ∑_{j≥1} 2^(j+1) c_j²`, `salamin_identity` (`π(1 − T) = 4AGM²`), `salamin_denominator_pos`, and **Salamin's formula** `salamin_formula`: `π = 4 AGM(1, 1/√2)²/(1 − ∑_{j≥1} 2^(j+1) c_j²)`; the iterate `salaminS` (`s_N = 1/2 − ∑_{j≤N} 2^j c_j²`, `salaminS_succ`), `salaminApprox N = 2a_{N+1}²/s_N`, tail decomposition `salaminS_eq`/`salaminTail_le` (`r_N ≤ (4/7)2^N (a_N−b_N)²`), `salaminS_limit_gt` (`s_∞ > 1/3`), one-sided bounds `salaminApprox_sub_pi_le`/`le_salaminApprox_sub_pi`, the self-validating bound `abs_salaminApprox_sub_pi_le`: `|π_N − π| ≤ 7·2^N (a_N − b_N)²` (`N ≥ 1`), and `tendsto_salaminApprox`.
-- `PiBinarySplitting.lean` (§4.9.1 applied, for the `AzFloat` constant `π`): `atanTerm q k = 1/((2k+1) q^(2k+1))`, the pairs `atanPair q j = atanTerm q (2j) − atanTerm q (2j+1) ≥ 0`, `sum_atanPair_eq` (`N` pairs = `2N` terms), `hasSum_atanTerm` (DLMF 4.24.3 at `1/q`, from `Real.hasSum_arctan`), the alternating-series bounds `∑_{j<N} atanPair ≤ arctan(1/q) ≤ ∑_{j<N} atanPair + atanTerm q (2N)` (`arctan_inv_bounds`, from `Antitone.alternating_series_le_tendsto`), `atanTerm_le_half_pow` (`≤ 2^(−w−5)` once `(4N+1) b ≥ w+5`, `2^b ≤ q`) and Machin's formula `pi_eq_machin` (`Real.four_mul_arctan_inv_5_sub_arctan_inv_239`).
-- `Ln2BinarySplitting.lean` (§4.9.1 applied, for the `AzFloat` constant `ln 2`): `atanhTerm q k = 1/((2k+1)q^(2k+1))`, `atanhInv q = atanh(1/q) = ln((q+1)/(q−1))/2` (`atanhInv_eq`, from Mathlib's `hasSum_log_one_add_inv`), the exact bracket `0 ≤ atanhInv q − ∑_{k<N} t_k ≤ (4/3) t_N` for `q ≥ 2` (`sum_le_atanhInv`, `atanhInv_sub_sum_le`), `t_N ≤ (1/q)^(2N+1)`, exact rational partial sums `atanhNum/atanhDen` (`sum_atanhTerm_eq_div`, `atanhDen q N = q^(2N+1) ∏(2j+1)`), the Machin-like identity `ln 2 = 18 atanh(1/26) − 2 atanh(1/4801) + 8 atanh(1/8749)` (`log_two_eq_atanh`, via the rational equation `(27/25)^9 (8750/8748)^4/(4802/4800) = 2`), and the bracket `log_two_mem_Icc` of width `(4/3)(18t₁ + 2t₂ + 8t₃)` (`log_two_bracket_width`).
+- `PiBinarySplitting.lean` (§4.9.1 applied, for the `AzBigExpFloat` constant `π`): `atanTerm q k = 1/((2k+1) q^(2k+1))`, the pairs `atanPair q j = atanTerm q (2j) − atanTerm q (2j+1) ≥ 0`, `sum_atanPair_eq` (`N` pairs = `2N` terms), `hasSum_atanTerm` (DLMF 4.24.3 at `1/q`, from `Real.hasSum_arctan`), the alternating-series bounds `∑_{j<N} atanPair ≤ arctan(1/q) ≤ ∑_{j<N} atanPair + atanTerm q (2N)` (`arctan_inv_bounds`, from `Antitone.alternating_series_le_tendsto`), `atanTerm_le_half_pow` (`≤ 2^(−w−5)` once `(4N+1) b ≥ w+5`, `2^b ≤ q`) and Machin's formula `pi_eq_machin` (`Real.four_mul_arctan_inv_5_sub_arctan_inv_239`).
+- `Ln2BinarySplitting.lean` (§4.9.1 applied, for the `AzBigExpFloat` constant `ln 2`): `atanhTerm q k = 1/((2k+1)q^(2k+1))`, `atanhInv q = atanh(1/q) = ln((q+1)/(q−1))/2` (`atanhInv_eq`, from Mathlib's `hasSum_log_one_add_inv`), the exact bracket `0 ≤ atanhInv q − ∑_{k<N} t_k ≤ (4/3) t_N` for `q ≥ 2` (`sum_le_atanhInv`, `atanhInv_sub_sum_le`), `t_N ≤ (1/q)^(2N+1)`, exact rational partial sums `atanhNum/atanhDen` (`sum_atanhTerm_eq_div`, `atanhDen q N = q^(2N+1) ∏(2j+1)`), the Machin-like identity `ln 2 = 18 atanh(1/26) − 2 atanh(1/4801) + 8 atanh(1/8749)` (`log_two_eq_atanh`, via the rational equation `(27/25)^9 (8750/8748)^4/(4802/4800) = 2`), and the bracket `log_two_mem_Icc` of width `(4/3)(18t₁ + 2t₂ + 8t₃)` (`log_two_bracket_width`).
 
 <a id="texts-610"></a>
 ### `Texts/CohenLenstra/`

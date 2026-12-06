@@ -37,7 +37,7 @@ public import Mathlib.Tactic.Ring.Common
 two series of positive rational terms with ratios at most `1/3` and `1/4`, with the tails
 `tsum_atanhSqrtThreeTerm_sub_sum` (`≤ (1/2) 3^{−N}`) and `tsum_catalanTerm_sub_sum`
 (`≤ (4/3) 4^{−N}`).  They are summed by binary splitting in `Azurite/AzNat/HypSplit.lean` and
-combined in `Azurite/AzFloat/CatalanBracket.lean`.
+combined in `Azurite/AzBigExpFloat/CatalanBracket.lean`.
 
 The proof of Ramanujan's formula, from first principles:
 

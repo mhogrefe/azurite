@@ -10,15 +10,18 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.Oracle.AzFloat
 
 /-!
-# Checks for Malachite's `BigExponentFloat` against `AzFloat`
+# Checks for Malachite's `BigExponentFloat` against `AzBigExpFloat`
 
 Malachite's `BigExponentFloat` is a binary floating-point number with an unbounded (`Integer`)
 exponent, no stored precision, and no negative zero, like FLINT's `arf_t`. Its `_debug` demos print
 every value in Malachite's exact hexadecimal format without a precision (`0x1.8`), and their lines
 otherwise have the shapes of the `Float` demos'. So the `Float` checks of `Azurite.Oracle.AzFloat`
-are reused under the `BigExponentFloat` dialect (`bigExponentFloatDialect`): values are read at
-their own precision, their number of significant bits; results are compared by value; and, since
-`AzFloat`'s exponent is unbounded too, nothing is clamped. The checks here cover the shapes the
+are reused under the `BigExponentFloat` dialect (`bigExponentFloatDialect`), whose float type is
+`AzBigExpFloat` and whose operations are `AzBigExpFloat`'s: values are read at their own precision,
+their number of significant bits; results are compared by value; and, since `AzBigExpFloat`'s
+exponent is unbounded too, nothing is fitted into a range. Under the local instance below, the
+dialect's float type is `AzBigExpFloat`, so the checks here call `AzBigExpFloat` directly. The
+checks here cover the shapes the
 `BigExponentFloat` demos print differently: its `+`, `-`, `*`, `square`, `sum`, and `product` are
 exact, and some of its lines name their operations differently.
 -/
@@ -66,11 +69,9 @@ def checkBigExponentFloatSub : String → Verdict := withBigExponentFloatNames c
 
 def checkBigExponentFloatMul : String → Verdict := withBigExponentFloatNames checkFloatMul
 
-/-- `(x).div_prec(y, p) = (z, o)` or `(x).div_prec_round(y, p, rm) = (z, o)`. A
-`BigExponentFloat` has no signed zero to give a quotient by zero a sign, so Malachite documents
-`x / 0` as `NaN` for every `x`, as FLINT's `arf_div` does; Azurite's is `±∞`. -/
-def checkBigExponentFloatDiv : String → Verdict := checkFloatBinary "/" "div" fun x y p m =>
-  if y.1 matches .zero then (.nan, .eq) else AzFloat.divPrecRound x.1 y.1 p m
+/-- `(x).div_prec(y, p) = (z, o)` or `(x).div_prec_round(y, p, rm) = (z, o)`. -/
+def checkBigExponentFloatDiv : String → Verdict :=
+  checkFloatBinary "/" "div" AzBigExpFloat.divPrecRound
 
 /-- `(x).square() = z`, exact, or `(x).square_prec[_round](…)`. -/
 def checkBigExponentFloatSquare (line : String) : Verdict := do
@@ -78,8 +79,8 @@ def checkBigExponentFloatSquare (line : String) : Verdict := do
   | some (x, [], z) =>
     let x ← expect "x" (parseFloat x)
     let z ← expect "z" (parseFloat z)
-    let p := 2 * x.1.precision?.getD 1
-    expectFloat "square" (AzFloat.sqrPrecRound x.1 p .Nearest).1 z
+    let p := 2 * x.precision?.getD 1
+    expectFloat "square" (AzBigExpFloat.sqrPrecRound x p .Nearest).1 z
   | _ => checkFloatSquare line
 
 def checkBigExponentFloatSqrt : String → Verdict := withBigExponentFloatNames checkFloatSqrt
@@ -87,10 +88,9 @@ def checkBigExponentFloatSqrt : String → Verdict := withBigExponentFloatNames 
 def checkBigExponentFloatReciprocalSqrt : String → Verdict :=
   withBigExponentFloatNames checkFloatReciprocalSqrt
 
-/-- `(x).reciprocal_prec[_round](…)`. As for division, Malachite documents `1 / 0` as `NaN`. -/
+/-- `(x).reciprocal_prec[_round](…)`. -/
 def checkBigExponentFloatReciprocal : String → Verdict :=
-  checkFloatUnary "reciprocal" reciprocalLine fun x p m =>
-    if x matches .zero then (.nan, .eq) else AzFloat.recipPrecRound x p m
+  checkFloatUnary "reciprocal" reciprocalLine AzBigExpFloat.recipPrecRound
 
 /-- `-x = z`. -/
 def checkBigExponentFloatNeg : String → Verdict := withBigExponentFloatNames checkFloatNeg
@@ -101,7 +101,7 @@ def checkBigExponentFloatAbs (line : String) : Verdict := do
   if !args.isEmpty then fail "abs takes no arguments"
   let x ← expect "x" (parseFloat x)
   let z ← expect "z" (parseFloat z)
-  expectFloat "abs" (AzFloat.abs x.1) z
+  expectFloat "abs" (AzBigExpFloat.abs x) z
 
 def checkBigExponentFloatShl : String → Verdict := withBigExponentFloatNames checkFloatShl
 
@@ -109,7 +109,7 @@ def checkBigExponentFloatShr : String → Verdict := withBigExponentFloatNames c
 
 /-- The precision of an exact sum of the finite elements of `xs`: enough bits to span all their
 significant bits, plus one for each element to absorb carries. -/
-def exactSumPrecision (xs : List AzFloat) : Nat :=
+def exactSumPrecision (xs : List AzBigExpFloat) : Nat :=
   let bounds := xs.filterMap fun
     | .finite _ e p _ _ => some (e, e - (AzNat.ofNat p).toAzInt)
     | _ => none
@@ -120,13 +120,13 @@ def exactSumPrecision (xs : List AzFloat) : Nat :=
     (hi - lo).natAbs.toNat + xs.length + 1
 
 /-- The precision of an exact product of the elements of `xs`: the sum of their precisions. -/
-def exactProductPrecision (xs : List AzFloat) : Nat :=
+def exactProductPrecision (xs : List AzBigExpFloat) : Nat :=
   max 1 (xs.foldl (fun p x => p + x.precision?.getD 0) 0)
 
 /-- A fold over a list in one of its three shapes: `name([x, …]) = z`, exact;
 `name_prec([x, …], p) = (z, o)`; or `name_prec_round([x, …], p, rm) = (z, o)`. -/
-def checkBigExponentFloatListFold (name : String) (exact : List AzFloat → Nat)
-    (f : List AzFloat → Nat → RoundingMode → AzFloat × Ordering) (line : String) :
+def checkBigExponentFloatListFold (name : String) (exact : List AzBigExpFloat → Nat)
+    (f : List AzBigExpFloat → Nat → RoundingMode → AzBigExpFloat × Ordering) (line : String) :
     Verdict := do
   match functionCall line s!"{name}_prec_round", functionCall line s!"{name}_prec" with
   | some ([xs, p, rm], res), _ =>
@@ -151,33 +151,24 @@ def checkBigExponentFloatListFold (name : String) (exact : List AzFloat → Nat)
     expectFloat name (f xs (exact xs) .Nearest).1 z
 
 def checkBigExponentFloatSum : String → Verdict :=
-  checkBigExponentFloatListFold "sum" exactSumPrecision AzFloat.sumPrecRound
+  checkBigExponentFloatListFold "sum" exactSumPrecision AzBigExpFloat.sumPrecRound
 
 def checkBigExponentFloatProduct : String → Verdict :=
-  checkBigExponentFloatListFold "product" exactProductPrecision AzFloat.productPrecRound
+  checkBigExponentFloatListFold "product" exactProductPrecision AzBigExpFloat.productPrecRound
 
-/-! ### Logarithms with a `BigExponentFloat` base
-
-Malachite documents a base of `1` as giving `NaN` for every argument: `ln 1 = 0`, and a
-`BigExponentFloat` has no signed zero to give the quotient `ln x / ln 1` a sign, so it follows the
-rule for division by zero. Azurite, like `Float`, divides the logarithms as IEEE 754 does. -/
-
-/-- `NaN` for the base `1`, and `f` otherwise. -/
-def baseOneIsNaN {α : Type} (f : α → AzFloat → Nat → RoundingMode → AzFloat × Ordering)
-    (x : α) (b : AzFloat) (p : Nat) (m : RoundingMode) : AzFloat × Ordering :=
-  if sameFloatValue b AzFloat.one then (.nan, .eq) else f x b p m
+/-! ### Logarithms with a `BigExponentFloat` base -/
 
 def checkBigExponentFloatLogBaseFloatBase : String → Verdict :=
   withBigExponentFloatNames fun line => checkFloatUnaryArgsWith "log_base_float_base" 1
-    parseFloatArg (baseOneIsNaN AzFloat.logBaseFloatPrecRound) line ["log_base"]
+    parseFloatArg AzBigExpFloat.logBaseFloatPrecRound line ["log_base"]
 
 def checkBigExponentFloatLogBaseFloatBase1PlusX : String → Verdict :=
   withBigExponentFloatNames fun line => checkFloatUnaryArgsWith "log_base_float_base_1_plus_x" 1
-    parseFloatArg (baseOneIsNaN AzFloat.logBaseFloatP1PrecRound) line ["log_base_1_plus_x"]
+    parseFloatArg AzBigExpFloat.logBaseFloatP1PrecRound line ["log_base_1_plus_x"]
 
 def checkBigExponentFloatLogBaseRationalFloatBase : String → Verdict :=
   withBigExponentFloatNames <| checkFloatOfRationalArgsWith "log_base_rational_float_base" 1
-    parseFloatArg (baseOneIsNaN AzFloat.logBaseRatFloatPrecRound)
+    parseFloatArg AzBigExpFloat.logBaseRatFloatPrecRound
 
 /-! ### Checks reused unchanged
 
@@ -193,12 +184,10 @@ def checkBigExponentFloatSubRational : String → Verdict :=
 def checkBigExponentFloatMulRational : String → Verdict :=
   withBigExponentFloatNames checkFloatMulRational
 
-/-- `x / q`, `q / x`, and their `_prec` and `_prec_round` forms. As for `div`, Malachite documents a
-quotient by zero as `NaN`, whichever operand is the divisor. -/
+/-- `x / q`, `q / x`, and their `_prec` and `_prec_round` forms. -/
 def checkBigExponentFloatDivRational : String → Verdict :=
   withBigExponentFloatNames <| checkFloatRationalBinary "/" "div_rational"
-    (fun x q p m => if q == 0 then (.nan, .eq) else AzFloat.divRatPrecRound x.1 q p m)
-    (fun q x p m => if x.1 matches .zero then (.nan, .eq) else AzFloat.ratDivPrecRound q x.1 p m)
+    AzBigExpFloat.divRatPrecRound AzBigExpFloat.ratDivPrecRound
     (some "rational_div_float")
 
 def checkBigExponentFloatSqrtRational : String → Verdict :=
@@ -282,13 +271,13 @@ rounds the same way there; a `BigExponentFloat`'s exponent is unbounded, so thes
 the input itself. -/
 
 def checkBigExponentFloatExp : String → Verdict :=
-  withBigExponentFloatNames <| checkFloatUnaryWith "exp" AzFloat.expPrecRound
+  withBigExponentFloatNames <| checkFloatUnaryWith "exp" AzBigExpFloat.expPrecRound
 
 def checkBigExponentFloatExpRational : String → Verdict :=
   withBigExponentFloatNames checkFloatExpRational
 
 def checkBigExponentFloatExpXMinus1 : String → Verdict :=
-  withBigExponentFloatNames <| checkFloatUnaryWith "exp_x_minus_1" AzFloat.expM1PrecRound
+  withBigExponentFloatNames <| checkFloatUnaryWith "exp_x_minus_1" AzBigExpFloat.expM1PrecRound
 
 def checkBigExponentFloatExpXMinus1Rational : String → Verdict :=
   withBigExponentFloatNames checkFloatExpXMinus1Rational
@@ -329,15 +318,11 @@ def checkBigExponentFloatInverseGudermannian : String → Verdict :=
 def checkBigExponentFloatInverseGudermannianRational : String → Verdict :=
   withBigExponentFloatNames checkFloatInverseGudermannianRational
 
-/-- The gamma function has a pole at `0`, where Azurite gives `+∞` (the limit from the right) and
-a `BigExponentFloat`, with no negative zero to tell the two one-sided limits apart, `NaN`. -/
 def checkBigExponentFloatGamma : String → Verdict :=
-  withBigExponentFloatNames <| checkFloatUnaryWith "gamma"
-    (fun x p m => if x matches .zero then (.nan, .eq) else AzFloat.gammaPrecRound x p m)
+  withBigExponentFloatNames <| checkFloatUnaryWith "gamma" AzBigExpFloat.gammaPrecRound
 
 def checkBigExponentFloatGammaRational : String → Verdict :=
-  withBigExponentFloatNames <| checkFloatOfRational "gamma_rational"
-    (fun q p m => if q.num = 0 then (.nan, .eq) else AzFloat.gammaRatPrecRound q p m)
+  withBigExponentFloatNames <| checkFloatOfRational "gamma_rational" AzBigExpFloat.gammaRatPrecRound
 
 def checkBigExponentFloatReciprocalGamma : String → Verdict :=
   withBigExponentFloatNames checkFloatReciprocalGamma
@@ -361,104 +346,77 @@ def checkBigExponentFloatLnAbsGammaRational : String → Verdict :=
 `ω(x)` underflows `Float`'s range the same way; a `BigExponentFloat` has no underflow, so these
 call Azurite at the input itself, as the exponential checks do. -/
 def checkBigExponentFloatWrightOmega : String → Verdict :=
-  withBigExponentFloatNames <| checkFloatUnaryWith "wright_omega" AzFloat.wrightOmegaPrecRound
+  withBigExponentFloatNames <| checkFloatUnaryWith "wright_omega" AzBigExpFloat.wrightOmegaPrecRound
 
 def checkBigExponentFloatWrightOmegaRational : String → Verdict :=
   withBigExponentFloatNames <|
-    checkFloatOfRational "wright_omega_rational" AzFloat.wrightOmegaRatPrecRound
+    checkFloatOfRational "wright_omega_rational" AzBigExpFloat.wrightOmegaRatPrecRound
 
 def checkBigExponentFloatPowerOf2OfFloat : String → Verdict :=
   withBigExponentFloatNames fun line =>
     checkFloatUnaryArgsWith "power_of_2_of_float" 0 (fun _ => some ())
-      (fun x _ => AzFloat.pow2PrecRound x) (assocAsMethod line) ["power_of_2", "power_of_2_assign"]
+      (fun x _ => AzBigExpFloat.pow2PrecRound x) (assocAsMethod line)
+      ["power_of_2", "power_of_2_assign"]
 
 def checkBigExponentFloatPowerOf2Rational : String → Verdict :=
   withBigExponentFloatNames checkFloatPowerOf2Rational
 
 def checkBigExponentFloatPowerOf2XMinus1 : String → Verdict :=
-  withBigExponentFloatNames <| checkFloatUnaryWith "power_of_2_x_minus_1" AzFloat.pow2M1PrecRound
+  withBigExponentFloatNames <|
+    checkFloatUnaryWith "power_of_2_x_minus_1" AzBigExpFloat.pow2M1PrecRound
 
 def checkBigExponentFloatPowerOf2XMinus1Rational : String → Verdict :=
   withBigExponentFloatNames checkFloatPowerOf2XMinus1Rational
 
-/-- A negative odd integer? -/
-def isNegativeOddInteger (q : AzRat) : Bool := !q.sign && q.den == AzNat.ofNat 1 && q.num.isOdd
-
-/-- With no negative zero, `0^y` for a negative odd integer `y`, whose one-sided limits are `∞`
-and `-∞`, is `NaN` (documented), where Azurite gives `∞`. -/
-def zeroPowIsNaN {α : Type} (toRat : α → Option AzRat)
-    (f : UInt64 → α → Nat → RoundingMode → AzFloat × Ordering) (u : UInt64) (y : α) (p : Nat)
-    (m : RoundingMode) : AzFloat × Ordering :=
-  if u.toNat == 0 && (toRat y).any isNegativeOddInteger then (.nan, .eq) else f u y p m
-
 def checkBigExponentFloatUnsignedPow : String → Verdict :=
   withBigExponentFloatNames <| checkFloatUnsignedPowWith "unsigned_pow"
-    (fun s => (parseFloat s).map (·.1)) (zeroPowIsNaN AzFloat.toAzRat? AzFloat.powBasePrecRound)
+    parseFloat AzBigExpFloat.powBasePrecRound
 
 def checkBigExponentFloatUnsignedPowRational : String → Verdict :=
   withBigExponentFloatNames <| checkFloatUnsignedPowWith "unsigned_pow_rational" parseAzRat
-    (zeroPowIsNaN some AzFloat.powBaseRatPrecRound)
+    AzBigExpFloat.powBaseRatPrecRound
 
 def checkBigExponentFloatUnsignedPowUnsigned : String → Verdict :=
   withBigExponentFloatNames <| checkFloatUnsignedPowWith "unsigned_pow_unsigned" parseAzRat
-    AzFloat.powBaseRatPrecRound
+    AzBigExpFloat.powBaseRatPrecRound
 
 def checkBigExponentFloatPowerOf10OfFloat : String → Verdict :=
   withBigExponentFloatNames fun line =>
     checkFloatUnaryArgsWith "power_of_10_of_float" 0 (fun _ => some ())
-      (fun x _ => AzFloat.pow10PrecRound x) (assocAsMethod line)
+      (fun x _ => AzBigExpFloat.pow10PrecRound x) (assocAsMethod line)
       ["power_of_10", "power_of_10_assign"]
 
 def checkBigExponentFloatPowerOf10Rational : String → Verdict :=
-  withBigExponentFloatNames <| checkFloatOfRational "power_of_10_rational" AzFloat.pow10RatPrecRound
+  withBigExponentFloatNames <|
+    checkFloatOfRational "power_of_10_rational" AzBigExpFloat.pow10RatPrecRound
 
 def checkBigExponentFloatPowerOf10XMinus1 : String → Verdict :=
   withBigExponentFloatNames <|
-    checkFloatUnaryWith "power_of_10_x_minus_1" AzFloat.pow10M1PrecRound
+    checkFloatUnaryWith "power_of_10_x_minus_1" AzBigExpFloat.pow10M1PrecRound
 
 def checkBigExponentFloatPowerOf10XMinus1Rational : String → Verdict :=
   withBigExponentFloatNames <|
-    checkFloatOfRational "power_of_10_x_minus_1_rational" AzFloat.pow10M1RatPrecRound
-
-/-- `x^n` with BEF's special values: `NaN^0 = 1` (Azurite's `NaN` propagates), and `0^n = NaN`
-for a negative odd `n`. -/
-def bigExponentFloatPowInt (x : AzFloat) (n : AzInt) (p : Nat) (m : RoundingMode) :
-    AzFloat × Ordering :=
-  if n = 0 then AzFloat.powIntPrecRound AzFloat.one n p m
-  else if (x matches .zero) && !n.sign && n.abs.isOdd then (.nan, .eq)
-  else AzFloat.powIntPrecRound x n p m
+    checkFloatOfRational "power_of_10_x_minus_1_rational" AzBigExpFloat.pow10M1RatPrecRound
 
 def checkBigExponentFloatPowInteger : String → Verdict :=
   withBigExponentFloatNames fun line =>
     checkFloatUnaryArgsWith "pow_integer" 1 (fun | [k] => parseAzInt k | _ => none)
-      bigExponentFloatPowInt line ["pow"]
+      AzBigExpFloat.powIntPrecRound line ["pow"]
 
 def checkBigExponentFloatPowS : String → Verdict :=
   withBigExponentFloatNames fun line =>
     checkFloatUnaryArgsWith "pow_s" 1 (fun | [k] => parseAzInt k | _ => none)
-      bigExponentFloatPowInt line ["pow"]
+      AzBigExpFloat.powIntPrecRound line ["pow"]
 
 def checkBigExponentFloatPowU : String → Verdict :=
   withBigExponentFloatNames fun line =>
     checkFloatUnaryArgsWith "pow_u" 1 (fun | [k] => parseAzInt k | _ => none)
-      bigExponentFloatPowInt line ["pow"]
+      AzBigExpFloat.powIntPrecRound line ["pow"]
 
 def checkBigExponentFloatCbrt : String → Verdict := withBigExponentFloatNames checkFloatCbrt
 
 def checkBigExponentFloatCbrtRational : String → Verdict :=
   withBigExponentFloatNames checkFloatCbrtRational
-
-/-- `x^y` with BEF's special values, at Azurite's `x^y` itself (no substitution: the exponent is
-unbounded): `x^0 = 1` even for `NaN`, and `0^y = NaN` for a negative odd integer `y`. -/
-def bigExponentFloatPowWith {α β : Type} (isZero : α → Bool) (toRat : β → Option AzRat)
-    (f : α → β → Nat → RoundingMode → AzFloat × Ordering) (x : α) (y : β) (p : Nat)
-    (m : RoundingMode) : AzFloat × Ordering :=
-  match toRat y with
-  | some q =>
-    if q.num == AzNat.ofNat 0 then AzFloat.setPrecRound AzFloat.one p m
-    else if isZero x && isNegativeOddInteger q then (.nan, .eq)
-    else f x y p m
-  | none => f x y p m
 
 /-- `(x).pow(n) = z` for an unsigned `n`: exact. -/
 def checkBigExponentFloatPowUnsignedExact (line : String) : Verdict := do
@@ -469,37 +427,33 @@ def checkBigExponentFloatPowUnsignedExact (line : String) : Verdict := do
   let x ← expect "x" (parseFloat x)
   let z ← expect "z" (parseFloat z)
   let n := n.toAzInt
-  let p := max 1 (x.1.precision?.getD 1 * n.natAbs.toNat)
-  expectFloat "pow" (bigExponentFloatPowInt x.1 n p .Nearest).1 z
+  let p := max 1 (x.precision?.getD 1 * n.natAbs.toNat)
+  expectFloat "pow" (AzBigExpFloat.powIntPrecRound x n p .Nearest).1 z
 
 def checkBigExponentFloatPow : String → Verdict :=
   withBigExponentFloatNames fun line =>
     match methodCall line "pow" with
     | some (_, [n], _) =>
       if (parseAzNat n).isSome then checkBigExponentFloatPowUnsignedExact line
-      else checkFloatAgmWith "pow" (fun s => (parseFloat s).map (·.1)) combined
-        (bigExponentFloatPowWith AzFloat.isZero AzFloat.toAzRat? AzFloat.powPrecRound)
+      else checkFloatAgmWith "pow" parseFloat combined
+        AzBigExpFloat.powPrecRound
         (plain := "pow") line
-    | _ => checkFloatAgmWith "pow" (fun s => (parseFloat s).map (·.1)) combined
-        (bigExponentFloatPowWith AzFloat.isZero AzFloat.toAzRat? AzFloat.powPrecRound)
+    | _ => checkFloatAgmWith "pow" parseFloat combined
+        AzBigExpFloat.powPrecRound
         (plain := "pow") line
 
 def checkBigExponentFloatPowRational : String → Verdict :=
   withBigExponentFloatNames fun line =>
     checkFloatUnaryArgsWith "pow_rational" 1 (fun | [q] => parseAzRat (stripRef q) | _ => none)
-      (bigExponentFloatPowWith AzFloat.isZero some AzFloat.powRatPrecRound) line ["pow"]
+      AzBigExpFloat.powRatPrecRound line ["pow"]
 
 def checkBigExponentFloatRationalPow : String → Verdict :=
   withBigExponentFloatNames <| checkFloatOfRationalArgsWith "rational_pow" 1
-    (fun | [y] => (parseFloat (stripRef y)).map (·.1) | _ => none)
-    (bigExponentFloatPowWith (fun q : AzRat => q.num == AzNat.ofNat 0) AzFloat.toAzRat?
-      AzFloat.ratPowPrecRound)
+    (fun | [y] => parseFloat (stripRef y) | _ => none) AzBigExpFloat.ratPowPrecRound
 
 def checkBigExponentFloatRationalPowRational : String → Verdict :=
   withBigExponentFloatNames <| checkFloatOfRationalArgsWith "rational_pow_rational" 1
-    (fun | [r] => parseAzRat (stripRef r) | _ => none)
-    (bigExponentFloatPowWith (fun q : AzRat => q.num == AzNat.ofNat 0) some
-      AzFloat.ratPowRatPrecRound)
+    (fun | [r] => parseAzRat (stripRef r) | _ => none) AzBigExpFloat.ratPowRatPrecRound
 
 def checkBigExponentFloatCos : String → Verdict := withBigExponentFloatNames checkFloatCos
 
@@ -554,31 +508,20 @@ def checkBigExponentFloatTan : String → Verdict := withBigExponentFloatNames c
 def checkBigExponentFloatTanRational : String → Verdict :=
   withBigExponentFloatNames checkFloatTanRational
 
-/-- Azurite's value of a trigonometric function at a pole is an infinity, as in IEEE 754 (the tangent
-takes the sign of the sine, the secant is `+∞`, and the cosecant and cotangent of `0` are `+∞`); a `BigExponentFloat`, with no negative zero to tell
-the two one-sided limits apart, is `NaN` there, as `1/0` is. `AzFloat`'s exponent is unbounded, so
-these functions of a finite argument are infinite only at a pole, and an infinite result is read as
-`NaN`. -/
-def poleAsNaN (r : AzFloat × Ordering) : AzFloat × Ordering :=
-  match r.1 with
-  | .infinity _ => (.nan, .eq)
-  | _ => r
-
 def checkBigExponentFloatTanWithPeriod : String → Verdict :=
   withBigExponentFloatNames <| checkFloatUnaryArgsWith "tan_with_period" 1 parseLogBase
-    (fun x u p m => poleAsNaN (AzFloat.tanWithPeriodPrecRound x u p m))
+    AzBigExpFloat.tanWithPeriodPrecRound
 
 def checkBigExponentFloatTanWithPeriodRational : String → Verdict :=
   withBigExponentFloatNames <| checkFloatOfRationalArgsWith "tan_with_period_rational" 1
-    parseLogBase (fun q u p m => poleAsNaN (AzFloat.tanRatWithPeriodPrecRound q u p m))
+    parseLogBase AzBigExpFloat.tanRatWithPeriodPrecRound
 
 def checkBigExponentFloatTanPi : String → Verdict :=
-  withBigExponentFloatNames <| checkFloatUnaryWith "tan_pi"
-    (fun x p m => poleAsNaN (AzFloat.tanPiPrecRound x p m))
+  withBigExponentFloatNames <| checkFloatUnaryWith "tan_pi" AzBigExpFloat.tanPiPrecRound
 
 def checkBigExponentFloatTanPiRational : String → Verdict :=
   withBigExponentFloatNames <| checkFloatOfRational "tan_pi_rational"
-    (fun q p m => poleAsNaN (AzFloat.tanPiRatPrecRound q p m))
+    AzBigExpFloat.tanPiRatPrecRound
 
 def checkBigExponentFloatSec : String → Verdict := withBigExponentFloatNames checkFloatSec
 
@@ -587,70 +530,60 @@ def checkBigExponentFloatSecRational : String → Verdict :=
 
 def checkBigExponentFloatSecWithPeriod : String → Verdict :=
   withBigExponentFloatNames <| checkFloatUnaryArgsWith "sec_with_period" 1 parseLogBase
-    (fun x u p m => poleAsNaN (AzFloat.secWithPeriodPrecRound x u p m))
+    AzBigExpFloat.secWithPeriodPrecRound
 
 def checkBigExponentFloatSecWithPeriodRational : String → Verdict :=
   withBigExponentFloatNames <| checkFloatOfRationalArgsWith "sec_with_period_rational" 1
-    parseLogBase (fun q u p m => poleAsNaN (AzFloat.secRatWithPeriodPrecRound q u p m))
+    parseLogBase AzBigExpFloat.secRatWithPeriodPrecRound
 
 def checkBigExponentFloatSecPi : String → Verdict :=
-  withBigExponentFloatNames <| checkFloatUnaryWith "sec_pi"
-    (fun x p m => poleAsNaN (AzFloat.secPiPrecRound x p m))
+  withBigExponentFloatNames <| checkFloatUnaryWith "sec_pi" AzBigExpFloat.secPiPrecRound
 
 def checkBigExponentFloatSecPiRational : String → Verdict :=
   withBigExponentFloatNames <| checkFloatOfRational "sec_pi_rational"
-    (fun q p m => poleAsNaN (AzFloat.secPiRatPrecRound q p m))
+    AzBigExpFloat.secPiRatPrecRound
 
-/-- The cosecant has a pole at `0`, where Azurite gives `+∞` and a `BigExponentFloat` `NaN`, so
-every form goes through `poleAsNaN`. -/
 def checkBigExponentFloatCsc : String → Verdict :=
-  withBigExponentFloatNames <| checkFloatUnaryWith "csc"
-    (fun x p m => poleAsNaN (AzFloat.cscPrecRound x p m))
+  withBigExponentFloatNames <| checkFloatUnaryWith "csc" AzBigExpFloat.cscPrecRound
 
 def checkBigExponentFloatCscRational : String → Verdict :=
-  withBigExponentFloatNames <| checkFloatOfRational "csc_rational"
-    (fun q p m => poleAsNaN (AzFloat.cscRatPrecRound q p m))
+  withBigExponentFloatNames <| checkFloatOfRational "csc_rational" AzBigExpFloat.cscRatPrecRound
 
 def checkBigExponentFloatCscWithPeriod : String → Verdict :=
   withBigExponentFloatNames <| checkFloatUnaryArgsWith "csc_with_period" 1 parseLogBase
-    (fun x u p m => poleAsNaN (AzFloat.cscWithPeriodPrecRound x u p m))
+    AzBigExpFloat.cscWithPeriodPrecRound
 
 def checkBigExponentFloatCscWithPeriodRational : String → Verdict :=
   withBigExponentFloatNames <| checkFloatOfRationalArgsWith "csc_with_period_rational" 1
-    parseLogBase (fun q u p m => poleAsNaN (AzFloat.cscRatWithPeriodPrecRound q u p m))
+    parseLogBase AzBigExpFloat.cscRatWithPeriodPrecRound
 
 def checkBigExponentFloatCscPi : String → Verdict :=
-  withBigExponentFloatNames <| checkFloatUnaryWith "csc_pi"
-    (fun x p m => poleAsNaN (AzFloat.cscPiPrecRound x p m))
+  withBigExponentFloatNames <| checkFloatUnaryWith "csc_pi" AzBigExpFloat.cscPiPrecRound
 
 def checkBigExponentFloatCscPiRational : String → Verdict :=
   withBigExponentFloatNames <| checkFloatOfRational "csc_pi_rational"
-    (fun q p m => poleAsNaN (AzFloat.cscPiRatPrecRound q p m))
+    AzBigExpFloat.cscPiRatPrecRound
 
-/-- The cotangent, like the cosecant, has a pole at `0`, so every form goes through `poleAsNaN`. -/
 def checkBigExponentFloatCot : String → Verdict :=
-  withBigExponentFloatNames <| checkFloatUnaryWith "cot"
-    (fun x p m => poleAsNaN (AzFloat.cotPrecRound x p m))
+  withBigExponentFloatNames <| checkFloatUnaryWith "cot" AzBigExpFloat.cotPrecRound
 
 def checkBigExponentFloatCotRational : String → Verdict :=
-  withBigExponentFloatNames <| checkFloatOfRational "cot_rational"
-    (fun q p m => poleAsNaN (AzFloat.cotRatPrecRound q p m))
+  withBigExponentFloatNames <| checkFloatOfRational "cot_rational" AzBigExpFloat.cotRatPrecRound
 
 def checkBigExponentFloatCotWithPeriod : String → Verdict :=
   withBigExponentFloatNames <| checkFloatUnaryArgsWith "cot_with_period" 1 parseLogBase
-    (fun x u p m => poleAsNaN (AzFloat.cotWithPeriodPrecRound x u p m))
+    AzBigExpFloat.cotWithPeriodPrecRound
 
 def checkBigExponentFloatCotWithPeriodRational : String → Verdict :=
   withBigExponentFloatNames <| checkFloatOfRationalArgsWith "cot_with_period_rational" 1
-    parseLogBase (fun q u p m => poleAsNaN (AzFloat.cotRatWithPeriodPrecRound q u p m))
+    parseLogBase AzBigExpFloat.cotRatWithPeriodPrecRound
 
 def checkBigExponentFloatCotPi : String → Verdict :=
-  withBigExponentFloatNames <| checkFloatUnaryWith "cot_pi"
-    (fun x p m => poleAsNaN (AzFloat.cotPiPrecRound x p m))
+  withBigExponentFloatNames <| checkFloatUnaryWith "cot_pi" AzBigExpFloat.cotPiPrecRound
 
 def checkBigExponentFloatCotPiRational : String → Verdict :=
   withBigExponentFloatNames <| checkFloatOfRational "cot_pi_rational"
-    (fun q p m => poleAsNaN (AzFloat.cotPiRatPrecRound q p m))
+    AzBigExpFloat.cotPiRatPrecRound
 
 def checkBigExponentFloatAtan : String → Verdict := withBigExponentFloatNames checkFloatAtan
 
@@ -804,25 +737,17 @@ def checkBigExponentFloatSech : String → Verdict :=
 def checkBigExponentFloatSechRational : String → Verdict :=
   withBigExponentFloatNames checkFloatSechRational
 
-/-- The hyperbolic cosecant has a pole at `0`, where Azurite gives `+∞` and a `BigExponentFloat`
-`NaN`, so both forms go through `poleAsNaN`. -/
 def checkBigExponentFloatCsch : String → Verdict :=
-  withBigExponentFloatNames <| checkFloatUnaryWith "csch"
-    (fun x p m => poleAsNaN (AzFloat.cschPrecRound x p m))
+  withBigExponentFloatNames <| checkFloatUnaryWith "csch" AzBigExpFloat.cschPrecRound
 
 def checkBigExponentFloatCschRational : String → Verdict :=
-  withBigExponentFloatNames <| checkFloatOfRational "csch_rational"
-    (fun q p m => poleAsNaN (AzFloat.cschRatPrecRound q p m))
+  withBigExponentFloatNames <| checkFloatOfRational "csch_rational" AzBigExpFloat.cschRatPrecRound
 
-/-- The hyperbolic cotangent has a pole at `0`, where Azurite gives `+∞` and a `BigExponentFloat`
-`NaN`, so both forms go through `poleAsNaN`. -/
 def checkBigExponentFloatCoth : String → Verdict :=
-  withBigExponentFloatNames <| checkFloatUnaryWith "coth"
-    (fun x p m => poleAsNaN (AzFloat.cothPrecRound x p m))
+  withBigExponentFloatNames <| checkFloatUnaryWith "coth" AzBigExpFloat.cothPrecRound
 
 def checkBigExponentFloatCothRational : String → Verdict :=
-  withBigExponentFloatNames <| checkFloatOfRational "coth_rational"
-    (fun q p m => poleAsNaN (AzFloat.cothRatPrecRound q p m))
+  withBigExponentFloatNames <| checkFloatOfRational "coth_rational" AzBigExpFloat.cothRatPrecRound
 
 def checkBigExponentFloatAsinh : String → Verdict :=
   withBigExponentFloatNames checkFloatAsinh
@@ -848,15 +773,11 @@ def checkBigExponentFloatAsech : String → Verdict :=
 def checkBigExponentFloatAsechRational : String → Verdict :=
   withBigExponentFloatNames checkFloatAsechRational
 
-/-- The inverse hyperbolic cosecant has a pole at `0`, where Azurite gives `+∞` and a
-`BigExponentFloat` `NaN`, so both forms go through `poleAsNaN`. -/
 def checkBigExponentFloatAcsch : String → Verdict :=
-  withBigExponentFloatNames <| checkFloatUnaryWith "acsch"
-    (fun x p m => poleAsNaN (AzFloat.acschPrecRound x p m))
+  withBigExponentFloatNames <| checkFloatUnaryWith "acsch" AzBigExpFloat.acschPrecRound
 
 def checkBigExponentFloatAcschRational : String → Verdict :=
-  withBigExponentFloatNames <| checkFloatOfRational "acsch_rational"
-    (fun q p m => poleAsNaN (AzFloat.acschRatPrecRound q p m))
+  withBigExponentFloatNames <| checkFloatOfRational "acsch_rational" AzBigExpFloat.acschRatPrecRound
 
 def checkBigExponentFloatAcoth : String → Verdict :=
   withBigExponentFloatNames checkFloatAcoth
@@ -865,24 +786,24 @@ def checkBigExponentFloatAcothRational : String → Verdict :=
   withBigExponentFloatNames checkFloatAcothRational
 
 /-- `y·z`, formed exactly. -/
-def exactProduct (y z : AzFloat) : AzFloat :=
-  (AzFloat.mulPrecRound y z (exactProductPrecision [y, z]) .Nearest).1
+def exactProduct (y z : AzBigExpFloat) : AzBigExpFloat :=
+  (AzBigExpFloat.mulPrecRound y z (exactProductPrecision [y, z]) .Nearest).1
 
 /-- The plain `add_mul` and `sub_mul` are exact: a precision that holds `x ± y·z` exactly. -/
-def exactFusedPrecision (x y z : AzFloat) : Nat := exactSumPrecision [x, exactProduct y z]
+def exactFusedPrecision (x y z : AzBigExpFloat) : Nat := exactSumPrecision [x, exactProduct y z]
 
 /-- The plain `mul_add_mul` and `mul_sub_mul` are exact: a precision that holds `x·y ± z·w`
 exactly. -/
-def exactFusedPrecision₄ (x y z w : AzFloat) : Nat :=
+def exactFusedPrecision₄ (x y z w : AzBigExpFloat) : Nat :=
   exactSumPrecision [exactProduct x y, exactProduct z w]
 
 def checkBigExponentFloatAddMul : String → Verdict :=
   withBigExponentFloatNames <| checkFloatFusedWith "add_mul" "add_mul"
-    (fun s => (parseFloat s).map (·.1)) exactFusedPrecision AzFloat.addMulPrecRound
+    parseFloat exactFusedPrecision AzBigExpFloat.addMulPrecRound
 
 def checkBigExponentFloatSubMul : String → Verdict :=
   withBigExponentFloatNames <| checkFloatFusedWith "sub_mul" "sub_mul"
-    (fun s => (parseFloat s).map (·.1)) exactFusedPrecision AzFloat.subMulPrecRound
+    parseFloat exactFusedPrecision AzBigExpFloat.subMulPrecRound
 
 def checkBigExponentFloatAddMulRational : String → Verdict :=
   withBigExponentFloatNames checkFloatAddMulRational
@@ -892,11 +813,11 @@ def checkBigExponentFloatSubMulRational : String → Verdict :=
 
 def checkBigExponentFloatMulAddMul : String → Verdict :=
   withBigExponentFloatNames <| checkFloatFused4With "mul_add_mul" "mul_add_mul"
-    (fun s => (parseFloat s).map (·.1)) exactFusedPrecision₄ AzFloat.mulAddMulPrecRound
+    parseFloat exactFusedPrecision₄ AzBigExpFloat.mulAddMulPrecRound
 
 def checkBigExponentFloatMulSubMul : String → Verdict :=
   withBigExponentFloatNames <| checkFloatFused4With "mul_sub_mul" "mul_sub_mul"
-    (fun s => (parseFloat s).map (·.1)) exactFusedPrecision₄ AzFloat.mulSubMulPrecRound
+    parseFloat exactFusedPrecision₄ AzBigExpFloat.mulSubMulPrecRound
 
 def checkBigExponentFloatMulAddMulRational : String → Verdict :=
   withBigExponentFloatNames checkFloatMulAddMulRational
@@ -908,10 +829,10 @@ def checkBigExponentFloatMulSubMulRational : String → Verdict :=
 exponent is at least `y`'s, the remainder is below `|y|` and a multiple of the lower of the two
 operands' last bits, so the span from that bit to `y`'s exponent, at most the sum of the
 precisions, suffices. -/
-def exactRemPrecision (x y : AzFloat) : Nat :=
+def exactRemPrecision (x y : AzBigExpFloat) : Nat :=
   match x, y with
   | .finite _ e p _ _, .finite _ e' p' _ _ =>
-    if AzFloat.lt (AzFloat.abs x) (AzFloat.abs y) then p
+    if AzBigExpFloat.lt (AzBigExpFloat.abs x) (AzBigExpFloat.abs y) then p
     else
       let low := min (e - (AzNat.ofNat p).toAzInt) (e' - (AzNat.ofNat p').toAzInt)
       max 1 (e' - low).natAbs.toNat
@@ -926,7 +847,7 @@ def checkBigExponentFloatRem : String → Verdict :=
       let x ← expect "x" (parseFloat x)
       let y ← expect "y" (parseFloat y)
       let z ← expect "z" (parseFloat z)
-      expectFloat "%" (AzFloat.remPrecRound x.1 y.1 (exactRemPrecision x.1 y.1) .Nearest).1 z
+      expectFloat "%" (AzBigExpFloat.remPrecRound x y (exactRemPrecision x y) .Nearest).1 z
     | none => checkFloatRem line
 
 def checkBigExponentFloatRoundToInteger : String → Verdict :=
@@ -938,13 +859,13 @@ def checkBigExponentFloatRoundToIntegerThen : String → Verdict :=
 def checkBigExponentFloatPowerOf2 : String → Verdict := withBigExponentFloatNames checkFloatPowerOf2
 
 /-- `(x).name() = b`, BEF's form of a predicate. -/
-def checkBigExponentFloatPredicate (name : String) (f : AzFloat → Bool) (line : String) :
+def checkBigExponentFloatPredicate (name : String) (f : AzBigExpFloat → Bool) (line : String) :
     Verdict := do
   let (x, args, b) ← expect s!"an `(x).{name}() = b` line" (methodCall line name)
   if !args.isEmpty then fail s!"{name} takes no arguments"
   let x ← expect "x" (parseFloat x)
   let b ← expect "bool" (parseBool b)
-  expectEq name (f x.1) b
+  expectEq name (f x) b
 
 def checkBigExponentFloatIsNan : String → Verdict :=
   checkBigExponentFloatPredicate "is_nan" fun x => x.isNaN
@@ -973,7 +894,7 @@ def checkBigExponentFloatSign (line : String) : Verdict := do
   if !args.isEmpty then fail "sign takes no arguments"
   let x ← expect "x" (parseFloat x)
   let o ← expect "ordering" (parseOrdering o)
-  let computed ← match x.1 with
+  let computed ← match x with
     | .zero => pure Ordering.eq
     | .nan => fail "NaN has no sign"
     | x => pure (if x.isPositive then Ordering.gt else .lt)
@@ -1013,18 +934,20 @@ def checkBigExponentFloatPartialCmpInteger (line : String) : Verdict := do
   let (x, y, o) ← floatComparisonLine line
   let x ← expect "x" (parseFloat x)
   let y ← expect "y" (parseAzInt y)
-  expectEq "partial_cmp" (partialOrderingName (AzFloat.partialCompare x.1 (AzFloat.ofAzInt y)))
+  expectEq "partial_cmp"
+    (partialOrderingName (AzBigExpFloat.partialCompare x (AzBigExpFloat.ofAzInt y)))
     (partialOrderingName o)
 
 def checkBigExponentFloatPartialEqInteger (line : String) : Verdict := do
   let (x, y, e) ← equalityLine line
   let x ← expect "x" (parseFloat x)
   let y ← expect "y" (parseAzInt y)
-  expectEq "partial_eq" (AzFloat.eqIEEE x.1 (AzFloat.ofAzInt y)) e
+  expectEq "partial_eq" (AzBigExpFloat.eqIEEE x (AzBigExpFloat.ofAzInt y)) e
 
 /-- `BigExponentFloat::from(n) = z`, `n` a decimal integer of any type: exact. -/
 def checkBigExponentFloatFromExact (line : String) : Verdict := do
-  let (args, res) ← expect "a `BigExponentFloat::from(n) = z` line" (functionCall line (typed "from"))
+  let (args, res) ←
+    expect "a `BigExponentFloat::from(n) = z` line" (functionCall line (typed "from"))
   let n ← match args with
     | [n] => expect "n" (parseAzInt n)
     | _ => fail "from takes one argument"

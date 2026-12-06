@@ -247,7 +247,7 @@ theorem dlmf_4_4_18 :
   Real.tendsto_one_add_div_pow_exp 1
 
 /-- **DLMF 4.4.19**: `lim ((∑_{k=1}^n 1/k) − ln n) = γ = 0.57721 56649 01532 86060 …` (5.2.3),
-the 20 decimals from 3.12.4 (Euler's constant computed by `AzFloat`). -/
+the 20 decimals from 3.12.4 (Euler's constant computed by `AzBigExpFloat`). -/
 theorem dlmf_4_4_19 :
     Tendsto (fun n : ℕ => (∑ k ∈ Finset.Icc 1 n, (1 : ℝ) / k) - Real.log n) atTop
         (𝓝 Real.eulerMascheroniConstant) ∧

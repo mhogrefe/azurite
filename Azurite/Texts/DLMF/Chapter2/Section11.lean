@@ -38,7 +38,7 @@ The example of §2.11(i):
   of functions".
 
 The numerical claims (`q_s(π)` to 5D, 2.11.4, `I(10)` to 7D, "approximately 700 times") are in
-`Section11Numerics.lean`, computed by `AzFloat`. The remaining text of §2.11(i) (judging accuracy
+`Section11Numerics.lean`, computed by `AzBigExpFloat`. The remaining text of §2.11(i) (judging accuracy
 from the size of terms, comparison with a nonasymptotic method, sectors of validity and Stokes
 lines) is advice, not mathematics, and is not formalized.
 -/

@@ -20,7 +20,7 @@ import all Init.Data.Nat.Power2.Basic
 
 `isPowerOfTwo_iff`: `q.isPowerOfTwo` holds iff `q` is positive and numerator and denominator are
 powers of two.  The value `q = 2^(powerOfTwoExponent q)` is proven where `toRat` is available as a
-real quotient (`Azurite/AzFloat/Equiv/Log2Bracket.lean`, `toRat_of_isPowerOfTwo`).
+real quotient (`Azurite/AzBigExpFloat/Equiv/Log2Bracket.lean`, `toRat_of_isPowerOfTwo`).
 -/
 
 namespace Azurite.AzRat

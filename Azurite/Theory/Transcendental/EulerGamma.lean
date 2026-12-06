@@ -29,7 +29,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 `expIntegralE1_le`), and the tail of the series after `N ≥ 4n` terms is at most `2^(4n−N)`
 (`abs_tsum_sweeneyTerm_sub_sum_le`).  Choosing `n ≈ 0.7 w` and `N = 4n + w + O(1)` therefore gives
 `γ` to `w` bits from an exact rational (summed by binary splitting, `Azurite/AzNat/SweeneySplit`),
-one logarithm and two explicit tails (`Azurite/AzFloat/EulerGammaBracket`).
+one logarithm and two explicit tails (`Azurite/AzBigExpFloat/EulerGammaBracket`).
 
 The starting point is Mathlib's `γ = −∫₀^∞ ln t · e^{−t} dt`
 (`Real.eulerMascheroniConstant_eq_neg_integral_log`, from `Γ'(1) = −γ`).  The integral is split at

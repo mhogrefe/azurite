@@ -26,7 +26,7 @@ The Airy functions are the two standard solutions of `y″ = xy` (DLMF §9.2–9
 where `f(x) = ∑_k x^(3k)/d_k` with `d_k = ∏_{j<k} (3j+2)(3j+3)` (`1 + x³/3! + 1·4x⁶/6! + ⋯`),
 `g(x) = ∑_k x^(3k+1)/e_k` with `e_k = ∏_{j<k} (3j+3)(3j+4)` (`x + 2x⁴/4! + 2·5x⁷/7! + ⋯`), and
 `c₁ = Ai(0) = 3^(−2/3)/Γ(2/3)`, `c₂ = −Ai′(0) = 3^(−1/3)/Γ(1/3)`.  This module is the foundation
-of the planned `AzFloat` implementation of `Ai`, `Bi`, `Ai′`, `Bi′` (ledger: `docs/azfloat_plan.md`,
+of the planned `AzBigExpFloat` implementation of `Ai`, `Bi`, `Ai′`, `Bi′` (ledger: `docs/azfloat_plan.md`,
 section "Airy functions").
 
 What is formalized (all proven):
@@ -52,7 +52,7 @@ What is formalized (all proven):
   (`Ai_ode`, `Bi_ode`) and the Wronskian `Ai Bi′ − Ai′ Bi = 1/π` (`wronskian_Ai_Bi`).
 
 Not formalized (next, see the ledger): the Bessel-integral representations and the asymptotic
-expansions with remainder bounds for large `|x|`, and the `AzFloat` algorithm itself.
+expansions with remainder bounds for large `|x|`, and the `AzBigExpFloat` algorithm itself.
 -/
 
 namespace Azurite

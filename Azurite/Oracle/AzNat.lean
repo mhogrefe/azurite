@@ -604,23 +604,24 @@ def checkIsSquare : String → Verdict :=
 def checkIsPower : String → Verdict :=
   checkPredicate " is a perfect power" " is not a perfect power" AzNat.isPerfectPower
 
-/-- `x.express_as_power() = Some((r, k))` or `None`.  Malachite promises `r ^ k = x` with
-`k > 1`, and `None` exactly when `x` is not a perfect power; it does not promise the largest
-exponent, so the pair is checked against that contract rather than against `expressAsPower`. -/
+/-- `x.express_as_power() = Some((r, k))` or `None`, compared exactly with the proven
+`expressAsPower`: both give the largest exponent, and `(x, 2)` for `x ≤ 1`. -/
 def checkExpressAsPower (line : String) : Verdict := do
   let (x, args, res) ← expect "an `x.express_as_power() = r` line"
     (methodCall line "express_as_power")
   if !args.isEmpty then fail "express_as_power takes no arguments"
   let x ← expect "x" (parseAzNat x)
   let res ← expect "result" (parseOption res)
-  match res with
-  | none => expectEq "is a perfect power" (AzNat.isPerfectPower x) false
-  | some pair =>
+  match AzNat.expressAsPower x, res with
+  | none, none => .ok ()
+  | none, some pair => disagree s!"Azurite computed none, Malachite printed Some({pair})"
+  | some (r', k'), none => disagree s!"Azurite computed ({r'}, {k'}), Malachite printed None"
+  | some (r', k'), some pair =>
     let (r, k) ← expect "(root, exponent)" (parseTuple2 pair)
     let r ← expect "root" (parseAzNat r)
     let k ← expect "exponent" (parseNat k)
-    if k < 2 then fail s!"exponent {k} is not greater than 1"
-    expectEq "root ^ exponent" (AzNat.pow r k) x
+    expectEq "root" r' r
+    expectEq "exponent" k' k
 
 /-- `n is prime` or `n is not prime`, decided by the proven `isPrime`. -/
 def checkIsPrime : String → Verdict :=

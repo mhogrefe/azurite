@@ -134,7 +134,7 @@ curve of genus 4.)
   independence is a Vandermonde determinant).  The denominator `Θ` now only needs finite order
   and nonvanishing at the grid points.
 * **B — Beta.**  The periods of the four eigen-differentials as Beta values; the classes of
-  all `B(a/5, b/5)`, `B(a/10, b/10)`; AzFloat predicates.
+  all `B(a/5, b/5)`, `B(a/10, b/10)`; AzBigExpFloat predicates.
 
 Scale: this is a multi-session program, larger than everything in `Theory/Schneider`,
 `Theory/Chudnovsky` and `Theory/Feldman` together.  Order: T first (certain to be needed,
@@ -254,7 +254,7 @@ half-space, no theta functions in `g` variables.
 * **R5 — algebraic structure**: the local differential system over the integers of a number
   field, values at the base divisor, independence; assemble `SatzData`.
 * **R6 — Beta**: periods of `x^{a−1}(1−x)^{b−1}dx` as algebraic multiples of `B(a, b)`; the
-  theorem; AzFloat predicates.
+  theorem; AzBigExpFloat predicates.
 
 Order: R1 first (independent of every design question).  R2–R4 are the bulk — a formalization
 of the classical theory of compact Riemann surfaces up to Jacobi inversion; no shortcut is
@@ -349,7 +349,7 @@ such an `e`, `dU(Z)·dZ = id` (nonspecial for free), and a nearby `e₀` has alg
 * F5. Strip residue theorem; master formula; (a), (b), (c).
 * F6. Genericity.
 * F7. Local system, `SatzData`, **`B(a, b)` transcendental for `a + b < 1`**.
-* F8. Second kind (`a + b > 1`); reduction of all rational arguments; AzFloat predicates.
+* F8. Second kind (`a + b > 1`); reduction of all rational arguments; AzBigExpFloat predicates.
 
 ### Log (Fermat)
 
@@ -753,7 +753,7 @@ functions are needed:
 * **F8.5.**  Add the unknown `E = R − R(e_b)` (and two algebraic constants) to the system;
   `χ′(γ_i) = χ_{k̄}(γ_i)^{N−1}`; take `φ₁ = φ_{k₀}`.
 * **F8.6.**  Contradiction from `π/Bc k̄` algebraic; **F8.7.** reflection, recurrences, the full
-  theorem; AzFloat predicates.
+  theorem; AzBigExpFloat predicates.
 
 * 2026-12-03: **F8 DONE — Schneider's theorem in full: `Fermat.transcendental_beta`**
   (`B(a, b)` transcendental for rational `a, b` with `a, b, a + b ∉ ℤ`; gate 227).
@@ -775,9 +775,9 @@ functions are needed:
     `transcendental_betaIntegral`.
   The design above was followed except that the quasi-periods are used directly (no linear
   correction: in the Hermitian normalization the boundary constants vanish).
-  Next: AzFloat Beta predicates without fuel (replace the Chudnovsky certificates of
+  Next: AzBigExpFloat Beta predicates without fuel (replace the Chudnovsky certificates of
   `betaRat` etc. by `transcendental_beta`).
 
-* 2026-12-03: **AzFloat predicates DONE** (gate 228).  `irrational_beta_of_den_ne_one` (real
+* 2026-12-03: **AzBigExpFloat predicates DONE** (gate 228).  `irrational_beta_of_den_ne_one` (real
   Gamma form) in `BetaTheorem.lean`; `betaSpecial`, `betaRatSpecial` accept every pair of
   non-integers (details in `docs/azfloat_plan.md`, last entry).  The arc is complete.

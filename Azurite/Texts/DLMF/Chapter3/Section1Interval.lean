@@ -26,7 +26,7 @@ public import Azurite.Texts.DLMF.Chapter3.Section1
   * "Division is possible only if the divisor interval does not contain zero": otherwise the
     quotient set is unbounded (`intervalOp_div_unbounded`).
 * "With appropriate roundings of the end points": Azurite's directed-rounding interval floats
-  (`AzFloat.Encl`) enclose every element of `I + J` and `I − J` (`encl_intervalOp_add_sub`).
+  (`AzBigExpFloat.Encl`) enclose every element of `I + J` and `I − J` (`encl_intervalOp_add_sub`).
 
 §3.1(iii), exact rational arithmetic (rationals in lowest terms over multi-length integers,
 convertible to decimal strings of any length), is what Azurite's `AzRat` implements (`AzNat`
@@ -190,9 +190,9 @@ theorem intervalOp_div_unbounded {I : Set ℝ} {c d : ℝ} (hcd : c < d) (h0 : 0
       key y hy0.ne ?_⟩
     rw [abs_of_neg hy0]; have := le_max_right c (-δ); linarith
 
-/-! ### Rounded end points (`AzFloat.Encl`) -/
+/-! ### Rounded end points (`AzBigExpFloat.Encl`) -/
 
-open Azurite.AzFloat Encl
+open Azurite.AzBigExpFloat Encl
 
 /-- **"with appropriate roundings of the end points of `I * J` when machine numbers are being
 used"**: Azurite's interval floats (`Encl`, directed rounding) enclose all of `I + J` and `I − J`

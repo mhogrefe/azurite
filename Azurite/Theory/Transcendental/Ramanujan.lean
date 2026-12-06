@@ -9,8 +9,8 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 module
 
-public import Azurite.AzFloat.Equiv.Ramanujan
-public import Azurite.AzFloat.Equiv.RatData
+public import Azurite.AzBigExpFloat.Equiv.Ramanujan
+public import Azurite.AzBigExpFloat.Equiv.RatData
 public import Azurite.AzRat.Equiv.LogBase2
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
@@ -51,7 +51,7 @@ irrationality of `e^(π √163)` is Gelfond–Schneider, see the pending-irratio
 
 namespace Azurite
 
-open Real AzFloat
+open Real AzBigExpFloat
 
 /-! ### The kernel computations -/
 

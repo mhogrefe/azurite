@@ -353,7 +353,8 @@ def checkNatLogBase (line : String) : Verdict := do
     | some e => pure e
     | none => disagree "Azurite found the logarithm undefined"
   match name with
-  | "floor_log_base" => expectEq name (← total (AzNat.floorLogBase b n)) (← expect "e" (parseNat res))
+  | "floor_log_base" =>
+    expectEq name (← total (AzNat.floorLogBase b n)) (← expect "e" (parseNat res))
   | "ceiling_log_base" =>
     expectEq name (← total (AzNat.ceilingLogBase b n)) (← expect "e" (parseNat res))
   | _ =>
@@ -650,7 +651,8 @@ def checkFibonacciPair : String → Verdict := checkIndexedPair "fibonacci_pair"
 def checkLucasNumber : String → Verdict := checkIndexed "L" AzNat.lucasNumber
 
 /-- `lucas_number_pair(n) = (L(n), L(n - 1))`, for Malachite's `Natural::lucas_number_pair(n)`.
-Malachite panics at `n = 0`, so its demo never prints that line; Azurite's pair there is `(2, 0)`. -/
+Malachite panics at `n = 0`, so its demo never prints that line; Azurite's pair there is
+`(2, 0)`. -/
 def checkLucasNumberPair : String → Verdict :=
   checkIndexedPair "lucas_number_pair" AzNat.lucasNumberPair
 

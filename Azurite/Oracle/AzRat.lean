@@ -204,7 +204,8 @@ def checkRatCheckedLogBase2 (line : String) : Verdict := do
   let x ← match args with
     | [x] => expect "x" (parseAzRat x)
     | _ => fail "checked_log_base_2 takes one argument"
-  if !x.sign || x.num == (0 : AzNat) then disagree "Malachite printed the logarithm of a nonpositive x"
+  if !x.sign || x.num == (0 : AzNat) then
+    disagree "Malachite printed the logarithm of a nonpositive x"
   let printed ← expect "result" (parseOption res)
   let printed ← match printed with
     | some e => expect "k" ((parseAzInt e).map some)
@@ -357,9 +358,9 @@ def checkRatCmpProduct (line : String) : Verdict := do
   let z := if neg then -z else z
   expectEq "cmp_product" (orderingName (AzRat.compareProduct x y z)) (orderingName o)
 
-/-- `Rational::cmp_products(&w, &x, &y, &z) = o` or `Rational::cmp_products_neg(&w, &x, &y, &z) = o`,
-for Malachite's `OrdProducts` and `OrdProductsNeg`, which compare `w · x` with `y · z` or with
-`-(y · z)`. -/
+/-- `Rational::cmp_products(&w, &x, &y, &z) = o` or
+`Rational::cmp_products_neg(&w, &x, &y, &z) = o`, for Malachite's `OrdProducts` and
+`OrdProductsNeg`, which compare `w · x` with `y · z` or with `-(y · z)`. -/
 def checkRatCmpProducts (line : String) : Verdict := do
   let (neg, args, res) ← match functionCall line "Rational::cmp_products" with
     | some (args, res) => pure (false, args, res)

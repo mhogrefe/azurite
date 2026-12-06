@@ -37,7 +37,7 @@ import all Init.Data.String.Pattern.String
   partial sums `s_n` (`partialSum_example`).
 * **Table 2.11.1** (`dlmf_table_2_11_1_a`, `dlmf_table_2_11_1_s`, `dlmf_table_2_11_1_d`): all 33
   entries to 8D.
-  * The rationals are evaluated exactly in the kernel and multiplied by the `AzFloat` enclosure of
+  * The rationals are evaluated exactly in the kernel and multiplied by the `AzBigExpFloat` enclosure of
     `e^{−1/2}` at 64 bits (`halfEncl`, sound by `isEncl_halfEncl`).
   * Both ends of every enclosure round to DLMF's value.
 * The claims in the text, compared with the value `−0.83299 50268 27526` quoted in 2.11.31:
@@ -111,11 +111,11 @@ theorem whitA_example (n : ℕ) : whitA 2.3 0.5 1 n = Real.exp (-(1 / 2)) * (whi
   norm_num
   ring
 
-/-! ### The AzFloat computation of Table 2.11.1 -/
+/-! ### The AzBigExpFloat computation of Table 2.11.1 -/
 
 section Numerics
 
-open Azurite.AzFloat Encl
+open Azurite.AzBigExpFloat Encl
 
 /-- `e^{−1/2}`. -/
 def eHalf (w : Nat) : Encl := Encl.exp w (-oneHalf)
@@ -266,7 +266,7 @@ theorem dlmf_2_11_vi_d10 :
   norm_num [signedVal] at l u
   exact abs_sub_lt_iff.mpr ⟨by linarith, by linarith⟩
 
-/-- **"`d₂₀` is found to agree with (2.11.31) to 13D"** (exact rational arithmetic and AzFloat in
+/-- **"`d₂₀` is found to agree with (2.11.31) to 13D"** (exact rational arithmetic and AzBigExpFloat in
 place of double precision). -/
 theorem dlmf_2_11_vi_d20 :
     |levinD (whitA 2.3 0.5 1) 20 - (-0.832995026827526)| < 0.00000000000005 := by

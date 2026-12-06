@@ -125,7 +125,7 @@ only to argue progress and is not formalized.
   half-size products).  Not timed.  Possible follow-ups: a word-level extended Euclid base case
   (the 64-bit `egcdBinary` call is the fixed overhead), tuning `egcdHalfBinaryThreshold`.
 
-- 2026-10-19 (quadratic round, found by the AzFloat `ln` benchmark): the `AzRat` reductions of
+- 2026-10-19 (quadratic round, found by the AzBigExpFloat `ln` benchmark): the `AzRat` reductions of
   the binary-splitting fractions of `ln 2` took 190 ms per GCD at 51000 bits where random
   operands take 12 ms.  Cause: the word base case stops with `j = 0` when the low 127-bit window
   of `b` is divisible by `2^62` (or both operands are odd), and the quadratic round then fell back

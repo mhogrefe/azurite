@@ -9,7 +9,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 import Azurite.AzComplexFloat.Basic
 import Azurite.AzFermat.Basic
-import Azurite.AzFloat.Basic
+import Azurite.AzBigExpFloat.Basic
 import Azurite.AzInt.Basic
 import Azurite.AzMatrix.Basic
 import Azurite.AzMvPolynomial.Basic
@@ -29,7 +29,7 @@ namespace Azurite
 #guard Named.nameOf AzNat == "AzNat"
 #guard Named.nameOf AzInt == "AzInt"
 #guard Named.nameOf AzRat == "AzRat"
-#guard Named.nameOf AzFloat == "AzFloat"
+#guard Named.nameOf AzBigExpFloat == "AzBigExpFloat"
 #guard Named.nameOf AzComplexFloat == "AzComplexFloat"
 #guard Named.nameOf (AzZMod 7) == "AzZMod"
 #guard Named.nameOf (AzZModPow2 64) == "AzZModPow2"

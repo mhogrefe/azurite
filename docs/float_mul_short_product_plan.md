@@ -1,14 +1,14 @@
-# Short products for `AzFloat` multiplication — plan (deferred)
+# Short products for `AzBigExpFloat` multiplication — plan (deferred)
 
 Status: **scoped 2026-12-01, not started.**  Follows `AzNat.mulShrRound` (DONE, TIMED).
 
 ## Goal
 
-`AzFloat.mulPrecRound x y p mode` multiplies the significands exactly (`coreSignificand p₁ m₁ *
+`AzBigExpFloat.mulPrecRound x y p mode` multiplies the significands exactly (`coreSignificand p₁ m₁ *
 coreSignificand p₂ m₂`) and rounds the product to `p` bits (`roundScaled`).  When `p` is about
 the operands' precision, the low half of the product only decides the rounding.  Compute the high
 part with a short product instead, falling back to the full product when the short product cannot
-decide.  The result must be the same pair `(AzFloat, Ordering)`, so every existing theorem about
+decide.  The result must be the same pair `(AzBigExpFloat, Ordering)`, so every existing theorem about
 `mulPrecRound` still holds without change.
 
 Source: MCA §3.3 (Algorithm 3.3 FPmultiply, Algorithm 3.4 ShortProduct, Theorem 3.5, and the
@@ -52,7 +52,7 @@ the carries make the floating-point use "tricky".  `mulShrRound` measured 1.14�
   `mulRoundTop a b p mode = let S := a * b; (S.shiftRightRound mode (S.size − p).1, …, S.size)`
   when `S.size > p`.  The short path computes `C'`, settles `S.size` (obstacle 2), checks
   `roundingSafe`, and rounds `C'`.  Otherwise it uses the full product.
-* **`AzFloat.mulPrecRound`:** in the `finite × finite` case, replace
+* **`AzBigExpFloat.mulPrecRound`:** in the `finite × finite` case, replace
   `roundScaled (s == t) (c₁ * c₂) w p mode` with `roundScaledMul (s == t) c₁ c₂ w p mode`.  This
   keeps `roundScaled`'s structure (the `S.size ≤ p` exact case, the carry to `2^p` normalized by
   halving) but takes `S.size` and the rounded magnitude from `mulRoundTop`.
@@ -96,7 +96,7 @@ benchmarks show a need.
 
 * `mulShrRound` with padding: `k = 64n − 64 … 64n + 64`, sizes 32–4096 limbs, against the full
   product.
-* `AzFloat.mulPrecRound` at 1 000 to 200 000 bits, old binary against new, alternately.
+* `AzBigExpFloat.mulPrecRound` at 1 000 to 200 000 bits, old binary against new, alternately.
 * End to end: functions doing many float multiplications at high precision (AGM constants, ψ/Γ at
   10 000 bits).  Expect 0–10 %, because much of Azurite's high-precision work is exact `AzNat`
   binary splitting.
@@ -104,5 +104,5 @@ benchmarks show a need.
 ## Effort
 
 * Obstacles 1 and 2 with `mulRoundTop` and its proofs: about the size of the `mulShrRound` work.
-* AzFloat integration: small, given the `roundScaledMul = roundScaled` design.
+* AzBigExpFloat integration: small, given the `roundScaledMul = roundScaled` design.
 * Phase 3: medium.  Deferred.

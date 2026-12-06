@@ -38,7 +38,7 @@ The exponential integral is `E₁(x) = ∫_x^∞ e^{−t}/t dt` (6.2.1, `expIntE
 * **2.11.25** (`dlmf_2_11_25_decimals`): the terms at `x = 5`, rounded to 5D.
   * The smallest terms are the 5th and 6th (`dlmf_2_11_vi_smallest`).
   * Truncation after 5 terms gives exactly `0.17408` (`dlmf_2_11_vi_trunc5`).
-* **2.11.26** (`dlmf_2_11_26`): `e⁵E₁(5) = 0.17042…`, computed by `AzFloat`: in fact
+* **2.11.26** (`dlmf_2_11_26`): `e⁵E₁(5) = 0.17042…`, computed by `AzBigExpFloat`: in fact
   `0.17042 21463 ≤ e⁵E₁(5) ≤ 0.17042 21770`.
   * The computation needs no Euler constant. `E₁(5) = E₁(20) + ∫_5^{20} e^{−t}/t dt`.
   * The integral is `ln 4 + ∑_{k=1}^{80} (−1)^k (20^k − 5^k)/(k·k!)` with an error of at most
@@ -56,7 +56,7 @@ The exponential integral is `E₁(x) = ∫_x^∞ e^{−t}/t dt` (6.2.1, `expIntE
   * `0.17408 − 0.00363 = 0.17045` lies within `0.00003` of `e⁵E₁(5)`
     (`dlmf_2_11_vi_euler_estimate`).
 
-The decimal strings are produced by `AzRat.toSci` (exact rationals) and `AzFloat.toDecimalPlaces`
+The decimal strings are produced by `AzRat.toSci` (exact rationals) and `AzBigExpFloat.toDecimalPlaces`
 (enclosure ends), both evaluated by `decide +kernel`. The equivalence with a re-expansion in powers
 of `1/(x + 5)` and the other acceleration methods (Aitken, Wynn) are not formalized.
 -/
@@ -347,11 +347,11 @@ theorem expIntE1_nonneg {x : ℝ} (hx : 0 < x) : 0 ≤ expIntE1 x := by
 theorem expIntE1_le {x : ℝ} (hx : 0 < x) : expIntE1 x ≤ Real.exp (-x) / x := by
   rw [expIntE1_eq_J]; simpa using expIntJ_le 0 hx
 
-/-! ### The AzFloat computation of `e⁵E₁(5)` -/
+/-! ### The AzBigExpFloat computation of `e⁵E₁(5)` -/
 
 section Numerics
 
-open Azurite.AzFloat Encl
+open Azurite.AzBigExpFloat Encl
 
 /-- The enclosure `[|num|/den]` of a positive rational. -/
 def ratEncl (w : Nat) (q : ℚ) : Encl := Encl.div w (nat q.num.natAbs) (nat q.den)

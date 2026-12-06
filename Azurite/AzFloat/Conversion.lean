@@ -10,67 +10,68 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.AzFloat.Basic
-public import Azurite.AzInt.Conversion
-public import Azurite.AzInt.Equiv.Basic
-public import Azurite.AzInt.Sub
-public import Azurite.AzNat.ShiftRight
-public import Azurite.AzRat.Conversion
-public import Azurite.AzRat.LogBase
-public import Azurite.AzRat.Shift
-public import Azurite.AzRat.ToSci
+public import Azurite.AzBigExpFloat.Conversion
+public import Azurite.AzBigExpFloat.Compare
+public import Azurite.AzBigExpFloat.ToString
+public import Azurite.AzBigExpFloat.OfString
 
 @[expose] public section
 
 /-!
-# Conversions between `AzFloat` and the exact types
+# Conversions, comparisons and decimal strings for `AzFloat`
 
-* `ofAzNat` / `ofAzInt`: exact, at the precision of the input's bit length (`0 ↦ zero`).
-* `ofAzRatRound q p mode`: `q` rounded to precision `p` with the given mode, together with the
-  `Ordering` of the result against `q`; `ofAzRat` rounds to nearest.  Derived from first
-  principles: with `e = ⌊log₂ |q|⌋` the `p`-bit significand is the rounding of `q · 2^(p−1−e)`
-  to an integer (one signed division, `AzRat.scaledRound`); when that rounds up to `2^p` the
-  significand is halved and the exponent raised (`Equiv/Conversion.lean` proves the result
-  is `round (precisionSet 2 p) mode q`).
-* `toAzRat?`: the exact rational value of a finite value, `none` for `NaN` and `±∞`.
+Conversions round through `AzBigExpFloat` and then `fitRange`. Comparisons are by value, so
+`+0` and `−0` compare equal (Malachite's `PartialEq`/`PartialOrd`); the derived `DecidableEq` is
+structural and tells them apart, like Malachite's `ComparableFloat`. `−0` prints as `-0.0`.
 -/
 
 namespace Azurite.AzFloat
 
-/-- A natural number as a float, exactly, at the precision of its bit length. -/
-def ofAzNat (n : AzNat) : AzFloat :=
-  mkFinite true (AzNat.ofNat n.size).toAzInt n.size n
+/-- Clamp an `AzBigExpFloat` into range (`Nearest`: overflow to `±∞`, underflow to `±0`). -/
+def ofBig (x : AzBigExpFloat) : AzFloat := (fitRange (x, .eq) (x.precision?.getD 1) .Nearest true).1
 
-/-- An integer as a float, exactly, at the precision of its bit length. -/
-def ofAzInt (z : AzInt) : AzFloat :=
-  mkFinite z.sign (AzNat.ofNat z.abs.size).toAzInt z.abs.size z.abs
+/-- A natural number, exactly (at its bit length), or `+∞` beyond the exponent range. -/
+def ofAzNat (n : AzNat) : AzFloat := ofBig (AzBigExpFloat.ofAzNat n)
 
-/-- `q` rounded to precision `p` with mode `mode`, and how the result compares with `q`.
-A zero precision gives `NaN`. -/
+/-- An integer, exactly (at its bit length), or `±∞` beyond the exponent range. -/
+def ofAzInt (z : AzInt) : AzFloat := ofBig (AzBigExpFloat.ofAzInt z)
+
+/-- A rational rounded to precision `p` with `mode` (Malachite's
+`from_rational_prec_round`). -/
 def ofAzRatRound (q : AzRat) (p : Nat) (mode : RoundingMode) : AzFloat × Ordering :=
-  if p = 0 then (nan, .eq)
-  else if q.num = 0 then (zero, .eq)
-  else
-    let e := AzRat.floorLogBaseAbs 2 q
-    let r := AzRat.scaledRound q 2 ((p : ℤ) - 1 - e) mode
-    let n := r.1.abs
-    if n.size = p + 1 then
-      -- rounded up to `2^p`: one bit too many
-      (mkFinite r.1.sign (AzInt.ofInt (e + 2)) p (n.shiftRight 1), r.2)
-    else
-      (mkFinite r.1.sign (AzInt.ofInt (e + 1)) p n, r.2)
+  fitRange (AzBigExpFloat.ofAzRatRound q p mode) p mode true
 
-/-- `q` rounded to nearest at precision `p`. -/
-def ofAzRat (q : AzRat) (p : Nat) : AzFloat := (ofAzRatRound q p .Nearest).1
+/-- The exact rational value of a finite float (`±0 ↦ 0`); `none` for `NaN` and `±∞`. -/
+def toAzRat? (x : AzFloat) : Option AzRat := x.big.toAzRat?
 
-/-- The exact value of a finite float as a rational (`none` for `NaN` and `±∞`).  The shift
-count is the exponent's magnitude as a `Nat`, so this is only usable when the exponent is
-small enough for the result to be materialized. -/
-def toAzRat? : AzFloat → Option AzRat
-  | zero => some 0
-  | finite s e _ m _ =>
-    let d := e - (AzNat.ofNat m.size).toAzInt
-    let base := (AzInt.mkNorm s m).toAzRat
-    some (if d.sign then base <<< d.abs.toNat else base >>> d.abs.toNat)
-  | _ => none
+/-- Compare by value; `none` if either is `NaN` (Malachite's `partial_cmp`). -/
+def partialCompare (x y : AzFloat) : Option Ordering := x.big.partialCompare y.big
+
+/-- Equality by value: `NaN ≠ NaN`, `+0 = −0` (Malachite's `PartialEq`). -/
+def eqIEEE (x y : AzFloat) : Bool := x.big.eqIEEE y.big
+
+/-- `x < y` by value. -/
+def lt (x y : AzFloat) : Bool := x.big.lt y.big
+
+/-- `x ≤ y` by value. -/
+def le (x y : AzFloat) : Bool := x.big.le y.big
+
+/-- The shortest decimal that reads back to `x`; `−0` is `-0.0`. Malachite's `Display` differs: it
+writes `1 + ⌈p log₁₀ 2⌉` significant digits for precision `p`, keeping trailing zeros. -/
+def toDecimalString (x : AzFloat) : String :=
+  if x.negZero then "-0.0" else x.big.toDecimalString
+
+instance : ToString AzFloat := ⟨toDecimalString⟩
+
+/-- Read a decimal, rounding to precision `p` with `mode`; `-0.0` (or any negative literal
+that is zero) gives `−0`. -/
+def ofDecimalStringRound (s : String) (p : Nat) (mode : RoundingMode) :
+    Option (AzFloat × Ordering) :=
+  (AzBigExpFloat.ofDecimalStringRound s p mode).map fun r =>
+    fitRange r p mode (!s.startsWith "-")
+
+/-- Read a decimal, rounding to nearest at precision `p`. -/
+def ofDecimalString (s : String) (p : Nat) : Option AzFloat :=
+  (ofDecimalStringRound s p .Nearest).map (·.1)
 
 end Azurite.AzFloat

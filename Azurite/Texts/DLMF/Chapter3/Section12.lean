@@ -9,8 +9,8 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 module
 
-public import Azurite.AzFloat.Equiv.ConstantKernel
-public import Azurite.AzFloat.Equiv.EulerGamma
+public import Azurite.AzBigExpFloat.Equiv.ConstantKernel
+public import Azurite.AzBigExpFloat.Equiv.EulerGamma
 public import Azurite.Texts.DLMF.Chapter3.Section11LebesgueNum
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
@@ -33,14 +33,14 @@ import all Init.Data.String.Pattern.String
 
 Formalizations of <https://dlmf.nist.gov/3.12>.
 
-* 3.12.1: `π = 3.14159 26535 89793 23846 …` (`dlmf_3_12_1`, all 20 decimals, from the AzFloat
+* 3.12.1: `π = 3.14159 26535 89793 23846 …` (`dlmf_3_12_1`, all 20 decimals, from the AzBigExpFloat
   enclosure `Encl.pi 128`, computed in the kernel: `pi128_data`).
 * 3.12.2: `π = 4 ∫₀¹ dt/(1 + t²)` (`dlmf_3_12_2`).
 * 3.12.3: `e = 2.71828 18284 59045 23536 …` (`dlmf_3_12_3`, `e = exp 1` as in §4.2(ii), all 20
-  decimals, from AzFloat's correctly rounded `ePrecRound 80` rounded down and up, evaluated in the
+  decimals, from AzBigExpFloat's correctly rounded `ePrecRound 80` rounded down and up, evaluated in the
   kernel through Ziv's loop with fuel: `e80_data`, `const_eq_zivLoop`).
 * 3.12.4: `γ = 0.57721 56649 01532 86060 …` (`Real.eulerMascheroniConstant`, the limit of
-  `H_n − ln n` as in §5.2(ii): `dlmf_3_12_4_def`; all 20 decimals, `dlmf_3_12_4`, from AzFloat's
+  `H_n − ln n` as in §5.2(ii): `dlmf_3_12_4_def`; all 20 decimals, `dlmf_3_12_4`, from AzBigExpFloat's
   enclosure `eulerGammaBracket 72` — Sweeney's formula with the series enclosed by a truncated
   backward recurrence, and `ln n` — evaluated in the kernel: `eulerGamma72_data`; the first five
   decimals also follow from the elementary bounds `euler_bounds` of §3.11(ii),
@@ -53,10 +53,10 @@ open Real Finset
 
 namespace Azurite.DLMF
 
-open Azurite.AzFloat Encl
+open Azurite.AzBigExpFloat Encl
 
 set_option maxRecDepth 100000 in
-/-- The ends of the 128-bit AzFloat enclosure of `π`. -/
+/-- The ends of the 128-bit AzBigExpFloat enclosure of `π`. -/
 theorem pi128_data :
     (valData (Encl.pi 128).1, valData (Encl.pi 128).2) =
       (some (true, 68417829380157871863019543882359730131231,
@@ -86,7 +86,7 @@ theorem e80_data :
         some (true, 821550271853351021490141, 302231454903657293676544)) := by
   decide +kernel
 
-/-- **DLMF 3.12.3**: `e = 2.71828 18284 59045 23536 …` (`e = exp 1`, §4.2(ii)), from AzFloat's
+/-- **DLMF 3.12.3**: `e = 2.71828 18284 59045 23536 …` (`e = exp 1`, §4.2(ii)), from AzBigExpFloat's
 correctly rounded `ePrecRound 80`, rounded down and up. -/
 theorem dlmf_3_12_3 :
     2.71828182845904523536 < Real.exp 1 ∧ Real.exp 1 < 2.71828182845904523537 := by
@@ -112,7 +112,7 @@ theorem dlmf_3_12_4_partial :
   constructor <;> norm_num at h1 h2 ⊢ <;> linarith
 
 set_option maxRecDepth 100000 in
-/-- The ends of the AzFloat enclosure of `γ` at working precision 72 (floats of 101 bits). -/
+/-- The ends of the AzBigExpFloat enclosure of `γ` at working precision 72 (floats of 101 bits). -/
 theorem eulerGamma72_data :
     (valData (eulerGammaBracket 72).1, valData (eulerGammaBracket 72).2) =
       (some (true, 1463415568147129314805086317661, 2535301200456458802993406410752),

@@ -31,7 +31,7 @@ and as the baseline the benchmarks compare against.
 - **Verified arithmetic.** Multi-limb naturals with proven Karatsuba, Toom–Cook,
   divide-and-conquer division, square roots and modular arithmetic; integers,
   rationals, `ℤ/m` and `ℤ/2^k` with tuned proven arithmetic.
-- **Correctly rounded floats.** `AzFloat` is an arbitrary-precision binary
+- **Correctly rounded floats.** `AzBigExpFloat` is an arbitrary-precision binary
   float whose elementary and special functions are proven to return the
   correctly rounded value in every rounding mode; see
   [below](#arbitrary-precision-floats).
@@ -75,7 +75,7 @@ in [`docs/module_map.md`](docs/module_map.md); the sources are listed in
 
 ## Arbitrary-precision floats
 
-`AzFloat` is a binary float with an `AzNat` significand of any precision and an
+`AzBigExpFloat` is a binary float with an `AzNat` significand of any precision and an
 unbounded `AzInt` exponent, so nothing overflows or underflows and there are no
 subnormals.  It has `NaN` and `±∞` but no negative zero.  Every function takes
 a precision and a rounding mode (`Floor`, `Ceiling`, `Down`, `Up`, `Nearest`
@@ -86,7 +86,7 @@ Each function is specified as the rounding of its exact real value, and the
 implementation is proven *equal* to that specification, not merely close to it:
 
 ```lean
-theorem expPrecRound_eq_liftVal (x : AzFloat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
+theorem expPrecRound_eq_liftVal (x : AzBigExpFloat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
     expPrecRound x p mode = liftVal Spec.exp x p mode
 ```
 
@@ -107,7 +107,7 @@ arguments:
 - **Constants.** `π`, `e`, `ln 2`, `φ`, Euler's `γ`, Catalan's constant, the
   Glaisher–Kinkelin, Gauss, lemniscate and omega constants, `e^π`, `2^√2`,
   `Γ(1/3)`, `Γ(1/4)` and others.
-- **Machine floats.** `emulate` turns an `AzFloat` function into a correctly
+- **Machine floats.** `emulate` turns an `AzBigExpFloat` function into a correctly
   rounded function on Lean's 64-bit `Float`, subnormals included; sums,
   products and the fused operations are provided this way.
 - **Intervals.** Enclosure arithmetic that the Lean kernel can evaluate, used
@@ -163,7 +163,7 @@ Examples.lean         guided tour (#guard-checked); Examples/Basics.lean, Exampl
 Azurite/
   UInt64/                        limb-level helpers with toNat semantics
   AzNat/ AzInt/ AzRat/           multi-precision naturals, integers, rationals
-  AzFloat/                       arbitrary-precision floats, correctly rounded functions
+  AzBigExpFloat/                       arbitrary-precision floats, correctly rounded functions
   AzComplexFloat/                complex floats (arithmetic, components correctly rounded)
   AzZMod/ AzZModPow2/ AzPolyMod/ residue rings ℤ/m, ℤ/2^k, R[x]/(f)
   AzPolynomial/ AzMvPolynomial/  polynomials in one and several variables

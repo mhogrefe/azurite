@@ -12,7 +12,7 @@ particular, no code is derived from GMP or from other copyleft-licensed librarie
 the only material taken from Malachite is the author's own original Malachite code
 (the `RationalSequence` and exhaustive-generation designs, `Rational::to_sci` and
 `Rational::from_sci_string` with their options and test vectors, and the *representation* of
-`Float` — not its algorithms — as the template for `AzFloat`); the parts of Malachite that
+`Float` — not its algorithms — as the template for `AzBigExpFloat`); the parts of Malachite that
 are themselves derived from GMP or FLINT are not used. Algorithms such as Karatsuba and
 Toom–Cook multiplication, divide-and-conquer division, division by invariant integers
 and binary GCD are implemented from the papers and textbooks listed here. Nor is the
@@ -61,7 +61,7 @@ directories follow these sources statement by statement.
   University Press, 2010. — `AzNat/`: binary GCD (Algorithm 1.18), Toom–Cook
   multiplication (§1.3), divide-and-conquer division, integer roots (§1.5);
   `Texts/BrentZimmermann/Chapter2`: the discrete Fourier transform over a ring (§2.3.1),
-  toward the Schönhage–Strassen multiplication (§2.3.3); `AzFloat/`: Chapter 3
+  toward the Schönhage–Strassen multiplication (§2.3.3); `AzBigExpFloat/`: Chapter 3
   (floating-point arithmetic) is the designated source for the arithmetic, as the arc
   proceeds (`docs/azfloat_plan.md`).
 - Niels Möller, Torbjörn Granlund. Improved division by invariant integers. *IEEE

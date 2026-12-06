@@ -27,7 +27,7 @@ terms (`sum_atanPair_eq`), and by the alternating-series bounds
 (`arctan_inv_bounds`), with `atanTerm q (2N) ≤ (1/2)^(w+5)` once `(4N+1) b ≥ w + 5` for
 `2^b ≤ q` (`atanTerm_le_half_pow`).  The exact pair sums are computed by binary splitting in
 `Azurite/AzNat/AtanhSplit.lean` (`atanNumDen`), and the float bracket of `π` is
-`Azurite/AzFloat/PiBracket.lean` (`piMachinBracket`).
+`Azurite/AzBigExpFloat/PiBracket.lean` (`piMachinBracket`).
 -/
 
 namespace Azurite.BZ

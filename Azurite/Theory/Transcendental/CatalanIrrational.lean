@@ -24,8 +24,8 @@ closure of that proof (489 files, including a proof of the prime number theorem 
 PrimeNumberTheoremAnd project) is vendored unchanged, up to import paths, in
 `Azurite/Theory/CatalanIrrational/`; its conclusion is `OAI.InternalCatalan.catalan_irrational`.
 
-This is what makes the Ziv loop of the `AzFloat` Catalan constant fuel-free
-(`Azurite/AzFloat/Catalan.lean`).
+This is what makes the Ziv loop of the `AzBigExpFloat` Catalan constant fuel-free
+(`Azurite/AzBigExpFloat/Catalan.lean`).
 -/
 
 namespace Azurite

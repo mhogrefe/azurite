@@ -1,7 +1,7 @@
 # Chudnovsky's theorem: `π` and `Γ(1/4)`, `π` and `Γ(1/3)` — ledger
 
 Goal: the irrationality (in fact transcendence) of `Γ(1/4)` and `Γ(1/3)`, to make
-`gammaOneQuarterPrecRound` and `gammaOneThirdPrecRound` (`AzFloat/GammaConstants.lean`)
+`gammaOneQuarterPrecRound` and `gammaOneThirdPrecRound` (`AzBigExpFloat/GammaConstants.lean`)
 fuel-free.  Started 2026-11-18.
 
 Source: M. Waldschmidt, *Les travaux de G. V. Čudnovskiĭ sur les nombres transcendants*,
@@ -187,7 +187,7 @@ keeps its fuel.
 
 ### Deliverable after M7 (user request, 2026-11-19)
 
-Once the theorem is proven: in `AzFloat/Equiv/Gamma.lean` (and `Equiv/GammaRat.lean`), prove
+Once the theorem is proven: in `AzBigExpFloat/Equiv/Gamma.lean` (and `Equiv/GammaRat.lean`), prove
 that for the special fractions — non-integer rationals with denominator `2, 3, 4, 6` — the
 gamma function returns the correctly rounded value **unconditionally** (no "or `NaN`").  This
 needs the implementation to take a fuel-free path on those arguments: `zivLoopCertified` with
@@ -444,7 +444,7 @@ Remaining (F7 and consequences):
    `e₁(ℤ[i]) = Γ(1/4)⁴/(8π)`, `e₁(ℤ[ρ]) = Γ(1/3)⁶/(2^(8/3)π²)` (sign of `e₁(ℤ[ρ])` first).
 3. Corollaries: `π, Γ(1/4)` and `π, Γ(1/3)` algebraically independent; irrationality of the
    `Γ` values at rationals with denominators 2, 3, 4, 6; then fuel-free `zivLoopCertified`
-   paths in `AzFloat/Gamma*.lean` and the unconditional theorems in `Equiv/Gamma.lean`.
+   paths in `AzBigExpFloat/Gamma*.lean` and the unconditional theorems in `Equiv/Gamma.lean`.
 
 ## F7: detailed plan (2026-11-19)
 
@@ -478,24 +478,24 @@ and by `integral_image_eq_integral_abs_deriv_smul`:
 
 **Consequences**: `π, Γ(1/4)` and `π, Γ(1/3)` algebraically independent (`¬AlgOver`);
 irrationality of `Γ(q)`, `q ∉ ℤ` with denominator 2, 3, 4, 6 (reflection and duplication
-formulas, recurrence); fuel-free `Γ` in AzFloat for those arguments.
+formulas, recurrence); fuel-free `Γ` in AzBigExpFloat for those arguments.
 
 **2026-11-19 (late): `Γ(1/3)` DONE.**  `Theory/Chudnovsky/{AlgOver,HalfPeriod,AxisODE,PeriodRho,
 GammaThird}.lean`: `not_algOver_gamma_one_third`, `irrational_gamma_one_third`.  Next: the
 other values of the `ℤ[ρ]` family (`Γ(2/3)`, `Γ(1/6)`, `Γ(5/6)`: reflection and duplication,
 with the `AlgOver` calculus), then `ℤ[i]` (the field `hg` of its `CMData` instance and
-`e₁ = Γ(1/4)⁴/(8π)`), then the AzFloat side.
+`e₁ = Γ(1/4)⁴/(8π)`), then the AzBigExpFloat side.
 
 **2026-11-19 (final math): ALL GAMMA COROLLARIES DONE.**  `Theory/Chudnovsky/PeriodI.lean`
 (`g₂_latI`, `iE_eq`) and `Theory/Chudnovsky/GammaValues.lean`: `cmI`, `not_algOver_gamma_one_quarter`,
 `not_algOver_gamma_three_quarters`, `not_algOver_gamma_two_thirds`,
 `not_algOver_gamma_one_sixth`, `not_algOver_gamma_five_sixths`, `irrational_gamma_one_half`,
 **`irrational_gamma_of_den`** (`Γ(q)` irrational for every rational `q` with denominator
-2, 3, 4, 6).  Remaining: the AzFloat side (fuel-free `Γ` at these arguments and the
+2, 3, 4, 6).  Remaining: the AzBigExpFloat side (fuel-free `Γ` at these arguments and the
 unconditional correctness theorems).
 
-**AzFloat side: DONE 2026-11-19.**  The widths of the Stirling bracket of `ln Γ` and of the
-pieces of `Γ` are proven (`AzFloat/Equiv/EnclWidth.lean`, `Equiv/LnGammaWidth.lean`,
+**AzBigExpFloat side: DONE 2026-11-19.**  The widths of the Stirling bracket of `ln Γ` and of the
+pieces of `Γ` are proven (`AzBigExpFloat/Equiv/EnclWidth.lean`, `Equiv/LnGammaWidth.lean`,
 `Equiv/LnGammaEventually.lean`, `Equiv/GammaWidth.lean`, `Equiv/GammaRatBracket.lean`,
 `Theory/Transcendental/StirlingTermBound.lean`); with `irrational_gamma_of_den` they give the Ziv
 certificates `gammaApprox_cert` and `gammaRatApprox_cert` (`Equiv/GammaCertificate.lean`).
@@ -507,7 +507,7 @@ without fuel, and are correctly rounded unconditionally: `gammaPrecRound_eq_of_s
 (`Equiv/GammaRat.lean`).  See `docs/azfloat_plan.md`, "No fuel at the denominators".
 
 **The constants themselves (2026-11-19).**  The enclosures of `Γ(1/4)` and `Γ(1/3)` converge
-(`gammaOneQuarterEncl_conv`, `gammaOneThirdEncl_conv`, `AzFloat/Equiv/AgmConstants.lean`, by
+(`gammaOneQuarterEncl_conv`, `gammaOneThirdEncl_conv`, `AzBigExpFloat/Equiv/AgmConstants.lean`, by
 the width of the interval AGM, `Equiv/AgmWidth.lean`, and the calculus of convergent
 enclosures, `Equiv/EnclConv.lean`), so `gammaOneQuarterPrecRound` and `gammaOneThirdPrecRound`
 have Ziv certificates and unconditional specifications (`gammaOneQuarterPrecRound_eq`,

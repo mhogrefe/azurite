@@ -16,7 +16,7 @@ public import Azurite.Theory.Transcendental.LambertW
 /-!
 # The real Wright `ω` function: enclosures and irrationality
 
-The analytic facts behind `AzFloat.wrightOmegaPrecRound` (`AzFloat/WrightOmega.lean`), for
+The analytic facts behind `AzBigExpFloat.wrightOmegaPrecRound` (`AzBigExpFloat/WrightOmega.lean`), for
 `ω(x) = W₀(eˣ)`, the positive root of `y + ln y = x` (`wrightOmegaReal`,
 `Texts/DLMF/Chapter4/Section13Real.lean`).
 

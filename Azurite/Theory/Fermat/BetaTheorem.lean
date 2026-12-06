@@ -29,7 +29,7 @@ public import Azurite.Theory.Fermat.SecondAssembly
 * `exists_gamma_shift`: `Γ(x + m) = q·Γ(x)` with `q` rational and nonzero, for `x` not an
   integer.
 * `transcendental_betaIntegral`: the statement for Euler's integral.
-* `irrational_beta_of_den_ne_one`: the form used by `AzFloat` (real Gamma function).
+* `irrational_beta_of_den_ne_one`: the form used by `AzBigExpFloat` (real Gamma function).
 -/
 
 namespace Azurite.Fermat

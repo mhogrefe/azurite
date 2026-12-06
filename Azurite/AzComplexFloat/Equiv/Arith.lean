@@ -10,11 +10,11 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.AzComplexFloat.Arith
-public import Azurite.AzFloat.Equiv.MulAddMul
-public import Azurite.AzFloat.Equiv.Div
-public import Azurite.AzFloat.Equiv.Sum
-public import Azurite.AzFloat.Equiv.Shift
-public import Azurite.AzFloat.Equiv.SinCos
+public import Azurite.AzBigExpFloat.Equiv.MulAddMul
+public import Azurite.AzBigExpFloat.Equiv.Div
+public import Azurite.AzBigExpFloat.Equiv.Sum
+public import Azurite.AzBigExpFloat.Equiv.Shift
+public import Azurite.AzBigExpFloat.Equiv.SinCos
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 @[expose] public section
@@ -23,7 +23,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 # Correct rounding of the arithmetic on `AzComplexFloat`
 
 `toComplex z : ℂ` is the value of a finite complex float and `roundC pRe pIm mRe mIm v` the complex
-number `v` with both components correctly rounded (`AzFloat.roundVal`).  For finite operands
+number `v` with both components correctly rounded (`AzBigExpFloat.roundVal`).  For finite operands
 every operation of `AzComplexFloat/Arith.lean` **equals** the rounding of its exact value:
 
 * `addPrecRound_eq_roundC`, `subPrecRound_eq_roundC`, `mulPrecRound_eq_roundC`,
@@ -41,7 +41,7 @@ liftings of the extended-real specifications: `addPrecRound_eq`, `subPrecRound_e
 
 namespace Azurite.AzComplexFloat
 
-open AzFloat
+open AzBigExpFloat
 
 /-- The value of a complex float with finite components (`0` stands in for a non-finite
 component). -/
@@ -84,13 +84,13 @@ theorem mulPrecRound_eq (z w : AzComplexFloat) :
   unfold mulPrecRound
   rw [mulSubMulPrecRound_eq_liftVal₄, mulAddMulPrecRound_eq_liftVal₄]
 
-theorem mulFloatPrecRound_eq (z : AzComplexFloat) (x : AzFloat) :
+theorem mulFloatPrecRound_eq (z : AzComplexFloat) (x : AzBigExpFloat) :
     mulFloatPrecRound z x pRe pIm mRe mIm
       = pair (liftVal₂ Spec.mul z.re x pRe mRe) (liftVal₂ Spec.mul z.im x pIm mIm) := by
   unfold mulFloatPrecRound
   rw [mulPrecRound_eq_liftVal₂, mulPrecRound_eq_liftVal₂]
 
-theorem divFloatPrecRound_eq (z : AzComplexFloat) (x : AzFloat) :
+theorem divFloatPrecRound_eq (z : AzComplexFloat) (x : AzBigExpFloat) :
     divFloatPrecRound z x pRe pIm mRe mIm
       = pair (liftVal₂ Spec.div z.re x pRe mRe) (liftVal₂ Spec.div z.im x pIm mIm) := by
   unfold divFloatPrecRound
@@ -101,7 +101,7 @@ theorem normSqrPrecRound_eq (z : AzComplexFloat) :
   unfold normSqrPrecRound
   rw [mulAddMulPrecRound_eq_liftVal₄]
 
-theorem cisPrecRound_eq (x : AzFloat) :
+theorem cisPrecRound_eq (x : AzBigExpFloat) :
     cisPrecRound x pRe pIm mRe mIm
       = pair (liftVal Spec.cos x pRe mRe) (liftVal Spec.sin x pIm mIm) := by
   unfold cisPrecRound
@@ -116,7 +116,7 @@ theorem cisPrecRound_eq (x : AzFloat) :
 /-! ### Finite operands: liftings at real values -/
 
 theorem liftVal₂_finite {f : EReal → EReal → Option EReal} {g : ℝ → ℝ → ℝ}
-    (hf : ∀ a b : ℝ, f a b = some ((g a b : ℝ) : EReal)) {x y : AzFloat}
+    (hf : ∀ a b : ℝ, f a b = some ((g a b : ℝ) : EReal)) {x y : AzBigExpFloat}
     (hx : x.isFinite = true) (hy : y.isFinite = true) :
     liftVal₂ f x y p mode = roundVal p mode (some ((g (fval x) (fval y) : ℝ) : EReal)) := by
   unfold liftVal₂
@@ -124,7 +124,7 @@ theorem liftVal₂_finite {f : EReal → EReal → Option EReal} {g : ℝ → �
 
 theorem liftVal₄_finite {f : EReal → EReal → EReal → EReal → Option EReal}
     {g : ℝ → ℝ → ℝ → ℝ → ℝ}
-    (hf : ∀ a b c d : ℝ, f a b c d = some ((g a b c d : ℝ) : EReal)) {x y z w : AzFloat}
+    (hf : ∀ a b c d : ℝ, f a b c d = some ((g a b c d : ℝ) : EReal)) {x y z w : AzBigExpFloat}
     (hx : x.isFinite = true) (hy : y.isFinite = true) (hz : z.isFinite = true)
     (hw : w.isFinite = true) :
     liftVal₄ f x y z w p mode
@@ -201,7 +201,7 @@ theorem sqrPrecRound_eq_roundC (hz : z.isFinite = true) :
   rw [h1, h2]
 
 /-- **Multiplication by a real float is correctly rounded.** -/
-theorem mulFloatPrecRound_eq_roundC (hz : z.isFinite = true) {x : AzFloat}
+theorem mulFloatPrecRound_eq_roundC (hz : z.isFinite = true) {x : AzBigExpFloat}
     (hx : x.isFinite = true) :
     mulFloatPrecRound z x pRe pIm mRe mIm
       = roundC pRe pIm mRe mIm (toComplex z * (fval x : ℂ)) := by
@@ -213,7 +213,7 @@ theorem mulFloatPrecRound_eq_roundC (hz : z.isFinite = true) {x : AzFloat}
   simp
 
 /-- **Division by a nonzero real float is correctly rounded.** -/
-theorem divFloatPrecRound_eq_roundC (hz : z.isFinite = true) {x : AzFloat}
+theorem divFloatPrecRound_eq_roundC (hz : z.isFinite = true) {x : AzBigExpFloat}
     (hx : x.isFinite = true) (hx0 : fval x ≠ 0) :
     divFloatPrecRound z x pRe pIm mRe mIm
       = roundC pRe pIm mRe mIm (toComplex z / (fval x : ℂ)) := by
@@ -236,7 +236,7 @@ theorem normSqrPrecRound_eq_roundVal (hz : z.isFinite = true) :
   rfl
 
 /-- **`e^(ix)` is correctly rounded.** -/
-theorem cisPrecRound_eq_roundC {x : AzFloat} (hx : x.isFinite = true) :
+theorem cisPrecRound_eq_roundC {x : AzBigExpFloat} (hx : x.isFinite = true) :
     cisPrecRound x pRe pIm mRe mIm
       = roundC pRe pIm mRe mIm (Complex.exp ((fval x : ℂ) * Complex.I)) := by
   rw [cisPrecRound_eq]
@@ -246,21 +246,21 @@ theorem cisPrecRound_eq_roundC {x : AzFloat} (hx : x.isFinite = true) :
 
 /-! ### Division -/
 
-theorem toVal_exactMul_finite {x y : AzFloat} (hx : x.isFinite = true)
+theorem toVal_exactMul_finite {x y : AzBigExpFloat} (hx : x.isFinite = true)
     (hy : y.isFinite = true) :
     (exactMul x y).toVal = some ((fval x * fval y : ℝ) : EReal) := by
   rw [toVal_exactMul, toVal_of_isFinite hx, toVal_of_isFinite hy, Option.bind_some,
     Option.bind_some, Spec.mul_coe_coe]
 
-theorem isFinite_exactMul {x y : AzFloat} (hx : x.isFinite = true) (hy : y.isFinite = true) :
+theorem isFinite_exactMul {x y : AzBigExpFloat} (hx : x.isFinite = true) (hy : y.isFinite = true) :
     (exactMul x y).isFinite = true :=
   isFinite_of_toVal_coe (toVal_exactMul_finite hx hy)
 
-theorem fval_exactMul {x y : AzFloat} (hx : x.isFinite = true) (hy : y.isFinite = true) :
+theorem fval_exactMul {x y : AzBigExpFloat} (hx : x.isFinite = true) (hy : y.isFinite = true) :
     fval (exactMul x y) = fval x * fval y :=
   fval_of_toVal_coe (toVal_exactMul_finite hx hy)
 
-theorem toVal_neg_finite {x : AzFloat} (hx : x.isFinite = true) :
+theorem toVal_neg_finite {x : AzBigExpFloat} (hx : x.isFinite = true) :
     (-x).toVal = some ((-fval x : ℝ) : EReal) := by
   rw [toVal_neg, toVal_of_isFinite hx, Option.map_some, EReal.coe_neg]
 

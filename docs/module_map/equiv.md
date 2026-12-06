@@ -242,7 +242,7 @@ Bundled forms of `toRat`: `ringEquivRat : AzRat ≃+* ℚ`, `toRatRingHom : AzRa
 <a id="equiv-386"></a>
 ### `Equiv/LogBase2`
 
-`floorLogBase2Abs_eq` / `ceilingLogBase2Abs_eq`: the limb-level base-2 logarithms equal `⌊logb 2 \|toRat q\|⌋` / `⌈logb 2 \|toRat q\|⌉`.  `checkedLogBase2_eq_some_iff` (`q.checkedLogBase2 = some k ↔ toRat q = 2^k`, `k : AzInt`) and `checkedLogBase2_eq_none_iff`, via `toRat_of_isPowerOfTwo` (moved here from the `AzFloat` layer) and its converse `isPowerOfTwo_of_toRat_eq_zpow` (a reduced fraction equal to `2^j` has numerator or denominator `1`, by coprimality).
+`floorLogBase2Abs_eq` / `ceilingLogBase2Abs_eq`: the limb-level base-2 logarithms equal `⌊logb 2 \|toRat q\|⌋` / `⌈logb 2 \|toRat q\|⌉`.  `checkedLogBase2_eq_some_iff` (`q.checkedLogBase2 = some k ↔ toRat q = 2^k`, `k : AzInt`) and `checkedLogBase2_eq_none_iff`, via `toRat_of_isPowerOfTwo` (moved here from the `AzBigExpFloat` layer) and its converse `isPowerOfTwo_of_toRat_eq_zpow` (a reduced fraction equal to `2^j` has numerator or denominator `1`, by coprimality).
 
 <a id="equiv-387"></a>
 ### `Equiv/LogBase`, `Equiv/LengthAfterPoint`
@@ -260,7 +260,7 @@ Stage 1 of `toSci`: `toNat_mulBasePow` (the scaling `n · b^s`, a shift for a po
 
 Round trips: `fromSci_toString` (parsing the rendering of a well-formed `SciNumber` — digits below the base, nonzero leading digit — recovers its value, for every `SciFormat` with a negative exponent threshold; scale and exponent within `i64`), `fromSci_toSci` (`fromSci` undoes `toSci` up to the rounding `toSci` performed: the parsed value is the intermediate `SciNumber`'s value) and `fromSci_toSci_of_exact` (`fromSci` recovers `q` itself when `toSciExact` holds).
 
-## AzFloat ↔ Option EReal
+## AzBigExpFloat ↔ Option EReal
 
 <a id="equiv-390"></a>
 ### `Equiv/Conversion`
@@ -271,10 +271,10 @@ Round trips: `fromSci_toString` (parsing the rendering of a well-formed `SciNumb
 ### `Equiv/Rounding`
 
 - The floats of a fixed precision as a rounding target: `floatSet p` (values of the non-`NaN` floats of precision `p`, zero and `±∞` included) equals `precisionSet 2 p ∪ {⊤, ⊥}` (`floatSet_eq`), giving a `RoundingTarget` instance whose rounding of a real agrees with `precisionSet 2 p`'s (`val_round_floatSet`).
-- The noncomputable conversions `ofEReal p mode : EReal → AzFloat` (`±∞` stay, a real is rounded to precision `p`) and `ofVal p mode : Option EReal → AzFloat` (`none ↦ nan`), with `toVal_ofEReal_coe`, `ofEReal_top`/`ofEReal_bot`.
+- The noncomputable conversions `ofEReal p mode : EReal → AzBigExpFloat` (`±∞` stay, a real is rounded to precision `p`) and `ofVal p mode : Option EReal → AzBigExpFloat` (`none ↦ nan`), with `toVal_ofEReal_coe`, `ofEReal_top`/`ofEReal_bot`.
 - Uniqueness of the representation: `toVal_injective` (two floats of precision `p`, or special, with the same value are equal), hence `ofAzRatRound_eq_ofEReal` (the computable rounding of a rational *is* `ofEReal` of its value) and `ofVal_toVal` (rounding a float's own value at its precision gives it back).
 - `floatSymmetricRoundingTarget`: the target is symmetric (finite candidates defer to `precisionSet`'s tiebreak, a finite one beats an infinite one), so `round_neg` applies.
-- **Lifting**: `roundVal p mode : Option EReal → AzFloat × Ordering` (round a specification value and compare the result with it), `liftVal f x p mode` / `lift (f : ℝ → ℝ) top bot x p mode`, the binary `liftVal₂`/`lift₂` and the nullary `liftVal₀ v p mode` (a constant is its correctly rounded value): every `AzFloat` operation is specified as a computable implementation of a lift; `roundVal_coe`, `roundVal_of_toVal`, `lift_coe`, `liftE` for total `EReal → EReal` functions, and the first instance `neg_eq_lift` (negation is the exact lift of `EReal` negation, whose `-(±∞) = ∓∞` needs no special-value table).
+- **Lifting**: `roundVal p mode : Option EReal → AzBigExpFloat × Ordering` (round a specification value and compare the result with it), `liftVal f x p mode` / `lift (f : ℝ → ℝ) top bot x p mode`, the binary `liftVal₂`/`lift₂` and the nullary `liftVal₀ v p mode` (a constant is its correctly rounded value): every `AzBigExpFloat` operation is specified as a computable implementation of a lift; `roundVal_coe`, `roundVal_of_toVal`, `lift_coe`, `liftE` for total `EReal → EReal` functions, and the first instance `neg_eq_lift` (negation is the exact lift of `EReal` negation, whose `-(±∞) = ∓∞` needs no special-value table).
 
 <a id="equiv-392"></a>
 ### `Equiv/Precision`
@@ -294,12 +294,12 @@ Round trips: `fromSci_toString` (parsing the rendering of a well-formed `SciNumb
 <a id="equiv-395"></a>
 ### `Equiv/ToString`
 
-`SciNumber.toRat_toAzRat` (the computable rational of a well-formed `SciNumber` is its `value`) and `SciNumber.value_eq_fraction` (so is the unreduced `fraction`); `searchLeast_pred`/`le_searchLeast`/`searchLeast_min` and `searchLeastFromTop_pred`/`le_searchLeastFromTop`/`searchLeastFromTop_min` (the binary search returns a value satisfying the predicate, within bounds, and the least one for a monotone predicate); `toDecimalString_spec` (the output is the `toSci` rendering of a `SciNumber` at the found precision, whose value converts back to the float whenever the round-trip predicate holds there, which `decimalRoundTrips_shortest` reduces to the search's upper bound).
+`SciNumber.toRat_toAzRat` (the computable rational of a well-formed `SciNumber` is its `value`) and `SciNumber.value_eq_fraction` (so is the unreduced `fraction`); `searchLeast_pred`/`le_searchLeast`/`searchLeast_min` and `searchLeastFromTop_pred`/`le_searchLeastFromTop`/`searchLeastFromTop_min` (the binary search returns a value satisfying the predicate, within bounds, and the least one for a monotone predicate); `toDecimalString_spec` (the output is the `toSci` rendering of a `SciNumber` at the found precision, whose value converts back to the float whenever the round-trip predicate holds there, which `decimalRoundTrips_shortest` reduces to the search's upper bound). Since 2026-12-06 for every exponent: a float with a binary exponent beyond `bigDecimalExponent` (16384) is printed without its exact rational — `bigSciNumber_eq` (digits from the bracket `absScaleBracket_spec` of `\|x\| · 10^(p−1−L)`, checked by `decideDigits_spec`, are `toSciNumber`'s: `int_log_ten_eq` gives `L = ⌊log₁₀\|x\|⌋`, `toInt_round_nearest_eq_of_abs_lt` the rounded integer), `decimalSciAt_eq`, `sciRoundTrips_eq` (the round-trip test through `ofSciRound` agrees with the exact one), `decimalRoundTripsAt_eq`.
 
 <a id="equiv-396"></a>
 ### `Equiv/OfString`
 
-`toVal_ofDecimalStringRound` (a parsable decimal is read as the rounding of its exact value, with the comparison tag) and `ofDecimalString_toDecimalString` (reading `toDecimalString x` back at the precision of `x` gives `x`, under the run-time round-trip predicate and the parser's exponent bounds), via `fromSci_ensurePoint_toString`: parsing undoes the writer's `.0` convention.
+`ofDecimalStringRound_eq` (a decimal `± n · 10^e`, as `parseSciBig` reads it with an exponent of any size, is read as its correct rounding with the comparison tag; no fuel), `toVal_ofDecimalStringRound` (the same for the value `AzRat.fromSci` gives; `parseSciBig_of_fromSci`: the two parsers agree within the bounds of `fromSci`) and `ofDecimalString_toDecimalString` (reading `toDecimalString x` back at the precision of `x` gives `x`, under the run-time round-trip predicate, for an exponent of any size): parsing undoes the writer's `.0` convention. The branch analysis is generic over a reader of the rendered shapes (`ReadsShapes`, `reads_ensurePoint_toString`) and is instantiated for `parseSciBig` (`parseSciBig_shape`, `parseSciBig_ensurePoint_toString`) and for `fromSci` (`fromSci_ensurePoint_toString`).
 
 <a id="equiv-397"></a>
 ### `Equiv/Float64`

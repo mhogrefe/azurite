@@ -24,7 +24,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 `e = exp 1` is transcendental over `ℚ` (`transcendental_exp_one`), hence so is `e^q` for every
 nonzero rational `q` (`transcendental_exp_rat`), and `e`, `e^q` and `ln r` (`r ∈ ℚ_{>0}`, `r ≠ 1`)
 are irrational (`irrational_exp_one`, `irrational_exp_rat`, `irrational_log_rat`,
-`irrational_log_two`).  The last is what makes the rounding loop of the `AzFloat` constant `ln 2`
+`irrational_log_two`).  The last is what makes the rounding loop of the `AzBigExpFloat` constant `ln 2`
 provably terminating.
 
 The analytic heart is Mathlib's `LindemannWeierstrass.exp_polynomial_approx` (Hermite's

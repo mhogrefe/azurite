@@ -45,7 +45,7 @@ Over `ℚ`: `t(n,k) = C(n,k)·C(n+k,k)`, `a(n,k) = t(n,k)²`,
 * M2. `Casoratian.lean` (F3–F5).
 * M3. `Integrality.lean` (F6), `Lcm.lean` (F7).
 * M4. `Theorem.lean`: `irrational_zeta_three`, bridges to `riemannZeta 3` and `ψ″`.
-* M5. AzFloat: certificates for `polygamma 2` at integers and half-integers, specs, tests, docs.
+* M5. AzBigExpFloat: certificates for `polygamma 2` at integers and half-integers, specs, tests, docs.
 
 ## Log
 
@@ -69,7 +69,7 @@ Over `ℚ`: `t(n,k) = C(n,k)·C(n+k,k)`, `a(n,k) = t(n,k)²`,
   * `Theory/Transcendental/PolygammaValues.lean`: the passage from `ψ⁽ⁿ⁾(1)` to the integers
     and half-integers generalized (`…_of_one`); `polygammaR_two_one` (`ψ″(1) = −2ζ(3)`),
     `irrational_polygammaR_two_one`, `irrational_polygammaR_div_two'` (`n` odd or `n = 2`).
-  * AzFloat: `polygammaSpecial`, `polygammaRatSpecial` accept `n = 2`; the certificates
+  * AzBigExpFloat: `polygammaSpecial`, `polygammaRatSpecial` accept `n = 2`; the certificates
     (`Equiv/PolygammaCertificate`, `PolygammaRatCertificate`) use the primed theorem; the specs
     and `ZivSpec`s refer to the predicates and did not change.  Tests: `ψ″` at `1`, `1/2`,
     `−3/2`, `5` and (rational) `1`, `3/2` at fuel `0`.

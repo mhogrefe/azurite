@@ -9,8 +9,8 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 module
 
-public import Azurite.AzFloat.Equiv.GlaisherKinkelin
-public import Azurite.AzFloat.Equiv.Interval
+public import Azurite.AzBigExpFloat.Equiv.GlaisherKinkelin
+public import Azurite.AzBigExpFloat.Equiv.Interval
 import all Init.Data.Array.Basic
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
@@ -32,14 +32,14 @@ import all Init.Data.String.Pattern.String
 **DLMF 5.17.6**: `A = 1.28242 71291 00622 63687 …`.
 
 `dlmf_5_17_6_numerics`: `1.28242712910062263687 < A < 1.28242712910062263688`, from the
-enclosure of the Glaisher–Kinkelin constant of `AzFloat/GlaisherKinkelin.lean` at Ziv level
+enclosure of the Glaisher–Kinkelin constant of `AzBigExpFloat/GlaisherKinkelin.lean` at Ziv level
 `72`, evaluated in the kernel (`glaisherKinkelinEnds_data`), and its specification
 `glaisherKinkelinCore_spec`.
 -/
 
 namespace Azurite.DLMF
 
-open Azurite.AzFloat
+open Azurite.AzBigExpFloat
 
 /-- The two ends of the enclosure of `A` at Ziv level `w`, as exact fractions. -/
 def glaisherKinkelinEnds (w : ℕ) : Option (Bool × ℕ × ℕ) × Option (Bool × ℕ × ℕ) :=

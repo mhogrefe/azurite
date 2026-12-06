@@ -9,7 +9,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 module
 
-public import Azurite.AzFloat.Equiv.ConstantKernel
+public import Azurite.AzBigExpFloat.Equiv.ConstantKernel
 public import Azurite.Texts.DLMF.Chapter3.Section12
 public import Azurite.Texts.DLMF.Chapter4.Section2
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
@@ -41,12 +41,12 @@ principal branch `ln = Complex.log` of §4.2(i).
   `ln z = (ln 10) log₁₀ z` (`dlmf_4_2_14`, `dlmf_4_2_15`, `dlmf_4_2_16`).
 * 4.2.17, 4.2.18: the 20 decimals of `log₁₀ e` and `ln 10` (`dlmf_4_2_17`, `dlmf_4_2_18`).
 
-The three constants are certified with AzFloat's correctly rounded constants `ePrecRound`,
+The three constants are certified with AzBigExpFloat's correctly rounded constants `ePrecRound`,
 `log10EPrecRound` and `ln10PrecRound` at 80 bits, rounded down and up: each is shown to equal
 Ziv's loop with fuel (`zivLoop`, which the kernel evaluates; the certified loop behind the constants
 uses well-founded recursion, which it does not), whose results are read off by `decide +kernel`
 (`e80_data` in §3.12, `log10E80_data`, `ln1080_data`), with the helpers of
-`AzFloat/Equiv/ConstantKernel.lean`.
+`AzBigExpFloat/Equiv/ConstantKernel.lean`.
 
 "`log_e x = ln x` is also called the Napierian or hyperbolic logarithm. `log₁₀ x` is the common or
 Briggs logarithm" is terminology.
@@ -120,7 +120,7 @@ theorem dlmf_4_2_16 (z : ℂ) : Complex.log z = Complex.log 10 * logBase 10 z :=
 
 /-! ### The constants `e`, `log₁₀ e`, `ln 10` -/
 
-open Azurite.AzFloat Encl
+open Azurite.AzBigExpFloat Encl
 
 set_option maxRecDepth 100000 in
 /-- `log₁₀ e` at 80 bits, rounded down and up. -/

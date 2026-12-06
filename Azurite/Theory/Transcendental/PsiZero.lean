@@ -22,7 +22,7 @@ The real zeros of `ψ` (DLMF §5.4(iii), Table 5.4.1) are `x₀ = 1.4616…`, th
 `(0, ∞)` (`psiZeroPos`, from `DLMF.dlmf_5_3_F1_min`: `1 < x₀ < 3/2`), and for `n ≥ 1` the zero
 `xₙ = DLMF.psiZero n` in `(−n, −n + 1)`.  `psiZeroAt n` is `xₙ` for every `n`.
 
-The facts behind `AzFloat.psiZeroPrecRound` are lower bounds of the slope of `ψ` that need no
+The facts behind `AzBigExpFloat.psiZeroPrecRound` are lower bounds of the slope of `ψ` that need no
 derivative:
 
 * `psiR_sub_ge_pos`: `1/a − 1/b ≤ ψ(b) − ψ(a)` for `0 < a ≤ b` (the first term of

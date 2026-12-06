@@ -49,7 +49,7 @@ a quantity the algorithm computes anyway, which makes a floating-point implement
 self-validating; `π_N → π` (`tendsto_salaminApprox`).
 
 Not formalized (next): the floating-point enclosure of the iteration and the correctly rounded
-`π` (`AzFloat`).
+`π` (`AzBigExpFloat`).
 -/
 
 namespace Azurite
