@@ -558,4 +558,38 @@ instance : WellFoundedLT AzNat :=
   Subrelation.wf (fun {a b : AzNat} (hlt : a < b) => (lt_iff_toNat_lt a b).mp hlt)
     (InvImage.wf toNat wellFounded_lt)
 
+/-! ### `compareAbs` against narrower machine integers -/
+
+theorem compareAbsUInt32_eq (a : AzNat) (u : UInt32) :
+    a.compareAbsUInt32 u = Ord.compare a.toNat u.toNat := by
+  rw [compareAbsUInt32, compareAbsUInt64_eq, UInt32.toNat_toUInt64]
+
+theorem compareAbsUInt16_eq (a : AzNat) (u : UInt16) :
+    a.compareAbsUInt16 u = Ord.compare a.toNat u.toNat := by
+  rw [compareAbsUInt16, compareAbsUInt64_eq, UInt16.toNat_toUInt64]
+
+theorem compareAbsUInt8_eq (a : AzNat) (u : UInt8) :
+    a.compareAbsUInt8 u = Ord.compare a.toNat u.toNat := by
+  rw [compareAbsUInt8, compareAbsUInt64_eq, UInt8.toNat_toUInt64]
+
+theorem compareAbsUSize_eq (a : AzNat) (u : USize) :
+    a.compareAbsUSize u = Ord.compare a.toNat u.toNat := by
+  rw [compareAbsUSize, compareAbsUInt64_eq, USize.toNat_toUInt64]
+
+theorem compareAbsInt32_eq (a : AzNat) (i : Int32) :
+    a.compareAbsInt32 i = Ord.compare a.toNat i.toInt.natAbs := by
+  rw [compareAbsInt32, compareAbsInt64_eq, Int32.toInt_toInt64]
+
+theorem compareAbsInt16_eq (a : AzNat) (i : Int16) :
+    a.compareAbsInt16 i = Ord.compare a.toNat i.toInt.natAbs := by
+  rw [compareAbsInt16, compareAbsInt64_eq, Int16.toInt_toInt64]
+
+theorem compareAbsInt8_eq (a : AzNat) (i : Int8) :
+    a.compareAbsInt8 i = Ord.compare a.toNat i.toInt.natAbs := by
+  rw [compareAbsInt8, compareAbsInt64_eq, Int8.toInt_toInt64]
+
+theorem compareAbsISize_eq (a : AzNat) (i : ISize) :
+    a.compareAbsISize i = Ord.compare a.toNat i.toInt.natAbs := by
+  rw [compareAbsISize, compareAbsInt64_eq, ISize.toInt_toInt64]
+
 end Azurite.AzNat

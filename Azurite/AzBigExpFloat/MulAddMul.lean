@@ -10,6 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.AzBigExpFloat.AddMul
+public import Azurite.AzBigExpFloat.Float32Emulate
 
 @[expose] public section
 
@@ -63,5 +64,21 @@ def mulSubMulFloat64 (x y z w : Float) : Float :=
     (isZero64 z || isZero64 w) &&
     (signNeg64 z == signNeg64 w))
     (mulSubMulPrecRound (ofFloat64 x) (ofFloat64 y) (ofFloat64 z) (ofFloat64 w) 53 .Nearest)
+
+/-- The correctly rounded `x·y + z·w` on `Float32`s: one rounding of the exact value; an exact zero
+is `−0` only when `x·y` and `z·w` are both `−0` (Malachite's zero-sign rule). -/
+def mulAddMulFloat32 (x y z w : Float32) : Float32 :=
+  emulateFinishZ32 ((isZero32 x || isZero32 y) && (signNeg32 x != signNeg32 y) &&
+    (isZero32 z || isZero32 w) &&
+    (signNeg32 z != signNeg32 w))
+    (mulAddMulPrecRound (ofFloat32 x) (ofFloat32 y) (ofFloat32 z) (ofFloat32 w) 24 .Nearest)
+
+/-- The correctly rounded `x·y − z·w` on `Float32`s: one rounding of the exact value; an exact zero
+is `−0` only when `x·y` and `−z·w` are both `−0` (Malachite's zero-sign rule). -/
+def mulSubMulFloat32 (x y z w : Float32) : Float32 :=
+  emulateFinishZ32 ((isZero32 x || isZero32 y) && (signNeg32 x != signNeg32 y) &&
+    (isZero32 z || isZero32 w) &&
+    (signNeg32 z == signNeg32 w))
+    (mulSubMulPrecRound (ofFloat32 x) (ofFloat32 y) (ofFloat32 z) (ofFloat32 w) 24 .Nearest)
 
 end Azurite.AzBigExpFloat

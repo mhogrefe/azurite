@@ -14,6 +14,7 @@ public import Azurite.AzBigExpFloat.Float64Emulate
 public import Azurite.AzBigExpFloat.Compare
 public import Azurite.AzBigExpFloat.Shift
 public import Azurite.AzBigExpFloat.Ziv
+public import Azurite.AzBigExpFloat.Float32Emulate
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux
@@ -158,5 +159,13 @@ if one occurs; `+0.0` for an exact zero; an exact zero is `−0` only when every
 def sumFloat64 (xs : List Float) : Float :=
   emulateFinishZ (!xs.isEmpty && xs.all isNegZero64)
     (sumPrecRound (xs.map ofFloat64) 53 .Nearest)
+
+/-- The correctly rounded (nearest, ties to even) sum of a list of `Float32`s: the exact sum,
+rounded once (`emulate32List sumPrecRound`). `NaN` if any term is `NaN` or both infinities occur; an
+infinity if one occurs; `+0.0` for an exact zero; an exact zero is `−0` only when every term is `−0`
+(Malachite's zero-sign rule). -/
+def sumFloat32 (xs : List Float32) : Float32 :=
+  emulateFinishZ32 (!xs.isEmpty && xs.all isNegZero32)
+    (sumPrecRound (xs.map ofFloat32) 24 .Nearest)
 
 end Azurite.AzBigExpFloat

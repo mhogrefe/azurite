@@ -17,6 +17,7 @@ public import Azurite.AzBigExpFloat.Equiv.Float64Emulate
 public import Azurite.AzBigExpFloat.Equiv.Precision
 public import Azurite.AzBigExpFloat.Equiv.Shift
 public import Azurite.AzBigExpFloat.Equiv.Ziv
+public import Azurite.AzBigExpFloat.Equiv.Float32Emulate
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux
@@ -1134,6 +1135,28 @@ theorem toVal_sumFloat64 (xs : List Float) :
     induction xs with
     | nil => rfl
     | cons x xs ih => rw [List.foldr_cons, List.foldr_cons, ih, toVal_ofFloat64]
+  unfold Spec.sum
+  rw [List.foldr_map, List.foldr_map, hsum]
+
+/-- `sumFloat32` is the binary32 rounding of the exact sum of the `Float32`s' values (with
+`NaN` and the infinities handled as in `Spec.sum`: `NaN` propagates, as does `∞ − ∞`). -/
+theorem toVal_sumFloat32 (xs : List Float32) :
+    (sumFloat32 xs).toModel.unpack.toVal
+      = roundBinary32Val ((xs.map fun x => x.toModel.unpack.toVal).foldr
+          (fun a acc => a.bind fun a => acc.bind fun b => Spec.add a b) (some 0)) := by
+  rw [sumFloat32, toVal_emulateFinishZ32,
+    show emulateFinish32 (sumPrecRound (xs.map ofFloat32) 24 .Nearest)
+      = emulate32List sumPrecRound xs from rfl]
+  rw [toVal_emulate32List sumPrecRound Spec.sum (fun xs => sumPrecRound_eq xs 24 .Nearest)]
+  have hsum : ∀ xs : List Float32,
+      xs.foldr (fun x acc => (ofFloat32 x).toVal.bind fun a => acc.bind fun b => Spec.add a b)
+          (some 0)
+        = xs.foldr (fun x acc => x.toModel.unpack.toVal.bind fun a =>
+            acc.bind fun b => Spec.add a b) (some 0) := by
+    intro xs
+    induction xs with
+    | nil => rfl
+    | cons x xs ih => rw [List.foldr_cons, List.foldr_cons, ih, toVal_ofFloat32]
   unfold Spec.sum
   rw [List.foldr_map, List.foldr_map, hsum]
 

@@ -103,6 +103,7 @@ import Azurite.AzBigExpFloat.Tests.FallingFactorial
 import Azurite.AzBigExpFloat.Tests.Float64
 import Azurite.AzBigExpFloat.Tests.Float64Emulate
 import Azurite.AzBigExpFloat.Tests.Float64ZeroSign
+import Azurite.AzBigExpFloat.Tests.Float32
 import Azurite.AzBigExpFloat.Tests.Gamma
 import Azurite.AzBigExpFloat.Tests.GammaConstants
 import Azurite.AzBigExpFloat.Tests.GammaExtremum

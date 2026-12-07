@@ -13,6 +13,7 @@ public import Azurite.AzBigExpFloat.Float64Emulate
 public import Azurite.AzBigExpFloat.RoundScaled
 public import Azurite.AzNat.SumProduct
 public import Azurite.AzInt.SumProduct
+public import Azurite.AzBigExpFloat.Float32Emulate
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux
@@ -74,5 +75,14 @@ rule). -/
 def productFloat64 (xs : List Float) : Float :=
   emulateFinishZ (xs.foldr (fun x acc => signNeg64 x != acc) false)
     (productPrecRound (xs.map ofFloat64) 53 .Nearest)
+
+/-- The correctly rounded (nearest, ties to even) product of a list of `Float32`s: the exact
+product, rounded once (`emulate32List productPrecRound`). `NaN` if any factor is `NaN` or a zero
+meets an infinity; otherwise an infinity if one occurs; `+0.0` for an exact zero (the IEEE sign of a
+zero product is not reproduced); a zero has the sign of the product of the signs (Malachite's
+zero-sign rule). -/
+def productFloat32 (xs : List Float32) : Float32 :=
+  emulateFinishZ32 (xs.foldr (fun x acc => signNeg32 x != acc) false)
+    (productPrecRound (xs.map ofFloat32) 24 .Nearest)
 
 end Azurite.AzBigExpFloat

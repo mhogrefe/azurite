@@ -15,6 +15,7 @@ public import Azurite.AzBigExpFloat.Conversion
 public import Azurite.AzBigExpFloat.Float64Emulate
 public import Azurite.AzBigExpFloat.Shift
 public import Azurite.AzRat.Mul
+public import Azurite.AzBigExpFloat.Float32Emulate
 
 @[expose] public section
 
@@ -85,5 +86,19 @@ only when `x` and `−y·z` are both `−0` (a zero `z` counts as positive) (Mal
 def subMulRatFloat64 (x y : Float) (z : AzRat) : Float :=
   emulateFinishZ (isNegZero64 x && (isZero64 y || z.num == 0) && (signNeg64 y == !z.sign))
     (subMulRatPrecRound (ofFloat64 x) (ofFloat64 y) z 53 .Nearest)
+
+/-- The correctly rounded `x + y·z` for `Float32`s `x`, `y` and a rational `z`; an exact zero is
+`−0` only when `x` and `y·z` are both `−0` (a zero `z` counts as positive) (Malachite's zero-sign
+rule). -/
+def addMulRatFloat32 (x y : Float32) (z : AzRat) : Float32 :=
+  emulateFinishZ32 (isNegZero32 x && (isZero32 y || z.num == 0) && (signNeg32 y != !z.sign))
+    (addMulRatPrecRound (ofFloat32 x) (ofFloat32 y) z 24 .Nearest)
+
+/-- The correctly rounded `x − y·z` for `Float32`s `x`, `y` and a rational `z`; an exact zero is
+`−0` only when `x` and `−y·z` are both `−0` (a zero `z` counts as positive) (Malachite's zero-sign
+rule). -/
+def subMulRatFloat32 (x y : Float32) (z : AzRat) : Float32 :=
+  emulateFinishZ32 (isNegZero32 x && (isZero32 y || z.num == 0) && (signNeg32 y == !z.sign))
+    (subMulRatPrecRound (ofFloat32 x) (ofFloat32 y) z 24 .Nearest)
 
 end Azurite.AzBigExpFloat

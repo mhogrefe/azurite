@@ -11,6 +11,7 @@ module
 
 public import Azurite.AzBigExpFloat.AddMul
 public import Azurite.AzBigExpFloat.AddMulRat
+public import Azurite.AzBigExpFloat.Float32Emulate
 
 @[expose] public section
 
@@ -64,5 +65,23 @@ def mulSubMulRatFloat64 (x y z : Float) (w : AzRat) : Float :=
     (isZero64 z || w.num == 0) &&
     (signNeg64 z == !w.sign))
     (mulSubMulRatPrecRound (ofFloat64 x) (ofFloat64 y) (ofFloat64 z) w 53 .Nearest)
+
+/-- The correctly rounded `x·y + z·w` for `Float32`s `x`, `y`, `z` and a rational `w`; an exact zero
+is `−0` only when `x·y` and `z·w` are both `−0` (a zero `w` counts as positive) (Malachite's
+zero-sign rule). -/
+def mulAddMulRatFloat32 (x y z : Float32) (w : AzRat) : Float32 :=
+  emulateFinishZ32 ((isZero32 x || isZero32 y) && (signNeg32 x != signNeg32 y) &&
+    (isZero32 z || w.num == 0) &&
+    (signNeg32 z != !w.sign))
+    (mulAddMulRatPrecRound (ofFloat32 x) (ofFloat32 y) (ofFloat32 z) w 24 .Nearest)
+
+/-- The correctly rounded `x·y − z·w` for `Float32`s `x`, `y`, `z` and a rational `w`; an exact zero
+is `−0` only when `x·y` and `−z·w` are both `−0` (a zero `w` counts as positive) (Malachite's
+zero-sign rule). -/
+def mulSubMulRatFloat32 (x y z : Float32) (w : AzRat) : Float32 :=
+  emulateFinishZ32 ((isZero32 x || isZero32 y) && (signNeg32 x != signNeg32 y) &&
+    (isZero32 z || w.num == 0) &&
+    (signNeg32 z == !w.sign))
+    (mulSubMulRatPrecRound (ofFloat32 x) (ofFloat32 y) (ofFloat32 z) w 24 .Nearest)
 
 end Azurite.AzBigExpFloat

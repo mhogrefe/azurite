@@ -14,6 +14,7 @@ public import Azurite.AzBigExpFloat.Equiv.Mul
 public import Azurite.AzBigExpFloat.Equiv.Sum
 public import Azurite.AzNat.Equiv.SumProduct
 public import Azurite.AzInt.Equiv.SumProduct
+public import Azurite.AzBigExpFloat.Equiv.Float32Emulate
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux
@@ -289,6 +290,29 @@ theorem toVal_productFloat64 (xs : List Float) :
     induction xs with
     | nil => rfl
     | cons x xs ih => rw [List.foldr_cons, List.foldr_cons, ih, toVal_ofFloat64]
+  unfold Spec.product
+  rw [List.foldr_map, List.foldr_map, hprod]
+
+/-- `productFloat32` is the binary32 rounding of the exact product of the `Float32`s' values
+(with `NaN` and the infinities handled as in `Spec.product`). -/
+theorem toVal_productFloat32 (xs : List Float32) :
+    (productFloat32 xs).toModel.unpack.toVal
+      = roundBinary32Val ((xs.map fun x => x.toModel.unpack.toVal).foldr
+          (fun a acc => a.bind fun a => acc.bind fun b => Spec.mul a b) (some 1)) := by
+  rw [productFloat32, toVal_emulateFinishZ32,
+    show emulateFinish32 (productPrecRound (xs.map ofFloat32) 24 .Nearest)
+      = emulate32List productPrecRound xs from rfl]
+  rw [toVal_emulate32List productPrecRound Spec.product
+    (fun xs => productPrecRound_eq xs 24 .Nearest)]
+  have hprod : ∀ xs : List Float32,
+      xs.foldr (fun x acc => (ofFloat32 x).toVal.bind fun a => acc.bind fun b => Spec.mul a b)
+          (some 1)
+        = xs.foldr (fun x acc => x.toModel.unpack.toVal.bind fun a =>
+            acc.bind fun b => Spec.mul a b) (some 1) := by
+    intro xs
+    induction xs with
+    | nil => rfl
+    | cons x xs ih => rw [List.foldr_cons, List.foldr_cons, ih, toVal_ofFloat32]
   unfold Spec.product
   rw [List.foldr_map, List.foldr_map, hprod]
 

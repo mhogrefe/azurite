@@ -290,6 +290,8 @@ import Azurite.AzBigExpFloat.Equiv.Factorial
 import Azurite.AzBigExpFloat.Equiv.FallingFactorial
 import Azurite.AzBigExpFloat.Equiv.Float64
 import Azurite.AzBigExpFloat.Equiv.Float64Emulate
+import Azurite.AzBigExpFloat.Equiv.Float32
+import Azurite.AzBigExpFloat.Equiv.Float32Emulate
 import Azurite.AzBigExpFloat.Equiv.FloorGe
 import Azurite.AzBigExpFloat.Equiv.Gamma
 import Azurite.AzBigExpFloat.Equiv.GammaBracket
@@ -492,6 +494,8 @@ import Azurite.AzBigExpFloat.Factorial
 import Azurite.AzBigExpFloat.FallingFactorial
 import Azurite.AzBigExpFloat.Float64
 import Azurite.AzBigExpFloat.Float64Emulate
+import Azurite.AzBigExpFloat.Float32
+import Azurite.AzBigExpFloat.Float32Emulate
 import Azurite.AzBigExpFloat.Gamma
 import Azurite.AzBigExpFloat.GammaBracket
 import Azurite.AzBigExpFloat.GammaConstants

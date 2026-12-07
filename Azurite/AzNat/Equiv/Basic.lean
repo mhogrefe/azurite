@@ -520,5 +520,38 @@ theorem toNat_lt_of_size_lt (U V : AzNat) (h : U.limbs.size < V.limbs.size) :
     a.beqISize i = true ↔ (a.toNat : Int) = i.toInt := by
   rw [beqISize, beqInt64_eq, ISize.toInt_toInt64]
 
+/-! ### `eqAbs` against narrower machine integers -/
+
+@[simp] theorem eqAbsUInt32_eq (a : AzNat) (u : UInt32) :
+    a.eqAbsUInt32 u = true ↔ a.toNat = u.toNat := by
+  rw [eqAbsUInt32, eqAbsUInt64_eq, UInt32.toNat_toUInt64]
+
+@[simp] theorem eqAbsUInt16_eq (a : AzNat) (u : UInt16) :
+    a.eqAbsUInt16 u = true ↔ a.toNat = u.toNat := by
+  rw [eqAbsUInt16, eqAbsUInt64_eq, UInt16.toNat_toUInt64]
+
+@[simp] theorem eqAbsUInt8_eq (a : AzNat) (u : UInt8) :
+    a.eqAbsUInt8 u = true ↔ a.toNat = u.toNat := by
+  rw [eqAbsUInt8, eqAbsUInt64_eq, UInt8.toNat_toUInt64]
+
+@[simp] theorem eqAbsUSize_eq (a : AzNat) (u : USize) :
+    a.eqAbsUSize u = true ↔ a.toNat = u.toNat := by
+  rw [eqAbsUSize, eqAbsUInt64_eq, USize.toNat_toUInt64]
+
+@[simp] theorem eqAbsInt32_eq (a : AzNat) (i : Int32) :
+    a.eqAbsInt32 i = true ↔ a.toNat = i.toInt.natAbs := by
+  rw [eqAbsInt32, eqAbsInt64_eq, Int32.toInt_toInt64]
+
+@[simp] theorem eqAbsInt16_eq (a : AzNat) (i : Int16) :
+    a.eqAbsInt16 i = true ↔ a.toNat = i.toInt.natAbs := by
+  rw [eqAbsInt16, eqAbsInt64_eq, Int16.toInt_toInt64]
+
+@[simp] theorem eqAbsInt8_eq (a : AzNat) (i : Int8) :
+    a.eqAbsInt8 i = true ↔ a.toNat = i.toInt.natAbs := by
+  rw [eqAbsInt8, eqAbsInt64_eq, Int8.toInt_toInt64]
+
+@[simp] theorem eqAbsISize_eq (a : AzNat) (i : ISize) :
+    a.eqAbsISize i = true ↔ a.toNat = i.toInt.natAbs := by
+  rw [eqAbsISize, eqAbsInt64_eq, ISize.toInt_toInt64]
 
 end Azurite.AzNat

@@ -17,6 +17,7 @@ public import Azurite.AzBigExpFloat.Equiv.Conversion
 public import Azurite.AzBigExpFloat.Equiv.MulRat
 public import Azurite.AzBigExpFloat.Equiv.Shift
 public import Azurite.AzRat.Equiv.Mul
+public import Azurite.AzBigExpFloat.Equiv.Float32Emulate
 
 @[expose] public section
 
@@ -179,5 +180,25 @@ theorem toVal_subMulRatFloat64 (x y : Float) (z : AzRat) :
   exact toVal_emulate₂Rat subMulRatPrecRound
     (fun a b z => Spec.subMul a b ((AzRat.toRat z : ℝ) : EReal))
     (fun x y z => subMulRatPrecRound_eq_liftVal₂ x y z 53 .Nearest) x y z
+
+/-- `addMulRatFloat32` is the binary32 rounding of `x + y·z`. -/
+theorem toVal_addMulRatFloat32 (x y : Float32) (z : AzRat) :
+    (addMulRatFloat32 x y z).toModel.unpack.toVal
+      = roundBinary32Val (x.toModel.unpack.toVal.bind fun a =>
+          y.toModel.unpack.toVal.bind fun b => Spec.addMul a b ((AzRat.toRat z : ℝ) : EReal)) := by
+  rw [addMulRatFloat32, toVal_emulateFinishZ32]
+  exact toVal_emulate32₂Rat addMulRatPrecRound
+    (fun a b z => Spec.addMul a b ((AzRat.toRat z : ℝ) : EReal))
+    (fun x y z => addMulRatPrecRound_eq_liftVal₂ x y z 24 .Nearest) x y z
+
+/-- `subMulRatFloat32` is the binary32 rounding of `x − y·z`. -/
+theorem toVal_subMulRatFloat32 (x y : Float32) (z : AzRat) :
+    (subMulRatFloat32 x y z).toModel.unpack.toVal
+      = roundBinary32Val (x.toModel.unpack.toVal.bind fun a =>
+          y.toModel.unpack.toVal.bind fun b => Spec.subMul a b ((AzRat.toRat z : ℝ) : EReal)) := by
+  rw [subMulRatFloat32, toVal_emulateFinishZ32]
+  exact toVal_emulate32₂Rat subMulRatPrecRound
+    (fun a b z => Spec.subMul a b ((AzRat.toRat z : ℝ) : EReal))
+    (fun x y z => subMulRatPrecRound_eq_liftVal₂ x y z 24 .Nearest) x y z
 
 end Azurite.AzBigExpFloat

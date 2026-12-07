@@ -12,6 +12,7 @@ module
 public import Azurite.AzBigExpFloat.Add
 public import Azurite.AzBigExpFloat.Mul
 public import Azurite.AzBigExpFloat.Float64Emulate
+public import Azurite.AzBigExpFloat.Float32Emulate
 
 @[expose] public section
 
@@ -61,5 +62,17 @@ def addMulFloat64 (x y z : Float) : Float :=
 def subMulFloat64 (x y z : Float) : Float :=
   emulateFinishZ (isNegZero64 x && (isZero64 y || isZero64 z) && (signNeg64 y == signNeg64 z))
     (subMulPrecRound (ofFloat64 x) (ofFloat64 y) (ofFloat64 z) 53 .Nearest)
+
+/-- The correctly rounded `x + y·z` on `Float32`s (IEEE `fma`): one rounding of the exact value; an
+exact zero is `−0` only when `x` and `y·z` are both `−0` (Malachite's zero-sign rule). -/
+def addMulFloat32 (x y z : Float32) : Float32 :=
+  emulateFinishZ32 (isNegZero32 x && (isZero32 y || isZero32 z) && (signNeg32 y != signNeg32 z))
+    (addMulPrecRound (ofFloat32 x) (ofFloat32 y) (ofFloat32 z) 24 .Nearest)
+
+/-- The correctly rounded `x − y·z` on `Float32`s: one rounding of the exact value; an exact zero is
+`−0` only when `x` and `−y·z` are both `−0` (Malachite's zero-sign rule). -/
+def subMulFloat32 (x y z : Float32) : Float32 :=
+  emulateFinishZ32 (isNegZero32 x && (isZero32 y || isZero32 z) && (signNeg32 y == signNeg32 z))
+    (subMulPrecRound (ofFloat32 x) (ofFloat32 y) (ofFloat32 z) 24 .Nearest)
 
 end Azurite.AzBigExpFloat

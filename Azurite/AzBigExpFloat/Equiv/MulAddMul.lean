@@ -11,6 +11,7 @@ module
 
 public import Azurite.AzBigExpFloat.MulAddMul
 public import Azurite.AzBigExpFloat.Equiv.AddMul
+public import Azurite.AzBigExpFloat.Equiv.Float32Emulate
 
 @[expose] public section
 
@@ -97,5 +98,25 @@ theorem toVal_mulSubMulFloat64 (x y z w : Float) :
   rw [mulSubMulFloat64, toVal_emulateFinishZ]
   exact toVal_emulate₄ mulSubMulPrecRound Spec.mulSubMul
     (fun x y z w => mulSubMulPrecRound_eq_liftVal₄ x y z w 53 .Nearest) x y z w
+
+/-- `mulAddMulFloat32` is the binary32 rounding of `x·y + z·w`. -/
+theorem toVal_mulAddMulFloat32 (x y z w : Float32) :
+    (mulAddMulFloat32 x y z w).toModel.unpack.toVal
+      = roundBinary32Val (x.toModel.unpack.toVal.bind fun a =>
+          y.toModel.unpack.toVal.bind fun b => z.toModel.unpack.toVal.bind fun c =>
+            w.toModel.unpack.toVal.bind fun d => Spec.mulAddMul a b c d) := by
+  rw [mulAddMulFloat32, toVal_emulateFinishZ32]
+  exact toVal_emulate32₄ mulAddMulPrecRound Spec.mulAddMul
+    (fun x y z w => mulAddMulPrecRound_eq_liftVal₄ x y z w 24 .Nearest) x y z w
+
+/-- `mulSubMulFloat32` is the binary32 rounding of `x·y − z·w`. -/
+theorem toVal_mulSubMulFloat32 (x y z w : Float32) :
+    (mulSubMulFloat32 x y z w).toModel.unpack.toVal
+      = roundBinary32Val (x.toModel.unpack.toVal.bind fun a =>
+          y.toModel.unpack.toVal.bind fun b => z.toModel.unpack.toVal.bind fun c =>
+            w.toModel.unpack.toVal.bind fun d => Spec.mulSubMul a b c d) := by
+  rw [mulSubMulFloat32, toVal_emulateFinishZ32]
+  exact toVal_emulate32₄ mulSubMulPrecRound Spec.mulSubMul
+    (fun x y z w => mulSubMulPrecRound_eq_liftVal₄ x y z w 24 .Nearest) x y z w
 
 end Azurite.AzBigExpFloat
