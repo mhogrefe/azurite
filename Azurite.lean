@@ -1573,6 +1573,7 @@ import Azurite.Primality.ECPP.Theory.ManinCurve
 import Azurite.Primality.ECPP.Theory.ManinHasse
 import Azurite.Primality.ECPP.Theory.ManinHeight
 import Azurite.Primality.ECPP.Theory.Soundness
+import Azurite.Probability.CondNonzero
 import Azurite.Probability.Geometric
 import Azurite.Probability.GeometricNonzeroSigned
 import Azurite.Probability.GeometricNonzeroSignedRange
@@ -1586,7 +1587,9 @@ import Azurite.Probability.GeometricUnsigneds
 import Azurite.Probability.Moments
 import Azurite.Probability.StripedBits
 import Azurite.Probability.StripedMoments
+import Azurite.Probability.StripedNonzeroSigneds
 import Azurite.Probability.StripedPositiveUnsigneds
+import Azurite.Probability.StripedSignedSpecialCases
 import Azurite.Probability.StripedSigneds
 import Azurite.Probability.StripedUnsigneds
 import Azurite.Probability.UniformBits

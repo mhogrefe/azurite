@@ -353,12 +353,17 @@ theorem isMode_iff_of_eq_two (n : ℕ) (x : ℤ) :
     IsMode (stripedSignBits n 2) x ↔ -2 ^ n ≤ x ∧ x < 2 ^ n := by
   rw [eq_uniformSigned, UniformSigned.isMode_iff, Nat.add_sub_cancel]
 
+/-- Every function is integrable: the distribution has finitely many values. -/
+theorem integrable (g : ℤ → ℝ) : Integrable g (stripedSignBits n m) := by
+  unfold stripedSignBits
+  refine integrable_finsetSum_measure.mpr fun x _ => ?_
+  exact ((integrable_dirac (by simp)).add_measure (integrable_dirac (by simp))).smul_measure
+    ENNReal.ofReal_ne_top
+
 /-! ### Medians -/
 
-/-- **The medians** are exactly the reals in `[−1, 0]`. -/
-theorem isMedian_iff (hm : 1 < m) (t : ℝ) :
-    IsMedian intVal (stripedSignBits n m) t ↔ -1 ≤ t ∧ t ≤ 0 := by
-  have := isProbabilityMeasure (n := n) hm
+/-- The negative values have probability `1/2`: the sign bit is fair. -/
+theorem measureReal_neg (hm : 1 < m) : (stripedSignBits n m).real {y | y < 0} = 1 / 2 := by
   have hpow : ((2 ^ n : ℕ) : ℤ) = 2 ^ n := by push_cast; rfl
   have hpos : (0 : ℤ) < 2 ^ n := by positivity
   have hlow : (stripedSignBits n m).real {y | y < 0} = 1 / 2 := by
@@ -374,6 +379,15 @@ theorem isMedian_iff (hm : 1 < m) (t : ℝ) :
     unfold StripedBits.expect
     rw [sum_congr rfl hterm]
     exact expect_const (m := m) (1 / 2) n
+  exact hlow
+
+/-- **The medians** are exactly the reals in `[−1, 0]`. -/
+theorem isMedian_iff (hm : 1 < m) (t : ℝ) :
+    IsMedian intVal (stripedSignBits n m) t ↔ -1 ≤ t ∧ t ≤ 0 := by
+  have := isProbabilityMeasure (n := n) hm
+  have hpow : ((2 ^ n : ℕ) : ℤ) = 2 ^ n := by push_cast; rfl
+  have hpos : (0 : ℤ) < 2 ^ n := by positivity
+  have hlow := measureReal_neg (n := n) hm
   have hp1 : 0 < (stripedSignBits n m).real {(0 : ℤ) - 1} := by
     rw [measureReal_singleton hm, ite_eq_right (by omega), ite_eq_left (by omega)]
     exact div_pos (weight_pos hm _ _ (by omega)) (by norm_num)
