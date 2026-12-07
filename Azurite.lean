@@ -1589,6 +1589,10 @@ import Azurite.Probability.GeometricSymmetric
 import Azurite.Probability.GeometricUnsignedRange
 import Azurite.Probability.GeometricUnsigneds
 import Azurite.Probability.Moments
+import Azurite.Probability.SpecialFiniteFloats
+import Azurite.Probability.SpecialFloatRange
+import Azurite.Probability.SpecialFloats
+import Azurite.Probability.SpecialPositiveFiniteFloats
 import Azurite.Probability.StripedBits
 import Azurite.Probability.StripedMoments
 import Azurite.Probability.StripedNonzeroSigneds
@@ -1600,6 +1604,10 @@ import Azurite.Probability.StripedUnsignedRange
 import Azurite.Probability.StripedUnsignedRangeMoments
 import Azurite.Probability.StripedUnsigneds
 import Azurite.Probability.UniformBits
+import Azurite.Probability.UniformFloatInfinite
+import Azurite.Probability.UniformFloatNonzero
+import Azurite.Probability.UniformFloatRange
+import Azurite.Probability.UniformFloatSpecialCases
 import Azurite.Probability.UniformInt
 import Azurite.Probability.UniformNonzeroSigned
 import Azurite.Probability.UniformPositive

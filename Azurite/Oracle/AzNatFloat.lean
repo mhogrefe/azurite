@@ -9,6 +9,8 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 import Azurite.Oracle.AzFloat
 import Azurite.AzBigExpFloat.Float64
+import Azurite.AzBigExpFloat.Float32
+import Azurite.AzBigExpFloat.NatPrimitiveFloat
 import Azurite.AzRat.LogBase
 import Azurite.AzRat.Shift
 import Azurite.AzBigExpFloat.Sum
@@ -462,5 +464,80 @@ def checkF64MulAddMulRational : String → Verdict :=
 def checkF64MulSubMulRational : String → Verdict :=
   checkF64Fused4With "primitive_float_mul_sub_mul_rational" parseAzRat
     AzBigExpFloat.mulSubMulRatFloat64
+
+
+/-! ### Comparison of a natural with a primitive float -/
+
+/-- `n` compared with the printed float `s` (value `v`), with Azurite's function for the float's
+type: `partialCompareFloat` for an `f64`, `partialCompareFloat32` for an `f32`, or their `Abs`
+forms (`abs := true`). A printed `-0.0` is passed as a negative zero. -/
+def natComparePrimFloat (fmt : BinaryFormat) (abs : Bool) (n : AzNat) (v : AzBigExpFloat)
+    (s : String) : Option Ordering :=
+  if fmt.name == "f32" then
+    let f : Float32 := if isNegativeZeroString s then -0.0 else AzBigExpFloat.toFloat32 v
+    if abs then n.partialCompareAbsFloat32 f else n.partialCompareFloat32 f
+  else
+    let f := signedFloat64 v s
+    if abs then n.partialCompareAbsFloat f else n.partialCompareFloat f
+
+/-- Whether `n` equals the printed float `s`: `beqFloat`, `beqFloat32`, or their `eqAbs` forms. -/
+def natEqPrimFloat (fmt : BinaryFormat) (abs : Bool) (n : AzNat) (v : AzBigExpFloat)
+    (s : String) : Bool :=
+  if fmt.name == "f32" then
+    let f : Float32 := if isNegativeZeroString s then -0.0 else AzBigExpFloat.toFloat32 v
+    if abs then n.eqAbsFloat32 f else n.beqFloat32 f
+  else
+    let f := signedFloat64 v s
+    if abs then n.eqAbsFloat f else n.beqFloat f
+
+/-- Strips the bars of `|x|` when `abs` is set. -/
+def unbar (abs : Bool) (s : String) : Except Failure String :=
+  let s := trim s
+  if !abs then pure s
+  else if s.startsWith "|" && s.endsWith "|" && s.length ≥ 2 then
+    pure (dropRightChars (dropChars s 1) 1)
+  else fail "an operand is not between bars"
+
+/-- A comparison line of the `partial_cmp` demos (`abs := false`: `n < f`, `n = f`, `n > f`) or
+the `partial_cmp_abs` demos (`|n| < |f|` and so on), with the natural first (`first := true`) or
+the float first; or `n is not comparable with f` (no bars), for a `NaN`. -/
+def checkNatCmpPrimFloat (fmt : BinaryFormat) (abs first : Bool) (line : String) : Verdict := do
+  let (x, y, o) ← match line.splitOn " is not comparable with " with
+    | [x, y] => pure (x, y, (none : Option Ordering))
+    | _ => do
+      let (x, y, o) ← comparisonLine line
+      pure ((← unbar abs x), (← unbar abs y), some o)
+  let (n, f) := if first then (x, y) else (y, x)
+  let n ← expect "n" (parseAzNat n)
+  let v ← expect s!"an {fmt.name}" (parsePrimitiveFloat fmt f)
+  let c := natComparePrimFloat fmt abs n v f
+  let c := if first then c else c.map Ordering.swap
+  let name := fun (c : Option Ordering) => c.elim "none" orderingName
+  expectEq (if abs then "partial_cmp_abs" else "partial_cmp") (name c) (name o)
+
+/-- An equality line of the `partial_eq` demos (`n = f`, `n ≠ f`) or the `eq_abs` demos
+(`|n| = |f|`, `|n| ≠ |f|`), natural first or float first. -/
+def checkNatEqPrimFloat (fmt : BinaryFormat) (abs first : Bool) (line : String) : Verdict := do
+  let (x, y, e) ← equalityLine line
+  let x ← unbar abs x
+  let y ← unbar abs y
+  let (n, f) := if first then (x, y) else (y, x)
+  let n ← expect "n" (parseAzNat n)
+  let v ← expect s!"an {fmt.name}" (parsePrimitiveFloat fmt f)
+  expectEq (if abs then "eq_abs" else "partial_eq") (natEqPrimFloat fmt abs n v f) e
+
+/-- The checks of naturals against primitive floats, eight per format `t` (`f32`, `f64`):
+`az_nat_cmp_float_t`, `az_nat_eq_float_t`, `az_nat_cmp_abs_float_t`, and `az_nat_eq_abs_float_t`
+with the natural first, and each with `_rev` with the float first. -/
+def natPrimFloatChecks : List (String × (String → Verdict)) :=
+  [binary32, binary64].flatMap fun fmt =>
+    [(s!"az_nat_cmp_float_{fmt.name}", checkNatCmpPrimFloat fmt false true),
+      (s!"az_nat_cmp_float_{fmt.name}_rev", checkNatCmpPrimFloat fmt false false),
+      (s!"az_nat_eq_float_{fmt.name}", checkNatEqPrimFloat fmt false true),
+      (s!"az_nat_eq_float_{fmt.name}_rev", checkNatEqPrimFloat fmt false false),
+      (s!"az_nat_cmp_abs_float_{fmt.name}", checkNatCmpPrimFloat fmt true true),
+      (s!"az_nat_cmp_abs_float_{fmt.name}_rev", checkNatCmpPrimFloat fmt true false),
+      (s!"az_nat_eq_abs_float_{fmt.name}", checkNatEqPrimFloat fmt true true),
+      (s!"az_nat_eq_abs_float_{fmt.name}_rev", checkNatEqPrimFloat fmt true false)]
 
 end Azurite.Oracle

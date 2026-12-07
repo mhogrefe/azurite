@@ -56,6 +56,19 @@ def modes : List (String × Mode) := [
   ("az_nat_add", mode checkAdd),
   ("az_nat_sub", mode checkSub),
   ("az_nat_saturating_sub", mode checkSaturatingSub),
+  ("az_nat_checked_sub", mode checkCheckedSub),
+  ("az_nat_abs_squared", mode (withOwnershipForms checkAbsSquared)),
+  ("az_nat_add_mul", mode (withOwnershipForms checkAddMul)),
+  ("az_nat_add_mul_shl", mode (withOwnershipForms checkAddMulShl)),
+  ("az_nat_sub_mul", mode (withOwnershipForms checkSubMul)),
+  ("az_nat_saturating_sub_mul", mode (withOwnershipForms checkSaturatingSubMul)),
+  ("az_nat_checked_sub_mul", mode checkCheckedSubMul),
+  ("az_nat_mul_add_mul", mode (withOwnershipForms checkMulAddMul)),
+  ("az_nat_mul_sub_mul", mode (withOwnershipForms checkMulSubMul)),
+  ("az_nat_saturating_mul_sub_mul", mode (withOwnershipForms checkSaturatingMulSubMul)),
+  ("az_nat_checked_mul_sub_mul", mode checkCheckedMulSubMul),
+  ("az_nat_average", mode (withOwnershipForms checkAverage)),
+  ("az_nat_average_round", mode (withOwnershipForms checkAverageRound)),
   ("az_nat_mul", mode checkMul),
   ("az_nat_square", mode checkSquare),
   ("az_nat_pow", mode checkPow),
@@ -64,6 +77,7 @@ def modes : List (String × Mode) := [
   ("az_nat_div_mod", mode checkDivMod),
   ("az_nat_div_round", mode checkDivRound),
   ("az_nat_shr_round", mode checkShrRound),
+  ("az_nat_shl_round", mode (withOwnershipForms checkShlRound)),
   ("az_nat_gcd", mode checkGcd),
   ("az_nat_coprime_with", mode checkCoprimeWith),
   ("az_nat_mod_inverse", mode checkModInverse),
@@ -864,7 +878,7 @@ def modes : List (String × Mode) := [
   ("az_big_exponent_float_from_integer", mode checkBigExponentFloatFromInteger),
   ("az_big_exponent_float_from_unsigned", mode checkBigExponentFloatFromUnsigned),
   ("az_big_exponent_float_from_rational", mode checkBigExponentFloatFromRational)] ++
-  natPrimitiveChecks.map fun (name, check) => (name, mode check)
+  (natPrimitiveChecks ++ natPrimFloatChecks).map fun (name, check) => (name, mode check)
 
 /-- Reports a disagreement or an unreadable record and the text it concerns. -/
 def report (name : String) (lineNumber : Nat) (msg text : String) : IO UInt32 := do

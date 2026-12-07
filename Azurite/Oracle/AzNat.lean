@@ -54,6 +54,11 @@ import Azurite.AzNat.Prime.IsPrime
 import Azurite.AzNat.PerfectPower
 import Azurite.AzNat.CompareProduct
 import Azurite.AzNat.CompareProducts
+import Azurite.AzNat.Instances
+import Azurite.AzNat.AddMul
+import Azurite.AzNat.SubMul
+import Azurite.AzNat.MulAddMul
+import Azurite.AzNat.Average
 
 /-!
 # Checks for Malachite's `Natural` against `AzNat`
@@ -127,6 +132,149 @@ def checkSub : String → Verdict := checkBinaryOp "-" AzNat.sub
 
 /-- `saturating_sub` is the truncated subtraction `AzNat.sub` always performs. -/
 def checkSaturatingSub : String → Verdict := checkMethod "saturating_sub" AzNat.sub
+
+/-- `x.checked_sub(y) = Some(z)` or `None`: `AzNat.checkedSub`, `none` exactly when `y > x`. -/
+def checkCheckedSub (line : String) : Verdict := do
+  let (x, args, res) ← expect "an `x.checked_sub(y) = r` line" (methodCall line "checked_sub")
+  let y ← match args with
+    | [y] => pure y
+    | _ => fail "checked_sub takes one argument"
+  let x ← expect "x" (parseAzNat x)
+  let y ← expect "y" (parseAzNat y)
+  let res ← expect "result" (parseOption res)
+  let res ← match res with
+    | some z => do pure (some (← expect "z" (parseAzNat z)))
+    | none => pure none
+  expectEq "checked_sub" (optionString (AzNat.checkedSub x y)) (optionString res)
+
+/-- `x.method(y, z) = r` for a fused operation of three naturals, with the result read by
+`parseResult` and compared as a string. -/
+def checkFused {α : Type} [ToString α] (method : String) (f : AzNat → AzNat → AzNat → α)
+    (parseResult : String → Option α) (line : String) : Verdict := do
+  let (x, args, res) ← expect s!"an `x.{method}(y, z) = r` line" (methodCall line method)
+  let (y, z) ← match args with
+    | [y, z] => pure (y, z)
+    | _ => fail s!"{method} takes two arguments"
+  let x ← expect "x" (parseAzNat x)
+  let y ← expect "y" (parseAzNat y)
+  let z ← expect "z" (parseAzNat z)
+  let r ← expect "result" (parseResult res)
+  expectEq method (toString (f x y z)) (toString r)
+
+/-- `x.add_mul(y, z) = x + yz`: `AzNat.addMul`. -/
+def checkAddMul : String → Verdict := checkFused "add_mul" AzNat.addMul parseAzNat
+
+/-- `x.sub_mul(y, z) = x - yz`: `AzNat.subMul`. Malachite's `sub_mul` panics when `yz > x`, so
+its lines are the cases where `subMul` does not truncate. -/
+def checkSubMul : String → Verdict := checkFused "sub_mul" AzNat.subMul parseAzNat
+
+/-- `x.saturating_sub_mul(y, z) = r`: `AzNat.subMul`, which truncates at zero. -/
+def checkSaturatingSubMul : String → Verdict :=
+  checkFused "saturating_sub_mul" AzNat.subMul parseAzNat
+
+/-- `x.checked_sub_mul(y, z) = Some(r)` or `None`: `AzNat.checkedSubMul`. -/
+def checkCheckedSubMul : String → Verdict :=
+  checkFused "checked_sub_mul" (fun x y z => optionString (AzNat.checkedSubMul x y z))
+    (fun s => do
+      match ← parseOption s with
+      | some r => pure (optionString (some (← parseAzNat r)))
+      | none => pure "None")
+
+/-- `x.method(y, z, w) = r` for a fused operation of four naturals, with the result read by
+`parseResult` and compared as a string. -/
+def checkFused4 {α : Type} [ToString α] (method : String) (f : AzNat → AzNat → AzNat → AzNat → α)
+    (parseResult : String → Option α) (line : String) : Verdict := do
+  let (x, args, res) ← expect s!"an `x.{method}(y, z, w) = r` line" (methodCall line method)
+  let (y, z, w) ← match args with
+    | [y, z, w] => pure (y, z, w)
+    | _ => fail s!"{method} takes three arguments"
+  let x ← expect "x" (parseAzNat x)
+  let y ← expect "y" (parseAzNat y)
+  let z ← expect "z" (parseAzNat z)
+  let w ← expect "w" (parseAzNat w)
+  let r ← expect "result" (parseResult res)
+  expectEq method (toString (f x y z w)) (toString r)
+
+/-- `x.mul_add_mul(y, z, w) = xy + zw`: `AzNat.mulAddMul`. -/
+def checkMulAddMul : String → Verdict := checkFused4 "mul_add_mul" AzNat.mulAddMul parseAzNat
+
+/-- `x.mul_sub_mul(y, z, w) = xy - zw`: `AzNat.mulSubMul`. Malachite's `mul_sub_mul` panics when
+`zw > xy`, so its lines are the cases where `mulSubMul` does not truncate. -/
+def checkMulSubMul : String → Verdict := checkFused4 "mul_sub_mul" AzNat.mulSubMul parseAzNat
+
+/-- `x.saturating_mul_sub_mul(y, z, w) = r`: `AzNat.mulSubMul`, which truncates at zero. -/
+def checkSaturatingMulSubMul : String → Verdict :=
+  checkFused4 "saturating_mul_sub_mul" AzNat.mulSubMul parseAzNat
+
+/-- `x.checked_mul_sub_mul(y, z, w) = Some(r)` or `None`: `AzNat.checkedMulSubMul`. -/
+def checkCheckedMulSubMul : String → Verdict :=
+  checkFused4 "checked_mul_sub_mul" (fun x y z w => optionString (AzNat.checkedMulSubMul x y z w))
+    (fun s => do
+      match ← parseOption s with
+      | some r => pure (optionString (some (← parseAzNat r)))
+      | none => pure "None")
+
+/-- `x.average(y) = z`: `AzNat.average [x, y]`, the mean rounded to nearest, ties to even. -/
+def checkAverage (line : String) : Verdict := do
+  let (x, args, res) ← expect "an `x.average(y) = z` line" (methodCall line "average")
+  let y ← match args with
+    | [y] => pure y
+    | _ => fail "average takes one argument"
+  let x ← expect "x" (parseAzNat x)
+  let y ← expect "y" (parseAzNat y)
+  let z ← expect "z" (parseAzNat res)
+  expectEq "average" (optionString (AzNat.average [x, y])) (optionString (some z))
+
+/-- `x.average_round(y, rm) = (z, o)`: `AzNat.averageRound [x, y] rm`. Under `Exact`, Malachite
+only prints a line when the mean is an integer. -/
+def checkAverageRound (line : String) : Verdict := do
+  let (x, args, res) ← expect "an `x.average_round(y, rm) = (z, o)` line"
+    (methodCall line "average_round")
+  let (y, rm) ← match args with
+    | [y, rm] => pure (y, rm)
+    | _ => fail "average_round takes two arguments"
+  let x ← expect "x" (parseAzNat x)
+  let y ← expect "y" (parseAzNat y)
+  let rm ← expect "rounding mode" (parseRounding rm)
+  let (z, o) ← expect "(mean, ordering)" (parseTuple2 res)
+  let z ← expect "mean" (parseAzNat z)
+  let o ← expect "ordering" (parseOrdering o)
+  let (az, ao) ← match rm, AzNat.averageRound [x, y] (match rm with
+      | .mode m => m
+      | .exact => .Floor) with
+    | _, none => disagree "Azurite has no mean of two values"
+    | .exact, some (az, ao) =>
+      if ao == .eq then pure (az, ao)
+      else disagree "Malachite printed an Exact average that is not exact"
+    | .mode _, some r => pure r
+  expectEq "average_round" (pairString az ao) (pairString z o)
+
+/-- `x.add_mul_shl(y, z, k) = x + yz·2^k`: `AzNat.addMulShl`. -/
+def checkAddMulShl (line : String) : Verdict := do
+  let (x, args, res) ← expect "an `x.add_mul_shl(y, z, k) = r` line" (methodCall line "add_mul_shl")
+  let (y, z, k) ← match args with
+    | [y, z, k] => pure (y, z, k)
+    | _ => fail "add_mul_shl takes three arguments"
+  let x ← expect "x" (parseAzNat x)
+  let y ← expect "y" (parseAzNat y)
+  let z ← expect "z" (parseAzNat z)
+  let k ← expect "k" (parseNat k)
+  let r ← expect "result" (parseAzNat res)
+  expectEq "add_mul_shl" (AzNat.addMulShl x y z k) r
+
+/-- `|x|^2 = y`, or `(x).abs_squared() = y`, the form `withOwnershipForms` gives the in-place
+demo's line: the `AbsSquared AzNat AzNat` instance, which is `square`. -/
+def checkAbsSquared (line : String) : Verdict := do
+  let (x, y) ← match splitEquals line with
+    | some (lhs, y) =>
+      if lhs.startsWith "|" && lhs.endsWith "|^2" then pure (dropRightChars (dropChars lhs 1) 3, y)
+      else match methodCall line "abs_squared" with
+        | some (x, [], y) => pure (x, y)
+        | _ => fail "not an `|x|^2 = y` line"
+    | none => fail "not an `|x|^2 = y` line"
+  let x ← expect "x" (parseAzNat x)
+  let y ← expect "y" (parseAzNat y)
+  expectEq "abs_squared" (AbsSquared.absSquared x) y
 
 def checkMul : String → Verdict := checkBinaryOp "*" AzNat.mul
 
@@ -214,6 +362,24 @@ def checkShrRound (line : String) : Verdict := do
   let o ← expect "ordering" (parseOrdering o)
   let (av, ao) ← roundedShr x sh rm
   expectEq "shr_round" (pairString av ao) (pairString v o)
+
+/-- `x.shl_round(i, rm) = (v, o)`: Malachite's `shl_round` by `i` is `shr_round` by `-i`, so
+this is `roundedShr` with the shift negated: an exact `shiftLeft` for `i ≥ 0`, and
+`shiftRightRound` by `-i` otherwise. -/
+def checkShlRound (line : String) : Verdict := do
+  let (x, args, res) ← expect "an `x.shl_round(i, rm) = (v, o)` line"
+    (methodCall line "shl_round")
+  let (sh, rm) ← match args with
+    | [sh, rm] => pure (sh, rm)
+    | _ => fail "shl_round takes two arguments"
+  let x ← expect "x" (parseAzNat x)
+  let sh ← expect "shift" (parseInt sh)
+  let rm ← expect "rounding mode" (parseRounding rm)
+  let (v, o) ← expect "(value, ordering)" (parseTuple2 res)
+  let v ← expect "value" (parseAzNat v)
+  let o ← expect "ordering" (parseOrdering o)
+  let (av, ao) ← roundedShr x (-sh) rm
+  expectEq "shl_round" (pairString av ao) (pairString v o)
 
 /-! ### GCD and modular arithmetic -/
 
