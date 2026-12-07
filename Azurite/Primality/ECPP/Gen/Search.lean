@@ -387,7 +387,7 @@ def processBatch (P : GenParams) (prim : AzNat) (n : AzNat) [NeZero n.toNat]
       | none => continue
       | some (cert, x, y) =>
         if toSkip = 0 then
-          return (some (cert, ⟨n, AzNat.ofNat D, cert.a, cert.b, c * q, q, x, y⟩), 0, failures)
+          return (some (cert, ⟨n, (AzNat.ofNat D).toAzInt, cert.a, cert.b, c * q, q, x, y⟩), 0, failures)
         toSkip := toSkip - 1
         found := true
         break

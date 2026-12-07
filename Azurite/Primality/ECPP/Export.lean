@@ -13,6 +13,9 @@ public import Azurite.Primality.ECPP.Check
 public import Azurite.Primality.ECPP.Gen.Modular
 public import Azurite.AzNat.Gcd
 public import Azurite.AzNat.SqrtRem
+public import Azurite.AzInt.Add
+public import Azurite.AzInt.ToString
+public import Azurite.AzInt.Conversion
 import all Init.Data.List.SplitOn.Basic
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
@@ -28,7 +31,9 @@ write and read carry instead the order `m = c q` of the curve and a point `P` th
 yet been multiplied by the cofactor `c`.  An `ExportStep` is that record:
 
 * `n`: the number the step proves prime; `D`: the discriminant of the curve's complex
-  multiplication (for information only: nothing reads it, `0` when unknown);
+  multiplication, an integer (for information only: nothing reads it, neither `toStepCert`
+  nor `checkExport`; `0` when unknown). Azurite's search writes it as a positive `|D|`; FLINT
+  writes it negative;
 * the curve `y² = x³ + ax + b` over `ℤ/n`; its order `m`; the next number `q`, a divisor of
   `m` with `m/q > 1`; the point `P = (x, y)`.
 
@@ -61,6 +66,11 @@ Two text formats, each with a printer and a parser that skips white space:
   be exact) and `D = 0`.
 
 Numbers are decimal without leading zeros.
+
+`parseCertificate` reads either format exactly as Malachite's `EcppCertificate::from_str` does
+(and FLINT's `ecpp_cert_set_str`): it is laxer than `parseFlint` in the multi-line format (the
+labels are found by search, a negative `D` is accepted) and stricter than `parsePari` in the
+one-line format (no white space inside a number); see the section at the end.
 -/
 
 namespace Azurite.ECPP
@@ -70,7 +80,7 @@ open AzZMod
 /-- **One step of a certificate for exchange**: see the file header. -/
 structure ExportStep where
   n : AzNat
-  D : AzNat
+  D : AzInt
   a : AzNat
   b : AzNat
   m : AzNat
@@ -178,7 +188,7 @@ def parseFlintSteps : Nat → Nat → List String → Option (List ExportStep)
     if t = s!"[{i}]" then
       match parseFields fieldNames ts with
       | some ([n, D, a, b, m, q, x, y], rest) =>
-        (parseFlintSteps k (i + 1) rest).map (⟨n, D, a, b, m, q, x, y⟩ :: ·)
+        (parseFlintSteps k (i + 1) rest).map (⟨n, D.toAzInt, a, b, m, q, x, y⟩ :: ·)
       | _ => none
     else none
   | _, _, _ => none
@@ -234,5 +244,144 @@ def parsePari (s : String) : Option (List ExportStep) :=
         steps.mapM fun st => parsePariStep (st.toList.splitOnP (· == ','))
       | _ => none
     | _ => none
+
+/-! ## Reading certificates as Malachite's `FromStr` does
+
+`parseCertificate` accepts exactly the strings that Malachite's `EcppCertificate::from_str`
+accepts and returns the same certificate.
+
+* **White space** is space, `\n`, `\t` and `\r`. **An integer** is read after skipping white
+  space: an optional `-`, then one or more ASCII digits (a `+` is rejected, and a space ends the
+  integer).
+* After leading white space, a `[` starts the one-line format; anything else is the multi-line
+  format. The result is `none` unless at least one step is read.
+* **One line**, `[[N, t, s, a, [x, y]], …]`: steps separated by `,` until a `]` (after which
+  anything is ignored); each needs `N ≥ 3`, `s > 0`, `m = N + 1 − t ≥ 0` and `s ∣ m`, and gives
+  `⟨N, 0, a, b, m, m/s, x, y⟩` with `a`, `x`, `y` reduced into `[0, N)` (also when negative) and
+  `b = y² − x³ − ax mod N`.
+* **Multi-line**: from the first `[0]`, the labels `n =`, `D =`, `a =`, …, `y =` are found by
+  search, each followed by an integer; all but `D` must be nonnegative and `D` must lie in
+  `[−2^63, 2^63)`, and nothing else is checked. The next step starts at the next `\n[` after `y`.
+-/
+
+/-- The white space of the certificate formats: space, `\n`, `\t`, `\r`. -/
+def isCertWs (c : Char) : Bool := c == ' ' || c == '\n' || c == '\t' || c == '\r'
+
+/-- Skip white space. -/
+def skipCertWs : List Char → List Char
+  | [] => []
+  | c :: cs => if isCertWs c then skipCertWs cs else c :: cs
+
+/-- **An integer** after white space: an optional `-` and one or more digits. The sign (`true`
+for a `-`), the magnitude, and the rest. -/
+def readCertInt (cs : List Char) : Option (Bool × AzNat × List Char) :=
+  let cs := skipCertWs cs
+  let (neg, cs) := match cs with
+    | '-' :: r => (true, r)
+    | r => (false, r)
+  let ds := cs.takeWhile Char.isDigit
+  if ds.isEmpty then none
+  else (AzNat.parse (String.ofList ds)).map fun v => (neg, v, cs.dropWhile Char.isDigit)
+
+/-- Skip white space, then require the character `c`. -/
+def expectCertChar (c : Char) (cs : List Char) : Option (List Char) :=
+  match skipCertWs cs with
+  | d :: r => if d = c then some r else none
+  | [] => none
+
+/-- A signed integer `±v` reduced into `[0, N)`. -/
+def reduceSigned (neg : Bool) (v N : AzNat) : AzNat :=
+  let r := v % N
+  if neg && r != 0 then N - r else r
+
+/-- One step `[N, t, s, a, [x, y]]` of the one-line format, and the rest. -/
+def readPariStep (cs : List Char) : Option (ExportStep × List Char) := do
+  let cs ← expectCertChar '[' cs
+  let (nN, N, cs) ← readCertInt cs
+  let cs ← expectCertChar ',' cs
+  let (nt, t, cs) ← readCertInt cs
+  let cs ← expectCertChar ',' cs
+  let (ns, s, cs) ← readCertInt cs
+  let cs ← expectCertChar ',' cs
+  let (na, a, cs) ← readCertInt cs
+  let cs ← expectCertChar ',' cs
+  let cs ← expectCertChar '[' cs
+  let (nx, x, cs) ← readCertInt cs
+  let cs ← expectCertChar ',' cs
+  let (ny, y, cs) ← readCertInt cs
+  let cs ← expectCertChar ']' cs
+  let cs ← expectCertChar ']' cs
+  if nN || N < AzNat.ofNat 3 || ns || s = 0 then none
+  else
+    let m? : Option AzNat :=
+      if nt then some (N + 1 + t) else if t ≤ N + 1 then some (N + 1 - t) else none
+    let m ← m?
+    if m % s ≠ 0 then none
+    else
+      let a := reduceSigned na a N
+      let x := reduceSigned nx x N
+      let y := reduceSigned ny y N
+      let b := (y * y % N + N - (x * x * x + a * x) % N) % N
+      pure (⟨N, 0, a, b, m, m / s, x, y⟩, cs)
+
+/-- The steps of the one-line format after the opening `[`, until the closing `]`. -/
+def readPariSteps : Nat → Bool → List Char → List ExportStep → Option (List ExportStep)
+  | 0, _, _, _ => none
+  | fuel + 1, first, cs, acc =>
+    match skipCertWs cs with
+    | [] => none
+    | ']' :: _ => some acc.reverse
+    | cs => do
+      let cs ← if first then some cs else expectCertChar ',' cs
+      let (e, rest) ← readPariStep cs
+      readPariSteps fuel false rest (e :: acc)
+
+/-- The suffix starting at the first occurrence of `pat`. -/
+def findCertText (pat : List Char) : List Char → Option (List Char)
+  | [] => if pat.isEmpty then some [] else none
+  | c :: cs => if pat.isPrefixOf (c :: cs) then some (c :: cs) else findCertText pat cs
+
+/-- Find `label` and read the integer after it. -/
+def readCertLabel (label : String) (cs : List Char) : Option (Bool × AzNat × List Char) := do
+  let r ← findCertText label.toList cs
+  readCertInt (r.drop label.length)
+
+/-- One step of the multi-line format, its labels found by search, and the rest. -/
+def readFlintStep (cs : List Char) : Option (ExportStep × List Char) := do
+  let (nn, n, cs) ← readCertLabel "n =" cs
+  let (nD, D, cs) ← readCertLabel "D =" cs
+  let (na, a, cs) ← readCertLabel "a =" cs
+  let (nb, b, cs) ← readCertLabel "b =" cs
+  let (nm, m, cs) ← readCertLabel "m =" cs
+  let (nq, q, cs) ← readCertLabel "q =" cs
+  let (nx, x, cs) ← readCertLabel "x =" cs
+  let (ny, y, cs) ← readCertLabel "y =" cs
+  let neg (s : Bool) (v : AzNat) : Bool := s && v != 0
+  let bound := AzNat.ofNat (2 ^ 63)
+  if neg nn n || neg na a || neg nb b || neg nm m || neg nq q || neg nx x || neg ny y then none
+  else if (if nD then bound < D else bound ≤ D) then none
+  else pure (⟨n, if nD then -D.toAzInt else D.toAzInt, a, b, m, q, x, y⟩, cs)
+
+/-- The steps of the multi-line format: one step, then another from the next `\n[`. -/
+def readFlintSteps : Nat → List Char → List ExportStep → Option (List ExportStep)
+  | 0, _, _ => none
+  | fuel + 1, cs, acc => do
+    let (e, rest) ← readFlintStep cs
+    match findCertText ['\n', '['] rest with
+    | some r => readFlintSteps fuel r (e :: acc)
+    | none => some (e :: acc).reverse
+
+/-- **Read a certificate in either format, as Malachite's `EcppCertificate::from_str` does.**
+`none` unless at least one step is read. -/
+def parseCertificate (s : String) : Option (List ExportStep) :=
+  match skipCertWs s.toList with
+  | '[' :: rest =>
+    match readPariSteps (rest.length + 1) true rest [] with
+    | some (e :: es) => some (e :: es)
+    | _ => none
+  | cs =>
+    match findCertText "[0]".toList cs with
+    | none => none
+    | some r => readFlintSteps (r.length + 1) r []
 
 end Azurite.ECPP

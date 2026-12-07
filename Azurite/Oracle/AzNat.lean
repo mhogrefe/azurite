@@ -66,6 +66,7 @@ import Azurite.AzNat.DivExact
 import Azurite.AzNat.DivPrecomputed
 import Azurite.AzInt.BalancedMod
 import Azurite.AzNat.RingUnits
+import Azurite.AzNat.Factor.PollardRho
 
 /-!
 # Checks for Malachite's `Natural` against `AzNat`
@@ -527,6 +528,24 @@ def checkNatCanonicalUnitIPow (line : String) : Verdict := do
   let x ← expect "x" (parseAzNat x)
   let k ← expect "k" (parseNat k)
   expectEq "canonical_unit_i_pow" (AzNat.canonicalUnitIPow x).val k
+
+/-- `|x - y| = z`, or `(x).abs_diff(y) = z` (the in-place demo's line, rewritten):
+`AzNat.absDiff`. -/
+def checkNatAbsDiff (line : String) : Verdict := do
+  let (x, y, z) ← match splitEquals line with
+    | some (lhs, z) =>
+      if lhs.startsWith "|" && lhs.endsWith "|" then
+        match (dropRightChars (dropChars lhs 1) 1).splitOn " - " with
+        | [x, y] => pure (stripRef x, stripRef y, z)
+        | _ => fail "not an `|x - y| = z` line"
+      else match methodCall line "abs_diff" with
+        | some (x, [y], z) => pure (x, y, z)
+        | _ => fail "not an `|x - y| = z` line"
+    | none => fail "not an `|x - y| = z` line"
+  let x ← expect "x" (parseAzNat x)
+  let y ← expect "y" (parseAzNat y)
+  let z ← expect "z" (parseAzNat z)
+  expectEq "abs_diff" (AzNat.absDiff x y) z
 
 def checkShrRound (line : String) : Verdict := do
   let (x, args, res) ← expect "an `x.shr_round(sh, rm) = (v, o)` line"

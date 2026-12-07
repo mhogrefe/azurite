@@ -240,6 +240,13 @@ import Azurite.AzGaussianInt.Tests.Conversion
 import Azurite.AzGaussianInt.Tests.Parse
 import Azurite.AzGaussianInt.Tests.Pow
 import Azurite.AzGaussianInt.Tests.Unary
+import Azurite.AzGaussianRat.Tests.Arith
+import Azurite.AzGaussianRat.Tests.Construct
+import Azurite.AzGaussianRat.Tests.Conversion
+import Azurite.AzGaussianRat.Tests.Parse
+import Azurite.AzGaussianRat.Tests.Parts
+import Azurite.AzGaussianRat.Tests.Pow
+import Azurite.AzGaussianRat.Tests.Unary
 import Azurite.AzInt.Tests.BalancedMod
 import Azurite.AzInt.Tests.CompareProduct
 import Azurite.AzInt.Tests.CompareProducts
@@ -327,6 +334,7 @@ import Azurite.AzNat.Tests.Factor.PollardRho
 import Azurite.AzNat.Tests.Factor.RhoTwoWord
 import Azurite.AzNat.Tests.Factor.Totient
 import Azurite.AzNat.Tests.Garner
+import Azurite.AzNat.Tests.GarnerBalanced
 import Azurite.AzNat.Tests.Gcd
 import Azurite.AzNat.Tests.GetBits
 import Azurite.AzNat.Tests.HypSplit
