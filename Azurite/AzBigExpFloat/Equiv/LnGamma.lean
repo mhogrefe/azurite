@@ -377,7 +377,7 @@ theorem lnAbsGammaNegEncl_spec {x : AzBigExpFloat} {xv : ℝ} (hx : x.toVal = so
   have hX₁ : IsEnclPos (Encl.add (w + 32) (Encl.exact (-x)) (Encl.exact one)) (-xv + 1) :=
     (isEnclPos_exact hnx (by linarith)).add (by omega) enclosesPos_one.encloses0
   exact lnAbsGammaReflect_spec hx0 hw
-    (fun _ _ hS => gammaSinEncl_spec hx (W := w + 16) (by omega) hw hS)
+    (fun _ _ hS => gammaSinEnclFast_spec hx (W := w + 16) (by omega) hw hS)
     (lnGammaBracketEncl_spec hX₁ ((if e.sign then e else 0) + 1) hw) h
 
 /-- **The bracket of `lnAbsGammaApproxOf` encloses the value strictly from below or is
@@ -572,6 +572,15 @@ theorem lnAbsGammaApproxOf_bracketConv {c : ℕ → Option Encl} {v : ℝ}
     rw [hb]
     rfl
 
+/-- **The sine of `gammaSinEnclFast` converges** at a non-integer: from the level `2 |exponent
+of x|` on it is `gammaSinEncl`. -/
+theorem gammaSinEnclFast_conv {x : AzBigExpFloat} {xv : ℝ} (hx : x.toVal = some (xv : EReal))
+    (hint : ∀ k : ℤ, xv ≠ k) : SinConv (fun w => gammaSinEnclFast x (w + 16) w) xv := by
+  obtain ⟨E, hE, hev⟩ := gammaSinEncl_conv hx hint
+  refine ⟨E, hE, ?_⟩
+  filter_upwards [hev, Filter.eventually_gt_atTop (2 * (expOf x).abs.toNat)] with w h hw
+  rwa [gammaSinEnclFast_eq x (w + 16) hw]
+
 /-- **The bracket of `ln |Γ(x)|` converges** at a negative float that is not an integer. -/
 theorem lnAbsGammaApprox_bracketConv {x : AzBigExpFloat} {xv : ℝ} (hx : x.toVal = some (xv : EReal))
     (hneg : xv < 0) (hint : ∀ k : ℤ, xv ≠ k) (e : AzInt) :
@@ -581,7 +590,7 @@ theorem lnAbsGammaApprox_bracketConv {x : AzBigExpFloat} {xv : ℝ} (hx : x.toVa
   refine lnAbsGammaApproxOf_bracketConv (lnAbsGammaReflect_conv hneg
     ((if e.sign then e else 0) + 1)
     (X := fun w => Encl.add (w + 32) (Encl.exact (-x)) (Encl.exact one)) (fun w => ?_)
-    (gammaSinEncl_conv hx hint))
+    (gammaSinEnclFast_conv hx hint))
   have : NeZero (w + 32) := ⟨by omega⟩
   have hu32 : (1 / 2 : ℝ) ^ (w + 32) ≤ 1 / 8 := half_pow_le_eighth (by omega)
   have := LEncl.add_exact (w := w + 32) (b := Encl.exact one) hu32

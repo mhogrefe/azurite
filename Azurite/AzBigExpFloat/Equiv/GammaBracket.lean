@@ -200,6 +200,81 @@ theorem gammaSinEncl_spec {x : AzBigExpFloat} {xv : ℝ} (hx : x.toVal = some (x
   · rename_i σ A hF
     exact gammaSinOfFrac_spec (gammaFracEncl_spec hx k hF) hW hw h
 
+/-- `sinOfEnclSmall` encloses `sin y` for `y` in a positive enclosure below `1`:
+`y₁ − y₁³/4 ≤ y − y³/6 < sin y ≤ y`. -/
+theorem sinOfEnclSmall_spec {Y : Encl} {y : ℝ} (hY : IsEnclPos Y y) (h1 : lt Y.2 one = true)
+    {W : ℕ} [NeZero W] : IsEncl (sinOfEnclSmall Y W) (Real.sin y) := by
+  obtain ⟨l, u, hl, hu, h0, hly, hyu⟩ := hY
+  have hu1 : u < 1 := (lt_eq_true_iff hu toVal_one').mp h1
+  obtain ⟨r1, hr1, hr1c⟩ := mulCeiling_err hl hl W (mul_nonneg h0.le h0.le)
+  obtain ⟨c, hc, hcc⟩ := mulCeiling_err hr1 hl W
+    (mul_nonneg ((mul_nonneg h0.le h0.le).trans hr1c.ge) h0.le)
+  have hsh := toVal_shiftLeft_of_toVal hc (AzInt.ofInt (-2))
+  rw [AzInt.toInt_ofInt] at hsh
+  obtain ⟨r, hr, hrle, -⟩ := subFloor_le hl hsh W
+  have hlc : l * l * l ≤ c := by
+    have := hr1c.ge
+    have := hcc.ge
+    nlinarith
+  have hy0 : 0 < y := h0.trans_le hly
+  have hy1 : y ≤ 1 := by linarith
+  have hsin := Real.sin_gt_sub_cube hy0
+  have hmono : l - l ^ 3 / 6 ≤ y - y ^ 3 / 6 := by
+    have hq : y ^ 2 + y * l + l ^ 2 ≤ 6 := by nlinarith
+    nlinarith [mul_nonneg (sub_nonneg.mpr hly) (by linarith : 0 ≤ 6 - (y ^ 2 + y * l + l ^ 2))]
+  have h4 : (2 : ℝ) ^ (-2 : ℤ) = 1 / 4 := by norm_num
+  refine ⟨r, u, hr, hu, ?_, (Real.sin_le hy0.le).trans hyu⟩
+  rw [h4] at hrle
+  nlinarith
+
+/-- `gammaSinEnclTiny` answers with the sign and a positive enclosure of `|sin (π x)|`. -/
+theorem gammaSinEnclTiny_spec {x : AzBigExpFloat} {xv : ℝ} (hx : x.toVal = some (xv : EReal))
+    {W : ℕ} (hW : 64 ≤ W) {neg : Bool} {S : Encl} (h : gammaSinEnclTiny x W = some (neg, S)) :
+    IsEnclPos S ((if neg then -1 else 1) * Real.sin (π * xv)) := by
+  have : NeZero W := ⟨by omega⟩
+  have hax : x.abs.toVal = some ((|xv| : ℝ) : EReal) := by
+    rw [toVal_abs, hx, Option.map_some]
+    congr 1
+  have hA : IsEncl0 (Encl.exact x.abs) |xv| :=
+    ⟨|xv|, |xv|, hax, hax, abs_nonneg _, le_rfl, le_rfl⟩
+  have hY := (hA.mul (w := W) (enclosesPos_pi hW).encloses0).encloses
+  unfold gammaSinEnclTiny at h
+  dsimp only at h
+  split_ifs at h with hc hp
+  rw [Option.some.injEq, Prod.mk.injEq] at h
+  obtain ⟨rfl, rfl⟩ := h
+  obtain ⟨hc1, hc2⟩ := Bool.and_eq_true_iff.mp hc
+  have hS := (sinOfEnclSmall_spec (hY.pos_of_lt hc1) hc2 (W := W)).pos_of_lt hp
+  convert hS using 1
+  rw [show |xv| * π = π * |xv| by ring]
+  by_cases hneg : xv < 0
+  · rw [ite_eq_left ((lt_eq_true_iff hx toVal_zero').mpr hneg), abs_of_neg hneg, mul_neg,
+      Real.sin_neg]
+    ring
+  · rw [ite_eq_right (fun h' => hneg ((lt_eq_true_iff hx toVal_zero').mp h')),
+      abs_of_nonneg (not_lt.mp hneg), one_mul]
+
+/-- `gammaSinEnclFast` answers with the sign and a positive enclosure of `|sin (π x)|`. -/
+theorem gammaSinEnclFast_spec {x : AzBigExpFloat} {xv : ℝ} (hx : x.toVal = some (xv : EReal))
+    {W : ℕ} (hW : 64 ≤ W) {w : ℕ} (hw : 64 ≤ w) {neg : Bool} {S : Encl}
+    (h : gammaSinEnclFast x W w = some (neg, S)) :
+    IsEnclPos S ((if neg then -1 else 1) * Real.sin (π * xv)) := by
+  unfold gammaSinEnclFast at h
+  split_ifs at h
+  · split at h
+    · rename_i r hr
+      rw [Option.some.injEq] at h
+      subst h
+      exact gammaSinEnclTiny_spec hx hW hr
+    · exact gammaSinEncl_spec hx hW hw h
+  · exact gammaSinEncl_spec hx hW hw h
+
+/-- For a fixed `x`, `gammaSinEnclFast` is `gammaSinEncl` at every level `w > 2 |exponent of x|`. -/
+theorem gammaSinEnclFast_eq (x : AzBigExpFloat) (W : ℕ) {w : ℕ}
+    (hw : 2 * (expOf x).abs.toNat < w) : gammaSinEnclFast x W w = gammaSinEncl x W w := by
+  unfold gammaSinEnclFast
+  rw [ite_eq_right (by omega)]
+
 /-! ### The core -/
 
 private theorem sign_mul_div {c s g a : ℝ} (hc : c = 1 ∨ c = -1) (hs : s ≠ 0) (hg : g ≠ 0) :

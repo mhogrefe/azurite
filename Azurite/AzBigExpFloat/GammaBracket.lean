@@ -37,6 +37,10 @@ Both functions come from the bracket of `ln Γ` (`AzBigExpFloat/LnGammaBracket.l
     `0`: with an integer `k` near `x` and `d = x − k` (an exact difference rounded once),
     `sin (π x) = (−1)^k sin (π d)`, and `sin (π |d|)` is `sinBracket` at the lower end of the
     enclosure of `π |d|`, widened by the width of that enclosure (the sine is 1-Lipschitz).
+    That bracket has an absolute width, so it is taken `sinLostBits` finer for a small `y`.
+    `gammaSinEnclFast` (used by `ln |Γ|`) skips it for a tiny `x`, `|x| < 2^(−(w/2 + 4))`:
+    `y − y³/4 < sin y ≤ y` (`sinOfEnclSmall`) has a relative width, at a cost independent of
+    the exponent of `x`.
 
 Nothing here is assumed about the size of the errors.  Each piece returns `none` when it cannot
 deliver a positive enclosure (a bracket of `ln Γ` wider than `1`, a sine whose lower end is not
@@ -112,6 +116,34 @@ def gammaSinEncl (x : AzBigExpFloat) (W w : Nat) : Option (Bool × Encl) :=
   match gammaFracEncl x k W with
   | none => none
   | some (σ, A) => gammaSinOfFrac σ k A W w
+
+/-- The enclosure `[y₁ − y₁³/4, y₂]` of `sin y` for `y ∈ Y = [y₁, y₂]` with `0 < y₁` and
+`y₂ ≤ 1` (`y − y³/4 < sin y ≤ y`): its relative width is about `y²/4` plus that of `Y`,
+whatever the size of `y`, where `sinOfEncl` needs as many extra bits as `y` is small. -/
+def sinOfEnclSmall (Y : Encl) (W : Nat) : Encl :=
+  let c := (mulPrecRound (mulPrecRound Y.1 Y.1 W .Ceiling).1 Y.1 W .Ceiling).1
+  ((subPrecRound Y.1 (c <<< AzInt.ofInt (-2)) W .Floor).1, Y.2)
+
+/-- The sign and a positive enclosure of `|sin (π x)|` for a small `x`, from `sinOfEnclSmall`
+at the enclosure of `π |x|`; `none` when that enclosure does not lie in `(0, 1)` or the result
+has no positive lower end. -/
+def gammaSinEnclTiny (x : AzBigExpFloat) (W : Nat) : Option (Bool × Encl) :=
+  let Y := Encl.mul W (Encl.exact x.abs) (Encl.pi W)
+  if (lt zero Y.1 && lt Y.2 one) = true then
+    let S := sinOfEnclSmall Y W
+    if lt zero S.1 then some (lt x zero, S) else none
+  else none
+
+/-- `gammaSinEncl` with a shortcut for a tiny `x`, `|x| < 2^(−(w/2 + 4))` (so `(π x)² < 2^(−w)`):
+`gammaSinEnclTiny`, at a cost independent of the exponent of `x`.  Beyond that, or if the
+shortcut does not answer, `gammaSinEncl`, whose cost then grows with the exponent only up to
+about `w/2` bits. -/
+def gammaSinEnclFast (x : AzBigExpFloat) (W w : Nat) : Option (Bool × Encl) :=
+  if ((expOf x).sign = false ∧ w / 2 + 4 ≤ (expOf x).abs.toNat) then
+    match gammaSinEnclTiny x W with
+    | some r => some r
+    | none => gammaSinEncl x W w
+  else gammaSinEncl x W w
 
 /-- The reflection formula on enclosures: from a positive enclosure `G` of `Γ(1 − x)` and the
 sign and a positive enclosure `S` of `|sin (π x)|`, the sign and a positive enclosure of

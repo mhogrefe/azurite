@@ -1586,6 +1586,9 @@ import Azurite.Probability.GeometricUnsigneds
 import Azurite.Probability.Moments
 import Azurite.Probability.StripedBits
 import Azurite.Probability.StripedMoments
+import Azurite.Probability.StripedPositiveUnsigneds
+import Azurite.Probability.StripedSigneds
+import Azurite.Probability.StripedUnsigneds
 import Azurite.Probability.UniformBits
 import Azurite.Probability.UniformInt
 import Azurite.Probability.UniformNonzeroSigned

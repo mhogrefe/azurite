@@ -110,9 +110,10 @@ comparison against the exact value, together with the sign of `Γ(x)` (`true`: p
 * **`x > 0`**: `lnGammaPrecRound`.
 * **`x < 0`** (not an integer): the reflection formula (DLMF 5.5.3)
   `Γ(x) Γ(1 − x) = π / sin (π x)`, as
-  `ln |Γ(x)| = ln (π / |sin (π x)|) − ln Γ(1 − x)`, with the sine of `gammaSinEncl`
+  `ln |Γ(x)| = ln (π / |sin (π x)|) − ln Γ(1 − x)`, with the sine of `gammaSinEnclFast`
   (`AzBigExpFloat/GammaBracket.lean`), which keeps its relative accuracy next to the poles and next
-  to `0`, and the bracket of `ln Γ` at the enclosure of `1 − x`.  Between two poles below `−2`
+  to `0` (for a tiny `x` by `y − y³/4 < sin y ≤ y`, at a cost independent of the exponent), and
+  the bracket of `ln Γ` at the enclosure of `1 − x`.  Between two poles below `−2`
   the value has two zeros, where the two terms cancel; Ziv's loop absorbs the bits lost there.
 * **Fuel.**  The loop has fuel (`lnGammaFuel`): the specification
   `lnAbsGammaPrecRound_eq_or` (`Equiv/LnGamma.lean`) is "correctly rounded, or `NaN`".
@@ -135,7 +136,7 @@ not an integer; `none` when the sine has no positive enclosure at this level. -/
 def lnAbsGammaNegEncl (x : AzBigExpFloat) (e : AzInt) (w : Nat) : Option Encl :=
   let e' := (if e.sign then e else 0) + 1
   let X₁ := Encl.add (w + 32) (Encl.exact (-x)) (Encl.exact one)
-  lnAbsGammaReflect (gammaSinEncl x (w + 16) w) (lnGammaBracketEncl X₁ e' w) w
+  lnAbsGammaReflect (gammaSinEnclFast x (w + 16) w) (lnGammaBracketEncl X₁ e' w) w
 
 /-- An optional enclosure as a pair of `Roundable`s, the lower end strictly below the value;
 the dummy bracket `[−1, 1]`, which is never accepted, when there is none. -/

@@ -237,6 +237,14 @@ private def viaGamma (x : AzBigExpFloat) (m : RoundingMode) : Bool :=
 -- nearest at the precision of the argument
 #guard lnAbsGamma (X "-0.5" 53) == ((L (X "-0.5" 53) 53).1.1, false)
 
+-- tiny negative arguments: the sine of the reflection formula by `y − y³/4 < sin y ≤ y`
+-- (`gammaSinEnclFast`), at a cost independent of the exponent; `ln |Γ(x)| ≈ −ln |x|`
+private def negTiny (e : Int) : AzBigExpFloat := -(one <<< AzInt.ofInt e)
+#guard Db (L (negTiny (-16000)) 20) == (("11090.36", .gt), false)
+#guard Db (L (negTiny (-1024000)) 20) == (("709783.0", .gt), false)
+#guard Db (L (negTiny (-1099511627776)) 20) == (("7.62123e11", .lt), false)
+#guard Db (L (negTiny (-200)) 53) == (("138.62943611198907", .gt), false)
+
 end LnAbsGammaTests
 
 -- explicit fuel; no fuel at the integers (ln (n − 1)! is irrational from 3 on)

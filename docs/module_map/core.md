@@ -162,7 +162,7 @@ The enclosures of `Γ(1/4)`, `Γ(1/3)`, Gauss's constant and the lemniscate cons
 <a id="core-26"></a>
 ### `AzBigExpFloat/LnGamma` (second part)
 
-**`ln \|Γ(x)\|` and the sign of `Γ(x)`** (the specification of MPFR's `mpfr_lgamma`): `lnAbsGammaPrecRound x p mode : (AzBigExpFloat × Ordering) × Bool`, `lnAbsGamma x`, `gammaSign x`. `lnGammaPrecRound` for `x > 0`; for `x < 0` the reflection formula `ln (π/\|sin πx\|) − ln Γ(1 − x)` on enclosures, fuel Ziv loop. `+∞` at `±∞` and the poles, `0` at `1`, `2`. | `Equiv/LnGamma`: `lnAbsGammaPrecRound_eq_or` (correctly rounded or `NaN`), `lnAbsGammaPrecRound_sign` (`true ↔ 0 < Γ(x)`) **2026-11-19**: `lnAbsGammaPrecRoundFuel`, `lnAbsGammaPrecRoundFuel_zivSpec`.
+**`ln \|Γ(x)\|` and the sign of `Γ(x)`** (the specification of MPFR's `mpfr_lgamma`): `lnAbsGammaPrecRound x p mode : (AzBigExpFloat × Ordering) × Bool`, `lnAbsGamma x`, `gammaSign x`. `lnGammaPrecRound` for `x > 0`; for `x < 0` the reflection formula `ln (π/\|sin πx\|) − ln Γ(1 − x)` on enclosures, fuel Ziv loop; the sine by `gammaSinEnclFast` (2026-12-06): for `\|x\| < 2^(−(w/2 + 4))`, `y − y³/4 < sin y ≤ y` (`sinOfEnclSmall`, `gammaSinEnclTiny`), so a tiny `x` costs no `\|e\|`-bit sine (`−2^(−1024000)`: 9 s → 30 ms). `+∞` at `±∞` and the poles, `0` at `1`, `2`. | `Equiv/LnGamma`: `lnAbsGammaPrecRound_eq_or` (correctly rounded or `NaN`), `lnAbsGammaPrecRound_sign` (`true ↔ 0 < Γ(x)`) **2026-11-19**: `lnAbsGammaPrecRoundFuel`, `lnAbsGammaPrecRoundFuel_zivSpec`; `gammaSinEnclFast_conv`. `Equiv/GammaBracket`: `sinOfEnclSmall_spec`, `gammaSinEnclTiny_spec`, `gammaSinEnclFast_spec`, `gammaSinEnclFast_eq` (it is `gammaSinEncl` beyond `w = 2 \|e\|`).
 
 <a id="core-27"></a>
 ### `AzBigExpFloat/LnGammaRat` (second part)
