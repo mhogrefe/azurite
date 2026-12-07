@@ -100,6 +100,56 @@ def checkNatEqPrimitiveFirst : String → Verdict := checkNatEqPrimitive true
 
 def checkNatEqPrimitiveSecond : String → Verdict := checkNatEqPrimitive false
 
+/-- The order relations that the `partial_cmp_abs` demos print between `|a|` and `|b|`, each with
+the test it makes of the comparison of `|a|` with `|b|`. (`=` and `≠` are read separately.) -/
+def absRelations : List (String × (Ordering → Bool)) :=
+  [(" < ", (· == .lt)), (" ≮ ", (· != .lt)), (" > ", (· == .gt)), (" ≯ ", (· != .gt)),
+    (" ≤ ", (· != .gt)), (" ≰ ", (· == .gt)), (" ≥ ", (· != .lt)), (" ≱ ", (· == .lt))]
+
+/-- `|n| op |p|` with the natural first (`first := true`), or `|p| op |n|`, where `op` is `=`,
+`≠`, `<`, `>`, `≤`, `≥`, or the negation of one of the last four, and `p` is an unsigned
+(`signed := false`) or signed primitive integer. `=` and `≠` are checked with `eqAbsUInt64` or
+`eqAbsInt64`, the others with `compareAbsUInt64` or `compareAbsInt64`. -/
+def checkNatAbsPrimitive (signed first : Bool) (line : String) : Verdict := do
+  let bars (s : String) : Except Failure String :=
+    let s := trim s
+    if s.startsWith "|" && s.endsWith "|" && s.length ≥ 2 then
+      pure (dropRightChars (dropChars s 1) 1)
+    else fail "an operand is not between bars"
+  let split (sep : String) : Option (String × String) :=
+    match line.splitOn sep with
+    | [x, y] => some (x, y)
+    | _ => none
+  let operands (x y : String) : Except Failure (AzNat × String) := do
+    let (n, p) := if first then (x, y) else (y, x)
+    let n ← expect "n" (parseAzNat (← bars n))
+    pure (n, ← bars p)
+  match split " = ", split " ≠ " with
+  | some (x, y), _ | _, some (x, y) =>
+    let expected := (split " = ").isSome
+    let (n, p) ← operands x y
+    let computed ← if signed then do pure (n.eqAbsInt64 (← parseInt64 p))
+      else do pure (n.eqAbsUInt64 (← parseUInt64 p))
+    expectEq "eq_abs" computed expected
+  | none, none =>
+    match absRelations.findSome? (fun (op, holds) => (split op).map (op, holds, ·)) with
+    | none => fail "not an `|a| op |b|` line"
+    | some (op, holds, x, y) =>
+      let (n, p) ← operands x y
+      let c ← if signed then do pure (n.compareAbsInt64 (← parseInt64 p))
+        else do pure (n.compareAbsUInt64 (← parseUInt64 p))
+      let c := if first then c else c.swap
+      if holds c then pure ()
+      else disagree s!"partial_cmp_abs: Azurite computed {orderingName c}, so not{op}"
+
+def checkNatAbsUnsigned : String → Verdict := checkNatAbsPrimitive false true
+
+def checkNatAbsUnsignedRev : String → Verdict := checkNatAbsPrimitive false false
+
+def checkNatAbsSigned : String → Verdict := checkNatAbsPrimitive true true
+
+def checkNatAbsSignedRev : String → Verdict := checkNatAbsPrimitive true false
+
 /-! ### Formatting -/
 
 /-- Rust's zero padding of a formatted number to width `w`: zeros go after the base prefix. -/

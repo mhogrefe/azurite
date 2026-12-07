@@ -52,6 +52,7 @@ def maxJoinedLines : Nat := 64
 
 /-- The modes, named after the Azurite type and operation each checks. -/
 def modes : List (String × Mode) := [
+  ("az_nat_constants", mode checkConstants),
   ("az_nat_add", mode checkAdd),
   ("az_nat_sub", mode checkSub),
   ("az_nat_saturating_sub", mode checkSaturatingSub),
@@ -114,6 +115,10 @@ def modes : List (String × Mode) := [
   ("az_nat_cmp_primitive_rev", mode checkNatCmpPrimitiveSecond),
   ("az_nat_eq_primitive", mode checkNatEqPrimitiveFirst),
   ("az_nat_eq_primitive_rev", mode checkNatEqPrimitiveSecond),
+  ("az_nat_abs_unsigned", mode checkNatAbsUnsigned),
+  ("az_nat_abs_unsigned_rev", mode checkNatAbsUnsignedRev),
+  ("az_nat_abs_signed", mode checkNatAbsSigned),
+  ("az_nat_abs_signed_rev", mode checkNatAbsSignedRev),
   ("az_nat_format", mode checkNatFormat),
   ("az_nat_to_string_base_upper", mode checkNatToStringBaseUpper),
   ("az_nat_from_limbs", mode checkNatFromLimbs),

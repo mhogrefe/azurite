@@ -69,6 +69,24 @@ namespace Azurite.Oracle
 
 open Azurite
 
+/-! ### Constants -/
+
+/-- `NAME = n`, for Malachite's constants `ZERO`, `ONE`, `TWO` and `MIN`, and `default() = n`:
+the numerals `0`, `1` and `2`, `⊥` (`OrderBot`), and `default` (`Inhabited`). -/
+def checkConstants (line : String) : Verdict := do
+  let (name, n) ← match line.splitOn " = " with
+    | [name, n] => pure (name, n)
+    | _ => fail "not a `NAME = n` line"
+  let n ← expect "n" (parseAzNat n)
+  let c : AzNat ← match name with
+    | "ZERO" => pure 0
+    | "ONE" => pure 1
+    | "TWO" => pure 2
+    | "MIN" => pure ⊥
+    | "default()" => pure default
+    | _ => fail s!"unknown constant {name}"
+  expectEq name c n
+
 /-! ### Operators -/
 
 /-- `x op y = z` for an infix operator on two naturals. -/
