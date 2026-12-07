@@ -714,6 +714,13 @@ import Azurite.AzFormula.Prenex
 import Azurite.AzFormula.ProjBasic
 import Azurite.AzFormula.Realization
 import Azurite.AzFormula.ToString
+import Azurite.AzGaussianInt.Basic
+import Azurite.AzGaussianInt.Conversion
+import Azurite.AzGaussianInt.Equiv.Basic
+import Azurite.AzGaussianInt.Equiv.Conversion
+import Azurite.AzGaussianInt.Equiv.Parse
+import Azurite.AzGaussianInt.Parse
+import Azurite.AzGaussianInt.ToString
 import Azurite.AzInt.Add
 import Azurite.AzInt.BalancedMod
 import Azurite.AzInt.Basic

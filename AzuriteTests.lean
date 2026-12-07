@@ -235,6 +235,8 @@ import Azurite.AzFormula.Tests.LeafFormula
 import Azurite.AzFormula.Tests.Posgcd
 import Azurite.AzFormula.Tests.Prenex
 import Azurite.AzFormula.Tests.ProjBasic
+import Azurite.AzGaussianInt.Tests.Conversion
+import Azurite.AzGaussianInt.Tests.Parse
 import Azurite.AzInt.Tests.BalancedMod
 import Azurite.AzInt.Tests.CompareProduct
 import Azurite.AzInt.Tests.CompareProducts

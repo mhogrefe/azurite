@@ -16,6 +16,8 @@ import Azurite.AzZModPow2.Inv
 import Azurite.AzZModPow2.Pow
 import Azurite.AzZModPow2.ToString
 import Azurite.AzZModPow2.Sqrt
+import Azurite.AzZModPow2.AddMul
+import Azurite.AzZModPow2.SumProduct
 
 /-!
 # Checks for Malachite's `mod_power_of_2_*` operations against `AzZModPow2`
@@ -63,6 +65,77 @@ def checkZModOp (op : String) (f : {k : Nat} → AzZModPow2 k → AzZModPow2 k �
   let a ← residue k "x" x
   let b ← residue k "y" y
   expectEq s!"x {op} y mod 2^k" (f a b).val z
+
+/-- The operands of a fused line modulo `2^k`: `x op y * z ≡ r mod 2^k` or
+`x op y * z * 2^s ≡ r mod 2^k` (`shl`), or `x.method(y, z, k) = r` or `x.method(y, z, s, k) = r`.
+Returns `(x, y, z, s, r, k)`. -/
+def fusedPow2Line (op method : String) (shl : Bool) (line : String) :
+    Except Failure (AzNat × AzNat × AzNat × Nat × AzNat × Nat) := do
+  let parts ← match congruenceLine line with
+    | .ok (lhs, r, k) => do
+      let (x, rest) ← match lhs.splitOn s!" {op} " with
+        | [x, rest] => pure (x, rest)
+        | _ => fail s!"not an `x {op} y * z` left-hand side"
+      match rest.splitOn " * ", shl with
+      | [y, z], false => pure (x, y, z, "0", toString r, toString k)
+      | [y, z, t], true =>
+        if t.startsWith "2^" then pure (x, y, z, dropChars t 2, toString r, toString k)
+        else fail "the last factor is not `2^s`"
+      | _, _ => fail s!"not an `x {op} y * z` left-hand side"
+    | .error _ => do
+      let (x, args, r) ← expect s!"an `x.{method}(…) = r` line" (methodCall line method)
+      match args, shl with
+      | [y, z, k], false => pure (x, y, z, "0", r, k)
+      | [y, z, t, k], true => pure (x, y, z, t, r, k)
+      | _, _ => fail s!"{method} takes the wrong number of arguments"
+  let (x, y, z, t, r, k) := parts
+  pure (← expect "x" (parseAzNat (stripRef x)), ← expect "y" (parseAzNat (stripRef y)),
+    ← expect "z" (parseAzNat (stripRef z)), ← expect "s" (parseNat t),
+    ← expect "r" (parseAzNat r), ← expect "k" (parseNat k))
+
+/-- `x + y z` (`x - y z`), times `2^s` for the `_shl` forms, modulo `2^k`, for Malachite's
+`mod_power_of_2_add_mul` and the rest, against `f`. -/
+def checkZModFused (op method : String) (shl : Bool)
+    (f : {k : Nat} → AzZModPow2 k → AzZModPow2 k → AzZModPow2 k → Nat → AzZModPow2 k)
+    (line : String) : Verdict := do
+  let (x, y, z, sh, r, k) ← fusedPow2Line op method shl line
+  let a ← residue k "x" x
+  let b ← residue k "y" y
+  let c ← residue k "z" z
+  expectEq method (f a b c sh).val r
+
+def checkZModAddMul : String → Verdict :=
+  checkZModFused "+" "mod_power_of_2_add_mul" false fun a b c _ => AzZModPow2.addMul a b c
+
+def checkZModSubMul : String → Verdict :=
+  checkZModFused "-" "mod_power_of_2_sub_mul" false fun a b c _ => AzZModPow2.subMul a b c
+
+def checkZModAddMulShl : String → Verdict :=
+  checkZModFused "+" "mod_power_of_2_add_mul_shl" true AzZModPow2.addMulShl
+
+def checkZModSubMulShl : String → Verdict :=
+  checkZModFused "-" "mod_power_of_2_sub_mul_shl" true AzZModPow2.subMulShl
+
+/-- `Natural::mod_power_of_2_sum((a, b, …), k) = r` or `…_product(…)`, against `AzZModPow2.sum`
+or `AzZModPow2.product` of the residues. -/
+def checkZModFold (name : String) (f : {k : Nat} → List (AzZModPow2 k) → AzZModPow2 k)
+    (line : String) : Verdict := do
+  let (args, r) ← expect s!"a `Natural::{name}(v, k) = r` line"
+    (functionCall line s!"Natural::{name}")
+  let (v, k) ← match args with
+    | [v, k] => pure (v, k)
+    | _ => fail s!"{name} takes two arguments"
+  let xs ← expect "v" (if (trim v).isEmpty then some []
+    else (splitTopLevel v ',').mapM fun x => parseAzNat (trim x))
+  let k ← expect "k" (parseNat k)
+  let r ← expect "r" (parseAzNat r)
+  let as ← xs.mapM (residue k "an element")
+  expectEq name (f as).val r
+
+def checkZModSum : String → Verdict := checkZModFold "mod_power_of_2_sum" AzZModPow2.sum
+
+def checkZModProduct : String → Verdict :=
+  checkZModFold "mod_power_of_2_product" AzZModPow2.product
 
 def checkZModAdd : String → Verdict := checkZModOp "+" AzZModPow2.add
 

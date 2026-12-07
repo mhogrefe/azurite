@@ -65,6 +65,7 @@ import Azurite.AzNat.DivVariants
 import Azurite.AzNat.DivExact
 import Azurite.AzNat.DivPrecomputed
 import Azurite.AzInt.BalancedMod
+import Azurite.AzNat.RingUnits
 
 /-!
 # Checks for Malachite's `Natural` against `AzNat`
@@ -477,6 +478,55 @@ def checkDivModPrecomputed : String → Verdict :=
 def checkBalancedMod : String → Verdict :=
   checkDivLike ["balanced_mod"] (fun x y => toString (AzNat.balancedMod x y))
     (fun s => (parseAzInt s).map toString)
+
+/-- `n is negative`, `n is zero`, or `n is positive`: `AzNat.sign`, `eq` for zero and `gt`
+otherwise (a natural is never negative). -/
+def checkNatSign (line : String) : Verdict := do
+  let (n, o) ← match line.splitOn " is " with
+    | [n, "negative"] => pure (n, Ordering.lt)
+    | [n, "zero"] => pure (n, Ordering.eq)
+    | [n, "positive"] => pure (n, Ordering.gt)
+    | _ => fail "not an `n is negative/zero/positive` line"
+  let n ← expect "n" (parseAzNat n)
+  expectEq "sign" (orderingName (AzNat.sign n)) (orderingName o)
+
+/-- `x is a unit` or `x is not a unit`: `AzNat.isUnit`, true only for 1. -/
+def checkNatIsUnit (line : String) : Verdict := do
+  let (n, e) ← if line.endsWith " is not a unit" then pure (dropRightChars line 14, false)
+    else if line.endsWith " is a unit" then pure (dropRightChars line 10, true)
+    else fail "not an `x is a unit` or `x is not a unit` line"
+  let n ← expect "x" (parseAzNat n)
+  expectEq "is_unit" (AzNat.isUnit n) e
+
+/-- `conjugate(x) = y`, or `(x).conjugate() = y` (the in-place demo's line, rewritten):
+`AzNat.conjugate`, the identity. -/
+def checkNatConjugate (line : String) : Verdict := do
+  let (x, y) ← match functionCall line "conjugate", methodCall line "conjugate" with
+    | some ([x], y), _ => pure (x, y)
+    | _, some (x, [], y) => pure (x, y)
+    | _, _ => fail "not a `conjugate(x) = y` line"
+  let x ← expect "x" (parseAzNat x)
+  let y ← expect "y" (parseAzNat y)
+  expectEq "conjugate" (AzNat.conjugate x) y
+
+/-- `(x).canonicalize_unit() = y`: `AzNat.canonicalizeUnit`, the identity on naturals. -/
+def checkNatCanonicalizeUnit (line : String) : Verdict := do
+  let (x, y) ← match methodCall line "canonicalize_unit" with
+    | some (x, [], y) => pure (x, y)
+    | _ => fail "not an `(x).canonicalize_unit() = y` line"
+  let x ← expect "x" (parseAzNat x)
+  let y ← expect "y" (parseAzNat y)
+  expectEq "canonicalize_unit" (AzNat.canonicalizeUnit x) y
+
+/-- `(x).canonical_unit_i_pow() = k`: `AzNat.canonicalUnitIPow`, the `k` with `x / i^k` canonical,
+which is 0 for every natural. -/
+def checkNatCanonicalUnitIPow (line : String) : Verdict := do
+  let (x, k) ← match methodCall line "canonical_unit_i_pow" with
+    | some (x, [], k) => pure (x, k)
+    | _ => fail "not an `(x).canonical_unit_i_pow() = k` line"
+  let x ← expect "x" (parseAzNat x)
+  let k ← expect "k" (parseNat k)
+  expectEq "canonical_unit_i_pow" (AzNat.canonicalUnitIPow x).val k
 
 def checkShrRound (line : String) : Verdict := do
   let (x, args, res) ← expect "an `x.shr_round(sh, rm) = (v, o)` line"

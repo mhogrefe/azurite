@@ -17,6 +17,8 @@ import Azurite.AzZMod.Pow
 import Azurite.AzZMod.Quad
 import Azurite.AzZMod.ToString
 import Azurite.AzZMod.Sqrt
+import Azurite.AzZMod.AddMul
+import Azurite.AzZMod.SumProduct
 import Azurite.AzNat.Prime.IsPrime
 
 /-!
@@ -59,6 +61,85 @@ def congruenceModLine (line : String) : Except Failure (String × AzNat × AzNat
   pure (lhs, z, m)
 
 /-! ### Ring operations -/
+
+/-- The naturals of a comma-separated list, as `stripRef` leaves Malachite's `(a, b, …)`. -/
+def parseNatListBody (s : String) : Option (List AzNat) :=
+  if (trim s).isEmpty then some [] else (splitTopLevel s ',').mapM fun x => parseAzNat (trim x)
+
+/-- The operands of a fused line: `x op y * z ≡ r mod m` or `x op y * z * 2^s ≡ r mod m`
+(`shl`), or `x.method(y, z, m) = r` or `x.method(y, z, s, m) = r`, the form of the `_ref` demos
+and, through `withOwnershipForms`, of the in-place ones. Returns `(x, y, z, s, r, m)`. -/
+def fusedModLine (op method : String) (shl : Bool) (line : String) :
+    Except Failure (AzNat × AzNat × AzNat × Nat × AzNat × AzNat) := do
+  let parts ← match congruenceModLine line with
+    | .ok (lhs, r, m) => do
+      let (x, rest) ← match lhs.splitOn s!" {op} " with
+        | [x, rest] => pure (x, rest)
+        | _ => fail s!"not an `x {op} y * z` left-hand side"
+      match rest.splitOn " * ", shl with
+      | [y, z], false => pure (x, y, z, "0", toString r, toString m)
+      | [y, z, t], true =>
+        if t.startsWith "2^" then pure (x, y, z, dropChars t 2, toString r, toString m)
+        else fail "the last factor is not `2^s`"
+      | _, _ => fail s!"not an `x {op} y * z` left-hand side"
+    | .error _ => do
+      let (x, args, r) ← expect s!"an `x.{method}(…) = r` line" (methodCall line method)
+      match args, shl with
+      | [y, z, m], false => pure (x, y, z, "0", r, m)
+      | [y, z, t, m], true => pure (x, y, z, t, r, m)
+      | _, _ => fail s!"{method} takes the wrong number of arguments"
+  let (x, y, z, t, r, m) := parts
+  pure (← expect "x" (parseAzNat (stripRef x)), ← expect "y" (parseAzNat (stripRef y)),
+    ← expect "z" (parseAzNat (stripRef z)), ← expect "s" (parseNat t),
+    ← expect "r" (parseAzNat r), ← expect "m" (parseAzNat (stripRef m)))
+
+/-- `x + y z` (`x - y z`), times `2^s` for the `_shl` forms, modulo `m`, for Malachite's
+`mod_add_mul`, `mod_sub_mul`, `mod_add_mul_shl`, and `mod_sub_mul_shl`, against `f`. -/
+def checkModFused (op method : String) (shl : Bool)
+    (f : {m : AzNat} → [NeZero m.toNat] → AzZMod m → AzZMod m → AzZMod m → Nat → AzZMod m)
+    (line : String) : Verdict := do
+  let (x, y, z, sh, r, m) ← fusedModLine op method shl line
+  let hm ← modulus m
+  have : NeZero m.toNat := hm.down
+  let a ← residueMod m "x" x
+  let b ← residueMod m "y" y
+  let c ← residueMod m "z" z
+  expectEq method (f a b c sh).val r
+
+def checkModAddMul : String → Verdict :=
+  checkModFused "+" "mod_add_mul" false fun a b c _ => AzZMod.addMul a b c
+
+def checkModSubMul : String → Verdict :=
+  checkModFused "-" "mod_sub_mul" false fun a b c _ => AzZMod.subMul a b c
+
+def checkModAddMulShl : String → Verdict :=
+  checkModFused "+" "mod_add_mul_shl" true AzZMod.addMulShl
+
+def checkModSubMulShl : String → Verdict :=
+  checkModFused "-" "mod_sub_mul_shl" true AzZMod.subMulShl
+
+/-- `Natural::mod_sum((a, b, …), m) = r` or `Natural::mod_product(…)`, against `AzZMod.sum` or
+`AzZMod.product` of the residues. -/
+def checkModFold (name : String)
+    (f : {m : AzNat} → [NeZero m.toNat] → List (AzZMod m) → AzZMod m) (line : String) :
+    Verdict := do
+  let (args, r) ← expect s!"a `Natural::{name}(v, m) = r` line"
+    (functionCall line s!"Natural::{name}")
+  let (v, m) ← match args with
+    | [v, m] => pure (v, m)
+    | _ => fail s!"{name} takes two arguments"
+  let xs ← expect "v" (parseNatListBody v)
+  let m ← expect "m" (parseAzNat m)
+  let r ← expect "r" (parseAzNat r)
+  let hm ← modulus m
+  have : NeZero m.toNat := hm.down
+  let as ← xs.mapM (residueMod m "an element")
+  expectEq name (f as).val r
+
+def checkModSum : String → Verdict := checkModFold "mod_sum" AzZMod.sum
+
+def checkModProduct : String → Verdict := checkModFold "mod_product" AzZMod.product
+
 
 /-- `x op y ≡ z mod m` for a ring operation of `AzZMod m`. -/
 def checkModOp (op : String)
