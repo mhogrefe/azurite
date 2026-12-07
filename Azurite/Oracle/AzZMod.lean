@@ -19,6 +19,7 @@ import Azurite.AzZMod.ToString
 import Azurite.AzZMod.Sqrt
 import Azurite.AzZMod.AddMul
 import Azurite.AzZMod.SumProduct
+import Azurite.AzZMod.DivList
 import Azurite.AzNat.Prime.IsPrime
 
 /-!
@@ -317,6 +318,33 @@ def checkModDiv (line : String) : Verdict := do
     let q ← expect "quotient" (parseAzNat q)
     let qr ← residueMod m "quotient" q
     expectEq "q·y mod m" (AzZMod.mul qr b).val a.val
+
+/-- `x.mod_div_list(y, m) = Some((start, stride, length))` or `None`: `AzZMod.divList`, which
+gives the least quotient, the stride `m / g`, and the count `g = gcd(y, m)` of the quotients of `x`
+by `y` modulo `m`, or `none` when `g ∤ x`. -/
+def checkModDivList (line : String) : Verdict := do
+  let (x, args, res) ← expect "an `x.mod_div_list(y, m) = r` line" (methodCall line "mod_div_list")
+  let (y, m) ← match args with
+    | [y, m] => pure (y, m)
+    | _ => fail "mod_div_list takes two arguments"
+  let x ← expect "x" (parseAzNat x)
+  let y ← expect "y" (parseAzNat y)
+  let m ← expect "m" (parseAzNat m)
+  let res ← expect "result" (parseOption res)
+  let printed ← match res with
+    | none => pure "None"
+    | some t => do
+      let (a, b, c) ← expect "(start, stride, length)" (parseTuple3 t)
+      pure s!"Some(({← expect "start" (parseAzNat a)}, {← expect "stride" (parseAzNat b)}, \
+        {← expect "length" (parseAzNat c)}))"
+  let hm ← modulus m
+  have : NeZero m.toNat := hm.down
+  let a ← residueMod m "x" x
+  let b ← residueMod m "y" y
+  let computed := match AzZMod.divList a b with
+    | none => "None"
+    | some (q, d, n) => s!"Some(({q.val}, {d}, {n}))"
+  expectEq "mod_div_list" computed printed
 
 /-- `x.mod_sqrt(m) = Some(y)` or `None`. Malachite documents that a returned value is always a
 root, the smaller of it and its negation, and that for a prime modulus a root is returned exactly
