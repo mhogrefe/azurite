@@ -309,7 +309,7 @@ theorem corr_four : stripedCorr 4 = 1 / 2 := by unfold stripedCorr; norm_num
 
 /-- **The variance** is `((2 + β)(4^n − 1) − 6β G_{2β})/(12(2 − β))`, `β = 1 − 2/m`. -/
 theorem variance_eq (hm : 1 < m) (hn : 1 ≤ n) :
-    variance intVal (stripedBits n m)
+    variance natVal (stripedBits n m)
       = ((2 + stripedCorr m) * (4 ^ n - 1)
           - 6 * stripedCorr m * geomSum (2 * stripedCorr m) n) / (12 * (2 - stripedCorr m)) := by
   have h1 := corr_lt_one hm
@@ -320,14 +320,14 @@ theorem variance_eq (hm : 1 < m) (hn : 1 ≤ n) :
 
 /-- **The variance for `m = 4`** is `(5 · 4^n − 6n − 5)/36`. -/
 theorem variance_four (hn : 1 ≤ n) :
-    variance intVal (stripedBits n 4) = (5 * 4 ^ n - 6 * n - 5) / 36 := by
+    variance natVal (stripedBits n 4) = (5 * 4 ^ n - 6 * n - 5) / 36 := by
   rw [variance_eq_moment (by norm_num) hn, corr_four, moment_two_half]
   ring
 
 /-- **The variance for `m ≠ 4`**, in closed form:
 `(2 + β) 4^n/(12(2 − β)) − (1 + 2β)/(12(1 − 2β)) + β (2β)^n/(2(1 − 2β)(2 − β))`. -/
 theorem variance_eq_of_ne_four (hm : 1 < m) (hm4 : m ≠ 4) (hn : 1 ≤ n) :
-    variance intVal (stripedBits n m)
+    variance natVal (stripedBits n m)
       = (2 + stripedCorr m) * 4 ^ n / (12 * (2 - stripedCorr m))
         - (1 + 2 * stripedCorr m) / (12 * (1 - 2 * stripedCorr m))
         + stripedCorr m * (2 * stripedCorr m) ^ n
@@ -350,14 +350,14 @@ theorem variance_eq_of_ne_four (hm : 1 < m) (hm4 : m ≠ 4) (hn : 1 ≤ n) :
 
 /-- **The fourth central moment for `m = 4`**. -/
 theorem centralMoment_four_four (hn : 1 ≤ n) :
-    centralMoment intVal 4 (stripedBits n 4)
+    centralMoment natVal 4 (stripedBits n 4)
       = (299 * 16 ^ n / 675 - 20 * n * 4 ^ n / 9 + 38 * 4 ^ n / 27 - 44 * n / 45 - 1249 / 675)
         / 16 := by
   rw [centralMoment_four_eq_moment (by norm_num) hn, corr_four, moment_four_half]
 
 /-- **The standard deviation**. -/
 theorem stdDev_eq (hm : 1 < m) (hn : 1 ≤ n) :
-    stdDev intVal (stripedBits n m)
+    stdDev natVal (stripedBits n m)
       = Real.sqrt (((2 + stripedCorr m) * (4 ^ n - 1)
           - 6 * stripedCorr m * geomSum (2 * stripedCorr m) n) / (12 * (2 - stripedCorr m))) := by
   rw [stdDev, variance_eq hm hn]
@@ -474,7 +474,7 @@ theorem tendsto_moment_four (hβ : |β| ≤ 1) :
 
 /-- **The variance grows like `4^n`**: `Var(X)/4^n → (2 + β)/(12(2 − β))`. -/
 theorem tendsto_variance (hm : 1 < m) :
-    Tendsto (fun n => variance intVal (stripedBits n m) / 4 ^ n) atTop
+    Tendsto (fun n => variance natVal (stripedBits n m) / 4 ^ n) atTop
       (𝓝 ((2 + stripedCorr m) / (12 * (2 - stripedCorr m)))) := by
   have hβ : |stripedCorr m| ≤ 1 := abs_le.mpr ⟨(neg_one_lt_corr hm).le, (corr_lt_one hm).le⟩
   have key := (tendsto_moment_two hβ).div_const 4
@@ -489,7 +489,7 @@ theorem tendsto_variance (hm : 1 < m) :
 
 /-- **The limiting excess kurtosis** is `3(2 − β)(6 + β)(8 + 7β)/(5(8 − β)(2 + β)²) − 3`. -/
 theorem tendsto_excessKurtosis (hm : 1 < m) :
-    Tendsto (fun n => excessKurtosis intVal (stripedBits n m)) atTop
+    Tendsto (fun n => excessKurtosis natVal (stripedBits n m)) atTop
       (𝓝 (3 * (2 - stripedCorr m) * (6 + stripedCorr m) * (8 + 7 * stripedCorr m)
         / (5 * (8 - stripedCorr m) * (2 + stripedCorr m) ^ 2) - 3)) := by
   have hl := neg_one_lt_corr hm

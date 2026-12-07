@@ -195,20 +195,25 @@ theorem isProbabilityMeasure (hm : 1 < m) : IsProbabilityMeasure (stripedSignBit
 shift by `2^n`. -/
 theorem measureReal_eq (hm : 1 < m) (s : Set ℤ) :
     (stripedSignBits n m).real s
-      = ((stripedBits n m).real s + (stripedBits n m).real {y | y - 2 ^ n ∈ s}) / 2 := by
+      = ((stripedBits n m).real {y | (y : ℤ) ∈ s}
+          + (stripedBits n m).real {y | (y : ℤ) - 2 ^ n ∈ s}) / 2 := by
   rw [← integral_indicator_one MeasurableSet.of_discrete,
-    ← integral_indicator_one (μ := stripedBits n m) (s := s) MeasurableSet.of_discrete,
-    ← integral_indicator_one (μ := stripedBits n m) (s := {y | y - 2 ^ n ∈ s})
+    ← integral_indicator_one (μ := stripedBits n m) (s := {y | (y : ℤ) ∈ s})
+      MeasurableSet.of_discrete,
+    ← integral_indicator_one (μ := stripedBits n m) (s := {y | (y : ℤ) - 2 ^ n ∈ s})
       MeasurableSet.of_discrete,
     integral_eq hm, StripedBits.integral_eq hm, StripedBits.integral_eq hm, ← expect_add]
   unfold StripedBits.expect
   rw [sum_div]
   refine sum_congr rfl fun x _ => ?_
-  have : ({y : ℤ | y - 2 ^ n ∈ s} : Set ℤ).indicator (1 : ℤ → ℝ) (x : ℤ)
+  have h1 : ({y : ℕ | (y : ℤ) ∈ s} : Set ℕ).indicator (1 : ℕ → ℝ) x
+      = s.indicator 1 (x : ℤ) := by
+    simp [Set.indicator]
+  have h2 : ({y : ℕ | (y : ℤ) - 2 ^ n ∈ s} : Set ℕ).indicator (1 : ℕ → ℝ) x
       = s.indicator 1 ((x : ℤ) - 2 ^ n) := by
     simp [Set.indicator]
   beta_reduce
-  rw [this]; ring
+  rw [h1, h2]; ring
 
 /-- **The point probabilities**: half the striped weight of the low bits. -/
 theorem measureReal_singleton (hm : 1 < m) (x : ℤ) :
@@ -217,16 +222,30 @@ theorem measureReal_singleton (hm : 1 < m) (x : ℤ) :
         else if -2 ^ n ≤ x then stripedWeight m n (x + 2 ^ n).toNat / 2 else 0 := by
   have hpow : ((2 ^ n : ℕ) : ℤ) = 2 ^ n := by push_cast; rfl
   have hpos : (0 : ℤ) < 2 ^ n := by positivity
-  rw [measureReal_eq hm, show {y : ℤ | y - 2 ^ n ∈ ({x} : Set ℤ)} = {x + 2 ^ n} by
-    ext y; simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff]; omega,
-    StripedBits.measureReal_singleton hm, StripedBits.measureReal_singleton hm]
+  rw [measureReal_eq hm]
   by_cases h0 : 0 ≤ x
-  · rw [ite_eq_left h0, ite_eq_left (by omega), ite_eq_left h0,
-      weight_eq_zero n (x + 2 ^ n).toNat (by omega), add_zero]
-  · rw [ite_eq_right h0, ite_eq_right h0]
+  · rw [show {y : ℕ | (y : ℤ) ∈ ({x} : Set ℤ)} = {x.toNat} by
+        ext y; simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff]; omega,
+      show {y : ℕ | (y : ℤ) - 2 ^ n ∈ ({x} : Set ℤ)} = {(x + 2 ^ n).toNat} by
+        ext y; simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff]; omega,
+      StripedBits.measureReal_singleton hm, StripedBits.measureReal_singleton hm,
+      ite_eq_left h0, weight_eq_zero n (x + 2 ^ n).toNat (by omega), add_zero]
+  · rw [show {y : ℕ | (y : ℤ) ∈ ({x} : Set ℤ)} = ∅ by
+        ext y
+        simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff, Set.mem_empty_iff_false,
+          iff_false]
+        omega,
+      measureReal_empty, ite_eq_right h0]
     by_cases h1 : -2 ^ n ≤ x
-    · rw [ite_eq_left (by omega), ite_eq_left h1, zero_add]
-    · rw [ite_eq_right (by omega), ite_eq_right h1]; norm_num
+    · rw [show {y : ℕ | (y : ℤ) - 2 ^ n ∈ ({x} : Set ℤ)} = {(x + 2 ^ n).toNat} by
+          ext y; simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff]; omega,
+        StripedBits.measureReal_singleton hm, ite_eq_left h1, zero_add]
+    · rw [show {y : ℕ | (y : ℤ) - 2 ^ n ∈ ({x} : Set ℤ)} = ∅ by
+          ext y
+          simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff, Set.mem_empty_iff_false,
+            iff_false]
+          omega,
+        measureReal_empty, ite_eq_right h1]; norm_num
 
 /-- **Symmetry** about `−1/2`: `P(−1 − x) = P(x)`. -/
 theorem measureReal_compl (hm : 1 < m) (x : ℤ) :

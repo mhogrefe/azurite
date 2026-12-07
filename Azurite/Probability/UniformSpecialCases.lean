@@ -32,11 +32,12 @@ Malachite's generators on a type of width `W`:
 
 * `random_negative_signeds`: `negativeSigneds W = uniformIcc (−2^(W−1)) (−1)`, the block
   `uniformBlock (−2^(W−1)) (W − 1)` (`negativeSigneds_eq`);
-* `random_natural_signeds`: `naturalSigneds W = uniformBits (W − 1)`;
+* `random_natural_signeds`: `naturalSigneds W`, `uniformBits (W − 1)` seen on the integers;
 * `random_signed_bit_chunks` with chunk size `c`: `signedBitChunks W c`, which is
-  `uniformBits c` for `c < W` and `uniformSigned W` for `c = W`;
-* `random_highest_bit_set_unsigneds`: `highestBitSetUnsigneds W = uniformIcc (2^(W−1)) (2^W − 1)`,
-  the block `uniformBlock (2^(W−1)) (W − 1)` (`highestBitSetUnsigneds_eq`).
+  `uniformBits c` seen on the integers for `c < W` and `uniformSigned W` for `c = W`;
+* `random_highest_bit_set_unsigneds`: `highestBitSetUnsigneds W`, the uniform distribution on
+  the naturals `2^(W−1), …, 2^W − 1`; seen on the integers it is the block
+  `uniformBlock (2^(W−1)) (W − 1)` (`highestBitSetUnsigneds_map`).
 -/
 
 open MeasureTheory ProbabilityTheory
@@ -51,15 +52,16 @@ noncomputable def uniformBlock (a : ℤ) (j : ℕ) : Measure ℤ := uniformIcc a
 noncomputable def negativeSigneds (W : ℕ) : Measure ℤ := uniformIcc (-2 ^ (W - 1)) (-1)
 
 /-- Malachite's `random_natural_signeds` on a type of width `W`. -/
-noncomputable def naturalSigneds (W : ℕ) : Measure ℤ := uniformBits (W - 1)
+noncomputable def naturalSigneds (W : ℕ) : Measure ℤ :=
+  (uniformBits (W - 1)).map (Nat.cast : ℕ → ℤ)
 
 /-- Malachite's `random_signed_bit_chunks` with chunk size `c ≤ W` on a type of width `W`. -/
 noncomputable def signedBitChunks (W c : ℕ) : Measure ℤ :=
-  if c < W then uniformBits c else uniformSigned W
+  if c < W then (uniformBits c).map (Nat.cast : ℕ → ℤ) else uniformSigned W
 
 /-- Malachite's `random_highest_bit_set_unsigneds` on a type of width `W`. -/
-noncomputable def highestBitSetUnsigneds (W : ℕ) : Measure ℤ :=
-  uniformIcc (2 ^ (W - 1)) (2 ^ W - 1)
+noncomputable def highestBitSetUnsigneds (W : ℕ) : Measure ℕ :=
+  uniformNatIcc (2 ^ (W - 1)) (2 ^ W - 1)
 
 namespace UniformBlock
 
@@ -140,13 +142,16 @@ theorem negativeSigneds_eq (W : ℕ) :
     negativeSigneds W = uniformBlock (-2 ^ (W - 1)) (W - 1) := by
   rw [negativeSigneds, uniformBlock]; congr 1; ring
 
-theorem highestBitSetUnsigneds_eq {W : ℕ} (hW : 1 ≤ W) :
-    highestBitSetUnsigneds W = uniformBlock (2 ^ (W - 1)) (W - 1) := by
+theorem highestBitSetUnsigneds_map {W : ℕ} (hW : 1 ≤ W) :
+    (highestBitSetUnsigneds W).map (Nat.cast : ℕ → ℤ) = uniformBlock (2 ^ (W - 1)) (W - 1) := by
   obtain ⟨i, rfl⟩ : ∃ i, W = i + 1 := ⟨W - 1, by omega⟩
-  rw [highestBitSetUnsigneds, uniformBlock, Nat.add_sub_cancel, pow_succ]
+  rw [highestBitSetUnsigneds, UniformNatIcc.map_cast, uniformBlock, Nat.add_sub_cancel,
+    Nat.cast_sub Nat.one_le_two_pow, pow_succ]
+  push_cast
   congr 1; ring
 
-theorem signedBitChunks_of_lt {W c : ℕ} (h : c < W) : signedBitChunks W c = uniformBits c := by
+theorem signedBitChunks_of_lt {W c : ℕ} (h : c < W) :
+    signedBitChunks W c = (uniformBits c).map (Nat.cast : ℕ → ℤ) := by
   rw [signedBitChunks, ite_eq_left h]
 
 theorem signedBitChunks_self (W : ℕ) : signedBitChunks W W = uniformSigned W := by
@@ -188,29 +193,37 @@ variable {W : ℕ}
 
 /-- `random_highest_bit_set_unsigneds`: each of `2^(W−1), …, 2^W − 1` has probability
 `2^(1−W)`. -/
-theorem measure_singleton (hW : 1 ≤ W) (x : ℤ) :
+theorem measure_singleton (hW : 1 ≤ W) (x : ℕ) :
     highestBitSetUnsigneds W {x}
       = if 2 ^ (W - 1) ≤ x ∧ x < 2 ^ W then ((2 : ℝ≥0∞) ^ (W - 1))⁻¹ else 0 := by
-  rw [highestBitSetUnsigneds_eq hW, UniformBlock.measure_singleton]
+  rw [← NatCast.map_singleton, highestBitSetUnsigneds_map hW, UniformBlock.measure_singleton]
   obtain ⟨i, rfl⟩ : ∃ i, W = i + 1 := ⟨W - 1, by omega⟩
   rw [Nat.add_sub_cancel, pow_succ]
-  congr 1; apply propext; constructor <;> rintro ⟨h1, h2⟩ <;> exact ⟨h1, by omega⟩
+  congr 1; apply propext
+  constructor <;> rintro ⟨h1, h2⟩
+  · exact ⟨by exact_mod_cast h1, by have : (x : ℤ) < 2 ^ i * 2 := by linarith
+                                    exact_mod_cast this⟩
+  · have h1' : ((2 ^ i : ℕ) : ℤ) ≤ x := by exact_mod_cast h1
+    have h2' : (x : ℤ) < ((2 ^ i * 2 : ℕ) : ℤ) := by exact_mod_cast h2
+    push_cast at h1' h2'
+    exact ⟨h1', by linarith⟩
 
 /-- The mean is `(3 · 2^(W−1) − 1)/2`. -/
 theorem mean_eq (hW : 1 ≤ W) :
-    ∫ x, intVal x ∂(highestBitSetUnsigneds W) = (3 * 2 ^ (W - 1) - 1) / 2 := by
-  rw [highestBitSetUnsigneds_eq hW, UniformBlock.mean_eq]; push_cast; ring
+    ∫ x, natVal x ∂(highestBitSetUnsigneds W) = (3 * 2 ^ (W - 1) - 1) / 2 := by
+  rw [← NatCast.mean_map, highestBitSetUnsigneds_map hW, UniformBlock.mean_eq]; push_cast; ring
 
 /-- The variance is `(4^(W−1) − 1)/12`. -/
 theorem variance_eq (hW : 1 ≤ W) :
-    variance intVal (highestBitSetUnsigneds W) = (4 ^ (W - 1) - 1) / 12 := by
-  rw [highestBitSetUnsigneds_eq hW, UniformBlock.variance_eq]
+    variance natVal (highestBitSetUnsigneds W) = (4 ^ (W - 1) - 1) / 12 := by
+  rw [← NatCast.variance_map, highestBitSetUnsigneds_map hW, UniformBlock.variance_eq]
 
 /-- For `W ≥ 2` the medians are exactly `[3 · 2^(W−2) − 1, 3 · 2^(W−2)]`. -/
 theorem isMedian_iff (hW : 2 ≤ W) (t : ℝ) :
-    IsMedian intVal (highestBitSetUnsigneds W) t
+    IsMedian natVal (highestBitSetUnsigneds W) t
       ↔ 3 * 2 ^ (W - 2) - 1 ≤ t ∧ t ≤ 3 * 2 ^ (W - 2) := by
-  rw [highestBitSetUnsigneds_eq (by omega), UniformBlock.isMedian_iff (by omega)]
+  rw [← NatCast.isMedian_map, highestBitSetUnsigneds_map (by omega),
+    UniformBlock.isMedian_iff (by omega)]
   obtain ⟨i, rfl⟩ : ∃ i, W = i + 2 := ⟨W - 2, by omega⟩
   simp only [show i + 2 - 1 = i + 1 by omega, show i + 2 - 2 = i by omega]
   push_cast
@@ -224,12 +237,12 @@ namespace NaturalSigneds
 variable {W : ℕ}
 
 /-- `random_natural_signeds` is `uniformBits (W − 1)`; its mean is `(2^(W−1) − 1)/2`. -/
-theorem mean_eq : ∫ x, intVal x ∂(naturalSigneds W) = (2 ^ (W - 1) - 1) / 2 :=
-  UniformBits.mean_eq (W - 1)
+theorem mean_eq : ∫ x, intVal x ∂(naturalSigneds W) = (2 ^ (W - 1) - 1) / 2 := by
+  rw [naturalSigneds, NatCast.mean_map, UniformBits.mean_eq]
 
 /-- The variance is `(4^(W−1) − 1)/12`. -/
-theorem variance_eq : variance intVal (naturalSigneds W) = (4 ^ (W - 1) - 1) / 12 :=
-  UniformBits.variance_eq (W - 1)
+theorem variance_eq : variance intVal (naturalSigneds W) = (4 ^ (W - 1) - 1) / 12 := by
+  rw [naturalSigneds, NatCast.variance_map, UniformBits.variance_eq]
 
 end NaturalSigneds
 

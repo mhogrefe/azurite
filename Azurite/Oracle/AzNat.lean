@@ -59,6 +59,12 @@ import Azurite.AzNat.AddMul
 import Azurite.AzNat.SubMul
 import Azurite.AzNat.MulAddMul
 import Azurite.AzNat.Average
+import Azurite.AzNat.MulShrRound
+import Azurite.AzNat.RoundToMultiple
+import Azurite.AzNat.DivVariants
+import Azurite.AzNat.DivExact
+import Azurite.AzNat.DivPrecomputed
+import Azurite.AzInt.BalancedMod
 
 /-!
 # Checks for Malachite's `Natural` against `AzNat`
@@ -347,6 +353,130 @@ def roundedShr (x : AzNat) (sh : Int) : Rounding → Except Failure (AzNat × Or
     if sh < 0 then pure (AzNat.shiftLeft x (-sh).toNat, .eq)
     else if AzNat.modPow2 x sh.toNat == (0 : AzNat) then pure (AzNat.shiftRight x sh.toNat, .eq)
     else disagree "Malachite printed an Exact shift that is not exact"
+
+/-- `x.mul_shr_round(y, k, rm) = (v, o)`: `AzNat.mulShrRound x y k`, `xy / 2^k` rounded. Under
+`Exact`, Malachite only prints a line when the quotient is exact. -/
+def checkMulShrRound (line : String) : Verdict := do
+  let (x, args, res) ← expect "an `x.mul_shr_round(y, k, rm) = (v, o)` line"
+    (methodCall line "mul_shr_round")
+  let (y, k, rm) ← match args with
+    | [y, k, rm] => pure (y, k, rm)
+    | _ => fail "mul_shr_round takes three arguments"
+  let x ← expect "x" (parseAzNat x)
+  let y ← expect "y" (parseAzNat y)
+  let k ← expect "k" (parseNat k)
+  let rm ← expect "rounding mode" (parseRounding rm)
+  let (v, o) ← expect "(value, ordering)" (parseTuple2 res)
+  let v ← expect "value" (parseAzNat v)
+  let o ← expect "ordering" (parseOrdering o)
+  let (av, ao) ← match rm with
+    | .mode m => pure (AzNat.mulShrRound x y k m)
+    | .exact =>
+      let r := AzNat.mulShrRound x y k .Floor
+      if r.2 == .eq then pure r
+      else disagree "Malachite printed an Exact quotient that is not exact"
+  expectEq "mul_shr_round" (pairString av ao) (pairString v o)
+
+/-- `r` from `f mode`, or under `Exact` the result in `Floor` if it is exact: Malachite only prints
+an `Exact` line when no rounding is needed. -/
+def roundedOrExact (what : String) (f : RoundingMode → AzNat × Ordering) :
+    Rounding → Except Failure (AzNat × Ordering)
+  | .mode m => pure (f m)
+  | .exact =>
+    let r := f .Floor
+    if r.2 == .eq then pure r else disagree s!"Malachite printed an Exact {what} that is not exact"
+
+/-- `x.round_to_multiple(y, rm) = (v, o)`: `AzNat.roundToMultiple x y rm`. For `y = 0`, Azurite
+gives `(0, Less)` for a nonzero `x` in every mode; Malachite panics where `rm` rounds away from
+zero, and agrees in the other modes. -/
+def checkRoundToMultiple (line : String) : Verdict := do
+  let (x, args, res) ← expect "an `x.round_to_multiple(y, rm) = (v, o)` line"
+    (methodCall line "round_to_multiple")
+  let (y, rm) ← match args with
+    | [y, rm] => pure (y, rm)
+    | _ => fail "round_to_multiple takes two arguments"
+  let x ← expect "x" (parseAzNat x)
+  let y ← expect "y" (parseAzNat y)
+  let rm ← expect "rounding mode" (parseRounding rm)
+  let (v, o) ← expect "(value, ordering)" (parseTuple2 res)
+  let v ← expect "value" (parseAzNat v)
+  let o ← expect "ordering" (parseOrdering o)
+  let (av, ao) ← roundedOrExact "multiple" (AzNat.roundToMultiple x y) rm
+  expectEq "round_to_multiple" (pairString av ao) (pairString v o)
+
+/-- `x.round_to_multiple_of_power_of_2(k, rm) = (v, o)`: `AzNat.roundToMultipleOfPowerOf2`. -/
+def checkRoundToMultipleOfPowerOf2 (line : String) : Verdict := do
+  let (x, args, res) ← expect "an `x.round_to_multiple_of_power_of_2(k, rm) = (v, o)` line"
+    (methodCall line "round_to_multiple_of_power_of_2")
+  let (k, rm) ← match args with
+    | [k, rm] => pure (k, rm)
+    | _ => fail "round_to_multiple_of_power_of_2 takes two arguments"
+  let x ← expect "x" (parseAzNat x)
+  let k ← expect "k" (parseNat k)
+  let rm ← expect "rounding mode" (parseRounding rm)
+  let (v, o) ← expect "(value, ordering)" (parseTuple2 res)
+  let v ← expect "value" (parseAzNat v)
+  let o ← expect "ordering" (parseOrdering o)
+  let (av, ao) ← roundedOrExact "multiple" (AzNat.roundToMultipleOfPowerOf2 x k) rm
+  expectEq "round_to_multiple_of_power_of_2" (pairString av ao) (pairString v o)
+
+/-- `x.method(y) = r` with two natural operands, the result read by `parseResult` and compared as
+a string; the method is any of `methods` (the first is the name used in messages). -/
+def checkDivLike {α : Type} [ToString α] (methods : List String) (f : AzNat → AzNat → α)
+    (parseResult : String → Option α) (line : String) : Verdict := do
+  let method := methods.headD ""
+  let (x, args, res) ← expect s!"an `x.{method}(y) = r` line"
+    (methods.findSome? (methodCall line ·))
+  let y ← match args with
+    | [y] => pure y
+    | _ => fail s!"{method} takes one argument"
+  let x ← expect "x" (parseAzNat x)
+  let y ← expect "y" (parseAzNat y)
+  let r ← expect "result" (parseResult res)
+  expectEq method (toString (f x y)) (toString r)
+
+/-- A `(a, b)` pair of naturals, rendered as Rust's `Debug` prints it. -/
+def parseNatPairString (s : String) : Option String := do
+  let (a, b) ← parseTuple2 s
+  pure s!"({← parseAzNat a}, {← parseAzNat b})"
+
+/-- `x.checked_div(y) = Some(q)` or `None`: `AzNat.checkedDiv`. -/
+def checkCheckedDiv : String → Verdict :=
+  checkDivLike ["checked_div"] (fun x y => optionString (AzNat.checkedDiv x y))
+    (fun s => do
+      match ← parseOption s with
+      | some q => pure (optionString (some (← parseAzNat q)))
+      | none => pure "None")
+
+/-- `x.ceiling_div_neg_mod(y) = (q, r)`, with `q = ⌈x/y⌉` and `r = qy - x`:
+`AzNat.ceilingDivNegMod`. The in-place demo's method is `ceiling_div_assign_neg_mod`, whose
+line `withOwnershipForms` rewrites to the same pair. -/
+def checkCeilingDivNegMod : String → Verdict :=
+  checkDivLike ["ceiling_div_neg_mod", "ceiling_div_assign_neg_mod"]
+    (fun x y => let (q, r) := AzNat.ceilingDivNegMod x y; s!"({q}, {r})") parseNatPairString
+
+/-- `x.neg_mod(y) = r`, `r = y⌈x/y⌉ - x`: `AzNat.negMod`. -/
+def checkNegMod : String → Verdict :=
+  checkDivLike ["neg_mod"] (fun x y => toString (AzNat.negMod x y))
+    (fun s => (parseAzNat s).map toString)
+
+/-- `x.div_exact(y) = q`, for `y` dividing `x`: `AzNat.divExact`. -/
+def checkDivExact : String → Verdict :=
+  checkDivLike ["div_exact"] (fun x y => toString (AzNat.divExact x y))
+    (fun s => (parseAzNat s).map toString)
+
+/-- `x.div_mod_precomputed(y) = (q, r)` (rows recorded by Malachite's unit tests, which check it
+against `div_mod`): `AzNat.DivPrecomputed.make y`, then its `divMod`. -/
+def checkDivModPrecomputed : String → Verdict :=
+  checkDivLike ["div_mod_precomputed"]
+    (fun x y => let (q, r) := (AzNat.DivPrecomputed.make y).divMod x; s!"({q}, {r})")
+    parseNatPairString
+
+/-- `x.balanced_mod(y) = r` (rows recorded by Malachite's unit tests), `r` in `(-y/2, y/2]`:
+`AzNat.balancedMod`, an `AzInt`. Malachite panics for `y = 0`, so no row has it. -/
+def checkBalancedMod : String → Verdict :=
+  checkDivLike ["balanced_mod"] (fun x y => toString (AzNat.balancedMod x y))
+    (fun s => (parseAzInt s).map toString)
 
 def checkShrRound (line : String) : Verdict := do
   let (x, args, res) ← expect "an `x.shr_round(sh, rm) = (v, o)` line"

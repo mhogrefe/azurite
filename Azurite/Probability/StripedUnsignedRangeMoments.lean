@@ -491,7 +491,7 @@ theorem upper_excess (h : ℝ → ℝ) (h0 : h 0 = 0) : ∀ i : ℕ,
 /-- **The law as sums over the bits**: for every `g`, `E[g(X)]` is the average of `g(a)` and
 `g(b)` plus the sums over the bits where the value leaves the bits of `a` or of `b`. -/
 theorem integral_eq_sums (hm : 1 < m) (hab : a < b) (g : ℝ → ℝ) :
-    ∫ x, g (intVal x) ∂(stripedUnsignedInclusiveRange a b m)
+    ∫ x, g (natVal x) ∂(stripedUnsignedInclusiveRange a b m)
       = (g a + g b) / 2
         + (stripedRangeLowerSum m a (fun j => stripedChainExpect m j (some true)
               fun y => g (a + (2 ^ j - ((a % 2 ^ j : ℕ) : ℝ) + y)) - g a)
@@ -538,32 +538,32 @@ theorem integral_eq_sums (hm : 1 < m) (hab : a < b) (g : ℝ → ℝ) :
   simp only [hα, hβ, zero_ne_one, decide_false, decide_true, Bool.and_false, Bool.not_false,
     Bool.not_true, Bool.and_self, ↓reduceIte, e1, e2, e3, e4, stripedBitFactor]
   have hlow : ∑ x ∈ range (2 ^ k), stripedRangeStep m a b k true false (some false) x
-        * g (intVal ((x : ℤ) + (P : ℤ)))
+        * g (natVal (x + P))
       = stripedRangeLowerSum m a (fun j => stripedChainExpect m j (some true)
           fun y => g (a + (2 ^ j - ((a % 2 ^ j : ℕ) : ℝ) + y)) - g a) k + g a := by
     have hterm : ∀ x ∈ range (2 ^ k), stripedRangeStep m a b k true false (some false) x
-          * g (intVal ((x : ℤ) + (P : ℤ)))
+          * g (natVal (x + P))
         = stripedRangeStep m a b k true false (some false) x
             * (g ((a : ℝ) + ((x : ℝ) - ((a % 2 ^ k : ℕ) : ℝ))) - g a)
           + stripedRangeStep m a b k true false (some false) x * g a := by
       intro x _
-      rw [show intVal ((x : ℤ) + (P : ℤ)) = (a : ℝ) + ((x : ℝ) - ((a % 2 ^ k : ℕ) : ℝ)) by
-        rw [hA]; simp only [intVal]; push_cast; ring]
+      rw [show natVal (x + P) = (a : ℝ) + ((x : ℝ) - ((a % 2 ^ k : ℕ) : ℝ)) by
+        rw [hA]; simp only [natVal]; push_cast; ring]
       ring
     rw [sum_congr rfl hterm, sum_add_distrib, ← sum_mul, hsL, one_mul, hL]
   have hhigh : ∑ x ∈ range (2 ^ k), stripedRangeStep m a b k false true (some true) x
-        * g (intVal (((2 ^ k + x : ℕ) : ℤ) + (P : ℤ)))
+        * g (natVal (2 ^ k + x + P))
       = stripedRangeUpperSum m b (fun j => stripedChainExpect m j (some false)
           fun y => g (b - (2 ^ j + ((b % 2 ^ j : ℕ) : ℝ) - y)) - g b) k + g b := by
     have hterm : ∀ x ∈ range (2 ^ k), stripedRangeStep m a b k false true (some true) x
-          * g (intVal (((2 ^ k + x : ℕ) : ℤ) + (P : ℤ)))
+          * g (natVal (2 ^ k + x + P))
         = stripedRangeStep m a b k false true (some true) x
             * (g ((b : ℝ) - (((b % 2 ^ k : ℕ) : ℝ) - (x : ℝ))) - g b)
           + stripedRangeStep m a b k false true (some true) x * g b := by
       intro x _
-      rw [show intVal (((2 ^ k + x : ℕ) : ℤ) + (P : ℤ))
+      rw [show natVal (2 ^ k + x + P)
           = (b : ℝ) - (((b % 2 ^ k : ℕ) : ℝ) - (x : ℝ)) by
-        rw [hB]; simp only [intVal]; push_cast; ring]
+        rw [hB]; simp only [natVal]; push_cast; ring]
       ring
     rw [sum_congr rfl hterm, sum_add_distrib, ← sum_mul, hsU, one_mul, hU]
   rw [hlow, hhigh]
@@ -571,7 +571,7 @@ theorem integral_eq_sums (hm : 1 < m) (hab : a < b) (g : ℝ → ℝ) :
 
 /-- **The mean** is the midpoint plus a correction: `(a + b)/2 + (L₁ − U₁)/2`. -/
 theorem mean_eq (hm : 1 < m) (hab : a < b) :
-    ∫ x, intVal x ∂(stripedUnsignedInclusiveRange a b m)
+    ∫ x, natVal x ∂(stripedUnsignedInclusiveRange a b m)
       = ((a : ℝ) + b) / 2
         + (stripedRangeLower1 m a (rangeDiffBits a b - 1)
           - stripedRangeUpper1 m b (rangeDiffBits a b - 1)) / 2 := by
@@ -598,7 +598,7 @@ theorem mean_eq (hm : 1 < m) (hab : a < b) :
 /-- **The variance**:
 `(b − a)²/4 − (b − a)(L₁ + U₁)/2 − (L₁ − U₁)²/4 + (L₂ + U₂)/2`. -/
 theorem variance_eq (hm : 1 < m) (hab : a < b) :
-    variance intVal (stripedUnsignedInclusiveRange a b m)
+    variance natVal (stripedUnsignedInclusiveRange a b m)
       = ((b : ℝ) - a) ^ 2 / 4
         - ((b : ℝ) - a) * (stripedRangeLower1 m a (rangeDiffBits a b - 1)
           + stripedRangeUpper1 m b (rangeDiffBits a b - 1)) / 2
@@ -610,7 +610,7 @@ theorem variance_eq (hm : 1 < m) (hab : a < b) :
   unfold centralMoment
   simp only [Pi.pow_apply, Pi.sub_apply]
   have hmean := mean_eq (m := m) hm hab
-  set M := ∫ x, intVal x ∂(stripedUnsignedInclusiveRange a b m) with hM
+  set M := ∫ x, natVal x ∂(stripedUnsignedInclusiveRange a b m) with hM
   have h := integral_eq_sums (m := m) hm hab (fun r => (r - M) ^ 2)
   rw [h]
   have hl : (fun j => stripedChainExpect m j (some true)

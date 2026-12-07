@@ -24,6 +24,9 @@ Mathlib has the mean (`∫ x, X x ∂μ`), `ProbabilityTheory.variance` and
 * `stdDev X μ = √Var[X]`;
 * `skewness X μ = E[(X − E X)³] / σ³`;
 * `excessKurtosis X μ = E[(X − E X)⁴] / σ⁴ − 3` (zero for a normal distribution).
+
+`natVal` and `intVal` are the values of a natural number and of an integer as real random
+variables.
 -/
 
 open MeasureTheory ProbabilityTheory
@@ -42,6 +45,12 @@ def IsMode {α : Type*} [MeasurableSpace α] (μ : Measure α) (x : α) : Prop :
 half at or above it. -/
 def IsMedian (X : Ω → ℝ) (μ : Measure Ω) (m : ℝ) : Prop :=
   (2⁻¹ : ℝ≥0∞) ≤ μ {ω | X ω ≤ m} ∧ (2⁻¹ : ℝ≥0∞) ≤ μ {ω | m ≤ X ω}
+
+/-- The value of a natural number, as a real random variable. -/
+def natVal (n : ℕ) : ℝ := n
+
+/-- The value of an integer, as a real random variable. -/
+def intVal (k : ℤ) : ℝ := k
 
 /-- The standard deviation `√Var[X]`. -/
 noncomputable def stdDev (X : Ω → ℝ) (μ : Measure Ω) : ℝ := Real.sqrt (variance X μ)

@@ -19,9 +19,9 @@ public import Mathlib.Probability.Moments.Basic
 # The discrete uniform distribution on an integer range
 
 `uniformIcc a b` is the uniform probability measure on the integers `a, a + 1, …, b`
-(`a ≤ b`), the distribution of Malachite's `random_unsigned_inclusive_range(a, b)` and
-`random_signed_inclusive_range(a, b)`; with `b − 1` for `b`, of `random_unsigned_range` and
-`random_signed_range`; and `uniformIcc 0 (n − 1)` is that of `random_unsigneds_less_than(n)`.
+(`a ≤ b`), the distribution of Malachite's `random_signed_inclusive_range(a, b)` and, with
+`b − 1` for `b`, of `random_signed_range`. The unsigned generators have the same distribution on
+the naturals, `uniformNatIcc` (`Azurite.Probability.UniformNat`).
 With `n = b − a + 1` values, `X` the identity (as a real):
 
 * each of the `n` values has probability `1/n`, every other integer `0` (`measure_singleton`);
@@ -42,9 +42,6 @@ namespace Azurite.Probability
 
 /-- The uniform distribution on the integers `a, a + 1, …, b`. -/
 noncomputable def uniformIcc (a b : ℤ) : Measure ℤ := Measure.uniformOfFinset (Icc a b)
-
-/-- The value of an integer, as a real random variable. -/
-def intVal (k : ℤ) : ℝ := k
 
 namespace UniformIcc
 

@@ -59,9 +59,6 @@ open scoped ENNReal NNReal
 
 namespace Azurite.Probability
 
-/-- The value of a natural number, as a real random variable. -/
-def natVal (n : ℕ) : ℝ := n
-
 /-- The success probability `1/(1 + μ)` of the geometric distribution on `0, 1, …` with mean
 `μ`. -/
 noncomputable def geometricSuccessProb (μ : ℝ≥0) : unitInterval :=

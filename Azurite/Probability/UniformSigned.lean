@@ -89,9 +89,9 @@ theorem mean_eq : ∫ x, intVal x ∂(uniformSigned k) = -1 / 2 := by
 /-- **Translation invariance**: every central moment equals that of `uniformBits k`, the same
 number `2^k` of consecutive values. -/
 theorem centralMoment_eq_uniformBits (hk : 1 ≤ k) (p : ℕ) :
-    centralMoment intVal p (uniformSigned k) = centralMoment intVal p (uniformBits k) := by
+    centralMoment intVal p (uniformSigned k) = centralMoment natVal p (uniformBits k) := by
   rw [uniformSigned, uniformBits, UniformIcc.centralMoment_eq (le k),
-    UniformIcc.centralMoment_eq (UniformBits.le k), count_eq hk, UniformBits.count_eq]
+    UniformNatIcc.centralMoment_eq (UniformBits.le k), count_eq hk, UniformBits.count_eq]
 
 /-- **The variance** is `(4^k − 1)/12`. -/
 theorem variance_eq (hk : 1 ≤ k) : variance intVal (uniformSigned k) = (4 ^ k - 1) / 12 := by

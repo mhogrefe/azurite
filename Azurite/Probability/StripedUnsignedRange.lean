@@ -93,20 +93,20 @@ noncomputable def stripedRangeStep (m : ℝ) (a b : ℕ) : ℕ → Bool → Bool
     else 0
 
 /-- The distribution of the `d = rangeDiffBits a b` low bits. -/
-noncomputable def stripedRangeSuffix (a b : ℕ) (m : ℝ) : Measure ℤ :=
+noncomputable def stripedRangeSuffix (a b : ℕ) (m : ℝ) : Measure ℕ :=
   ∑ s ∈ range (2 ^ rangeDiffBits a b),
     ENNReal.ofReal (stripedRangeStep m a b (rangeDiffBits a b) true true none s)
-      • Measure.dirac (s : ℤ)
+      • Measure.dirac s
 
 /-- Malachite's `striped_random_unsigned_inclusive_range(a, b, m)`, for `a ≤ b`: the common
 prefix of `a` and `b` followed by the low bits of `stripedRangeSuffix`. -/
-noncomputable def stripedUnsignedInclusiveRange (a b : ℕ) (m : ℝ) : Measure ℤ :=
+noncomputable def stripedUnsignedInclusiveRange (a b : ℕ) (m : ℝ) : Measure ℕ :=
   (stripedRangeSuffix a b m).map fun y =>
-    y + ((a / 2 ^ rangeDiffBits a b * 2 ^ rangeDiffBits a b : ℕ) : ℤ)
+    y + a / 2 ^ rangeDiffBits a b * 2 ^ rangeDiffBits a b
 
 /-- Malachite's `striped_random_unsigned_range(a, b, m)`, for `a < b`: the values in
 `[a, b − 1]`. -/
-noncomputable def stripedUnsignedRange (a b : ℕ) (m : ℝ) : Measure ℤ :=
+noncomputable def stripedUnsignedRange (a b : ℕ) (m : ℝ) : Measure ℕ :=
   stripedUnsignedInclusiveRange a (b - 1) m
 
 namespace StripedRange
@@ -361,7 +361,7 @@ instance : IsFiniteMeasure (stripedRangeSuffix a b m) := by
   unfold stripedRangeSuffix; infer_instance
 
 /-- Integrals against the distribution of the low bits. -/
-theorem suffix_integral_eq (hm : 1 < m) (g : ℤ → ℝ) :
+theorem suffix_integral_eq (hm : 1 < m) (g : ℕ → ℝ) :
     ∫ x, g x ∂(stripedRangeSuffix a b m)
       = ∑ s ∈ range (2 ^ rangeDiffBits a b),
           stripedRangeStep m a b (rangeDiffBits a b) true true none s * g s := by
@@ -386,7 +386,7 @@ theorem isProbabilityMeasure (hm : 1 < m) (hab : a ≤ b) :
 
 /-- The probability of a suffix. -/
 theorem suffix_real_singleton (hm : 1 < m) {s : ℕ} (hs : s < 2 ^ rangeDiffBits a b) :
-    (stripedRangeSuffix a b m).real {(s : ℤ)}
+    (stripedRangeSuffix a b m).real {s}
       = stripedRangeStep m a b (rangeDiffBits a b) true true none s := by
   rw [← integral_indicator_one (measurableSet_singleton _), suffix_integral_eq hm,
     sum_eq_single s]
@@ -413,7 +413,7 @@ theorem step_eq_zero_of_gt {s : ℕ} (hs : s < 2 ^ rangeDiffBits a b)
 
 /-- **`a = b`**: the point mass at `a`. -/
 theorem eq_dirac (a : ℕ) (m : ℝ) :
-    stripedUnsignedInclusiveRange a a m = Measure.dirac (a : ℤ) := by
+    stripedUnsignedInclusiveRange a a m = Measure.dirac a := by
   unfold stripedUnsignedInclusiveRange stripedRangeSuffix
   rw [diffBits_self]
   simp [stripedRangeStep, Measure.map_dirac]
@@ -434,8 +434,8 @@ theorem sum_step_lower_half {k : ℕ}
 `c = ⌊a/2^d⌋ 2^d + 2^(d−1)` have probability `1/2`. -/
 theorem measureReal_lt_split (hm : 1 < m) (hab : a < b) :
     (stripedUnsignedInclusiveRange a b m).real
-        {y | y < ((a / 2 ^ rangeDiffBits a b * 2 ^ rangeDiffBits a b
-          + 2 ^ (rangeDiffBits a b - 1) : ℕ) : ℤ)} = 1 / 2 := by
+        {y | y < a / 2 ^ rangeDiffBits a b * 2 ^ rangeDiffBits a b
+          + 2 ^ (rangeDiffBits a b - 1)} = 1 / 2 := by
   obtain ⟨k, hk, hα, hβ⟩ := top_bits hab
   have h2 : 2 ^ (k + 1) = 2 ^ k + 2 ^ k := by ring
   unfold stripedUnsignedInclusiveRange
@@ -445,8 +445,7 @@ theorem measureReal_lt_split (hm : 1 < m) (hab : a < b) :
   set P : ℕ := a / 2 ^ (k + 1) * 2 ^ (k + 1) with hP
   rw [h2, sum_range_add, ← sum_step_lower_half (m := m) hα hβ]
   have hz : ∑ x ∈ range (2 ^ k), stripedRangeStep m a b (k + 1) true true none (2 ^ k + x)
-      * ((fun y : ℤ => y + (P : ℤ)) ⁻¹' {y : ℤ | y < ((P + 2 ^ k : ℕ) : ℤ)}).indicator 1
-        ((2 ^ k + x : ℕ) : ℤ) = 0 :=
+      * ((fun y : ℕ => y + P) ⁻¹' {y : ℕ | y < P + 2 ^ k}).indicator 1 (2 ^ k + x) = 0 :=
     sum_eq_zero fun x _ => by
       rw [Set.indicator_of_notMem (by
         simp only [Set.mem_preimage, Set.mem_ofPred_eq]; omega), mul_zero]
@@ -459,7 +458,7 @@ theorem measureReal_lt_split (hm : 1 < m) (hab : a < b) :
 /-- **The medians**, for `a < b`: with `c = ⌊a/2^d⌋ 2^d + 2^(d−1)` the least value whose top
 differing bit is `1`, exactly the reals in `[c − 1, c]`. -/
 theorem isMedian_iff (hm : 1 < m) (hab : a < b) (t : ℝ) :
-    IsMedian intVal (stripedUnsignedInclusiveRange a b m) t ↔
+    IsMedian natVal (stripedUnsignedInclusiveRange a b m) t ↔
       ((a / 2 ^ rangeDiffBits a b * 2 ^ rangeDiffBits a b + 2 ^ (rangeDiffBits a b - 1) : ℕ) : ℝ)
           - 1 ≤ t ∧
         t ≤ ((a / 2 ^ rangeDiffBits a b * 2 ^ rangeDiffBits a b
@@ -473,30 +472,32 @@ theorem isMedian_iff (hm : 1 < m) (hab : a < b) (t : ℝ) :
   rw [hk, Nat.add_sub_cancel] at hlow ⊢
   set P : ℕ := a / 2 ^ (k + 1) * 2 ^ (k + 1) with hP
   -- probabilities of the shifted distribution
-  have hmap : ∀ S : Set ℤ, (stripedUnsignedInclusiveRange a b m).real S
-      = (stripedRangeSuffix a b m).real {y | y + (P : ℤ) ∈ S} := by
+  have hmap : ∀ S : Set ℕ, (stripedUnsignedInclusiveRange a b m).real S
+      = (stripedRangeSuffix a b m).real {y | y + P ∈ S} := by
     intro S
     unfold stripedUnsignedInclusiveRange
     rw [map_measureReal_apply (measurable_of_countable _) MeasurableSet.of_discrete, hk]
     rfl
-  have hp1 : 0 < (stripedUnsignedInclusiveRange a b m).real {((P + 2 ^ k : ℕ) : ℤ) - 1} := by
-    rw [hmap, show {y : ℤ | y + (P : ℤ) ∈ ({((P + 2 ^ k : ℕ) : ℤ) - 1} : Set ℤ)}
-        = {((2 ^ k - 1 : ℕ) : ℤ)} by
+  have hp1 : 0 < (stripedUnsignedInclusiveRange a b m).real {P + 2 ^ k - 1} := by
+    rw [hmap, show {y : ℕ | y + P ∈ ({P + 2 ^ k - 1} : Set ℕ)} = {2 ^ k - 1} by
       ext y; simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff]; omega,
       suffix_real_singleton hm (by rw [hk]; omega), hk, step_low true true none (by omega)]
     simp only [hα, hβ, zero_ne_one, decide_false, decide_true, Bool.and_false, Bool.not_false,
       Bool.not_true, Bool.and_self, ↓reduceIte]
     exact mul_pos (factor_pos hm _ _) (step_ones_pos hm k _ _)
-  have hp2 : 0 < (stripedUnsignedInclusiveRange a b m).real {((P + 2 ^ k : ℕ) : ℤ)} := by
-    rw [hmap, show {y : ℤ | y + (P : ℤ) ∈ ({((P + 2 ^ k : ℕ) : ℤ)} : Set ℤ)}
-        = {((2 ^ k + 0 : ℕ) : ℤ)} by
+  have hp2 : 0 < (stripedUnsignedInclusiveRange a b m).real {P + 2 ^ k - 1 + 1} := by
+    rw [hmap, show {y : ℕ | y + P ∈ ({P + 2 ^ k - 1 + 1} : Set ℕ)} = {2 ^ k + 0} by
       ext y; simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff]; omega,
       suffix_real_singleton hm (by rw [hk]; omega), hk, step_high true true none 0]
     simp only [hα, hβ, zero_ne_one, decide_false, decide_true, Bool.and_false, Bool.not_false,
       Bool.not_true, Bool.and_self, ↓reduceIte]
     exact mul_pos (factor_pos hm _ _) (step_zero_pos hm k _ _)
-  have h := isMedian_iff_of_half hlow hp1 hp2 t
-  simpa using h
+  have hlow' : (stripedUnsignedInclusiveRange a b m).real {y | y < P + 2 ^ k - 1 + 1}
+      = 1 / 2 := by
+    rw [show P + 2 ^ k - 1 + 1 = P + 2 ^ k by omega]; exact hlow
+  rw [isMedian_iff_of_half_nat hlow' hp1 hp2 t, Nat.cast_sub (by omega)]
+  push_cast
+  constructor <;> rintro ⟨h1, h3⟩ <;> constructor <;> linarith
 
 /-! ### Aligned blocks -/
 
@@ -606,7 +607,7 @@ theorem aligned_suffix_eq (P n : ℕ) (m : ℝ) :
 /-- **An aligned block** is the striped distribution shifted by `P · 2^n`. -/
 theorem aligned_eq (P n : ℕ) (m : ℝ) :
     stripedUnsignedInclusiveRange (P * 2 ^ n) (P * 2 ^ n + (2 ^ n - 1)) m
-      = (stripedBits n m).map fun y => y + ((P * 2 ^ n : ℕ) : ℤ) := by
+      = (stripedBits n m).map fun y => y + P * 2 ^ n := by
   unfold stripedUnsignedInclusiveRange
   rw [aligned_suffix_eq, aligned_diffBits, Nat.mul_div_cancel _ (Nat.two_pow_pos n)]
 
@@ -619,30 +620,30 @@ theorem full_eq (W : ℕ) (m : ℝ) :
   simp
 
 /-- Integrals over an aligned block. -/
-theorem aligned_integral_eq (hm : 1 < m) (P n : ℕ) (g : ℤ → ℝ) :
+theorem aligned_integral_eq (hm : 1 < m) (P n : ℕ) (g : ℕ → ℝ) :
     ∫ x, g x ∂(stripedUnsignedInclusiveRange (P * 2 ^ n) (P * 2 ^ n + (2 ^ n - 1)) m)
-      = StripedBits.expect m n fun x => g ((x : ℤ) + ((P * 2 ^ n : ℕ) : ℤ)) := by
+      = StripedBits.expect m n fun x => g (x + P * 2 ^ n) := by
   rw [aligned_eq, integral_map (measurable_of_countable _).aemeasurable
     (measurable_of_countable _).aestronglyMeasurable, StripedBits.integral_eq hm]
 
 /-- **The mean on an aligned block** is `P · 2^n + (2^n − 1)/2`, the midpoint. -/
 theorem aligned_mean_eq (hm : 1 < m) (P : ℕ) {n : ℕ} (hn : 1 ≤ n) :
-    ∫ x, intVal x ∂(stripedUnsignedInclusiveRange (P * 2 ^ n) (P * 2 ^ n + (2 ^ n - 1)) m)
+    ∫ x, natVal x ∂(stripedUnsignedInclusiveRange (P * 2 ^ n) (P * 2 ^ n + (2 ^ n - 1)) m)
       = P * 2 ^ n + (2 ^ n - 1) / 2 := by
   have hmean := StripedBits.mean_eq (n := n) hm hn
   rw [StripedBits.integral_eq hm] at hmean
-  rw [aligned_integral_eq hm, show (fun x : ℕ => intVal ((x : ℤ) + ((P * 2 ^ n : ℕ) : ℤ)))
-      = fun x : ℕ => intVal (x : ℤ) + (P * 2 ^ n : ℝ) * 1 by
-    funext x; simp only [intVal]; push_cast; ring,
+  rw [aligned_integral_eq hm, show (fun x : ℕ => natVal (x + P * 2 ^ n))
+      = fun x : ℕ => natVal x + (P * 2 ^ n : ℝ) * 1 by
+    funext x; simp only [natVal]; push_cast; ring,
     StripedBits.expect_add, StripedBits.expect_const_mul, StripedBits.expect_const, hmean]
   ring
 
 /-- **The central moments on an aligned block** are those of `stripedBits n m`: the variance
 `((2 + β)(4^n − 1) − 6β G_{2β})/(12(2 − β))`, zero skewness, and the same kurtosis. -/
 theorem aligned_centralMoment_eq (hm : 1 < m) (P : ℕ) {n : ℕ} (hn : 1 ≤ n) (p : ℕ) :
-    centralMoment intVal p
+    centralMoment natVal p
         (stripedUnsignedInclusiveRange (P * 2 ^ n) (P * 2 ^ n + (2 ^ n - 1)) m)
-      = centralMoment intVal p (stripedBits n m) := by
+      = centralMoment natVal p (stripedBits n m) := by
   unfold centralMoment
   simp only [Pi.pow_apply, Pi.sub_apply]
   rw [aligned_mean_eq hm P hn, StripedBits.mean_eq hm hn, aligned_integral_eq hm,
@@ -651,13 +652,13 @@ theorem aligned_centralMoment_eq (hm : 1 < m) (P : ℕ) {n : ℕ} (hn : 1 ≤ n)
   refine sum_congr rfl fun x _ => ?_
   beta_reduce
   congr 2
-  simp only [intVal]
+  simp only [natVal]
   push_cast
   ring
 
 /-- **The variance on an aligned block**. -/
 theorem aligned_variance_eq (hm : 1 < m) (P : ℕ) {n : ℕ} (hn : 1 ≤ n) :
-    variance intVal (stripedUnsignedInclusiveRange (P * 2 ^ n) (P * 2 ^ n + (2 ^ n - 1)) m)
+    variance natVal (stripedUnsignedInclusiveRange (P * 2 ^ n) (P * 2 ^ n + (2 ^ n - 1)) m)
       = ((2 + stripedCorr m) * (4 ^ n - 1)
           - 6 * stripedCorr m * geomSum (2 * stripedCorr m) n) / (12 * (2 - stripedCorr m)) := by
   rw [← centralMoment_two_eq_variance (measurable_of_countable _).aemeasurable,

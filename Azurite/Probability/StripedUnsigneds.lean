@@ -49,7 +49,7 @@ namespace Azurite.Probability
 
 /-- Malachite's `striped_random_unsigneds` on an unsigned type of width `W`, with mean run length
 `m`. -/
-noncomputable def stripedUnsigneds (W : ℕ) (m : ℝ) : Measure ℤ := stripedBits W m
+noncomputable def stripedUnsigneds (W : ℕ) (m : ℝ) : Measure ℕ := stripedBits W m
 
 namespace StripedUnsigneds
 
@@ -60,71 +60,61 @@ theorem isProbabilityMeasure (hm : 1 < m) : IsProbabilityMeasure (stripedUnsigne
 
 /-- **The point probabilities** are the striped weights of the `W`-bit values
 (`StripedBits.weight_eq_transitions`: `(1/2)(1/m)^k (1 − 1/m)^(W − 1 − k)` for `k` transitions). -/
-theorem measureReal_singleton (hm : 1 < m) (x : ℤ) :
-    (stripedUnsigneds W m).real {x} = if 0 ≤ x then stripedWeight m W x.toNat else 0 :=
+theorem measureReal_singleton (hm : 1 < m) (x : ℕ) :
+    (stripedUnsigneds W m).real {x} = stripedWeight m W x :=
   StripedBits.measureReal_singleton hm x
 
 /-- **Symmetry**: `x` and its complement `2^W − 1 − x` have the same probability. -/
-theorem measureReal_compl (hm : 1 < m) (x : ℤ) :
+theorem measureReal_compl (hm : 1 < m) {x : ℕ} (hx : x < 2 ^ W) :
     (stripedUnsigneds W m).real {2 ^ W - 1 - x} = (stripedUnsigneds W m).real {x} := by
   rw [measureReal_singleton hm, measureReal_singleton hm]
-  have hpow : ((2 ^ W : ℕ) : ℤ) = 2 ^ W := by push_cast; rfl
-  have hpos : (0 : ℤ) < 2 ^ W := by positivity
-  by_cases h0 : 0 ≤ x
-  · by_cases hlt : x < 2 ^ W
-    · have hx : x.toNat < 2 ^ W := by omega
-      rw [ite_eq_left (by omega), ite_eq_left h0,
-        show (2 ^ W - 1 - x).toNat = 2 ^ W - 1 - x.toNat by omega]
-      exact StripedBits.weight_compl W x.toNat hx
-    · rw [ite_eq_right (by omega), ite_eq_left h0, StripedBits.weight_eq_zero W x.toNat (by omega)]
-  · rw [ite_eq_left (by omega), ite_eq_right h0,
-      StripedBits.weight_eq_zero W (2 ^ W - 1 - x).toNat (by omega)]
+  exact StripedBits.weight_compl W x hx
 
 /-- **`m = 2` is the uniform distribution** on the type (`random_unsigneds`). -/
 theorem eq_uniformBits (W : ℕ) : stripedUnsigneds W 2 = uniformBits W :=
   StripedBits.eq_uniformBits W
 
 /-- **The modes for `m > 2`** are `0` and the maximum `2^W − 1`. -/
-theorem isMode_iff_of_two_lt (hm : 2 < m) (hW : 1 ≤ W) (x : ℤ) :
+theorem isMode_iff_of_two_lt (hm : 2 < m) (hW : 1 ≤ W) (x : ℕ) :
     IsMode (stripedUnsigneds W m) x ↔ x = 0 ∨ x = 2 ^ W - 1 :=
   StripedBits.isMode_iff_of_two_lt hm hW x
 
 /-- **The modes for `1 < m < 2`** are the alternating values `⌊2^W/3⌋` and `⌊2^(W+1)/3⌋`. -/
-theorem isMode_iff_of_lt_two (hm1 : 1 < m) (hm2 : m < 2) (hW : 1 ≤ W) (x : ℤ) :
+theorem isMode_iff_of_lt_two (hm1 : 1 < m) (hm2 : m < 2) (hW : 1 ≤ W) (x : ℕ) :
     IsMode (stripedUnsigneds W m) x ↔ x = 2 ^ W / 3 ∨ x = 2 ^ (W + 1) / 3 :=
   StripedBits.isMode_iff_of_lt_two hm1 hm2 hW x
 
 /-- **The modes for `m = 2`** are all the values. -/
-theorem isMode_iff_of_eq_two (W : ℕ) (x : ℤ) :
-    IsMode (stripedUnsigneds W 2) x ↔ 0 ≤ x ∧ x < 2 ^ W :=
+theorem isMode_iff_of_eq_two (W : ℕ) (x : ℕ) :
+    IsMode (stripedUnsigneds W 2) x ↔ x < 2 ^ W :=
   StripedBits.isMode_iff_of_eq_two W x
 
 /-- **The medians** are exactly the reals in `[2^(W−1) − 1, 2^(W−1)]`. -/
 theorem isMedian_iff (hm : 1 < m) (hW : 1 ≤ W) (t : ℝ) :
-    IsMedian intVal (stripedUnsigneds W m) t ↔ 2 ^ (W - 1) - 1 ≤ t ∧ t ≤ 2 ^ (W - 1) :=
+    IsMedian natVal (stripedUnsigneds W m) t ↔ 2 ^ (W - 1) - 1 ≤ t ∧ t ≤ 2 ^ (W - 1) :=
   StripedBits.isMedian_iff hm hW t
 
 /-- **The mean** is `(2^W − 1)/2`, half the maximum. -/
 theorem mean_eq (hm : 1 < m) (hW : 1 ≤ W) :
-    ∫ x, intVal x ∂(stripedUnsigneds W m) = (2 ^ W - 1) / 2 :=
+    ∫ x, natVal x ∂(stripedUnsigneds W m) = (2 ^ W - 1) / 2 :=
   StripedBits.mean_eq hm hW
 
 /-- **The variance** is `((2 + β)(4^W − 1) − 6β G_{2β})/(12(2 − β))`, `β = 1 − 2/m`. -/
 theorem variance_eq (hm : 1 < m) (hW : 1 ≤ W) :
-    variance intVal (stripedUnsigneds W m)
+    variance natVal (stripedUnsigneds W m)
       = ((2 + stripedCorr m) * (4 ^ W - 1)
           - 6 * stripedCorr m * geomSum (2 * stripedCorr m) W) / (12 * (2 - stripedCorr m)) :=
   StripedBits.variance_eq hm hW
 
 /-- **The variance for `m = 4`** is `(5 · 4^W − 6W − 5)/36`. -/
 theorem variance_four (hW : 1 ≤ W) :
-    variance intVal (stripedUnsigneds W 4) = (5 * 4 ^ W - 6 * W - 5) / 36 :=
+    variance natVal (stripedUnsigneds W 4) = (5 * 4 ^ W - 6 * W - 5) / 36 :=
   StripedBits.variance_four hW
 
 /-- **The variance for `m ≠ 4`**, in closed form:
 `(2 + β) 4^W/(12(2 − β)) − (1 + 2β)/(12(1 − 2β)) + β (2β)^W/(2(1 − 2β)(2 − β))`. -/
 theorem variance_eq_of_ne_four (hm : 1 < m) (hm4 : m ≠ 4) (hW : 1 ≤ W) :
-    variance intVal (stripedUnsigneds W m)
+    variance natVal (stripedUnsigneds W m)
       = (2 + stripedCorr m) * 4 ^ W / (12 * (2 - stripedCorr m))
         - (1 + 2 * stripedCorr m) / (12 * (1 - 2 * stripedCorr m))
         + stripedCorr m * (2 * stripedCorr m) ^ W
@@ -133,36 +123,36 @@ theorem variance_eq_of_ne_four (hm : 1 < m) (hm4 : m ≠ 4) (hW : 1 ≤ W) :
 
 /-- **The standard deviation**. -/
 theorem stdDev_eq (hm : 1 < m) (hW : 1 ≤ W) :
-    stdDev intVal (stripedUnsigneds W m)
+    stdDev natVal (stripedUnsigneds W m)
       = Real.sqrt (((2 + stripedCorr m) * (4 ^ W - 1)
           - 6 * stripedCorr m * geomSum (2 * stripedCorr m) W) / (12 * (2 - stripedCorr m))) :=
   StripedBits.stdDev_eq hm hW
 
 /-- The third central moment vanishes. -/
 theorem centralMoment_three_eq (hm : 1 < m) (hW : 1 ≤ W) :
-    centralMoment intVal 3 (stripedUnsigneds W m) = 0 :=
+    centralMoment natVal 3 (stripedUnsigneds W m) = 0 :=
   StripedBits.centralMoment_three_eq hm hW
 
 /-- **The skewness** is `0`. -/
-theorem skewness_eq (hm : 1 < m) (hW : 1 ≤ W) : skewness intVal (stripedUnsigneds W m) = 0 :=
+theorem skewness_eq (hm : 1 < m) (hW : 1 ≤ W) : skewness natVal (stripedUnsigneds W m) = 0 :=
   StripedBits.skewness_eq hm hW
 
 /-- The fourth central moment is `M_4(W)/16` (closed forms: `StripedBits.moment_four`,
 `moment_four_of_ne`, `moment_four_half`, `moment_four_eighth`). -/
 theorem centralMoment_four_eq_moment (hm : 1 < m) (hW : 1 ≤ W) :
-    centralMoment intVal 4 (stripedUnsigneds W m) = stripedMoment (stripedCorr m) W 4 / 16 :=
+    centralMoment natVal 4 (stripedUnsigneds W m) = stripedMoment (stripedCorr m) W 4 / 16 :=
   StripedBits.centralMoment_four_eq_moment hm hW
 
 /-- **The fourth central moment for `m = 4`**. -/
 theorem centralMoment_four_four (hW : 1 ≤ W) :
-    centralMoment intVal 4 (stripedUnsigneds W 4)
+    centralMoment natVal 4 (stripedUnsigneds W 4)
       = (299 * 16 ^ W / 675 - 20 * W * 4 ^ W / 9 + 38 * 4 ^ W / 27 - 44 * W / 45 - 1249 / 675)
         / 16 :=
   StripedBits.centralMoment_four_four hW
 
 /-- **The excess kurtosis** is `M_4(W)/M_2(W)² − 3`. -/
 theorem excessKurtosis_eq_moment (hm : 1 < m) (hW : 1 ≤ W) :
-    excessKurtosis intVal (stripedUnsigneds W m)
+    excessKurtosis natVal (stripedUnsigneds W m)
       = stripedMoment (stripedCorr m) W 4 / stripedMoment (stripedCorr m) W 2 ^ 2 - 3 :=
   StripedBits.excessKurtosis_eq_moment hm hW
 
