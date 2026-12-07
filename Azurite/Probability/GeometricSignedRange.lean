@@ -18,8 +18,8 @@ public import Azurite.Probability.UniformInt
 # The truncated geometric distribution on a signed range `[a, b)`
 
 `geometricSignedRange a b m` is the distribution of Malachite's
-`geometric_random_signed_range(a, b, m)` (`a < b`, unadjusted mean `m`). Its generator has three
-forms:
+`geometric_random_signed_range(a, b, m)` (`a < b`, unadjusted mean `m`; with `b + 1` for `b`, of
+`geometric_random_signed_inclusive_range(a, b, m)`). Its generator has three forms:
 
 * `0 ≤ a`: the unsigned range generator, so `X ∼ geometricUnsignedRange a b m`
   (`nonneg_eq`); the statistics are those of `GeometricUnsignedRange` (`mean_of_nonneg`, …);

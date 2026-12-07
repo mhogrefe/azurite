@@ -59,46 +59,97 @@ def checkNatEq (line : String) : Verdict := do
   let y ← expect "y" (parseAzNat y)
   expectEq "eq" (x == y) e
 
-/-- The comparison of a natural with a primitive integer printed in decimal: `compareUInt64` for a
-nonnegative primitive; every natural is greater than a negative one. -/
-def compareWithPrimitive (n : AzNat) (p : String) : Except Failure Ordering := do
-  let i ← expect "primitive" (parseInt p)
-  if i < 0 then
-    if i < -(2 ^ 63) then fail "the primitive is below the i64 range"
-    pure .gt
-  else
-    let u ← parseUInt64 p
-    pure (n.compareUInt64 u)
+/-! ### Comparison with primitive integers -/
+
+/-- The primitive integer types that Azurite compares naturals with: Malachite's `u8` through
+`u64`, `usize`, and their signed counterparts (`usize` and `isize` are 64 bits on both sides). -/
+inductive PrimTy
+  | u8 | u16 | u32 | u64 | usize | i8 | i16 | i32 | i64 | isize
+
+namespace PrimTy
+
+def all : List PrimTy := [u8, u16, u32, u64, usize, i8, i16, i32, i64, isize]
+
+/-- The name Malachite's demos use for the type. -/
+def name : PrimTy → String
+  | u8 => "u8" | u16 => "u16" | u32 => "u32" | u64 => "u64" | usize => "usize"
+  | i8 => "i8" | i16 => "i16" | i32 => "i32" | i64 => "i64" | isize => "isize"
+
+/-- The least and greatest values of the type. -/
+def bounds : PrimTy → Int × Int
+  | u8 => (0, 2 ^ 8 - 1) | u16 => (0, 2 ^ 16 - 1) | u32 => (0, 2 ^ 32 - 1)
+  | u64 | usize => (0, 2 ^ 64 - 1)
+  | i8 => (-(2 ^ 7), 2 ^ 7 - 1) | i16 => (-(2 ^ 15), 2 ^ 15 - 1)
+  | i32 => (-(2 ^ 31), 2 ^ 31 - 1) | i64 | isize => (-(2 ^ 63), 2 ^ 63 - 1)
+
+end PrimTy
+
+/-- A primitive integer of type `t` printed in decimal, checked to be in the type's range. -/
+def parsePrim (t : PrimTy) (s : String) : Except Failure Int := do
+  let i ← expect "a primitive integer" (parseInt s)
+  if i < t.bounds.1 || i > t.bounds.2 then fail s!"the value does not fit in a {t.name}"
+  pure i
+
+/-- `n == p` with Azurite's function for the type of `p`: `beqUInt8`, …, `beqISize`. -/
+def natBeqPrim (n : AzNat) (t : PrimTy) (i : Int) : Bool :=
+  match t with
+  | .u8 => n.beqUInt8 (UInt8.ofNat i.toNat) | .u16 => n.beqUInt16 (UInt16.ofNat i.toNat)
+  | .u32 => n.beqUInt32 (UInt32.ofNat i.toNat) | .u64 => n.beqUInt64 (UInt64.ofNat i.toNat)
+  | .usize => n.beqUSize (USize.ofNat i.toNat)
+  | .i8 => n.beqInt8 (Int8.ofInt i) | .i16 => n.beqInt16 (Int16.ofInt i)
+  | .i32 => n.beqInt32 (Int32.ofInt i) | .i64 => n.beqInt64 (Int64.ofInt i)
+  | .isize => n.beqISize (ISize.ofInt i)
+
+/-- `n` compared with `p`: `compareUInt8`, …, `compareISize`. -/
+def natComparePrim (n : AzNat) (t : PrimTy) (i : Int) : Ordering :=
+  match t with
+  | .u8 => n.compareUInt8 (UInt8.ofNat i.toNat) | .u16 => n.compareUInt16 (UInt16.ofNat i.toNat)
+  | .u32 => n.compareUInt32 (UInt32.ofNat i.toNat)
+  | .u64 => n.compareUInt64 (UInt64.ofNat i.toNat)
+  | .usize => n.compareUSize (USize.ofNat i.toNat)
+  | .i8 => n.compareInt8 (Int8.ofInt i) | .i16 => n.compareInt16 (Int16.ofInt i)
+  | .i32 => n.compareInt32 (Int32.ofInt i) | .i64 => n.compareInt64 (Int64.ofInt i)
+  | .isize => n.compareISize (ISize.ofInt i)
+
+/-- Whether `n = |p|`: `eqAbsUInt8`, …, `eqAbsISize`. -/
+def natEqAbsPrim (n : AzNat) (t : PrimTy) (i : Int) : Bool :=
+  match t with
+  | .u8 => n.eqAbsUInt8 (UInt8.ofNat i.toNat) | .u16 => n.eqAbsUInt16 (UInt16.ofNat i.toNat)
+  | .u32 => n.eqAbsUInt32 (UInt32.ofNat i.toNat)
+  | .u64 => n.eqAbsUInt64 (UInt64.ofNat i.toNat)
+  | .usize => n.eqAbsUSize (USize.ofNat i.toNat)
+  | .i8 => n.eqAbsInt8 (Int8.ofInt i) | .i16 => n.eqAbsInt16 (Int16.ofInt i)
+  | .i32 => n.eqAbsInt32 (Int32.ofInt i) | .i64 => n.eqAbsInt64 (Int64.ofInt i)
+  | .isize => n.eqAbsISize (ISize.ofInt i)
+
+/-- `n` compared with `|p|`: `compareAbsUInt8`, …, `compareAbsISize`. -/
+def natCompareAbsPrim (n : AzNat) (t : PrimTy) (i : Int) : Ordering :=
+  match t with
+  | .u8 => n.compareAbsUInt8 (UInt8.ofNat i.toNat)
+  | .u16 => n.compareAbsUInt16 (UInt16.ofNat i.toNat)
+  | .u32 => n.compareAbsUInt32 (UInt32.ofNat i.toNat)
+  | .u64 => n.compareAbsUInt64 (UInt64.ofNat i.toNat)
+  | .usize => n.compareAbsUSize (USize.ofNat i.toNat)
+  | .i8 => n.compareAbsInt8 (Int8.ofInt i) | .i16 => n.compareAbsInt16 (Int16.ofInt i)
+  | .i32 => n.compareAbsInt32 (Int32.ofInt i) | .i64 => n.compareAbsInt64 (Int64.ofInt i)
+  | .isize => n.compareAbsISize (ISize.ofInt i)
 
 /-- `n < p`, `n = p`, or `n > p` with the natural first (`first := true`), or `p < n` and so on
-with the primitive first. -/
-def checkNatCmpPrimitive (first : Bool) (line : String) : Verdict := do
+with the primitive first, for a primitive of type `t`. -/
+def checkNatCmpPrimitive (t : PrimTy) (first : Bool) (line : String) : Verdict := do
   let (x, y, o) ← comparisonLine line
   let (n, p) := if first then (x, y) else (y, x)
   let n ← expect "n" (parseAzNat n)
-  let c ← compareWithPrimitive n p
+  let c := natComparePrim n t (← parsePrim t p)
   let c := if first then c else c.swap
   expectEq "partial_cmp" (orderingName c) (orderingName o)
 
-def checkNatCmpPrimitiveFirst : String → Verdict := checkNatCmpPrimitive true
-
-def checkNatCmpPrimitiveSecond : String → Verdict := checkNatCmpPrimitive false
-
-/-- `n = p` or `n ≠ p`, natural first or primitive first: `beqUInt64` for a nonnegative primitive;
-no natural equals a negative one. -/
-def checkNatEqPrimitive (first : Bool) (line : String) : Verdict := do
+/-- `n = p` or `n ≠ p`, natural first or primitive first, for a primitive of type `t`. -/
+def checkNatEqPrimitive (t : PrimTy) (first : Bool) (line : String) : Verdict := do
   let (x, y, e) ← equalityLine line
   let (n, p) := if first then (x, y) else (y, x)
   let n ← expect "n" (parseAzNat n)
-  let i ← expect "primitive" (parseInt p)
-  let computed ← if i < 0 then pure false else do
-    let u ← parseUInt64 p
-    pure (n.beqUInt64 u)
-  expectEq "partial_eq" computed e
-
-def checkNatEqPrimitiveFirst : String → Verdict := checkNatEqPrimitive true
-
-def checkNatEqPrimitiveSecond : String → Verdict := checkNatEqPrimitive false
+  expectEq "partial_eq" (natBeqPrim n t (← parsePrim t p)) e
 
 /-- The order relations that the `partial_cmp_abs` demos print between `|a|` and `|b|`, each with
 the test it makes of the comparison of `|a|` with `|b|`. (`=` and `≠` are read separately.) -/
@@ -107,10 +158,9 @@ def absRelations : List (String × (Ordering → Bool)) :=
     (" ≤ ", (· != .gt)), (" ≰ ", (· == .gt)), (" ≥ ", (· != .lt)), (" ≱ ", (· == .lt))]
 
 /-- `|n| op |p|` with the natural first (`first := true`), or `|p| op |n|`, where `op` is `=`,
-`≠`, `<`, `>`, `≤`, `≥`, or the negation of one of the last four, and `p` is an unsigned
-(`signed := false`) or signed primitive integer. `=` and `≠` are checked with `eqAbsUInt64` or
-`eqAbsInt64`, the others with `compareAbsUInt64` or `compareAbsInt64`. -/
-def checkNatAbsPrimitive (signed first : Bool) (line : String) : Verdict := do
+`≠`, `<`, `>`, `≤`, `≥`, or the negation of one of the last four, and `p` is a primitive of type
+`t`. `=` and `≠` are checked with `eqAbs…` for the type, the others with `compareAbs…`. -/
+def checkNatAbsPrimitive (t : PrimTy) (first : Bool) (line : String) : Verdict := do
   let bars (s : String) : Except Failure String :=
     let s := trim s
     if s.startsWith "|" && s.endsWith "|" && s.length ≥ 2 then
@@ -120,35 +170,35 @@ def checkNatAbsPrimitive (signed first : Bool) (line : String) : Verdict := do
     match line.splitOn sep with
     | [x, y] => some (x, y)
     | _ => none
-  let operands (x y : String) : Except Failure (AzNat × String) := do
+  let operands (x y : String) : Except Failure (AzNat × Int) := do
     let (n, p) := if first then (x, y) else (y, x)
     let n ← expect "n" (parseAzNat (← bars n))
-    pure (n, ← bars p)
+    pure (n, ← parsePrim t (← bars p))
   match split " = ", split " ≠ " with
   | some (x, y), _ | _, some (x, y) =>
-    let expected := (split " = ").isSome
-    let (n, p) ← operands x y
-    let computed ← if signed then do pure (n.eqAbsInt64 (← parseInt64 p))
-      else do pure (n.eqAbsUInt64 (← parseUInt64 p))
-    expectEq "eq_abs" computed expected
+    let (n, i) ← operands x y
+    expectEq "eq_abs" (natEqAbsPrim n t i) (split " = ").isSome
   | none, none =>
     match absRelations.findSome? (fun (op, holds) => (split op).map (op, holds, ·)) with
     | none => fail "not an `|a| op |b|` line"
     | some (op, holds, x, y) =>
-      let (n, p) ← operands x y
-      let c ← if signed then do pure (n.compareAbsInt64 (← parseInt64 p))
-        else do pure (n.compareAbsUInt64 (← parseUInt64 p))
+      let (n, i) ← operands x y
+      let c := natCompareAbsPrim n t i
       let c := if first then c else c.swap
       if holds c then pure ()
       else disagree s!"partial_cmp_abs: Azurite computed {orderingName c}, so not{op}"
 
-def checkNatAbsUnsigned : String → Verdict := checkNatAbsPrimitive false true
-
-def checkNatAbsUnsignedRev : String → Verdict := checkNatAbsPrimitive false false
-
-def checkNatAbsSigned : String → Verdict := checkNatAbsPrimitive true true
-
-def checkNatAbsSignedRev : String → Verdict := checkNatAbsPrimitive true false
+/-- The checks of naturals against primitive integers, six per type `t`:
+`az_nat_cmp_primitive_t`, `az_nat_eq_primitive_t`, and `az_nat_abs_t` with the natural first, and
+each with `_rev` with the primitive first. -/
+def natPrimitiveChecks : List (String × (String → Verdict)) :=
+  PrimTy.all.flatMap fun t =>
+    [(s!"az_nat_cmp_primitive_{t.name}", checkNatCmpPrimitive t true),
+      (s!"az_nat_cmp_primitive_{t.name}_rev", checkNatCmpPrimitive t false),
+      (s!"az_nat_eq_primitive_{t.name}", checkNatEqPrimitive t true),
+      (s!"az_nat_eq_primitive_{t.name}_rev", checkNatEqPrimitive t false),
+      (s!"az_nat_abs_{t.name}", checkNatAbsPrimitive t true),
+      (s!"az_nat_abs_{t.name}_rev", checkNatAbsPrimitive t false)]
 
 /-! ### Formatting -/
 

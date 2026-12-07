@@ -111,14 +111,6 @@ def modes : List (String × Mode) := [
   ("az_nat_sci_f32", mode checkNatSciF32),
   ("az_nat_sci_f64", mode checkNatSciF64),
   ("az_nat_eq", mode checkNatEq),
-  ("az_nat_cmp_primitive", mode checkNatCmpPrimitiveFirst),
-  ("az_nat_cmp_primitive_rev", mode checkNatCmpPrimitiveSecond),
-  ("az_nat_eq_primitive", mode checkNatEqPrimitiveFirst),
-  ("az_nat_eq_primitive_rev", mode checkNatEqPrimitiveSecond),
-  ("az_nat_abs_unsigned", mode checkNatAbsUnsigned),
-  ("az_nat_abs_unsigned_rev", mode checkNatAbsUnsignedRev),
-  ("az_nat_abs_signed", mode checkNatAbsSigned),
-  ("az_nat_abs_signed_rev", mode checkNatAbsSignedRev),
   ("az_nat_format", mode checkNatFormat),
   ("az_nat_to_string_base_upper", mode checkNatToStringBaseUpper),
   ("az_nat_from_limbs", mode checkNatFromLimbs),
@@ -871,7 +863,8 @@ def modes : List (String × Mode) := [
   ("az_big_exponent_float_from_natural", mode checkBigExponentFloatFromNatural),
   ("az_big_exponent_float_from_integer", mode checkBigExponentFloatFromInteger),
   ("az_big_exponent_float_from_unsigned", mode checkBigExponentFloatFromUnsigned),
-  ("az_big_exponent_float_from_rational", mode checkBigExponentFloatFromRational)]
+  ("az_big_exponent_float_from_rational", mode checkBigExponentFloatFromRational)] ++
+  natPrimitiveChecks.map fun (name, check) => (name, mode check)
 
 /-- Reports a disagreement or an unreadable record and the text it concerns. -/
 def report (name : String) (lineNumber : Nat) (msg text : String) : IO UInt32 := do

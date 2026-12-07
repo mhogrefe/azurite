@@ -19,8 +19,10 @@ public import Mathlib.Probability.Moments.Basic
 # The discrete uniform distribution on an integer range
 
 `uniformIcc a b` is the uniform probability measure on the integers `a, a + 1, …, b`
-(`a ≤ b`), the distribution of Malachite's `random_range_inclusive` and, with `b − 1` for `b`,
-of `random_range`. With `n = b − a + 1` values, `X` the identity (as a real):
+(`a ≤ b`), the distribution of Malachite's `random_unsigned_inclusive_range(a, b)` and
+`random_signed_inclusive_range(a, b)`; with `b − 1` for `b`, of `random_unsigned_range` and
+`random_signed_range`; and `uniformIcc 0 (n − 1)` is that of `random_unsigneds_less_than(n)`.
+With `n = b − a + 1` values, `X` the identity (as a real):
 
 * each of the `n` values has probability `1/n`, every other integer `0` (`measure_singleton`);
 * the modes are exactly the values `a, …, b` (`isMode_iff`);

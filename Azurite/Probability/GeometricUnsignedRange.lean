@@ -17,7 +17,8 @@ public import Azurite.Probability.Geometric
 # The truncated geometric distribution on `[a, b)`
 
 `geometricUnsignedRange a b m` is the distribution of Malachite's
-`geometric_random_unsigned_range(a, b, m)` (unadjusted mean `m > a`, `a < b`): with `μ = m − a`,
+`geometric_random_unsigned_range(a, b, m)` (unadjusted mean `m > a`, `a < b`; with `b + 1` for
+`b`, of `geometric_random_unsigned_inclusive_range(a, b, m)`): with `μ = m − a`,
 `ρ = μ/(1 + μ)`, `L = b − a` and `Q = ρ^L`,
 
   `P(a + j) = ρ^j / ((1 + μ)(1 − Q))` for `0 ≤ j < L`.

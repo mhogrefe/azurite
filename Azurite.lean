@@ -1593,6 +1593,7 @@ import Azurite.Probability.StripedBits
 import Azurite.Probability.StripedMoments
 import Azurite.Probability.StripedNonzeroSigneds
 import Azurite.Probability.StripedPositiveUnsigneds
+import Azurite.Probability.StripedSignedRange
 import Azurite.Probability.StripedSignedSpecialCases
 import Azurite.Probability.StripedSigneds
 import Azurite.Probability.StripedUnsignedRange
