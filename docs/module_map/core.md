@@ -167,7 +167,7 @@ The enclosures of `Γ(1/4)`, `Γ(1/3)`, Gauss's constant and the lemniscate cons
 <a id="core-27"></a>
 ### `AzBigExpFloat/LnGammaRat` (second part)
 
-**`ln \|Γ(q)\|` and the sign of `Γ(q)` for an `AzRat` `q`**: `lnAbsGammaRatPrecRound q p mode : (AzBigExpFloat × Ordering) × Bool`, `lnAbsGammaRat q p`, `gammaRatSign q`. `lnGammaRatPrecRound` for `q > 0`; `+∞` at the poles; for `q < 0` the reflection step `lnAbsGammaReflect` with the exact rationals `q − k` and `1 − q`. | `Equiv/LnGammaRat`: `lnAbsGammaRatPrecRound_eq_or` (correctly rounded or `NaN`), `lnAbsGammaRatPrecRound_sign` (`true ↔ 0 < Γ(q)`) **2026-11-19**: `lnAbsGammaRatPrecRoundFuel`, `lnAbsGammaRatPrecRoundFuel_zivSpec`.
+**`ln \|Γ(q)\|` and the sign of `Γ(q)` for an `AzRat` `q`**: `lnAbsGammaRatPrecRound q p mode : (AzBigExpFloat × Ordering) × Bool`, `lnAbsGammaRat q p`, `gammaRatSign q`. The sine of the reflection formula is `gammaRatSinEnclFast` (2026-12-06): for a tiny `q` (`e ≤ −(w/2 + 4)`), `y − y³/4 < sin y ≤ y` at the enclosure of `π \|q\|` (`gammaRatSinEnclTiny`, `sinOfEnclSmall`), so no sine is evaluated at `\|e\|` bits (`−2^(−64000)`: 59 ms); proofs `gammaRatSinEnclTiny_spec`, `gammaRatSinEnclFast_spec`, `gammaRatSinEnclFast_eq`, `gammaRatSinEnclFast_conv` (`Equiv/GammaRatBracket`). `lnGammaRatPrecRound` for `q > 0`; `+∞` at the poles; for `q < 0` the reflection step `lnAbsGammaReflect` with the exact rationals `q − k` and `1 − q`. | `Equiv/LnGammaRat`: `lnAbsGammaRatPrecRound_eq_or` (correctly rounded or `NaN`), `lnAbsGammaRatPrecRound_sign` (`true ↔ 0 < Γ(q)`) **2026-11-19**: `lnAbsGammaRatPrecRoundFuel`, `lnAbsGammaRatPrecRoundFuel_zivSpec`.
 
 <a id="core-28"></a>
 ### `AzBigExpFloat/Digamma`

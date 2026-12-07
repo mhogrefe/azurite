@@ -66,6 +66,66 @@ theorem gammaRatSinEncl_spec (q : AzRat) {W : ℕ} (hW : 64 ≤ W) {w : ℕ} (hw
     rw [hv] at this
     simpa [hs'] using this
 
+/-- `gammaRatSinEnclTiny` answers with the sign and a positive enclosure of `|sin (π q)|`. -/
+theorem gammaRatSinEnclTiny_spec (q : AzRat) {W : ℕ} (hW : 64 ≤ W) {neg : Bool} {S : Encl}
+    (h : gammaRatSinEnclTiny q W = some (neg, S)) :
+    IsEnclPos S ((if neg then -1 else 1) * Real.sin (π * ((AzRat.toRat q : ℚ) : ℝ))) := by
+  have : NeZero W := ⟨by omega⟩
+  unfold gammaRatSinEnclTiny at h
+  dsimp only at h
+  by_cases h0 : q.num = 0
+  · rw [ite_eq_left h0] at h; exact absurd h (by simp)
+  rw [ite_eq_right h0] at h
+  by_cases hs : q.sign = true
+  · have hpos : (0 : ℝ) < ((AzRat.toRat q : ℚ) : ℝ) := by
+      exact_mod_cast toRat_pos_of_sign q hs h0
+    rw [ite_eq_left hs] at h
+    split_ifs at h with hc hp
+    rw [Option.some.injEq, Prod.mk.injEq] at h
+    obtain ⟨rfl, rfl⟩ := h
+    obtain ⟨-, hc2⟩ := Bool.and_eq_true_iff.mp hc
+    have hY := (lnGammaRatEncl_spec q hpos W).mul (by omega : 2 ≤ W) (enclosesPos_pi hW)
+    have hS := (sinOfEnclSmall_spec hY hc2 (W := W)).pos_of_lt hp
+    convert hS using 1
+    rw [hs, Bool.not_true, ite_eq_right (by simp), one_mul, mul_comm]
+  · have hneg := toRat_neg_of_sign_false q h0 (by simpa using hs)
+    have hv : ((AzRat.toRat (-q) : ℚ) : ℝ) = -((AzRat.toRat q : ℚ) : ℝ) := by
+      rw [AzRat.toRat_neg]; push_cast; rfl
+    rw [ite_eq_right hs] at h
+    split_ifs at h with hc hp
+    rw [Option.some.injEq, Prod.mk.injEq] at h
+    obtain ⟨rfl, rfl⟩ := h
+    obtain ⟨-, hc2⟩ := Bool.and_eq_true_iff.mp hc
+    have hY := (lnGammaRatEncl_spec (-q) (by rw [hv]; linarith) W).mul (by omega : 2 ≤ W)
+      (enclosesPos_pi hW)
+    have hS := (sinOfEnclSmall_spec hY hc2 (W := W)).pos_of_lt hp
+    convert hS using 1
+    rw [show q.sign = false by simpa using hs, Bool.not_false, ite_eq_left rfl, hv,
+      show -((AzRat.toRat q : ℚ) : ℝ) * π = -(π * ((AzRat.toRat q : ℚ) : ℝ)) by ring,
+      Real.sin_neg]
+    ring
+
+/-- `gammaRatSinEnclFast` answers with the sign and a positive enclosure of `|sin (π q)|`. -/
+theorem gammaRatSinEnclFast_spec (q : AzRat) (e : AzInt) {W : ℕ} (hW : 64 ≤ W) {w : ℕ}
+    (hw : 64 ≤ w) {neg : Bool} {S : Encl} (h : gammaRatSinEnclFast q e W w = some (neg, S)) :
+    IsEnclPos S ((if neg then -1 else 1) * Real.sin (π * ((AzRat.toRat q : ℚ) : ℝ))) := by
+  unfold gammaRatSinEnclFast at h
+  split_ifs at h
+  · split at h
+    · rename_i r hr
+      rw [Option.some.injEq] at h
+      subst h
+      exact gammaRatSinEnclTiny_spec q hW hr
+    · exact gammaRatSinEncl_spec q hW hw h
+  · exact gammaRatSinEncl_spec q hW hw h
+
+/-- For fixed `q` and `e`, `gammaRatSinEnclFast` is `gammaRatSinEncl` at every level
+`w > 2 |e|`. -/
+theorem gammaRatSinEnclFast_eq (q : AzRat) (e : AzInt) (W : ℕ) {w : ℕ}
+    (hw : 2 * e.abs.toNat < w) : gammaRatSinEnclFast q e W w = gammaRatSinEncl q W w := by
+  unfold gammaRatSinEnclFast
+  rw [ite_eq_right (by omega)]
+
 /-- **`gammaRatCore` answers with the sign and a positive enclosure of `|Γ(q)|` or
 `|1/Γ(q)|`.** -/
 theorem gammaRatCore_spec {recip : Bool} (q : AzRat) {e : AzInt} {pos : Bool}
@@ -199,6 +259,15 @@ theorem gammaRatSinEncl_conv (q : AzRat) (hint : ∀ k : ℤ, ((AzRat.toRat q : 
   obtain ⟨neg, S, hsome, hSw⟩ := key
   rw [← hval] at hSw
   exact ⟨neg, S, hsome, gammaRatSinEncl_spec q hW h3 hsome, hSw⟩
+
+/-- **The sine of `gammaRatSinEnclFast` converges** at a rational that is not an integer. -/
+theorem gammaRatSinEnclFast_conv (q : AzRat) (e : AzInt)
+    (hint : ∀ k : ℤ, ((AzRat.toRat q : ℚ) : ℝ) ≠ k) :
+    SinConv (fun w => gammaRatSinEnclFast q e (w + 16) w) ((AzRat.toRat q : ℚ) : ℝ) := by
+  obtain ⟨E, hE, hev⟩ := gammaRatSinEncl_conv q hint
+  refine ⟨E, hE, ?_⟩
+  filter_upwards [hev, Filter.eventually_gt_atTop (2 * e.abs.toNat)] with w h hw
+  rwa [gammaRatSinEnclFast_eq q e (w + 16) hw]
 
 /-- **The core of `Γ(q)` and `1/Γ(q)` converges** at every rational `q` that is not `0` or a
 negative integer (`pos` the sign of `q`). -/

@@ -181,6 +181,20 @@ private def viaGamma (s : String) (m : RoundingMode) : Bool :=
 -- nearest
 #guard lnAbsGammaRat (Q "-1/3") 53 == ((L "-1/3" 53).1.1, false)
 
+-- tiny negative rationals: the sine of the reflection formula by `y − y³/4 < sin y ≤ y`
+-- (`gammaRatSinEnclFast`), at a cost independent of the size of `q`; the values of the float
+-- function at the same arguments
+private def negTinyQ (k : Nat) (num : Nat := 1) : AzRat :=
+  AzRat.ofSignAzNats false (AzNat.ofNat num) ((AzNat.ofNat 2).pow k)
+private def Lq (q : AzRat) (p : Nat) : (String × Ordering) × Bool :=
+  let r := lnAbsGammaRatPrecRound q p .Nearest
+  ((toString r.1.1, r.1.2), r.2)
+#guard Lq (negTinyQ 16000) 20 == (("11090.36", .gt), false)
+#guard Lq (negTinyQ 64000) 20 == (("44361.44", .gt), false)
+#guard Lq (negTinyQ 16000 3) 20 == (("11089.25", .lt), false)
+#guard Lq (negTinyQ 200) 53 == (("138.62943611198907", .gt), false)
+
+
 end LnAbsGammaRatTests
 
 -- explicit fuel; no fuel at the integers (ln (n − 1)! is irrational from 3 on)

@@ -228,7 +228,7 @@ theorem lnAbsGammaRatNegEncl_spec (q : AzRat) (hq0 : ((AzRat.toRat q : ℚ) : �
   have hX₁ := lnGammaRatEncl_spec (1 - q) (by rw [hv]; linarith) w
   rw [hv] at hX₁
   exact lnAbsGammaReflect_spec hq0 hw
-    (fun _ _ hS => gammaRatSinEncl_spec q (W := w + 16) (by omega) hw hS)
+    (fun _ _ hS => gammaRatSinEnclFast_spec q e (W := w + 16) (by omega) hw hS)
     (lnGammaBracketEncl_spec hX₁ ((if e.sign then e else 0) + 1) hw) h
 
 /-- **The sign of `Γ` at a negative rational that is not an integer**: positive exactly when
@@ -282,7 +282,7 @@ theorem lnAbsGammaRatApprox_bracketConv (q : AzRat) (hneg : ((AzRat.toRat q : �
     ring
   refine lnAbsGammaApproxOf_bracketConv (lnAbsGammaReflect_conv hneg
     ((if e.sign then e else 0) + 1) (X := fun w => lnGammaRatEncl (1 - q) w) (fun w => ?_)
-    (gammaRatSinEncl_conv q hint))
+    (gammaRatSinEnclFast_conv q e hint))
   have := lnGammaRatEncl_L (1 - q) (by rw [hv]; linarith) w
   rwa [hv] at this
 

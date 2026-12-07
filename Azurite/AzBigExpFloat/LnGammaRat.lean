@@ -88,7 +88,8 @@ comparison against the exact value, together with the sign of `Γ(q)` (`true`: p
   and `2`.
 * **`q > 0`**: `lnGammaRatPrecRound`.
 * **`q < 0`** (not an integer): the reflection formula `lnAbsGammaReflect` with the sine of
-  `gammaRatSinEncl` (the exact rational `q − k` for the integer `k` nearest `q`) and the
+  `gammaRatSinEnclFast` (the exact rational `q − k` for the integer `k` nearest `q`; for a
+  tiny `q` by `y − y³/4 < sin y ≤ y`, at a cost independent of the size of `q`) and the
   bracket of `ln Γ` at the enclosure of the exact rational `1 − q`.
 * **The sign** for a negative non-integer: `Γ(q) > 0` exactly when `⌊|q|⌋ = num / den` is odd.
 * **Fuel.**  As for the float argument; the specification `lnAbsGammaRatPrecRound_eq_or`
@@ -101,7 +102,7 @@ section
 not an integer; `none` when the sine has no positive enclosure at this level. -/
 def lnAbsGammaRatNegEncl (q : AzRat) (e : AzInt) (w : Nat) : Option Encl :=
   let e' := (if e.sign then e else 0) + 1
-  lnAbsGammaReflect (gammaRatSinEncl q (w + 16) w)
+  lnAbsGammaReflect (gammaRatSinEnclFast q e (w + 16) w)
     (lnGammaBracketEncl (lnGammaRatEncl (1 - q) w) e' w) w
 
 /-- The bracket of `ln |Γ(q)|`, `q < 0`, as a pair of `Roundable`s. -/

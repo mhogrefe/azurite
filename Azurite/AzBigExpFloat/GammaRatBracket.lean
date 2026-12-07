@@ -53,6 +53,28 @@ def gammaRatSinEncl (q : AzRat) (W w : Nat) : Option (Bool × Encl) :=
   if d.num = 0 then none
   else gammaSinOfFrac (!d.sign) k (lnGammaRatEncl (if d.sign then d else -d) W) W w
 
+/-- The sign and a positive enclosure of `|sin (π q)|` for a small rational `q ≠ 0`, from
+`sinOfEnclSmall` at the enclosure of `π |q|`; `none` when that enclosure does not lie in
+`(0, 1)` or the result has no positive lower end. -/
+def gammaRatSinEnclTiny (q : AzRat) (W : Nat) : Option (Bool × Encl) :=
+  if q.num = 0 then none
+  else
+    let Y := Encl.mul W (lnGammaRatEncl (if q.sign then q else -q) W) (Encl.pi W)
+    if (lt zero Y.1 && lt Y.2 one) = true then
+      let S := sinOfEnclSmall Y W
+      if lt zero S.1 then some (!q.sign, S) else none
+    else none
+
+/-- `gammaRatSinEncl` with a shortcut for a tiny `q`, `|q| < 2^e` with `e ≤ −(w/2 + 4)`:
+`gammaRatSinEnclTiny`, at a cost independent of the size of `q` (as `gammaSinEnclFast` for a
+float).  Beyond that, or if the shortcut does not answer, `gammaRatSinEncl`. -/
+def gammaRatSinEnclFast (q : AzRat) (e : AzInt) (W w : Nat) : Option (Bool × Encl) :=
+  if (e.sign = false ∧ w / 2 + 4 ≤ e.abs.toNat) then
+    match gammaRatSinEnclTiny q W with
+    | some r => some r
+    | none => gammaRatSinEncl q W w
+  else gammaRatSinEncl q W w
+
 /-- `gammaCore` for a rational `q ≠ 0` that is positive (`pos`) or negative and not an
 integer, with `|q| < 2^e`. -/
 def gammaRatCore (recip : Bool) (q : AzRat) (e : AzInt) (pos : Bool) (w : Nat) :
