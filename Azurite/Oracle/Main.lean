@@ -112,6 +112,12 @@ def modes : List (String × Mode) := [
   ("az_nat_sqrt_rem", mode checkSqrtRem),
   ("az_nat_floor_root", mode checkFloorRoot),
   ("az_nat_checked_root", mode checkCheckedRoot),
+  ("az_nat_ceiling_root", mode (withOwnershipForms checkCeilingRoot)),
+  ("az_nat_root_rem", mode (withOwnershipForms checkRootRem)),
+  ("az_nat_next_power_of_2", mode (withOwnershipForms checkNextPowerOf2)),
+  ("az_nat_bernoulli_number_denominator", mode checkBernoulliNumberDenominator),
+  ("az_nat_unsigned_stirling_first", mode checkUnsignedStirlingFirst),
+  ("az_nat_stirling_second", mode checkStirlingSecond),
   ("az_nat_power_of_2", mode checkPowerOf2),
   ("az_nat_is_power_of_2", mode checkIsPowerOf2),
   ("az_nat_parity", mode checkParity),
@@ -393,6 +399,7 @@ def modes : List (String × Mode) := [
   ("az_rat_from_integer", mode checkRatFromInteger),
   ("az_rat_to_string", mode checkRatToString),
   ("az_rat_from_str", multiline checkRatFromStr),
+  ("az_rat_exhaustive_indexed", mode checkRatExhaustiveIndexed),
   ("az_rat_from_sci_string", multiline checkRatFromSciString),
   ("az_rat_to_sci", mode checkRatToSci),
   ("az_rat_to_sci_with_options", mode checkRatToSciWithOptions),
@@ -948,8 +955,14 @@ def modes : List (String × Mode) := [
   ("az_gauss_rat_from_rational", mode (checkGaussRatFrom "rational")),
   ("az_gauss_rat_conversion", mode checkGaussRatConversion),
   ("az_gauss_rat_to_string", mode checkGaussRatToString),
-  ("az_gauss_rat_from_str", mode checkGaussRatFromStr)] ++
-  (natPrimitiveChecks ++ natPrimFloatChecks ++ gaussIntComparisonChecks).map fun (name, check) =>
+  ("az_gauss_rat_from_str", mode checkGaussRatFromStr),
+  ("az_gauss_rat_cmp", mode checkGaussRatCmp),
+  ("az_gauss_rat_abs", mode checkGaussRatAbs),
+  ("az_gauss_rat_exhaustive_indexed", mode checkGaussRatExhaustiveIndexed),
+  ("az_gauss_rat_significant_bits", mode checkGaussRatSignificantBits),
+  ("az_gauss_rat_arithmetic", mode checkGaussRatArithmetic)] ++
+  (natPrimitiveChecks ++ natPrimFloatChecks ++ gaussIntComparisonChecks ++
+    gaussRatComparisonChecks).map fun (name, check) =>
     (name, mode check)
 
 /-- Reports a disagreement or an unreadable record and the text it concerns. -/

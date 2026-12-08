@@ -9,6 +9,9 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 import Azurite.Oracle.AzRat
 import Azurite.AzNat.LogBase2
+import Azurite.AzNat.Combinatorics.StirlingSecond
+import Azurite.AzNat.Combinatorics.StirlingFirst
+import Azurite.AzNat.BernoulliDenominator
 import Azurite.AzNat.LogBase
 import Azurite.Oracle.AzZModPow2
 import Azurite.AzNat.ToStringBase
@@ -870,5 +873,51 @@ def checkListFold (name : String) (f : List AzNat → AzNat) (line : String) : V
 def checkSum : String → Verdict := checkListFold "sum" AzNat.sum
 
 def checkProduct : String → Verdict := checkListFold "product" AzNat.product
+
+/-! ### More combinatorics and powers of 2 -/
+
+/-- `x.next_power_of_2() = p`: `AzNat.nextPowerOf2`, the least power of 2 at least `x`, with
+`0 ↦ 1`. -/
+def checkNextPowerOf2 (line : String) : Verdict := do
+  let (x, args, res) ← expect "an `x.next_power_of_2() = p` line"
+    (methodCall line "next_power_of_2")
+  if !args.isEmpty then fail "next_power_of_2 takes no arguments"
+  let x ← expect "x" (parseAzNat x)
+  let p ← expect "p" (parseAzNat res)
+  expectEq "next_power_of_2" (AzNat.nextPowerOf2 x) p
+
+/-- `bernoulli_number_denominator(n) = d`: `AzNat.bernoulliNumberDenominator`, proven equal to the
+denominator of Mathlib's `bernoulli n`. -/
+def checkBernoulliNumberDenominator (line : String) : Verdict := do
+  let (args, res) ← expect "a `bernoulli_number_denominator(n) = d` line"
+    (functionCall line "bernoulli_number_denominator")
+  let n ← match args with
+    | [n] => expect "n" (parseNat n)
+    | _ => fail "bernoulli_number_denominator takes one argument"
+  let d ← expect "d" (parseAzNat res)
+  expectEq "bernoulli_number_denominator" (AzNat.bernoulliNumberDenominator n) d
+
+/-- `[n, k] = c`: `AzNat.unsignedStirlingFirst`, proven equal to Mathlib's
+`Nat.stirlingFirst`. -/
+def checkUnsignedStirlingFirst (line : String) : Verdict := do
+  let (lhs, res) ← expect "an `[n, k] = c` line" (splitEquals line)
+  let (n, k) ← match parseList lhs with
+    | some [n, k] => pure (n, k)
+    | _ => fail "not an `[n, k]` left-hand side"
+  let n ← expect "n" (parseNat n)
+  let k ← expect "k" (parseNat k)
+  let c ← expect "c" (parseAzNat res)
+  expectEq "unsigned_stirling_number_of_the_first_kind" (AzNat.unsignedStirlingFirst n k) c
+
+/-- `S(n, k) = s`: `AzNat.stirlingSecond`, proven equal to Mathlib's `Nat.stirlingSecond`. -/
+def checkStirlingSecond (line : String) : Verdict := do
+  let (args, res) ← expect "an `S(n, k) = s` line" (functionCall line "S")
+  let (n, k) ← match args with
+    | [n, k] => pure (n, k)
+    | _ => fail "S takes two arguments"
+  let n ← expect "n" (parseNat n)
+  let k ← expect "k" (parseNat k)
+  let s ← expect "s" (parseAzNat res)
+  expectEq "stirling_number_of_the_second_kind" (AzNat.stirlingSecond n k) s
 
 end Azurite.Oracle

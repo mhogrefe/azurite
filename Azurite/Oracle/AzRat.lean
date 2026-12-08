@@ -7,6 +7,7 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
+import Azurite.ExhaustiveGenerator.Rationals
 import Azurite.Oracle.AzInt
 import Azurite.AzRat.Add
 import Azurite.AzRat.Sub
@@ -700,5 +701,30 @@ def checkRatBernoulliNumbersPrefix (line : String) : Verdict := do
     else if k % 2 = 1 then 0
     else evens.getD (k / 2 - 1) 0
   expectEq "bernoulli_numbers_prefix" computed xs
+
+/-! ### Exhaustive generation -/
+
+/-- `exhaustive_rationals()[i] = q`, and the positive, negative, non-negative, and nonzero forms:
+the `i`-th value of Azurite's generators `rationalsGen`, `positiveRationalsGen`,
+`negativeRationalsGen`, `nonnegativeRationalsGen`, and `nonzeroRationalsGen`, each of which carries
+a proof that every value of its set occurs exactly once, in the Calkin–Wilf order of Malachite's
+generators. -/
+def checkRatExhaustiveIndexed (line : String) : Verdict := do
+  let (lhs, rhs) ← expect "a `generator()[i] = q` line" (splitEquals line)
+  let (name, idx) ← match lhs.splitOn "()[" with
+    | [name, idx] =>
+      if idx.endsWith "]" then pure (name, dropRightChars idx 1)
+      else fail "not an indexed generator line"
+    | _ => fail "not an indexed generator line"
+  let i ← expect "index" (parseNat idx)
+  let q ← expect "q" (parseAzRat rhs)
+  let computed : Option AzRat ← match name with
+    | "exhaustive_rationals" => pure (rationalsGen.gen i)
+    | "exhaustive_positive_rationals" => pure ((positiveRationalsGen.gen i).map (·.val))
+    | "exhaustive_negative_rationals" => pure ((negativeRationalsGen.gen i).map (·.val))
+    | "exhaustive_non_negative_rationals" => pure ((nonnegativeRationalsGen.gen i).map (·.val))
+    | "exhaustive_nonzero_rationals" => pure ((nonzeroRationalsGen.gen i).map (·.val))
+    | _ => fail s!"unknown generator {name}"
+  expectEq name (optionString (computed.map toString)) (optionString (some (toString q)))
 
 end Azurite.Oracle

@@ -14,6 +14,11 @@ import Azurite.AzGaussianRat.Construct
 import Azurite.AzGaussianRat.Parts
 import Azurite.AzGaussianRat.Parse
 import Azurite.AzGaussianRat.ToString
+import Azurite.AzGaussianRat.Pow
+import Azurite.ExhaustiveGenerator.FairPairs
+import Azurite.ExhaustiveGenerator.Rationals
+import Azurite.AzRat.Compare
+import Azurite.AzGaussianRat.Unary
 import Azurite.AzGaussianRat.Arith
 import Azurite.AzGaussianRat.Conversion
 
@@ -241,5 +246,265 @@ def checkGaussRatFromStr (line : String) : Verdict := do
     if z != w then disagree s!"from_str: Azurite's parse gives {w}, Malachite's grammar {z}"
     else pure ()
   | _, _ => pure ()
+
+/-! ### Comparison -/
+
+/-- `x < y`, `x = y`, or `x > y` from the `ComparableGaussianRational` demo: the lexicographic
+order, real parts first and then imaginary parts, by `AzRat.cmp`. -/
+def checkGaussRatCmp (line : String) : Verdict := do
+  let (x, y, o) ← comparisonLine line
+  let x ← expect "x" (parseAzGaussianRat x)
+  let y ← expect "y" (parseAzGaussianRat y)
+  let c := match AzRat.cmp x.re y.re with
+    | .eq => AzRat.cmp x.im y.im
+    | c => c
+  expectEq "cmp" (orderingName c) (orderingName o)
+
+/-- `|x| < |y|` and so on, or `|x| = |y|` and `|x| ≠ |y|`, for two Gaussian rationals: their
+`absSquared` compared. -/
+def checkGaussRatAbs (line : String) : Verdict := do
+  if line.contains '≠' || (line.splitOn " = ").length == 2 &&
+      !(line.splitOn " < ").length == 2 && !(line.splitOn " > ").length == 2 then
+    let (x, y, e) ← equalityLine line
+    let x ← expect "x" (parseAzGaussianRat (← unbar true x))
+    let y ← expect "y" (parseAzGaussianRat (← unbar true y))
+    expectEq "eq_abs" (AzRat.cmp x.absSquared y.absSquared == .eq) e
+  else
+    let (x, y, o) ← comparisonLine line
+    let x ← expect "x" (parseAzGaussianRat (← unbar true x))
+    let y ← expect "y" (parseAzGaussianRat (← unbar true y))
+    expectEq "cmp_abs" (orderingName (AzRat.cmp x.absSquared y.absSquared)) (orderingName o)
+
+/-- An operand of another type, as a Gaussian rational: a `GaussianInteger`, an `Integer` (which
+also reads the `Natural`s and primitive integers), or a `Rational`. -/
+def gaussRatOperand (kind : String) (s : String) : Except Failure AzGaussianRat :=
+  match kind with
+  | "gaussian_integer" => AzGaussianInt.toAzGaussianRat <$> expect "x" (parseAzGaussianInt s)
+  | "integer" => AzInt.toAzGaussianRat <$> expect "x" (parseAzInt s)
+  | "natural" => (fun n => AzInt.toAzGaussianRat n.toAzInt) <$> expect "x" (parseAzNat s)
+  | "rational" => AzRat.toAzGaussianRat <$> expect "x" (parseAzRat s)
+  | _ => fail s!"unknown operand type {kind}"
+
+/-- `z = x` or `z ≠ x`, `|z| = |x|` or `|z| ≠ |x|`, or `|z| < |x|` and so on (`op` is `eq`,
+`eq_abs`, or `cmp_abs`), with the Gaussian rational first (`first := true`) or second, against an
+operand of another type: equality of the values, and the comparison of `absSquared`. -/
+def checkGaussRatVsOther (kind op : String) (first : Bool) (line : String) : Verdict := do
+  let abs := op != "eq"
+  if op == "cmp_abs" then
+    let (a, b, o) ← comparisonLine line
+    let (z, x) := gaussFirst first (← unbar true a) (← unbar true b)
+    let z ← expect "z" (parseAzGaussianRat z)
+    let x ← gaussRatOperand kind x
+    let c := AzRat.cmp z.absSquared x.absSquared
+    let c := if first then c else c.swap
+    expectEq "partial_cmp_abs" (orderingName c) (orderingName o)
+  else
+    let (a, b, e) ← equalityLine line
+    let (a, b) ← if abs then do pure (← unbar true a, ← unbar true b) else pure (a, b)
+    let (z, x) := gaussFirst first a b
+    let z ← expect "z" (parseAzGaussianRat z)
+    let x ← gaussRatOperand kind x
+    let eq := if abs then AzRat.cmp z.absSquared x.absSquared == .eq else z == x
+    expectEq op eq e
+
+/-- The same three comparisons against a primitive float, read as the exact rational value of the
+float its printed decimal denotes: a `NaN` is unequal to everything and incomparable, and every
+Gaussian rational's absolute value is below an infinity's. -/
+def checkGaussRatVsFloat (fmt : BinaryFormat) (op : String) (first : Bool) (line : String) :
+    Verdict := do
+  if op == "cmp_abs" then
+    let line := trim line
+    let suffix := " are incomparable"
+    let (a, b, o) ← if line.endsWith suffix then
+        match (dropRightChars line suffix.length).splitOn " and " with
+        | [a, b] => pure (a, b, (none : Option Ordering))
+        | _ => fail "not an `|x| and |y| are incomparable` line"
+      else do
+        let (a, b, o) ← comparisonLine line
+        pure (a, b, some o)
+    let (z, f) := gaussFirst first (← unbar true a) (← unbar true b)
+    let z ← expect "z" (parseAzGaussianRat z)
+    let f ← expect s!"an {fmt.name}" (parsePrimFloatValue fmt f)
+    let c : Option Ordering := match f with
+      | .nan => none
+      | .infinite => some .lt
+      | .finite q => some (AzRat.cmp z.absSquared (q * q))
+    let c := if first then c else c.map Ordering.swap
+    let name := fun (c : Option Ordering) => c.elim "incomparable" orderingName
+    expectEq "partial_cmp_abs" (name c) (name o)
+  else
+    let abs := op == "eq_abs"
+    let (a, b, e) ← equalityLine line
+    let (a, b) ← if abs then do pure (← unbar true a, ← unbar true b) else pure (a, b)
+    let (z, f) := gaussFirst first a b
+    let z ← expect "z" (parseAzGaussianRat z)
+    let f ← expect s!"an {fmt.name}" (parsePrimFloatValue fmt f)
+    let eq := match f with
+      | .finite q =>
+        if abs then AzRat.cmp z.absSquared (q * q) == .eq else z == AzRat.toAzGaussianRat q
+      | _ => false
+    expectEq op eq e
+
+/-- The comparison checks of Gaussian rationals against the other types, each with `_rev` for the
+other operand first. -/
+def gaussRatComparisonChecks : List (String × (String → Verdict)) :=
+  (["gaussian_integer", "integer", "natural", "rational"].flatMap fun kind =>
+    ["eq", "eq_abs", "cmp_abs"].flatMap fun op =>
+      [(s!"az_gauss_rat_{op}_{kind}", checkGaussRatVsOther kind op true),
+        (s!"az_gauss_rat_{op}_{kind}_rev", checkGaussRatVsOther kind op false)]) ++
+  ([binary32, binary64].flatMap fun fmt =>
+    ["eq", "eq_abs", "cmp_abs"].flatMap fun op =>
+      [(s!"az_gauss_rat_{op}_float_{fmt.name}", checkGaussRatVsFloat fmt op true),
+        (s!"az_gauss_rat_{op}_float_{fmt.name}_rev", checkGaussRatVsFloat fmt op false)])
+
+/-! ### Exhaustive generation -/
+
+/-- `exhaustive_gaussian_rationals()[i] = z`, and the real and imaginary forms: the `i`-th value
+of Azurite's generators. The real and imaginary generators are `rationalsGen` (the Calkin–Wilf
+order of Malachite's `exhaustive_rationals`) mapped by `AzRat.toAzGaussianRat` and by that times
+`i`; the full generator is the fair pair generator on `AzRat × AzRat`, read as (imaginary part,
+real part), as Malachite builds it from `exhaustive_pairs_from_single`. -/
+def checkGaussRatExhaustiveIndexed (line : String) : Verdict := do
+  let (lhs, rhs) ← expect "a `generator()[i] = z` line" (splitEquals line)
+  let (name, idx) ← match lhs.splitOn "()[" with
+    | [name, idx] =>
+      if idx.endsWith "]" then pure (name, dropRightChars idx 1)
+      else fail "not an indexed generator line"
+    | _ => fail "not an indexed generator line"
+  let i ← expect "index" (parseNat idx)
+  let _ ← expect "z" (parseAzGaussianRat rhs)
+  let computed : Option AzGaussianRat ← match name with
+    | "exhaustive_real_gaussian_rationals" =>
+      pure ((rationalsGen.gen i).map AzRat.toAzGaussianRat)
+    | "exhaustive_imaginary_gaussian_rationals" =>
+      pure ((rationalsGen.gen i).map fun q => AzGaussianRat.i * AzRat.toAzGaussianRat q)
+    | "exhaustive_gaussian_rationals" =>
+      pure (((inferInstance : ExhaustiveGenerator (AzRat × AzRat)).gen i).map
+        fun (im, re) => AzGaussianRat.ofParts re im)
+    | _ => fail s!"unknown generator {name}"
+  expectEq name (optionString (computed.map toString)) (optionString (some (trim rhs)))
+
+/-! ### Logic -/
+
+/-- `significant_bits(z) = n`: the sum, over the real and imaginary parts as reduced rationals,
+of the significant-bit counts of each part's numerator and denominator, by `AzNat.size` of the
+fields of `AzGaussianRat.re` and `im`. Zero counts as 0/1 twice, so its count is 2. -/
+def checkGaussRatSignificantBits (line : String) : Verdict := do
+  let (args, res) ← expect "a `significant_bits(z) = n` line" (functionCall line "significant_bits")
+  let z ← match args with
+    | [z] => expect "z" (parseAzGaussianRat z)
+    | _ => fail "significant_bits takes one argument"
+  let n ← expect "n" (parseNat res)
+  let bits := fun (q : AzRat) => AzNat.size q.num + AzNat.size q.den
+  expectEq "significant_bits" (bits z.re + bits z.im) n
+
+/-! ### Arithmetic -/
+
+/-- `z i^k`, with `k` read modulo 4. -/
+def gaussRatIPow (z : AzGaussianRat) (k : Nat) : AzGaussianRat :=
+  (List.replicate (k % 4) ()).foldl (fun w _ => AzGaussianRat.i * w) z
+
+/-- `2^k` for any integer `k`. -/
+def gaussRatPowerOf2 (k : Int) : AzGaussianRat :=
+  AzGaussianRat.zpow (AzInt.toAzGaussianRat 2) k
+
+/-- The content of `z = (a + bi)/d`, `gcd(a, b)/d`, and the primitive part `(a + bi)/gcd(a, b)`,
+a Gaussian integer with coprime parts; both zero for zero. -/
+def gaussRatContent (z : AzGaussianRat) : AzRat :=
+  AzRat.ofAzInts (gaussContent z.num).toAzInt z.den.toAzInt
+
+def gaussRatPrimitivePart (z : AzGaussianRat) : AzGaussianInt := gaussPrimitivePart z.num
+
+/-- The height of a reduced rational: the larger of its numerator's magnitude and its
+denominator. -/
+def azRatHeight (q : AzRat) : AzNat := if AzNat.compare q.num q.den == .lt then q.den else q.num
+
+/-- The principal square root of `z = n/d`, or `none`: `z` is a square in `ℚ(i)` exactly when
+`n d` is a square in `ℤ[i]`, and then `√z = √(n d)/d`; dividing by a positive `d` keeps the
+argument, so the principal root of `n d` gives the principal root of `z`. -/
+def gaussRatSqrt (z : AzGaussianRat) : Option AzGaussianRat := do
+  let w ← gaussSqrt (z.num * AzGaussianInt.mk z.den.toAzInt 0)
+  pure (AzGaussianRat.ofNumDen w z.den)
+
+/-- The lexicographic order on `(re, im)`, in which `checked_sqrts` lists the roots. -/
+def gaussRatLexLe (a b : AzGaussianRat) : Bool :=
+  match AzRat.cmp a.re b.re with
+  | .lt => true
+  | .gt => false
+  | .eq => AzRat.cmp a.im b.im != .gt
+
+/-- The expected result of a `GaussianRational` arithmetic line, rendered as Malachite prints it,
+from the operands as Azurite reads them. The lines are taken apart by `parseGaussLine`, shared with
+the `GaussianInteger` checks. -/
+def gaussRatArithExpected (l : GaussLine) : Except Failure String := do
+  let z := fun (s : String) => expect "a Gaussian rational" (parseAzGaussianRat s)
+  let n := fun (s : String) => expect "a natural" (parseNat s)
+  let k := fun (s : String) => expect "an integer" (parseInt s)
+  match l.op, l.args with
+  | "add", [a, b] => return toString ((← z a) + (← z b))
+  | "sub", [a, b] => return toString ((← z a) - (← z b))
+  | "mul", [a, b] => return toString ((← z a) * (← z b))
+  | "div", [a, b] => return toString ((← z a) / (← z b))
+  | "checked_div", [a, b] =>
+    let (a, b) := (← z a, ← z b)
+    return optionString (if b == 0 then none else some (toString (a / b)))
+  | "neg", [a] => return toString (-(← z a))
+  | "conjugate", [a] => return toString (AzGaussianRat.conj (← z a))
+  | "square", [a] => let a ← z a; return toString (a * a)
+  | "reciprocal", [a] => return toString (AzGaussianRat.inv (← z a))
+  | "pow", [a, e] => return toString (AzGaussianRat.zpow (← z a) (← k e))
+  | "abs_squared", [a] => return toString (← z a).absSquared
+  | "mul_i", [a] => return toString (gaussRatIPow (← z a) 1)
+  | "div_i", [a] => return toString (gaussRatIPow (← z a) 3)
+  | "mul_i_pow", [a, e] => return toString (gaussRatIPow (← z a) (← n e))
+  | "shl", [a, e] => return toString ((← z a) * gaussRatPowerOf2 (← k e))
+  | "shr", [a, e] => return toString ((← z a) * gaussRatPowerOf2 (-(← k e)))
+  | "power_of_2", [e] => return toString (gaussRatPowerOf2 (← k e))
+  | "sum", [xs] =>
+    let xs ← expect "a list" (parseList xs)
+    return toString ((← xs.mapM z).foldl (· + ·) 0)
+  | "product", [xs] =>
+    let xs ← expect "a list" (parseList xs)
+    return toString ((← xs.mapM z).foldl (· * ·) 1)
+  | "is_unit", [a] => return toString ((← z a) != 0)
+  | "is_power_of_2", [a] =>
+    let a ← z a
+    let r := a.re
+    return toString (a.num.im == 0 && azIntPos a.num.re &&
+      ((AzNat.isPowerOfTwo r.num && r.den == 1) || (r.num == 1 && AzNat.isPowerOfTwo r.den)))
+  | "to_height", [a] | "into_height", [a] =>
+    let a ← z a
+    let (h, h') := (azRatHeight a.re, azRatHeight a.im)
+    return toString (if AzNat.compare h h' == .lt then h' else h)
+  | "height_significant_bits", [a] =>
+    let a ← z a
+    return toString (Nat.max (AzNat.size (azRatHeight a.re)) (AzNat.size (azRatHeight a.im)))
+  | "canonical_unit_i_pow", [a] => return toString (canonicalUnitIPow (← z a).num)
+  | "canonicalize_unit", [a] => return toString (if (← z a) == 0 then 0 else 1)
+  | "canonicalize_gaussian_unit", [a] =>
+    let a ← z a
+    return toString (AzGaussianRat.ofNumDen (canonicalize a.num) a.den)
+  | "content", [a] => return toString (gaussRatContent (← z a))
+  | "primitive_part", [a] => return toString (gaussRatPrimitivePart (← z a))
+  | "canonical_primitive_part", [a] => return toString (canonicalize (gaussRatPrimitivePart (← z a)))
+  | "content_and_primitive_part", [a] =>
+    let a ← z a
+    return s!"({gaussRatContent a}, {gaussRatPrimitivePart a})"
+  | "content_and_canonical_primitive_part", [a] =>
+    let a ← z a
+    return s!"({gaussRatContent a}, {canonicalize (gaussRatPrimitivePart a)})"
+  | "checked_sqrt", [a] => return optionString ((gaussRatSqrt (← z a)).map toString)
+  | "checked_sqrts", [a] =>
+    let a ← z a
+    return "[" ++ ", ".intercalate ((match gaussRatSqrt a with
+      | none => []
+      | some w => if w == 0 then [w] else if gaussRatLexLe (-w) w then [-w, w] else [w, -w]).map
+        toString) ++ "]"
+  | op, _ => fail s!"no check for `{op}` lines"
+
+/-- An arithmetic line of the `GaussianRational` demos. -/
+def checkGaussRatArithmetic (line : String) : Verdict := do
+  let l ← expect "a GaussianRational arithmetic line" (parseGaussLine line)
+  expectEq l.op (← gaussRatArithExpected l) (trim l.res)
 
 end Azurite.Oracle

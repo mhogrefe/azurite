@@ -357,8 +357,8 @@ structure GaussLine where
 
 /-- The infix operators and the names the checks use for them. -/
 def gaussInfixOps : List (String × String) :=
-  [(" << ", "shl"), (" + ", "add"), (" - ", "sub"), (" * ", "mul"), (" / ", "div"),
-    (" % ", "rem")]
+  [(" << ", "shl"), (" >> ", "shr"), (" + ", "add"), (" - ", "sub"), (" * ", "mul"),
+    (" / ", "div"), (" % ", "rem")]
 
 /-- `name(a, b, …)` as the name and the operands, borrow markers removed. -/
 def splitCall (s : String) : Option (String × List String) := do
@@ -391,16 +391,17 @@ def parseGaussLine (line : String) : Option GaussLine := do
         let (name, args) ← splitCall (dropChars stmt 2)
         guard (name.endsWith "_assign")
         return ⟨dropRightChars name 7, a :: args, r⟩
-      let ops := [("x <<= ", "shl"), ("x += ", "add"), ("x -= ", "sub"), ("x *= ", "mul"),
-        ("x /= ", "div"), ("x %= ", "rem")]
+      let ops := [("x <<= ", "shl"), ("x >>= ", "shr"), ("x += ", "add"), ("x -= ", "sub"),
+        ("x *= ", "mul"), ("x /= ", "div"), ("x %= ", "rem")]
       match ops.find? (fun (p, _) => stmt.startsWith p) with
       | some (p, op) => return ⟨op, [a, stripRef (dropChars stmt p.length)], r⟩
       | none => none
     | _ => none
   let (lhs, res) ← splitEquals line
-  if lhs.startsWith "GaussianInteger::power_of_2(" then
-    let (_, args) ← splitCall (dropChars lhs "GaussianInteger::".length)
-    return ⟨"power_of_2", args, res⟩
+  for ty in ["GaussianInteger::", "GaussianRational::"] do
+    if lhs.startsWith (ty ++ "power_of_2(") then
+      let (_, args) ← splitCall (dropChars lhs ty.length)
+      return ⟨"power_of_2", args, res⟩
   if lhs.startsWith "sum(" || lhs.startsWith "product(" || lhs.startsWith "conjugate(" then
     let name := (lhs.splitOn "(").head!
     return ⟨name, [stripRef (dropRightChars (dropChars lhs (name.length + 1)) 1)], res⟩

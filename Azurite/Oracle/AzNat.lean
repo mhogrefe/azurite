@@ -762,6 +762,26 @@ def checkCheckedRoot (line : String) : Verdict := do
   let expected := if AzNat.isPow x k then some (AzNat.rootInt x k) else none
   expectEq "checked_root" (optionString expected) (optionString res)
 
+/-- `x.ceiling_root(k) = r`: `AzNat.ceilingRoot`, the least `r` with `x ≤ r^k`. -/
+def checkCeilingRoot : String → Verdict := checkMethodNat "ceiling_root" AzNat.ceilingRoot
+
+/-- `x.root_rem(k) = (r, s)`, and the in-place demo's `(x).root_assign_rem(k) = (r, s)`, as the
+ownership forms rewrite it: `AzNat.rootRem`, the floor root and the remainder `x - r^k`. -/
+def checkRootRem (line : String) : Verdict := do
+  let (x, args, res) ← match methodCall line "root_rem", methodCall line "root_assign_rem" with
+    | some c, _ => pure c
+    | _, some c => pure c
+    | none, none => fail "not an `x.root_rem(k) = (r, s)` line"
+  let k ← match args with
+    | [k] => expect "k" (parseNat k)
+    | _ => fail "root_rem takes one argument"
+  let x ← expect "x" (parseAzNat x)
+  let (r, rem) ← expect "(r, s)" (parseTuple2 res)
+  let r ← expect "r" (parseAzNat r)
+  let rem ← expect "s" (parseAzNat rem)
+  let (er, es) := AzNat.rootRem x k
+  expectEq "root_rem" s!"({er}, {es})" s!"({r}, {rem})"
+
 /-- `2^k = n`. -/
 def checkPowerOf2 (line : String) : Verdict := do
   let (lhs, rhs) ← expect "a `2^k = n` line" (splitEquals line)
