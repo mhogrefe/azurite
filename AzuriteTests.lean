@@ -297,6 +297,7 @@ import Azurite.AzNat.Tests.AddMul
 import Azurite.AzNat.Tests.AtanhSplit
 import Azurite.AzNat.Tests.Average
 import Azurite.AzNat.Tests.BernoulliDenominator
+import Azurite.AzNat.Tests.Bitwise
 import Azurite.AzNat.Tests.BlockRem
 import Azurite.AzNat.Tests.Combinatorics.Bell
 import Azurite.AzNat.Tests.Combinatorics.Binomial
@@ -315,6 +316,7 @@ import Azurite.AzNat.Tests.CompareDouble
 import Azurite.AzNat.Tests.CompareProduct
 import Azurite.AzNat.Tests.CompareProducts
 import Azurite.AzNat.Tests.Conversion
+import Azurite.AzNat.Tests.ConversionChecked
 import Azurite.AzNat.Tests.Div
 import Azurite.AzNat.Tests.DivExact
 import Azurite.AzNat.Tests.DivNewton
@@ -336,12 +338,15 @@ import Azurite.AzNat.Tests.Factor.PPlusMinusOne
 import Azurite.AzNat.Tests.Factor.PollardRho
 import Azurite.AzNat.Tests.Factor.RhoTwoWord
 import Azurite.AzNat.Tests.Factor.Totient
+import Azurite.AzNat.Tests.Factoradic
+import Azurite.AzNat.Tests.Format
 import Azurite.AzNat.Tests.Garner
 import Azurite.AzNat.Tests.GarnerBalanced
 import Azurite.AzNat.Tests.Gcd
 import Azurite.AzNat.Tests.GetBits
 import Azurite.AzNat.Tests.HypSplit
 import Azurite.AzNat.Tests.InvMod
+import Azurite.AzNat.Tests.IsInteger
 import Azurite.AzNat.Tests.IsMultipleOfPow2
 import Azurite.AzNat.Tests.IsSquare
 import Azurite.AzNat.Tests.JacobiSym
@@ -353,6 +358,8 @@ import Azurite.AzNat.Tests.LimbDigitsPow2
 import Azurite.AzNat.Tests.LinComb
 import Azurite.AzNat.Tests.LogBase
 import Azurite.AzNat.Tests.LogBase2
+import Azurite.AzNat.Tests.MantissaExponent
+import Azurite.AzNat.Tests.MathString
 import Azurite.AzNat.Tests.ModPow2
 import Azurite.AzNat.Tests.Montgomery
 import Azurite.AzNat.Tests.MulAddMul

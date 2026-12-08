@@ -113,6 +113,107 @@ theorem Int8.ofNat_toNatClampNeg_eq_toAzNatClampNeg (i : Int8) : Azurite.AzNat.o
 theorem ISize.ofNat_toNatClampNeg_eq_toAzNatClampNeg (i : ISize) : Azurite.AzNat.ofNat i.toNatClampNeg = i.toAzNatClampNeg := by
   rw [← ISize.toNat_toAzNatClampNeg, Azurite.AzNat.ofNat_toNat]
 
+/-! ### Fallible conversions from the signed types -/
+
+/-- **`toAzNat?` succeeds exactly on the nonnegative values**, with their value. -/
+theorem Int64.toAzNat?_eq_some_iff (i : Int64) (n : Azurite.AzNat) :
+    i.toAzNat? = some n ↔ (n.toNat : ℤ) = i.toInt := by
+  unfold Int64.toAzNat?
+  have hlt : i < 0 ↔ i.toInt < 0 := by rw [Int64.lt_iff_toInt_lt, Int64.toInt_zero]
+  by_cases h : i < 0
+  · rw [ite_eq_left h]
+    have := hlt.mp h
+    constructor
+    · intro h'; cases h'
+    · intro h'; omega
+  · rw [ite_eq_right h, Option.some_inj]
+    have h0 : 0 ≤ i.toInt := by have := mt hlt.mpr h; omega
+    have hv : Azurite.AzNat.toNat i.toAzNatClampNeg = i.toInt.toNat :=
+      Int64.toNat_toAzNatClampNeg i
+    constructor
+    · intro h'
+      rw [← h', hv]
+      omega
+    · intro h'
+      apply Azurite.AzNat.toNat_injective
+      rw [hv]
+      omega
+
+theorem Int64.toAzNat?_eq_none_iff (i : Int64) : i.toAzNat? = none ↔ i.toInt < 0 := by
+  unfold Int64.toAzNat?
+  have hlt : i < 0 ↔ i.toInt < 0 := by rw [Int64.lt_iff_toInt_lt, Int64.toInt_zero]
+  by_cases h : i < 0
+  · rw [ite_eq_left h]
+    exact ⟨fun _ => hlt.mp h, fun _ => rfl⟩
+  · rw [ite_eq_right h]
+    exact ⟨fun h' => (by cases h'), fun h' => absurd (hlt.mpr h') h⟩
+
+/-- **`convertibleToAzNat` is `0 ≤ i`.** -/
+theorem Int64.convertibleToAzNat_iff (i : Int64) : i.convertibleToAzNat = true ↔ 0 ≤ i.toInt := by
+  unfold Int64.convertibleToAzNat
+  rw [Bool.not_eq_true', decide_eq_false_iff_not, Int64.lt_iff_toInt_lt, Int64.toInt_zero]
+  omega
+
+/-- `convertibleToAzNat` says whether `toAzNat?` succeeds. -/
+theorem Int64.convertibleToAzNat_eq_isSome (i : Int64) :
+    i.convertibleToAzNat = i.toAzNat?.isSome := by
+  unfold Int64.convertibleToAzNat Int64.toAzNat?
+  by_cases h : i < 0
+  · rw [ite_eq_left h, decide_eq_true h]; rfl
+  · rw [ite_eq_right h, decide_eq_false h]; rfl
+
+theorem Int32.toAzNat?_eq_some_iff (i : Int32) (n : Azurite.AzNat) :
+    i.toAzNat? = some n ↔ (n.toNat : ℤ) = i.toInt := by
+  rw [Int32.toAzNat?, Int64.toAzNat?_eq_some_iff, Int32.toInt_toInt64]
+
+theorem Int32.toAzNat?_eq_none_iff (i : Int32) : i.toAzNat? = none ↔ i.toInt < 0 := by
+  rw [Int32.toAzNat?, Int64.toAzNat?_eq_none_iff, Int32.toInt_toInt64]
+
+theorem Int32.convertibleToAzNat_iff (i : Int32) : i.convertibleToAzNat = true ↔ 0 ≤ i.toInt := by
+  rw [Int32.convertibleToAzNat, Int64.convertibleToAzNat_iff, Int32.toInt_toInt64]
+
+theorem Int32.convertibleToAzNat_eq_isSome (i : Int32) :
+    i.convertibleToAzNat = i.toAzNat?.isSome := Int64.convertibleToAzNat_eq_isSome _
+
+theorem Int16.toAzNat?_eq_some_iff (i : Int16) (n : Azurite.AzNat) :
+    i.toAzNat? = some n ↔ (n.toNat : ℤ) = i.toInt := by
+  rw [Int16.toAzNat?, Int64.toAzNat?_eq_some_iff, Int16.toInt_toInt64]
+
+theorem Int16.toAzNat?_eq_none_iff (i : Int16) : i.toAzNat? = none ↔ i.toInt < 0 := by
+  rw [Int16.toAzNat?, Int64.toAzNat?_eq_none_iff, Int16.toInt_toInt64]
+
+theorem Int16.convertibleToAzNat_iff (i : Int16) : i.convertibleToAzNat = true ↔ 0 ≤ i.toInt := by
+  rw [Int16.convertibleToAzNat, Int64.convertibleToAzNat_iff, Int16.toInt_toInt64]
+
+theorem Int16.convertibleToAzNat_eq_isSome (i : Int16) :
+    i.convertibleToAzNat = i.toAzNat?.isSome := Int64.convertibleToAzNat_eq_isSome _
+
+theorem Int8.toAzNat?_eq_some_iff (i : Int8) (n : Azurite.AzNat) :
+    i.toAzNat? = some n ↔ (n.toNat : ℤ) = i.toInt := by
+  rw [Int8.toAzNat?, Int64.toAzNat?_eq_some_iff, Int8.toInt_toInt64]
+
+theorem Int8.toAzNat?_eq_none_iff (i : Int8) : i.toAzNat? = none ↔ i.toInt < 0 := by
+  rw [Int8.toAzNat?, Int64.toAzNat?_eq_none_iff, Int8.toInt_toInt64]
+
+theorem Int8.convertibleToAzNat_iff (i : Int8) : i.convertibleToAzNat = true ↔ 0 ≤ i.toInt := by
+  rw [Int8.convertibleToAzNat, Int64.convertibleToAzNat_iff, Int8.toInt_toInt64]
+
+theorem Int8.convertibleToAzNat_eq_isSome (i : Int8) :
+    i.convertibleToAzNat = i.toAzNat?.isSome := Int64.convertibleToAzNat_eq_isSome _
+
+theorem ISize.toAzNat?_eq_some_iff (i : ISize) (n : Azurite.AzNat) :
+    i.toAzNat? = some n ↔ (n.toNat : ℤ) = i.toInt := by
+  rw [ISize.toAzNat?, Int64.toAzNat?_eq_some_iff, ISize.toInt_toInt64]
+
+theorem ISize.toAzNat?_eq_none_iff (i : ISize) : i.toAzNat? = none ↔ i.toInt < 0 := by
+  rw [ISize.toAzNat?, Int64.toAzNat?_eq_none_iff, ISize.toInt_toInt64]
+
+theorem ISize.convertibleToAzNat_iff (i : ISize) : i.convertibleToAzNat = true ↔ 0 ≤ i.toInt := by
+  rw [ISize.convertibleToAzNat, Int64.convertibleToAzNat_iff, ISize.toInt_toInt64]
+
+theorem ISize.convertibleToAzNat_eq_isSome (i : ISize) :
+    i.convertibleToAzNat = i.toAzNat?.isSome := Int64.convertibleToAzNat_eq_isSome _
+
 namespace Azurite.AzNat
 
 lemma toNatLimbsList_mod_2_64 (l : List UInt64) : toNatLimbsList l % 2^64 = if h : 0 < l.length then (l.get ⟨0, h⟩).toNat else 0 := by

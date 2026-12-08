@@ -46,4 +46,60 @@ namespace Azurite
 #guard (AzNat.parse "255").get!.toInt8 == -1
 #guard (AzNat.parse "128").get!.toInt8 == -128
 
+-- toAzNat? / convertibleToAzNat (TryFrom / ConvertibleFrom for the signed types)
+#guard ((0 : Int64).toAzNat?).map AzNat.toNat == some 0
+#guard (0 : Int64).convertibleToAzNat == true
+#guard ((1 : Int64).toAzNat?).map AzNat.toNat == some 1
+#guard (1 : Int64).convertibleToAzNat == true
+#guard ((9223372036854775807 : Int64).toAzNat?).map AzNat.toNat == some 9223372036854775807
+#guard (9223372036854775807 : Int64).convertibleToAzNat == true
+#guard ((-1 : Int64).toAzNat?).map AzNat.toNat == none
+#guard (-1 : Int64).convertibleToAzNat == false
+#guard ((-9223372036854775808 : Int64).toAzNat?).map AzNat.toNat == none
+#guard (-9223372036854775808 : Int64).convertibleToAzNat == false
+
+#guard ((0 : Int32).toAzNat?).map AzNat.toNat == some 0
+#guard (0 : Int32).convertibleToAzNat == true
+#guard ((1 : Int32).toAzNat?).map AzNat.toNat == some 1
+#guard (1 : Int32).convertibleToAzNat == true
+#guard ((2147483647 : Int32).toAzNat?).map AzNat.toNat == some 2147483647
+#guard (2147483647 : Int32).convertibleToAzNat == true
+#guard ((-1 : Int32).toAzNat?).map AzNat.toNat == none
+#guard (-1 : Int32).convertibleToAzNat == false
+#guard ((-2147483648 : Int32).toAzNat?).map AzNat.toNat == none
+#guard (-2147483648 : Int32).convertibleToAzNat == false
+
+#guard ((0 : Int16).toAzNat?).map AzNat.toNat == some 0
+#guard (0 : Int16).convertibleToAzNat == true
+#guard ((1 : Int16).toAzNat?).map AzNat.toNat == some 1
+#guard (1 : Int16).convertibleToAzNat == true
+#guard ((32767 : Int16).toAzNat?).map AzNat.toNat == some 32767
+#guard (32767 : Int16).convertibleToAzNat == true
+#guard ((-1 : Int16).toAzNat?).map AzNat.toNat == none
+#guard (-1 : Int16).convertibleToAzNat == false
+#guard ((-32768 : Int16).toAzNat?).map AzNat.toNat == none
+#guard (-32768 : Int16).convertibleToAzNat == false
+
+#guard ((0 : Int8).toAzNat?).map AzNat.toNat == some 0
+#guard (0 : Int8).convertibleToAzNat == true
+#guard ((1 : Int8).toAzNat?).map AzNat.toNat == some 1
+#guard (1 : Int8).convertibleToAzNat == true
+#guard ((127 : Int8).toAzNat?).map AzNat.toNat == some 127
+#guard (127 : Int8).convertibleToAzNat == true
+#guard ((-1 : Int8).toAzNat?).map AzNat.toNat == none
+#guard (-1 : Int8).convertibleToAzNat == false
+#guard ((-128 : Int8).toAzNat?).map AzNat.toNat == none
+#guard (-128 : Int8).convertibleToAzNat == false
+
+#guard ((0 : ISize).toAzNat?).map AzNat.toNat == some 0
+#guard (0 : ISize).convertibleToAzNat == true
+#guard ((1 : ISize).toAzNat?).map AzNat.toNat == some 1
+#guard (1 : ISize).convertibleToAzNat == true
+#guard ((2147483647 : ISize).toAzNat?).map AzNat.toNat == some 2147483647
+#guard (2147483647 : ISize).convertibleToAzNat == true
+#guard ((-1 : ISize).toAzNat?).map AzNat.toNat == none
+#guard (-1 : ISize).convertibleToAzNat == false
+#guard ((-2147483648 : ISize).toAzNat?).map AzNat.toNat == none
+#guard (-2147483648 : ISize).convertibleToAzNat == false
+
 end Azurite

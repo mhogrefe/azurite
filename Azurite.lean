@@ -23,6 +23,7 @@ import Azurite.Algorithm.Equiv.SlidingWindowPowAzNat
 import Azurite.Algorithm.Equiv.WindowPowAzNat
 import Azurite.Algorithm.ExactDiv
 import Azurite.Algorithm.FastPow
+import Azurite.Algorithm.MathString
 import Azurite.Algorithm.Named
 import Azurite.Algorithm.NormalizedGcd
 import Azurite.Algorithm.PrimeSieve
@@ -976,6 +977,7 @@ import Azurite.AzNat.AtanhSplit
 import Azurite.AzNat.Average
 import Azurite.AzNat.Basic
 import Azurite.AzNat.BernoulliDenominator
+import Azurite.AzNat.Bitwise
 import Azurite.AzNat.BlockRem
 import Azurite.AzNat.ClearBit
 import Azurite.AzNat.Combinatorics.Bell
@@ -997,6 +999,7 @@ import Azurite.AzNat.CompareDouble
 import Azurite.AzNat.CompareProduct
 import Azurite.AzNat.CompareProducts
 import Azurite.AzNat.Conversion
+import Azurite.AzNat.ConversionChecked
 import Azurite.AzNat.Div
 import Azurite.AzNat.Div.Classic
 import Azurite.AzNat.Div.Newton
@@ -1016,6 +1019,7 @@ import Azurite.AzNat.Equiv.AtanhSplit
 import Azurite.AzNat.Equiv.Average
 import Azurite.AzNat.Equiv.Basic
 import Azurite.AzNat.Equiv.BernoulliDenominator
+import Azurite.AzNat.Equiv.Bitwise
 import Azurite.AzNat.Equiv.BlockRem
 import Azurite.AzNat.Equiv.ClearBit
 import Azurite.AzNat.Equiv.Combinatorics.Bell
@@ -1037,6 +1041,7 @@ import Azurite.AzNat.Equiv.CompareDouble
 import Azurite.AzNat.Equiv.CompareProduct
 import Azurite.AzNat.Equiv.CompareProducts
 import Azurite.AzNat.Equiv.Conversion
+import Azurite.AzNat.Equiv.ConversionChecked
 import Azurite.AzNat.Equiv.Div.Addback
 import Azurite.AzNat.Equiv.Div.BodyStep
 import Azurite.AzNat.Equiv.Div.Classic
@@ -1061,6 +1066,8 @@ import Azurite.AzNat.Equiv.Factor.Divisors
 import Azurite.AzNat.Equiv.Factor.InverseTotient
 import Azurite.AzNat.Equiv.Factor.LenstraDivisors
 import Azurite.AzNat.Equiv.Factor.Totient
+import Azurite.AzNat.Equiv.Factoradic
+import Azurite.AzNat.Equiv.Format
 import Azurite.AzNat.Equiv.FusedMulAdd
 import Azurite.AzNat.Equiv.Garner
 import Azurite.AzNat.Equiv.GarnerBalanced
@@ -1070,6 +1077,7 @@ import Azurite.AzNat.Equiv.Gcd.HalfBinary
 import Azurite.AzNat.Equiv.GetBits
 import Azurite.AzNat.Equiv.HypSplit
 import Azurite.AzNat.Equiv.InvMod
+import Azurite.AzNat.Equiv.IsInteger
 import Azurite.AzNat.Equiv.IsMultipleOfPow2
 import Azurite.AzNat.Equiv.IsSquare
 import Azurite.AzNat.Equiv.JacobiSym
@@ -1082,6 +1090,8 @@ import Azurite.AzNat.Equiv.LinComb
 import Azurite.AzNat.Equiv.LogBase
 import Azurite.AzNat.Equiv.LogBase2
 import Azurite.AzNat.Equiv.LowMask
+import Azurite.AzNat.Equiv.MantissaExponent
+import Azurite.AzNat.Equiv.MathString
 import Azurite.AzNat.Equiv.ModPow2
 import Azurite.AzNat.Equiv.Montgomery
 import Azurite.AzNat.Equiv.Mul.Basic
@@ -1166,6 +1176,8 @@ import Azurite.AzNat.Factor.QuadraticSieve.Relation
 import Azurite.AzNat.Factor.QuadraticSieve.Sieve
 import Azurite.AzNat.Factor.RhoTwoWord
 import Azurite.AzNat.Factor.Totient
+import Azurite.AzNat.Factoradic
+import Azurite.AzNat.Format
 import Azurite.AzNat.FusedMulAdd
 import Azurite.AzNat.Garner
 import Azurite.AzNat.GarnerBalanced
@@ -1176,6 +1188,7 @@ import Azurite.AzNat.GetBits
 import Azurite.AzNat.HypSplit
 import Azurite.AzNat.Instances
 import Azurite.AzNat.InvMod
+import Azurite.AzNat.IsInteger
 import Azurite.AzNat.IsMultipleOfPow2
 import Azurite.AzNat.IsSquare
 import Azurite.AzNat.JacobiSym
@@ -1188,6 +1201,8 @@ import Azurite.AzNat.LinComb
 import Azurite.AzNat.LogBase
 import Azurite.AzNat.LogBase2
 import Azurite.AzNat.LowMask
+import Azurite.AzNat.MantissaExponent
+import Azurite.AzNat.MathString
 import Azurite.AzNat.ModPow2
 import Azurite.AzNat.Montgomery
 import Azurite.AzNat.Mul

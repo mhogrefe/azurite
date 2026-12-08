@@ -42,6 +42,27 @@ def Int16.toAzNatClampNeg (i : Int16) : Azurite.AzNat := i.toInt64.toAzNatClampN
 def Int8.toAzNatClampNeg (i : Int8) : Azurite.AzNat := i.toInt64.toAzNatClampNeg
 def ISize.toAzNatClampNeg (i : ISize) : Azurite.AzNat := i.toInt64.toAzNatClampNeg
 
+/-! Fallible conversions from the signed types (Malachite's `TryFrom<i8>`, …,
+`TryFrom<isize>` for `Natural`): `none` for a negative value. -/
+
+/-- `some i` for `i ≥ 0`, `none` for a negative `i`. -/
+def Int64.toAzNat? (i : Int64) : Option Azurite.AzNat :=
+  if i < 0 then none else some i.toAzNatClampNeg
+def Int32.toAzNat? (i : Int32) : Option Azurite.AzNat := i.toInt64.toAzNat?
+def Int16.toAzNat? (i : Int16) : Option Azurite.AzNat := i.toInt64.toAzNat?
+def Int8.toAzNat? (i : Int8) : Option Azurite.AzNat := i.toInt64.toAzNat?
+def ISize.toAzNat? (i : ISize) : Option Azurite.AzNat := i.toInt64.toAzNat?
+
+/-! Whether the value is an `AzNat` (Malachite's `ConvertibleFrom<i8>`, …, `ConvertibleFrom<isize>`
+for `Natural`): `i ≥ 0`. -/
+
+/-- `true` exactly when `i ≥ 0`, that is when `toAzNat?` succeeds. -/
+def Int64.convertibleToAzNat (i : Int64) : Bool := !decide (i < 0)
+def Int32.convertibleToAzNat (i : Int32) : Bool := i.toInt64.convertibleToAzNat
+def Int16.convertibleToAzNat (i : Int16) : Bool := i.toInt64.convertibleToAzNat
+def Int8.convertibleToAzNat (i : Int8) : Bool := i.toInt64.convertibleToAzNat
+def ISize.convertibleToAzNat (i : ISize) : Bool := i.toInt64.convertibleToAzNat
+
 namespace Azurite.AzNat
 
 def toUInt64 (n : AzNat) : UInt64 :=

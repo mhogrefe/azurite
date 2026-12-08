@@ -112,6 +112,7 @@ def modes : List (String × Mode) := [
   ("az_nat_sqrt_rem", mode checkSqrtRem),
   ("az_nat_floor_root", mode checkFloorRoot),
   ("az_nat_checked_root", mode checkCheckedRoot),
+  ("az_nat_factor", mode checkFactor),
   ("az_nat_ceiling_root", mode (withOwnershipForms checkCeilingRoot)),
   ("az_nat_root_rem", mode (withOwnershipForms checkRootRem)),
   ("az_nat_next_power_of_2", mode (withOwnershipForms checkNextPowerOf2)),

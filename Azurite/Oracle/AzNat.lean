@@ -67,6 +67,7 @@ import Azurite.AzNat.DivExact
 import Azurite.AzNat.DivPrecomputed
 import Azurite.AzInt.BalancedMod
 import Azurite.AzNat.RingUnits
+import Azurite.AzNat.Factor
 import Azurite.AzNat.Factor.PollardRho
 
 /-!
@@ -781,6 +782,18 @@ def checkRootRem (line : String) : Verdict := do
   let rem ← expect "s" (parseAzNat rem)
   let (er, es) := AzNat.rootRem x k
   expectEq "root_rem" s!"({er}, {es})" s!"({r}, {rem})"
+
+/-- `factor(n) = p^e×q×...`: `AzNat.factor`, proven to give the primes of `n` in increasing order
+with their exact multiplicities. Exponents of 1 are omitted, and `n = 1` prints as `1`. -/
+def checkFactor (line : String) : Verdict := do
+  let (args, res) ← expect "a `factor(n) = ...` line" (functionCall line "factor")
+  let n ← match args with
+    | [n] => expect "n" (parseAzNat n)
+    | _ => fail "factor takes one argument"
+  if n.size = 0 then fail "factor(0) is undefined"
+  let shown := (AzNat.factor n).map fun (p, e) => if e = 1 then s!"{p}" else s!"{p}^{e}"
+  let expected := if shown.isEmpty then "1" else "×".intercalate shown
+  expectEq "factor" expected res
 
 /-- `2^k = n`. -/
 def checkPowerOf2 (line : String) : Verdict := do
