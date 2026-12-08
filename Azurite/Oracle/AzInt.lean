@@ -33,6 +33,7 @@ import Azurite.AzInt.ToString
 import Azurite.AzInt.SumProduct
 import Azurite.AzInt.CompareProduct
 import Azurite.AzInt.CompareProducts
+import Azurite.AzNat.GarnerBalanced
 
 /-!
 # Checks for Malachite's `Integer` against `AzInt`
@@ -235,6 +236,34 @@ def checkIntExtendedGcd (line : String) : Verdict := do
   | none =>
     if AzNat.compare (AzNat.mul s.abs g) y == .gt || AzNat.compare (AzNat.mul t.abs g) x == .gt
     then disagree s!"the Bézout pair ({s}, {t}) is outside Malachite's bounds for ({x}, {y})"
+    else pure ()
+
+/-- `multi_crt_balanced([m, …], [v, …]) = Some(x)` or `None`, from
+`Integer::multi_balanced_crt`: the representative in `(−P/2, P/2]` of the residues, `P` the
+product of the moduli. The moduli are usable under the same conditions as for `multi_crt` (see
+`checkMultiCrt`); when they are, the result must be `AzNat.garnerBalanced`'s, and when they are
+not, Malachite must print `None`. -/
+def checkIntMultiBalancedCrt (line : String) : Verdict := do
+  let (args, res) ← expect "a `multi_crt_balanced(ms, vs) = r` line"
+    (functionCall line "multi_crt_balanced")
+  let (ms, vs) ← match args with
+    | [ms, vs] => pure (ms, vs)
+    | _ => fail "multi_crt_balanced takes two arguments"
+  let ms ← expect "moduli" (parseList ms >>= parseAzNats)
+  let vs ← expect "values" (parseList vs >>= parseAzNats)
+  let res ← expect "result" (parseOption res)
+  let reduced := ms.length == vs.length && (ms.zip vs).all fun (m, v) => v < m
+  let usable :=
+    reduced && pairwiseCoprime ms && (ms.length ≤ 1 || ms.all fun m => m ≥ (2 : AzNat))
+  match res with
+  | some x =>
+    let x ← expect "x" (parseAzInt x)
+    if !usable then disagree "Malachite combined moduli it documents as unusable"
+    expectEq "multi_crt_balanced" (AzNat.garnerBalanced ms vs) x
+  | none =>
+    if usable then
+      disagree s!"multi_crt_balanced: Malachite printed None, but Azurite computes \
+        {AzNat.garnerBalanced ms vs}"
     else pure ()
 
 /-! ### Bits and predicates -/

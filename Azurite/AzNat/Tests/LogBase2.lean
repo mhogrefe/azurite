@@ -94,4 +94,17 @@ private def N (s : String) : AzNat := (AzNat.parse s).get!
 #guard (N "1267650600228229401496703205376").checkedLogBasePowerOf2 10 == some 10 -- 1024^10
 #guard (N "1267650600228229401496703205376").checkedLogBasePowerOf2 3 == none
 
+-- nextPowerOf2 (Malachite's examples: 0 ↦ 1, 123 ↦ 128, 1000 ↦ 1024)
+#guard (N "0").nextPowerOf2.toString == "1"
+#guard (N "1").nextPowerOf2.toString == "1"
+#guard (N "2").nextPowerOf2.toString == "2"
+#guard (N "3").nextPowerOf2.toString == "4"
+#guard (N "123").nextPowerOf2.toString == "128"
+#guard (N "1000").nextPowerOf2.toString == "1024"
+#guard (N "18446744073709551615").nextPowerOf2.toString == "18446744073709551616"
+#guard (N "18446744073709551616").nextPowerOf2.toString == "18446744073709551616"
+#guard (N "18446744073709551617").nextPowerOf2.toString == "36893488147419103232"
+#guard (N "1267650600228229401496703205381").nextPowerOf2.toString
+  == "2535301200456458802993406410752"
+
 end Azurite

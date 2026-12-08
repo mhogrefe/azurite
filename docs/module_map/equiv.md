@@ -166,7 +166,7 @@ The reference: `Nat.ell M = Σ p^{v_p(M)}` over the prime factors (`ell_prime_po
 <a id="equiv-372"></a>
 ### `Equiv/RootInt`
 
-`rootInt_spec` (via `toNat_rootInt` to the ℕ reference `rootIntNat` and MCA Thm 1.7 `rootIntNat_spec`): the integer k-th root satisfies `s^k ≤ m < (s+1)^k`; `isPow_eq_true_iff` (perfect-power test); `rootInt_two` (= `sqrt`); reusable `tangent_ineq` (integer Bernoulli) and `eq_of_pow_le_of_lt_pow`.  `refine_bound`, `start_bound`: the starting point `rootInt.start` (the guess `2^⌈b/k⌉` refined by `size k` bisection steps for `k ≥ 8`, `k ∤ b`, since Newton alone needs about `k ln 2` steps from there) still bounds the root; index `k ≥ size m` answered at once.
+`rootInt_spec` (via `toNat_rootInt` to the ℕ reference `rootIntNat` and MCA Thm 1.7 `rootIntNat_spec`): the integer k-th root satisfies `s^k ≤ m < (s+1)^k`; `isPow_eq_true_iff` (perfect-power test); `toNat_ceilingRoot`, `ceilingRoot_spec` (`ceilingRoot m k` is the least `c` with `m ≤ c^k`); `rootRem_fst` (= `rootInt`, also through `sqrtRem` at `k = 2`), `toNat_rootRem_snd`, `rootRem_spec` (`m = s^k + r`, `m < (s+1)^k`); `rootInt_two` (= `sqrt`); reusable `tangent_ineq` (integer Bernoulli) and `eq_of_pow_le_of_lt_pow`.  `refine_bound`, `start_bound`: the starting point `rootInt.start` (the guess `2^⌈b/k⌉` refined by `size k` bisection steps for `k ≥ 8`, `k ∤ b`, since Newton alone needs about `k ln 2` steps from there) still bounds the root; index `k ≥ size m` answered at once.
 
 <a id="equiv-373"></a>
 ### `Equiv/PerfectPower`
@@ -181,7 +181,7 @@ The reference: `Nat.ell M = Σ p^{v_p(M)}` over the prime factors (`ell_prime_po
 <a id="equiv-375"></a>
 ### `Equiv/LogBase2`
 
-`floorLogBase2_eq` (`n.floorLogBase2 = some (Nat.log 2 n.toNat)` for `n ≠ 0`, `none` for `0`: one less than the bit length), `ceilingLogBase2_eq` (`= some (Nat.clog 2 n.toNat)`: the bit length, or one less for a power of two), `checkedLogBase2_eq_some_iff` (`n.checkedLogBase2 = some k ↔ n.toNat = 2 ^ k`) and `checkedLogBase2_eq_none_iff`; `size_bounds` (`2^(size−1) ≤ n < 2^size`).  Power-of-two bases `2^k` (`0 < k`): `floorLogBasePowerOf2_eq` (`= some (Nat.log (2 ^ k) n.toNat)`, the base-2 exponent divided by `k`), `ceilingLogBasePowerOf2_eq` (`Nat.clog`, ceiling division) and `checkedLogBasePowerOf2_eq_some_iff` (`= some e ↔ n.toNat = (2 ^ k) ^ e`, base-2 exponent divisible by `k`); `none` for base `1`.
+`floorLogBase2_eq` (`n.floorLogBase2 = some (Nat.log 2 n.toNat)` for `n ≠ 0`, `none` for `0`: one less than the bit length), `ceilingLogBase2_eq` (`= some (Nat.clog 2 n.toNat)`: the bit length, or one less for a power of two), `checkedLogBase2_eq_some_iff` (`n.checkedLogBase2 = some k ↔ n.toNat = 2 ^ k`) and `checkedLogBase2_eq_none_iff`; `toNat_nextPowerOf2` (`= 2 ^ Nat.clog 2 n.toNat`, `1` for `0`) and `nextPowerOf2_spec` (the least power of 2 at least `n`); `size_bounds` (`2^(size−1) ≤ n < 2^size`).  Power-of-two bases `2^k` (`0 < k`): `floorLogBasePowerOf2_eq` (`= some (Nat.log (2 ^ k) n.toNat)`, the base-2 exponent divided by `k`), `ceilingLogBasePowerOf2_eq` (`Nat.clog`, ceiling division) and `checkedLogBasePowerOf2_eq_some_iff` (`= some e ↔ n.toNat = (2 ^ k) ^ e`, base-2 exponent divisible by `k`); `none` for base `1`.
 
 <a id="equiv-376"></a>
 ### `Equiv/LogBase`

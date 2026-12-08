@@ -40,6 +40,11 @@ def ceilingLogBase2 (n : AzNat) : Option Nat :=
 def checkedLogBase2 (n : AzNat) : Option Nat :=
   if n.isPowerOfTwo then some (n.size - 1) else none
 
+/-- **The smallest power of 2 at least `n`** (Malachite's `next_power_of_2`): `n` itself if it
+is a power of 2, otherwise `2^size n`; `0 ↦ 1`. -/
+def nextPowerOf2 (n : AzNat) : AzNat :=
+  if n.isPowerOfTwo then n else pow2 n.size
+
 /-- `⌊log_{2^k} n⌋` (`none` for `n = 0` or `k = 0`). -/
 def floorLogBasePowerOf2 (n : AzNat) (k : Nat) : Option Nat :=
   if k = 0 then none else n.floorLogBase2.map (· / k)

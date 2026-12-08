@@ -19,6 +19,8 @@ public import Azurite.AzNat.Pow
 public import Azurite.AzNat.ShiftLeft
 public import Azurite.AzNat.ShiftRight
 public import Azurite.AzNat.Size
+public import Azurite.AzNat.SqrtRem
+public import Azurite.AzNat.Sub
 public import Mathlib.Data.Nat.Size
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
@@ -131,5 +133,22 @@ def rootInt (m : AzNat) (k : ℕ) : AzNat :=
 `(⌊m^(1/k)⌋)^k = m`. -/
 def isPow (m : AzNat) (k : ℕ) : Bool :=
   decide ((rootInt m k).pow k = m)
+
+/-- **Ceiling `k`-th root** `⌈m^(1/k)⌉`, the least `c` with `m ≤ c^k` (Malachite's
+`CeilingRoot<u64>`): the floor root `r = rootInt m k`, plus one unless `r^k = m`.  `k = 1`
+returns `m`; `k = 0` is out of scope (Malachite panics), like `rootInt`. -/
+def ceilingRoot (m : AzNat) (k : ℕ) : AzNat :=
+  let r := rootInt m k
+  if r.pow k = m then r else r + 1
+
+/-- **Root and remainder** `(⌊m^(1/k)⌋, m − ⌊m^(1/k)⌋^k)` (Malachite's `RootRem<u64>`).  For
+`k = 2` this is `sqrtRem` (Karatsuba square root, which returns the remainder directly);
+otherwise the floor root `r = rootInt m k` and `m − r^k`.  `k = 1` returns `(m, 0)`; `k = 0`
+is out of scope (Malachite panics), like `rootInt`. -/
+def rootRem (m : AzNat) (k : ℕ) : AzNat × AzNat :=
+  if k = 2 then sqrtRem m
+  else
+    let r := rootInt m k
+    (r, m - r.pow k)
 
 end Azurite.AzNat

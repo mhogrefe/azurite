@@ -296,6 +296,7 @@ import Azurite.AzMvRationalFunction.Tests.Parse
 import Azurite.AzNat.Tests.AddMul
 import Azurite.AzNat.Tests.AtanhSplit
 import Azurite.AzNat.Tests.Average
+import Azurite.AzNat.Tests.BernoulliDenominator
 import Azurite.AzNat.Tests.BlockRem
 import Azurite.AzNat.Tests.Combinatorics.Bell
 import Azurite.AzNat.Tests.Combinatorics.Binomial
@@ -307,6 +308,8 @@ import Azurite.AzNat.Tests.Combinatorics.Lucas
 import Azurite.AzNat.Tests.Combinatorics.MultiFactorial
 import Azurite.AzNat.Tests.Combinatorics.Primorial
 import Azurite.AzNat.Tests.Combinatorics.RisingFallingFactorial
+import Azurite.AzNat.Tests.Combinatorics.StirlingFirst
+import Azurite.AzNat.Tests.Combinatorics.StirlingSecond
 import Azurite.AzNat.Tests.Combinatorics.Subfactorial
 import Azurite.AzNat.Tests.CompareDouble
 import Azurite.AzNat.Tests.CompareProduct
@@ -344,6 +347,7 @@ import Azurite.AzNat.Tests.IsSquare
 import Azurite.AzNat.Tests.JacobiSym
 import Azurite.AzNat.Tests.Kronecker
 import Azurite.AzNat.Tests.Kronecker2
+import Azurite.AzNat.Tests.KroneckerSymbol
 import Azurite.AzNat.Tests.LimbDigits
 import Azurite.AzNat.Tests.LimbDigitsPow2
 import Azurite.AzNat.Tests.LinComb

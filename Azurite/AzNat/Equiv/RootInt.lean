@@ -19,6 +19,7 @@ public import Azurite.AzNat.Equiv.Pow
 public import Azurite.AzNat.Equiv.ShiftLeft
 public import Azurite.AzNat.Equiv.ShiftRight
 public import Azurite.AzNat.Equiv.Size
+public import Azurite.AzNat.Equiv.Sub
 public import Azurite.AzNat.Equiv.Mul.Dispatch
 public import Azurite.AzNat.Equiv.SqrtRem
 public import Mathlib.Algebra.Order.Ring.Pow
@@ -342,5 +343,72 @@ theorem rootInt_two (m : AzNat) : rootInt m 2 = sqrt m := by
   exact eq_of_pow_le_of_lt_pow (by norm_num) h1 h2
     (by rw [pow_two]; exact Nat.sqrt_le _)
     (by rw [pow_two]; exact Nat.lt_succ_sqrt _)
+
+/-- `ceilingRoot` through `rootInt`: `⌊m^(1/k)⌋` if that is exact, `⌊m^(1/k)⌋ + 1`
+otherwise. -/
+theorem toNat_ceilingRoot (m : AzNat) (k : ℕ) :
+    (ceilingRoot m k).toNat = if (rootInt m k).toNat ^ k = m.toNat then (rootInt m k).toNat
+      else (rootInt m k).toNat + 1 := by
+  have he : (rootInt m k).pow k = m ↔ (rootInt m k).toNat ^ k = m.toNat := by
+    rw [← toNat_pow]
+    exact ⟨congrArg toNat, fun h => toNat_injective h⟩
+  unfold ceilingRoot
+  by_cases h : (rootInt m k).toNat ^ k = m.toNat
+  · rw [ite_eq_left_of_eq_true _ _ (eq_true (he.mpr h)), ite_eq_left_of_eq_true _ _ (eq_true h)]
+  · rw [ite_eq_right_of_eq_false _ _ (eq_false (mt he.mp h)),
+      ite_eq_right_of_eq_false _ _ (eq_false h),
+      toNat_add]
+    rfl
+
+/-- **The ceiling root is correct**: `ceilingRoot m k` is the least `c` with `m ≤ c^k`. -/
+theorem ceilingRoot_spec (m : AzNat) (k : ℕ) (hk : 1 ≤ k) :
+    m.toNat ≤ (ceilingRoot m k).toNat ^ k ∧
+      ∀ y : ℕ, m.toNat ≤ y ^ k → (ceilingRoot m k).toNat ≤ y := by
+  obtain ⟨h1, h2⟩ := rootInt_spec m k hk
+  have hk0 : k ≠ 0 := by omega
+  rw [toNat_ceilingRoot]
+  set r := (rootInt m k).toNat
+  by_cases h : r ^ k = m.toNat
+  · rw [ite_eq_left_of_eq_true _ _ (eq_true h)]
+    refine ⟨h.ge, fun y hy => ?_⟩
+    by_contra hlt
+    push Not at hlt
+    have := Nat.pow_lt_pow_left hlt hk0
+    omega
+  · rw [ite_eq_right_of_eq_false _ _ (eq_false h)]
+    refine ⟨h2.le, fun y hy => ?_⟩
+    by_contra hlt
+    push Not at hlt
+    have := Nat.pow_le_pow_left (Nat.lt_succ_iff.mp hlt) k
+    omega
+
+/-- `rootRem` returns the floor root `rootInt m k` (also for `k = 2`, where it comes from
+`sqrtRem`). -/
+@[simp] theorem rootRem_fst (m : AzNat) (k : ℕ) : (rootRem m k).1 = rootInt m k := by
+  unfold rootRem
+  by_cases h : k = 2
+  · rw [ite_eq_left_of_eq_true _ _ (eq_true h), h, rootInt_two]
+    rfl
+  · rw [ite_eq_right_of_eq_false _ _ (eq_false h)]
+
+/-- `rootRem` returns `m − ⌊m^(1/k)⌋^k` as its remainder. -/
+theorem toNat_rootRem_snd (m : AzNat) (k : ℕ) :
+    (rootRem m k).2.toNat = m.toNat - (rootInt m k).toNat ^ k := by
+  unfold rootRem
+  by_cases h : k = 2
+  · rw [ite_eq_left_of_eq_true _ _ (eq_true h), toNat_sqrtRem_snd, h, rootInt_two, toNat_sqrt,
+      pow_two]
+  · rw [ite_eq_right_of_eq_false _ _ (eq_false h)]
+    show (m - (rootInt m k).pow k).toNat = _
+    rw [toNat_sub, toNat_pow]
+
+/-- **`rootRem` is correct**: for `k ≥ 1` it returns `(s, r)` with `m = s^k + r` and
+`m < (s + 1)^k`, that is `s = ⌊m^(1/k)⌋` and `r = m − s^k`. -/
+theorem rootRem_spec (m : AzNat) (k : ℕ) (hk : 1 ≤ k) :
+    (rootRem m k).1.toNat ^ k + (rootRem m k).2.toNat = m.toNat ∧
+      m.toNat < ((rootRem m k).1.toNat + 1) ^ k := by
+  obtain ⟨h1, h2⟩ := rootInt_spec m k hk
+  rw [toNat_rootRem_snd, rootRem_fst]
+  exact ⟨by omega, h2⟩
 
 end Azurite.AzNat

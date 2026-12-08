@@ -115,6 +115,32 @@ theorem checkedLogBase2_eq_none_iff (n : AzNat) :
     obtain ⟨k, hk⟩ := (isPowerOfTwo_iff n).mp hp
     exact h k hk
 
+/-- `nextPowerOf2 n = 2^⌈log₂ n⌉` (`1` for `n = 0`, where `Nat.clog 2 0 = 0`). -/
+theorem toNat_nextPowerOf2 (n : AzNat) :
+    n.nextPowerOf2.toNat = 2 ^ Nat.clog 2 n.toNat := by
+  unfold nextPowerOf2
+  by_cases hp : n.isPowerOfTwo = true
+  · rw [ite_eq_left hp]
+    obtain ⟨k, hk⟩ := (isPowerOfTwo_iff n).mp hp
+    rw [hk, Nat.clog_pow _ _ (by norm_num)]
+  · rw [ite_eq_right hp, toNat_pow2]
+    by_cases h0 : n = 0
+    · rw [h0, toNat_zero, Nat.clog_zero_right]
+      rfl
+    · have h := ceilingLogBase2_eq n h0
+      unfold ceilingLogBase2 at h
+      rw [ite_eq_right h0, ite_eq_right hp, Option.some.injEq] at h
+      rw [h]
+
+/-- **`nextPowerOf2` is correct**: it is a power of 2, at least `n`, and at most every power of
+2 that is at least `n`. -/
+theorem nextPowerOf2_spec (n : AzNat) :
+    n.nextPowerOf2.toNat.isPowerOfTwo ∧ n.toNat ≤ n.nextPowerOf2.toNat ∧
+      ∀ k : ℕ, n.toNat ≤ 2 ^ k → n.nextPowerOf2.toNat ≤ 2 ^ k := by
+  rw [toNat_nextPowerOf2]
+  refine ⟨⟨_, rfl⟩, Nat.le_pow_clog (by norm_num) _, fun k hk => ?_⟩
+  exact Nat.pow_le_pow_right (by norm_num) (Nat.clog_le_of_le_pow hk)
+
 /-! ### Power-of-two bases -/
 
 theorem floorLogBasePowerOf2_eq (n : AzNat) (k : ℕ) (hn : n ≠ 0) (hk : 0 < k) :

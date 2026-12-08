@@ -25,6 +25,7 @@ import Azurite.AzNat.RootInt
 import Azurite.AzNat.JacobiSym
 import Azurite.AzNat.InvMod
 import Azurite.AzNat.Garner
+import Azurite.AzNat.KroneckerSymbol
 import Azurite.AzNat.ModPow2
 import Azurite.AzNat.AddModPow2
 import Azurite.AzNat.SubModPow2
@@ -628,6 +629,31 @@ def checkJacobiSymbol (line : String) : Verdict := do
   let n ← expect "n" (parseAzNat n)
   let s ← expect "symbol" (parseInt res)
   expectEq "jacobi_symbol" (AzNat.jacobi x n) s
+
+/-- `x.legendre_symbol(n) = s`, for odd `n`. Malachite's Legendre symbol accepts any odd `n` and
+returns the Jacobi symbol, so it is checked against `AzNat.jacobi`. -/
+def checkLegendreSymbol (line : String) : Verdict := do
+  let (x, args, res) ← expect "an `x.legendre_symbol(n) = s` line"
+    (methodCall line "legendre_symbol")
+  let n ← match args with
+    | [n] => pure n
+    | _ => fail "legendre_symbol takes one argument"
+  let x ← expect "x" (parseAzNat x)
+  let n ← expect "n" (parseAzNat n)
+  let s ← expect "symbol" (parseInt res)
+  expectEq "legendre_symbol" (AzNat.jacobi x n) s
+
+/-- `x.kronecker_symbol(y) = s`, for any `y`: `AzNat.kroneckerSymbol`. -/
+def checkKroneckerSymbol (line : String) : Verdict := do
+  let (x, args, res) ← expect "an `x.kronecker_symbol(y) = s` line"
+    (methodCall line "kronecker_symbol")
+  let y ← match args with
+    | [y] => pure y
+    | _ => fail "kronecker_symbol takes one argument"
+  let x ← expect "x" (parseAzNat x)
+  let y ← expect "y" (parseAzNat y)
+  let s ← expect "symbol" (parseInt res)
+  expectEq "kronecker_symbol" (AzNat.kroneckerSymbol x y) s
 
 /-- Whether every pair of moduli is coprime. -/
 def pairwiseCoprime : List AzNat → Bool

@@ -975,6 +975,7 @@ import Azurite.AzNat.AddMul
 import Azurite.AzNat.AtanhSplit
 import Azurite.AzNat.Average
 import Azurite.AzNat.Basic
+import Azurite.AzNat.BernoulliDenominator
 import Azurite.AzNat.BlockRem
 import Azurite.AzNat.ClearBit
 import Azurite.AzNat.Combinatorics.Bell
@@ -987,6 +988,8 @@ import Azurite.AzNat.Combinatorics.Lucas
 import Azurite.AzNat.Combinatorics.MultiFactorial
 import Azurite.AzNat.Combinatorics.Primorial
 import Azurite.AzNat.Combinatorics.RisingFallingFactorial
+import Azurite.AzNat.Combinatorics.StirlingFirst
+import Azurite.AzNat.Combinatorics.StirlingSecond
 import Azurite.AzNat.Combinatorics.Subfactorial
 import Azurite.AzNat.Combinatorics.TangentNumbers
 import Azurite.AzNat.Compare
@@ -1012,6 +1015,7 @@ import Azurite.AzNat.Equiv.AddMul
 import Azurite.AzNat.Equiv.AtanhSplit
 import Azurite.AzNat.Equiv.Average
 import Azurite.AzNat.Equiv.Basic
+import Azurite.AzNat.Equiv.BernoulliDenominator
 import Azurite.AzNat.Equiv.BlockRem
 import Azurite.AzNat.Equiv.ClearBit
 import Azurite.AzNat.Equiv.Combinatorics.Bell
@@ -1024,6 +1028,8 @@ import Azurite.AzNat.Equiv.Combinatorics.Lucas
 import Azurite.AzNat.Equiv.Combinatorics.MultiFactorial
 import Azurite.AzNat.Equiv.Combinatorics.Primorial
 import Azurite.AzNat.Equiv.Combinatorics.RisingFallingFactorial
+import Azurite.AzNat.Equiv.Combinatorics.StirlingFirst
+import Azurite.AzNat.Equiv.Combinatorics.StirlingSecond
 import Azurite.AzNat.Equiv.Combinatorics.Subfactorial
 import Azurite.AzNat.Equiv.Combinatorics.TangentNumbers
 import Azurite.AzNat.Equiv.Compare
@@ -1069,6 +1075,7 @@ import Azurite.AzNat.Equiv.IsSquare
 import Azurite.AzNat.Equiv.JacobiSym
 import Azurite.AzNat.Equiv.Kronecker
 import Azurite.AzNat.Equiv.Kronecker2
+import Azurite.AzNat.Equiv.KroneckerSymbol
 import Azurite.AzNat.Equiv.LimbDigits
 import Azurite.AzNat.Equiv.LimbDigitsPow2
 import Azurite.AzNat.Equiv.LinComb
@@ -1174,6 +1181,7 @@ import Azurite.AzNat.IsSquare
 import Azurite.AzNat.JacobiSym
 import Azurite.AzNat.Kronecker
 import Azurite.AzNat.Kronecker2
+import Azurite.AzNat.KroneckerSymbol
 import Azurite.AzNat.LimbDigits
 import Azurite.AzNat.LimbDigitsPow2
 import Azurite.AzNat.LinComb

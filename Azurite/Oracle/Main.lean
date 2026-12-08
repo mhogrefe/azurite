@@ -17,6 +17,8 @@ import Azurite.Oracle.AzBigExponentFloat
 import Azurite.Oracle.AzNatExtra
 import Azurite.Oracle.AzVector
 import Azurite.Oracle.AzNatFloat
+import Azurite.Oracle.AzGaussianInt
+import Azurite.Oracle.AzGaussianRat
 
 /-!
 # The Malachite oracle
@@ -98,6 +100,8 @@ def modes : List (String × Mode) := [
   ("az_nat_coprime_with", mode checkCoprimeWith),
   ("az_nat_mod_inverse", mode checkModInverse),
   ("az_nat_jacobi_symbol", mode checkJacobiSymbol),
+  ("az_nat_legendre_symbol", mode checkLegendreSymbol),
+  ("az_nat_kronecker_symbol", mode checkKroneckerSymbol),
   ("az_nat_multi_crt", mode checkMultiCrt),
   ("az_nat_mod_power_of_2", mode checkModPowerOf2),
   ("az_nat_mod_power_of_2_add", mode checkModPowerOf2Add),
@@ -277,6 +281,7 @@ def modes : List (String × Mode) := [
   ("az_int_pow", mode checkIntPow),
   ("az_int_gcd", mode checkIntGcd),
   ("az_int_extended_gcd", mode checkIntExtendedGcd),
+  ("az_int_multi_balanced_crt", mode checkIntMultiBalancedCrt),
   ("az_int_power_of_2", mode checkIntPowerOf2),
   ("az_int_low_mask", mode checkIntLowMask),
   ("az_int_is_power_of_2", mode checkIntIsPowerOf2),
@@ -909,8 +914,43 @@ def modes : List (String × Mode) := [
   ("az_big_exponent_float_from_natural", mode checkBigExponentFloatFromNatural),
   ("az_big_exponent_float_from_integer", mode checkBigExponentFloatFromInteger),
   ("az_big_exponent_float_from_unsigned", mode checkBigExponentFloatFromUnsigned),
-  ("az_big_exponent_float_from_rational", mode checkBigExponentFloatFromRational)] ++
-  (natPrimitiveChecks ++ natPrimFloatChecks).map fun (name, check) => (name, mode check)
+  ("az_big_exponent_float_from_rational", mode checkBigExponentFloatFromRational),
+  ("az_gauss_int_from_integer", mode checkGaussIntFromInteger),
+  ("az_gauss_int_from_natural", mode checkGaussIntFromNatural),
+  ("az_gauss_int_imaginary_from", mode checkGaussIntImaginaryFrom),
+  ("az_gauss_int_integer_try_from", mode checkIntegerTryFromGaussInt),
+  ("az_gauss_int_natural_try_from", mode checkNaturalTryFromGaussInt),
+  ("az_gauss_int_integer_convertible_from",
+    mode (checkGaussIntPredicate "is convertible to an Integer" "is not convertible to an Integer"
+      Azurite.AzGaussianInt.isInteger)),
+  ("az_gauss_int_natural_convertible_from",
+    mode (checkGaussIntPredicate "is convertible to a Natural" "is not convertible to a Natural"
+      Azurite.AzGaussianInt.isNatural)),
+  ("az_gauss_int_is_integer",
+    mode (checkGaussIntPredicate "is an integer" "is not an integer"
+      Azurite.AzGaussianInt.isInteger)),
+  ("az_gauss_int_is_real",
+    mode (checkGaussIntPredicate "is a real number" "is not a real number"
+      Azurite.AzGaussianInt.isInteger)),
+  ("az_gauss_int_to_string", mode checkGaussIntToString),
+  ("az_gauss_int_from_str", mode checkGaussIntFromStr),
+  ("az_gauss_int_cmp", mode checkGaussIntCmp),
+  ("az_gauss_int_cmp_abs", mode checkGaussIntCmpAbs),
+  ("az_gauss_int_eq_abs", mode checkGaussIntEqAbs),
+  ("az_gauss_int_exhaustive_indexed", mode checkGaussIntExhaustiveIndexed),
+  ("az_gauss_int_significant_bits", mode (checkGaussIntSignificantBits false)),
+  ("az_gauss_int_max_significant_bits", mode (checkGaussIntSignificantBits true)),
+  ("az_gauss_int_remove_one_plus_i", mode checkGaussIntRemoveOnePlusI),
+  ("az_gauss_int_arithmetic", mode checkGaussIntArithmetic),
+  ("az_gauss_rat_parts", mode checkGaussRatParts),
+  ("az_gauss_rat_from_gaussian_integer", mode (checkGaussRatFrom "gaussian_integer")),
+  ("az_gauss_rat_from_integer", mode (checkGaussRatFrom "integer")),
+  ("az_gauss_rat_from_rational", mode (checkGaussRatFrom "rational")),
+  ("az_gauss_rat_conversion", mode checkGaussRatConversion),
+  ("az_gauss_rat_to_string", mode checkGaussRatToString),
+  ("az_gauss_rat_from_str", mode checkGaussRatFromStr)] ++
+  (natPrimitiveChecks ++ natPrimFloatChecks ++ gaussIntComparisonChecks).map fun (name, check) =>
+    (name, mode check)
 
 /-- Reports a disagreement or an unreadable record and the text it concerns. -/
 def report (name : String) (lineNumber : Nat) (msg text : String) : IO UInt32 := do
