@@ -48,7 +48,7 @@ theorem round_eq_floor_or_ceiling (mode : RoundingMode) (x : ℝ) :
     split
     · exact Or.inl rfl
     · exact Or.inr rfl
-    · exact tiebreak_mem (S := S) _ _
+    · exact tieChoice_mem S _ _
 
 /-- Rounding never crosses an element of the target from below. -/
 theorem round_le_of_le (mode : RoundingMode) {x : ℝ} {c : EReal} (hc : c ∈ S)

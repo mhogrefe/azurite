@@ -221,7 +221,7 @@ theorem toInt_round_intSet_congr (mode : RoundingMode) (m : ℤ) (y y' : ℝ)
         ((roundCeiling intSet z).val - ((z : ℝ) : EReal)) with
       | .lt => roundFloor intSet z
       | .gt => roundCeiling intSet z
-      | .eq => tiebreak (roundFloor intSet z) (roundCeiling intSet z)) = _
+      | .eq => tieChoice intSet (roundFloor intSet z) (roundCeiling intSet z)) = _
     rw [val_roundFloor_intSet, val_roundCeiling_intSet, hfz, hcz, ← EReal.coe_sub,
       ← EReal.coe_sub, compare_coe_coe]
     rcases Int.even_or_odd m with hev | hod
@@ -486,12 +486,13 @@ theorem roundFromFloor_spec (y : ℝ) (s : AzNat) (exact : Bool) (cmpMid : Order
           ((roundCeiling intSet y).val - ((y : ℝ) : EReal)) with
         | .lt => roundFloor intSet y
         | .gt => roundCeiling intSet y
-        | .eq => tiebreak (roundFloor intSet y) (roundCeiling intSet y)) = _
+        | .eq => tieChoice intSet (roundFloor intSet y) (roundCeiling intSet y)) = _
       rw [val_roundFloor_intSet, val_roundCeiling_intSet, hfl, hce, Int.cast_natCast,
         ← EReal.coe_sub, ← EReal.coe_sub, compare_coe_coe,
         compare_eq_iff_eq.mpr (show y - (s.toNat : ℝ) = (s.toNat : ℝ) - y by rw [hy])]
-      show toInt (tiebreak (roundFloor intSet y) (roundCeiling intSet y)) = _
-      rcases tiebreak_mem (roundFloor intSet y) (roundCeiling intSet y) with hT | hT <;> rw [hT]
+      show toInt (tieChoice intSet (roundFloor intSet y) (roundCeiling intSet y)) = _
+      rcases tieChoice_mem intSet (roundFloor intSet y) (roundCeiling intSet y) with hT | hT <;>
+        rw [hT]
       · rw [hF, hfl]
       · rw [hC, hce]
   · rw [ite_eq_right hexact]
@@ -526,29 +527,30 @@ theorem roundFromFloor_spec (y : ℝ) (s : AzNat) (exact : Bool) (cmpMid : Order
           ((roundCeiling intSet y).val - ((y : ℝ) : EReal)) with
         | .lt => roundFloor intSet y
         | .gt => roundCeiling intSet y
-        | .eq => tiebreak (roundFloor intSet y) (roundCeiling intSet y)) = _ ∧ _
+        | .eq => tieChoice intSet (roundFloor intSet y) (roundCeiling intSet y)) = _ ∧ _
       rw [val_roundFloor_intSet, val_roundCeiling_intSet, hfl, hce, Int.cast_natCast,
         ← EReal.coe_sub, ← EReal.coe_sub, compare_coe_coe, hcmp, ← hmid]
       cases cmpMid with
       | lt => exact ⟨by rw [hF, hfl], htagF⟩
       | gt => exact ⟨by rw [hC, hce, hs1'], htagC⟩
       | eq =>
-        show toInt (intTiebreak (roundFloor intSet y) (roundCeiling intSet y)) = _ ∧ _
-        unfold intTiebreak
-        rw [hF, hC, hfl, hce]
+        have hv := val_tieChoice_intSet y (by rw [hfl, hce]; omega)
+        have ht : toInt (tieChoice intSet (roundFloor intSet y) (roundCeiling intSet y))
+            = if Even ⌊y⌋ then ⌊y⌋ else ⌈y⌉ := toInt_eq_of_val (by rw [hv]; split <;> rfl)
+        show toInt (tieChoice intSet (roundFloor intSet y) (roundCeiling intSet y)) = _ ∧ _
+        rw [ht]
         by_cases hodd : s.isOdd = true
         · have ho : Odd (s.toNat : ℤ) := (Int.odd_natCast _).mpr ((AzNat.isOdd_iff s).mp hodd)
-          have hno : ¬ Even (s.toNat : ℤ) := Int.not_even_iff_odd.mpr ho
-          have he1 : Even ((s.toNat : ℤ) + 1) := Int.even_add_one.mpr hno
-          rw [ite_eq_right (fun h => hno h.1), ite_eq_left ⟨he1, hno⟩, ite_eq_left hodd]
-          exact ⟨by rw [hC, hce, hs1'], htagC⟩
-        · have hev : Even (s.toNat : ℤ) := by
+          have hno : ¬ Even ⌊y⌋ := by rw [hfl]; exact Int.not_even_iff_odd.mpr ho
+          rw [ite_eq_right_of_eq_false _ _ (eq_false hno), ite_eq_left hodd]
+          exact ⟨by rw [hce, hs1'], htagC⟩
+        · have hev : Even ⌊y⌋ := by
+            rw [hfl]
             rcases Int.even_or_odd (s.toNat : ℤ) with h | h
             · exact h
             · exact absurd ((AzNat.isOdd_iff s).mpr ((Int.odd_natCast _).mp h)) hodd
-          have hno1 : ¬ Even ((s.toNat : ℤ) + 1) := fun h => Int.even_add_one.mp h hev
-          rw [ite_eq_left ⟨hev, hno1⟩, ite_eq_right hodd]
-          exact ⟨by rw [hF, hfl], htagF⟩
+          rw [ite_eq_left_of_eq_true _ _ (eq_true hev), ite_eq_right hodd]
+          exact ⟨by rw [hfl], htagF⟩
 
 /-- `AzInt.shiftRight` by one is floor division by two. -/
 theorem AzInt.toInt_shiftRight_one (z : AzInt) : (z.shiftRight 1).toInt = z.toInt / 2 := by

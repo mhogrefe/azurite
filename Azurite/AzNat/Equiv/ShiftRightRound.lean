@@ -110,7 +110,7 @@ theorem AzNat.toNat_shiftRightRound (n : AzNat) (mode : RoundingMode) (sh : Nat)
           match compare ((x : EReal) - F.val) (C.val - (x : EReal)) with
           | .lt => F
           | .gt => C
-          | .eq => RoundingTarget.tiebreak F C := rfl
+          | .eq => tieChoice natBotSet F C := rfl
     rw [hRound]
     -- Key computed quantities.
     set q := n.toNat / 2 ^ sh with hq_def
@@ -136,13 +136,7 @@ theorem AzNat.toNat_shiftRightRound (n : AzNat) (mode : RoundingMode) (sh : Nat)
           rw [hx_eq_q]]
       rw [show compare ((x : EReal) - F.val) (C.val - (x : EReal)) = .eq from
             compare_eq_iff_eq.mpr hdF_eq_dC]
-      -- tiebreak F C returns F because F and C have the same natBotToNat.
-      have htiebreak_F : RoundingTarget.tiebreak F C = F := by
-        show natBotTiebreak F C = F
-        unfold natBotTiebreak
-        rw [hF_nat, hC_nat]
-        by_cases hpar : Even q <;> simp [hpar]
-      rw [htiebreak_F, hF_val]
+      rw [tieChoice_of_val_eq natBotSet F C (hF_val.trans hC_val.symm), hF_val]
       -- LHS computes to q (in either sh = 0 or sh > 0 branch).
       have hLHS_q : ((if sh = 0 then n
           else if n.testBit (sh - 1) then
@@ -290,12 +284,9 @@ theorem AzNat.toNat_shiftRightRound (n : AzNat) (mode : RoundingMode) (sh : Nat)
               rw [AzNat.isOdd_iff, AzNat.toNat_shiftRight]; exact hq_odd
             rw [ite_eq_left hisOdd_true]
             rw [AzNat.toNat_addUInt64, AzNat.toNat_shiftRight]
-            show ((q + (1 : UInt64).toNat : ℕ) : EReal) = (RoundingTarget.tiebreak F C).val
-            show ((q + (1 : UInt64).toNat : ℕ) : EReal) = (natBotTiebreak F C).val
-            unfold natBotTiebreak
-            rw [hF_nat, hC_nat]
-            have hq1_even : Even (q + 1) := Odd.add_one hq_odd
-            rw [ite_eq_right hq_not_even, ite_eq_left hq1_even, hC_val]
+            show ((q + (1 : UInt64).toNat : ℕ) : EReal) = (tieChoice natBotSet F C).val
+            rw [show (tieChoice natBotSet F C).val = _ from val_tieChoice_natBot x q hF_val hC_val,
+              ite_eq_right_of_eq_false _ _ (eq_false hq_not_even)]
             rw [show (1 : UInt64).toNat = 1 from rfl]
             push_cast; ring_nf
           · -- q even ⇒ LHS = q.
@@ -306,11 +297,9 @@ theorem AzNat.toNat_shiftRightRound (n : AzNat) (mode : RoundingMode) (sh : Nat)
               exact hq_even
             rw [ite_eq_right hisOdd_false]
             rw [AzNat.toNat_shiftRight]
-            show ((q : ℕ) : EReal) = (RoundingTarget.tiebreak F C).val
-            show ((q : ℕ) : EReal) = (natBotTiebreak F C).val
-            unfold natBotTiebreak
-            rw [hF_nat, hC_nat]
-            rw [ite_eq_left hq_even, hF_val]
+            show ((q : ℕ) : EReal) = (tieChoice natBotSet F C).val
+            rw [show (tieChoice natBotSet F C).val = _ from val_tieChoice_natBot x q hF_val hC_val,
+              ite_eq_left_of_eq_true _ _ (eq_true hq_even)]
             push_cast; rfl
         · -- r > 2^(sh-1): dC < dF, returns C.
           have hmult_cond_false : ¬ (n.isMultipleOfPow2 (sh - 1) = true) := by

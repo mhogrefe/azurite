@@ -30,11 +30,15 @@ namespace RoundingTarget
 /-- `UInt64` values in `EReal` together with `⊥ = -∞` and `⊤ = +∞`. -/
 def uInt64BotTopSet : Set EReal := intIccBotTopSet 0 (2 ^ 64 - 1)
 
+instance : Fact ((0 : ℤ) ≤ 2 ^ 64 - 1) := ⟨by norm_num⟩
+
 noncomputable instance uInt64BotTopRoundingTarget : RoundingTarget uInt64BotTopSet :=
   inferInstanceAs (RoundingTarget (intIccBotTopSet 0 (2 ^ 64 - 1)))
 
 /-- `Int64` values in `EReal` together with `⊥ = -∞` and `⊤ = +∞`. -/
 def int64BotTopSet : Set EReal := intIccBotTopSet (-(2 ^ 63)) (2 ^ 63 - 1)
+
+instance : Fact ((-(2 ^ 63) : ℤ) ≤ 2 ^ 63 - 1) := ⟨by norm_num⟩
 
 noncomputable instance int64BotTopRoundingTarget : RoundingTarget int64BotTopSet :=
   inferInstanceAs (RoundingTarget (intIccBotTopSet (-(2 ^ 63)) (2 ^ 63 - 1)))

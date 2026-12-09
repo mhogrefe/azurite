@@ -91,16 +91,12 @@ theorem toInt_round_nearest_half (n : ℤ) :
   unfold round
   simp only []
   rw [compare_eq_iff_eq.mpr hcmp]
-  show toInt (intTiebreak (roundFloor intSet x) (roundCeiling intSet x)) = _
-  unfold intTiebreak
-  rw [hFn, hCn]
+  show toInt (tieChoice intSet (roundFloor intSet x) (roundCeiling intSet x)) = _
+  apply toInt_eq_of_val
+  rw [val_tieChoice_intSet x (by rw [hfl, hceil]; omega), hfl, hceil]
   by_cases he : Even n
-  · have hno : ¬ Even (n + 1) := fun h => (Int.even_add_one.mp h) he
-    split_ifs with h1 h2 <;>
-      first | exact hFn | exact absurd ⟨he, hno⟩ h1
-  · have hyes : Even (n + 1) := Int.even_add_one.mpr he
-    split_ifs with h1 h2 <;>
-      first | exact absurd h1.1 he | exact hCn | exact absurd ⟨hyes, he⟩ h2
+  · rw [ite_eq_left_of_eq_true _ _ (eq_true he), ite_eq_left_of_eq_true _ _ (eq_true he)]
+  · rw [ite_eq_right_of_eq_false _ _ (eq_false he), ite_eq_right_of_eq_false _ _ (eq_false he)]
 
 /-- The nearest integer is within `1/2`. -/
 theorem abs_sub_toInt_round_nearest_le (x : ℝ) :

@@ -24,12 +24,12 @@ public import Mathlib.Tactic.Set
 The subset `intSet ⊆ EReal` consisting of (the images of) the integers is a
 `RoundingTarget`: every real number rounds down to `⌊x⌋` and rounds up to `⌈x⌉`.
 
-The tiebreaker prefers the even candidate when the two candidates have different
-parities; when both are even or both are odd the choice is arbitrary (we return
-the first).
+The neighboring pairs are the pairs `(n, n + 1)` of consecutive integers
+(`neighborPairs_intSet`), and the tiebreaker picks the even one: the second exactly when the
+first is odd.
 
-Since `intSet` contains `0`, is closed under negation, and `intTiebreak` commutes
-with negation on adjacent integers (which always have different parity), the
+Since `intSet` contains `0`, is closed under negation, and the mirror image of `(n, n + 1)` is
+`(−n − 1, −n)`, whose even element is the mirror image of the even element of `(n, n + 1)`, the
 integers form a `SymmetricRoundingTarget`.
 -/
 
@@ -42,21 +42,12 @@ def intSet : Set EReal := {e | ∃ z : ℤ, ((z : ℝ) : EReal) = e}
 /-- Given `a : ↥intSet`, recover the underlying integer. Noncomputable. -/
 noncomputable def toInt (a : ↥intSet) : ℤ := Classical.choose a.property
 
-/-- Tiebreaker for the integer rounding target. The semantically relevant case is when
-the two candidates have different parities: then the even one is returned. When both
-have the same parity (the spec-irrelevant case for `(F, C) = (⌊x⌋, ⌈x⌉)`, since adjacent
-integers have different parity), we fall back to choosing by absolute value, breaking
-ties by returning the first argument. The latter rule is symmetric under joint negation
-(modulo the involution fixed point `(z, -z)`, which is excluded by the `tiebreak_neg`
-side condition `a.val ≠ -b.val`). -/
-noncomputable def intTiebreak (a b : ↥intSet) : ↥intSet :=
-  if Even (toInt a) ∧ ¬ Even (toInt b) then a
-  else if Even (toInt b) ∧ ¬ Even (toInt a) then b
-  else if (toInt a).natAbs < (toInt b).natAbs then a
-  else if (toInt b).natAbs < (toInt a).natAbs then b
-  else a
+/-- Tiebreaker for the integer rounding target: on consecutive integers `(n, n + 1)`, select the
+second exactly when `n` is odd, i.e. pick the even one. -/
+noncomputable def intTiebreak (p : NeighborPairs intSet) : Bool := !decide (Even ⌊p.val.1⌋)
 
 noncomputable instance intRoundingTarget : RoundingTarget intSet where
+  existsReal := ⟨0, 0, by push_cast; rfl⟩
   existsLeastGE x := by
     refine ⟨((⌈x⌉ : ℝ) : EReal), ⟨⟨⌈x⌉, rfl⟩, ?_⟩, ?_⟩
     · exact_mod_cast Int.le_ceil x
@@ -70,9 +61,6 @@ noncomputable instance intRoundingTarget : RoundingTarget intSet where
       have : (z : ℝ) ≤ x := by exact_mod_cast hz
       exact_mod_cast Int.le_floor.mpr this
   tiebreak := intTiebreak
-  tiebreak_mem a b := by
-    unfold intTiebreak
-    split_ifs <;> first | exact Or.inl rfl | exact Or.inr rfl
 
 /-- The defining spec of `toInt`: its real-cast equals the underlying value. -/
 lemma toInt_spec (a : ↥intSet) : ((toInt a : ℝ) : EReal) = a.val := by
@@ -125,48 +113,58 @@ private lemma toInt_neg (a : ↥intSet) :
 private lemma val_eq_coe_toInt (a : ↥intSet) : a.val = ((toInt a : ℝ) : EReal) :=
   (toInt_spec a).symm
 
+/-- **The neighboring pairs of `intSet`** are the pairs of consecutive integers. -/
+lemma neighborPairs_intSet {p : ℝ × ℝ} (hp : p ∈ NeighborPairs intSet) :
+    ∃ n : ℤ, p = ((n : ℝ), ((n + 1 : ℤ) : ℝ)) := by
+  obtain ⟨⟨n, hn⟩, ⟨m, hm⟩, hlt, hnone⟩ := hp
+  have hn' : (n : ℝ) = p.1 := EReal.coe_injective hn
+  have hm' : (m : ℝ) = p.2 := EReal.coe_injective hm
+  have hnm : n < m := by rw [← hn', ← hm'] at hlt; exact_mod_cast hlt
+  have hm1 : m = n + 1 := by
+    by_contra hne
+    apply hnone (((n + 1 : ℤ) : ℝ) : EReal) ⟨n + 1, rfl⟩
+    rw [← hn, ← hm]
+    constructor
+    · exact_mod_cast (show n < n + 1 by omega)
+    · exact_mod_cast (show n + 1 < m by omega)
+  exact ⟨n, Prod.ext hn'.symm (by rw [← hm', hm1])⟩
+
+/-- The tiebreak on `(n, n + 1)`: the second exactly when `n` is odd. -/
+lemma intTiebreak_consecutive (n : ℤ)
+    (hp : ((n : ℝ), ((n + 1 : ℤ) : ℝ)) ∈ NeighborPairs intSet) :
+    RoundingTarget.tiebreak (S := intSet) ⟨_, hp⟩ = !decide (Even n) := by
+  show (!decide (Even ⌊(n : ℝ)⌋)) = _
+  rw [Int.floor_intCast]
+
+/-- **Ties to even**: at a tie between a real floor `⌊x⌋` and ceiling `⌈x⌉ = ⌊x⌋ + 1`, the
+choice is the even one. -/
+lemma val_tieChoice_intSet (x : ℝ) (h : ⌊x⌋ < ⌈x⌉) :
+    (tieChoice intSet (roundFloor intSet x) (roundCeiling intSet x)).val
+      = if Even ⌊x⌋ then ((⌊x⌋ : ℝ) : EReal) else ((⌈x⌉ : ℝ) : EReal) := by
+  have hc1 : ⌈x⌉ = ⌊x⌋ + 1 :=
+    le_antisymm (Int.ceil_le_floor_add_one x) (Int.add_one_le_iff.mpr h)
+  have hC : (roundCeiling intSet x).val = ((((⌊x⌋ + 1 : ℤ) : ℝ) : ℝ) : EReal) := by
+    rw [val_roundCeiling_intSet, hc1]
+  rw [val_tieChoice_floor_ceil intSet x (val_roundFloor_intSet x) hC
+    (by exact_mod_cast (show ⌊x⌋ < ⌊x⌋ + 1 by omega)), intTiebreak_consecutive, hc1]
+  by_cases he : Even ⌊x⌋
+  · simp [he]
+  · simp [he]
+
 noncomputable instance intSymmetricRoundingTarget : SymmetricRoundingTarget intSet where
   zero_mem := ⟨0, by push_cast; rfl⟩
   neg_mem := intSet_neg_mem
-  tiebreak_neg a b hne := by
-    set za := toInt a with hza_def
-    set zb := toInt b with hzb_def
-    have hzne : za ≠ -zb := by
-      intro h
-      apply hne
-      rw [val_eq_coe_toInt a, val_eq_coe_toInt b, ← hza_def, ← hzb_def, h,
-          Int.cast_neg, EReal.coe_neg]
-    show (intTiebreak ⟨-a.val, intSet_neg_mem a.property⟩
-            ⟨-b.val, intSet_neg_mem b.property⟩).val =
-        -(intTiebreak b a).val
-    unfold intTiebreak
-    rw [toInt_neg a, toInt_neg b, ← hza_def, ← hzb_def]
-    simp only [even_neg, Int.natAbs_neg]
-    -- Case split on the parity branches directly, then natAbs branches.
-    by_cases h1 : Even za ∧ ¬ Even zb
-    · -- LHS branch 1 fires (picks -a.val); RHS branch 2 fires (picks a, negated).
-      have h2 : ¬ (Even zb ∧ ¬ Even za) := fun h => h.2 h1.1
-      simp only [ite_eq_left h1, ite_eq_right h2]
-    · by_cases h3 : Even zb ∧ ¬ Even za
-      · -- LHS branch 2 fires (picks -b.val); RHS branch 1 fires (picks b, negated).
-        simp only [ite_eq_right h1, ite_eq_left h3]
-      · -- Same parity: fall through to natAbs comparison on both sides.
-        simp only [ite_eq_right h1, ite_eq_right h3]
-        by_cases h_lt : za.natAbs < zb.natAbs
-        · have h_gt : ¬ zb.natAbs < za.natAbs :=
-            fun h => absurd (h.trans h_lt) (lt_irrefl _)
-          simp only [ite_eq_left h_lt, ite_eq_right h_gt]
-        · by_cases h_gt : zb.natAbs < za.natAbs
-          · simp only [ite_eq_right h_lt, ite_eq_left h_gt]
-          · -- Equal natAbs: za = zb (since za = -zb is excluded by hzne).
-            have h_abs_eq : za.natAbs = zb.natAbs := by omega
-            have h_za_eq : za = zb := by
-              rcases Int.natAbs_eq_natAbs_iff.mp h_abs_eq with heq | heq
-              · exact heq
-              · exact absurd heq hzne
-            simp only [ite_eq_right h_lt, ite_eq_right h_gt]
-            show (-a.val : EReal) = -b.val
-            rw [val_eq_coe_toInt a, val_eq_coe_toInt b, ← hza_def, ← hzb_def, h_za_eq]
+  tiebreak_neg p q hq := by
+    obtain ⟨n, hn⟩ := neighborPairs_intSet p.2
+    show (!decide (Even ⌊q.val.1⌋)) = !(!decide (Even ⌊p.val.1⌋))
+    rw [hq, hn]
+    simp only [Int.floor_intCast]
+    rw [show -(((n + 1 : ℤ) : ℝ)) = ((-(n + 1) : ℤ) : ℝ) by push_cast; ring, Int.floor_intCast]
+    by_cases he : Even n
+    · have : ¬ Even (-(n + 1)) := by rw [even_neg, Int.even_add_one]; exact not_not.mpr he
+      rw [decide_eq_false this, decide_eq_true he]; rfl
+    · have : Even (-(n + 1)) := by rw [even_neg, Int.even_add_one]; exact he
+      rw [decide_eq_true this, decide_eq_false he]; rfl
 
 end RoundingTarget
 end Azurite

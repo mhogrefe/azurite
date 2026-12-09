@@ -162,7 +162,7 @@ theorem toNat_shiftRightRound (u : UInt64) (mode : RoundingMode) (sh : Nat) :
           match compare ((x : EReal) - F.val) (C.val - (x : EReal)) with
           | .lt => F
           | .gt => C
-          | .eq => RoundingTarget.tiebreak F C := rfl
+          | .eq => tieChoice natBotSet F C := rfl
     rw [hRound]
     -- Key computed quantities.
     set q := u.toNat / 2 ^ sh with hq_def
@@ -188,13 +188,7 @@ theorem toNat_shiftRightRound (u : UInt64) (mode : RoundingMode) (sh : Nat) :
           rw [hx_eq_q]]
       rw [show compare ((x : EReal) - F.val) (C.val - (x : EReal)) = .eq from
             compare_eq_iff_eq.mpr hdF_eq_dC]
-      -- tiebreak F C returns F because F and C have the same natBotToNat.
-      have htiebreak_F : RoundingTarget.tiebreak F C = F := by
-        show natBotTiebreak F C = F
-        unfold natBotTiebreak
-        rw [hF_nat, hC_nat]
-        by_cases hpar : Even q <;> simp [hpar]
-      rw [htiebreak_F, hF_val]
+      rw [tieChoice_of_val_eq natBotSet F C (hF_val.trans hC_val.symm), hF_val]
       -- LHS computes to q (in either sh = 0 or sh > 0 branch).
       by_cases hsh0 : sh = 0
       · subst hsh0
@@ -334,12 +328,9 @@ theorem toNat_shiftRightRound (u : UInt64) (mode : RoundingMode) (sh : Nat) :
               rw [hbit0, hqodd]; rfl
             rw [ite_eq_left hcheck_true]
             rw [toNat_shiftRightSat_add_one u sh hsh_pos]
-            show ((q + 1 : ℕ) : EReal) = (RoundingTarget.tiebreak F C).val
-            show ((q + 1 : ℕ) : EReal) = (natBotTiebreak F C).val
-            unfold natBotTiebreak
-            rw [hF_nat, hC_nat]
-            have hq1_even : Even (q + 1) := Odd.add_one hq_odd
-            rw [ite_eq_right hq_not_even, ite_eq_left hq1_even, hC_val]
+            show ((q + 1 : ℕ) : EReal) = (tieChoice natBotSet F C).val
+            rw [show (tieChoice natBotSet F C).val = _ from val_tieChoice_natBot x q hF_val hC_val,
+              ite_eq_right_of_eq_false _ _ (eq_false hq_not_even)]
             push_cast; rfl
           · -- q even ⇒ LHS = q.
             have hq_mod : q % 2 = 0 := by omega
@@ -355,11 +346,9 @@ theorem toNat_shiftRightRound (u : UInt64) (mode : RoundingMode) (sh : Nat) :
               omega
             rw [ite_eq_right hcheck_false]
             rw [toNat_shiftRightSat]
-            show ((q : ℕ) : EReal) = (RoundingTarget.tiebreak F C).val
-            show ((q : ℕ) : EReal) = (natBotTiebreak F C).val
-            unfold natBotTiebreak
-            rw [hF_nat, hC_nat]
-            rw [ite_eq_left hq_even, hF_val]
+            show ((q : ℕ) : EReal) = (tieChoice natBotSet F C).val
+            rw [show (tieChoice natBotSet F C).val = _ from val_tieChoice_natBot x q hF_val hC_val,
+              ite_eq_left_of_eq_true _ _ (eq_true hq_even)]
             push_cast; rfl
         · -- r > 2^(sh-1): dC < dF, returns C.
           have hmult_cond_false : ¬ (u.isMultipleOfPow2 (sh - 1) = true) :=

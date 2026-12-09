@@ -212,17 +212,15 @@ theorem toNat_divRound (x y : UInt64) (mode : RoundingMode) (hy : 0 < y.toNat) :
         (match compare ((t : EReal) - F.val) ((roundCeiling natBotSet t).val - (t : EReal)) with
          | .lt => F
          | .gt => roundCeiling natBotSet t
-         | .eq => RoundingTarget.tiebreak F (roundCeiling natBotSet t)).val
+         | .eq => tieChoice natBotSet F (roundCeiling natBotSet t)).val
       have hdF_eq_dC : (t : EReal) - F.val = (roundCeiling natBotSet t).val - (t : EReal) := by
         rw [hF_val, hC_val,
             show ((t : ℝ) : EReal) = (((q : ℕ) : ℝ) : EReal) from by rw [ht_eq_q]]
       rw [show compare ((t : EReal) - F.val)
               ((roundCeiling natBotSet t).val - (t : EReal)) = .eq from
             compare_eq_iff_eq.mpr hdF_eq_dC]
-      show ((q : ℕ) : EReal) = (natBotTiebreak F (roundCeiling natBotSet t)).val
-      unfold natBotTiebreak
-      rw [hF_nat, hC_nat]
-      split_ifs <;> rw [hF_val] <;> push_cast <;> rfl
+      rw [tieChoice_of_val_eq natBotSet F _ (hF_val.trans hC_val.symm), hF_val]
+      push_cast; rfl
   · -- remainder ≠ 0.
     have hr_uint_ne : (x % y).toNat ≠ 0 := by rw [_root_.UInt64.toNat_mod]; exact hr0
     have hr_eq_check : ¬ ((x % y == 0) = true) := by
@@ -345,7 +343,7 @@ theorem toNat_divRound (x y : UInt64) (mode : RoundingMode) (hy : 0 < y.toNat) :
         (match compare ((t : EReal) - F.val) (C.val - (t : EReal)) with
          | .lt => F
          | .gt => C
-         | .eq => RoundingTarget.tiebreak F C).val
+         | .eq => tieChoice natBotSet F C).val
       by_cases h_gt : y >>> 1 < x % y
       · -- Round up.
         rw [compare_uint64_lt h_gt, hquot_succ_toNat]
@@ -400,9 +398,8 @@ theorem toNat_divRound (x y : UInt64) (mode : RoundingMode) (hy : 0 < y.toNat) :
             rw [show compare ((t : EReal) - F.val) (C.val - (t : EReal)) = .eq from
                   compare_eq_iff_eq.mpr hdF_eq_dC]
             show ((if (y &&& 1 == 0) && ((x / y) &&& 1 == 1) then x / y + 1 else x / y).toNat
-                : EReal) = (natBotTiebreak F C).val
-            unfold natBotTiebreak
-            rw [hF_nat, hC_nat]
+                : EReal) = (tieChoice natBotSet F C).val
+            rw [show (tieChoice natBotSet F C).val = _ from val_tieChoice_natBot t q hF_val hC_val]
             have hyparity_true : (y &&& 1 == 0) = true := hyparity_iff.mpr hyn_par
             by_cases hq_par : q % 2 = 1
             · -- q odd: round up.
@@ -413,7 +410,7 @@ theorem toNat_divRound (x y : UInt64) (mode : RoundingMode) (hy : 0 < y.toNat) :
               have hq_odd : Odd q := ⟨q / 2, by omega⟩
               have hq_not_even : ¬ Even q := Nat.not_even_iff_odd.mpr hq_odd
               have hq1_even : Even (q + 1) := Odd.add_one hq_odd
-              rw [ite_eq_right hq_not_even, ite_eq_left hq1_even, hC_val]; push_cast; rfl
+              rw [ite_eq_right_of_eq_false _ _ (eq_false hq_not_even)]; push_cast; rfl
             · -- q even: round down.
               have hq_mod : q % 2 = 0 := by omega
               have hq_even : Even q := by
@@ -430,7 +427,7 @@ theorem toNat_divRound (x y : UInt64) (mode : RoundingMode) (hy : 0 < y.toNat) :
                 rw [hqp_eq, Bool.and_false]]
               simp only [Bool.false_eq_true, ite_false]
               rw [hquot_toNat]
-              rw [ite_eq_left hq_even, hF_val]; push_cast; rfl
+              rw [ite_eq_left_of_eq_true _ _ (eq_true hq_even)]; push_cast; rfl
           · -- yn odd: 2r = yn - 1 < yn, math returns F, alg returns q (y odd kills the &&).
             have hyn_odd : yn % 2 = 1 := by omega
             have hreal_lt : 2 * r < yn := by omega

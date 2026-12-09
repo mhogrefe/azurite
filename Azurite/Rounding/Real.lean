@@ -19,10 +19,9 @@ public import Mathlib.Tactic.Have
 # `RoundingTarget` and `SymmetricRoundingTarget` instances for `ℝ`
 
 The image of `ℝ` in `EReal` is itself a `RoundingTarget`: every real `x` rounds to
-itself in both directions. The tiebreaker is spec-irrelevant (since the floor and
-ceiling coincide at every real `x`); we choose one that satisfies the
-negation-symmetry condition `tiebreak_neg`, so `realSet` is also a
-`SymmetricRoundingTarget`.
+itself in both directions.  `realSet` has no neighboring pairs (the midpoint of two reals lies
+between them, `neighborPairs_realSet`), so its tiebreaker is never consulted; it is also a
+`SymmetricRoundingTarget`, the symmetry condition being vacuous.
 -/
 
 namespace Azurite
@@ -54,46 +53,30 @@ private lemma toReal_neg (a : ↥realSet) :
   apply toReal_eq_of_val
   rw [EReal.coe_neg, toReal_spec a]
 
-/-- Tiebreaker for the real rounding target. Spec-irrelevant since the floor and
-ceiling coincide at every real `x`; chosen so that `tiebreak_neg` holds (the
-sum of the candidates' real values is preserved by joint negation up to a
-sign), making `realSet` a `SymmetricRoundingTarget`. -/
-noncomputable def realTiebreak (a b : ↥realSet) : ↥realSet :=
-  if 0 ≤ toReal a + toReal b then a else b
+/-- **`realSet` has no neighboring pairs**: the midpoint of two reals lies strictly between them. -/
+lemma neighborPairs_realSet {p : ℝ × ℝ} (hp : p ∈ NeighborPairs realSet) : False := by
+  obtain ⟨-, -, hlt, hnone⟩ := hp
+  apply hnone (((p.1 + p.2) / 2 : ℝ) : EReal) ⟨_, rfl⟩
+  constructor
+  · exact EReal.coe_lt_coe_iff.mpr (by linarith)
+  · exact EReal.coe_lt_coe_iff.mpr (by linarith)
+
+/-- Tiebreaker for the real rounding target; never consulted, `realSet` having no neighboring
+pairs. -/
+noncomputable def realTiebreak (_ : NeighborPairs realSet) : Bool := false
 
 noncomputable instance realRoundingTarget : RoundingTarget realSet where
+  existsReal := ⟨0, 0, rfl⟩
   existsLeastGE x :=
     ⟨(x : EReal), ⟨⟨x, rfl⟩, le_refl _⟩, fun _ ⟨_, hs⟩ => hs⟩
   existsGreatestLE x :=
     ⟨(x : EReal), ⟨⟨x, rfl⟩, le_refl _⟩, fun _ ⟨_, hs⟩ => hs⟩
   tiebreak := realTiebreak
-  tiebreak_mem a b := by
-    unfold realTiebreak
-    by_cases h : 0 ≤ toReal a + toReal b
-    · exact Or.inl (ite_eq_left h)
-    · exact Or.inr (ite_eq_right h)
 
 noncomputable instance realSymmetricRoundingTarget : SymmetricRoundingTarget realSet where
   zero_mem := ⟨0, by push_cast; rfl⟩
   neg_mem := realSet_neg_mem
-  tiebreak_neg a b hne := by
-    show (realTiebreak ⟨-a.val, realSet_neg_mem a.property⟩
-            ⟨-b.val, realSet_neg_mem b.property⟩).val =
-        -(realTiebreak b a).val
-    unfold realTiebreak
-    rw [toReal_neg a, toReal_neg b]
-    have hne' : toReal a ≠ -toReal b := by
-      intro h
-      apply hne
-      rw [← toReal_spec a, ← toReal_spec b, h, EReal.coe_neg]
-    rcases lt_trichotomy (toReal a + toReal b) 0 with hlt | heq | hgt
-    · have hL : 0 ≤ -toReal a + -toReal b := by linarith
-      have hR : ¬ 0 ≤ toReal b + toReal a := by linarith
-      rw [ite_eq_left hL, ite_eq_right hR]
-    · exfalso; apply hne'; linarith
-    · have hL : ¬ 0 ≤ -toReal a + -toReal b := by linarith
-      have hR : 0 ≤ toReal b + toReal a := by linarith
-      rw [ite_eq_right hL, ite_eq_left hR]
+  tiebreak_neg p _ _ := (neighborPairs_realSet p.2).elim
 
 end RoundingTarget
 end Azurite

@@ -17,35 +17,28 @@ public import Azurite.Rounding.Basic
 # Symmetric Rounding Targets
 
 A `SymmetricRoundingTarget` extends `RoundingTarget` with sign-reversal closure:
-`0 ∈ S`, `s ∈ S → -s ∈ S`, and a tiebreaker that commutes with negation in the
-swapped order. The main theorem is `round_neg`: rounding `-x` with mode `m`
-equals the negation of rounding `x` with mode `-m`.
+`0 ∈ S`, `s ∈ S → -s ∈ S`, and a tiebreak that flips under negation: the mirror image of a
+neighboring pair `(a, b)` is the neighboring pair `(−b, −a)`, and its tiebreak selects the
+mirror image of the element selected on `(a, b)`.  The main theorem is `round_neg`: rounding
+`-x` with mode `m` equals the negation of rounding `x` with mode `-m`.
 -/
 
 namespace Azurite
 
 /-- A **symmetric rounding target** is a `RoundingTarget` that contains `0`, is closed
-under negation, and whose tiebreak commutes with sign reversal in the swapped order.
+under negation, and whose tiebreak flips under negation.
 
-`zero_mem` is needed for `round_neg` at `x = 0` for the `Down`/`Up` modes. The
-`tiebreak_neg` condition is `tiebreak (-a) (-b) = -(tiebreak b a)` — the swap reflects
-that under negation, floor/ceiling roles exchange. The side condition `a.val ≠ -b.val`
-excludes the involution fixed-point pairs (where the axiom would force a value of `0`,
-incompatible with `tiebreak_mem` unless `a.val = b.val = 0`). For spec-relevant ties
-this case forces `F = C = 0` via `zero_mem`, so it is handled trivially in `round_neg`. -/
+`zero_mem` is needed for `round_neg` at `x = 0` for the `Down`/`Up` modes.  Since `0 ∈ S`, no
+neighboring pair is its own mirror image `(−a, a)`, so `tiebreak_neg` is consistent. -/
 class SymmetricRoundingTarget (S : Set EReal) extends RoundingTarget S where
   /-- `0` is in `S`. -/
   zero_mem : (0 : EReal) ∈ S
   /-- `S` is closed under negation. -/
   neg_mem : ∀ {s : EReal}, s ∈ S → -s ∈ S
-  /-- The tiebreak commutes with negation in the swapped order, away from the
-  involution fixed points: `tiebreak (-a) (-b) = -(tiebreak b a)` whenever
-  `a.val ≠ -b.val`. -/
-  tiebreak_neg : ∀ a b : ↥S, a.val ≠ -b.val →
-    (RoundingTarget.tiebreak
-      ⟨-a.val, neg_mem a.property⟩
-      ⟨-b.val, neg_mem b.property⟩).val =
-    -(RoundingTarget.tiebreak b a).val
+  /-- The tiebreak of the mirror image `(−b, −a)` of a neighboring pair `(a, b)` selects the
+  other position: the mirror image of the element selected on `(a, b)`. -/
+  tiebreak_neg : ∀ p q : NeighborPairs S, q.val = (-p.val.2, -p.val.1) →
+    RoundingTarget.tiebreak q = !RoundingTarget.tiebreak p
 
 namespace RoundingTarget
 
@@ -55,6 +48,18 @@ variable (S : Set EReal) [SymmetricRoundingTarget S]
 
 private lemma coe_neg (x : ℝ) : ((-x : ℝ) : EReal) = -((x : ℝ) : EReal) := by
   push_cast; rfl
+
+/-- The mirror image `(−b, −a)` of a neighboring pair `(a, b)` is a neighboring pair. -/
+lemma neg_mem_neighborPairs {p : ℝ × ℝ} (hp : p ∈ NeighborPairs S) :
+    (-p.2, -p.1) ∈ NeighborPairs S := by
+  obtain ⟨h1, h2, hlt, hnone⟩ := hp
+  refine ⟨?_, ?_, neg_lt_neg hlt, ?_⟩
+  · rw [coe_neg]; exact SymmetricRoundingTarget.neg_mem h2
+  · rw [coe_neg]; exact SymmetricRoundingTarget.neg_mem h1
+  · rintro z hz ⟨hz1, hz2⟩
+    apply hnone (-z) (SymmetricRoundingTarget.neg_mem hz)
+    rw [coe_neg] at hz1 hz2
+    exact ⟨EReal.lt_neg_comm.mp hz2, EReal.neg_lt_comm.mp hz1⟩
 
 /-- Floor of `-x` equals the negation of the ceiling of `x`. -/
 lemma val_roundFloor_neg (x : ℝ) :
@@ -162,7 +167,7 @@ theorem round_neg (mode : RoundingMode) (x : ℝ) :
           match compare dF dC with
           | .lt => F
           | .gt => C
-          | .eq => tiebreak F C).val =
+          | .eq => tieChoice S F C).val =
         -(let F := roundFloor S x
           let C := roundCeiling S x
           let dF : EReal := ((x : ℝ) : EReal) - F.val
@@ -170,7 +175,7 @@ theorem round_neg (mode : RoundingMode) (x : ℝ) :
           match compare dF dC with
           | .lt => F
           | .gt => C
-          | .eq => tiebreak F C).val
+          | .eq => tieChoice S F C).val
     simp only
     set F : ↥S := roundFloor S x with hF_def
     set C : ↥S := roundCeiling S x with hC_def
@@ -191,59 +196,24 @@ theorem round_neg (mode : RoundingMode) (x : ℝ) :
       rw [show compare dC dF = .gt from compare_gt_iff_gt.mpr h1,
           show compare dF dC = .lt from compare_lt_iff_lt.mpr h1]
       exact hCn_val
-    · -- Tie: both branches use tiebreak. Split on F = C.
+    · -- Tie: both branches use `tieChoice`. Split on the two kinds of tie.
       rw [show compare dC dF = .eq from compare_eq_iff_eq.mpr h1.symm,
           show compare dF dC = .eq from compare_eq_iff_eq.mpr h1]
-      show (tiebreak Fn Cn).val = -(tiebreak F C).val
-      by_cases hFC : F = C
-      · -- F = C: trivial. tiebreak collapses on equal-value pairs.
-        have h_val_eq : F.val = C.val := congrArg Subtype.val hFC
-        rcases tiebreak_mem Fn Cn with hT | hT <;>
-          rcases tiebreak_mem F C with hT' | hT' <;>
-          simp [hT, hT', hFn_val, hCn_val, h_val_eq]
-      · -- F ≠ C: derive C.val ≠ -F.val from `zero_mem` and the rounding bounds,
-        -- then apply the `tiebreak_neg` axiom with `(a := C, b := F)`.
-        have hC_ne : C.val ≠ -F.val := by
-          intro hC_eq
-          apply hFC
-          apply Subtype.ext
-          -- Goal: F.val = C.val. Derive both equal to 0.
-          have hF_le_x : F.val ≤ (x : EReal) := (isGreatest_roundFloor S x).1.2
-          have hx_le_C : (x : EReal) ≤ C.val := (isLeast_roundCeiling S x).1.2
-          have h0memS : (0 : EReal) ∈ S := SymmetricRoundingTarget.zero_mem
-          by_cases hx0 : (0 : ℝ) ≤ x
-          · -- x ≥ 0: 0 is a candidate for F, so F.val ≥ 0; combined with
-            -- F.val ≤ -F.val gives F.val = 0.
-            have h0le_x : (0 : EReal) ≤ (x : EReal) := by exact_mod_cast hx0
-            have hF_ge_0 : (0 : EReal) ≤ F.val :=
-              (isGreatest_roundFloor S x).2 ⟨h0memS, h0le_x⟩
-            have hF_le_neg : F.val ≤ -F.val := by
-              rw [← hC_eq]; exact hF_le_x.trans hx_le_C
-            have h_neg_F_le_0 : -F.val ≤ 0 := by
-              have := (EReal.neg_le_neg_iff).mpr hF_ge_0
-              rwa [neg_zero] at this
-            have hF_le_0 : F.val ≤ 0 := hF_le_neg.trans h_neg_F_le_0
-            have hF_eq_0 : F.val = 0 := le_antisymm hF_le_0 hF_ge_0
-            rw [hF_eq_0, hC_eq, hF_eq_0, neg_zero]
-          · -- x < 0: 0 is a candidate for C, so C.val ≤ 0, hence F.val = -C.val ≥ 0;
-            -- but F.val ≤ x < 0, contradiction.
-            push Not at hx0
-            have hx_lt_0 : (x : EReal) < 0 := by exact_mod_cast hx0
-            have hx_le_0 : (x : EReal) ≤ 0 := hx_lt_0.le
-            have hC_le_0 : C.val ≤ 0 :=
-              (isLeast_roundCeiling S x).2 ⟨h0memS, hx_le_0⟩
-            have h_neg_F_le_0 : -F.val ≤ 0 := by rw [← hC_eq]; exact hC_le_0
-            have hF_ge_0 : (0 : EReal) ≤ F.val := by
-              have := (EReal.neg_le_neg_iff).mpr h_neg_F_le_0
-              rwa [neg_zero, neg_neg] at this
-            have hF_lt_0 : F.val < 0 := lt_of_le_of_lt hF_le_x hx_lt_0
-            exact absurd hF_ge_0 (not_le.mpr hF_lt_0)
-        have hFn_eq : Fn = ⟨-C.val, SymmetricRoundingTarget.neg_mem C.property⟩ :=
-          Subtype.ext hFn_val
-        have hCn_eq : Cn = ⟨-F.val, SymmetricRoundingTarget.neg_mem F.property⟩ :=
-          Subtype.ext hCn_val
-        rw [hFn_eq, hCn_eq]
-        exact SymmetricRoundingTarget.tiebreak_neg C F hC_ne
+      show (tieChoice S Fn Cn).val = -(tieChoice S F C).val
+      rcases tie_cases S x h1 with hFC | ⟨a, c, hFa, hCc, hac⟩
+      · -- F = C: both choices are the common value.
+        rw [tieChoice_of_val_eq S F C hFC,
+          tieChoice_of_val_eq S Fn Cn (by rw [hFn_val, hCn_val, hFC]), hFn_val, hFC]
+      · -- F = a < C = c: the neighboring pairs (a, c) and (−c, −a).
+        have hp := mem_neighborPairs_floor_ceil S x hFa hCc hac
+        have hq := neg_mem_neighborPairs S hp
+        have hT := SymmetricRoundingTarget.tiebreak_neg (S := S) ⟨(a, c), hp⟩ ⟨_, hq⟩ rfl
+        rw [tieChoice_of_neighbor S F C ⟨(a, c), hp⟩ hFa.symm hCc.symm,
+          tieChoice_of_neighbor S Fn Cn ⟨_, hq⟩ (by rw [hFn_val, hCc, coe_neg])
+            (by rw [hCn_val, hFa, coe_neg]), hT]
+        cases RoundingTarget.tiebreak (S := S) ⟨(a, c), hp⟩
+        · simpa using hCn_val
+        · simpa using hFn_val
     · -- dC < dF: original picks C, negated picks Fn = -C.
       rw [show compare dC dF = .lt from compare_lt_iff_lt.mpr h1,
           show compare dF dC = .gt from compare_gt_iff_gt.mpr h1]

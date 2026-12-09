@@ -29,9 +29,9 @@ of the two-bit integers `8` and `12` — not `10` (the nearest integer) rounded 
 * From `2^(p−1)` on, the `p`-bit floor and ceiling are integers, so rounding is `p`-bit rounding
   (`val_round_intPrecision_large`: `round (precisionSet 2 p)`).
 
-The tiebreak (`ipTiebreak`) is the parity rule of `precisionSet` at the local scale, floored at
-`1`: on consecutive integers below `2^(p−1)` it picks the even integer, as `intSet` does, and
-at or above `2^(p−1)` it is `precTiebreak`.
+The tiebreak (`ipTiebreak`, on neighboring pairs) is the parity rule of `precisionSet` at the
+local scale, floored at `1`: on consecutive integers below `2^(p−1)` it picks the even integer,
+as `intSet` does, and at or above `2^(p−1)` it is `precTiebreak`.
 -/
 
 namespace Azurite.RoundingTarget
@@ -157,26 +157,17 @@ theorem ipToReal_eq_of_val {a : ↥(intPrecisionSet p)} {r : ℝ}
     ipToReal a = r :=
   precToReal_eq_of_val h
 
-/-- The scale of the parity rule: the local scale of the candidate nearer `0`, but at least `1`
-(so that below `2^(p−1)` the parity is that of the integers themselves). -/
-noncomputable def ipScale (a c : ↥(intPrecisionSet p)) : ℝ :=
-  max (precScale 2 p (min |ipToReal a| |ipToReal c|)) 1
+/-- The scale of the parity rule for the neighbors `A`, `C`: the local scale of the one nearer
+`0`, but at least `1` (so that below `2^(p−1)` the parity is that of the integers themselves). -/
+noncomputable def ipScale (A C : ℝ) : ℝ := max (precScale 2 p (min |A| |C|)) 1
 
-/-- The tiebreak: `precTiebreak`'s parity rule at the scale `ipScale`. -/
-noncomputable def ipTiebreak (a c : ↥(intPrecisionSet p)) : ↥(intPrecisionSet p) :=
-  if Even ⌊|ipToReal a| / ipScale a c⌋ ∧ ¬ Even ⌊|ipToReal c| / ipScale a c⌋ then a
-  else if Even ⌊|ipToReal c| / ipScale a c⌋ ∧ ¬ Even ⌊|ipToReal a| / ipScale a c⌋ then c
-  else if |ipToReal a| < |ipToReal c| then a
-  else if |ipToReal c| < |ipToReal a| then c
-  else a
-
-omit [NeZero p] in
-theorem ipTiebreak_mem (a c : ↥(intPrecisionSet p)) :
-    ipTiebreak a c = a ∨ ipTiebreak a c = c := by
-  unfold ipTiebreak
-  split_ifs <;> first | exact Or.inl rfl | exact Or.inr rfl
+/-- The tiebreak: on neighbors `(A, C)`, the one whose coordinate at the scale `ipScale A C` is
+even (the second exactly when `|C| / ipScale A C` is even). -/
+noncomputable def ipTiebreak (q : NeighborPairs (intPrecisionSet p)) : Bool :=
+  decide (Even ⌊|q.val.2| / ipScale (p := p) q.val.1 q.val.2⌋)
 
 noncomputable instance intPrecisionRoundingTarget : RoundingTarget (intPrecisionSet p) where
+  existsReal := ⟨0, by simpa using int_mem_intPrecisionSet (p := p) 0 (by simp)⟩
   existsLeastGE x := by
     rcases lt_or_ge |x| ((2 : ℝ) ^ ((p : ℤ) - 1)) with h | h
     · exact ⟨_, isLeast_intPrecision_small x h⟩
@@ -186,7 +177,11 @@ noncomputable instance intPrecisionRoundingTarget : RoundingTarget (intPrecision
     · exact ⟨_, isGreatest_intPrecision_small x h⟩
     · exact ⟨_, isGreatest_intPrecision_large x h⟩
   tiebreak := ipTiebreak
-  tiebreak_mem := ipTiebreak_mem
+
+/-- The tiebreak of `intPrecisionSet p` on a neighboring pair. -/
+lemma ipTiebreak_apply (q : NeighborPairs (intPrecisionSet p)) :
+    RoundingTarget.tiebreak q = decide (Even ⌊|q.val.2| / ipScale (p := p) q.val.1 q.val.2⌋) :=
+  rfl
 
 /-! ### Rounding below `2^(p−1)`: integer rounding -/
 
@@ -199,74 +194,22 @@ theorem val_roundCeiling_intPrecision_small (x : ℝ) (hx : |x| < (2 : ℝ) ^ ((
   (isLeast_roundCeiling _ x).unique (isLeast_intPrecision_small x hx)
 
 /-- Below `2^(p−1)`, `ipScale` is `1`. -/
-theorem ipScale_eq_one (a c : ↥(intPrecisionSet p))
-    (h : min |ipToReal a| |ipToReal c| < (2 : ℝ) ^ ((p : ℤ) - 1)) : ipScale a c = 1 := by
+theorem ipScale_eq_one (A C : ℝ) (h : min |A| |C| < (2 : ℝ) ^ ((p : ℤ) - 1)) :
+    ipScale (p := p) A C = 1 := by
   unfold ipScale
   apply max_eq_right
   have hp : 1 ≤ p := Nat.pos_of_ne_zero (NeZero.ne p)
-  have hlog : Int.log 2 (min |ipToReal a| |ipToReal c|) ≤ (p : ℤ) - 1 := by
-    rcases eq_or_ne (min |ipToReal a| |ipToReal c|) 0 with h0 | h0
+  have hlog : Int.log 2 (min |A| |C|) ≤ (p : ℤ) - 1 := by
+    rcases eq_or_ne (min |A| |C|) 0 with h0 | h0
     · rw [h0, Int.log_zero_right]; omega
-    · have hpos : 0 < min |ipToReal a| |ipToReal c| :=
+    · have hpos : 0 < min |A| |C| :=
         lt_of_le_of_ne (le_min (abs_nonneg _) (abs_nonneg _)) h0.symm
       exact ((Int.lt_zpow_iff_log_lt (by norm_num) hpos).mp (by simpa using h)).le
   unfold precScale
   rw [abs_of_nonneg (le_min (abs_nonneg _) (abs_nonneg _))]
-  calc ((2 : ℕ) : ℝ) ^ (Int.log 2 (min |ipToReal a| |ipToReal c|) - p + 1)
+  calc ((2 : ℕ) : ℝ) ^ (Int.log 2 (min |A| |C|) - p + 1)
       ≤ ((2 : ℕ) : ℝ) ^ (0 : ℤ) := zpow_le_zpow_right₀ (by norm_num) (by omega)
     _ = 1 := zpow_zero _
-
-/-- On a tie between consecutive integers below `2^(p−1)`, the tiebreak picks the even one. -/
-theorem ipTiebreak_consecutive (a c : ↥(intPrecisionSet p)) (n : ℤ)
-    (ha : a.val = ((n : ℝ) : EReal)) (hc : c.val = (((n + 1 : ℤ) : ℝ) : EReal))
-    (hn : (n : ℝ) + 1 / 2 ∈
-      Set.Ioo (-(2 : ℝ) ^ ((p : ℤ) - 1)) ((2 : ℝ) ^ ((p : ℤ) - 1))) :
-    (ipTiebreak a c).val
-      = if Even n then ((n : ℝ) : EReal) else (((n + 1 : ℤ) : ℝ) : EReal) := by
-  have har : ipToReal a = n := ipToReal_eq_of_val ha.symm
-  have hcr : ipToReal c = ((n + 1 : ℤ) : ℝ) := ipToReal_eq_of_val hc.symm
-  have hscale : ipScale a c = 1 := by
-    apply ipScale_eq_one
-    rw [har, hcr]
-    rcases le_or_gt 0 n with hn0 | hn0
-    · calc min |(n : ℝ)| |((n + 1 : ℤ) : ℝ)| ≤ |(n : ℝ)| := min_le_left _ _
-        _ = n := abs_of_nonneg (by exact_mod_cast hn0)
-        _ < (2 : ℝ) ^ ((p : ℤ) - 1) := by linarith [hn.2]
-    · calc min |(n : ℝ)| |((n + 1 : ℤ) : ℝ)| ≤ |((n + 1 : ℤ) : ℝ)| := min_le_right _ _
-        _ = -((n : ℝ) + 1) := by
-          rw [abs_of_nonpos (by push_cast; exact_mod_cast (show n + 1 ≤ 0 by omega))]; push_cast
-          ring
-        _ < (2 : ℝ) ^ ((p : ℤ) - 1) := by linarith [hn.1]
-  have hfa : ⌊|ipToReal a| / ipScale a c⌋ = |n| := by
-    rw [hscale, div_one, har, ← Int.cast_abs, Int.floor_intCast]
-  have hfc : ⌊|ipToReal c| / ipScale a c⌋ = |n + 1| := by
-    rw [hscale, div_one, hcr, ← Int.cast_abs, Int.floor_intCast]
-  have hev : Even |n| ↔ Even n := by
-    rw [Int.abs_eq_natAbs]; exact_mod_cast Int.natAbs_even
-  have hev' : Even |n + 1| ↔ Even (n + 1) := by
-    rw [Int.abs_eq_natAbs]; exact_mod_cast Int.natAbs_even
-  unfold ipTiebreak
-  rw [hfa, hfc]
-  by_cases he : Even n
-  · rw [ite_eq_left ⟨hev.mpr he, fun h => (Int.even_add_one.mp (hev'.mp h)) he⟩, ha,
-      ite_eq_left he]
-  · rw [ite_eq_right (fun h => he (hev.mp h.1)),
-      ite_eq_left ⟨hev'.mpr (Int.even_add_one.mpr he), fun h => he (hev.mp h)⟩, hc,
-      ite_eq_right he]
-
-/-- `intTiebreak` on consecutive integers picks the even one. -/
-theorem intTiebreak_consecutive (a c : ↥intSet) (n : ℤ)
-    (ha : a.val = ((n : ℝ) : EReal)) (hc : c.val = (((n + 1 : ℤ) : ℝ) : EReal)) :
-    (intTiebreak a c).val
-      = if Even n then ((n : ℝ) : EReal) else (((n + 1 : ℤ) : ℝ) : EReal) := by
-  have hia : toInt a = n := toInt_eq_of_val ha.symm
-  have hic : toInt c = n + 1 := toInt_eq_of_val hc.symm
-  unfold intTiebreak
-  rw [hia, hic]
-  by_cases he : Even n
-  · rw [ite_eq_left ⟨he, fun h => (Int.even_add_one.mp h) he⟩, ha, ite_eq_left he]
-  · rw [ite_eq_right (fun h => he h.1), ite_eq_left ⟨Int.even_add_one.mpr he, he⟩, hc,
-      ite_eq_right he]
 
 /-- Below `2^(p−1)`, rounding to `intPrecisionSet p` is integer rounding. -/
 theorem val_round_intPrecision_small (mode : RoundingMode) (x : ℝ)
@@ -299,7 +242,7 @@ theorem val_round_intPrecision_small (mode : RoundingMode) (x : ℝ)
           match compare dF dC with
           | .lt => F
           | .gt => C
-          | .eq => tiebreak F C).val
+          | .eq => tieChoice _ F C).val
       = (let F := roundFloor intSet x
           let C := roundCeiling intSet x
           let dF : EReal := ((x : ℝ) : EReal) - F.val
@@ -307,7 +250,7 @@ theorem val_round_intPrecision_small (mode : RoundingMode) (x : ℝ)
           match compare dF dC with
           | .lt => F
           | .gt => C
-          | .eq => tiebreak F C).val
+          | .eq => tieChoice _ F C).val
     simp only []
     rw [hF, hC, hFi, hCi]
     rcases h : compare (((x : ℝ) : EReal) - ((⌊x⌋ : ℝ) : EReal))
@@ -315,34 +258,45 @@ theorem val_round_intPrecision_small (mode : RoundingMode) (x : ℝ)
     · exact hF.trans hFi.symm
     · -- a tie
       rw [← EReal.coe_sub, ← EReal.coe_sub, compare_coe_coe, compare_eq_iff_eq] at h
-      show (tiebreak (roundFloor (intPrecisionSet p) x) (roundCeiling (intPrecisionSet p) x)).val
-        = (tiebreak (roundFloor intSet x) (roundCeiling intSet x)).val
-      rcases eq_or_ne ⌊x⌋ ⌈x⌉ with heq | hne
-      · have h1 : ∀ a : ↥(intPrecisionSet p), a = roundFloor (intPrecisionSet p) x ∨
-            a = roundCeiling (intPrecisionSet p) x → a.val = ((⌊x⌋ : ℝ) : EReal) := by
-          rintro a (rfl | rfl)
-          · exact hF
-          · rw [hC, heq]
-        have h2 : ∀ a : ↥intSet, a = roundFloor intSet x ∨ a = roundCeiling intSet x →
-            a.val = ((⌊x⌋ : ℝ) : EReal) := by
-          rintro a (rfl | rfl)
-          · exact hFi
-          · rw [hCi, heq]
-        rw [h1 _ (tiebreak_mem _ _), h2 _ (tiebreak_mem _ _)]
+      show (tieChoice _ (roundFloor (intPrecisionSet p) x)
+          (roundCeiling (intPrecisionSet p) x)).val
+        = (tieChoice _ (roundFloor intSet x) (roundCeiling intSet x)).val
+      rcases eq_or_lt_of_le (Int.floor_le_ceil x) with heq | hlt
+      · rw [tieChoice_of_val_eq _ _ _ (by rw [hF, hC, heq]),
+          tieChoice_of_val_eq _ _ _ (by rw [hFi, hCi, heq]), hF, hFi]
       · have hc1 : ⌈x⌉ = ⌊x⌋ + 1 :=
-          le_antisymm (Int.ceil_le_floor_add_one x)
-            (Int.add_one_le_iff.mpr (lt_of_le_of_ne (Int.floor_le_ceil x) hne))
+          le_antisymm (Int.ceil_le_floor_add_one x) (Int.add_one_le_iff.mpr hlt)
         have hhalf : x = ⌊x⌋ + 1 / 2 := by
           rw [hc1] at h; push_cast at h; linarith
         have hmem : (⌊x⌋ : ℝ) + 1 / 2 ∈
             Set.Ioo (-(2 : ℝ) ^ ((p : ℤ) - 1)) ((2 : ℝ) ^ ((p : ℤ) - 1)) := by
           rw [← hhalf]; exact abs_lt.mp hx
-        rw [hc1] at hC hCi
-        show (ipTiebreak (roundFloor (intPrecisionSet p) x)
-            (roundCeiling (intPrecisionSet p) x)).val
-          = (intTiebreak (roundFloor intSet x) (roundCeiling intSet x)).val
-        rw [ipTiebreak_consecutive _ _ ⌊x⌋ hF hC hmem,
-          intTiebreak_consecutive _ _ ⌊x⌋ hFi hCi]
+        have hab : (⌊x⌋ : ℝ) < (⌈x⌉ : ℝ) := by exact_mod_cast hlt
+        rw [val_tieChoice_floor_ceil _ x hF hC hab, val_tieChoice_intSet x hlt]
+        rw [ipTiebreak_apply]
+        dsimp only
+        have hscale : ipScale (p := p) (⌊x⌋ : ℝ) (⌈x⌉ : ℝ) = 1 := by
+          apply ipScale_eq_one
+          rw [hc1]
+          rcases le_or_gt 0 ⌊x⌋ with hn0 | hn0
+          · calc min |(⌊x⌋ : ℝ)| |((⌊x⌋ + 1 : ℤ) : ℝ)| ≤ |(⌊x⌋ : ℝ)| := min_le_left _ _
+              _ = ⌊x⌋ := abs_of_nonneg (by exact_mod_cast hn0)
+              _ < (2 : ℝ) ^ ((p : ℤ) - 1) := by linarith [hmem.2]
+          · calc min |(⌊x⌋ : ℝ)| |((⌊x⌋ + 1 : ℤ) : ℝ)| ≤ |((⌊x⌋ + 1 : ℤ) : ℝ)| := min_le_right _ _
+              _ = -((⌊x⌋ : ℝ) + 1) := by
+                rw [abs_of_nonpos (by push_cast; exact_mod_cast (show ⌊x⌋ + 1 ≤ 0 by omega))]
+                push_cast; ring
+              _ < (2 : ℝ) ^ ((p : ℤ) - 1) := by linarith [hmem.1]
+        have habs : ∀ m : ℤ, Even |m| ↔ Even m := fun m => by
+          rw [Int.abs_eq_natAbs, Int.even_natCast, Int.natAbs_even]
+        rw [hscale, div_one, ← Int.cast_abs, Int.floor_intCast, hc1]
+        by_cases he : Even ⌊x⌋
+        · have he1 : ¬ Even |⌊x⌋ + 1| := by rw [habs, Int.even_add_one]; exact not_not.mpr he
+          rw [decide_eq_false he1, ite_eq_left_of_eq_true _ _ (eq_true he)]
+          rfl
+        · have he1 : Even |⌊x⌋ + 1| := by rw [habs, Int.even_add_one]; exact he
+          rw [decide_eq_true he1, ite_eq_right_of_eq_false _ _ (eq_false he), ← hc1]
+          rfl
     · exact hC.trans hCi.symm
 
 /-! ### Rounding from `2^(p−1)` on: `p`-bit rounding -/
@@ -359,18 +313,17 @@ theorem val_roundCeiling_intPrecision_large (x : ℝ) (hx : (2 : ℝ) ^ ((p : �
 
 omit [NeZero p] in
 /-- From `2^(p−1)` on, `ipScale` is the local scale. -/
-theorem ipScale_eq_precScale (a c : ↥(intPrecisionSet p))
-    (h : (2 : ℝ) ^ ((p : ℤ) - 1) ≤ min |ipToReal a| |ipToReal c|) :
-    ipScale a c = precScale 2 p (min |ipToReal a| |ipToReal c|) := by
+theorem ipScale_eq_precScale (A C : ℝ) (h : (2 : ℝ) ^ ((p : ℤ) - 1) ≤ min |A| |C|) :
+    ipScale (p := p) A C = precScale 2 p (min |A| |C|) := by
   unfold ipScale
   apply max_eq_left
-  have hpos : 0 < min |ipToReal a| |ipToReal c| := lt_of_lt_of_le (zpow_pos (by norm_num) _) h
-  have hlog : (p : ℤ) - 1 ≤ Int.log 2 (min |ipToReal a| |ipToReal c|) :=
+  have hpos : 0 < min |A| |C| := lt_of_lt_of_le (zpow_pos (by norm_num) _) h
+  have hlog : (p : ℤ) - 1 ≤ Int.log 2 (min |A| |C|) :=
     (Int.zpow_le_iff_le_log (by norm_num) hpos).mp (by simpa using h)
   unfold precScale
   rw [abs_of_nonneg (le_min (abs_nonneg _) (abs_nonneg _))]
   calc (1 : ℝ) = ((2 : ℕ) : ℝ) ^ (0 : ℤ) := (zpow_zero _).symm
-    _ ≤ ((2 : ℕ) : ℝ) ^ (Int.log 2 (min |ipToReal a| |ipToReal c|) - p + 1) :=
+    _ ≤ ((2 : ℕ) : ℝ) ^ (Int.log 2 (min |A| |C|) - p + 1) :=
       zpow_le_zpow_right₀ (by norm_num) (by omega)
 
 /-- From `2^(p−1)` on, the floor and ceiling have magnitude at least `2^(p−1)`. -/
@@ -443,7 +396,7 @@ theorem val_round_intPrecision_large (mode : RoundingMode) (x : ℝ)
           match compare dF dC with
           | .lt => F
           | .gt => C
-          | .eq => tiebreak F C).val
+          | .eq => tieChoice _ F C).val
       = (let F := roundFloor (precisionSet 2 p) x
           let C := roundCeiling (precisionSet 2 p) x
           let dF : EReal := ((x : ℝ) : EReal) - F.val
@@ -451,29 +404,39 @@ theorem val_round_intPrecision_large (mode : RoundingMode) (x : ℝ)
           match compare dF dC with
           | .lt => F
           | .gt => C
-          | .eq => tiebreak F C).val
+          | .eq => tieChoice _ F C).val
     simp only []
     rw [hF, hC]
     rcases h : compare (((x : ℝ) : EReal) - (roundFloor (precisionSet 2 p) x).val)
         ((roundCeiling (precisionSet 2 p) x).val - ((x : ℝ) : EReal)) with _ | _ | _
     · exact hF
     · -- a tie: both tiebreaks are the parity rule at the local scale
-      show (ipTiebreak (roundFloor (intPrecisionSet p) x) (roundCeiling (intPrecisionSet p) x)).val
-        = (precTiebreak (roundFloor (precisionSet 2 p) x)
-            (roundCeiling (precisionSet 2 p) x)).val
-      set F := roundFloor (intPrecisionSet p) x with hF_def
-      set C := roundCeiling (intPrecisionSet p) x with hC_def
-      set F' := roundFloor (precisionSet 2 p) x with hF'_def
-      set C' := roundCeiling (precisionSet 2 p) x with hC'_def
-      have hFr : ipToReal F = precToReal F' :=
-        ipToReal_eq_of_val ((precToReal_spec F').trans hF.symm)
-      have hCr : ipToReal C = precToReal C' :=
-        ipToReal_eq_of_val ((precToReal_spec C').trans hC.symm)
-      obtain ⟨h1, h2⟩ := two_zpow_le_floor_ceil x hx
-      have hscale := ipScale_eq_precScale F C (le_min h1 h2)
-      unfold ipTiebreak precTiebreak
-      rw [hscale, hFr, hCr]
-      split_ifs <;> first | exact hF | exact hC
+      show (tieChoice _ (roundFloor (intPrecisionSet p) x)
+          (roundCeiling (intPrecisionSet p) x)).val
+        = (tieChoice _ (roundFloor (precisionSet 2 p) x) (roundCeiling (precisionSet 2 p) x)).val
+      have hx0 := ne_zero_of_two_zpow_le hx
+      have hF' := val_roundFloor_precision (b := 2) (p := p) x hx0
+      have hC' := val_roundCeiling_precision (b := 2) (p := p) x hx0
+      set u := precScale 2 p x with hu_def
+      have hu : 0 < u := precScale_pos x
+      rcases eq_or_lt_of_le (Int.floor_le_ceil (x / u)) with heq | hlt
+      · rw [tieChoice_of_val_eq _ _ _ (by rw [hF, hC, hF', hC', heq]),
+          tieChoice_of_val_eq _ _ _ (by rw [hF', hC', heq]), hF]
+      · have hab : (⌊x / u⌋ : ℝ) * u < (⌈x / u⌉ : ℝ) * u :=
+          mul_lt_mul_of_pos_right (by exact_mod_cast hlt) hu
+        rw [val_tieChoice_floor_ceil _ x (hF.trans hF') (hC.trans hC') hab,
+          val_tieChoice_floor_ceil _ x hF' hC' hab]
+        obtain ⟨h1, h2⟩ := two_zpow_le_floor_ceil x hx
+        have hFr : ipToReal (roundFloor (intPrecisionSet p) x) = (⌊x / u⌋ : ℝ) * u :=
+          ipToReal_eq_of_val (hF.trans hF').symm
+        have hCr : ipToReal (roundCeiling (intPrecisionSet p) x) = (⌈x / u⌉ : ℝ) * u :=
+          ipToReal_eq_of_val (hC.trans hC').symm
+        rw [hFr] at h1
+        rw [hCr] at h2
+        have hscale := ipScale_eq_precScale (p := p) _ _ (le_min h1 h2)
+        rw [ipTiebreak_apply, precTiebreak_apply]
+        dsimp only
+        rw [hscale]
     · exact hC
 
 end Azurite.RoundingTarget

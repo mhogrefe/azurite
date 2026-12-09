@@ -17,14 +17,13 @@ public import Mathlib.Algebra.Order.Floor.Defs
 /-!
 # `RoundingTarget` instance for a bounded range of integers together with `±∞`
 
-For integers `a ≤ b`, the set `{z : ℤ | a ≤ z ≤ b}` viewed in `EReal`, adjoined with
-`⊥ = -∞` and `⊤ = +∞`, is a `RoundingTarget`. When `x > b` the round-up target is `⊤`;
-when `x < a` the round-down target is `⊥`. When `b < a` (empty range) every real rounds
-up to `⊤` and down to `⊥`.
+For integers `a ≤ b` (a `Fact`, so that the set contains a real), the set
+`{z : ℤ | a ≤ z ≤ b}` viewed in `EReal`, adjoined with `⊥ = -∞` and `⊤ = +∞`, is a
+`RoundingTarget`. When `x > b` the round-up target is `⊤`; when `x < a` the round-down target
+is `⊥`.
 
-The tiebreaker prefers the even integer, analogous to the `ℤ` instance; when one
-argument is `±∞` (`intIccToInt` returns `0`, which is even) the choice is not
-spec-relevant.
+The neighboring pairs are consecutive integers of the range (`±∞` are not real), and the
+tiebreaker picks the even one, as for `ℤ`.
 -/
 
 namespace Azurite
@@ -34,18 +33,14 @@ namespace RoundingTarget
 def intIccBotTopSet (a b : ℤ) : Set EReal :=
   {e | e = ⊥ ∨ e = ⊤ ∨ ∃ z : ℤ, a ≤ z ∧ z ≤ b ∧ ((z : ℝ) : EReal) = e}
 
-open Classical in
-/-- Recover the underlying integer, returning `0` on `±∞`. -/
-noncomputable def intIccToInt {a b : ℤ} (s : ↥(intIccBotTopSet a b)) : ℤ :=
-  if h : ∃ z : ℤ, ((z : ℝ) : EReal) = s.val then h.choose else 0
+/-- Tiebreaker: on consecutive integers `(n, n + 1)`, select the second exactly when `n` is odd,
+i.e. pick the even one. -/
+noncomputable def intIccTiebreak {a b : ℤ} (p : NeighborPairs (intIccBotTopSet a b)) : Bool :=
+  !decide (Even ⌊p.val.1⌋)
 
-/-- Parity-based tiebreaker: prefers the even integer. -/
-noncomputable def intIccTiebreak {a b : ℤ}
-    (s t : ↥(intIccBotTopSet a b)) : ↥(intIccBotTopSet a b) :=
-  if Even (intIccToInt s) then s else if Even (intIccToInt t) then t else s
-
-noncomputable instance intIccBotTopRoundingTarget (a b : ℤ) :
+noncomputable instance intIccBotTopRoundingTarget (a b : ℤ) [Fact (a ≤ b)] :
     RoundingTarget (intIccBotTopSet a b) where
+  existsReal := ⟨a, Or.inr (Or.inr ⟨a, le_refl a, Fact.out, rfl⟩)⟩
   existsLeastGE x := by
     by_cases hab : a ≤ b
     · by_cases hxb : x ≤ (b : ℝ)
@@ -164,12 +159,6 @@ noncomputable instance intIccBotTopRoundingTarget (a b : ℤ) :
       · exact absurd hle (not_le_of_gt (EReal.coe_lt_top x))
       · exfalso; omega
   tiebreak := intIccTiebreak
-  tiebreak_mem s t := by
-    unfold intIccTiebreak
-    split_ifs
-    · exact Or.inl rfl
-    · exact Or.inr rfl
-    · exact Or.inl rfl
 
 end RoundingTarget
 end Azurite

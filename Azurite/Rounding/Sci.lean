@@ -68,9 +68,10 @@ lemma toScaled_eq_of_val [NeZero b] {a : ↥(scaleSet b s)} {m : ℤ}
 @[simp] lemma toScaled_ofScaled [NeZero b] (m : ℤ) : toScaled (ofScaled b s m) = m :=
   toScaled_eq_of_val rfl
 
-/-- The tiebreak: the integer tiebreak on the scaled coordinates. -/
-noncomputable def scaleTiebreak (a c : ↥(scaleSet b s)) : ↥(scaleSet b s) :=
-  ofScaled b s (toInt (intTiebreak (ofIntSet (toScaled a)) (ofIntSet (toScaled c))))
+/-- The tiebreak: on neighbors `(m / b^s, (m + 1) / b^s)`, the even scaled coordinate (the second
+exactly when `m` is odd), as for `intSet`. -/
+noncomputable def scaleTiebreak (p : NeighborPairs (scaleSet b s)) : Bool :=
+  !decide (Even ⌊p.val.1 * (b : ℝ) ^ s⌋)
 
 section
 variable [NeZero b]
@@ -90,6 +91,7 @@ private lemma le_div_iff_ceil_le (m : ℤ) (x : ℝ) :
   rw [le_div_iff₀ (b_pow_pos b s), Int.ceil_le]
 
 noncomputable instance scaleRoundingTarget : RoundingTarget (scaleSet b s) where
+  existsReal := ⟨0, 0, by push_cast; simp⟩
   existsLeastGE x := by
     refine ⟨(((⌈x * (b : ℝ) ^ s⌉ : ℝ) / (b : ℝ) ^ s : ℝ) : EReal), ⟨⟨_, rfl⟩, ?_⟩, ?_⟩
     · exact EReal.coe_le_coe_iff.mpr ((le_div_iff_ceil_le _ x).mpr (le_refl _))
@@ -107,22 +109,6 @@ noncomputable instance scaleRoundingTarget : RoundingTarget (scaleSet b s) where
       have hleR : (m : ℝ) ≤ ((⌊x * (b : ℝ) ^ s⌋ : ℤ) : ℝ) := by exact_mod_cast hle
       exact EReal.coe_le_coe_iff.mpr (div_le_div_of_nonneg_right hleR (b_pow_pos b s).le)
   tiebreak := scaleTiebreak
-  tiebreak_mem a c := by
-    unfold scaleTiebreak
-    have hmem := RoundingTarget.tiebreak_mem (S := intSet) (ofIntSet (toScaled a))
-      (ofIntSet (toScaled c))
-    change intTiebreak _ _ = _ ∨ intTiebreak _ _ = _ at hmem
-    rcases hmem with h | h
-    · left
-      apply Subtype.ext
-      rw [show (ofScaled b s (toInt (intTiebreak (ofIntSet (toScaled a)) (ofIntSet (toScaled c))))).val
-        = (((toInt (intTiebreak (ofIntSet (toScaled a)) (ofIntSet (toScaled c))) : ℝ)
-          / (b : ℝ) ^ s : ℝ) : EReal) from rfl, h, toInt_ofIntSet, toScaled_spec]
-    · right
-      apply Subtype.ext
-      rw [show (ofScaled b s (toInt (intTiebreak (ofIntSet (toScaled a)) (ofIntSet (toScaled c))))).val
-        = (((toInt (intTiebreak (ofIntSet (toScaled a)) (ofIntSet (toScaled c))) : ℝ)
-          / (b : ℝ) ^ s : ℝ) : EReal) from rfl, h, toInt_ofIntSet, toScaled_spec]
 
 /-- The floor in `scaleSet b s` is `⌊x b^s⌋ / b^s`. -/
 lemma val_roundFloor_scaleSet (x : ℝ) :
@@ -206,7 +192,7 @@ theorem val_round_scaleSet (mode : RoundingMode) (x : ℝ) :
           match compare dF dC with
           | .lt => F
           | .gt => C
-          | .eq => tiebreak F C).val
+          | .eq => tieChoice _ F C).val
       = (((toInt (let F := roundFloor intSet y
           let C := roundCeiling intSet y
           let dF : EReal := ((y : ℝ) : EReal) - F.val
@@ -214,7 +200,7 @@ theorem val_round_scaleSet (mode : RoundingMode) (x : ℝ) :
           match compare dF dC with
           | .lt => F
           | .gt => C
-          | .eq => tiebreak F C) : ℝ) / (b : ℝ) ^ s : ℝ) : EReal)
+          | .eq => tieChoice _ F C) : ℝ) / (b : ℝ) ^ s : ℝ) : EReal)
     simp only []
     rw [hF, hC, val_roundFloor_intSet, val_roundCeiling_intSet]
     -- The two comparisons agree.
@@ -231,19 +217,30 @@ theorem val_round_scaleSet (mode : RoundingMode) (x : ℝ) :
     · simp only []; rw [hF, hFi]
     · -- tie
       simp only []
-      show (scaleTiebreak (roundFloor (scaleSet b s) x) (roundCeiling (scaleSet b s) x)).val
-        = (((toInt (intTiebreak (roundFloor intSet y) (roundCeiling intSet y)) : ℝ)
+      show (tieChoice (scaleSet b s) (roundFloor (scaleSet b s) x)
+          (roundCeiling (scaleSet b s) x)).val
+        = (((toInt (tieChoice intSet (roundFloor intSet y) (roundCeiling intSet y)) : ℝ)
           / (b : ℝ) ^ s : ℝ) : EReal)
-      unfold scaleTiebreak
-      have hFs : toScaled (roundFloor (scaleSet b s) x) = ⌊y⌋ := toScaled_eq_of_val hF.symm
-      have hCs : toScaled (roundCeiling (scaleSet b s) x) = ⌈y⌉ := toScaled_eq_of_val hC.symm
-      rw [hFs, hCs]
-      have hFe : ofIntSet ⌊y⌋ = roundFloor intSet y :=
-        Subtype.ext (val_roundFloor_intSet y).symm
-      have hCe : ofIntSet ⌈y⌉ = roundCeiling intSet y :=
-        Subtype.ext (val_roundCeiling_intSet y).symm
-      rw [hFe, hCe]
-      rfl
+      rcases eq_or_lt_of_le (Int.floor_le_ceil y) with heq | hlt
+      · rw [tieChoice_of_val_eq _ _ _ (by rw [hF, hC, heq]),
+          tieChoice_of_val_eq _ _ _ (by rw [val_roundFloor_intSet, val_roundCeiling_intSet, heq]),
+          hF, hFi]
+      · have hab : (⌊y⌋ : ℝ) / (b : ℝ) ^ s < (⌈y⌉ : ℝ) / (b : ℝ) ^ s :=
+          div_lt_div_of_pos_right (by exact_mod_cast hlt) (b_pow_pos b s)
+        have hint := val_tieChoice_intSet y hlt
+        have htoInt : toInt (tieChoice intSet (roundFloor intSet y) (roundCeiling intSet y))
+            = if Even ⌊y⌋ then ⌊y⌋ else ⌈y⌉ := by
+          apply toInt_eq_of_val
+          rw [hint]
+          split <;> rfl
+        rw [val_tieChoice_floor_ceil _ x hF hC hab, htoInt]
+        show (if (!decide (Even ⌊(⌊y⌋ : ℝ) / (b : ℝ) ^ s * (b : ℝ) ^ s⌋)) = true then _ else _) = _
+        rw [div_mul_cancel₀ _ (b_pow_pos b s).ne', Int.floor_intCast]
+        by_cases he : Even ⌊y⌋
+        · rw [decide_eq_true he, ite_eq_left_of_eq_true _ _ (eq_true he)]
+          rfl
+        · rw [decide_eq_false he, ite_eq_right_of_eq_false _ _ (eq_false he)]
+          rfl
     · simp only []; rw [hC, hCi]
 
 end

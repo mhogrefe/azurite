@@ -181,20 +181,25 @@ theorem floatSet_neg_mem (p : ℕ) [NeZero p] {e : EReal} (h : e ∈ floatSet p)
   · exact Or.inl (precisionSet_neg_mem h)
   · rcases h with rfl | rfl <;> simp
 
-open Classical in
-/-- The tiebreak: `precisionSet`'s on two finite candidates; a finite candidate beats an
-infinite one; two infinite candidates give the first.  Infinities never tie, so only the first
-clause matters for rounding; the others make the rule commute with negation. -/
-noncomputable def floatTiebreak (p : ℕ) [NeZero p] (a c : ↥(floatSet p)) : ↥(floatSet p) :=
-  if ha : a.val ∈ precisionSet 2 p then
-    if hc : c.val ∈ precisionSet 2 p then
-      ⟨(precTiebreak ⟨a.val, ha⟩ ⟨c.val, hc⟩).val,
-        mem_floatSet_of_mem_precisionSet p (precTiebreak ⟨a.val, ha⟩ ⟨c.val, hc⟩).property⟩
-    else a
-  else if c.val ∈ precisionSet 2 p then c
-  else a
+/-- The neighboring pairs of `floatSet p` are those of `precisionSet 2 p`: their elements are
+real, hence in `precisionSet 2 p`, and `±∞` never lie between two reals. -/
+theorem neighborPairs_floatSet (p : ℕ) [NeZero p] {q : ℝ × ℝ}
+    (hq : q ∈ NeighborPairs (floatSet p)) : q ∈ NeighborPairs (precisionSet 2 p) := by
+  obtain ⟨h1, h2, hlt, hnone⟩ := hq
+  have hmem : ∀ r : ℝ, ((r : ℝ) : EReal) ∈ floatSet p → ((r : ℝ) : EReal) ∈ precisionSet 2 p := by
+    intro r hr
+    by_contra hn
+    rcases eq_top_or_bot_of_not_mem p hr hn with h | h
+    · exact EReal.coe_ne_top r h
+    · exact EReal.coe_ne_bot r h
+  exact ⟨hmem _ h1, hmem _ h2, hlt, fun z hz => hnone z (mem_floatSet_of_mem_precisionSet p hz)⟩
+
+/-- The tiebreak: `precisionSet`'s parity rule (`precTiebreak`) on the neighboring pair. -/
+noncomputable def floatTiebreak (p : ℕ) [NeZero p] (q : NeighborPairs (floatSet p)) : Bool :=
+  decide (Even ⌊|q.val.2| / precScale 2 p (min |q.val.1| |q.val.2|)⌋)
 
 noncomputable instance floatRoundingTarget (p : ℕ) [NeZero p] : RoundingTarget (floatSet p) where
+  existsReal := ⟨0, mem_floatSet_of_mem_precisionSet p (Or.inl rfl)⟩
   existsLeastGE x := by
     obtain ⟨m, hm⟩ := existsLeastGE (S := precisionSet 2 p) x
     refine ⟨m, ?_⟩
@@ -206,57 +211,23 @@ noncomputable instance floatRoundingTarget (p : ℕ) [NeZero p] : RoundingTarget
     rw [floatSet_eq]
     exact isGreatest_union_top_bot hm
   tiebreak := floatTiebreak p
-  tiebreak_mem a c := by
-    unfold floatTiebreak
-    split_ifs with ha hc hc
-    · rcases tiebreak_mem (S := precisionSet 2 p) ⟨a.val, ha⟩ ⟨c.val, hc⟩ with h | h
-      · left
-        apply Subtype.ext
-        have h' : precTiebreak ⟨a.val, ha⟩ ⟨c.val, hc⟩ = ⟨a.val, ha⟩ := h
-        show (precTiebreak ⟨a.val, ha⟩ ⟨c.val, hc⟩).val = a.val
-        rw [h']
-      · right
-        apply Subtype.ext
-        have h' : precTiebreak ⟨a.val, ha⟩ ⟨c.val, hc⟩ = ⟨c.val, hc⟩ := h
-        show (precTiebreak ⟨a.val, ha⟩ ⟨c.val, hc⟩).val = c.val
-        rw [h']
-    · exact Or.inl rfl
-    · exact Or.inr rfl
-    · exact Or.inl rfl
+
+/-- The tiebreak of `floatSet p` is that of `precisionSet 2 p` on the same pair. -/
+theorem floatTiebreak_eq (p : ℕ) [NeZero p] (q : NeighborPairs (floatSet p)) :
+    RoundingTarget.tiebreak q
+      = RoundingTarget.tiebreak (S := precisionSet 2 p) ⟨q.val, neighborPairs_floatSet p q.2⟩ :=
+  rfl
 
 /-- `floatSet p` is symmetric: `0 ∈ floatSet p`, it is closed under negation, and the tiebreak
-commutes with negation.  Hence `round_neg` applies: rounding `-x` with a mode is the negation
-of rounding `x` with the negated mode. -/
+flips under negation (it is `precisionSet`'s).  Hence `round_neg` applies: rounding `-x` with a
+mode is the negation of rounding `x` with the negated mode. -/
 noncomputable instance floatSymmetricRoundingTarget (p : ℕ) [NeZero p] :
     SymmetricRoundingTarget (floatSet p) where
   zero_mem := ⟨zero, Or.inr rfl, rfl⟩
   neg_mem := floatSet_neg_mem p
-  tiebreak_neg a c hne := by
-    show (floatTiebreak p ⟨-a.val, floatSet_neg_mem p a.property⟩
-        ⟨-c.val, floatSet_neg_mem p c.property⟩).val = -(floatTiebreak p c a).val
-    unfold floatTiebreak
-    by_cases ha : a.val ∈ precisionSet 2 p
-    · have ha' : -a.val ∈ precisionSet 2 p := precisionSet_neg_mem ha
-      by_cases hc : c.val ∈ precisionSet 2 p
-      · have hc' : -c.val ∈ precisionSet 2 p := precisionSet_neg_mem hc
-        simp only [ha', hc', ha, hc, ↓reduceDIte]
-        exact SymmetricRoundingTarget.tiebreak_neg (S := precisionSet 2 p) ⟨a.val, ha⟩
-          ⟨c.val, hc⟩ hne
-      · have hc' : -c.val ∉ precisionSet 2 p := fun h => hc ((neg_mem_precisionSet_iff p _).mp h)
-        simp only [ha', hc', ha, hc, ↓reduceDIte, ↓reduceIte]
-    · have ha' : -a.val ∉ precisionSet 2 p := fun h => ha ((neg_mem_precisionSet_iff p _).mp h)
-      by_cases hc : c.val ∈ precisionSet 2 p
-      · have hc' : -c.val ∈ precisionSet 2 p := precisionSet_neg_mem hc
-        simp only [ha', hc', ha, hc, ↓reduceDIte, ↓reduceIte]
-      · have hc' : -c.val ∉ precisionSet 2 p := fun h => hc ((neg_mem_precisionSet_iff p _).mp h)
-        simp only [ha', hc', ha, hc, ↓reduceDIte, ↓reduceIte]
-        -- both infinite and not opposite: equal
-        rcases eq_top_or_bot_of_not_mem p a.property ha with hat | hab <;>
-          rcases eq_top_or_bot_of_not_mem p c.property hc with hct | hcb
-        · rw [hat, hct]
-        · exact absurd (by rw [hat, hcb]; simp) hne
-        · exact absurd (by rw [hab, hct]; simp) hne
-        · rw [hab, hcb]
+  tiebreak_neg q r hr := by
+    rw [floatTiebreak_eq, floatTiebreak_eq]
+    exact SymmetricRoundingTarget.tiebreak_neg (S := precisionSet 2 p) _ _ hr
 
 /-! ### Rounding agrees with `precisionSet 2 p` -/
 
@@ -289,20 +260,14 @@ theorem val_round_floatSet (p : ℕ) [NeZero p] (mode : RoundingMode) (x : ℝ) 
         ((roundCeiling (precisionSet 2 p) x).val - (x : EReal))
     · exact hF
     · -- tie
-      have hFm : (roundFloor (floatSet p) x).val ∈ precisionSet 2 p := by
-        rw [hF]; exact (roundFloor (precisionSet 2 p) x).property
-      have hCm : (roundCeiling (floatSet p) x).val ∈ precisionSet 2 p := by
-        rw [hC]; exact (roundCeiling (precisionSet 2 p) x).property
-      show (floatTiebreak p _ _).val = (precTiebreak _ _).val
-      unfold floatTiebreak
-      rw [dite_eq_left hFm, dite_eq_left hCm]
-      have e1 : (⟨(roundFloor (floatSet p) x).val, hFm⟩ : ↥(precisionSet 2 p))
-          = roundFloor (precisionSet 2 p) x := Subtype.ext hF
-      have e2 : (⟨(roundCeiling (floatSet p) x).val, hCm⟩ : ↥(precisionSet 2 p))
-          = roundCeiling (precisionSet 2 p) x := Subtype.ext hC
-      show (precTiebreak ⟨(roundFloor (floatSet p) x).val, hFm⟩
-        ⟨(roundCeiling (floatSet p) x).val, hCm⟩).val = _
-      rw [e1, e2]
+      show (tieChoice (floatSet p) _ _).val = (tieChoice (precisionSet 2 p) _ _).val
+      rcases tie_cases (precisionSet 2 p) x (compare_eq_iff_eq.mp h) with
+        hFC | ⟨a, c, hFa, hCc, hac⟩
+      · rw [tieChoice_of_val_eq _ _ _ (by rw [hF, hC, hFC]),
+          tieChoice_of_val_eq _ _ _ hFC, hF]
+      · rw [val_tieChoice_floor_ceil _ x (hF.trans hFa) (hC.trans hCc) hac,
+          val_tieChoice_floor_ceil _ x hFa hCc hac]
+        rfl
     · exact hC
 
 /-! ### The noncomputable conversions -/

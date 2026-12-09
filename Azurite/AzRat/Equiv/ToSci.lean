@@ -385,7 +385,8 @@ lemma toInt_round_intSet_eq_floor_or_ceil (mode : RoundingMode) (y : ℝ) :
     split
     · exact Or.inl hF
     · exact Or.inr hC
-    · rcases RoundingTarget.tiebreak_mem (roundFloor intSet y) (roundCeiling intSet y) with h | h
+    · rcases RoundingTarget.tieChoice_mem intSet (roundFloor intSet y) (roundCeiling intSet y) with
+        h | h
       · rw [h]; exact Or.inl hF
       · rw [h]; exact Or.inr hC
 

@@ -22,8 +22,8 @@ The subset `natSet ⊆ EReal` consisting of (the images of) the naturals is *not
 the `existsGreatestLE` condition fails.
 
 Adjoining `⊥ = -∞` restores that condition: `natBotSet = natSet ∪ {⊥}` is a
-`RoundingTarget`. The tiebreaker prefers the even nat, analogous to the `ℤ` instance;
-when one argument is `⊥` the choice is not spec-relevant.
+`RoundingTarget`. Its neighboring pairs are consecutive naturals `(n, n + 1)` (`⊥` is not real),
+and the tiebreaker picks the even one, as for `ℤ`.
 -/
 
 namespace Azurite
@@ -52,17 +52,17 @@ negative reals. -/
 def natBotSet : Set EReal := {e | e = ⊥ ∨ ∃ n : ℕ, ((n : ℝ) : EReal) = e}
 
 open Classical in
-/-- Recover the underlying nat, returning `0` on `⊥` (so the tiebreaker treats `⊥` as
-even, which is acceptable since the spec is indifferent in that case). -/
+/-- Recover the underlying nat, returning `0` on `⊥`. -/
 noncomputable def natBotToNat (a : ↥natBotSet) : ℕ :=
   if h : ∃ n : ℕ, ((n : ℝ) : EReal) = a.val then h.choose else 0
 
-/-- Parity-based tiebreaker for `natBotSet`: prefers the even nat. When either input
-is `⊥` (where `natBotToNat` returns `0`) the choice is not spec-relevant. -/
-noncomputable def natBotTiebreak (a b : ↥natBotSet) : ↥natBotSet :=
-  if Even (natBotToNat a) then a else if Even (natBotToNat b) then b else a
+/-- Tiebreaker for `natBotSet`: on consecutive naturals `(n, n + 1)`, select the second exactly
+when `n` is odd, i.e. pick the even one. -/
+noncomputable def natBotTiebreak (p : NeighborPairs natBotSet) : Bool :=
+  !decide (Even ⌊p.val.1⌋)
 
 noncomputable instance natBotRoundingTarget : RoundingTarget natBotSet where
+  existsReal := ⟨0, Or.inr ⟨0, by push_cast; rfl⟩⟩
   existsLeastGE x := by
     refine ⟨((⌈x⌉₊ : ℝ) : EReal), ⟨Or.inr ⟨⌈x⌉₊, rfl⟩, ?_⟩, ?_⟩
     · exact_mod_cast Nat.le_ceil x
@@ -89,12 +89,24 @@ noncomputable instance natBotRoundingTarget : RoundingTarget natBotSet where
         have h1 : (n : ℝ) ≤ x := by exact_mod_cast hle
         linarith [Nat.cast_nonneg (α := ℝ) n]
   tiebreak := natBotTiebreak
-  tiebreak_mem a b := by
-    unfold natBotTiebreak
-    split_ifs
-    · exact Or.inl rfl
-    · exact Or.inr rfl
-    · exact Or.inl rfl
+
+/-- **Ties to even on `natBotSet`**: at a tie between the floor `q` and the ceiling `q + 1`, the
+choice is the even one. -/
+lemma val_tieChoice_natBot (x : ℝ) (q : ℕ)
+    (hF : (roundFloor natBotSet x).val = ((q : ℝ) : EReal))
+    (hC : (roundCeiling natBotSet x).val = (((q + 1 : ℕ) : ℝ) : EReal)) :
+    (tieChoice natBotSet (roundFloor natBotSet x) (roundCeiling natBotSet x)).val
+      = if Even q then ((q : ℝ) : EReal) else (((q + 1 : ℕ) : ℝ) : EReal) := by
+  rw [val_tieChoice_floor_ceil _ x hF hC (by push_cast; linarith)]
+  show (if (!decide (Even ⌊((q : ℕ) : ℝ)⌋)) = true then _ else _) = _
+  rw [Int.floor_natCast]
+  by_cases he : Even q
+  · have he' : Even (q : ℤ) := (Int.even_natCast q).mpr he
+    rw [decide_eq_true he', ite_eq_left_of_eq_true _ _ (eq_true he)]
+    rfl
+  · have he' : ¬ Even (q : ℤ) := fun h => he ((Int.even_natCast q).mp h)
+    rw [decide_eq_false he', ite_eq_right_of_eq_false _ _ (eq_false he)]
+    rfl
 
 end RoundingTarget
 end Azurite

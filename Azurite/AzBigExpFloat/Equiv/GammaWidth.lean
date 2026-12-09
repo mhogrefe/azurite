@@ -277,7 +277,7 @@ theorem round_nearest_eq_or (S : Set EReal) [RoundingTarget S] (r : ℝ) :
   split
   · exact Or.inl rfl
   · exact Or.inr rfl
-  · exact RoundingTarget.tiebreak_mem _ _
+  · exact RoundingTarget.tieChoice_mem _ _ _
 
 /-- Rounding a nonnegative real to nearest gives a nonnegative real. -/
 theorem roundVal_nearest_nonneg (w : ℕ) [NeZero w] {r : ℝ} (hr : 0 ≤ r) :

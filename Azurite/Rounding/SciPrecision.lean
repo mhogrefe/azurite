@@ -75,7 +75,7 @@ section
 variable [Fact (1 < b)] [NeZero p]
 
 omit [NeZero p] in
-private lemma precScale_pos (x : ℝ) : 0 < precScale b p x := zpow_pos (hb0R b) _
+lemma precScale_pos (x : ℝ) : 0 < precScale b p x := zpow_pos (hb0R b) _
 
 omit [NeZero p] in
 /-- `y = x / u` lies in `[b^(p−1), b^p)` for `x > 0`. -/
@@ -339,21 +339,15 @@ lemma isLeast_precision (x : ℝ) (hx : x ≠ 0) :
     exact h'
   · exact isLeast_precision_pos x hpos
 
-/-- The tiebreak: on the coordinates of the candidates' magnitudes at the local scale (the
-scale of the candidate nearer `0`), the one with the even coordinate wins; equal parities fall
-back to the candidate nearer `0`, then to the first.  Stated through absolute values so that it
-commutes with negation (`precisionSymmetricRoundingTarget`); on a genuine tie the two
-coordinates are consecutive integers and only the parity rule matters. -/
-noncomputable def precTiebreak (a c : ↥(precisionSet b p)) : ↥(precisionSet b p) :=
-  if Even ⌊|precToReal a| / precScale b p (min |precToReal a| |precToReal c|)⌋ ∧
-      ¬ Even ⌊|precToReal c| / precScale b p (min |precToReal a| |precToReal c|)⌋ then a
-  else if Even ⌊|precToReal c| / precScale b p (min |precToReal a| |precToReal c|)⌋ ∧
-      ¬ Even ⌊|precToReal a| / precScale b p (min |precToReal a| |precToReal c|)⌋ then c
-  else if |precToReal a| < |precToReal c| then a
-  else if |precToReal c| < |precToReal a| then c
-  else a
+/-- The tiebreak: on neighbors `(A, C)`, whose coordinates at the local scale `u` of the one
+nearer `0` are consecutive integers (`precNeighbor_coords`), the one with the even coordinate:
+the second exactly when `|C| / u` is even.  Stated through absolute values so that it flips
+under negation (`precisionSymmetricRoundingTarget`). -/
+noncomputable def precTiebreak (q : NeighborPairs (precisionSet b p)) : Bool :=
+  decide (Even ⌊|q.val.2| / precScale b p (min |q.val.1| |q.val.2|)⌋)
 
 noncomputable instance precisionRoundingTarget : RoundingTarget (precisionSet b p) where
+  existsReal := ⟨0, Or.inl rfl⟩
   existsLeastGE x := by
     rcases eq_or_ne x 0 with h0 | hx
     · refine ⟨0, ⟨Or.inl rfl, by rw [h0]; rfl⟩, ?_⟩
@@ -369,55 +363,18 @@ noncomputable instance precisionRoundingTarget : RoundingTarget (precisionSet b 
       exact hs
     · exact ⟨_, isGreatest_precision x hx⟩
   tiebreak := precTiebreak
-  tiebreak_mem a c := by
-    unfold precTiebreak
-    split_ifs <;> first | exact Or.inl rfl | exact Or.inr rfl
+
+/-- The tiebreak of `precisionSet b p` on a neighboring pair. -/
+lemma precTiebreak_apply (q : NeighborPairs (precisionSet b p)) :
+    RoundingTarget.tiebreak q
+      = decide (Even ⌊|q.val.2| / precScale b p (min |q.val.1| |q.val.2|)⌋) :=
+  rfl
 
 omit [Fact (1 < b)] [NeZero p] in
 lemma precToReal_neg (a : ↥(precisionSet b p)) :
     precToReal (⟨-a.val, precisionSet_neg_mem a.property⟩ : ↥(precisionSet b p))
       = -precToReal a :=
   precToReal_eq_of_val (by rw [EReal.coe_neg, precToReal_spec])
-
-/-- `precisionSet b p` is symmetric: it contains `0`, is closed under negation, and its tiebreak
-commutes with negation (it only looks at magnitudes, apart from the final fallback to the
-first candidate, which the side condition `a ≠ -c` makes harmless). -/
-noncomputable instance precisionSymmetricRoundingTarget :
-    SymmetricRoundingTarget (precisionSet b p) where
-  zero_mem := Or.inl rfl
-  neg_mem := precisionSet_neg_mem
-  tiebreak_neg a c hne := by
-    show (precTiebreak ⟨-a.val, precisionSet_neg_mem a.property⟩
-        ⟨-c.val, precisionSet_neg_mem c.property⟩).val = -(precTiebreak c a).val
-    have hAC : precToReal a ≠ -precToReal c := by
-      intro h
-      apply hne
-      rw [← precToReal_spec a, ← precToReal_spec c, h, EReal.coe_neg]
-    unfold precTiebreak
-    simp only [precToReal_neg, abs_neg]
-    rw [min_comm |precToReal c| |precToReal a|]
-    set A := precToReal a with hA
-    set C := precToReal c with hC
-    set u := precScale b p (min |A| |C|) with hu
-    by_cases h1 : Even ⌊|A| / u⌋ ∧ ¬ Even ⌊|C| / u⌋
-    · have h2 : ¬ (Even ⌊|C| / u⌋ ∧ ¬ Even ⌊|A| / u⌋) := fun h => h.2 h1.1
-      simp only [ite_eq_left h1, ite_eq_right h2]
-    · by_cases h3 : Even ⌊|C| / u⌋ ∧ ¬ Even ⌊|A| / u⌋
-      · simp only [ite_eq_right h1, ite_eq_left h3]
-      · simp only [ite_eq_right h1, ite_eq_right h3]
-        by_cases hlt : |A| < |C|
-        · have hgt : ¬ |C| < |A| := fun h => absurd (h.trans hlt) (lt_irrefl _)
-          simp only [ite_eq_left hlt, ite_eq_right hgt]
-        · by_cases hgt : |C| < |A|
-          · simp only [ite_eq_right hlt, ite_eq_left hgt]
-          · simp only [ite_eq_right hlt, ite_eq_right hgt]
-            have heq : |A| = |C| := le_antisymm (not_lt.mp hgt) (not_lt.mp hlt)
-            have hAC' : A = C := by
-              rcases abs_eq_abs.mp heq with h | h
-              · exact h
-              · exact absurd h hAC
-            show (-a.val : EReal) = -c.val
-            rw [← precToReal_spec a, ← precToReal_spec c, ← hA, ← hC, hAC']
 
 /-- The floor of `x ≠ 0` in `precisionSet b p`. -/
 lemma val_roundFloor_precision (x : ℝ) (hx : x ≠ 0) :
@@ -432,7 +389,7 @@ lemma val_roundCeiling_precision (x : ℝ) (hx : x ≠ 0) :
   (isLeast_roundCeiling (precisionSet b p) x).unique (isLeast_precision x hx)
 
 /-- The candidate closer to zero lies in `[b^e, b^(e+1))`, so its local scale is `u`. -/
-private lemma precScale_min_floor_ceil (x : ℝ) (hx : x ≠ 0) :
+lemma precScale_min_floor_ceil (x : ℝ) (hx : x ≠ 0) :
     precScale b p (min |(⌊x / precScale b p x⌋ : ℝ) * precScale b p x|
       |(⌈x / precScale b p x⌉ : ℝ) * precScale b p x|) = precScale b p x := by
   set u := precScale b p x with hu_def
@@ -507,6 +464,72 @@ private lemma precScale_min_floor_ceil (x : ℝ) (hx : x ≠ 0) :
         rwa [he, abs_of_pos hpos]
       linarith
 
+/-- **The neighbors of `precisionSet b p` are consecutive at their scale**: `A = n u` and
+`C = (n + 1) u`, `u` the local scale of the one nearer `0`.  Their midpoint `x` is not `0` (`0`
+is in the set), its floor and ceiling are `A` and `C`, and the floor and ceiling formulas give
+`A = ⌊x / u⌋ u`, `C = ⌈x / u⌉ u` with `u` the scale of `x`, which is that of the nearer one. -/
+lemma precNeighbor_coords {A C : ℝ} (hq : (A, C) ∈ NeighborPairs (precisionSet b p)) :
+    ∃ n : ℤ, A = n * precScale b p (min |A| |C|) ∧
+      C = (n + 1) * precScale b p (min |A| |C|) := by
+  have hAC : A < C := hq.2.2.1
+  set x := (A + C) / 2 with hx_def
+  have hAx : A < x := by rw [hx_def]; linarith
+  have hxC : x < C := by rw [hx_def]; linarith
+  have hx0 : x ≠ 0 := by
+    intro h0
+    apply hq.2.2.2 0 (Or.inl rfl)
+    constructor
+    · exact EReal.coe_lt_coe_iff.mpr (show A < 0 by linarith)
+    · exact EReal.coe_lt_coe_iff.mpr (show 0 < C by linarith)
+  set u := precScale b p x with hu_def
+  have hu : 0 < u := precScale_pos x
+  have hA : A = (⌊x / u⌋ : ℝ) * u := EReal.coe_injective
+    ((val_roundFloor_of_neighbor _ hq hAx.le hxC).symm.trans (val_roundFloor_precision x hx0))
+  have hC : C = (⌈x / u⌉ : ℝ) * u := EReal.coe_injective
+    ((val_roundCeiling_of_neighbor _ hq hAx hxC.le).symm.trans (val_roundCeiling_precision x hx0))
+  have hfc : ⌈x / u⌉ = ⌊x / u⌋ + 1 := by
+    have h1 := Int.ceil_le_floor_add_one (x / u)
+    have h2 : ⌊x / u⌋ < ⌈x / u⌉ := by
+      by_contra hle
+      push Not at hle
+      have : (⌈x / u⌉ : ℝ) * u ≤ (⌊x / u⌋ : ℝ) * u :=
+        mul_le_mul_of_nonneg_right (by exact_mod_cast hle) hu.le
+      rw [← hA, ← hC] at this
+      linarith
+    omega
+  have hscale : precScale b p (min |A| |C|) = u := by
+    rw [hA, hC]; exact precScale_min_floor_ceil x hx0
+  refine ⟨⌊x / u⌋, ?_, ?_⟩
+  · rw [hscale, hA]
+  · rw [hscale, hC, hfc]; push_cast; ring
+
+/-- `precisionSet b p` is symmetric: it contains `0`, is closed under negation, and its tiebreak
+flips under negation: it looks at magnitudes only, and the coordinates of neighbors are
+consecutive, so of opposite parity. -/
+noncomputable instance precisionSymmetricRoundingTarget :
+    SymmetricRoundingTarget (precisionSet b p) where
+  zero_mem := Or.inl rfl
+  neg_mem := precisionSet_neg_mem
+  tiebreak_neg q r hr := by
+    show decide (Even ⌊|r.val.2| / precScale b p (min |r.val.1| |r.val.2|)⌋)
+      = !decide (Even ⌊|q.val.2| / precScale b p (min |q.val.1| |q.val.2|)⌋)
+    rw [hr]
+    simp only [abs_neg]
+    rw [min_comm |q.val.2| |q.val.1|]
+    obtain ⟨n, hA, hC⟩ := precNeighbor_coords q.2
+    set u := precScale b p (min |q.val.1| |q.val.2|) with hu_def
+    have hu : 0 < u := precScale_pos _
+    rw [hA, hC, abs_mul, abs_mul, abs_of_pos hu, mul_div_cancel_right₀ _ hu.ne',
+      mul_div_cancel_right₀ _ hu.ne', ← Int.cast_abs, ← Int.cast_one, ← Int.cast_add,
+      ← Int.cast_abs, Int.floor_intCast, Int.floor_intCast]
+    have habs : ∀ m : ℤ, Even |m| ↔ Even m := fun m => by
+      rw [Int.abs_eq_natAbs, Int.even_natCast, Int.natAbs_even]
+    by_cases he : Even n
+    · have he1 : ¬ Even |n + 1| := by rw [habs, Int.even_add_one]; exact not_not.mpr he
+      rw [decide_eq_true ((habs n).mpr he), decide_eq_false he1]; rfl
+    · have he1 : Even |n + 1| := by rw [habs, Int.even_add_one]; exact he
+      rw [decide_eq_false (fun h => he ((habs n).mp h)), decide_eq_true he1]; rfl
+
 /-- `compare` on real coercions into `EReal` is `compare` on the reals. -/
 private lemma compare_coe_coe (u v : ℝ) :
     compare ((u : ℝ) : EReal) ((v : ℝ) : EReal) = compare u v := by
@@ -522,20 +545,6 @@ private lemma compare_mul_right (u v c : ℝ) (hc : 0 < c) :
   · rw [compare_lt_iff_lt.mpr h, compare_lt_iff_lt.mpr (mul_lt_mul_of_pos_right h hc)]
   · rw [h, compare_eq_iff_eq.mpr rfl, compare_eq_iff_eq.mpr rfl]
   · rw [compare_gt_iff_gt.mpr h, compare_gt_iff_gt.mpr (mul_lt_mul_of_pos_right h hc)]
-
-/-- The integer tiebreak on two consecutive (or equal) integers picks the even one. -/
-private lemma toInt_intTiebreak_consecutive (n m : ℤ) (h : m = n ∨ m = n + 1) :
-    toInt (intTiebreak (ofIntSet n) (ofIntSet m)) = if Even n then n else m := by
-  unfold intTiebreak
-  simp only [toInt_ofIntSet]
-  rcases h with rfl | rfl
-  · split_ifs <;> simp_all
-  · by_cases hn : Even n
-    · have h1 : Even n ∧ ¬ Even (n + 1) := ⟨hn, by rw [Int.even_add_one]; exact not_not.mpr hn⟩
-      rw [ite_eq_left h1, ite_eq_left hn, toInt_ofIntSet]
-    · have h1 : ¬ (Even n ∧ ¬ Even (n + 1)) := fun h => hn h.1
-      have h2 : Even (n + 1) ∧ ¬ Even n := ⟨Int.even_add_one.mpr hn, hn⟩
-      rw [ite_eq_right h1, ite_eq_left h2, ite_eq_right hn, toInt_ofIntSet]
 
 /-- **Rounding `x ≠ 0` to `precisionSet b p` is integer rounding at the local scale.** -/
 theorem val_round_precisionSet (mode : RoundingMode) (x : ℝ) (hx : x ≠ 0) :
@@ -583,7 +592,7 @@ theorem val_round_precisionSet (mode : RoundingMode) (x : ℝ) (hx : x ≠ 0) :
           match compare dF dC with
           | .lt => F
           | .gt => C
-          | .eq => tiebreak F C).val
+          | .eq => tieChoice _ F C).val
       = (((toInt (let F := roundFloor intSet y
           let C := roundCeiling intSet y
           let dF : EReal := ((y : ℝ) : EReal) - F.val
@@ -591,7 +600,7 @@ theorem val_round_precisionSet (mode : RoundingMode) (x : ℝ) (hx : x ≠ 0) :
           match compare dF dC with
           | .lt => F
           | .gt => C
-          | .eq => tiebreak F C) : ℝ) * u : ℝ) : EReal)
+          | .eq => tieChoice _ F C) : ℝ) * u : ℝ) : EReal)
     simp only []
     rw [hF, hC, val_roundFloor_intSet, val_roundCeiling_intSet]
     have hcmp : compare (((x : ℝ) : EReal) - (((⌊y⌋ : ℝ) * u : ℝ) : EReal))
@@ -607,47 +616,41 @@ theorem val_round_precisionSet (mode : RoundingMode) (x : ℝ) (hx : x ≠ 0) :
         (((⌈y⌉ : ℝ) : EReal) - ((y : ℝ) : EReal)) with _ | _ | _
     · simp only []; rw [hF, hFi]
     · simp only []
-      show (precTiebreak (roundFloor (precisionSet b p) x) (roundCeiling (precisionSet b p) x)).val
-        = (((toInt (intTiebreak (roundFloor intSet y) (roundCeiling intSet y)) : ℝ) * u : ℝ) : EReal)
-      have hFr : precToReal (roundFloor (precisionSet b p) x) = (⌊y⌋ : ℝ) * u :=
-        precToReal_eq_of_val hF.symm
-      have hCr : precToReal (roundCeiling (precisionSet b p) x) = (⌈y⌉ : ℝ) * u :=
-        precToReal_eq_of_val hC.symm
-      have hFe : ofIntSet ⌊y⌋ = roundFloor intSet y :=
-        Subtype.ext (val_roundFloor_intSet y).symm
-      have hCe : ofIntSet ⌈y⌉ = roundCeiling intSet y :=
-        Subtype.ext (val_roundCeiling_intSet y).symm
-      rw [← hFe, ← hCe, toInt_intTiebreak_consecutive ⌊y⌋ ⌈y⌉ (by
-        have h1 := Int.floor_le_ceil y
-        have h2 := Int.ceil_le_floor_add_one y
-        omega)]
-      unfold precTiebreak
-      simp only [hFr, hCr]
-      have hscale := precScale_min_floor_ceil (b := b) (p := p) x hx
-      rw [← hu_def, ← hy] at hscale
-      have habs : ∀ n : ℤ, Even |n| ↔ Even n := fun n => by
-        rw [Int.abs_eq_natAbs, Int.even_natCast, Int.natAbs_even]
-      rw [hscale, abs_mul, abs_mul, abs_of_pos hu, mul_div_cancel_right₀ _ hu.ne',
-        mul_div_cancel_right₀ _ hu.ne', ← Int.cast_abs, ← Int.cast_abs, Int.floor_intCast,
-        Int.floor_intCast]
-      simp only [habs]
-      have h1 := Int.floor_le_ceil y
-      have h2 := Int.ceil_le_floor_add_one y
-      rcases (show ⌈y⌉ = ⌊y⌋ ∨ ⌈y⌉ = ⌊y⌋ + 1 by omega) with heq | heq
-      · rw [heq]
-        simp only [and_not_self, ↓reduceIte, lt_self_iff_false]
-        rw [heq] at hC
-        rw [hF]
-        split_ifs <;> rfl
-      · rw [heq]
-        by_cases hn : Even ⌊y⌋
-        · have hn1 : ¬ Even (⌊y⌋ + 1) := Int.not_even_iff_odd.mpr (hn.add_one)
-          simp only [hn, hn1, not_false_eq_true, and_self, ↓reduceIte]
-          exact hF
-        · have hn1 : Even (⌊y⌋ + 1) := Int.even_add_one.mpr hn
-          simp only [hn, hn1, not_true_eq_false, ↓reduceIte, not_false_eq_true, and_self]
-          rw [← heq]
-          exact hC
+      show (tieChoice (precisionSet b p) (roundFloor (precisionSet b p) x)
+          (roundCeiling (precisionSet b p) x)).val
+        = (((toInt (tieChoice intSet (roundFloor intSet y) (roundCeiling intSet y)) : ℝ) * u : ℝ)
+          : EReal)
+      rcases eq_or_lt_of_le (Int.floor_le_ceil y) with heq | hlt
+      · rw [tieChoice_of_val_eq _ _ _ (by rw [hF, hC, heq]),
+          tieChoice_of_val_eq _ _ _ (by rw [val_roundFloor_intSet, val_roundCeiling_intSet, heq]),
+          hF, hFi]
+      · have hab : (⌊y⌋ : ℝ) * u < (⌈y⌉ : ℝ) * u :=
+          mul_lt_mul_of_pos_right (by exact_mod_cast hlt) hu
+        have hint := val_tieChoice_intSet y hlt
+        have htoInt : toInt (tieChoice intSet (roundFloor intSet y) (roundCeiling intSet y))
+            = if Even ⌊y⌋ then ⌊y⌋ else ⌈y⌉ := by
+          apply toInt_eq_of_val
+          rw [hint]
+          split <;> rfl
+        have hc1 : ⌈y⌉ = ⌊y⌋ + 1 :=
+          le_antisymm (Int.ceil_le_floor_add_one y) (Int.add_one_le_iff.mpr hlt)
+        have hscale := precScale_min_floor_ceil (b := b) (p := p) x hx
+        rw [← hu_def, ← hy] at hscale
+        rw [val_tieChoice_floor_ceil _ x hF hC hab, htoInt]
+        show (if decide (Even ⌊|(⌈y⌉ : ℝ) * u| / precScale b p
+            (min |(⌊y⌋ : ℝ) * u| |(⌈y⌉ : ℝ) * u|)⌋) = true then _ else _) = _
+        have habs : ∀ m : ℤ, Even |m| ↔ Even m := fun m => by
+          rw [Int.abs_eq_natAbs, Int.even_natCast, Int.natAbs_even]
+        rw [hscale, abs_mul, abs_of_pos hu, mul_div_cancel_right₀ _ hu.ne', ← Int.cast_abs,
+          Int.floor_intCast, hc1]
+        by_cases he : Even ⌊y⌋
+        · have he1 : ¬ Even |⌊y⌋ + 1| := by rw [habs, Int.even_add_one]; exact not_not.mpr he
+          rw [decide_eq_false he1, ite_eq_left_of_eq_true _ _ (eq_true he)]
+          rfl
+        · have he1 : Even |⌊y⌋ + 1| := by rw [habs, Int.even_add_one]; exact he
+          rw [decide_eq_true he1, ite_eq_right_of_eq_false _ _ (eq_false he)]
+          rw [← hc1]
+          rfl
     · simp only []; rw [hC, hCi]
 
 end
