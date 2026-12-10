@@ -973,10 +973,14 @@ import Azurite.AzMvRationalFunction.ToString
 import Azurite.AzNat.Add
 import Azurite.AzNat.AddModPow2
 import Azurite.AzNat.AddMul
+import Azurite.AzNat.AssignBit
+import Azurite.AzNat.AssignBits
 import Azurite.AzNat.AtanhSplit
 import Azurite.AzNat.Average
 import Azurite.AzNat.Basic
 import Azurite.AzNat.BernoulliDenominator
+import Azurite.AzNat.BitScan
+import Azurite.AzNat.Bits
 import Azurite.AzNat.Bitwise
 import Azurite.AzNat.BlockRem
 import Azurite.AzNat.ClearBit
@@ -1000,6 +1004,7 @@ import Azurite.AzNat.CompareProduct
 import Azurite.AzNat.CompareProducts
 import Azurite.AzNat.Conversion
 import Azurite.AzNat.ConversionChecked
+import Azurite.AzNat.CountOnes
 import Azurite.AzNat.Div
 import Azurite.AzNat.Div.Classic
 import Azurite.AzNat.Div.Newton
@@ -1015,10 +1020,14 @@ import Azurite.AzNat.DivVariants
 import Azurite.AzNat.Equiv.Add
 import Azurite.AzNat.Equiv.AddModPow2
 import Azurite.AzNat.Equiv.AddMul
+import Azurite.AzNat.Equiv.AssignBit
+import Azurite.AzNat.Equiv.AssignBits
 import Azurite.AzNat.Equiv.AtanhSplit
 import Azurite.AzNat.Equiv.Average
 import Azurite.AzNat.Equiv.Basic
 import Azurite.AzNat.Equiv.BernoulliDenominator
+import Azurite.AzNat.Equiv.BitScan
+import Azurite.AzNat.Equiv.Bits
 import Azurite.AzNat.Equiv.Bitwise
 import Azurite.AzNat.Equiv.BlockRem
 import Azurite.AzNat.Equiv.ClearBit
@@ -1042,6 +1051,7 @@ import Azurite.AzNat.Equiv.CompareProduct
 import Azurite.AzNat.Equiv.CompareProducts
 import Azurite.AzNat.Equiv.Conversion
 import Azurite.AzNat.Equiv.ConversionChecked
+import Azurite.AzNat.Equiv.CountOnes
 import Azurite.AzNat.Equiv.Div.Addback
 import Azurite.AzNat.Equiv.Div.BodyStep
 import Azurite.AzNat.Equiv.Div.Classic
@@ -1075,6 +1085,7 @@ import Azurite.AzNat.Equiv.Gcd
 import Azurite.AzNat.Equiv.Gcd.Binary
 import Azurite.AzNat.Equiv.Gcd.HalfBinary
 import Azurite.AzNat.Equiv.GetBits
+import Azurite.AzNat.Equiv.HammingDistance
 import Azurite.AzNat.Equiv.HypSplit
 import Azurite.AzNat.Equiv.InvMod
 import Azurite.AzNat.Equiv.IsInteger
@@ -1129,6 +1140,7 @@ import Azurite.AzNat.Equiv.Prime.MillerRabin
 import Azurite.AzNat.Equiv.Prime.NMinusOneTest
 import Azurite.AzNat.Equiv.Prime.Pratt
 import Azurite.AzNat.Equiv.Prime.Primality
+import Azurite.AzNat.Equiv.RemovePower
 import Azurite.AzNat.Equiv.RingEquiv
 import Azurite.AzNat.Equiv.RingUnits
 import Azurite.AzNat.Equiv.RootInt
@@ -1185,6 +1197,7 @@ import Azurite.AzNat.Gcd
 import Azurite.AzNat.Gcd.Binary
 import Azurite.AzNat.Gcd.HalfBinary
 import Azurite.AzNat.GetBits
+import Azurite.AzNat.HammingDistance
 import Azurite.AzNat.HypSplit
 import Azurite.AzNat.Instances
 import Azurite.AzNat.InvMod
@@ -1242,6 +1255,7 @@ import Azurite.AzNat.Prime.MillerRabin
 import Azurite.AzNat.Prime.NMinusOneTest
 import Azurite.AzNat.Prime.Pratt
 import Azurite.AzNat.Prime.Primality
+import Azurite.AzNat.RemovePower
 import Azurite.AzNat.RingUnits
 import Azurite.AzNat.RootInt
 import Azurite.AzNat.RoundToMultiple

@@ -1,0 +1,228 @@
+/-
+Copyright © 2026 Mikhail Hogrefe
+
+This file is part of Azurite.
+
+Azurite is free software: you can redistribute it and/or modify it under the terms of the Apache
+License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
+-/
+
+import Azurite.Oracle.AzNat
+import Azurite.Algorithm.PrimeSieve
+
+/-!
+# Checks for Malachite's partial factoring functions
+
+The partial factoring functions of Malachite's `Natural` (trial division, and later Pollard rho,
+ECM, and the factoring front end) are checked by validating their output rather than recomputing
+it: a factorization is correct when every factor is prime (by the proven `AzNat.isPrime`), the
+primes are strictly increasing, and the product of the prime powers is the input. A partial result
+is checked against the contract of the function that produced it: the primes listed are validated
+in the same way, the unfactored part is coprime to them and to the primes that were tried, and the
+completeness flag says whether anything is left.
+-/
+
+namespace Azurite.Oracle
+
+open Azurite
+
+/-- A factor list printed as `p^e×q×...` (exponents of 1 omitted), or `1` for the empty list. -/
+def parseFactorList (s : String) : Option (List (AzNat × Nat)) :=
+  let s := trim s
+  if s == "1" then some []
+  else (s.splitOn "×").mapM fun term =>
+    match term.splitOn "^" with
+    | [p] => do pure (← parseAzNat p, 1)
+    | [p, e] => do
+      let e ← parseNat e
+      if e = 0 then none else pure (← parseAzNat p, e)
+    | _ => none
+
+/-- The product of the prime powers of a factor list. -/
+def factorListProduct (fs : List (AzNat × Nat)) : AzNat :=
+  fs.foldl (fun acc (p, e) => acc * AzNat.pow p e) 1
+
+/-- Checks that each base is prime and that the bases are strictly increasing. -/
+def checkPrimesIncreasing (what : String) (fs : List (AzNat × Nat)) : Verdict := do
+  for (p, _) in fs do
+    unless AzNat.isPrime p do disagree s!"{what}: {p} is not prime"
+  let ps := fs.map (·.1)
+  for (a, b) in ps.zip ps.tail do
+    unless compare a b == .lt do disagree s!"{what}: {a} is not less than {b}"
+
+/-- The primes up to 50000: more than the 5100 the demos try. -/
+def oraclePrimes : Array Nat := AzNat.primesUpTo 50000
+
+/-- The product of the primes with indices in `[lo, hi)` (2 has index 0), as a balanced product
+tree. -/
+partial def primeRangeProduct (lo hi : Nat) : AzNat :=
+  if hi ≤ lo then 1
+  else if hi = lo + 1 then AzNat.ofNat oraclePrimes[lo]!
+  else
+    let mid := (lo + hi) / 2
+    primeRangeProduct lo mid * primeRangeProduct mid hi
+
+/-- Checks that `c` is coprime to each prime of `fs` and to the primes with indices in `[lo, hi)`. -/
+def checkCoprimeCofactor (what : String) (c : AzNat) (fs : List (AzNat × Nat)) (lo hi : Nat) :
+    Verdict := do
+  if hi > oraclePrimes.size then fail s!"{what}: prime index {hi} is beyond the table"
+  for (p, _) in fs do
+    unless AzNat.gcd c p == 1 do disagree s!"{what}: the cofactor {c} is divisible by {p}"
+  unless AzNat.gcd c (primeRangeProduct lo hi) == 1 do
+    disagree s!"{what}: the cofactor {c} has a prime factor with index in [{lo}, {hi})"
+
+/-- Reads `name(args) = (list, complete)`, returning the arguments, the list, and the flag. -/
+def factorResultLine (line name : String) :
+    Except Failure (List String × List (AzNat × Nat) × Bool) := do
+  let (args, res) ← expect s!"a `{name}(...) = (list, complete)` line" (functionCall line name)
+  let (list, complete) ← expect "(list, complete)" (parseTuple2 res)
+  let fs ← expect "the factor list" (parseFactorList list)
+  let complete ← expect "complete" (parseBool complete)
+  pure (args, fs, complete)
+
+/-- `natural_factor_trial(n, k) = (list, complete)`: trial division by the first `k` primes (or a
+few more: Malachite tries the primes in groups). If `complete`, the list is the prime
+factorization of `n`. Otherwise its last entry is a cofactor `c > 1` with exponent 1, the others
+are increasing primes, the product is `n`, and `c` is coprime to the listed primes and to the
+first `max(k, 1)` primes (factors of 2 are always removed). -/
+def checkFactorTrial (line : String) : Verdict := do
+  let (args, fs, complete) ← factorResultLine line "natural_factor_trial"
+  let (n, k) ← match args with
+    | [n, k] => pure (← expect "n" (parseAzNat n), ← expect "k" (parseNat k))
+    | _ => fail "natural_factor_trial takes two arguments"
+  if n.size = 0 then fail "natural_factor_trial(0, k) is undefined"
+  unless factorListProduct fs == n do disagree "natural_factor_trial: the product is not n"
+  if complete then
+    checkPrimesIncreasing "natural_factor_trial" fs
+  else
+    match fs.reverse with
+    | [] => disagree "natural_factor_trial: an incomplete result has no cofactor"
+    | (c, e) :: rest =>
+      let primes := rest.reverse
+      unless e = 1 do disagree "natural_factor_trial: the cofactor has an exponent"
+      unless compare c 1 == .gt do disagree "natural_factor_trial: the cofactor is 1"
+      checkPrimesIncreasing "natural_factor_trial" primes
+      -- factors of 2 are removed whatever k is
+      checkCoprimeCofactor "natural_factor_trial" c primes 0 (max k 1)
+
+/-- `natural_factor_trial_range(n, start, k) = (list, complete)`: trial division by the `k` primes
+from the one with index `start` on (2 has index 0; factors of 2 are removed only when `start` is
+0). The list holds increasing primes whose product divides `n`, the remaining cofactor `c` is
+coprime to them and to the primes tried, and `complete` says whether `c` is 1. -/
+def checkFactorTrialRange (line : String) : Verdict := do
+  let (args, fs, complete) ← factorResultLine line "natural_factor_trial_range"
+  let (n, start, k) ← match args with
+    | [n, start, k] =>
+      pure (← expect "n" (parseAzNat n), ← expect "start" (parseNat start), ← expect "k" (parseNat k))
+    | _ => fail "natural_factor_trial_range takes three arguments"
+  if n.size = 0 then fail "natural_factor_trial_range(0, start, k) is undefined"
+  checkPrimesIncreasing "natural_factor_trial_range" fs
+  let prod := factorListProduct fs
+  unless n % prod == 0 do disagree "natural_factor_trial_range: the product does not divide n"
+  let c := n / prod
+  expectEq "natural_factor_trial_range complete" (c == 1) complete
+  unless complete do
+    -- factors of 2 are removed whenever start is 0, whatever k is
+    let hi := if start = 0 then max k 1 else start + k
+    checkCoprimeCofactor "natural_factor_trial_range" c fs start hi
+
+/-- Checks a factor found for `n` by a method that may fail: `none` passes, and a found `f` must
+satisfy `1 < f < n` and divide `n`; with `evenIsTwo` (Pollard rho's convention), it must be 2 for
+even `n`. -/
+def checkFoundFactor (what : String) (n : AzNat) (found : Option String) (evenIsTwo := true) :
+    Verdict := do
+  match found with
+  | none => pure ()
+  | some f =>
+    let f ← expect "the factor" (parseAzNat f)
+    if evenIsTwo && n % AzNat.ofNat 2 == 0 then
+      expectEq what (AzNat.ofNat 2) f
+    else
+      unless compare f 1 == .gt && compare f n == .lt do
+        disagree s!"{what}: {f} is not a proper factor size for {n}"
+      unless n % f == 0 do disagree s!"{what}: {f} does not divide {n}"
+
+/-- `natural_factor_pollard_brent_single(n, y, a, iters) = r` and
+`natural_factor_pollard_brent(n, tries, iters) = r`, where `r` is `Some(f)` or `None`: Pollard rho
+may fail, so only a found factor is checked (see `checkFoundFactor`). -/
+def checkFactorPollardBrent (line : String) : Verdict := do
+  let (args, res) ← match functionCall line "natural_factor_pollard_brent_single",
+      functionCall line "natural_factor_pollard_brent" with
+    | some (args, res), _ =>
+      if args.length = 4 then pure (args, res) else fail "the single version takes four arguments"
+    | none, some (args, res) =>
+      if args.length = 3 then pure (args, res) else fail "the driver takes three arguments"
+    | none, none => fail "not a `natural_factor_pollard_brent(...) = r` line"
+  let n ← expect "n" (args.head?.bind parseAzNat)
+  if compare n (AzNat.ofNat 5) == .lt then fail "n must be at least 5"
+  let found ← expect "Some(f) or None" (parseOption res)
+  checkFoundFactor "natural_factor_pollard_brent" n found
+
+/-- Divides `b` by `p` as long as `p` divides it; `p` must be greater than 1. -/
+partial def removeAll (b p : AzNat) : AzNat :=
+  if compare b 1 == .gt && b % p == 0 then removeAll (b / p) p else b
+
+/-- `natural_factor_refine([(b, e), ...]) = r`: factor refinement. `r` is `None` exactly when some
+base 0 has a positive exponent (the product is 0); otherwise it is `Some(list)`, where the list's
+bases are greater than 1, strictly increasing, and pairwise coprime, its product is the input's
+product (with 0^0 = 1), and every input base with a positive exponent is a product of powers of
+the list's bases. -/
+def checkFactorRefine (line : String) : Verdict := do
+  let (lhs, res) ← expect "a `natural_factor_refine([...]) = r` line" (splitEquals line)
+  unless lhs.startsWith "natural_factor_refine([" && lhs.endsWith "])" do
+    fail "not a `natural_factor_refine([...]) = r` line"
+  let inner := dropRightChars (dropChars lhs "natural_factor_refine([".length) 2
+  let pairs ← if (trim inner).isEmpty then pure [] else
+    (splitTopLevel inner ',').mapM fun p => do
+      let (b, e) ← expect "a pair" (parseTuple2 p)
+      pure (← expect "b" (parseAzNat b), ← expect "e" (parseNat e))
+  let zero := pairs.any fun (b, e) => e != 0 && b.size = 0
+  let found ← expect "Some(list) or None" (parseOption res)
+  match found with
+  | none => unless zero do disagree "natural_factor_refine: None for a nonzero product"
+  | some list =>
+    if zero then disagree "natural_factor_refine: Some for a zero product"
+    let fs ← expect "the factor list" (parseFactorList list)
+    let inputs := pairs.filter fun (_, e) => e != 0
+    unless factorListProduct fs == factorListProduct inputs do
+      disagree "natural_factor_refine: the product changed"
+    let bs := fs.map (·.1)
+    for (a, b) in bs.zip bs.tail do
+      unless compare a b == .lt do disagree s!"natural_factor_refine: {a} is not less than {b}"
+    for b in bs do
+      unless compare b 1 == .gt do disagree "natural_factor_refine: a base is not greater than 1"
+    for (b, i) in bs.zipIdx do
+      for c in bs.drop (i + 1) do
+        unless AzNat.gcd b c == 1 do
+          disagree s!"natural_factor_refine: {b} and {c} are not coprime"
+    for (b, _) in inputs do
+      unless bs.foldl removeAll b == 1 do
+        disagree s!"natural_factor_refine: {b} is not a product of the refined bases"
+
+/-- `u64_factor_ecm(n, curves, B1, B2) = r` and `natural_factor_ecm(n, curves, B1, B2) = r`, where
+`r` is `Some((f, s))` or `None`, and `u128_factor_ecm(n, curves, B1, B2) = r`, where `r` is
+`Some(f)` or `None`: ECM may fail, so only a found factor is checked (see `checkFoundFactor`),
+with the stage `s` that found it 0, 1, or 2. -/
+def checkFactorEcm (line : String) : Verdict := do
+  let (args, res) ← match functionCall line "u64_factor_ecm", functionCall line "u128_factor_ecm",
+      functionCall line "natural_factor_ecm" with
+    | some c, _, _ => pure c
+    | none, some c, _ => pure c
+    | none, none, some c => pure c
+    | none, none, none => fail "not a `natural_factor_ecm(...) = r` line"
+  unless args.length = 4 do fail "ECM takes four arguments"
+  let n ← expect "n" (args.head?.bind parseAzNat)
+  let found ← expect "Some((f, s)) or None" (parseOption res)
+  match found with
+  | none => pure ()
+  | some found =>
+    -- u128_factor_ecm reports the factor alone
+    let f ← match parseTuple2 found with
+      | some (f, stage) => do
+        let stage ← expect "s" (parseNat stage)
+        unless stage ≤ 2 do disagree s!"factor_ecm: stage {stage} is not 0, 1, or 2"
+        pure f
+      | none => pure found
+    checkFoundFactor "factor_ecm" n (some f) (evenIsTwo := false)
+
+end Azurite.Oracle

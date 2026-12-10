@@ -294,9 +294,13 @@ import Azurite.AzMvRationalFunction.Tests.Instances
 import Azurite.AzMvRationalFunction.Tests.OfAzRationalFunction
 import Azurite.AzMvRationalFunction.Tests.Parse
 import Azurite.AzNat.Tests.AddMul
+import Azurite.AzNat.Tests.AssignBit
+import Azurite.AzNat.Tests.AssignBits
 import Azurite.AzNat.Tests.AtanhSplit
 import Azurite.AzNat.Tests.Average
 import Azurite.AzNat.Tests.BernoulliDenominator
+import Azurite.AzNat.Tests.BitScan
+import Azurite.AzNat.Tests.Bits
 import Azurite.AzNat.Tests.Bitwise
 import Azurite.AzNat.Tests.BlockRem
 import Azurite.AzNat.Tests.Combinatorics.Bell
@@ -317,6 +321,7 @@ import Azurite.AzNat.Tests.CompareProduct
 import Azurite.AzNat.Tests.CompareProducts
 import Azurite.AzNat.Tests.Conversion
 import Azurite.AzNat.Tests.ConversionChecked
+import Azurite.AzNat.Tests.CountOnes
 import Azurite.AzNat.Tests.Div
 import Azurite.AzNat.Tests.DivExact
 import Azurite.AzNat.Tests.DivNewton
@@ -344,6 +349,7 @@ import Azurite.AzNat.Tests.Garner
 import Azurite.AzNat.Tests.GarnerBalanced
 import Azurite.AzNat.Tests.Gcd
 import Azurite.AzNat.Tests.GetBits
+import Azurite.AzNat.Tests.HammingDistance
 import Azurite.AzNat.Tests.HypSplit
 import Azurite.AzNat.Tests.InvMod
 import Azurite.AzNat.Tests.IsInteger
@@ -385,6 +391,7 @@ import Azurite.AzNat.Tests.Prime.NMinusOneTest
 import Azurite.AzNat.Tests.Prime.Pratt
 import Azurite.AzNat.Tests.Prime.Primality
 import Azurite.AzNat.Tests.QuadraticSieve
+import Azurite.AzNat.Tests.RemovePower
 import Azurite.AzNat.Tests.RingUnits
 import Azurite.AzNat.Tests.RootInt
 import Azurite.AzNat.Tests.RoundToMultiple

@@ -15,6 +15,7 @@ import Azurite.Oracle.AzRat
 import Azurite.Oracle.AzFloat
 import Azurite.Oracle.AzBigExponentFloat
 import Azurite.Oracle.AzNatExtra
+import Azurite.Oracle.AzNatFactor
 import Azurite.Oracle.AzVector
 import Azurite.Oracle.AzNatFloat
 import Azurite.Oracle.AzGaussianInt
@@ -113,6 +114,11 @@ def modes : List (String × Mode) := [
   ("az_nat_floor_root", mode checkFloorRoot),
   ("az_nat_checked_root", mode checkCheckedRoot),
   ("az_nat_factor", mode checkFactor),
+  ("az_nat_factor_trial", mode checkFactorTrial),
+  ("az_nat_factor_trial_range", mode checkFactorTrialRange),
+  ("az_nat_factor_pollard_brent", mode checkFactorPollardBrent),
+  ("az_nat_factor_refine", mode checkFactorRefine),
+  ("az_nat_factor_ecm", mode checkFactorEcm),
   ("az_nat_ceiling_root", mode (withOwnershipForms checkCeilingRoot)),
   ("az_nat_root_rem", mode (withOwnershipForms checkRootRem)),
   ("az_nat_next_power_of_2", mode (withOwnershipForms checkNextPowerOf2)),
