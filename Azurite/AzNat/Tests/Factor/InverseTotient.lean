@@ -35,4 +35,20 @@ private def I (k : Nat) : List Nat := (inverseTotient (ofNat k)).map toNat
 #guard (List.range 61).all fun k =>
   I k == (List.range 400).filter fun m => (totient (ofNat m)).toNat == k
 
+-- `inverseTotientOfFactor`: on `factor n`, and on factorizations written by hand
+#guard (List.range 61).all fun k =>
+  k == 0 || (inverseTotientOfFactor (factor (ofNat k))).map toNat == I k
+#guard (inverseTotientOfFactor []).map toNat == [1, 2]
+#guard (inverseTotientOfFactor [(ofNat 2, 3), (ofNat 3, 1)]).map toNat == I 24
+#guard (inverseTotientOfFactor [(ofNat 3, 1), (ofNat 2, 1), (ofNat 2, 1)]).map toNat == I 12
+#guard (totientPrimesOfFactor [(ofNat 2, 2), (ofNat 3, 1)]).map toNat == [13, 7, 5, 3, 2]
+-- `φ(m) = 2 p q` for the primes `p = 2^89 − 1`, `q = 2^107 + 8055` (`n` would take minutes to
+-- factor): the solutions are `ℓ = 2 p q + 1` (prime) and `2ℓ`; and none for `q = 2^107 − 1`
+#guard (inverseTotientOfFactor [(ofNat 2, 1), (ofNat (2 ^ 89 - 1), 1),
+  (ofNat (2 ^ 107 + 8055), 1)]).map toNat ==
+  [200867255532373784442745261228098378673292385554005529444627,
+    401734511064747568885490522456196757346584771108011058889254]
+#guard (inverseTotientOfFactor [(ofNat 2, 1), (ofNat (2 ^ 89 - 1), 1),
+  (ofNat (2 ^ 107 - 1), 1)]).isEmpty
+
 end Tests

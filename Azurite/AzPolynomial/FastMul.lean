@@ -12,6 +12,7 @@ module
 public import Azurite.AzPolynomial.Equiv.Karatsuba
 public import Azurite.AzPolynomial.Equiv.Kronecker
 public import Azurite.AzPolynomial.Equiv.KroneckerInt
+public import Azurite.AzPolynomial.Equiv.KroneckerBits
 public import Azurite.AzPolynomial.Equiv.Algebra
 public import Azurite.AzPolynomial.Equiv.Pow
 import all Init.Data.UInt.Log2
@@ -27,9 +28,10 @@ The instances of `AzPolynomialMulConfig`: for each coefficient type the algorith
 on `AzPolynomial` uses, with the proof that it is the schoolbook product (the class's law
 `dmul_eq`).  A file that multiplies polynomials over one of these types imports this file.
 
-* `AzInt`: Kronecker substitution for long factors with small coefficients
-  (`useKroneckerInt`), else Karatsuba with threshold 29;
-* `AzNat`: Kronecker substitution for long factors (`useKroneckerNat`), else schoolbook;
+* `AzInt`: Kronecker substitution for long factors (`useKroneckerInt`), with blocks of bits
+  for coefficients of at most 8 limbs (`useBitsInt`), else Karatsuba with threshold 29;
+* `AzNat`: Kronecker substitution for long factors (`useKroneckerNat`), with blocks of bits
+  for coefficients of at most 8 limbs (`useBitsNat`), else schoolbook;
 * `AzRat`: Karatsuba with threshold 14;
 * `AzZMod m`: Kronecker substitution from `kroneckerThreshold` coefficients on;
 * `ℤ`, `ℚ`: Karatsuba with the default threshold.
@@ -73,33 +75,39 @@ than `t`) as a multiplication config, for any `CommRing`. -/
 @[reducible] def AzPolynomialMulConfig.karatsuba {R : Type _} [CommRing R] [DecidableEq R] :
     AzPolynomialMulConfig R := .karatsubaWith karatsubaThreshold
 
-/-- Multiplication for `AzInt`: Kronecker substitution for long factors with small
-coefficients of similar size (`useKroneckerInt`), else Karatsuba with threshold 29;
+/-- Multiplication for `AzInt`: Kronecker substitution for long factors with coefficients of
+similar size (`useKroneckerInt`; blocks of bits up to 8 limbs), else Karatsuba with threshold 29;
 schoolbook when a factor has fewer than 8 coefficients. -/
 instance : AzPolynomialMulConfig AzInt where
   dmul p q :=
     if p.coeffs.size < 8 ∨ q.coeffs.size < 8 then mulBasecaseFold p q
-    else if useKroneckerInt p q then mulKroneckerInt p q
+    else if useKroneckerInt p q then
+      if useBitsInt p q then mulKroneckerBitsInt p q else mulKroneckerInt p q
     else mulKaratsubaWithThreshold 29 p q
   dmul_eq p q := by
     split
     · rfl
     · split
-      · exact eq_mulBasecaseFold_of_toPoly (toPoly_mulKroneckerInt p q)
+      · split
+        · exact eq_mulBasecaseFold_of_toPoly (toPoly_mulKroneckerBitsInt p q)
+        · exact eq_mulBasecaseFold_of_toPoly (toPoly_mulKroneckerInt p q)
       · exact eq_mulBasecaseFold_of_toPoly (toPoly_mulKaratsubaWithThreshold _ p q)
 
 /-- Multiplication for `AzNat`: Kronecker substitution for long factors with coefficients of
-similar size (`useKroneckerNat`), else the schoolbook product. -/
+similar size (`useKroneckerNat`; blocks of bits up to 8 limbs), else the schoolbook product. -/
 instance : AzPolynomialMulConfig AzNat where
   dmul p q :=
     if p.coeffs.size < 8 ∨ q.coeffs.size < 8 then mulBasecaseFold p q
-    else if useKroneckerNat p q then mulKroneckerNat p q
+    else if useKroneckerNat p q then
+      if useBitsNat p q then mulKroneckerBitsNat p q else mulKroneckerNat p q
     else mulBasecaseFold p q
   dmul_eq p q := by
     split
     · rfl
     · split
-      · exact eq_mulBasecaseFold_of_toPoly (toPoly_mulKroneckerNat p q)
+      · split
+        · exact eq_mulBasecaseFold_of_toPoly (toPoly_mulKroneckerBitsNat p q)
+        · exact eq_mulBasecaseFold_of_toPoly (toPoly_mulKroneckerNat p q)
       · rfl
 
 /-- Karatsuba multiplication for `AzRat`, threshold tuned to 14. -/

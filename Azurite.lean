@@ -122,6 +122,7 @@ import Azurite.AzBigExpFloat.CatalanBracket
 import Azurite.AzBigExpFloat.Cbrt
 import Azurite.AzBigExpFloat.CbrtRat
 import Azurite.AzBigExpFloat.Compare
+import Azurite.AzBigExpFloat.Compound
 import Azurite.AzBigExpFloat.Constants
 import Azurite.AzBigExpFloat.Conversion
 import Azurite.AzBigExpFloat.Cos
@@ -243,6 +244,7 @@ import Azurite.AzBigExpFloat.Equiv.CatalanBracket
 import Azurite.AzBigExpFloat.Equiv.Cbrt
 import Azurite.AzBigExpFloat.Equiv.CbrtRat
 import Azurite.AzBigExpFloat.Equiv.Compare
+import Azurite.AzBigExpFloat.Equiv.Compound
 import Azurite.AzBigExpFloat.Equiv.ConstantKernel
 import Azurite.AzBigExpFloat.Equiv.Constants
 import Azurite.AzBigExpFloat.Equiv.Conversion
@@ -318,6 +320,8 @@ import Azurite.AzBigExpFloat.Equiv.GenPochhammerRat
 import Azurite.AzBigExpFloat.Equiv.GenPochhammerRatCertificate
 import Azurite.AzBigExpFloat.Equiv.GlaisherKinkelin
 import Azurite.AzBigExpFloat.Equiv.HexString
+import Azurite.AzBigExpFloat.Equiv.Hypot
+import Azurite.AzBigExpFloat.Equiv.HypotRat
 import Azurite.AzBigExpFloat.Equiv.InfiniteToNaN
 import Azurite.AzBigExpFloat.Equiv.Interval
 import Azurite.AzBigExpFloat.Equiv.LambertW
@@ -520,6 +524,8 @@ import Azurite.AzBigExpFloat.GenPochhammerRat
 import Azurite.AzBigExpFloat.GenPochhammerRatBracket
 import Azurite.AzBigExpFloat.GlaisherKinkelin
 import Azurite.AzBigExpFloat.HexString
+import Azurite.AzBigExpFloat.Hypot
+import Azurite.AzBigExpFloat.HypotRat
 import Azurite.AzBigExpFloat.InfiniteToNaN
 import Azurite.AzBigExpFloat.Interval
 import Azurite.AzBigExpFloat.LambertW
@@ -683,16 +689,20 @@ import Azurite.AzFermat.Equiv.FFT
 import Azurite.AzFermat.FFT
 import Azurite.AzFloat.Arith
 import Azurite.AzFloat.Basic
+import Azurite.AzFloat.Compound
 import Azurite.AzFloat.Conversion
 import Azurite.AzFloat.Elementary
 import Azurite.AzFloat.Equiv.Arith
 import Azurite.AzFloat.Equiv.Basic
+import Azurite.AzFloat.Equiv.Compound
 import Azurite.AzFloat.Equiv.Elementary
 import Azurite.AzFloat.Equiv.Hyperbolic
+import Azurite.AzFloat.Equiv.Hypot
 import Azurite.AzFloat.Equiv.Misc
 import Azurite.AzFloat.Equiv.Special
 import Azurite.AzFloat.Equiv.Trig
 import Azurite.AzFloat.Hyperbolic
+import Azurite.AzFloat.Hypot
 import Azurite.AzFloat.Misc
 import Azurite.AzFloat.Special
 import Azurite.AzFloat.Trig
@@ -1072,9 +1082,13 @@ import Azurite.AzNat.Equiv.DivVariants
 import Azurite.AzNat.Equiv.ExactDivOdd
 import Azurite.AzNat.Equiv.ExpSplit
 import Azurite.AzNat.Equiv.Factor
+import Azurite.AzNat.Equiv.Factor.DivisorSigma
 import Azurite.AzNat.Equiv.Factor.Divisors
 import Azurite.AzNat.Equiv.Factor.InverseTotient
 import Azurite.AzNat.Equiv.Factor.LenstraDivisors
+import Azurite.AzNat.Equiv.Factor.Moebius
+import Azurite.AzNat.Equiv.Factor.Radical
+import Azurite.AzNat.Equiv.Factor.RamanujanTau
 import Azurite.AzNat.Equiv.Factor.Totient
 import Azurite.AzNat.Equiv.Factoradic
 import Azurite.AzNat.Equiv.Format
@@ -1094,6 +1108,7 @@ import Azurite.AzNat.Equiv.IsSquare
 import Azurite.AzNat.Equiv.JacobiSym
 import Azurite.AzNat.Equiv.Kronecker
 import Azurite.AzNat.Equiv.Kronecker2
+import Azurite.AzNat.Equiv.KroneckerBits
 import Azurite.AzNat.Equiv.KroneckerSymbol
 import Azurite.AzNat.Equiv.LimbDigits
 import Azurite.AzNat.Equiv.LimbDigitsPow2
@@ -1171,6 +1186,7 @@ import Azurite.AzNat.Equiv.TwoAdicPow
 import Azurite.AzNat.ExactDivOdd
 import Azurite.AzNat.ExpSplit
 import Azurite.AzNat.Factor
+import Azurite.AzNat.Factor.DivisorSigma
 import Azurite.AzNat.Factor.Divisors
 import Azurite.AzNat.Factor.ECM
 import Azurite.AzNat.Factor.EcmFourWord
@@ -1179,6 +1195,7 @@ import Azurite.AzNat.Factor.EcmTwoWord
 import Azurite.AzNat.Factor.FactorWord
 import Azurite.AzNat.Factor.InverseTotient
 import Azurite.AzNat.Factor.LenstraDivisors
+import Azurite.AzNat.Factor.Moebius
 import Azurite.AzNat.Factor.PPlusMinusOne
 import Azurite.AzNat.Factor.PollardRho
 import Azurite.AzNat.Factor.QuadraticSieve
@@ -1186,6 +1203,8 @@ import Azurite.AzNat.Factor.QuadraticSieve.Matrix
 import Azurite.AzNat.Factor.QuadraticSieve.Polynomial
 import Azurite.AzNat.Factor.QuadraticSieve.Relation
 import Azurite.AzNat.Factor.QuadraticSieve.Sieve
+import Azurite.AzNat.Factor.Radical
+import Azurite.AzNat.Factor.RamanujanTau
 import Azurite.AzNat.Factor.RhoTwoWord
 import Azurite.AzNat.Factor.Totient
 import Azurite.AzNat.Factoradic
@@ -1207,6 +1226,7 @@ import Azurite.AzNat.IsSquare
 import Azurite.AzNat.JacobiSym
 import Azurite.AzNat.Kronecker
 import Azurite.AzNat.Kronecker2
+import Azurite.AzNat.KroneckerBits
 import Azurite.AzNat.KroneckerSymbol
 import Azurite.AzNat.LimbDigits
 import Azurite.AzNat.LimbDigitsPow2
@@ -1342,6 +1362,7 @@ import Azurite.AzPolynomial.Equiv.InvertRoots
 import Azurite.AzPolynomial.Equiv.IrreducibleOrFactor
 import Azurite.AzPolynomial.Equiv.Karatsuba
 import Azurite.AzPolynomial.Equiv.Kronecker
+import Azurite.AzPolynomial.Equiv.KroneckerBits
 import Azurite.AzPolynomial.Equiv.KroneckerInt
 import Azurite.AzPolynomial.Equiv.LenstraTest
 import Azurite.AzPolynomial.Equiv.Map
@@ -1391,6 +1412,7 @@ import Azurite.AzPolynomial.InvertRoots
 import Azurite.AzPolynomial.IrreducibleOrFactor
 import Azurite.AzPolynomial.Karatsuba
 import Azurite.AzPolynomial.Kronecker
+import Azurite.AzPolynomial.KroneckerBits
 import Azurite.AzPolynomial.LenstraTest
 import Azurite.AzPolynomial.ModByMonicInv
 import Azurite.AzPolynomial.Monomial
@@ -3579,6 +3601,10 @@ import Azurite.Theory.JordanCurve.WindingNumber
 import Azurite.Theory.Kronecker
 import Azurite.Theory.Montgomery
 import Azurite.Theory.PerfectPower
+import Azurite.Theory.RamanujanTau.Basic
+import Azurite.Theory.RamanujanTau.Jacobi
+import Azurite.Theory.RamanujanTau.Mordell
+import Azurite.Theory.RamanujanTau.Product
 import Azurite.Theory.Schneider.AuxFunction
 import Azurite.Theory.Schneider.Core
 import Azurite.Theory.Schneider.CubicPeriod

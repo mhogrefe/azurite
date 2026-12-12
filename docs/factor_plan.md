@@ -1389,7 +1389,8 @@ for `n = 0`.  `AzNat/Equiv/Factor/Totient.lean`: **`toNat_totient`**,
 the Euler function* (2004), Theorem 1 (`~/azurite-sources`).  A solution of `φ(m) = n` is
 `m = ∏ ℓⱼ^(γⱼ+1)` with `n = ∏ ℓⱼ^γⱼ (ℓⱼ − 1)`, so every `ℓⱼ − 1` divides `n`.
 
-* `divisorsOfFactors`: the divisors of `n` from `factor n`.  `sortDedup` (sorting, then the
+* `divisorsOfFactors` (since 2026-12-10 in `AzNat/Factor/Divisors.lean`, with
+  `mem_divisorsOfFactors`): the divisors of `n` from `factor n`.  `sortDedup` (sorting, then the
   runs of `groupRuns`).  `totientPrimes n`: the primes among the `d + 1`, largest first.
 * `invTotientGo`, `invTotientPowers`: every prime of the list is left out or used (`ℓ − 1`
   and any power of `ℓ` taken out of what is left of `n`); `1` left is a solution.

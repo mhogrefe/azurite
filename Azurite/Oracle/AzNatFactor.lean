@@ -9,6 +9,13 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 import Azurite.Oracle.AzNat
 import Azurite.Algorithm.PrimeSieve
+import Azurite.AzNat.Factor.Totient
+import Azurite.AzNat.Factor.Moebius
+import Azurite.AzNat.Factor.DivisorSigma
+import Azurite.AzNat.Factor.Divisors
+import Azurite.AzNat.Factor.RamanujanTau
+import Azurite.AzPolynomial.ToString
+import Azurite.AzMvPolynomial.ParsableCoeff.AzInt
 
 /-!
 # Checks for Malachite's partial factoring functions
@@ -20,6 +27,10 @@ primes are strictly increasing, and the product of the prime powers is the input
 is checked against the contract of the function that produced it: the primes listed are validated
 in the same way, the unfactored part is coprime to them and to the primes that were tried, and the
 completeness flag says whether anything is left.
+
+The arithmetic functions computed from a factorization (Euler's totient, the Möbius function, the
+divisor sums, the divisor list, and Ramanujan's tau function and its series) are recomputed with
+Azurite's proven counterparts and compared exactly.
 -/
 
 namespace Azurite.Oracle
@@ -224,5 +235,114 @@ def checkFactorEcm (line : String) : Verdict := do
         pure f
       | none => pure found
     checkFoundFactor "factor_ecm" n (some f) (evenIsTwo := false)
+
+/-! ### Arithmetic functions -/
+
+/-- The widths of Malachite's primitive unsigned type names (`usize` is 64 bits). -/
+def unsignedTypeWidths : List (String × Nat) :=
+  [("u8", 8), ("u16", 16), ("u32", 32), ("u64", 64), ("u128", 128), ("usize", 64)]
+
+/-- Takes apart `name(args) = r` or `name::<T>(args) = r`, returning the width of `T` (`none` for
+the first form), the arguments, and the result. -/
+def callWithOptionalType (line name : String) :
+    Option (Option Nat × List String × String) :=
+  match functionCall line name with
+  | some (args, res) => some (none, args, res)
+  | none => unsignedTypeWidths.firstM fun (t, w) =>
+    (functionCall line s!"{name}::<{t}>").map fun (args, res) => (some w, args, res)
+
+/-- The one argument of a unary call. -/
+def onlyArg (what : String) : List String → Except Failure AzNat
+  | [n] => expect "n" (parseAzNat n)
+  | _ => fail s!"{what} takes one argument"
+
+/-- `euler_phi(n) = r`: `AzNat.totient`, proven to be Mathlib's `Nat.totient`. -/
+def checkEulerPhi (line : String) : Verdict := do
+  let (args, res) ← expect "an `euler_phi(n) = r` line" (functionCall line "euler_phi")
+  let n ← onlyArg "euler_phi" args
+  let r ← expect "r" (parseAzNat res)
+  expectEq "euler_phi" (AzNat.totient n) r
+
+/-- `moebius_mu(n) = r`: `AzNat.moebius`, proven to be Mathlib's `ArithmeticFunction.moebius`. -/
+def checkMoebiusMu (line : String) : Verdict := do
+  let (args, res) ← expect "a `moebius_mu(n) = r` line" (functionCall line "moebius_mu")
+  let n ← onlyArg "moebius_mu" args
+  let r ← expect "r" (parseInt res)
+  expectEq "moebius_mu" (AzNat.moebius n) r
+
+/-- `divisor_sigma(n, k) = r`, or `checked_divisor_sigma::<T>(n, k) = Some(r)` or `None`:
+`AzNat.divisorSigma`, proven to be Mathlib's `ArithmeticFunction.sigma`; the checked form is
+`None` exactly when the sum does not fit in `T`. -/
+def checkDivisorSigma (line : String) : Verdict := do
+  let (width, args, res) ← match callWithOptionalType line "divisor_sigma",
+      callWithOptionalType line "checked_divisor_sigma" with
+    | some (none, args, res), _ => pure (none, args, res)
+    | _, some (some w, args, res) => pure (some w, args, res)
+    | _, _ => fail "not a `divisor_sigma(n, k) = r` line"
+  let (n, k) ← match args with
+    | [n, k] => pure (← expect "n" (parseAzNat n), ← expect "k" (parseNat k))
+    | _ => fail "divisor_sigma takes two arguments"
+  let sigma := AzNat.divisorSigma n k
+  match width with
+  | none => expectEq "divisor_sigma" sigma (← expect "r" (parseAzNat res))
+  | some w =>
+    let expected := if compare sigma (AzNat.pow2 w) == .lt then some sigma else none
+    let printed ← expect "Some(r) or None" (parseOption res)
+    let printed ← match printed with
+      | none => pure none
+      | some r => pure (some (← expect "r" (parseAzNat r)))
+    expectEq "checked_divisor_sigma" (optionString expected) (optionString printed)
+
+/-- A list of naturals as Malachite prints it, `[a, b, ...]`. -/
+def natListString (xs : List AzNat) : String := "[" ++ ", ".intercalate (xs.map toString) ++ "]"
+
+/-- `divisors(n) = [d, ...]`: `AzNat.divisors`, proven to be Mathlib's `Nat.divisors` in increasing
+order. `unordered_divisors(n) = [d, ...]` may list them in any order, so it is sorted first; the
+comparison with the sorted list also rules out repeats. -/
+def checkDivisors (line : String) : Verdict := do
+  let (sorted, args, res) ← match functionCall line "divisors",
+      functionCall line "unordered_divisors" with
+    | some (args, res), _ => pure (true, args, res)
+    | none, some (args, res) => pure (false, args, res)
+    | none, none => fail "not a `divisors(n) = [d, ...]` line"
+  let n ← onlyArg "divisors" args
+  let ds ← expect "[d, ...]" ((parseList res).bind parseAzNats)
+  let ds := if sorted then ds else ds.mergeSort (fun a b => compare a b != .gt)
+  expectEq "divisors" (natListString (AzNat.divisors n)) (natListString ds)
+
+/-- `ramanujan_tau(n) = t`, or `checked_ramanujan_tau::<T>(n) = Some(t)` or `None`, where the
+result has the signed type of `T`'s width: `AzNat.ramanujanTau`, proven to be the `n`th
+coefficient of `Δ`; the checked form is `None` exactly when `τ(n)` does not fit. -/
+def checkRamanujanTau (line : String) : Verdict := do
+  let (width, args, res) ← match callWithOptionalType line "ramanujan_tau",
+      callWithOptionalType line "checked_ramanujan_tau" with
+    | some (none, args, res), _ => pure (none, args, res)
+    | _, some (some w, args, res) => pure (some w, args, res)
+    | _, _ => fail "not a `ramanujan_tau(n) = t` line"
+  let n ← onlyArg "ramanujan_tau" args
+  let tau := toString (AzNat.ramanujanTau n)
+  match width with
+  | none =>
+    let t ← expect "t" (parseAzInt res)
+    expectEq "ramanujan_tau" tau (toString t)
+  | some w =>
+    let bound : Int := 2 ^ (w - 1)
+    let value := tau.toInt!
+    let expected := if -bound ≤ value && value < bound then some tau else none
+    let printed ← expect "Some(t) or None" (parseOption res)
+    let printed ← match printed with
+      | none => pure none
+      | some t => pure (some (toString (← expect "t" (parseAzInt t))))
+    expectEq "checked_ramanujan_tau" (optionString expected) (optionString printed)
+
+/-- `ramanujan_tau_series(len) = p`: `AzNat.ramanujanTauSeries`, proven to have `τ(n)` as its
+coefficients below `len`, printed in the syntax Malachite's `IntegerPolynomial` shares. -/
+def checkRamanujanTauSeries (line : String) : Verdict := do
+  let (args, res) ←
+    expect "a `ramanujan_tau_series(len) = p` line" (functionCall line "ramanujan_tau_series")
+  let len ← match args with
+    | [len] => expect "len" (parseNat len)
+    | _ => fail "ramanujan_tau_series takes one argument"
+  expectEq "ramanujan_tau_series" (toString (AzNat.ramanujanTauSeries len)) (trim res)
 
 end Azurite.Oracle

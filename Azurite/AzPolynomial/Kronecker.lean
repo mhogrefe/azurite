@@ -153,7 +153,8 @@ def negParts (a : Array AzInt) : Array AzNat :=
 def kroneckerPackInt (w : Nat) (a : Array AzInt) : AzInt :=
   (AzNat.kroneckerPack w (posParts a)).toAzInt - (AzNat.kroneckerPack w (negParts a)).toAzInt
 
-/-- **Multiplication over `AzInt` by Kronecker substitution.** -/
+/-- **Multiplication over `AzInt` by Kronecker substitution.**  A square (`p = q`) packs once
+and squares the packed number. -/
 def mulKroneckerInt (p q : AzPolynomial AzInt) : AzPolynomial AzInt :=
   if p.coeffs.size == 0 || q.coeffs.size == 0 then 0
   else
@@ -161,7 +162,9 @@ def mulKroneckerInt (p q : AzPolynomial AzInt) : AzPolynomial AzInt :=
       ((p.coeffs.size + q.coeffs.size).log2 + 2 + 63) / 64
     let half := AzNat.pow2 (64 * w - 1)
     let off := AzNat.kroneckerPack w (Array.replicate (p.coeffs.size + q.coeffs.size - 1) half)
-    let y := (kroneckerPackInt w p.coeffs * kroneckerPackInt w q.coeffs + off.toAzInt).abs
+    let prod : AzInt := if p = q then (AzNat.square (kroneckerPackInt w p.coeffs).abs).toAzInt
+      else kroneckerPackInt w p.coeffs * kroneckerPackInt w q.coeffs
+    let y := (prod + off.toAzInt).abs
     normalize <| Array.ofFn fun (k : Fin (p.coeffs.size + q.coeffs.size - 1)) =>
       (AzNat.kroneckerCoeff w y k.val).toAzInt - half.toAzInt
 
@@ -184,13 +187,16 @@ def useKroneckerNat (p q : AzPolynomial AzNat) : Bool :=
   decide (4 * s + 4 ≤ min p.coeffs.size q.coeffs.size) &&
     kroneckerDense p.coeffs s && kroneckerDense q.coeffs s
 
-/-- Use Kronecker substitution over `AzInt`: coefficients of at most four limbs, the shorter
-factor has at least `8 s` coefficients, and both factors are dense. -/
+/-- Use Kronecker substitution over `AzInt`: the shorter factor has at least `8 s`
+coefficients (`16 s` above four limbs), for `s ≥ 1` the largest limb count, and both factors
+are dense.  Measured 2026-12-11 with 16-limb coefficients: Karatsuba is 1.3 times faster at 64
+coefficients, the two are even at 256, Kronecker is 1.9 times faster at 1024 and 3.3 times at
+4096. -/
 def useKroneckerInt (p q : AzPolynomial AzInt) : Bool :=
   let a := p.coeffs.map (·.abs)
   let b := q.coeffs.map (·.abs)
   let s := max (AzNat.maxLimbs a) (AzNat.maxLimbs b)
-  decide (1 ≤ s) && decide (s ≤ 4) && decide (8 * s ≤ min a.size b.size) &&
+  decide (1 ≤ s) && decide ((if s ≤ 4 then 8 else 16) * s ≤ min a.size b.size) &&
     kroneckerDense a s && kroneckerDense b s
 
 end Azurite.AzPolynomial

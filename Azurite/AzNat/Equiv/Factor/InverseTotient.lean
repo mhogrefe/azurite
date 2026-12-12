@@ -10,6 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.AzNat.Factor.InverseTotient
+public import Azurite.AzNat.Equiv.Factor.Divisors
 public import Azurite.AzNat.Equiv.Factor.Totient
 public import Azurite.AzNat.Equiv.Add
 
@@ -33,6 +34,12 @@ The proof is in three layers.
 * **`AzNat`**: the search is its model under `toNat` (`toNat_invTotientGo`); every divisor
   of `n` is in `divisorsOfFactors (factor n)` (`mem_divisorsOfFactors`), so every prime `ℓ`
   with `ℓ − 1 ∣ n` is in `totientPrimes n`, and these are all the primes of a solution.
+
+The search is proven once for any list of primes that contains all those `ℓ`
+(`mem_inverseTotientWith_iff`), which gives both `inverseTotient` and
+`inverseTotientOfFactor` (**`mem_inverseTotientOfFactor_iff`**: for a list `f` of primes `p`
+with exponents `e`, exactly the `m` with `φ(m) = ∏ p ^ e`; `inverseTotientOfFactor_factor`:
+on `factor n` it is `inverseTotient n`).
 -/
 
 namespace Azurite.InverseTotient
@@ -323,27 +330,7 @@ theorem toNat_invTotientGo (fuel : ℕ) :
         toNat_div, toNat_sub, toNat_one, toNat_mul]
     · simp only [mt hc.1 h, h, ↓reduceIte, List.map_nil]
 
-/-! ### Divisors, sorting -/
-
-/-- **Every divisor is listed.** -/
-theorem mem_divisorsOfFactors (L : List (AzNat × ℕ)) (hL : ∀ pe ∈ L, pe.1.toNat.Prime) :
-    ∀ {d : ℕ}, d ∣ (L.map fun pe => pe.1.toNat ^ pe.2).prod →
-      ∃ x ∈ divisorsOfFactors L, x.toNat = d := by
-  induction L with
-  | nil =>
-    intro d hd
-    exact ⟨1, by simp [divisorsOfFactors], by
-      rw [toNat_one]; exact (Nat.dvd_one.1 (by simpa using hd)).symm⟩
-  | cons pe L ih =>
-    intro d hd
-    obtain ⟨p, e⟩ := pe
-    rw [List.map_cons, List.prod_cons] at hd
-    obtain ⟨y, z, hy, hz, rfl⟩ := (Nat.dvd_mul).1 hd
-    obtain ⟨a, ha, rfl⟩ := (Nat.dvd_prime_pow (hL (p, e) List.mem_cons_self)).1 hy
-    obtain ⟨x, hx, rfl⟩ := ih (fun pe h => hL pe (List.mem_cons_of_mem _ h)) hz
-    refine ⟨x * pow p a, ?_, by rw [toNat_mul, toNat_pow, mul_comm]⟩
-    simp only [divisorsOfFactors, List.mem_flatMap, List.mem_map, List.mem_range]
-    exact ⟨x, hx, a, by omega, rfl⟩
+/-! ### Sorting -/
 
 theorem mem_sortDedup {l : List AzNat} {x : AzNat} : x ∈ sortDedup l ↔ x ∈ l := by
   unfold sortDedup
@@ -362,50 +349,62 @@ theorem sortDedup_sorted (l : List AzNat) : (sortDedup l).Pairwise (· < ·) :=
 
 /-! ### The primes of a solution -/
 
-theorem totientPrimes_prime {n x : AzNat} (h : x ∈ totientPrimes n) : x.toNat.Prime := by
-  unfold totientPrimes at h
+theorem totientPrimesOfFactor_prime {f : List (AzNat × ℕ)} {x : AzNat}
+    (h : x ∈ totientPrimesOfFactor f) : x.toNat.Prime := by
+  unfold totientPrimesOfFactor at h
   exact (isPrime_eq_true_iff x).1 (List.mem_filter.1 (mem_sortDedup.1 (List.mem_reverse.1 h))).2
 
-theorem totientPrimes_nodup (n : AzNat) : ((totientPrimes n).map toNat).Nodup := by
-  unfold totientPrimes
+theorem totientPrimesOfFactor_nodup (f : List (AzNat × ℕ)) :
+    ((totientPrimesOfFactor f).map toNat).Nodup := by
+  unfold totientPrimesOfFactor
   rw [List.map_reverse, List.nodup_reverse]
-  have h := sortDedup_sorted (((divisorsOfFactors (factor n)).map (· + 1)).filter isPrime)
-  have h' : (List.map toNat (sortDedup (((divisorsOfFactors (factor n)).map
+  have h := sortDedup_sorted (((divisorsOfFactors f).map (· + 1)).filter isPrime)
+  have h' : (List.map toNat (sortDedup (((divisorsOfFactors f).map
       (· + 1)).filter isPrime))).Pairwise (· < ·) := by
     rw [List.pairwise_map]
     exact h.imp fun h => (lt_iff_toNat_lt _ _).1 h
   exact h'.imp fun h => h.ne
 
-/-- Every prime `p` with `p − 1 ∣ n` is found. -/
-theorem mem_totientPrimes {n : AzNat} (hn : n.toNat ≠ 0) {p : ℕ} (hp : p.Prime)
-    (hd : p - 1 ∣ n.toNat) : p ∈ (totientPrimes n).map toNat := by
-  rw [← factor_prod hn] at hd
-  obtain ⟨x, hx, hxd⟩ := mem_divisorsOfFactors (factor n) (fun pe h => factor_prime h) hd
+/-- Every prime `p` with `p − 1 ∣ ∏ p ^ e` is found, for a list of primes. -/
+theorem mem_totientPrimesOfFactor {f : List (AzNat × ℕ)} (hf : ∀ pe ∈ f, pe.1.toNat.Prime)
+    {p : ℕ} (hp : p.Prime) (hd : p - 1 ∣ (f.map fun pe => pe.1.toNat ^ pe.2).prod) :
+    p ∈ (totientPrimesOfFactor f).map toNat := by
+  obtain ⟨x, hx, hxd⟩ := mem_divisorsOfFactors f hf hd
   have hxp : (x + 1).toNat = p := by
     rw [toNat_add, toNat_one, hxd]
     have := hp.two_le
     omega
   refine List.mem_map.2 ⟨x + 1, ?_, hxp⟩
-  unfold totientPrimes
+  unfold totientPrimesOfFactor
   refine List.mem_reverse.2 (mem_sortDedup.2 (List.mem_filter.2
     ⟨List.mem_map.2 ⟨x, hx, rfl⟩, (isPrime_eq_true_iff _).2 (hxp ▸ hp)⟩))
 
+theorem totientPrimes_prime {n x : AzNat} (h : x ∈ totientPrimes n) : x.toNat.Prime :=
+  totientPrimesOfFactor_prime h
+
+theorem totientPrimes_nodup (n : AzNat) : ((totientPrimes n).map toNat).Nodup :=
+  totientPrimesOfFactor_nodup _
+
+/-- Every prime `p` with `p − 1 ∣ n` is found. -/
+theorem mem_totientPrimes {n : AzNat} (hn : n.toNat ≠ 0) {p : ℕ} (hp : p.Prime)
+    (hd : p - 1 ∣ n.toNat) : p ∈ (totientPrimes n).map toNat := by
+  rw [← factor_prod hn] at hd
+  exact mem_totientPrimesOfFactor (fun pe h => factor_prime h) hp hd
+
 /-! ### The theorems -/
 
-/-- **`inverseTotient n` lists exactly the `m` with `φ(m) = n`** (in natural numbers). -/
-theorem mem_inverseTotient_iff (n m : AzNat) :
-    m ∈ inverseTotient n ↔ Nat.totient m.toNat = n.toNat := by
-  unfold inverseTotient
-  split_ifs with h0
-  · subst h0
-    rw [List.mem_singleton, toNat_zero, Nat.totient_eq_zero, eq_zero_iff_toNat]
-  have hn : n.toNat ≠ 0 := mt (eq_zero_iff_toNat n).2 h0
-  simp only []
+/-- **The search lists exactly the `m` with `φ(m) = n`**, given distinct primes `ps` that
+include every prime `p` with `p − 1 ∣ n`. -/
+theorem mem_inverseTotientWith_iff {n : AzNat} (hn : n.toNat ≠ 0) {ps : List AzNat}
+    (hprime : ∀ x ∈ ps, x.toNat.Prime) (hnd : (ps.map toNat).Nodup)
+    (hall : ∀ p : ℕ, p.Prime → p - 1 ∣ n.toNat → p ∈ ps.map toNat) (m : AzNat) :
+    m ∈ inverseTotientWith n ps ↔ Nat.totient m.toNat = n.toNat := by
+  unfold inverseTotientWith
   rw [mem_sortDedup, ← List.mem_map_of_injective (f := toNat) (fun a b h => toNat_injective h),
     toNat_invTotientGo,
     goN_spec n.size _ _ _ _ _ (by simp) (fun p hp => by
       obtain ⟨x, hx, rfl⟩ := List.mem_map.1 hp
-      exact totientPrimes_prime hx) (totientPrimes_nodup n) (Nat.pos_of_ne_zero hn)
+      exact hprime x hx) hnd (Nat.pos_of_ne_zero hn)
       (by rw [← size_toNat]; exact Nat.lt_size_self _)]
   rw [toNat_one]
   constructor
@@ -418,9 +417,20 @@ theorem mem_inverseTotient_iff (n m : AzNat) :
       exact hn h.symm
     refine ⟨m.toNat, ⟨hm0, fun p hp => ?_, h⟩, (one_mul _).symm⟩
     have hpp := Nat.prime_of_mem_primeFactors hp
-    apply mem_totientPrimes hn hpp
+    apply hall p hpp
     rw [← h, ← Nat.totient_prime hpp]
     exact Nat.totient_dvd_of_dvd (Nat.dvd_of_mem_primeFactors hp)
+
+/-- **`inverseTotient n` lists exactly the `m` with `φ(m) = n`** (in natural numbers). -/
+theorem mem_inverseTotient_iff (n m : AzNat) :
+    m ∈ inverseTotient n ↔ Nat.totient m.toNat = n.toNat := by
+  unfold inverseTotient
+  split_ifs with h0
+  · subst h0
+    rw [List.mem_singleton, toNat_zero, Nat.totient_eq_zero, eq_zero_iff_toNat]
+  have hn : n.toNat ≠ 0 := mt (eq_zero_iff_toNat n).2 h0
+  exact mem_inverseTotientWith_iff hn (fun _ h => totientPrimes_prime h) (totientPrimes_nodup n)
+    (fun _ hp hd => mem_totientPrimes hn hp hd) m
 
 /-- **`inverseTotient` inverts `totient`.** -/
 theorem mem_inverseTotient (n m : AzNat) : m ∈ inverseTotient n ↔ totient m = n := by
@@ -433,5 +443,46 @@ theorem inverseTotient_sorted (n : AzNat) : (inverseTotient n).Pairwise (· < ·
   split_ifs
   · simp
   · exact sortDedup_sorted _
+
+/-- **`inverseTotientOfFactor f` lists exactly the `m` with `φ(m) = ∏ p ^ e`**, for a list
+of primes `p` (not necessarily distinct). -/
+theorem mem_inverseTotientOfFactor_iff {f : List (AzNat × ℕ)}
+    (hf : ∀ pe ∈ f, pe.1.toNat.Prime) (m : AzNat) :
+    m ∈ inverseTotientOfFactor f ↔
+      Nat.totient m.toNat = (f.map fun pe => pe.1.toNat ^ pe.2).prod := by
+  have hval : (listProd (f.map fun pe => pow pe.1 pe.2)).toNat =
+      (f.map fun pe => pe.1.toNat ^ pe.2).prod := by
+    rw [toNat_listProd, List.map_map]
+    congr 1
+    apply List.map_congr_left
+    intro pe _
+    simp only [Function.comp_apply, toNat_pow]
+  have hn : (listProd (f.map fun pe => pow pe.1 pe.2)).toNat ≠ 0 := by
+    rw [hval, Ne, List.prod_eq_zero_iff, List.mem_map]
+    rintro ⟨pe, hpe, h⟩
+    exact (hf pe hpe).ne_zero (pow_eq_zero_iff'.1 h).1
+  unfold inverseTotientOfFactor
+  rw [mem_inverseTotientWith_iff hn (fun _ h => totientPrimesOfFactor_prime h)
+    (totientPrimesOfFactor_nodup f)
+    (fun _ hp hd => mem_totientPrimesOfFactor hf hp (hval ▸ hd)) m, hval]
+
+/-- `inverseTotientOfFactor (factor n)` is `inverseTotient n`, for `n ≠ 0`. -/
+theorem inverseTotientOfFactor_factor {n : AzNat} (hn : n.toNat ≠ 0) :
+    inverseTotientOfFactor (factor n) = inverseTotient n := by
+  have h0 : n ≠ 0 := fun h => hn (by rw [h]; rfl)
+  have hp : (listProd ((factor n).map fun pe => pow pe.1 pe.2)) = n := by
+    apply toNat_injective
+    rw [toNat_listProd, List.map_map, ← factor_prod hn]
+    congr 1
+    apply List.map_congr_left
+    intro pe _
+    simp only [Function.comp_apply, toNat_pow]
+  unfold inverseTotientOfFactor inverseTotient totientPrimes
+  rw [hp, ite_eq_right_of_eq_false _ _ (eq_false h0)]
+
+/-- **The list is strictly increasing.** -/
+theorem inverseTotientOfFactor_sorted (f : List (AzNat × ℕ)) :
+    (inverseTotientOfFactor f).Pairwise (· < ·) :=
+  sortDedup_sorted _
 
 end Azurite.AzNat

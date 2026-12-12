@@ -9,6 +9,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 module
 
+public import Azurite.AzNat.Factor.Divisors
 public import Azurite.AzNat.Factor.Totient
 public import Mathlib.Data.List.Sort
 
@@ -23,7 +24,8 @@ of S. Contini, E. Croot and I. E. Shparlinski, *Complexity of inverting the Eule
 `n = ∏ ℓⱼ ^ γⱼ (ℓⱼ − 1)`, so every `ℓⱼ − 1` is a divisor of `n`.
 
 * From `factor n`, all the divisors `d` of `n` (`divisorsOfFactors`), and the primes among
-  the `d + 1` (`totientPrimes`).
+  the `d + 1` (`totientPrimes`). `inverseTotientOfFactor f` starts from a factorization
+  already in hand, with no factoring (`totientPrimesOfFactor`).
 * Over these primes, the largest first, each is left out or used: a prime `ℓ` that is used
   takes `ℓ − 1` and then any power of `ℓ` out of what is left of `n` (`invTotientGo`,
   `invTotientPowers`); a solution is reached when `1` is left.  After a prime is used, the
@@ -34,26 +36,23 @@ The time is that of factoring `n`, a primality test for every divisor of `n`, an
 which follows the solutions of `φ(m) = d` for the divisors `d` of `n` (the paper's
 `#Ψ*(n)`); the number of solutions itself can be large.
 
-Correctness is in `Azurite/AzNat/Equiv/Factor/InverseTotient.lean`: `mem_inverseTotient` and
-`inverseTotient_sorted`.
+Correctness is in `Azurite/AzNat/Equiv/Factor/InverseTotient.lean`: `mem_inverseTotient`,
+`inverseTotient_sorted`, `mem_inverseTotientOfFactor_iff`, `inverseTotientOfFactor_sorted`.
 -/
 
 namespace Azurite.AzNat
 
-/-- **All the divisors** of `∏ p ^ e`, from the list of the `(p, e)` (the `p` distinct
-primes): the products `∏ p ^ a` with `a ≤ e`. -/
-def divisorsOfFactors : List (AzNat × Nat) → List AzNat
-  | [] => [1]
-  | (p, e) :: L =>
-    (divisorsOfFactors L).flatMap fun d => (List.range (e + 1)).map fun a => d * pow p a
-
 /-- A list in increasing order, every element once. -/
 def sortDedup (l : List AzNat) : List AzNat := (groupRuns (l.mergeSort (· ≤ ·))).map (·.1)
 
+/-- **The primes `ℓ` with `ℓ − 1` a divisor of `∏ p ^ e`**, in decreasing order, from the
+list `f` of the `(p, e)`. -/
+def totientPrimesOfFactor (f : List (AzNat × Nat)) : List AzNat :=
+  (sortDedup (((divisorsOfFactors f).map (· + 1)).filter isPrime)).reverse
+
 /-- **The primes `ℓ` with `ℓ − 1` a divisor of `n`**, in decreasing order, from the
 factorization of `n ≠ 0`: the only primes that can divide an `m` with `φ(m) = n`. -/
-def totientPrimes (n : AzNat) : List AzNat :=
-  (sortDedup (((divisorsOfFactors (factor n)).map (· + 1)).filter isPrime)).reverse
+def totientPrimes (n : AzNat) : List AzNat := totientPrimesOfFactor (factor n)
 
 /-- The prime `ℓ` to every power: with `r` left and the product `m` so far (which has `ℓ`
 at least once), what `rec` finds, and the same after one more factor `ℓ` while `ℓ`
@@ -79,12 +78,21 @@ def invTotientGo (fuel : Nat) : Nat → List AzNat → AzNat → AzNat → List 
           ℓ fuel (r / (ℓ - 1)) (m * ℓ)
       else [])
 
+/-- The solutions of `φ(m) = n ≠ 0`, in increasing order, given the primes `ps` that can
+divide them. -/
+def inverseTotientWith (n : AzNat) (ps : List AzNat) : List AzNat :=
+  sortDedup (invTotientGo n.size ps.length ps n 1)
+
 /-- **The inverse of the totient function**: all `m` with `φ(m) = n`, in increasing order
 (`[0]` for `n = 0`, `[1, 2]` for `n = 1`, and none for odd `n > 1`). -/
 def inverseTotient (n : AzNat) : List AzNat :=
-  if n = 0 then [0]
-  else
-    let ps := totientPrimes n
-    sortDedup (invTotientGo n.size ps.length ps n 1)
+  if n = 0 then [0] else inverseTotientWith n (totientPrimes n)
+
+/-- **The inverse of the totient function from a factorization**: all `m` with
+`φ(m) = ∏ p ^ e`, in increasing order, for the list `f` of the `(p, e)` with the `p` prime
+(such as `factor n` for `n ≠ 0`); `n` is not factored. `[]` gives the solutions of
+`φ(m) = 1`. -/
+def inverseTotientOfFactor (f : List (AzNat × Nat)) : List AzNat :=
+  inverseTotientWith (listProd (f.map fun pe => pow pe.1 pe.2)) (totientPrimesOfFactor f)
 
 end Azurite.AzNat

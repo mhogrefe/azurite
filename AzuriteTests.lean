@@ -73,6 +73,7 @@ import Azurite.AzBigExpFloat.Tests.BetaRat
 import Azurite.AzBigExpFloat.Tests.Catalan
 import Azurite.AzBigExpFloat.Tests.Cbrt
 import Azurite.AzBigExpFloat.Tests.CbrtRat
+import Azurite.AzBigExpFloat.Tests.Compound
 import Azurite.AzBigExpFloat.Tests.Constants
 import Azurite.AzBigExpFloat.Tests.Cos
 import Azurite.AzBigExpFloat.Tests.CosPi
@@ -119,6 +120,8 @@ import Azurite.AzBigExpFloat.Tests.GenPochhammer
 import Azurite.AzBigExpFloat.Tests.GenPochhammerRat
 import Azurite.AzBigExpFloat.Tests.GlaisherKinkelin
 import Azurite.AzBigExpFloat.Tests.HexString
+import Azurite.AzBigExpFloat.Tests.Hypot
+import Azurite.AzBigExpFloat.Tests.HypotRat
 import Azurite.AzBigExpFloat.Tests.KernelEval
 import Azurite.AzBigExpFloat.Tests.LambertW
 import Azurite.AzBigExpFloat.Tests.LambertWRat
@@ -224,9 +227,11 @@ import Azurite.AzBigExpFloat.Tests.TreeT
 import Azurite.AzBigExpFloat.Tests.WrightOmega
 import Azurite.AzBigExpFloat.Tests.WrightOmegaRat
 import Azurite.AzComplexFloat.Tests.Arith
+import Azurite.AzFloat.Tests.Compound
 import Azurite.AzFloat.Tests.Core
 import Azurite.AzFloat.Tests.Elementary
 import Azurite.AzFloat.Tests.Hyperbolic
+import Azurite.AzFloat.Tests.Hypot
 import Azurite.AzFloat.Tests.Misc
 import Azurite.AzFloat.Tests.Special
 import Azurite.AzFloat.Tests.Trig
@@ -332,6 +337,8 @@ import Azurite.AzNat.Tests.Equiv.Compare
 import Azurite.AzNat.Tests.Equiv.Prime.Pratt
 import Azurite.AzNat.Tests.ExpSplit
 import Azurite.AzNat.Tests.Factor
+import Azurite.AzNat.Tests.Factor.DivisorSigma
+import Azurite.AzNat.Tests.Factor.Divisors
 import Azurite.AzNat.Tests.Factor.ECM
 import Azurite.AzNat.Tests.Factor.EcmFourWord
 import Azurite.AzNat.Tests.Factor.EcmSixWord
@@ -339,8 +346,11 @@ import Azurite.AzNat.Tests.Factor.EcmTwoWord
 import Azurite.AzNat.Tests.Factor.FactorWord
 import Azurite.AzNat.Tests.Factor.InverseTotient
 import Azurite.AzNat.Tests.Factor.LenstraDivisors
+import Azurite.AzNat.Tests.Factor.Moebius
 import Azurite.AzNat.Tests.Factor.PPlusMinusOne
 import Azurite.AzNat.Tests.Factor.PollardRho
+import Azurite.AzNat.Tests.Factor.Radical
+import Azurite.AzNat.Tests.Factor.RamanujanTau
 import Azurite.AzNat.Tests.Factor.RhoTwoWord
 import Azurite.AzNat.Tests.Factor.Totient
 import Azurite.AzNat.Tests.Factoradic
@@ -442,6 +452,7 @@ import Azurite.AzPolynomial.Tests.InvertRoots
 import Azurite.AzPolynomial.Tests.IrreducibleOrFactor
 import Azurite.AzPolynomial.Tests.Karatsuba
 import Azurite.AzPolynomial.Tests.Kronecker
+import Azurite.AzPolynomial.Tests.KroneckerBits
 import Azurite.AzPolynomial.Tests.LenstraTest
 import Azurite.AzPolynomial.Tests.ModByMonicInv
 import Azurite.AzPolynomial.Tests.Mul

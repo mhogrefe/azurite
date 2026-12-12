@@ -491,4 +491,23 @@ theorem factor_prod {n : AzNat} (hn : n.toNat ≠ 0) :
   | cons a L ih => rw [List.map_cons, List.prod_cons, ih, List.flatMap_cons, List.prod_append,
       List.prod_replicate]
 
+/-- In a list of distinct primes with exponents, the first prime power is coprime to the product
+of the others. -/
+theorem coprime_pow_prod_of_notMem {a : AzNat × ℕ} {L : List (AzNat × ℕ)}
+    (ha : a.1.toNat.Prime) (hp : ∀ pe ∈ L, pe.1.toNat.Prime)
+    (hne : a.1.toNat ∉ L.map (·.1.toNat)) :
+    Nat.Coprime (a.1.toNat ^ a.2) (L.map fun pe => pe.1.toNat ^ pe.2).prod := by
+  apply Nat.Coprime.pow_left
+  rw [Nat.coprime_list_prod_right_iff]
+  intro q hq
+  obtain ⟨pe, hpe, rfl⟩ := List.mem_map.1 hq
+  apply Nat.Coprime.pow_right
+  rw [Nat.coprime_primes ha (hp pe hpe)]
+  intro h
+  exact hne (List.mem_map.2 ⟨pe, hpe, h.symm⟩)
+
+/-- The primes of `factor n` are distinct. -/
+theorem factor_nodup (n : AzNat) : ((factor n).map (·.1.toNat)).Nodup :=
+  (factor_sorted n).imp (fun h => h.ne)
+
 end Azurite.AzNat

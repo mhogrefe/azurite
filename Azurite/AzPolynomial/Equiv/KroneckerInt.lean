@@ -14,6 +14,7 @@ public import Azurite.AzInt.Equiv.RingEquiv
 public import Azurite.AzInt.Equiv.Sub
 public import Azurite.AzInt.Equiv.Mul
 public import Azurite.AzNat.Equiv.Pow2
+public import Azurite.AzNat.Equiv.Square.Dispatch
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -227,9 +228,18 @@ theorem mulKroneckerInt_eq_mulBasecase (p q : AzPolynomial AzInt) :
         exact_mod_cast this
       linarith
     -- the value of the signed product
-    have hX : (kroneckerPackInt w p.coeffs * kroneckerPackInt w q.coeffs).toInt =
+    have hprod : ((if p = q then (AzNat.square (kroneckerPackInt w p.coeffs).abs).toAzInt
+        else kroneckerPackInt w p.coeffs * kroneckerPackInt w q.coeffs).toInt) =
+        (kroneckerPackInt w p.coeffs).toInt * (kroneckerPackInt w q.coeffs).toInt := by
+      split
+      · next h =>
+        subst h
+        rw [toInt_toAzInt, AzNat.toNat_square, Nat.cast_pow, ← abs_toInt, sq_abs, sq]
+      · exact AzInt.toInt_mul _ _
+    have hX : ((if p = q then (AzNat.square (kroneckerPackInt w p.coeffs).abs).toAzInt
+        else kroneckerPackInt w p.coeffs * kroneckerPackInt w q.coeffs).toInt) =
         ∑ i ∈ Finset.range (n - 1), R.coeff i * (B : ℤ) ^ i := by
-      rw [AzInt.toInt_mul, kroneckerPackInt_toInt _ _ (by omega),
+      rw [hprod, kroneckerPackInt_toInt _ _ (by omega),
         kroneckerPackInt_toInt _ _ (by omega), ← eval_mul, ← hR, ← hBdef]
       refine eval_eq_sum_range' ?_ _
       have : R.natDegree ≤ n - 2 :=
@@ -257,7 +267,8 @@ theorem mulKroneckerInt_eq_mulBasecase (p q : AzPolynomial AzInt) :
       have := abs_lt.mp (habs i hi)
       have : ((g i : ℕ) : ℤ) < (B : ℤ) := by rw [h1, hB2]; push_cast; linarith
       exact_mod_cast this
-    have hY : ((kroneckerPackInt w p.coeffs * kroneckerPackInt w q.coeffs +
+    have hY : (((if p = q then (AzNat.square (kroneckerPackInt w p.coeffs).abs).toAzInt
+        else kroneckerPackInt w p.coeffs * kroneckerPackInt w q.coeffs) +
         (AzNat.kroneckerPack w
           (Array.replicate (n - 1) (AzNat.pow2 (64 * w - 1)))).toAzInt).abs).toNat
         = ∑ i ∈ Finset.range (n - 1), g i * B ^ i := by
