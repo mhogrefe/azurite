@@ -1669,6 +1669,17 @@ import Azurite.Primality.ECPP.Theory.ManinCurve
 import Azurite.Primality.ECPP.Theory.ManinHasse
 import Azurite.Primality.ECPP.Theory.ManinHeight
 import Azurite.Primality.ECPP.Theory.Soundness
+import Azurite.Probability.Cdf.Basic
+import Azurite.Probability.Cdf.Geometric
+import Azurite.Probability.Cdf.Naturals
+import Azurite.Probability.Cdf.SpecialFloatRange
+import Azurite.Probability.Cdf.SpecialFloats
+import Azurite.Probability.Cdf.Striped
+import Azurite.Probability.Cdf.StripedNaturals
+import Azurite.Probability.Cdf.StripedRange
+import Azurite.Probability.Cdf.StripedSigned
+import Azurite.Probability.Cdf.Uniform
+import Azurite.Probability.Cdf.UniformFloat
 import Azurite.Probability.CondNonzero
 import Azurite.Probability.Geometric
 import Azurite.Probability.GeometricNonzeroSigned
