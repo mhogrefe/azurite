@@ -8,6 +8,15 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
 import Azurite.Oracle.Parse
+import Azurite.AzNat.Bitwise
+import Azurite.AzNat.AssignBit
+import Azurite.AzNat.AssignBits
+import Azurite.AzNat.Bits
+import Azurite.AzNat.BitScan
+import Azurite.AzNat.CountOnes
+import Azurite.AzNat.HammingDistance
+import Azurite.AzNat.RemovePower
+import Azurite.AzNat.ConversionChecked
 import Azurite.AzNat.Add
 import Azurite.AzNat.Sub
 import Azurite.AzNat.Mul
@@ -35,6 +44,9 @@ import Azurite.AzNat.Pow2
 import Azurite.AzNat.IsMultipleOfPow2
 import Azurite.AzNat.Size
 import Azurite.AzNat.TrailingZeros
+import Azurite.AzNat.MantissaExponent
+import Azurite.AzNat.IsInteger
+import Azurite.AzNat.Factoradic
 import Azurite.AzNat.LowMask
 import Azurite.AzNat.Parity
 import Azurite.AzNat.OfLimbs
@@ -135,6 +147,24 @@ def checkMethodNat (method : String) (f : AzNat → Nat → AzNat) (line : Strin
   expectEq method (f x k) z
 
 def checkAdd : String → Verdict := checkBinaryOp "+" AzNat.add
+
+/-- `x & y = z`: `AzNat.land`. -/
+def checkAnd : String → Verdict := checkBinaryOp "&" AzNat.land
+
+/-- `x | y = z`: `AzNat.lor`. -/
+def checkOr : String → Verdict := checkBinaryOp "|" AzNat.lor
+
+/-- `x ^ y = z`: `AzNat.xor`. -/
+def checkXor : String → Verdict := checkBinaryOp "^" AzNat.xor
+
+/-- `!n = z` (or `!&n = z`): `AzNat.lnot`, the `AzInt` `-(n + 1)`, which is Malachite's `Not` for
+`Natural`, whose result is an `Integer`. -/
+def checkNot (line : String) : Verdict := do
+  let (lhs, rhs) ← expect "a `!n = z` line" (splitEquals line)
+  if !lhs.startsWith "!" then fail "not a `!n = z` line"
+  let n ← expect "n" (parseAzNat (stripRef (dropChars lhs 1)))
+  let z ← expect "z" (parseAzInt rhs)
+  expectEq "!n" (toString (AzNat.lnot n)) (toString z)
 
 /-- Malachite's `-` panics when the difference would be negative, so every printed line is a
 difference `AzNat.sub` computes exactly. -/
@@ -847,6 +877,61 @@ def checkSignificantBits (line : String) : Verdict := do
   let bits ← expect "bits" (parseNat res)
   expectEq "significant_bits" (AzNat.size n) bits
 
+/-- `x.to_factoradic_digits_asc() = [d, ...]` (or `_desc`), or
+`Natural::from_factoradic_digits_asc([d, ...]) = Some(x)` or `None` (or `_desc`):
+`AzNat.toFactoradicDigitsAsc`, `toFactoradicDigitsDesc`, `fromFactoradicDigitsAsc`, and
+`fromFactoradicDigitsDesc`, the last two `none` exactly when a digit exceeds its bound. -/
+def checkFactoradicDigits (line : String) : Verdict := do
+  for (method, f) in [("to_factoradic_digits_asc", AzNat.toFactoradicDigitsAsc),
+      ("to_factoradic_digits_desc", AzNat.toFactoradicDigitsDesc)] do
+    if let some (x, [], res) := methodCall line method then
+      let x ← expect "x" (parseAzNat x)
+      return ← expectEq method (toString (f x)) res
+  for (name, f) in [("Natural::from_factoradic_digits_asc", AzNat.fromFactoradicDigitsAsc),
+      ("Natural::from_factoradic_digits_desc", AzNat.fromFactoradicDigitsDesc)] do
+    if let some (_, res) := functionCall line name then
+      -- the digit list is one argument, but contains commas, so take it from the line itself
+      let lhs := (line.splitOn " = ").head!
+      let inner := dropRightChars (dropChars lhs (name.length + 1)) 1
+      let ds ← expect "[d, ...]" ((parseList inner).bind fun ss => ss.mapM String.toNat?)
+      let computed := match f ds with
+        | some x => s!"Some({x})"
+        | none => "None"
+      return ← expectEq name computed res
+  fail "not a factoradic digits line"
+
+/-- `n is (not) an integer`, `n is (not) a real number`, or `n is (not) a Gaussian integer`:
+`AzNat.isInteger`, `isReal`, and `isGaussianInteger`, each true for every natural number. -/
+def checkNumberKind (line : String) : Verdict := do
+  let kinds : List (String × (AzNat → Bool)) :=
+    [("an integer", AzNat.isInteger), ("a real number", AzNat.isReal),
+      ("a Gaussian integer", AzNat.isGaussianInteger)]
+  for (kind, f) in kinds do
+    for (phrase, printed) in [(s!" is not {kind}", false), (s!" is {kind}", true)] do
+      if let [n, ""] := line.splitOn phrase then
+        let n ← expect "n" (parseAzNat n)
+        return ← expectEq s!"is {kind}" (f n) printed
+  fail "not an `n is (not) an integer`, `… a real number`, or `… a Gaussian integer` line"
+
+/-- `n.integer_mantissa_and_exponent() = (m, e)`, `n.integer_mantissa() = m`, or
+`n.integer_exponent() = e`, for a positive `n` (Malachite panics at 0, where Azurite gives `none`):
+`AzNat.integerMantissaAndExponent`, `integerMantissa`, and `integerExponent`, with `e` the number
+of trailing zero bits and `m = n >>> e`. -/
+def checkIntegerMantissaAndExponent (line : String) : Verdict := do
+  if let some (n, [], res) := methodCall line "integer_mantissa_and_exponent" then
+    let n ← expect "n" (parseAzNat n)
+    let some (m, e) := n.integerMantissaAndExponent | fail "Azurite gives none, for n = 0"
+    expectEq "integer_mantissa_and_exponent" s!"({m}, {e})" res
+  else if let some (n, [], res) := methodCall line "integer_mantissa" then
+    let n ← expect "n" (parseAzNat n)
+    let some m := n.integerMantissa | fail "Azurite gives none, for n = 0"
+    expectEq "integer_mantissa" (toString m) res
+  else if let some (n, [], res) := methodCall line "integer_exponent" then
+    let n ← expect "n" (parseAzNat n)
+    let some e := n.integerExponent | fail "Azurite gives none, for n = 0"
+    expectEq "integer_exponent" (toString e) res
+  else fail "not an integer mantissa or exponent line"
+
 def checkTrailingZeros (line : String) : Verdict := do
   let (n, res) ← unaryFunction line "trailing_zeros"
   let zeros ← expect "zeros" (parseOption res)
@@ -911,6 +996,25 @@ def checkSetBit : String → Verdict := checkBitUpdate "set_bit" AzNat.setBit
 
 def checkClearBit : String → Verdict := checkBitUpdate "clear_bit" AzNat.clearBit
 
+/-- `x := n; x.flip_bit(i); x = m`: `AzNat.flipBit`. -/
+def checkFlipBit : String → Verdict := checkBitUpdate "flip_bit" AzNat.flipBit
+
+/-- `x := n; x.assign_bit(i, b); x = m`: `AzNat.assignBit`, which sets bit `i` to `b`. -/
+def checkAssignBit (line : String) : Verdict := do
+  let (n, call, m) ← match line.splitOn "; " with
+    | [n, call, m] => pure (n, call, m)
+    | _ => fail "not an `x := n; x.assign_bit(i, b); x = m` line"
+  if !(n.startsWith "x := " && m.startsWith "x = ") then fail "not an `x := n … x = m` line"
+  if !(call.startsWith "x.assign_bit(" && call.endsWith ")") then fail "not an assign_bit call"
+  let (i, b) ← match (dropRightChars (dropChars call 13) 1).splitOn ", " with
+    | [i, "true"] => pure (i, true)
+    | [i, "false"] => pure (i, false)
+    | _ => fail "assign_bit takes an index and a bool"
+  let i ← expect "index" (parseNat i)
+  let n ← expect "n" (parseAzNat (dropChars n 5))
+  let m ← expect "m" (parseAzNat (dropChars m 4))
+  expectEq "assign_bit" (AzNat.assignBit n i b) m
+
 /-- `n.get_bits(start, end) = m` (also `get_bits_owned`): the bits in `[start, end)`. -/
 def checkGetBits (line : String) : Verdict := do
   let (n, args, res) ← expect "an `n.get_bits(start, end) = m` line"
@@ -923,6 +1027,114 @@ def checkGetBits (line : String) : Verdict := do
   let j ← expect "end" (parseNat j)
   let m ← expect "m" (parseAzNat res)
   expectEq "get_bits" (AzNat.getBits n i j) m
+
+/-- `n := a; n.assign_bits(start, end, &bits); n = m`: `AzNat.assignBits`, which replaces bits
+`[start, end)` of `a` with the low bits of `bits`. Malachite panics when `start > end`, so lines
+only ever have `start ≤ end`. -/
+def checkAssignBits (line : String) : Verdict := do
+  let (a, call, m) ← match line.splitOn "; " with
+    | [a, call, m] => pure (a, call, m)
+    | _ => fail "not an `n := a; n.assign_bits(start, end, &bits); n = m` line"
+  if !(a.startsWith "n := " && m.startsWith "n = ") then fail "not an `n := a … n = m` line"
+  if !(call.startsWith "n.assign_bits(" && call.endsWith ")") then fail "not an assign_bits call"
+  let (i, j, bits) ← match (dropRightChars (dropChars call 14) 1).splitOn ", " with
+    | [i, j, bits] => pure (i, j, bits)
+    | _ => fail "assign_bits takes three arguments"
+  let i ← expect "start" (parseNat i)
+  let j ← expect "end" (parseNat j)
+  if j < i then fail "start > end"
+  let bits ← expect "bits" (parseAzNat (stripRef bits))
+  let a ← expect "a" (parseAzNat (dropChars a 5))
+  let m ← expect "m" (parseAzNat (dropChars m 4))
+  expectEq "assign_bits" (AzNat.assignBits a i j bits) m
+
+/-- `to_bits_asc(n) = [b, ...]` or `to_bits_desc(n) = [b, ...]`: `AzNat.toBitsAsc` and
+`toBitsDesc`, with no trailing (or leading) `false`. -/
+def checkToBits (line : String) : Verdict := do
+  for (name, f) in [("to_bits_asc", AzNat.toBitsAsc), ("to_bits_desc", AzNat.toBitsDesc)] do
+    if let some ([n], res) := functionCall line name then
+      let n ← expect "n" (parseAzNat n)
+      return ← expectEq name (toString (f n)) res
+  fail "not a `to_bits_asc(n) = …` or `to_bits_desc(n) = …` line"
+
+/-- `from_bits_asc([b, ...]) = n` or `from_bits_desc([b, ...]) = n`: `AzNat.fromBitsAsc` and
+`fromBitsDesc`, which accept trailing (or leading) `false`s. -/
+def checkFromBits (line : String) : Verdict := do
+  for (name, f) in [("from_bits_asc", AzNat.fromBitsAsc), ("from_bits_desc", AzNat.fromBitsDesc)] do
+    if let some (_, res) := functionCall line name then
+      -- the bit list is one argument, but contains commas, so take it from the line itself
+      let lhs := (line.splitOn " = ").head!
+      let inner := dropRightChars (dropChars lhs (name.length + 1)) 1
+      let bs ← expect "[b, ...]" ((parseList inner).bind fun ss => ss.mapM parseBool)
+      let n ← expect "n" (parseAzNat res)
+      return ← expectEq name (f bs) n
+  fail "not a `from_bits_asc([…]) = n` or `from_bits_desc([…]) = n` line"
+
+/-- `index_of_next_true_bit(n, i) = Some(k)` (or `None`) and `index_of_next_false_bit(n, i) =
+Some(k)`: `AzNat.indexOfNextTrueBit` and `indexOfNextFalseBit`. A natural number always has a
+next false bit, so Azurite's `indexOfNextFalseBit` returns a plain `Nat`, and Malachite's `None`
+never occurs for it. -/
+def checkBitScan (line : String) : Verdict := do
+  let printOpt : Option Nat → String
+    | some k => s!"Some({k})"
+    | none => "None"
+  let scans : List (String × (AzNat → Nat → Option Nat)) :=
+    [("index_of_next_true_bit", AzNat.indexOfNextTrueBit),
+      ("index_of_next_false_bit", fun n i => some (AzNat.indexOfNextFalseBit n i))]
+  for (name, f) in scans do
+    if let some ([n, i], res) := functionCall line name then
+      let n ← expect "n" (parseAzNat n)
+      let i ← expect "i" (parseNat i)
+      return ← expectEq name (printOpt (f n i)) res
+  fail "not an `index_of_next_true_bit(n, i) = …` or `index_of_next_false_bit(n, i) = …` line"
+
+/-- `count_ones(n) = k`: `AzNat.countOnes`, the number of set bits. -/
+def checkCountOnes (line : String) : Verdict := do
+  let ([n], res) ← expect "a `count_ones(n) = k` line" (functionCall line "count_ones")
+    | fail "count_ones takes one argument"
+  let n ← expect "n" (parseAzNat n)
+  let k ← expect "k" (parseNat res)
+  expectEq "count_ones" (AzNat.countOnes n) k
+
+/-- `hamming_distance(a, b) = k`: `AzNat.hammingDistance`, the number of bit positions where `a`
+and `b` differ. -/
+def checkHammingDistance (line : String) : Verdict := do
+  let ([a, b], res) ← expect "a `hamming_distance(a, b) = k` line"
+      (functionCall line "hamming_distance")
+    | fail "hamming_distance takes two arguments"
+  let a ← expect "a" (parseAzNat a)
+  let b ← expect "b" (parseAzNat b)
+  let k ← expect "k" (parseNat res)
+  expectEq "hamming_distance" (AzNat.hammingDistance a b) k
+
+/-- `(n).remove_power(f) = (q, k)` or `x := n; x.remove_power_assign(&f) = k; x = q`:
+`AzNat.removePower`, which gives `some (q, k)` with `f^k` the largest power of `f` dividing `n`.
+Malachite panics for `f ≤ 1`, where Azurite returns `none`, so lines only have `f ≥ 2`. -/
+def checkRemovePower (line : String) : Verdict := do
+  let removePower (n f : AzNat) : Except Failure (AzNat × Nat) :=
+    match AzNat.removePower n f with
+    | some r => pure r
+    | none => disagree s!"removePower {n} {f} is none, but Malachite printed a result"
+  if let some (n, [f], res) := methodCall line "remove_power" then
+    let n ← expect "n" (parseAzNat n)
+    let f ← expect "f" (parseAzNat f)
+    let (q, k) ← removePower n f
+    return ← expectEq "remove_power" s!"({q}, {k})" res
+  match line.splitOn "; " with
+  | [n, call, q] =>
+    if !(n.startsWith "x := " && q.startsWith "x = ") then fail "not an `x := n … x = q` line"
+    let (f, k) ← match call.splitOn ") = " with
+      | [lhs, k] =>
+        if lhs.startsWith "x.remove_power_assign(" then pure (dropChars lhs 22, k)
+        else fail "not a remove_power_assign call"
+      | _ => fail "not a remove_power_assign call"
+    let n ← expect "n" (parseAzNat (dropChars n 5))
+    let f ← expect "f" (parseAzNat (stripRef f))
+    let k ← expect "k" (parseNat k)
+    let q ← expect "q" (parseAzNat (dropChars q 4))
+    let (q', k') ← removePower n f
+    expectEq "remove_power_assign" (q', k') (q, k)
+  | _ => fail "not a remove_power or remove_power_assign line"
 
 /-! ### Limbs and digits -/
 
@@ -1298,6 +1510,16 @@ def checkFromUnsigned (line : String) : Verdict := do
   let n ← expect "n" (parseAzNat res)
   expectEq "from" (UInt64.ofNat u).toAzNat n
 
+/-- `Natural::from(b) = n`, for a `bool` `b`: `Bool.toAzNat`, 1 for `true` and 0 for `false`. -/
+def checkFromBool (line : String) : Verdict := do
+  let (args, res) ← expect "a `Natural::from(b) = n` line" (functionCall line "Natural::from")
+  let b ← match args with
+    | ["true"] => pure true
+    | ["false"] => pure false
+    | _ => fail "Natural::from takes one bool argument"
+  let n ← expect "n" (parseAzNat res)
+  expectEq "from" (Bool.toAzNat b) n
+
 /-- `Natural::saturating_from(i) = n`, for a signed machine integer; a negative input gives 0. -/
 def checkSaturatingFromSigned (line : String) : Verdict := do
   let (args, res) ← expect "a `Natural::saturating_from(i) = n` line"
@@ -1309,6 +1531,34 @@ def checkSaturatingFromSigned (line : String) : Verdict := do
   if i < -(2 ^ 63) || i ≥ 2 ^ 63 then fail "the input does not fit in an Int64"
   let n ← expect "n" (parseAzNat res)
   expectEq "saturating_from" (Int64.ofInt i).toAzNatClampNeg n
+
+/-- `Natural::try_from(i) = Ok(n)` or `Err(NaturalFromSignedError)`, for a signed machine integer
+`i`: `Int64.toAzNat?`, which is `none` exactly for a negative `i`. -/
+def checkTryFromSigned (line : String) : Verdict := do
+  let (args, res) ← expect "a `Natural::try_from(i) = Ok(n)` line"
+    (functionCall line "Natural::try_from")
+  let i ← match args with
+    | [i] => pure i
+    | _ => fail "Natural::try_from takes one argument"
+  let i ← expect "i" (parseInt i)
+  if i < -(2 ^ 63) || i ≥ 2 ^ 63 then fail "the input does not fit in an Int64"
+  let printed ← if res == "Err(NaturalFromSignedError)" then pure none
+    else if res.startsWith "Ok(" && res.endsWith ")" then
+      some <$> expect "n" (parseAzNat (dropRightChars (res.drop 3).toString 1))
+    else fail "expected `Ok(n)` or `Err(NaturalFromSignedError)`"
+  expectEq "try_from" ((Int64.ofInt i).toAzNat?.map toString) (printed.map toString)
+
+/-- `i is convertible to a Natural` or `i is not convertible to a Natural`, for a signed machine
+integer `i`: `Int64.convertibleToAzNat`. -/
+def checkConvertibleFromSigned (line : String) : Verdict := do
+  let (i, printed) ← match line.splitOn " is not convertible to a Natural",
+      line.splitOn " is convertible to a Natural" with
+    | [i, ""], _ => pure (i, false)
+    | _, [i, ""] => pure (i, true)
+    | _, _ => fail "not an `i is (not) convertible to a Natural` line"
+  let i ← expect "i" (parseInt i)
+  if i < -(2 ^ 63) || i ≥ 2 ^ 63 then fail "the input does not fit in an Int64"
+  expectEq "convertible_from" (Int64.ofInt i).convertibleToAzNat printed
 
 /-- `T::wrapping_from(&n) = v`, for a machine integer type `T`: the low bits of `n`, reinterpreted
 for the signed types. -/
@@ -1332,5 +1582,105 @@ def checkWrappingFrom (line : String) : Verdict := do
     | "isize" => pure (toString n.toISize)
     | _ => fail s!"no AzNat conversion to {t}"
   expectEq s!"{t}::wrapping_from" computed rhs
+
+/-- `T::try_from(&n) = Ok(v)` or `Err(UnsignedFromNaturalError)` (`Err(SignedFromNaturalError)` for
+a signed `T`), for a machine integer type `T` other than the 128-bit ones: `toUInt64?` and the rest,
+which are `none` exactly when `n` does not fit in `T`. -/
+def checkTryFromNatural (line : String) : Verdict := do
+  let (lhs, rhs) ← expect "a `T::try_from(&n) = Ok(v)` line" (splitEquals line)
+  let (t, rest) ← match lhs.splitOn "::try_from(" with
+    | [t, rest] => pure (t, rest)
+    | _ => fail "not a try_from call"
+  if !rest.endsWith ")" then fail "not a try_from call"
+  let n ← expect "n" (parseAzNat (stripRef (dropRightChars rest 1)))
+  let (computed, signed) ← match t with
+    | "u8" => pure (n.toUInt8?.map toString, false)
+    | "u16" => pure (n.toUInt16?.map toString, false)
+    | "u32" => pure (n.toUInt32?.map toString, false)
+    | "u64" => pure (n.toUInt64?.map toString, false)
+    | "usize" => pure (n.toUSize?.map toString, false)
+    | "i8" => pure (n.toInt8?.map toString, true)
+    | "i16" => pure (n.toInt16?.map toString, true)
+    | "i32" => pure (n.toInt32?.map toString, true)
+    | "i64" => pure (n.toInt64?.map toString, true)
+    | "isize" => pure (n.toISize?.map toString, true)
+    | _ => fail s!"no checked AzNat conversion to {t}"
+  let err := if signed then "Err(SignedFromNaturalError)" else "Err(UnsignedFromNaturalError)"
+  let printed ← if rhs == err then pure none
+    else if rhs.startsWith "Ok(" && rhs.endsWith ")" then
+      pure (some (dropRightChars (rhs.drop 3).toString 1))
+    else fail s!"expected `Ok(v)` or `{err}`"
+  expectEq s!"{t}::try_from" computed printed
+
+/-- Splits `T::f(&n) = rhs` into `T`, `n`, and `rhs`, for the function name `f`. -/
+def machineCall (line f : String) : Except Failure (String × AzNat × String) := do
+  let (lhs, rhs) ← expect s!"a `T::{f}(&n) = v` line" (splitEquals line)
+  let (t, rest) ← match lhs.splitOn s!"::{f}(" with
+    | [t, rest] => pure (t, rest)
+    | _ => fail s!"not a {f} call"
+  if !rest.endsWith ")" then fail s!"not a {f} call"
+  let n ← expect "n" (parseAzNat (stripRef (dropRightChars rest 1)))
+  pure (t, n, rhs)
+
+/-- `T::saturating_from(&n) = v`, for a machine integer type `T` other than the 128-bit ones:
+`toUInt64Saturating` and the rest, which give `n` if it fits and the type's largest value
+otherwise. -/
+def checkSaturatingToMachine (line : String) : Verdict := do
+  let (t, n, rhs) ← machineCall line "saturating_from"
+  let computed ← match t with
+    | "u8" => pure (toString n.toUInt8Saturating)
+    | "u16" => pure (toString n.toUInt16Saturating)
+    | "u32" => pure (toString n.toUInt32Saturating)
+    | "u64" => pure (toString n.toUInt64Saturating)
+    | "usize" => pure (toString n.toUSizeSaturating)
+    | "i8" => pure (toString n.toInt8Saturating)
+    | "i16" => pure (toString n.toInt16Saturating)
+    | "i32" => pure (toString n.toInt32Saturating)
+    | "i64" => pure (toString n.toInt64Saturating)
+    | "isize" => pure (toString n.toISizeSaturating)
+    | _ => fail s!"no saturating AzNat conversion to {t}"
+  expectEq s!"{t}::saturating_from" computed rhs
+
+/-- `T::overflowing_from(&n) = (v, b)`, for a machine integer type `T` other than the 128-bit
+ones: `toUInt64Overflowing` and the rest, the wrapping conversion paired with whether `n` did not
+fit. -/
+def checkOverflowingToMachine (line : String) : Verdict := do
+  let (t, n, rhs) ← machineCall line "overflowing_from"
+  let computed ← match t with
+    | "u8" => pure (let (v, b) := n.toUInt8Overflowing; s!"({v}, {b})")
+    | "u16" => pure (let (v, b) := n.toUInt16Overflowing; s!"({v}, {b})")
+    | "u32" => pure (let (v, b) := n.toUInt32Overflowing; s!"({v}, {b})")
+    | "u64" => pure (let (v, b) := n.toUInt64Overflowing; s!"({v}, {b})")
+    | "usize" => pure (let (v, b) := n.toUSizeOverflowing; s!"({v}, {b})")
+    | "i8" => pure (let (v, b) := n.toInt8Overflowing; s!"({v}, {b})")
+    | "i16" => pure (let (v, b) := n.toInt16Overflowing; s!"({v}, {b})")
+    | "i32" => pure (let (v, b) := n.toInt32Overflowing; s!"({v}, {b})")
+    | "i64" => pure (let (v, b) := n.toInt64Overflowing; s!"({v}, {b})")
+    | "isize" => pure (let (v, b) := n.toISizeOverflowing; s!"({v}, {b})")
+    | _ => fail s!"no overflowing AzNat conversion to {t}"
+  expectEq s!"{t}::overflowing_from" computed rhs
+
+/-- `n is convertible to a T` or `n is not convertible to a T`, for a machine integer type `T`
+other than the 128-bit ones: `convertibleToUInt64` and the rest. -/
+def checkConvertibleToMachine (line : String) : Verdict := do
+  let (n, printed, t) ← match line.splitOn " is not convertible to a ",
+      line.splitOn " is convertible to a " with
+    | [n, t], _ => pure (n, false, t)
+    | _, [n, t] => pure (n, true, t)
+    | _, _ => fail "not an `n is (not) convertible to a T` line"
+  let n ← expect "n" (parseAzNat n)
+  let computed ← match t with
+    | "u8" => pure n.convertibleToUInt8
+    | "u16" => pure n.convertibleToUInt16
+    | "u32" => pure n.convertibleToUInt32
+    | "u64" => pure n.convertibleToUInt64
+    | "usize" => pure n.convertibleToUSize
+    | "i8" => pure n.convertibleToInt8
+    | "i16" => pure n.convertibleToInt16
+    | "i32" => pure n.convertibleToInt32
+    | "i64" => pure n.convertibleToInt64
+    | "isize" => pure n.convertibleToISize
+    | _ => fail s!"no AzNat convertibility test for {t}"
+  expectEq s!"convertible to a {t}" computed printed
 
 end Azurite.Oracle

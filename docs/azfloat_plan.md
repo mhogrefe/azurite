@@ -10498,3 +10498,51 @@ specification with an argument.
   transcendence of `B`).  Tests at fuel `0`: `B(1/5, 1/7)`, `B(2/3, 3/4)`, `B(−7/5, 22/9)`,
   `B(0.125, 0.25)`, `B(0.1, 0.3)`, `B(−1.5, 0.3125)`.  UNTIMED (the certified loop runs the
   same bracket; no change expected).
+
+## Planned: the functions of DLMF Chapter 7 (design note, 2026-12-13, NOT STARTED)
+
+DLMF §7.22 only points to methods (§6.18 analogues, trapezoidal rule, continued fractions,
+recursions). This note records how the Chapter 7 functions would be built on `AzBigExpFloat`
+with the usual `…Bracket` + Ziv loop + `Equiv/…` + `ZivSpec` pattern. Algorithms are derived from
+first principles, the user-supplied MCA §4.5, and our own DLMF formalization, not from
+MPFR/Malachite code.
+
+### Order and targets
+
+| Step | Function | Spec target (already in Lean) | Main method |
+|---|---|---|---|
+| 1 | `erf`, `erfc` (real) | `BZ.erf`, `BZ.erfc` (= DLMF `erf`/`erfc` by `erf_ofReal`, `erfc_ofReal`) | MCA Algorithm 4.2: series / asymptotic switch |
+| 2 | `erfcx x = e^{x²} erfc x` | same, times `exp` | asymptotic without `exp` for large `x`; series branch otherwise |
+| 3 | probability functions `P`, `Q` (§7.1) | `gaussP`, `gaussQ` (Section20) | `erfc(∓x/√2)/2`; the argument is not dyadic, so it needs a `…Rat`/scaled variant or an enclosure of `x/√2` |
+| 4 | Dawson `F` | `dawson` (Section2) | series 7.6 by binary splitting; asymptotic for large `x` (needs remainder bounds with sign, not yet formalized) |
+| 5 | `inverf`, `inverfc` | `inverf`, `inverfc` (Section17) | monotone inverse: bracket by evaluating `erf` at two dyadics (pattern of `LambertW`, `PsiZero`); starting values from 7.17.2 near 0 and 7.17.3 near ±1 |
+| 6 | Fresnel `C`, `S`; aux `f`, `g` | `fresnelCR`, `fresnelSR`; `fresnelAuxF/G` | series for small `x`; for large `x`, 7.5.3–7.5.4 with the 7.12.2–7.12.3 remainder bounds (Section12Fresnel/Rem) and exact `x² mod 4` reduction into `SinCosPi` |
+| 7 | `iⁿerfc` | `ierfc` (Section18) | `x < 0`: forward recursion 7.18.7 (stable); `x ≥ 0`: the minimal solution, via backward recursion or the continued fraction 7.18.13 for the ratios, times `erfc` |
+| 8 | Voigt `U`, `V`, Faddeeva `w`, complex `erf`/`erfc` | `voigtU`/`voigtV`, `faddeeva`, `erfc` | needs complex `exp` in `AzComplexFloat` first (MPC/rug conventions); then Laplace CF 7.9.3 for large `ℑ`, series otherwise; `U + iV` by 7.19.3 |
+| 9 | Goodwin–Staton `G` | `goodwinStaton` | after the Chapter 6 functions (`Ei`/`E₁`), which have no AzFloat implementation yet |
+
+### `erf`/`erfc`, the first step, in detail
+
+- **Small and moderate `|x|`:** the positive-term series 7.6.2 (MCA 4.23), `erf x = (2/√π) e^{−x²} ∑ 2ⁿx^{2n+1}/(2n+1)!!`.
+  - It has no cancellation, and the term ratio `2x²/(2n+3)` is rational for dyadic `x`.
+  - So the sum is exact binary splitting with `AzNat/HypSplit` (as for Catalan).
+  - Then one `exp` of the exact dyadic `−x²`, and `√π` from `SqrtPiBracket`.
+  - The truncation bound is a geometric tail once `2x²/(2n+3) < 1/2`. It needs a small new Lean lemma; `erfSeriesTerm_le_two_pow` covers the alternating series 4.22, not 4.23.
+- **Large `x`:** the asymptotic 4.37 with the bounds formalized in BZ Chapter 4.
+  - `erfc_eq_sum_add_rem`, `abs_erfcRem_le_abs_term` and `sign_erfcRem` give a two-sided bracket.
+  - `asymptotic_gives_bits` gives the switch point `(m + 4) ln 2 < x²`, with `m` the bits needed after the `erfc ≈ 2^{−λ}` saving.
+- **Signs and complements:**
+  - `erf(−x) = −erf x`.
+  - `erfc(−x) = 2 − erfc x`: no cancellation, since the value is ≥ 1.
+  - `erf x = 1 − erfc x` for large `x`: correct rounding only needs a bracket for `erfc`.
+  - `erfc x` for moderate `x > 0` from the series loses about `x²/ln 2` bits. Raise the working precision by that amount, as MCA does.
+  - Optional performance path: the continued fraction 7.9.1/7.9.2 (proven in Section9). It would still need a proof that consecutive convergents bracket the value for real `x > 0`.
+- **Exact cases:** `erf 0 = 0`, `erfc 0 = 1`, the limits at `±∞`, and NaN.
+- **Fuel:** every nonzero dyadic argument stays on fuel. Proving `erf r ∉ ℤ[1/2]` for rational `r ≠ 0` is not available, and (checked 2026-12-13, `docs/open_problems.md` 1.16/2.7) it does **not** follow from Siegel–Shidlovskii: that theorem gives the algebraic independence of `∫₀^α e^{−t²}dt` and `e^{−α²}` for algebraic `α ≠ 0` (through the E-function `M(½, 3/2, −w)` at `w = α²`; `e^{−z²}` itself is of exponential order 2 and is not an E-function), but `erf α = (2/√π)∫₀^α e^{−t²}dt`, and the independence of that integral from `π` is a Schanuel-type question, open to my knowledge. The same `√π` blocks `erfc`, `P`, `Q`, `iⁿerfc`, `inverf`, and `π` in the argument blocks `C`, `S`. Only Dawson's `F(α) = e^{−α²}∫₀^α e^{t²}dt` is `π`-free and would be fuel-free given a formalization of Siegel–Shidlovskii (not done anywhere, to my knowledge). So all specs follow the fuel-based `ZivSpec` pattern (sound / complete in the fuel limit / exact cases), like `eulerGamma`.
+
+### Formalization still needed before implementation
+
+- ~~The series 4.23 tail bound~~ DONE 2026-12-13: `Texts/BrentZimmermann/Chapter4/ErrorFunctionSeriesTail.lean` (`erfExpSum_bracket`, `erf_bracket`: for `x ≥ 0` and `r = 2x²/(2N+3) < 1`, `∑_{j<N} t_j ≤ S(x) ≤ ∑_{j<N} t_j + t_N/(1 − r)`; `erfExpSum_tail_le_two_pow`: the `j₀` criterion of `erfSeriesTerm_le_two_pow` applies via `(2N+1)‼ ≥ 2^N N!`).
+- Dawson asymptotic remainder bounds with sign (from 7.12 / `faddeeva`).
+- If `iⁿerfc` uses backward recursion: a proof that `iⁿerfc x` is the minimal solution of 7.18.7 for `x > 0`. The tail convergence `cfZ_tendsto_inner` and `ierfc_ne_zero` from Section18CF are the starting points.
+- For complex arguments: `AzComplexFloat` `exp` and its `Equiv`.

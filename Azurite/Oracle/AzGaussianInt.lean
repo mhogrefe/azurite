@@ -214,6 +214,38 @@ def checkGaussIntCmp (line : String) : Verdict := do
     | c => c
   expectEq "cmp" (orderingName c) (orderingName o)
 
+/-- For the polar order, whether a nonzero Gaussian integer has its argument in `(0, π]` (a positive
+imaginary part, or a zero imaginary part and a negative real part) rather than in `(-π, 0]`. -/
+def polarUpper (z : AzGaussianInt) : Bool :=
+  match AzInt.compare z.im 0 with
+  | .gt => true
+  | .lt => false
+  | .eq => AzInt.compare z.re 0 == .lt
+
+/-- The polar order of Malachite's `PolarComparableGaussianInteger`: norms first, then arguments in
+`(-π, π]`. Arguments are compared by half-plane, `(-π, 0]` before `(0, π]`, and within a half-plane,
+where any two arguments differ by less than `π`, by the sign of the cross product
+`x.re * y.im - x.im * y.re`, which is positive exactly when `y` is counterclockwise from `x`. -/
+def polarCompare (x y : AzGaussianInt) : Ordering :=
+  match AzNat.compare x.absSquared y.absSquared with
+  | .eq =>
+    if AzNat.compare x.absSquared 0 == .eq then .eq
+    else
+      let ux := polarUpper x
+      let uy := polarUpper y
+      if ux == uy then AzInt.compare 0 (x.re * y.im - x.im * y.re)
+      else if uy then .lt
+      else .gt
+  | c => c
+
+/-- `PolarComparableGaussianIntegerRef(&x).cmp(&PolarComparableGaussianIntegerRef(&y))`, printed as
+`x < y`, `x = y`, or `x > y`. -/
+def checkGaussIntPolarCmp (line : String) : Verdict := do
+  let (x, y, o) ← comparisonLine line
+  let x ← expect "x" (parseAzGaussianInt x)
+  let y ← expect "y" (parseAzGaussianInt y)
+  expectEq "polar_cmp" (orderingName (polarCompare x y)) (orderingName o)
+
 /-- The squared absolute value of an integer, `|x|²`, for comparing it with `absSquared`. -/
 def azIntAbsSquared (x : AzInt) : AzNat := AzNat.mul x.abs x.abs
 

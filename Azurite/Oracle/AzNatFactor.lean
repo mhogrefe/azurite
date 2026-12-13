@@ -14,6 +14,8 @@ import Azurite.AzNat.Factor.Moebius
 import Azurite.AzNat.Factor.DivisorSigma
 import Azurite.AzNat.Factor.Divisors
 import Azurite.AzNat.Factor.RamanujanTau
+import Azurite.AzNat.Factor.Radical
+import Azurite.AzNat.Factor.InverseTotient
 import Azurite.AzPolynomial.ToString
 import Azurite.AzMvPolynomial.ParsableCoeff.AzInt
 
@@ -263,6 +265,22 @@ def checkEulerPhi (line : String) : Verdict := do
   let r ← expect "r" (parseAzNat res)
   expectEq "euler_phi" (AzNat.totient n) r
 
+/-- `radical(n) = r`: `AzNat.radical`, proven to be Mathlib's `UniqueFactorizationMonoid.radical`
+(with `radical 0 = 1`). -/
+def checkRadical (line : String) : Verdict := do
+  let (args, res) ← expect "a `radical(n) = r` line" (functionCall line "radical")
+  let n ← onlyArg "radical" args
+  let r ← expect "r" (parseAzNat res)
+  expectEq "radical" (AzNat.radical n) r
+
+/-- `squarefree_part(n) = r`: `AzNat.squarefreePart`, proven to be the squarefree `s` with
+`n = s m²` (`0` for `n = 0`). -/
+def checkSquarefreePart (line : String) : Verdict := do
+  let (args, res) ← expect "a `squarefree_part(n) = r` line" (functionCall line "squarefree_part")
+  let n ← onlyArg "squarefree_part" args
+  let r ← expect "r" (parseAzNat res)
+  expectEq "squarefree_part" (AzNat.squarefreePart n) r
+
 /-- `moebius_mu(n) = r`: `AzNat.moebius`, proven to be Mathlib's `ArithmeticFunction.moebius`. -/
 def checkMoebiusMu (line : String) : Verdict := do
   let (args, res) ← expect "a `moebius_mu(n) = r` line" (functionCall line "moebius_mu")
@@ -309,6 +327,15 @@ def checkDivisors (line : String) : Verdict := do
   let ds ← expect "[d, ...]" ((parseList res).bind parseAzNats)
   let ds := if sorted then ds else ds.mergeSort (fun a b => compare a b != .gt)
   expectEq "divisors" (natListString (AzNat.divisors n)) (natListString ds)
+
+/-- `inverse_euler_phi(n) = [m, ...]`: `AzNat.inverseTotient`, proven to list every `m` with
+`φ(m) = n` (Mathlib's `Nat.totient`), in increasing order. -/
+def checkInverseEulerPhi (line : String) : Verdict := do
+  let (args, res) ← expect "an `inverse_euler_phi(n) = [m, ...]` line"
+    (functionCall line "inverse_euler_phi")
+  let n ← onlyArg "inverse_euler_phi" args
+  let ms ← expect "[m, ...]" ((parseList res).bind parseAzNats)
+  expectEq "inverse_euler_phi" (natListString (AzNat.inverseTotient n)) (natListString ms)
 
 /-- `ramanujan_tau(n) = t`, or `checked_ramanujan_tau::<T>(n) = Some(t)` or `None`, where the
 result has the signed type of `T`'s width: `AzNat.ramanujanTau`, proven to be the `n`th

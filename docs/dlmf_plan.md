@@ -3680,3 +3680,405 @@ Gap 4 of the §6.18 computation list.
 | residual `≤ 434831/α^{10}` (`α ≥ 100`) | `zero_residual_bound_explicit`, `zeroK`, `zeroK_eq` | |
 | 6.13.2 with constant `4·434831` for `k ≥ 32` | `dlmf_6_13_2_explicit`, `zero_asymp_core_explicit` (old `∃` forms kept as corollaries) | |
 | Newton from 6.13.2 converges quadratically for every `k ≥ 32` | `dlmf_6_18_iii_explicit` (`K₀ = 32`; `4·434831/α⁹ ≤ 1/6` since `α ≥ 100`) | |
+
+## Chapter 7: Error Functions, Dawson's and Fresnel Integrals
+
+### §7.2(i) Error Functions (`Azurite/Texts/DLMF/Chapter7/Section2.lean`) — COMPLETE 2026-12-12
+
+`erf` is the segment integral from `0`; `erfc` the integral along the horizontal ray from `z`
+(convergent for every `z`; DLMF does not name the path, any path to `∞` inside
+`|ph t| ≤ π/4 − δ` gives the same value).  `erfPrim z = ∫_0^z e^{−t²} dt` is the entire primitive
+used throughout (Mathlib has no error function).  `z → ∞` in a sector is the filter
+`cobounded ℂ ⊓ 𝓟 (erfSector δ)`.
+
+| Equation | Lean | Main tools |
+|---|---|---|
+| 7.2.1 | `erf` (definition), `erf_eq`, `erfPrim`, `hasDerivAt_erfPrim`, `hasDerivAt_erf`; real values `erf_ofReal` (= `BZ.erf`) | `Differentiable.isExactOn_univ` (Mathlib Morera), `segment_eq_sub` (§6.2) |
+| 7.2.2 | `erfc` (definition), `dlmf_7_2_2` (`erfc = 1 − erf`, every `z`), `dlmf_7_2_2_contour` (any contour from `z` to `∞` in `\|ph t\| ≤ π/4 − δ`), `integrableOn_erfc`, `erfc_ofReal` (= `BZ.erfc`) | `integral_shift_eq_sub` (§6.2), `tendsto_erfPrim_add` (vertical estimate), `intervalIntegral_tendsto_integral_Ioi`, `contourIntegral_eq_sub_of_hasDerivAt` |
+| 7.2.3 | `faddeeva` (definition), `dlmf_7_2_3` (`w(z) = e^{−z²} erfc(−iz)`) | `integral_exp_sq_eq` (`∫_0^z e^{t²} = i ∫_0^{−iz} e^{−t²}`) |
+| "entire functions" | `dlmf_7_2_i_erf_entire`, `dlmf_7_2_i_erfc_entire`, `dlmf_7_2_i_faddeeva_entire`, `dlmf_7_2_ii_dawson_entire` | |
+| 7.2.4 | `dlmf_7_2_4_erf`, `dlmf_7_2_4_erfc` (`δ > 0`); `erfSector`, `erfSector_bounds` (`ℜz ≥ cos θ \|z\|`, `ℜz² ≥ cos 2θ \|z\|²`), `tendsto_erfPrim_sector` | `norm_erfPrim_sub_re_le` (`\|∫_x^{x+iy} e^{−t²}\| ≤ \|y\| e^{−(x²−y²)}`), `integral_gaussian_Ioi`, `tendsto_norm_cobounded_atTop` |
+
+### §7.2(ii) Dawson's Integral (`Azurite/Texts/DLMF/Chapter7/Section2.lean`) — COMPLETE 2026-12-12
+
+| Equation | Lean | Main tools |
+|---|---|---|
+| 7.2.5 | `dawson` (definition), `dawson_eq` (`F(z) = i e^{−z²} ∫_0^{−iz} e^{−t²} dt`), entire: `dlmf_7_2_ii_dawson_entire` | `integral_exp_sq_eq` |
+
+### §7.2(iii) Fresnel Integrals (`Azurite/Texts/DLMF/Chapter7/Section2Fresnel.lean`) — COMPLETE 2026-12-12
+
+Everything reduces to the error function by the rotation `κ = (√π/2)(1 − i)`, `κ² = −πi/2`:
+`P(z) = ∫_0^z e^{πit²/2} dt = (∫_0^{κz} e^{−t²} dt)/κ` (`fresnelP_eq`).  `𝓕` is defined along the ray
+from `z` in the direction `e^{πi/4}` (convergent for every `z`).  **Path note:** DLMF's
+`∫_z^∞` needs a path into `0 < ph t < π/2`; the horizontal ray works for `ℑz ≥ 0` (conditionally
+on the real axis) and is proved there; for `ℑz < 0` the integrand grows along it.
+
+| Equation | Lean | Main tools |
+|---|---|---|
+| 7.2.6 | `fresnelF` (definition), `fresnelF_eq_erfc` (`𝓕(z) = ((1 + i)/2) erfc(κz)`), `fresnelF_eq` (`𝓕 = (1 + i)/2 − P`), `dlmf_7_2_6_contour` (contours to `∞` in `δ ≤ ph t ≤ π/2 − δ`), `dlmf_7_2_6_horizontal` (`lim ∫_0^R e^{πi(z+s)²/2} ds`, `ℑz ≥ 0`) | `integral_comp_mul_left_Ioi`, `arg_fresnelκ_mul` (`ph κz = ph z − π/4`), `tendsto_fresnelκ_mul`, `norm_fresnelP_sub_le` (`\|∫_u^{u+iy}\| ≤ 1/(πu)`, `y ≥ 0`) |
+| 7.2.7 | `fresnelC` (definition), `fresnelC_eq` (= `originSegInt`), `hasDerivAt_fresnelC`, `fresnelC_ofReal` | `hasDerivAt_originSegInt` (segment integral of an entire function is a primitive) |
+| 7.2.8 | `fresnelS` (definition), `fresnelS_eq`, `hasDerivAt_fresnelS`, `fresnelS_ofReal`; `fresnelP_eq_C_add_S` (`P = C + iS`) | `Complex.exp_mul_I` |
+| "entire functions" | `dlmf_7_2_iii_entire` (`𝓕`, `C`, `S`, `f`, `g`) | |
+| 7.2.9 | `dlmf_7_2_9_C`, `dlmf_7_2_9_S` | `tendsto_integral_cos_mul_sq`, `tendsto_integral_sin_mul_sq` (Table 1.14.2 rows 7–8) |
+
+### §7.2(iv) Auxiliary Functions (`Azurite/Texts/DLMF/Chapter7/Section2Fresnel.lean`) — COMPLETE 2026-12-12
+
+| Equation | Lean | Main tools |
+|---|---|---|
+| 7.2.10 | `fresnelAuxF` (definition; entire in `dlmf_7_2_iii_entire`) | |
+| 7.2.11 | `fresnelAuxG` (definition; entire in `dlmf_7_2_iii_entire`) | |
+
+### §7.2(v) Goodwin–Staton Integral (`Azurite/Texts/DLMF/Chapter7/Section2Fresnel.lean`) — COMPLETE 2026-12-12
+
+| Equation | Lean | Main tools |
+|---|---|---|
+| 7.2.12 | `goodwinStaton` (definition), `dlmf_7_2_12_integrable` (`\|ph z\| < π`), `goodwinStaton_differentiableOn` (analytic there) | `norm_add_ge_of_slitPlane` (`\|t + z₀\| ≥ max(ℜz₀, \|ℑz₀\|)`), `hasDerivAt_integral_of_dominated_loc_of_deriv_le` |
+
+### §7.3 Graphics (`Azurite/Texts/DLMF/Chapter7/Section3.lean`) — DONE 2026-12-12
+
+Figure content only (no numbered equations), as in §4.3, §5.3 and §6.3.  No decimals are claimed
+by the captions (the maximum of `F` and the extrema of `C`, `S` are located, not evaluated).
+
+| Figure | Lean | Main tools |
+|---|---|---|
+| 7.3.1 (`erfc x`, `erfc(10x)`) | `erfc_ofReal` (real values), `dlmf_7_3_F1_anti`, `dlmf_7_3_F1_zero`, `dlmf_7_3_F1_symm` (`erfc(−x) = 2 − erfc x`), `dlmf_7_3_F1_top`, `dlmf_7_3_F1_bot`, `dlmf_7_3_F1_bounds` (`0 < erfc < 2`), `dlmf_7_3_F1_inflection` (concave for `x ≤ 0`, convex for `x ≥ 0`), `dlmf_7_3_F1_scale` (slope `−20/√π` vs `−2/√π` at `0`); `BZ_erfc_eq`, `hasDerivAt_BZ_erfc` | `Continuous.integral_hasStrictDerivAt`, `strictAnti_of_deriv_neg`, `StrictMonoOn.strictConvexOn_of_deriv`, `Antitone.le_of_tendsto` |
+| 7.3.2 (Dawson's `F(x)`) | `dawsonR`, `dawson_ofReal`, `hasDerivAt_dawsonR` (`F′ = 1 − 2xF`), `dawsonR_neg`, `dawsonR_zero`, `dawsonR_pos`, `dawsonR_le` (`F(x) ≤ 1/x`), `dlmf_7_3_F2_top`, **`dlmf_7_3_F2_max`** (strictly increasing on `[0, c]`, strictly decreasing on `[c, ∞)`); `dawson_h_pos` (`h = 2xF − 1 ≥ 0` once ⇒ `> 0` after) | `image_le_of_deriv_right_lt_deriv_boundary'` (comparison), `IsLocalMin.hasDerivAt_eq_zero`, `IsCompact.exists_isMaxOn`, `IsLocalMax.hasDerivAt_eq_zero` |
+| 7.3.3 (`C(x)`, `S(x)`) | `fresnelCR`, `fresnelSR`, `dlmf_7_3_F3_zero`, `dlmf_7_3_F3_stationary` (`√(2k+1)`, `√(2k)`), **`dlmf_7_3_F3_C_extrema`**, **`dlmf_7_3_F3_S_extrema`** (maxima above `½` decreasing, minima below `½` increasing); `integral_sqrt_subst` (`t = √u`), `fresnelStep`, `fresnelStep_strictAnti`, `fresnelCR_step`, `fresnelSR_step`, `fresnelCR_alternating`, `fresnelSR_alternating`, `fresnelCR_neg`, `fresnelSR_neg` | `alternating_bounds` (§6.3), `intervalIntegral.integral_comp_mul_deriv`, `Real.cos_add_nat_mul_pi`, `Real.sin_add_nat_mul_pi` |
+| 7.3.4 (`\|𝓕(x)\|²`) and caption | `dlmf_7_3_F4` (`(½ − C)² + (½ − S)²`), `dlmf_7_3_F4_zero` (`½`), `dlmf_7_3_F4_top` (`→ 0`), `dlmf_7_3_F4_bot` (`→ 2`); Fresnel's 1818 interference pattern: history | `fresnelF_eq`, `fresnelP_eq_C_add_S` |
+| 7.3.5 (`\|erf(x + iy)\|`) | `dlmf_7_3_F5_conj` (`y ↦ −y` and `z ↦ −z`), `erf_neg`, `erf_conj`, `dlmf_7_3_F5_imag` (`\|erf(iy)\| → ∞`), `erfPrim_mul_I`; "compare §7.13(i)" (zeros): §7.13 | `integral_conj`, `Complex.exp_conj`, `integral_exp_sq_eq` |
+| 7.3.6 (`\|erfc(x + iy)\|`) | `dlmf_7_3_F6_conj`, `erfc_conj`, `dlmf_7_3_F6_imag`; "compare §§7.12(i), 7.13(ii)": later sections | |
+
+### §7.4 Symmetry (`Azurite/Texts/DLMF/Chapter7/Section4.lean`) — COMPLETE 2026-12-12
+
+All for every complex `z`.
+
+| Equation | Lean | Main tools |
+|---|---|---|
+| 7.4.1 | `dlmf_7_4_1` | `erf_neg` (§7.3: the segment integral is odd) |
+| 7.4.2 | `dlmf_7_4_2` | `dlmf_7_2_2` |
+| 7.4.3 | `dlmf_7_4_3` | `dlmf_7_2_3`, `dlmf_7_4_2` |
+| 7.4.4 | `dlmf_7_4_4` | `dawson_eq`, `erfPrim_neg` |
+| 7.4.5 | `dlmf_7_4_5_C`, `dlmf_7_4_5_S` | `intervalIntegral.integral_neg` |
+| 7.4.6 | `dlmf_7_4_6_C`, `dlmf_7_4_6_S` | `(izs)² = −(zs)²`, `Complex.cos_neg`, `Complex.sin_neg` |
+| 7.4.7 | `dlmf_7_4_7_f`, `dlmf_7_4_7_g` | `Complex.exp_mul_I`, `Complex.cos_sub`, `Complex.sin_sub`, `cos_sin_pi_div_four_complex` |
+| 7.4.8 | `dlmf_7_4_8_f`, `dlmf_7_4_8_g` | `dlmf_7_4_5_*`, `Complex.cos_add`, `Complex.sin_add`, `sqrt_two_mul_self_complex` |
+
+### §7.5 Interrelations (`Azurite/Texts/DLMF/Chapter7/Section5.lean`, `Section5Goodwin.lean`) — COMPLETE 2026-12-12
+
+7.5.1–7.5.10 hold for every complex `z`. 7.5.11–7.5.12 are proved for every real `x`, although DLMF states them for `x ≥ 0`. For 7.5.13 DLMF asks `x > 0`.
+
+| Equation | Lean | Main tools |
+|---|---|---|
+| 7.5.1 | `dlmf_7_5_1` (both equalities) | `dlmf_7_2_3`, `dawson_eq`, `erfPrim_mul_I` |
+| 7.5.2 | `dlmf_7_5_2` | `fresnelF_eq`, `fresnelP_eq_C_add_S` |
+| 7.5.3–7.5.4 | `dlmf_7_5_3`, `dlmf_7_5_4` | definitions of `f`, `g` |
+| 7.5.5 | `dlmf_7_5_5` | `cexp_fresnel_pm` |
+| 7.5.6 | `dlmf_7_5_6_plus`, `dlmf_7_5_6_minus` | `Complex.sin_sq_add_cos_sq` |
+| 7.5.7 | `fresnelκ` (`ζ = ½√π(1 − i)z`), `fresnelκ'` (`ζ = ½√π(1 + i)z`), `fresnelκ'_sq` | — |
+| 7.5.8 | `dlmf_7_5_8_plus`, `dlmf_7_5_8_minus` | `originSegInt_cexp_neg_sq` (`∫_0^1 e^{−(kzs)²} z ds = erfPrim(kz)/k`), `fresnelC_sub_S` |
+| 7.5.9 | `dlmf_7_5_9_plus`, `dlmf_7_5_9_minus` | `faddeeva_I_mul` (`w(iζ) = e^{ζ²} erfc ζ`) |
+| 7.5.10 | `dlmf_7_5_10_plus`, `dlmf_7_5_10_minus` | `dlmf_7_5_6_*`, `dlmf_7_5_9_*` |
+| 7.5.11 | `dlmf_7_5_11` (real `f`, `g`: `fresnelAuxFR`, `fresnelAuxGR`, `fresnelAuxF_ofReal`) | `dlmf_7_3_F4` |
+| 7.5.12 | `dlmf_7_5_12` | `fresnelCR_neg`, `fresnelSR_neg`, `Real.cos_add` |
+| 7.5.13 | `dlmf_7_5_13` (`goodwinStatonR_eq`, real form with `goodwinRhs`) | Both sides solve `y′ + 2xy = √π − 1/x`: `hasDerivAt_goodwinStatonR` (differentiation under the integral, then integration by parts `integral_gs_two`) and `hasDerivAt_goodwinRhs` (`F′ = 1 − 2xF`, `hasDerivAt_Ei`). `goodwin_diff_const`: `e^{x²}(G − rhs)` is constant. As `x → 0+`, both sides are `−ln x − γ/2 + o(1)`: `tendsto_goodwinStatonR_add_log` (split at `1`, dominated convergence) and `tendsto_goodwinRhs_add_log` (`Ei = γ + ln − Ein(−·)`). The constant comes from `goodwin_const` (`Ein(t²)`, `E₁(t²)` primitives) |
+
+### §7.6 Series Expansions (`Azurite/Texts/DLMF/Chapter7/Section6.lean`) — §7.6(i) COMPLETE 2026-12-12, §7.6(ii) DEFERRED
+
+All series converge for every complex `z`; each is stated as a `HasSum` or with its summability proved.
+
+| Equation | Lean | Main tools |
+|---|---|---|
+| 7.6.1 | `dlmf_7_6_1` | `hasSum_originSegInt` (termwise integration along `[0, z]` by dominated convergence), `hasSum_cexp_neg_sq` |
+| 7.6.2 | `dlmf_7_6_2` | `hasSum_cexp_sq_mul_erfPrim` (integrate `e^{z²(1−s²)} z` termwise), §4.24 `integral_one_sub_sq_pow` + `arctanEulerCoeff_eq` (`= 2ⁿ n!/(2n+1)!!`) |
+| 7.6.3 | `dlmf_7_6_3` | even terms `e^{−z²}`, odd terms from 7.6.2 at `iz` with `Gamma_half_odd` (`Γ(k + 3/2) = √π (2k+1)!!/2^{k+1}`), `HasSum.even_add_odd` |
+| 7.6.4 | `dlmf_7_6_4` | `hasSum_originSegInt`, `Complex.hasSum_cos` |
+| 7.6.5 | `dlmf_7_6_5` (series `fresnelSerA`, `fresnelSerB`, summable by `fresnel_series_pm`) | 7.5.8 ± and 7.6.2 at `ζ = ½√π(1 ∓ i)z` (`hasSum_erf_mul_rot`), even/odd split `fresnelSer_split` |
+| 7.6.6 | `dlmf_7_6_6` | `hasSum_originSegInt`, `Complex.hasSum_sin` |
+| 7.6.7 | `dlmf_7_6_7` | as 7.6.5 |
+| 7.6.8–7.6.11 | DEFERRED | They need the modified spherical Bessel functions `i⁽¹⁾ₙ` and the spherical Bessel functions `jₙ` (§10.47), plus Chebyshev `T_{2n+1}` (§18.3, available in Mathlib) for 7.6.9. Revisit after Chapter 10 §10.47. |
+
+### §7.7 Integral Representations (`Section7.lean`, `Section7Analytic.lean`, `Section7Aux.lean`, `Section7Barnes.lean`) — COMPLETE 2026-12-13
+
+Shared tools:
+- `integral_exp_neg_add_mul_sq`: `∫_0^∞ e^{−(ζ+αs)²} α ds = (√π/2) erfc ζ` for `|ℑα| < ℜα`.
+- `tendsto_mul_erfSector`: paths `r(x) g(x)` with `g → α` run into an erf sector.
+- The principal square root for `ℜa > 0`: `cpow_half_props`, `cpow_half_eq_of_sq`, `cpow_half_pi_div`.
+- The identity theorem along a sequence: `eqOn_of_seq`.
+- Holomorphic parametric integrals: `differentiableOn_integral_of_holo` (§5.12).
+- Sector helpers: `abs_arg_lt_pi_div_four`, `abs_im_lt_re_of_abs_arg_lt`, `isOpen_sector`, `isPreconnected_sector`.
+
+| Equation | Lean | Main tools |
+|---|---|---|
+| 7.7.1 | `dlmf_7_7_1` (`|ph z| ≤ π/4`) | `dlmf_7_7_1_of_lt`: `e^{−λ²z²}∫ + √π erfPrim(λz)` has `λ`-derivative 0 (`integral_gauss_rot`); closed sector by continuity along `z + ε` |
+| 7.7.2 | `dlmf_7_7_2`, `dlmf_7_7_2_half` (`ℑz > 0`) | on `z = iy`: 7.7.1 after `t = ys` (`integral_gs_imag`); `differentiableOn_integral_gs_im`, `eqOn_of_seq`; first form by `t ↦ −t` |
+| 7.7.3 | `dlmf_7_7_3` (`ℜa > 0`) | `a = 1`: the horizontal-ray definition of erfc with 7.2.3 and 7.5.1 (`integral_exp_neg_sq_add_two_I_mul`); real `a`: `t = s/√a`; continuation in `a` |
+| 7.7.4 | `dlmf_7_7_4` (`ℜa, ℜz > 0`) | `dlmf_7_7_4_real`: `t = s² + 2zs` and 7.7.6; continuation in `z` (`dlmf_7_7_4_real_a`, bound `|t + z²| ≥ (ℜz)²`), then in `a` |
+| 7.7.5 | `dlmf_7_7_5`, for every complex `a` (DLMF: `ℜa > 0`); `integral_exp_neg_sq_div_one_add_sq`, for any `b` | `∫_0^1 e^{−λ²b²(1+t²)}/(1+t²) + (π/4)erf(λb)²` is constant |
+| 7.7.6 | `dlmf_7_7_6` (`ℜa > 0`) | complete the square (`integral_exp_neg_quadratic_Ioi`) |
+| 7.7.7 | `dlmf_7_7_7` (`x > 0`, `|ph a| < π/4`, any `b`) | `hasDerivAt_erfcPairRhs` (derivative `−e^{−a²x²−b²/x²}`), `tendsto_erfcPairRhs_atTop` |
+| 7.7.8 | `dlmf_7_7_8` (`|ph a|, |ph b| < π/4`) | `x → 0+` in 7.7.7 with 7.4.2 |
+| 7.7.9 | `dlmf_7_7_9` (real `x`), `dlmf_7_7_9_complex` (along `[0, z]`) | `hasDerivAt_erf_primitive` |
+| 7.7.10–7.7.11 | `dlmf_7_7_10`, `dlmf_7_7_11` (`|ph z| ≤ π/4`) | `t = s²` (`integral_subst_sq_Ioi`); `fresnelInt_real` (partial fractions in `s⁴+1`, 7.7.2 at `iκx`, `iκ'x` via `integral_gauss_div_sq_sub`, 7.5.10); `fresnelInt_of_lt` (identity theorem), `fresnelInt_of_le` (continuity) |
+| 7.7.12 | `dlmf_7_7_12` (the 7.2.6 path), `dlmf_7_7_12_horizontal` (`ℑz ≥ 0`) | 7.5.5 |
+| 7.7.13 | `dlmf_7_7_13` (`0 < c < ¼`, `z ≠ 0`, `|ph z| < π/4`) | `mellin_fresnelIntK` (Fubini; `integral_cpow_gauss`, `integral_cpow_div_pow_four` from 5.12.3), `mellin_zetaComp` (`ζ = π²x⁴/16`, `mellin_comp_rpow`, duplication 5.5.5, `mb_const`), `zetaComp_inversion` (1.14.35), `differentiableOn_mb_of_bound`, `barnes_continuation` |
+| 7.7.14 | `dlmf_7_7_14` (`0 < c < ¾`, `z ≠ 0`, `|ph z| < π/4`) | as 7.7.13 with `k = 2` |
+| 7.7.15–7.7.16 | `dlmf_7_7_15`, `dlmf_7_7_16` (`ℜa > 0`) | `integral_exp_neg_mul_add_I_sq` (`t = √(π/2)s`, horizontal 7.2.6 at `iz`, 7.5.5, 7.4.7 via `fresnelAux_I_mul`), `integral_exp_neg_mul_sub_I_sq` (conjugation: `fresnelAuxF_conj`, `fresnelAuxG_conj`) |
+
+Notes:
+- 7.7.13–7.7.14: DLMF states no range for `z`. With the principal branch of `ζ^{−s}` the formulas need `|ph z| < π/4` (and `z ≠ 0`). The right side depends only on `z⁴`, while `f(−x) ≠ f(x)` (7.4.8), so they cannot hold for all `z`.
+- 7.7.5 holds for every complex `a`.
+
+### §7.8 Inequalities (`Azurite/Texts/DLMF/Chapter7/Section8.lean`) — COMPLETE 2026-12-13
+
+Mills' ratio `millsRatio x = e^{x²} millsTail x`, where `millsTail x = ∫_x^∞ e^{−t²} = (√π/2) erfc x` (`millsTail_eq`). Comparison principle: `h = e^{−x²}g − millsTail` has `h′ = e^{−x²}(g′ − 2xg + 1)` and `h → 0`. This gives `millsRatio_lt_of` / `lt_millsRatio_of`, and `pos_of_sign_change` when `h(0) = 0` and `h′` changes sign once.
+
+| Equation | Lean | Main tools |
+|---|---|---|
+| 7.8.1 | `millsRatio` (definition) | — |
+| 7.8.2 | `dlmf_7_8_2` (upper bound strict for `x > 0`) | `millsSqrt c x = (√(x²+c) − x)/c`; the sign of `g′ − 2xg + 1` is that of `c(c−1)² − c(2−c)x²` (`millsSqrt_sign`): always `+` for `c = 2`, one sign change for `c = 4/π` |
+| 7.8.3 | `dlmf_7_8_3` (lower bound strict for `x > 0`) | lower: `g′−2xg+1 = (k²+2kx−2)/(2x+k)²`, `k = 2/√π`, one sign change; upper: `−x²/(x+1)²` |
+| 7.8.4 | `dlmf_7_8_4` (`x > −√2/2`) | `g′−2xg+1 = 2(x³+3x−√(x²+4)(1+x²))/(√(x²+4)(3x+√(x²+4))²) < 0` |
+| 7.8.5 | `dlmf_7_8_5` | `lt_millsRatio_rat` (`g′−2xg+1 = 24/(4x⁴+12x²+3)²`), `millsRatio_lt_rat` (`−60/(x²(4x⁴+20x²+15)²)`); outer inequalities polynomial |
+| 7.8.6 | `dlmf_7_8_6` | three nested derivative-positivity steps (`pos_of_deriv_pos`) |
+| 7.8.7 | `dlmf_7_8_7` | `sinh_lt_mul_expSqInt`, `mul_expSqInt_lt` (nested derivative positivity) |
+| text after 7.8.7 | `dawsonR_div_sqrt_strictAnti` (`F/√(1−e^{−2x²})` strictly decreasing on `x > 0`) | equals `E/√(e^{2x²}−1)`; derivative sign is the lower bound in 7.8.7 |
+| 7.8.8 | `dlmf_7_8_8` (Pólya) | `G = 1 − e^{−4x²/π} − erf²` has `G′ = (4/√π)e^{−x²}P`, `P′ = (2/√π)e^{−x²}Φ`; `exists_sign_change` twice, then `pos_of_sign_change` |
+
+### §7.9 Continued Fractions (`Azurite/Texts/DLMF/Chapter7/Section9.lean`) — COMPLETE 2026-12-13
+
+Method: §5.10's `SymWeight` theory with the Gaussian weight `gaussSW` (`e^{−x²}`), as in §6.9.
+- Recurrence coefficients `λₙ = n/2` (`gaussSW_lam`), via the closed forms `T(n, n+2j) = √π (n+2j)!/(2ⁿ4ʲj!)` (`gaussT_closed`). The moments come from `Gamma_nat_add_half'`.
+- `w(z) = (i/π) G(z)` (`faddeeva_eq_G`, from 7.7.2) and `√π e^{z²} erfc z = (i/√π) G(iz)` (`sqrt_pi_exp_erfc_eq_G`).
+- Convergence from `tendsto_qz_div_pz_of_not_summable` (`∑ 1/√λₙ = ∞`).
+
+| Equation | Lean | Main tools |
+|---|---|---|
+| 7.9.1 | `dlmf_7_9_1` (`ℜz > 0`): no zero denominators, converges | `erfcCF_canonical` (J→S contraction at `ζ = iz`), `sCF_nonzero_aux` (generic S-fraction value regions) |
+| 7.9.2 | `dlmf_7_9_2` (`ℜz > 0`) | `erfcCF2_canonical` (denominators `(−2)ⁿP₂ₙ(ζ)`, even-index recurrence `gaussSW_pz_even`); value regions from the tail identity `T′ₖ = 2(S₂ₖ₋₁ + k − 1)`: `erfcCF2_nonzero_aux`, `regA_of_good` |
+| 7.9.3 | `dlmf_7_9_3` (`ℑz > 0`; the fraction converges to `(√π/i) w(z)`) | `wCF_canonical` (`Pₙ(z)`, `Qₙ(z)/√π`), `wCF_nonzero` (tails stay in the upper half-plane) |
+
+### §7.10 Derivatives (`Azurite/Texts/DLMF/Chapter7/Section10.lean`) — COMPLETE 2026-12-13
+
+| Equation | Lean | Main tools |
+|---|---|---|
+| 7.10.1 | `dlmf_7_10_1` (as an identity of `iteratedDeriv (n+1) erf`) | induction with `physHermite_succ` (`H_{n+1} = 2xHₙ − Hₙ′`, Ch. 1 §18.3 file), `Polynomial.hasDerivAt_aeval` |
+| 7.10.2 | `dlmf_7_10_2` | definition 7.2.3, `hasDerivAt_originSegInt` |
+| 7.10.3 | `dlmf_7_10_3` | induction: differentiate the identity (`hasDerivAt_iteratedDeriv_faddeeva`, `HasDerivAt.unique`) |
+| 7.10.4 | `dlmf_7_10_4` | `hasDerivAt_fresnelC/S`, `sin² + cos² = 1` |
+
+### §7.11 Relations to Other Functions (`Azurite/Texts/DLMF/Chapter7/Section11.lean`) — DONE 2026-12-13 except 7.11.5
+
+New definitions, each from DLMF's own formula:
+- `incGammaLower` (8.2.1 along `[0, z]`).
+- `kummerM` (13.2.2, series).
+- `hypergeomPFQ` (16.2.1, series).
+
+`Γ(a, z)` is §6.11's `incGammaUpper`, and `E_p` is §2.11's `genExpInt` at `w = ln z²`. 7.11.1–7.11.3 hold only for `ℜz > 0`; DLMF states no condition (errata).
+
+| Equation | Lean | Main tools |
+|---|---|---|
+| 7.11.1 | `dlmf_7_11_1` (`ℜz > 0`); `dlmf_7_11_1_neg` (fails at `z = −1`) | substitution `s = u²` (`integral_image_eq_integral_abs_deriv_smul`), `cpow_half_eq_of_sq` |
+| 7.11.2 | `dlmf_7_11_2` (`ℜz > 0`); `dlmf_7_11_2_neg` | 7.7.4 at `a = 1` |
+| 7.11.3 | `dlmf_7_11_3` (`ℜz > 0`) | `eiP_half_log_sq`: both sides have derivative `−2e^{−z²}` on `ℜz > 0` and tend to `0` at `+∞` |
+| 7.11.4 | `dlmf_7_11_4` (both forms, all `z`) | 7.6.1, 7.6.2 termwise; `ascPochhammer_eval_div`, `ascPochhammer_three_halves` |
+| 7.11.5 | DEFERRED like 6.11.2–6.11.3: needs Kummer's `U` (13.2.6). Plan: once `U` exists, prove 13.6.6 `U(a, a, z) = e^z Γ(1 − a, z)` and Kummer's transformation `U(a, b, z) = z^{1−b} U(a − b + 1, 2 − b, z)`, then combine with 7.11.2 | |
+| 7.11.6 | `dlmf_7_11_6` (both forms) | 7.11.4 at `κz` with 7.5.8 (`dlmf_7_5_8_plus`, `fresnelκ_factor`) |
+| 7.11.7 | `dlmf_7_11_7` (`C` and `S`) | 7.6.4, 7.6.6 termwise; `ascPochhammer_half_mul_factorial`, `ascPochhammer_three_halves_mul_factorial` |
+
+### §7.12 Asymptotic Expansions (`Azurite/Texts/DLMF/Chapter7/Section12.lean`, `Section12Fresnel.lean`, `Section12FresnelRem.lean`) — COMPLETE 2026-12-13
+
+Method for §7.12(i), following DLMF's own pointer (7.11.3 + §2.11):
+- `√π erfc(eᵛ) = eiP(½, 2v)` for every `v` (`sqrt_pi_mul_erfc_exp`). Both sides are entire, and 7.11.3 gives agreement for `|ℑv| < π/2`.
+- The exact remainder after `n` terms is `(−1)ⁿ(½)ₙ eiP(½+n, 2v)/√π` (`erfc_exp_sub_erfcAsymp`, from `eiP_expansion`).
+
+Method for 7.12.2–7.12.3: 7.5.10 with the uniform 7.12.1 at `ζ = κz`, `ζ' = κ'z` (`ph ζ = ph z ∓ π/4`). This replaces Watson's lemma.
+
+The "∼" statements are proved with explicit remainder bounds `C·(order)` valid for every `z ≠ 0` in the closed sector (not only as `z → ∞`).
+
+| Equation | Lean | Main tools |
+|---|---|---|
+| 7.12.1 (both) | `dlmf_7_12_1` (`\|ph z\| ≤ 3π/4 − δ`, remainder `≤ C\|e^{−z²}\|/\|z\|^{2n+1}`) | `norm_erfc_exp_sub_erfcAsymp_le` (`norm_eiP_le_sector` at `w = 2v`); `erfc(−z) = 2 − erfc z` |
+| text after 7.12.1, `\|ph z\| ≤ π/4` | `dlmf_7_12_1_remainder_right` (`≤` first neglected term) | `norm_eiP_half_le_ray`, ray `e = e^{−2i ph z}` |
+| text, `π/4 ≤ \|ph z\| < π/2` | `dlmf_7_12_1_remainder_left` (`csc(2\|ph z\|)` times) | ray `e = ∓i`, `im_sq_eq` |
+| text, `ph z = 0` | `dlmf_7_12_1_remainder_real` (real, sign `(−1)ⁿ`, bounded) | `eiP_eq_ray` with `e = 1` |
+| text: re-expansions via §2.11(ii)–(iv) and 7.11.3 | pointer; `sqrt_pi_mul_erfc_exp` is the needed bridge to `eiP`/`E_{1/2}` | |
+| 7.12.2 | `dlmf_7_12_2` (`\|ph z\| ≤ π/2 − δ`, `O(\|z\|^{−4n−1})`) | `fresnel_combine_F` (even/odd pairing), `fresnel_rem_bound` |
+| 7.12.3 | `dlmf_7_12_3` (`O(\|z\|^{−4n−3})`) | `fresnel_combine_G` |
+| 7.12.4 + 7.12.6 | `dlmf_7_12_4` (`\|ph z\| < π/4`, `z ≠ 0`; `fresnelRemF` is 7.12.6) | 7.7.10 in `s = √t` (`fresnelIntA`), `fresnelRem_expansion` (`geom_inv_sq_add_one` at `s²`), `fresnel_moment` (5.9.1, `Gamma_half_add_nat`) |
+| 7.12.5 + 7.12.7 | `dlmf_7_12_5` (`fresnelRemG` is 7.12.7) | same with `fresnelIntB` |
+| text, `\|ph z\| ≤ π/8` | `dlmf_7_12_ii_remainder_right` | path rotated to `ph s = −ph z` (`integral_rotRay_eq`), `norm_fresnelRemInt_le`, `fresnel_moment_real` (rotated moment = first neglected term at `\|z\|`) |
+| text, `π/8 ≤ \|ph z\| < π/4` | `dlmf_7_12_ii_remainder_left` (`\|csc(4 ph z)\|` times) | `norm_polar_pow_four_add_one_ge` |
+| text, `ph z = 0` | `dlmf_7_12_ii_remainder_real` | |
+| text: other phase ranges via 7.4.7–7.4.8; exponentially-improved via 7.5.7, 7.5.10, §7.12(i) | pointers (7.12.2–7.12.3 are already proved on `\|ph z\| ≤ π/2 − δ` through 7.5.10) | |
+| §7.12(iii) | no formula stated (reference to Olver 1997b, p. 115 only) | |
+
+Typographic note: 7.12.5 as printed has a stray comma before `+R_n^{(g)}(z)`.
+
+### §7.13 Zeros (`Azurite/Texts/DLMF/Chapter7/Section13*.lean`) — COMPLETE 2026-12-13 up to the 10D tables (user decision 2026-12-13: do the asymptotics with DLMF's exact index fully)
+
+Method (§7.13(i)–(ii)):
+- **Counting:** argument principle on squares `[0, X]²` of `u = e^{−iπ/4}v`, `X² = 2πN − 5π/4` (`Section13Rect`: rectangle phase principle from 1.10.9; `Section13Phase`: `HasPhase` calculus, edge-by-edge gluing).
+  - Bottom/left edges exact through the Fresnel integrals (`erf(e^{iπ/4}r) = (1+i)(C − iS)`, `erfc(e^{−iπ/4}r) = (1−i)e^{iπτ²/2}(g + if)`).
+  - Right/top edges through 7.12.1 (`right_edge_phase`: `ℜQ < 0` near the corner, `|erfc| ≥ 8` beyond).
+  - `erfc = 2`: `N − 1` zeros (`erfc_two_card`). `erf`: `erf(v)/v` (`erfDiv`), reflection `u ↦ iū`, `N − 1` zeros with `ℑu < ℜu` (`erf_card`).
+- **Localization** (`Section13Loc`, `Section13Sqrt`): exact identity `s = 2πik − ln(c√π) − ½Log s + Log(1 + h)` (`log_identity`). Fixed point `d = −μ − ½Log(1 + d/s₀) + Log(1 + h)` gives `|v² − s₀ + μ − (μ−1)/(2s₀)| = O(μ²/ℓ²)` (`loc_estimate`). Then `sqrt_asymp` gives `x, y` to `O(μ³/λ⁵)`.
+- **Enumeration** (`Section13Enum`, `Section13Generic`): exactly one zero per band for large `k`; small zeros sorted by modulus (`enum_of_count`, `enum_generic`).
+- **Fresnel counting** (`Section13FresnelEdge`, `Section13FresnelCount`, `Section13FresnelOct`): `C(z)/z` (`fresCDiv`, `dslope`) and `S(z)/z³` (`fresSDiv`, removable singularity) on `[0, X]²`, `X² = 4N + 1` / `4N + 2`.
+  - Right edge: both equal `½ + f cos(a − ib) − g sin(a − ib)`, `a = πy²/2`, `b = πXy` (`fresnelC_right`, `fresnelS_right`); `FresSide.right_phase` (`ℜ > 0` up to `y_s = 2 ln X/(πX)`, `|f cos| ≥ 4` beyond).
+  - Top/left edges by `F(iū) = conj F(u)`; total phase `4πN` (`fresnel_count`).
+  - No diagonal zeros (`cosh`/`sinh` integrals), simple zeros (`cos`/`sin(πz²/2) ≠ 0` off the axes), so `N` zeros in the octant (`octant_card`, `fresnelC_card`, `fresnelS_card`).
+- **Fresnel localization** (`Section13FresnelLoc`, `Section13FresnelSqrt`):
+  - zero equation `e^{−iw}(1 + h) = cπz(1 − e^{iw}B)` (`fresnelC_zero_eq`, `fresnelS_zero_eq`), with `e^{iw}B = e^{−E}(1 + h′)/(π²z²)` exactly;
+  - `fres_loc_generic`: `|z² − (4k − δ) − iα(ρ) + (2/π)θ − q/z²| ≤ K/ρ⁴`, `q = 2/π² − 2i/π³`;
+  - the real step (`fres_crude`, `fres_lam`, `fres_x2`, `fres_xy`, `fres_from_loc`) gives `x = λ + (α² − 4α/π + 8/π²)/(8λ³) + O((1+α)/λ⁵)`, `y = α/(2λ) + O(λ⁻³)`;
+  - `fres_enum` (on `enum_generic`) enumerates.
+
+| Item | Lean | Main tools |
+|---|---|---|
+| `erf` simple zero at 0; zero set symmetric under `−z, z̄, −z̄`; no axis zeros | `dlmf_7_13_i_simple_zero`, `dlmf_7_13_i_symm`, `dlmf_7_13_i_axes` | `erf z = z·∫₀¹e^{−z²s²}ds` |
+| first-quadrant zeros infinite, ordered by modulus, 7.13.1–7.13.2 | `dlmf_7_13_1` (error `O(μ³λ⁻⁵)`), `dlmf_7_13_i_infinite`; first-quadrant zeros have `x < y` (`re_lt_im_of_erf_eq_zero`) | `enum_of_count`, `solCount_one`, `sol_data`, `muK_eq` |
+| Table 7.13.1 (10D) | DEFERRED (numerics: needs a certified complex root finder; AzFloat has none) | |
+| `erfc` zeros only in `½π < \|ph z\| < ¾π`; conj symmetry; zeros of `w` are `iz_n, iz̄_n` | `dlmf_7_13_ii_sector`, `dlmf_7_13_ii_conj`, `dlmf_7_13_ii_faddeeva` | `ℜw(ζ) > 0` (7.7.2), `\|w\| ≤ 1` (7.7.3) |
+| upper-half-plane zeros infinite, ordered, 7.13.3–7.13.4 | `dlmf_7_13_3`, `dlmf_7_13_ii_infinite` | `z = −v̄`, `erfc v = 2`, `solCount_two` |
+| Table 7.13.2 | DEFERRED (numerics) | |
+| `C` simple, `S` triple zero at 0; the 8-fold symmetry of the zero sets | `dlmf_7_13_iii_C_zero`, `dlmf_7_13_iii_S_zero`, `dlmf_7_13_iii_C_symm`, `dlmf_7_13_iii_S_symm` | 7.4.5–7.4.6 |
+| 7.13.5–7.13.7 (Fresnel zeros, DLMF's `λ`, `α`, exact index) | `dlmf_7_13_5_C`, `dlmf_7_13_5_S`: corrected `x_n` (error `O((1+α)λ⁻⁵)`), printed `x_n` up to `1/(π²λ³) = o(α²/λ³)`, `y_n` (error `O(λ⁻³)`); zeros in `0 < ph z < π/4` | `fres_enum`, `fresnelC_card`, `fresnelC_loc`, `fres_from_loc`, `fres_printed` |
+| the first-quadrant zeros are the `z_n` and the `iz̄_n` | `dlmf_7_13_iii_C_quadrant`, `dlmf_7_13_iii_S_quadrant` | `fresCDiv_diag`, 7.4.6 |
+| Tables 7.13.3–7.13.4 | DEFERRED (numerics) | |
+| §7.13(iv) `(1+i)z_n/√π` zero of `𝓕` | `dlmf_7_13_iv` | 7.5.5 |
+
+Notes on 7.13.5–7.13.7:
+- DLMF's "first-quadrant zeros `z_n`" are the zeros in `0 < ph z < π/4`; the `iz̄_n` are first-quadrant zeros too (imprecision, errata).
+- The `λ⁻³` coefficient of `x_n` in 7.13.5 is `(α² − 4α/π + 8/π²)/8`, not `α(απ − 4)/(8π)`. It was found numerically (mpmath: `(x_DLMF − x)λ³ → 1/π²` for `C` and `S`) and is now proved. DLMF's form misses `1/(π²λ³) = o(α²/λ³)`, so it holds only in the generalized sense (errata).
+
+### §7.14 Integrals (`Azurite/Texts/DLMF/Chapter7/Section14Aux.lean`, `Section14.lean`, `Section14Erfc.lean`, `Section14Fresnel.lean`) — COMPLETE 2026-12-13
+
+Method: no Bessel functions (DLMF's notes use 10.32.10, 10.39.2 for 7.14.4).
+- 7.14.1–7.14.4_5: each integrand has an explicit antiderivative in `erf`/`erfc`. The integral is the difference of the limits at `∞` and `0+` (`integral_Ioi_eq_sub_of_deriv`).
+- `erfc` bounds:
+  - `|erfc z| ≤ |e^{−z²}|` for `ℜz ≥ 0` (7.7.3 via `|w| ≤ 1`);
+  - `|erfc z| ≤ |e^{−z²}|/(√π ℜz)` for `ℜz > 0` (from 7.7.2), needed at `0+` when `c` is purely imaginary in 7.14.4;
+  - `|erfc z| ≤ 2 + |e^{−z²}|`.
+- 7.14.4 uses `G(γ, κ)(t) = erfc(γ√t + κ/√t)` (`erfcG`). The antiderivative is scaled by `2β(a − b)`, so the derivative identity is polynomial (`linear_combination`).
+  - `c = 0` and `c ≠ 0` give different limits at `0+` but the same value.
+  - The case `a = b` follows by continuity in `b` (dominated convergence, `laplace_erfcG_plus'`).
+- 7.14.5–7.14.6: integrate by parts (`laplace_ibp_bounded`), then rescale 7.7.15–7.7.16.
+- 7.14.7–7.14.8: substitute `t = u²` (`laplace_sqrt_arg`), then use complex Gaussians and the branch algebra `fres_branch`.
+
+| Item | Lean | Main tools |
+|---|---|---|
+| 7.14.1 (`a ≠ 0`) | `dlmf_7_14_1` | antiderivative `(e^{2iat}erfc(bt) − e^{−(a/b)²}erfc(bt − ia/b))/(2ia)`, `w = e^{−z²} + (2i/√π)F` |
+| 7.14.1, `a = 0` ("the limit is taken") | `dlmf_7_14_1_zero` (`∫erfc(bt) = 1/(b√π)`), `dlmf_7_14_1_limit` (right side → it) | `hasDerivAt_dawson_zero` (`F′(0) = 1`) |
+| 7.14.2 | `dlmf_7_14_2` | antiderivative with `erfc(bt + a/(2b))` |
+| 7.14.3 | `dlmf_7_14_3` | antiderivative with `erf(√(a+b)√t)`; `√(b/(a+b)) = √b/√(a+b)` |
+| 7.14.4 | `dlmf_7_14_4` (`|ph a| < π/2`, including `a = 0`; all `b` with `ℜb > 0`, including `b = a`) | `laplace_erfcG_plus`, `laplace_erfcG_plus'`, `tendsto_erfcG_zero_cases`, `norm_erfc_le_div` |
+| 7.14.4_5 | `dlmf_7_14_4_5` | `laplace_erfcG_minus` |
+| 7.14.5–7.14.6 | `dlmf_7_14_5`, `dlmf_7_14_6` | `laplace_ibp_bounded`, `laplace_cos_sin_half_sq` |
+| 7.14.7–7.14.8 | `dlmf_7_14_7`, `dlmf_7_14_8` | `laplace_sqrt_arg`, `gauss_cos_sin_sq`, `fres_branch` |
+| §7.14(iii) Compendia | references only | |
+
+### §7.15 Sums — reference only (no formulas)
+
+### §7.16 Generalized Error Functions (`Azurite/Texts/DLMF/Chapter7/Section16.lean`) — DONE 2026-12-13 except the incomplete-gamma connection (DEFERRED to Chapter 8, user decision 2026-12-13)
+
+| Item | Lean | Notes |
+|---|---|---|
+| `∫_0^x e^{−t^p} dt`, `∫_0^x e^{t^p} dt` | `generalizedErf`, `generalizedDawson` (real `p`, `Real.rpow`) | derivatives `hasDerivAt_generalizedErf`, `hasDerivAt_generalizedDawson` (`p ≥ 0`) |
+| sanity: `p = 2` gives `(√π/2) erf x`, `e^{x²}F(x)` | `generalizedErf_two`, `generalizedErf_two_eq_erf`, `generalizedDawson_two`, `generalizedDawson_two_eq_dawson` | |
+| sanity: `p = 1` | `generalizedErf_one`, `generalizedDawson_one` | |
+| expression through `γ(a, z)` (§8.2(i)) | DEFERRED until Chapter 8 | substitute `u = t^p` once `incGammaLower` has its §8.2 theory (it is defined in `Chapter7/Section11`) |
+
+### §7.17 Inverse Error Functions (`Azurite/Texts/DLMF/Chapter7/Section17.lean`, `Section17Taylor.lean`, `Section17Series.lean`, `Section17Asymp.lean`) — COMPLETE 2026-12-13
+
+Method:
+- **7.17.1:** the real `erf` is an order isomorphism `ℝ ≃o (−1, 1)` (`erfOrderIso`), giving `inverf`; `inverfc x = inverf(1 − x)`.
+- **7.17.2:** no complex analysis. `y(t) = inverf(2t/√π)` satisfies `y′ = e^{y²}`, so `y^{(k+1)} = Pₖ(y)e^{(k+1)y²}` with `Pₖ` having nonnegative coefficients. Hence `y` is absolutely monotone on `[0, √π/2)`.
+  - Taylor bound plus Bernstein's ratio `remₙ(t)/tⁿ` nondecreasing (`Section17Taylor`) give convergence on the full DLMF range `|x| < 1`.
+- **7.17.2_5:** from the identity `y′(1 − 2∫₀ᵗy) = 1` (i.e. `e^{−y²} = 1 − 2∫y`), by Cauchy product and uniqueness of coefficients.
+- **7.17.3:** verification rather than a fixed point. `F = −ln erfc` at the approximant `Y₀` differs from `ln(1/x)` by `O(u⁴(1+|v|)⁴)`.
+  - The orders `u, u², u³` cancel exactly; this is how `a₂, a₃, a₄` arise.
+  - Brent–Zimmermann's alternating `erfc` remainder supplies the `erfc` expansion.
+  - `F′ ≥ 2Y` gives `|inverfc x − Y₀| ≤ 461 u^{9/2}(1+|v|)⁴`.
+  - This is the order of the next term (`a₅` has degree 4 in `v`), confirmed numerically with mpmath.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 7.17.1 | `inverf`, `inverfc`, `dlmf_7_17_1_inverf`, `dlmf_7_17_1_inverfc` | also `inverf_neg`, `inverf_strictMonoOn`, `continuousOn_inverf`, `hasDerivAt_inverf` (`(√π/2)e^{inverf²}`) |
+| 7.17.2 (`\|x\| < 1`) | `dlmf_7_17_2`, first coefficients `inverfCoeff_values` (`1/3, 7/30, 127/630`) | `hasSum_absTaylor`, `inverfFam_absMono`, `inverfIFam_absMono` |
+| 7.17.2_5 | `inverfCoeff` (definition by the recursion), `dlmf_7_17_2_5` | `inverfD_eq` (`eq_zero_of_hasSum_zero`), `inverfC_rec`, `inverfCoeff_eq` |
+| 7.17.3–7.17.6 | `dlmf_7_17_3` (`x → 0+`, remainder `461u^{9/2}(1+\|v\|)⁴`), `inverfcU`, `inverfcV`, `inverfcA2`–`inverfcA4`; asymptotic nature `tendsto_inverfcU_mul` (`u(1+\|v\|) → 0`) | `inverfc_core`, `S_expansion`, `neg_log_erfc_growth`, `locate_of_neg_log_erfc` |
+
+### §7.18 Repeated Integrals of the Complementary Error Function (`Azurite/Texts/DLMF/Chapter7/Section18.lean`, `Section18CF.lean`) — DONE 2026-12-13 except 7.18.10–7.18.11 (DEFERRED: Kummer `U` and parabolic cylinder `U` undefined)
+
+Method:
+- **Definition:** `ierfc n z` (integer index, junk below `−1`). For `n ≥ 0` it is `(2/√π)∫₀^∞ sⁿ/n! e^{−(z+s)²} ds`, which is 7.18.2 along the ray `t = z + s`.
+- **7.18.7:** one integration by parts. It drives everything else:
+  - entireness and 7.18.3 by induction;
+  - the recursive form of 7.18.2 by FTC along the ray (decay bound `ierfcShiftC`);
+  - 7.18.4, 7.18.5, and 7.18.8 (both sides satisfy `nVₙ = zVₙ₋₁ + ½Vₙ₋₂`).
+- **7.18.6:** Taylor's theorem for entire functions.
+  - `dᵏ iⁿerfc = (−1)ᵏ iⁿ⁻ᵏerfc` down to index `−1`; beyond that, the derivatives of `erf` (7.10.1).
+  - `iʲerfc(0) = 1/(2ʲΓ(1 + j/2))`, and `Hⱼ(0)`.
+- **7.18.9:** Taylor series of `e^{z²} iⁿerfc` (derivative `−2(n+1)e^{z²}iⁿ⁺¹erfc`); its even and odd coefficients match the two Kummer series via Pochhammer–Gamma identities. No Kummer transformation is needed. The `n = −1` case is stated separately (`1/Γ(0) = 0`).
+- **7.18.12:** `Hhₙ` is defined by its integral `(1/n!)∫₀^∞ tⁿ e^{−(z+t)²/2} dt` (`Hh₋₁ = e^{−z²/2}`), then the substitution `t = √2 s`.
+- **7.18.13:**
+  - The 7.9.3 J-fraction at `iz` is `−i·(1/(z + (1/2)/(z + 1/(z + ⋯))))`.
+  - For fractions with `aₖ ≥ 0`, `bₖ = z`, `ℜz > 0`, convergence of the whole fraction forces convergence of the tails, by inverting the outer Möbius levels (`cfZ_tendsto_inner`).
+  - The exact tails are `m iᵐerfc/iᵐ⁻¹erfc`.
+  - A lower bound on tail convergents proves `iⁿerfc z ≠ 0` for `ℜz > 0` (`ierfc_ne_zero`), which 7.18.13 needs implicitly.
+- **7.18.14:** the 7.12.1 `erfc` expansion carried through the recurrence. The coefficients satisfy the same recurrence, so the error stays exactly `O(e^{−z²}z^{−n−1−2N})` for all `z ≠ 0` in the sector.
+
+| Item | Lean | Notes |
+|---|---|---|
+| definition, 7.18.1 | `ierfc`, `ierfcInt`, `dlmf_7_18_1_neg`, `dlmf_7_18_1_zero` | |
+| 7.18.2 | `dlmf_7_18_2` (recursive, along `t = z + s`), `dlmf_7_18_2_closed` | `norm_ierfc_shift_le` |
+| 7.18.3–7.18.5 | `dlmf_7_18_3`, `dlmf_7_18_4`, `dlmf_7_18_5` | `differentiable_ierfc` |
+| 7.18.6 | `dlmf_7_18_6`, `ierfcCoeff` | `iteratedDeriv_ierfc_zero`, `ierfc_zero_eq`, `ierfcZero_neg` |
+| 7.18.7 | `dlmf_7_18_7`, `ierfc_rec` | |
+| 7.18.8 | `dlmf_7_18_8` (`i⁻ⁿ` as `I ^ (−n)`), `ierfc_hermite` (`(−i)ⁿ` form) | |
+| 7.18.9 | `dlmf_7_18_9` (`n ≥ 0`), `dlmf_7_18_9_neg_one` | `iteratedDeriv_ierfcExp`, `ierfcExp_coeff_even`/`_odd` |
+| 7.18.10, 7.18.11 | DEFERRED | Kummer `U` (Ch. 13) and parabolic cylinder `U` (Ch. 12) undefined |
+| 7.18.12 | `hhFn`, `dlmf_7_18_12` | |
+| 7.18.13 | `dlmf_7_18_13`, `ierfcCFa`, `ierfc_ne_zero` | `hsCF_tendsto`, `cfZ_tendsto_inner`, `hsCF_exact` |
+| 7.18.14 | `dlmf_7_18_14`, `ierfcAsymp` | `ierfc_asymp_bound`, `ierfcAC_rec` |
+
+### §7.19 Voigt Functions (`Azurite/Texts/DLMF/Chapter7/Section19.lean`) — COMPLETE 2026-12-13
+
+Method:
+- **Laplace form `U + iV = ∫₀^∞ e^{−(1−ix)s − ts²} ds`** (`voigt_laplace`): write `1/(1 − iy) = ∫₀^∞ e^{−(1−iy)s} ds`, swap the integrals (`integral_integral_swap`; the integrand is dominated by a product), and evaluate the Gaussian integral with Mathlib's `integral_cexp_quadratic`.
+- **7.19.3:** complete the square `ts² + (1 − ix)s = (√t s + z)² − z²` and rescale `r = √t s`; this is the definition of `erfc` directly.
+- **7.19.10–7.19.11:** real and imaginary parts of the Laplace form, then `s = at`.
+- **7.19.5:** dominated convergence as `t → 0+` (bound `e^{−s}`), with the value at `t = 0` from `1/(1 − ix)`.
+- **7.19.8–7.19.9:** `W = √(π/(4t)) e^{z²} erfc z` satisfies `2t ∂W/∂x = (−x − i)W + i`; take real and imaginary parts.
+- **7.19.4, 7.19.6, 7.19.7:** from the definitions (scaling plus `t ↦ u − t`, reflection `y ↦ −y`, heat-kernel normalization).
+
+| Item | Lean | Notes |
+|---|---|---|
+| 7.19.1, 7.19.2 | `voigtU`, `voigtV` | |
+| 7.19.3 | `dlmf_7_19_3` | `voigt_laplace`, `integral_heat_cexp` |
+| 7.19.4 | `lineH`, `dlmf_7_19_4` (`a > 0`) | |
+| 7.19.5 | `dlmf_7_19_5` (`t → 0+`) | `tendsto_voigt_integral` |
+| 7.19.6 | `dlmf_7_19_6` | holds for all `t` |
+| 7.19.7 | `dlmf_7_19_7` | `integral_heat` |
+| 7.19.8, 7.19.9 | `dlmf_7_19_8`, `dlmf_7_19_9` | `voigtW`, `hasDerivAt_voigtW` |
+| 7.19.10, 7.19.11 | `dlmf_7_19_10`, `dlmf_7_19_11` (`a > 0`) | `voigtU_eq_integral`, `voigtV_eq_integral` |
+
+### §7.20 Mathematical Applications (`Azurite/Texts/DLMF/Chapter7/Section20.lean`) — COMPLETE 2026-12-13
+
+§7.20(i) is references only. The §7.1 notation `Q(z) = ½ erfc(z/√2)`, `P(z) = ½ erfc(−z/√2)` is defined here (`gaussQ`, `gaussP`), since 7.20.1 is its first use.
+
+| Item | Lean | Notes |
+|---|---|---|
+| §7.20(ii) tangent angle `πt²/2` | `cornu_tangent` | unit tangent `(cos(πt²/2), sin(πt²/2))` |
+| §7.20(ii) `dy/dx = tan(πt²/2)` | `cornu_slope` | `y′(t)/x′(t)` |
+| §7.20(ii) arc length `t` | `cornu_arcLength` | `∫₀ᵗ √(x′² + y′²)` |
+| §7.20(ii) curvature `πt`, proportional to arc length | `cornu_curvature`, `cornu_curvature_eq_pi_mul_arcLength` | `(x′y″ − y′x″)/(x′² + y′²)^{3/2}` |
+| 7.20.1 | `dlmf_7_20_1` (`σ > 0`), real form `normal_cdf_eq_erfc` | FTC on `Iic x` (`integral_Iic_of_hasDerivAt_of_tendsto'`) with `erfc → 0` |
+
+### §7.22 Methods of Computation — references only (2026-12-13)
+
+Nothing new to formalize. The two concrete statements are already proven:
+- §7.22(iii), "the recursion scheme 7.18.1 + 7.18.7": `dlmf_7_18_1_neg`, `dlmf_7_18_1_zero`, `dlmf_7_18_7`.
+- §7.22(iv), "Voigt functions via `erfc` of complex argument": `dlmf_7_19_3`.
+
+The AzFloat implementation plan for the Chapter 7 functions is in `docs/azfloat_plan.md` ("Planned: the functions of DLMF Chapter 7").

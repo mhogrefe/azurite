@@ -176,3 +176,13 @@ The per-equation ledger is `docs/dlmf_plan.md`.
 | DLMF | DLMF states | What is true | Lean |
 | --- | --- | --- | --- |
 | 6.16.4 | "`R_n(x) = O(n^{−1})`, `n → ∞`, uniformly for `x ∈ [−π, π]`" (`R_n` of 6.16.3) | Uniform only on `[−a, a]` for each `a < π`. At `x = π`, `S_n(π) = 0`, so `R_n(π) = −½ Si(2nπ) → −π/4`; the factor `1/sin t − 1/t` of 6.16.3 is unbounded at `t = ±π`, which breaks the integration by parts there. | `dlmf_6_16_4` (corrected range), `dlmf_6_16_4_endpoint` (`Chapter6/Section16.lean`) |
+
+## Chapter 7
+
+### Imprecisions
+
+| DLMF | Issue | Lean |
+| --- | --- | --- |
+| 7.11.1–7.11.3 | Stated with no condition on `z`. The right sides depend only on `z²` (principal branches), while `erf` is odd and `erfc(−z) = 2 − erfc z`, so the identities hold for `ℜz > 0` only. Both fail at `z = −1` | `dlmf_7_11_1_neg`, `dlmf_7_11_2_neg`; `dlmf_7_11_1`, `dlmf_7_11_2`, `dlmf_7_11_3` for `ℜz > 0` (`Chapter7/Section11.lean`) |
+| 7.13.5 | `x_n ∼ λ + α(απ − 4)/(8πλ³) + ⋯` | The `λ⁻³` coefficient is `(α² − 4α/π + 8/π²)/8 = α(απ − 4)/(8π) + 1/π²`. The printed form misses `1/(π²λ³)`, which is `o(α²/λ³)`, so it holds only in the generalized sense (remainder `O(λ⁻³)`). Found numerically (mpmath, `(x_DLMF − x_n)λ³ → 1/π²` for `C` and `S`), then proved | `dlmf_7_13_5_C`, `dlmf_7_13_5_S`, `fres_printed` (`Chapter7/Section13FresnelZeros.lean`) |
+| §7.13(iii) | "`z_n` … the zeros of `C(z)` (resp. `S(z)`) in the first quadrant" | The asymptotics describe the zeros in `0 < ph z < π/4`. The first quadrant also contains their mirror images `iz̄_n` (`π/4 < ph z < π/2`), and no zeros on `ph z = π/4` | `dlmf_7_13_iii_C_quadrant`, `dlmf_7_13_iii_S_quadrant` (`Chapter7/Section13FresnelZeros.lean`) |

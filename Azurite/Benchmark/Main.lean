@@ -49,6 +49,7 @@ import Azurite.Benchmark.AzBigExpFloatGamma
 import Azurite.Benchmark.AzBigExpFloatFamilies
 import Azurite.Benchmark.Ecpp
 import Azurite.Benchmark.Factor
+import Azurite.Benchmark.FactorReverse
 import Azurite.Benchmark.PerfectPower
 import Azurite.Benchmark.StirlingFirst
 import Azurite.Benchmark.StirlingSecond
@@ -112,7 +113,7 @@ def validBenchmarks : List String :=
    "uint64_sqrt_rem", "az_nat_sqrt_rem_algorithms", "az_nat_sqrt_vs_nat",
    "az_nat_square_vs_mul", "az_nat_square_algorithms",
    "az_nat_square_algorithms_toomcook3", "az_nat_square_vs_nat",
-   "az_nat_pow_algorithms", "aprcl", "ecpp", "perfect_power", "ramanujan_tau_series", "stirling_first", "stirling_second", "factor", "qs_sieve",
+   "az_nat_pow_algorithms", "aprcl", "ecpp", "perfect_power", "ramanujan_tau_series", "stirling_first", "stirling_second", "factor", "factor_reverse", "qs_sieve",
    "poly_kronecker", "poly_kronecker_bits", "poly_default", "poly_factor", "az_nat_div_parts", "az_nat_barrett",
    "tune_karatsuba", "tune_karatsuba_rat", "tune_karatsuba_zmod", "tune_karatsuba_all",
    "tune_karatsuba_aznat", "tune_karatsuba_aznat_2d",
@@ -165,6 +166,7 @@ def main (args : List String) : IO Unit := do
       | "stirling_first" => Azurite.Benchmark.StirlingFirst.run cfg
       | "stirling_second" => Azurite.Benchmark.StirlingSecond.run cfg
       | "factor" => Azurite.Benchmark.Factor.run limit
+      | "factor_reverse" => Azurite.Benchmark.FactorReverse.run limit
       | "qs_sieve" => Azurite.Benchmark.QuadraticSieve.run limit
       | "poly_kronecker" => Azurite.Benchmark.PolyKronecker.run limit cfg
       | "poly_default" => Azurite.Benchmark.PolyKronecker.runDefault limit cfg
