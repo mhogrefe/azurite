@@ -82,6 +82,32 @@ theorem kthRoot?_spec (m : AzNat) {k : ℕ} (hk : 1 ≤ k) : RootSpec (kthRoot? 
     split_ifs at hx with h
     rwa [isPow_eq_true_iff m k hk] at h
 
+/-- **`checkedRoot` (= `kthRoot?`) is exact**: `some x` exactly when `x ^ k = m`. -/
+theorem checkedRoot_eq_some_iff (m : AzNat) {k : ℕ} (hk : 1 ≤ k) (x : AzNat) :
+    checkedRoot m k = some x ↔ x.toNat ^ k = m.toNat := by
+  obtain ⟨h1, h2⟩ := kthRoot?_spec m hk
+  constructor
+  · exact h1 x
+  · intro hx
+    cases hc : kthRoot? m k with
+    | none => exact absurd ⟨x.toNat, hx⟩ (h2 hc)
+    | some y =>
+      have hy := h1 y hc
+      have : y.toNat = x.toNat :=
+        (Nat.pow_left_injective (by omega : k ≠ 0)) (hy.trans hx.symm)
+      show kthRoot? m k = some x
+      rw [hc, toNat_injective this]
+
+/-- `checkedRoot` is `none` exactly when `m` is not a perfect `k`-th power. -/
+theorem checkedRoot_eq_none_iff (m : AzNat) {k : ℕ} (hk : 1 ≤ k) :
+    checkedRoot m k = none ↔ ¬ ∃ y, y ^ k = m.toNat := by
+  constructor
+  · exact (kthRoot?_spec m hk).2
+  · intro h
+    cases hc : checkedRoot m k with
+    | none => rfl
+    | some y => exact absurd ⟨y.toNat, (checkedRoot_eq_some_iff m hk y).mp hc⟩ h
+
 /-- The candidate of `oddRoot?` is the only possible root. -/
 private theorem candidate_unique {m r : AzNat} {k y : ℕ} (hm : Odd m.toNat) (hk : Odd k)
     (hr : r.toNat < 2 ^ ((m.size + k - 1) / k))

@@ -14,6 +14,7 @@ import Azurite.AzBigExpFloat.ToString
 import Azurite.AzBigExpFloat.OfString
 import Azurite.AzRat.Parse
 import Azurite.AzBigExpFloat.SqrtRat
+import Azurite.AzBigExpFloat.HexString
 
 /-!
 # Tests for the hypotenuse with rational arguments
@@ -75,3 +76,24 @@ private def t3C : AzBigExpFloat := X "0.3333333333333333703407674875052180141210
 #guard D (hypotRatFloatPrecRound (Q "1/3") (infinity true) 10 .Floor) == ("Infinity", .eq)
 #guard toString (hypotRat (Q "5") (Q "12") 10) == "13.0"
 #guard toString (hypotFloatRat (X "5" 10) (Q "12") 10) == "13.0"
+
+/-! ## Far-below and far-above floats with huge exponents (shortcuts, no huge fractions) -/
+
+/-- `2^(−10²⁰)` and `2^(10²⁰)`. -/
+private def tiny : AzBigExpFloat := shiftRight (X "1" 10) (AzInt.ofInt (10 ^ 20))
+private def huge : AzBigExpFloat := shiftLeft (X "1" 10) (AzInt.ofInt (10 ^ 20))
+
+-- Malachite's check: `x = 2^(−10²⁰)`, `q = 1/3`, precision 10
+#guard toHexString (hypotFloatRatPrecRound tiny (Q "1/3") 10 .Floor).1 == "0x0.554#10"
+#guard toHexString (hypotFloatRatPrecRound tiny (Q "1/3") 10 .Ceiling).1 == "0x0.556#10"
+#guard D (hypotFloatRatPrecRound tiny (Q "1/3") 10 .Floor) == ("0.333", .lt)
+#guard D (hypotFloatRatPrecRound tiny (Q "1/3") 10 .Ceiling) == ("0.3335", .gt)
+#guard D (hypotFloatRatPrecRound tiny (Q "1/3") 10 .Nearest) == ("0.3335", .gt)
+#guard D (hypotRatFloatPrecRound (Q "-1/3") (-tiny) 10 .Floor) == ("0.333", .lt)
+-- `|q|` itself a boundary: the result is `|q|`, just below the exact value
+#guard D (hypotFloatRatPrecRound (-tiny) (Q "-7/2") 20 .Nearest) == ("3.5", .lt)
+#guard (hypotFloatRatPrecRound tiny (Q "-7/2") 20 .Ceiling).2 == .gt
+-- far above
+#guard toHexString (hypotRatFloatPrecRound (Q "1/3") huge 10 .Floor).1 ==
+  "0x1.000E+25000000000000000000#10"
+#guard (hypotRatFloatPrecRound (Q "1/3") huge 10 .Floor).2 == .lt

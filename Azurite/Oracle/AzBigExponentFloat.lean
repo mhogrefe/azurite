@@ -204,6 +204,19 @@ def checkBigExponentFloatAgmRational : String → Verdict :=
 def checkBigExponentFloatAgmFloatRational : String → Verdict :=
   withBigExponentFloatNames checkFloatAgmFloatRational
 
+def checkBigExponentFloatHypot : String → Verdict := withBigExponentFloatNames checkFloatHypot
+
+def checkBigExponentFloatHypotFloatRational : String → Verdict :=
+  withBigExponentFloatNames checkFloatHypotFloatRational
+
+def checkBigExponentFloatHypotRational : String → Verdict :=
+  withBigExponentFloatNames checkFloatHypotRational
+
+def checkBigExponentFloatCompound : String → Verdict := withBigExponentFloatNames checkFloatCompound
+
+def checkBigExponentFloatCompoundRational : String → Verdict :=
+  withBigExponentFloatNames checkFloatCompoundRational
+
 def checkBigExponentFloatSqrtAll : String → Verdict := withBigExponentFloatNames checkFloatSqrtAll
 
 def checkBigExponentFloatReciprocalSqrtAll : String → Verdict :=

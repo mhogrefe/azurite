@@ -16,6 +16,10 @@ import Azurite.AzNat.LogBase
 import Azurite.Oracle.AzZModPow2
 import Azurite.AzNat.ToStringBase
 import Azurite.AzNat.SqrtRem
+import Azurite.AzNat.CeilingSqrt
+import Azurite.AzNat.DivisibleBy
+import Azurite.AzNat.Crt
+import Azurite.AzInt.BalancedMod
 import Azurite.ExhaustiveGenerator.Basic
 import Azurite.ExhaustiveGenerator.PositiveNaturals
 import Azurite.ExhaustiveGenerator.AzRanges
@@ -33,6 +37,8 @@ import Azurite.AzNat.Combinatorics.Bell
 import Azurite.AzNat.Combinatorics.Landau
 import Azurite.AzNat.Combinatorics.TangentNumbers
 import Azurite.AzVector.DotSign
+import Azurite.AzNat.Sci
+import Azurite.AzNat.DigitsDesc
 import Azurite.AzVector.DotSignInt
 import Azurite.AzVector.DotSignRat
 
@@ -258,7 +264,7 @@ def checkNatToStringBaseUpper (line : String) : Verdict := do
   let b ← match args with
     | [b] => expect "base" (parseNat b)
     | _ => fail "to_string_base_upper takes one argument"
-  if b < 2 || b > 36 then fail "the base is outside [2, 36]"
+  if b < 2 || b > 62 then fail "the base is outside [2, 62]"
   let n ← expect "n" (parseAzNat n)
   expectEq "to_string_base_upper" (AzNat.toStringBaseWith (UInt64.ofNat b) true false n) res
 
@@ -276,7 +282,7 @@ def checkNatFromLimbs (line : String) : Verdict := do
     | [ls] => expect "limbs" (parseList ls >>= parseLimbs)
     | _ => fail s!"{name} takes one argument"
   let n ← expect "n" (parseAzNat res)
-  expectEq name (AzNat.ofLimbs (if desc then ls.reverse else ls)) n
+  expectEq name (if desc then AzNat.ofLimbsDesc ls else AzNat.ofLimbs ls) n
 
 /-- `to_limbs_asc(n) = [l, …]`, `to_limbs_desc`, `into_limbs_*`, `as_limbs_asc`,
 `limbs(n).rev()`, and `limb_count(n) = k`. -/
@@ -299,7 +305,7 @@ def checkNatToLimbs (line : String) : Verdict := do
       | [n] => expect "n" (parseAzNat n)
       | _ => fail s!"{name} takes one argument"
     let ls ← expect "limbs" (parseList rhs >>= parseLimbs)
-    let computed := if d != desc then n.limbs.reverse else n.limbs
+    let computed := if d != desc then n.limbsDesc else n.limbs
     expectEq name computed ls
 
 /-! ### Division -/
@@ -329,8 +335,8 @@ def checkNatEuclidean (line : String) : Verdict := do
     expectEq "mod_euclidean" (AzNat.divMod x y).2 r
   | _, _, _ => fail "not a Euclidean division line"
 
-/-- `x is divisible by y` or `x is not divisible by y`: the remainder is zero (with `0` divisible
-only by itself, which `mod x 0 = x` gives). -/
+/-- `x is divisible by y` or `x is not divisible by y`: `AzNat.divisibleBy` (a zero divisor divides
+only `0`). -/
 def checkNatDivisibleBy (line : String) : Verdict := do
   let (x, y, expected) ←
     match line.splitOn " is not divisible by ", line.splitOn " is divisible by " with
@@ -339,26 +345,37 @@ def checkNatDivisibleBy (line : String) : Verdict := do
     | _, _ => fail "not a divisibility line"
   let x ← expect "x" (parseAzNat x)
   let y ← expect "y" (parseAzNat y)
-  expectEq "divisible_by" (AzNat.mod x y == (0 : AzNat)) expected
+  expectEq "divisible_by" (AzNat.divisibleBy x y) expected
+
+/-- `x.balanced_mod_power_of_2(k) = r`: `AzNat.balancedModPow2`, `r ≡ x (mod 2^k)` in
+`(−2^(k−1), 2^(k−1)]`. -/
+def checkNatBalancedModPowerOf2 (line : String) : Verdict := do
+  let (x, args, res) ← expect "an `x.balanced_mod_power_of_2(k) = r` line"
+    (methodCall line "balanced_mod_power_of_2")
+  let k ← match args with
+    | [k] => expect "k" (parseNat k)
+    | _ => fail "balanced_mod_power_of_2 takes one argument"
+  let x ← expect "x" (parseAzNat (stripRef x))
+  let r ← expect "r" (parseAzInt res)
+  expectEq "balanced_mod_power_of_2" (AzNat.balancedModPow2 x k) r
 
 /-- `n.rem_power_of_2(k) = r` (`modPow2`) or `n.neg_mod_power_of_2(k) = r` (the negation of `n`'s
 residue in `AzZModPow2 k`). -/
 def checkNatRemPowerOf2 (line : String) : Verdict := do
   match methodCall line "rem_power_of_2", methodCall line "neg_mod_power_of_2" with
   | some (n, [k], res), _ =>
-    let n ← expect "n" (parseAzNat n)
+    let n ← expect "n" (parseAzNat (stripRef n))
     let k ← expect "k" (parseNat k)
     let r ← expect "r" (parseAzNat res)
     expectEq "rem_power_of_2" (AzNat.modPow2 n k) r
   | _, some (n, [k], res) =>
-    let n ← expect "n" (parseAzNat n)
+    let n ← expect "n" (parseAzNat (stripRef n))
     let k ← expect "k" (parseNat k)
     let r ← expect "r" (parseAzNat res)
     expectEq "neg_mod_power_of_2" (AzZModPow2.neg (AzZModPow2.ofAzNat k n)).val r
   | _, _ => fail "not a remainder-modulo-a-power-of-2 line"
 
-/-- `r1.crt(m1, r2, m2) = Some(x)` or `None`: Azurite's Garner algorithm on the two moduli, which
-must be coprime for a solution to be printed. -/
+/-- `r1.crt(m1, r2, m2) = Some(x)` or `None`: `AzNat.crt`. -/
 def checkNatCrt (line : String) : Verdict := do
   let (r1, args, res) ← expect "an `r1.crt(m1, r2, m2) = r` line" (methodCall line "crt")
   let (m1, r2, m2) ← match args with
@@ -369,15 +386,10 @@ def checkNatCrt (line : String) : Verdict := do
   let r2 ← expect "r2" (parseAzNat r2)
   let m2 ← expect "m2" (parseAzNat m2)
   let res ← expect "result" (parseOption res)
-  let coprime := AzNat.gcd m1 m2 == (1 : AzNat)
-  match res with
-  | some x =>
-    let x ← expect "x" (parseAzNat x)
-    if !coprime then disagree "Malachite combined moduli that are not coprime"
-    expectEq "crt" (AzNat.garner [m1, m2] [r1, r2]) x
-  | none =>
-    if coprime then disagree s!"crt: Malachite printed None for coprime moduli {m1} and {m2}"
-    else pure ()
+  let res ← match res with
+    | some x => do pure (some (← expect "x" (parseAzNat x)))
+    | none => pure none
+  expectEq "crt" (optionString (AzNat.crt r1 m1 r2 m2)) (optionString res)
 
 /-! ### Logarithms and square roots -/
 
@@ -467,34 +479,33 @@ def checkNatLogBase (line : String) : Verdict := do
       | none => pure none
     expectEq name (optionString (AzNat.checkedLogBase b n)) (optionString printed)
 
-/-- `x.ceiling_sqrt() = r` or `x.checked_sqrt() = Some(r)`/`None`, from `AzNat.sqrtRem`. -/
+/-- `x.ceiling_sqrt() = r` or `x.checked_sqrt() = Some(r)`/`None`: `AzNat.ceilingSqrt` and
+`AzNat.checkedSqrt`. -/
 def checkNatSqrtVariants (line : String) : Verdict := do
   match methodCall line "ceiling_sqrt", methodCall line "checked_sqrt" with
   | some (x, [], res), _ =>
     let x ← expect "x" (parseAzNat x)
     let r ← expect "r" (parseAzNat res)
-    let (s, rem) := AzNat.sqrtRem x
-    expectEq "ceiling_sqrt" (if rem == (0 : AzNat) then s else AzNat.add s 1) r
+    expectEq "ceiling_sqrt" (AzNat.ceilingSqrt x) r
   | _, some (x, [], res) =>
     let x ← expect "x" (parseAzNat x)
     let printed ← expect "result" (parseOption res)
     let printed ← match printed with
       | some r => expect "r" ((parseAzNat r).map some)
       | none => pure none
-    let (s, rem) := AzNat.sqrtRem x
-    expectEq "checked_sqrt" (optionString (if rem == (0 : AzNat) then some s else none))
+    expectEq "checked_sqrt" (optionString (AzNat.checkedSqrt x))
       (optionString printed)
   | _, _ => fail "not a square-root line"
 
 /-! ### Negation -/
 
-/-- `-n = z` or `-(&n) = z`: the integer `-n`. -/
+/-- `-n = z` or `-(&n) = z`: `AzNat.neg`, the integer `-n`. -/
 def checkNatNeg (line : String) : Verdict := do
   let (lhs, rhs) ← expect "a `-n = z` line" (splitEquals line)
   if !lhs.startsWith "-" then fail "not a negation"
   let n ← expect "n" (parseAzNat (stripRef (dropChars lhs 1)))
   let z ← expect "z" (parseAzInt rhs)
-  expectEq "neg" (AzInt.neg n.toAzInt) z
+  expectEq "neg" (AzNat.neg n) z
 
 /-! ### Scientific notation -/
 
@@ -517,15 +528,12 @@ def parseFromSciStringOptions (s : String) : Except Failure (UInt64 × Rounding)
   if base < 2 || base > 36 then fail "the base is outside [2, 36]"
   pure (UInt64.ofNat base, rm)
 
-/-- Malachite's `Natural::from_sci_string_with_options`: the exact rational the string denotes,
-rounded to an integer in the given mode (`None` under `Exact` when it is not an integer), and
-`None` when that integer is negative. -/
-def naturalFromSci (s : String) (b : UInt64) (rm : Rounding) : Option AzNat := do
-  let q ← AzRat.fromSci s b
-  let z ← match rm with
-    | .mode m => some (AzRat.round q m).1
-    | .exact => if q.den == (1 : AzNat) then some (AzRat.round q .Floor).1 else none
-  if z.sign then some z.abs else none
+/-- Malachite's `Natural::from_sci_string_with_options`: `AzNat.fromSciRound`, or
+`AzNat.fromSciExact` under `Exact`. -/
+def naturalFromSci (s : String) (b : UInt64) (rm : Rounding) : Option AzNat :=
+  match rm with
+  | .mode m => AzNat.fromSciRound s b m
+  | .exact => AzNat.fromSciExact s b
 
 /-- `Natural::from_sci_string(s) = r` or `Natural::from_sci_string_with_options(s, options) = r`,
 the string printed bare. -/
@@ -550,7 +558,7 @@ def checkNatToSci (line : String) : Verdict := do
   let (x, args, res) ← expect "an `x.to_sci() = s` line" (methodCall line "to_sci")
   if !args.isEmpty then fail "to_sci takes no arguments"
   let x ← expect "x" (parseAzNat x)
-  expectEq "to_sci" (AzRat.toSciString x.toAzRat) res
+  expectEq "to_sci" (AzNat.toSciString x) res
 
 /-- `to_sci_with_options(x, ToSciOptions { … }) = s`: `AzRat.toSci` on the integer `x`, `Exact`
 being `toSciExact`. -/
@@ -565,9 +573,9 @@ def checkNatToSciWithOptions (line : String) : Verdict := do
   let x ← expect "x" (parseAzNat x)
   let (o, rm) ← parseToSciOptions options
   if rm matches .exact then
-    if !AzRat.toSciExact x.toAzRat o then
+    if !AzNat.toSciExact x o then
       disagree "Malachite printed an Exact conversion that rounds"
-  match AzRat.toSci x.toAzRat o with
+  match AzNat.toSci x o with
   | some s => expectEq "to_sci_with_options" s rhs
   | none => disagree "Azurite cannot meet the request these options make"
 
@@ -582,8 +590,8 @@ def checkNatFmtSciValid (line : String) : Verdict := do
   let x ← expect "x" (parseAzNat x)
   let (o, rm) ← parseToSciOptions options
   let valid := match rm with
-    | .exact => AzRat.toSciExact x.toAzRat o
-    | .mode _ => (AzRat.toSciNumber x.toAzRat o).isSome
+    | .exact => AzNat.toSciExact x o
+    | .mode _ => (AzNat.toSciNumber x o).isSome
   expectEq "fmt_sci_valid" valid expected
 
 /-! ### Exhaustive generation -/
@@ -611,24 +619,31 @@ def checkExhaustiveIndexed (line : String) : Verdict := do
   expectEq name (optionString computed) (optionString (some n))
 
 /-- `exhaustive_natural_range(a, b) = [x, …]`, the inclusive and to-infinity forms likewise: the
-printed prefix (up to twenty values) must be the same prefix of Azurite's generator. -/
+printed prefix (up to twenty values) must be the same prefix of Azurite's generator. A bounded range
+followed by `.rev()` is checked against the descending generators `azNatRangeRevGen` and
+`azNatRangeInclusiveRevGen`. -/
 def checkExhaustiveRange (line : String) : Verdict := do
   let (lhs, rhs) ← expect "a `generator(args) = [x, …]` line" (splitEquals line)
   let printed ← expect "values" (parseList rhs >>= parseAzNats)
   let k := printed.length
+  let rev := lhs.endsWith ".rev()"
+  let call := if rev then dropRightChars lhs ".rev()".length ++ " = " ++ rhs else line
   let computed ←
-    match functionCall line "exhaustive_natural_range",
-        functionCall line "exhaustive_natural_inclusive_range",
-        functionCall line "exhaustive_natural_range_to_infinity" with
+    match functionCall call "exhaustive_natural_range",
+        functionCall call "exhaustive_natural_inclusive_range",
+        functionCall call "exhaustive_natural_range_to_infinity" with
     | some ([a, b], _), _, _ => do
       let a ← expect "a" (parseAzNat a)
       let b ← expect "b" (parseAzNat b)
-      pure (@generatorPrefix _ (azNatRangeGen a b) (·.val) (k + 1))
+      pure <| if rev then @generatorPrefix _ (azNatRangeRevGen a b) (·.val) (k + 1)
+        else @generatorPrefix _ (azNatRangeGen a b) (·.val) (k + 1)
     | _, some ([a, b], _), _ => do
       let a ← expect "a" (parseAzNat a)
       let b ← expect "b" (parseAzNat b)
-      pure (@generatorPrefix _ (azNatRangeInclusiveGen a b) (·.val) (k + 1))
+      pure <| if rev then @generatorPrefix _ (azNatRangeInclusiveRevGen a b) (·.val) (k + 1)
+        else @generatorPrefix _ (azNatRangeInclusiveGen a b) (·.val) (k + 1)
     | _, _, some ([a], _) => do
+      if rev then fail "a range to infinity has no reverse"
       let a ← expect "a" (parseAzNat a)
       pure (@generatorPrefix _ (azNatRangeToInfinityGen a) (·.val) k)
     | _, _, _ => fail "not a range-generator line"
@@ -784,6 +799,11 @@ def checkBellNumber : String → Verdict := checkIndexed "bell_number" AzNat.bel
 /-- `bell_numbers_prefix(n) = [B(0), …, B(n - 1)]`, for Malachite's `bell_numbers_prefix(n)`. -/
 def checkBellNumbersPrefix : String → Verdict :=
   checkIndexedList "bell_numbers_prefix" AzNat.bellNumbersPrefix
+
+/-- `exhaustive_bell_numbers().take(n) = [B(0), …, B(n - 1)]`, for the first `n` outputs of
+Malachite's `exhaustive_bell_numbers()` iterator: `AzNat.exhaustiveBellNumbers`, the stream. -/
+def checkExhaustiveBellNumbers : String → Verdict :=
+  checkIndexedList "exhaustive_bell_numbers().take" fun n => AzNat.exhaustiveBellNumbers.take n
 
 /-- `landau_function_prefix(n) = [g(0), …, g(n - 1)]`, for Malachite's
 `landau_function_prefix(n)`. -/

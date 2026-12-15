@@ -39,6 +39,15 @@ def conjugate (x : AzNat) : AzNat := x
 /-- The identity: a natural is its own canonical associate. -/
 def canonicalizeUnit (x : AzNat) : AzNat := x
 
+/-- The identity: a natural is already in Gaussian-canonical form (Malachite's
+`canonicalize_gaussian_unit`); the same as `canonicalizeUnit`. -/
+def canonicalizeGaussianUnit (x : AzNat) : AzNat := x
+
+theorem canonicalizeGaussianUnit_eq (x : AzNat) : canonicalizeGaussianUnit x = x := rfl
+
+theorem canonicalizeGaussianUnit_eq_canonicalizeUnit (x : AzNat) :
+    canonicalizeGaussianUnit x = canonicalizeUnit x := rfl
+
 /-- `0`: a natural is nonnegative. -/
 def canonicalUnitIPow (_ : AzNat) : Fin 4 := 0
 

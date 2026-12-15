@@ -40,6 +40,7 @@ namespace Azurite
 
 -- Out-of-range bases: empty string.
 #guard (AzNat.ofLimbs #[100]).toStringBase 1 = ""
-#guard (AzNat.ofLimbs #[100]).toStringBase 37 = ""
+#guard (AzNat.ofLimbs #[100]).toStringBase 63 = ""
+#guard (AzNat.ofLimbs #[100]).toStringBase 37 = "2Q"
 
 end Azurite

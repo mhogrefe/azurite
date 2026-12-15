@@ -12,11 +12,12 @@ import Azurite.AzNat.ParseBase
 
 namespace Azurite.AzNat
 
-/-! `#guard` tests for `formatNatural`.  Besides Malachite's examples, the expected values of
-the flag, width and precision cases come from the C library's `snprintf` on the same value
-(1680 format strings × 8 values were compared, all agreeing except the sign flags on `u`, `o`,
-`x`, `X`, which C ignores and which apply here to every conversion); the multi-limb ones come
-from Python. -/
+/-! `#guard` tests for `formatNatural`, which follows GMP's `gmp_snprintf` (as Malachite does), not
+C's `printf`.  Besides Malachite's examples and oracle lines, the expected values of the flag,
+width and precision cases were first taken from the C library's `snprintf`; the eight where GMP's
+rules differ (a precision or `-` does not cancel `0`, a bare `.` keeps the default precision,
+`#` checks the digits before the precision zeros) were changed to GMP's values on 2026-12-13.
+The multi-limb values come from Python. -/
 
 private def N (s : String) : AzNat := (AzNat.parse s).get!
 
@@ -67,7 +68,7 @@ private def x : AzNat := N "255"
 #guard formatNatural (N "0") "%#.0Zo" == some "0"
 #guard formatNatural (N "255") "%#.0Zo" == some "0377"
 #guard formatNatural (N "123456789") "%#.0Zo" == some "0726746425"
-#guard formatNatural (N "0") "%#.0Zx" == some ""
+#guard formatNatural (N "0") "%#.0Zx" == some "0x"
 #guard formatNatural (N "255") "%#.0Zx" == some "0xff"
 #guard formatNatural (N "123456789") "%#.0Zx" == some "0x75bcd15"
 #guard formatNatural (N "0") "%#Zx" == some "0"
@@ -88,13 +89,13 @@ private def x : AzNat := N "255"
 #guard formatNatural (N "0") "%0.3Zd" == some "000"
 #guard formatNatural (N "255") "%0.3Zd" == some "255"
 #guard formatNatural (N "123456789") "%0.3Zd" == some "123456789"
-#guard formatNatural (N "0") "%012.3Zd" == some "         000"
-#guard formatNatural (N "255") "%012.3Zd" == some "         255"
-#guard formatNatural (N "123456789") "%012.3Zd" == some "   123456789"
-#guard formatNatural (N "0") "%-012Zd" == some "0           "
-#guard formatNatural (N "255") "%-012Zd" == some "255         "
-#guard formatNatural (N "123456789") "%-012Zd" == some "123456789   "
-#guard formatNatural (N "0") "%.Zd" == some ""
+#guard formatNatural (N "0") "%012.3Zd" == some "000000000000"
+#guard formatNatural (N "255") "%012.3Zd" == some "000000000255"
+#guard formatNatural (N "123456789") "%012.3Zd" == some "000123456789"
+#guard formatNatural (N "0") "%-012Zd" == some "000000000000"
+#guard formatNatural (N "255") "%-012Zd" == some "255000000000"
+#guard formatNatural (N "123456789") "%-012Zd" == some "123456789000"
+#guard formatNatural (N "0") "%.Zd" == some "0"
 #guard formatNatural (N "255") "%.Zd" == some "255"
 #guard formatNatural (N "123456789") "%.Zd" == some "123456789"
 #guard formatNatural (N "0") "%#012Zx" == some "000000000000"
@@ -141,6 +142,33 @@ private def x : AzNat := N "255"
   some "0000000001267650600228229401496703217721"
 #guard formatNatural (N "1267650600228229401496703217721") "%+Zd" ==
   some "+1267650600228229401496703217721"
+
+-- GMP's rules (Malachite's oracle lines, 2026-12-13): the eight corrected cases
+#guard formatNatural x "%08.3Zd" == some "00000255"
+#guard formatNatural x "%08.5Zd" == some "00000255"
+#guard formatNatural 0 "%#.0Zx" == some "0x"
+#guard formatNatural (N "8") "%#.3Zo" == some "0010"
+#guard formatNatural 0 "%.Zd" == some "0"
+#guard formatNatural x "%-08Zd" == some "25500000"
+#guard formatNatural x "%+ Zd" == some " 255"
+#guard formatNatural x "%5+Zd" == some " +255"
+-- and the sixteen that already agreed
+#guard formatNatural x "%+Zx" == some "+ff"
+#guard formatNatural x "% Zx" == some " ff"
+#guard formatNatural x "%+Zo" == some "+377"
+#guard formatNatural x "%+ZX" == some "+FF"
+#guard formatNatural x "%+Zu" == some "+255"
+#guard formatNatural x "%+Zd" == some "+255"
+#guard formatNatural 0 "%#Zx" == some "0"
+#guard formatNatural 0 "%#.0Zo" == some "0"
+#guard formatNatural x "%.Zd" == some "255"
+#guard formatNatural 0 "%.0Zd" == some ""
+#guard formatNatural x "%++Zd" == some "+255"
+#guard formatNatural x "% +Zd" == some "+255"
+#guard formatNatural x "%#Zo" == some "0377"
+#guard formatNatural 0 "%#Zo" == some "0"
+#guard formatNatural x "%#.5Zx" == some "0x000ff"
+#guard formatNatural x "%#010Zx" == some "0x000000ff"
 
 end Azurite.AzNat
 

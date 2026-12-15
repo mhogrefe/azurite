@@ -59,22 +59,24 @@ theorem formatNatural_eq (x : AzNat) (fmt : String) :
   funext c
   exact formatDigits_eq x c
 
-/-- **The field width**: sign, prefix and digits are padded to `width`, never cut. -/
-theorem length_formatPad (sp : FormatSpec) (sign pre body : List Char) :
-    (formatPad sp sign pre body).length = max sp.width (sign ++ pre ++ body).length := by
+/-- **The field width**: sign, prefix, precision zeros and digits are padded to `width`, never
+cut. -/
+theorem length_formatPad (sp : FormatSpec) (sign pre zs ds : List Char) :
+    (formatPad sp sign pre zs ds).length = max sp.width (sign ++ pre ++ zs ++ ds).length := by
   unfold formatPad
   simp only [List.length_append]
   split_ifs <;> simp only [List.length_append, List.length_replicate] <;> omega
 
 theorem length_formatField (sp : FormatSpec) (ds : List Char) (z : Bool) :
     (formatField sp ds z).length = max sp.width
-      (formatSign sp ++ formatPrefix sp (formatBody sp ds z) z ++ formatBody sp ds z).length :=
-  length_formatPad _ _ _ _
+      (formatSign sp ++ formatPrefix sp (formatShown sp ds z) ++
+        formatPrecZeros sp (formatShown sp ds z) ++ formatShown sp ds z).length :=
+  length_formatPad _ _ _ _ _
 
 /-- Without flags, width or precision the field is the digits. -/
 theorem formatField_plain (ds : List Char) (z : Bool) :
     formatField ⟨false, false, false, false, false, 0, none, 'd'⟩ ds z = ds := by
-  simp [formatField, formatPad, formatBody, formatSign, formatPrefix]
+  simp [formatField, formatPad, formatShown, formatSign, formatPrefix, formatPrecZeros]
 
 /-- `"%Zd"` is the decimal string. -/
 theorem formatNatural_Zd (x : AzNat) : formatNatural x "%Zd" = some x.toString := by

@@ -295,18 +295,7 @@ theorem absScaleBracket_spec (x : AzBigExpFloat) (v : ℝ) (hx : x.toVal = some 
       (absScaleBracket x s w).2.toVal = some (hv : EReal) ∧
       lv ≤ |v| * 10 ^ s.toInt ∧ |v| * 10 ^ s.toInt ≤ hv := by
   set T : ℝ := 10 ^ s.toInt with hT
-  have hpow : ∀ mode, powIntLimPrecRound (ofAzNat (AzNat.ofNat 10)) s w mode
-      = roundVal w mode (some (T : EReal)) := by
-    intro mode
-    rw [powIntLimPrecRound_eq_liftVal, liftVal, toVal_ofAzNat, AzNat.toNat_ofNat, Option.bind_some,
-      Spec.powInt_coe]
-    by_cases h0 : s.toInt = 0
-    · rw [ite_eq_left h0, hT, h0, zpow_zero, EReal.coe_one]
-    · rw [ite_eq_right h0, ite_eq_right (fun h => by norm_num at h)]
-      norm_num [hT]
-  obtain ⟨tl, htl, htlr⟩ := roundVal_real w .Floor T
-  obtain ⟨th, hth, hthr⟩ := roundVal_real w .Ceiling T
-  rw [← hpow] at htl hth
+  obtain ⟨tl, th, htl, hth, -, htlT, hTth, -, -⟩ := pow10Bracket_spec s w
   have habs : x.abs.toVal = some ((|v| : ℝ) : EReal) := by
     rw [toVal_abs, hx, Option.map_some, Option.some.injEq, ← EReal.coe_neg]
     rcases le_total v (-v) with h | h
@@ -325,8 +314,6 @@ theorem absScaleBracket_spec (x : AzBigExpFloat) (v : ℝ) (hx : x.toVal = some 
     fun y => (isGreatest_roundFloor (floatSet w) y).1.2
   have cl : ∀ y : ℝ, (y : EReal) ≤ (RoundingTarget.round (floatSet w) .Ceiling y).val :=
     fun y => (isLeast_roundCeiling (floatSet w) y).1.2
-  have htlT : tl ≤ T := EReal.coe_le_coe_iff.mp (htlr ▸ fl T)
-  have hTth : T ≤ th := EReal.coe_le_coe_iff.mp (hthr ▸ cl T)
   have hlvN : lv ≤ |v| * tl := EReal.coe_le_coe_iff.mp (hlvr ▸ fl (|v| * tl))
   have hNhv : |v| * th ≤ hv := EReal.coe_le_coe_iff.mp (hhvr ▸ cl (|v| * th))
   have h1 : |v| * tl ≤ |v| * T := mul_le_mul_of_nonneg_left htlT (abs_nonneg v)

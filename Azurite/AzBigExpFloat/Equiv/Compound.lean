@@ -335,7 +335,62 @@ theorem compoundPrecRound_eq (x : AzBigExpFloat) (n : AzInt) (p : ℕ) [NeZero p
         n ≠ 0 ∧ e + (AzNat.ofNat (n.abs.size + max (AzNat.ofNat 1).size p + 2)).toAzInt ≤ 0
     · rw [ite_eq_left_of_eq_true _ _ (eq_true hcond)]
       exact compoundNearOne_spec s e hv n p mode hcond
-    · rw [ite_eq_right_of_eq_false _ _ (eq_false hcond)]
-      exact compoundGeneral_eq rfl n p mode
+    rw [ite_eq_right_of_eq_false _ _ (eq_false hcond)]
+    have hm : m ≠ 0 := ne_zero_of_finiteValid 0 hv
+    have hpos : finiteVal true e m > 0 := by
+      rw [finiteVal_eq_core true e hv]
+      exact finiteVal_true_pos' e _ (coreSignificand_ne_zero hv)
+    have hnl : ¬ ((finiteVal true e m : ℝ) : EReal) < -1 := by
+      rw [← EReal.coe_one, ← EReal.coe_neg, EReal.coe_lt_coe_iff]
+      linarith
+    by_cases h0 : s = true ∧ n = 0
+    · rw [ite_eq_left_of_eq_true _ _ (eq_true h0), setPrecRound_one_eq]
+      obtain ⟨rfl, rfl⟩ := h0
+      simp only [Spec.compoundOpt]
+      rw [ite_eq_right_of_eq_false _ _ (eq_false hnl), AzInt.toInt_zero, ← EReal.coe_one,
+        ← EReal.coe_add, Spec.powInt_coe]
+      simp
+    rw [ite_eq_right_of_eq_false _ _ (eq_false h0)]
+    by_cases hfar : s = true ∧ n ≠ 0 ∧ p ≠ 0 ∧ (AzNat.ofNat (m.size + p + 64)).toAzInt < e
+    · rw [dite_eq_left hfar]
+      obtain ⟨rfl, hn, -, hbig⟩ := hfar
+      have hn0 := toInt_ne_zero_of_ne_zero hn
+      have hopt : Spec.compoundOpt n.toInt (some ((finiteVal true e m : ℝ) : EReal))
+          = some (((1 + finiteVal true e m) ^ n.toInt : ℝ) : EReal) := by
+        simp only [Spec.compoundOpt]
+        rw [ite_eq_right_of_eq_false _ _ (eq_false hnl), ← EReal.coe_one, ← EReal.coe_add,
+          Spec.powInt_coe, ite_eq_right hn0, ite_eq_right (fun h => by linarith [h.1]),
+          add_comm]
+      rw [hopt, compoundFar_eq e hv hn p _ hbig]
+      by_cases hs : n.sign = true
+      · simp only [hs, ↓reduceIte, compoundFarSign, one_mul]
+      · have hs' : n.sign = false := by simpa using hs
+        simp only [hs', Bool.false_eq_true, ↓reduceIte, compoundFarSign, neg_mul, one_mul]
+        have h := roundVal_neg p mode (-(1 + finiteVal true e m) ^ n.toInt)
+        rw [neg_neg] at h
+        rw [h]
+    rw [dite_eq_right hfar]
+    by_cases hneg : s = false ∧ (AzNat.ofNat 2).toAzInt ≤ e
+    · rw [ite_eq_left_of_eq_true _ _ (eq_true hneg)]
+      obtain ⟨rfl, he⟩ := hneg
+      have he2 : 2 ≤ e.toInt := by
+        have := (AzInt.le_iff_toInt_le _ _).mp he
+        rw [toInt_toAzInt, AzNat.toNat_ofNat] at this
+        exact_mod_cast this
+      have hb := (abs_finiteVal_bounds' false e m hm).1
+      have h2 : (2 : ℝ) ≤ (2 : ℝ) ^ (e.toInt - 1) := by
+        calc (2 : ℝ) = 2 ^ (1 : ℤ) := by norm_num
+          _ ≤ 2 ^ (e.toInt - 1) := zpow_le_zpow_right₀ (by norm_num) (by omega)
+      have hneg' : finiteVal false e m < 0 := by
+        rw [finiteVal_eq_core false e hv, finiteVal_false]
+        exact neg_neg_iff_pos.mpr (finiteVal_true_pos' e _ (coreSignificand_ne_zero hv))
+      have hlt : ((finiteVal false e m : ℝ) : EReal) < -1 := by
+        rw [← EReal.coe_one, ← EReal.coe_neg, EReal.coe_lt_coe_iff]
+        rw [abs_of_neg hneg'] at hb
+        linarith
+      simp only [Spec.compoundOpt]
+      rw [ite_eq_left_of_eq_true _ _ (eq_true hlt), roundVal_none]
+    rw [ite_eq_right_of_eq_false _ _ (eq_false hneg)]
+    exact compoundGeneral_eq rfl n p mode
 
 end Azurite.AzBigExpFloat

@@ -70,9 +70,10 @@ private def PI (b : Nat) (e : Int) (p : Nat) : AzBigExpFloat :=
   (powIntLimPrecRound (ofAzNat (AzNat.ofNat b)) (AzInt.ofInt e) p .Nearest).1
 #guard isBigDecimal (PI 3 20000 53)
 #guard !isBigDecimal (PI 3 2000 53)
-#guard bigDecimalExponent 53 == 18080
-#guard !isBigDecimal (PI 10 5000 10)
--- `3^20000` at 53 bits is within reach of the exact path: both give the same digits
+#guard bigDecimalExponent 53 == 3337
+#guard isBigDecimal (PI 10 5000 10)
+#guard !isBigDecimal (PI 10 900 10)
+-- `3^20000` at 53 bits is within reach of the exact path too: both give the same digits
 #guard toString (PI 3 20000 53) == "2.66130342721742e9542"
 #guard decimalSciAt (PI 3 20000 53) 20
   == (PI 3 20000 53).toAzRat?.bind (·.toSciNumber (decimalOptions 20))

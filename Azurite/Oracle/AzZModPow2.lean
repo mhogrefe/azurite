@@ -18,6 +18,7 @@ import Azurite.AzZModPow2.ToString
 import Azurite.AzZModPow2.Sqrt
 import Azurite.AzZModPow2.AddMul
 import Azurite.AzZModPow2.SumProduct
+import Azurite.AzZModPow2.DivShift
 
 /-!
 # Checks for Malachite's `mod_power_of_2_*` operations against `AzZModPow2`
@@ -151,6 +152,19 @@ def checkZModSquare (line : String) : Verdict := do
   let a ← residue k "x" x
   expectEq "square mod 2^k" (Square.square a).val z
 
+/-- `x.mod_power_of_2_abs_squared(k) = z`, with `x` possibly borrowed: the `Square` instance, since
+the absolute square of a natural is its square. -/
+def checkZModAbsSquared (line : String) : Verdict := do
+  let (x, args, res) ← expect "an `x.mod_power_of_2_abs_squared(k) = z` line"
+    (methodCall line "mod_power_of_2_abs_squared")
+  let k ← match args with
+    | [k] => expect "k" (parseNat k)
+    | _ => fail "mod_power_of_2_abs_squared takes one argument"
+  let x ← expect "x" (parseAzNat (stripRef x))
+  let z ← expect "z" (parseAzNat res)
+  let a ← residue k "x" x
+  expectEq "mod_power_of_2_abs_squared" (Square.square a).val z
+
 /-- `-x ≡ z mod 2^k`, the operand possibly printed as `(&x)`. -/
 def checkZModNeg (line : String) : Verdict := do
   let (lhs, z, k) ← congruenceLine line
@@ -213,8 +227,7 @@ def checkZModSqrt (line : String) : Verdict := do
 
 /-! ### Shifts, reducedness, and equality -/
 
-/-- `x.mod_power_of_2_shl(s, k) = z`: `x · 2^s` reduced, or a right shift for negative `s`.
-`AzZModPow2` has no shift operation, so this is the spelling the mapping page gives. -/
+/-- `x.mod_power_of_2_shl(s, k) = z`: `AzZModPow2.shl` (a right shift for negative `s`). -/
 def checkZModShl (line : String) : Verdict := do
   let (x, args, res) ← expect "an `x.mod_power_of_2_shl(s, k) = z` line"
     (methodCall line "mod_power_of_2_shl")
@@ -225,11 +238,10 @@ def checkZModShl (line : String) : Verdict := do
   let s ← expect "shift" (parseInt s)
   let k ← expect "k" (parseNat k)
   let z ← expect "z" (parseAzNat res)
-  let _ ← residue k "x" x
-  let shifted := if s < 0 then AzNat.shiftRight x (-s).toNat else AzNat.shiftLeft x s.toNat
-  expectEq "mod_power_of_2_shl" (AzZModPow2.ofAzNat k shifted).val z
+  let a ← residue k "x" x
+  expectEq "mod_power_of_2_shl" (AzZModPow2.shl a s).val z
 
-/-- `x.mod_power_of_2_shr(s, k) = z`: the floor of `x / 2^s`, or a left shift for negative `s`. -/
+/-- `x.mod_power_of_2_shr(s, k) = z`: `AzZModPow2.shr` (a left shift for negative `s`). -/
 def checkZModShr (line : String) : Verdict := do
   let (x, args, res) ← expect "an `x.mod_power_of_2_shr(s, k) = z` line"
     (methodCall line "mod_power_of_2_shr")
@@ -240,9 +252,27 @@ def checkZModShr (line : String) : Verdict := do
   let s ← expect "shift" (parseInt s)
   let k ← expect "k" (parseNat k)
   let z ← expect "z" (parseAzNat res)
-  let _ ← residue k "x" x
-  let shifted := if s < 0 then AzNat.shiftLeft x (-s).toNat else AzNat.shiftRight x s.toNat
-  expectEq "mod_power_of_2_shr" (AzZModPow2.ofAzNat k shifted).val z
+  let a ← residue k "x" x
+  expectEq "mod_power_of_2_shr" (AzZModPow2.shr a s).val z
+
+/-- `x.mod_power_of_2_div(y, k) = Some(q)` or `None`: `AzZModPow2.div?`, the least quotient. -/
+def checkZModDiv (line : String) : Verdict := do
+  let (x, args, res) ← expect "an `x.mod_power_of_2_div(y, k) = r` line"
+    (methodCall line "mod_power_of_2_div")
+  let (y, k) ← match args with
+    | [y, k] => pure (y, k)
+    | _ => fail "mod_power_of_2_div takes two arguments"
+  let x ← expect "x" (parseAzNat (stripRef x))
+  let y ← expect "y" (parseAzNat (stripRef y))
+  let k ← expect "k" (parseNat k)
+  let res ← expect "result" (parseOption res)
+  let res ← match res with
+    | some q => do pure (some (← expect "q" (parseAzNat q)))
+    | none => pure none
+  let a ← residue k "x" x
+  let b ← residue k "y" y
+  expectEq "mod_power_of_2_div" (optionString ((AzZModPow2.div? a b).map (·.val)))
+    (optionString res)
 
 /-- `x is reduced mod 2^k` or `x is not reduced mod 2^k`: whether `ofAzNat` leaves `x` alone. -/
 def checkZModIsReduced (line : String) : Verdict := do

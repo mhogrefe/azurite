@@ -182,6 +182,8 @@ import Azurite.AzBigExpFloat.AcothRat
 import Azurite.AzBigExpFloat.Precision
 import Azurite.AzInt.Compare
 import Azurite.AzFloat.Arith
+import Azurite.AzFloat.Hypot
+import Azurite.AzFloat.Compound
 import Azurite.AzFloat.Conversion
 import Azurite.AzFloat.Elementary
 import Azurite.AzFloat.Trig
@@ -355,6 +357,11 @@ class FloatDialect where
   gdRatPrecRound (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
   gelfondPrecRound (p : Nat) (mode : RoundingMode) : F × Ordering
   gelfondSchneiderPrecRound (p : Nat) (mode : RoundingMode) : F × Ordering
+  hypotFloatRatPrecRound (x : F) (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
+  hypotPrecRound (x y : F) (p : Nat) (mode : RoundingMode) : F × Ordering
+  hypotRatPrecRound (q₁ q₂ : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
+  compoundPrecRound (x : F) (n : AzInt) (p : Nat) (mode : RoundingMode) : F × Ordering
+  compoundRatPrecRound (q : AzRat) (n : AzInt) (p : Nat) (mode : RoundingMode) : F × Ordering
   lambertW0PrecRound (x : F) (p : Nat) (mode : RoundingMode) : F × Ordering
   lambertW0RatPrecRound (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
   lambertWm1PrecRound (x : F) (p : Nat) (mode : RoundingMode) : F × Ordering
@@ -629,6 +636,11 @@ instance (priority := low) floatDialect : FloatDialect where
   gdRatPrecRound := AzFloat.gdRatPrecRound
   gelfondPrecRound := AzFloat.gelfondPrecRound
   gelfondSchneiderPrecRound := AzFloat.gelfondSchneiderPrecRound
+  hypotFloatRatPrecRound := AzFloat.hypotFloatRatPrecRound
+  hypotPrecRound := AzFloat.hypotPrecRound
+  hypotRatPrecRound := AzFloat.hypotRatPrecRound
+  compoundPrecRound := AzFloat.compoundPrecRound
+  compoundRatPrecRound := AzFloat.compoundRatPrecRound
   lambertW0PrecRound := AzFloat.lambertW0PrecRound
   lambertW0RatPrecRound := AzFloat.lambertW0RatPrecRound
   lambertWm1PrecRound := AzFloat.lambertWm1PrecRound
@@ -941,6 +953,11 @@ def exactPrecision (x y : AzBigExpFloat) : Nat :=
   gdRatPrecRound := AzBigExpFloat.gdRatPrecRound
   gelfondPrecRound := AzBigExpFloat.gelfondPrecRound
   gelfondSchneiderPrecRound := AzBigExpFloat.gelfondSchneiderPrecRound
+  hypotFloatRatPrecRound := AzBigExpFloat.hypotFloatRatPrecRound
+  hypotPrecRound := AzBigExpFloat.hypotPrecRound
+  hypotRatPrecRound := AzBigExpFloat.hypotRatPrecRound
+  compoundPrecRound := AzBigExpFloat.compoundPrecRound
+  compoundRatPrecRound := AzBigExpFloat.compoundRatPrecRound
   lambertW0PrecRound := AzBigExpFloat.lambertW0PrecRound
   lambertW0RatPrecRound := AzBigExpFloat.lambertW0RatPrecRound
   lambertWm1PrecRound := AzBigExpFloat.lambertWm1PrecRound
@@ -2129,14 +2146,16 @@ def checkFloatAgmFloatRational : String → Verdict :=
   checkFloatAgmWith "agm_float_rational" parseAzRat (fun x _ => precOf x)
     FloatDialect.agmFloatRatPrecRound
 
-/-- `Float::agm_rational_prec[_round][_val_ref|_ref_val|_ref_ref](x, y, p[, rm]) = (r, o)`, against
-`AzFloat.agmRatPrecRound`. -/
-def checkFloatAgmRational (line : String) : Verdict := do
-  let (lhs, rhs) ← expect "an `agm_rational_prec(…) = (r, o)` line" (splitEquals line)
-  if !lhs.startsWith "agm_rational_prec" then fail "not an agm_rational line"
+/-- A function of two `Rational`s returning a float, in Malachite's shapes
+`{pre}[_round][_val_ref|_ref_val|_ref_ref](x, y, p[, rm]) = (r, o)`, where `pre` ends in
+`_prec`, against `f`. -/
+def checkFloatRationalPairWith (pre : String)
+    (f : AzRat → AzRat → Nat → RoundingMode → Fl × Ordering) (line : String) : Verdict := do
+  let (lhs, rhs) ← expect s!"a `{pre}(…) = (r, o)` line" (splitEquals line)
+  if !lhs.startsWith pre then fail s!"not a {pre} line"
   let method := (lhs.splitOn "(").headD ""
   let some (args, _) := splitParenthesized lhs | fail "not a function call"
-  let hasRound := ((dropChars method 17).splitOn "_").contains "round"
+  let hasRound := ((dropChars method pre.length).splitOn "_").contains "round"
   let (x, y, p, rm) ← match splitArgs args, hasRound with
     | [x, y, p, rm], true => pure (x, y, p, some rm)
     | [x, y, p], false => pure (x, y, p, none)
@@ -2147,8 +2166,37 @@ def checkFloatAgmRational (line : String) : Verdict := do
   let rm ← match rm with
     | some rm => expect "rounding mode" (parseRounding rm)
     | none => pure (.mode .Nearest)
-  let computed ← roundedResult method (FloatDialect.agmRatPrecRound x y p) rm
+  let computed ← roundedResult method (f x y p) rm
   expectFloatPair method computed (← parseFloatPair rhs)
+
+/-- `Float::agm_rational_prec[_round][_val_ref|_ref_val|_ref_ref](x, y, p[, rm]) = (r, o)`, against
+`AzFloat.agmRatPrecRound`. -/
+def checkFloatAgmRational : String → Verdict :=
+  checkFloatRationalPairWith "agm_rational_prec" FloatDialect.agmRatPrecRound
+
+/-! ### The hypotenuse -/
+
+/-- `Float`'s `hypot` family, against `AzFloat.hypotPrecRound`; the default precision is the larger
+of the two. The two libraries differ in one special case: Malachite follows C99 and IEEE 754, under
+which an infinite operand gives `+∞` even when the other is `NaN`, while Azurite gives `NaN`
+whenever either operand is `NaN`. So when an operand is infinite, the expected result is Azurite's
+`hypot(x, x)` for that operand, `+∞`. -/
+def checkFloatHypot : String → Verdict :=
+  checkFloatAgmWith "hypot" parseFloat maxPrec (plain := "hypot") fun x y p rm =>
+    if (FloatDialect.big x).isInfinite then FloatDialect.hypotPrecRound x x p rm
+    else if (FloatDialect.big y).isInfinite then FloatDialect.hypotPrecRound y y p rm
+    else FloatDialect.hypotPrecRound x y p rm
+
+/-- `Float`'s `hypot_float_rational` family, and `hypot` with a `Rational`, against
+`AzFloat.hypotFloatRatPrecRound`; the default precision is `x`'s. -/
+def checkFloatHypotFloatRational : String → Verdict :=
+  checkFloatAgmWith "hypot_float_rational" parseAzRat (fun x _ => precOf x)
+    FloatDialect.hypotFloatRatPrecRound (plain := "hypot")
+
+/-- `Float::hypot_rational_prec[_round][_val_ref|_ref_val|_ref_ref](x, y, p[, rm]) = (r, o)`,
+against `AzFloat.hypotRatPrecRound`. -/
+def checkFloatHypotRational : String → Verdict :=
+  checkFloatRationalPairWith "hypot_rational_prec" FloatDialect.hypotRatPrecRound
 
 /-! ### Logarithms -/
 
@@ -2768,6 +2816,17 @@ def checkFloatPowInteger : String → Verdict := checkFloatPowIntWith "pow_integ
 
 /-- `Float`'s `pow_s` family (an `i64` exponent), against `AzFloat.powIntPrecRound`. -/
 def checkFloatPowS : String → Verdict := checkFloatPowIntWith "pow_s"
+
+/-- `Float`'s `compound` family, `(1 + x)^n` for an `i64` `n`, against
+`AzFloat.compoundPrecRound`. -/
+def checkFloatCompound : String → Verdict :=
+  checkFloatUnaryPowWith "compound" FloatDialect.compoundPrecRound
+
+/-- `Float::compound_rational_prec[_round][_ref](q, n, p[, rm])`, `(1 + q)^n`, against
+`AzFloat.compoundRatPrecRound`. -/
+def checkFloatCompoundRational : String → Verdict :=
+  checkFloatOfRationalArgsWith "compound_rational" 1 (fun | [k] => parseAzInt k | _ => none)
+    FloatDialect.compoundRatPrecRound
 
 /-- `Float`'s `pow_u` family (a `u64` exponent), against `AzFloat.powIntPrecRound`. -/
 def checkFloatPowU : String → Verdict := checkFloatPowIntWith "pow_u"

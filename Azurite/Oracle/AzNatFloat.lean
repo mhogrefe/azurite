@@ -10,6 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.Oracle.AzFloat
 import Azurite.AzBigExpFloat.Float64
 import Azurite.AzBigExpFloat.Float32
+import Azurite.AzBigExpFloat.NatFloat
 import Azurite.AzBigExpFloat.NatPrimitiveFloat
 import Azurite.AzRat.LogBase
 import Azurite.AzRat.Shift
@@ -106,28 +107,31 @@ def expectSameFloat (what : String) (computed printed : AzBigExpFloat) : Verdict
 
 /-! ### Natural to float -/
 
-/-- A natural rounded to the format in a rounding mode, with the `Ordering` of the result against
-the natural. The natural is rounded to `p` bits first; a rounded value above the largest finite
-value becomes the maximum under `Floor` and `Down` and `∞` otherwise, as in IEEE 754. -/
+/-- `n` rounded to the format in mode `m` (`AzNat.toFloatRound` / `toFloat32Round`), read back
+exactly, with how it compares with `n`. -/
 def naturalToFloat (fmt : BinaryFormat) (n : AzNat) (m : RoundingMode) : AzBigExpFloat × Ordering :=
-  let x := AzBigExpFloat.ofAzNat n
-  if n == (0 : AzNat) then (.zero, .eq)
-  else if fmt.p == 53 then
-    let r := AzBigExpFloat.ofFloat64 (AzBigExpFloat.toFloat64 x m)
-    (r, (AzBigExpFloat.partialCompare r x).getD .eq)
+  if fmt.p == 24 then
+    let r := AzNat.toFloat32Round n m
+    (AzBigExpFloat.ofFloat32 r.1, r.2)
   else
-    -- round to `p` bits with an unbounded exponent; overflow only if the rounded value is too big
-    let (r, o) := AzBigExpFloat.setPrecRound x fmt.p m
-    if AzBigExpFloat.partialCompare r fmt.maxFinite == some .gt then
-      match m with
-      | .Floor | .Down => (fmt.maxFinite, .lt)
-      | _ => (.infinity true, .gt)
-    else (r, o)
+    let r := AzNat.toFloatRound n m
+    (AzBigExpFloat.ofFloat64 r.1, r.2)
 
-/-- Whether the natural is exactly a value of the format. -/
+/-- Whether the natural is exactly a value of the format (`AzNat.convertibleToFloat`). -/
 def naturalFitsFloat (fmt : BinaryFormat) (n : AzNat) : Bool :=
-  (naturalToFloat fmt n .Nearest).2 == .eq &&
-    !(AzBigExpFloat.partialCompare (AzBigExpFloat.ofAzNat n) fmt.maxFinite == some .gt)
+  if fmt.p == 24 then AzNat.convertibleToFloat32 n else AzNat.convertibleToFloat n
+
+/-- A float of the format rounded to a natural (`AzNat.ofFloatRound` / `ofFloat32Round`); the
+parsed `AzBigExpFloat` is a value of the format, so the conversion to it is exact. -/
+def naturalFromFloat (fmt : BinaryFormat) (f : AzBigExpFloat) (m : RoundingMode) :
+    Option (AzNat × Ordering) :=
+  if fmt.p == 24 then AzNat.ofFloat32Round (AzBigExpFloat.toFloat32 f) m
+  else AzNat.ofFloatRound (AzBigExpFloat.toFloat64 f) m
+
+/-- A float of the format as a natural, exactly (`AzNat.ofFloat?` / `ofFloat32?`). -/
+def naturalFromFloat? (fmt : BinaryFormat) (f : AzBigExpFloat) : Option AzNat :=
+  if fmt.p == 24 then AzNat.ofFloat32? (AzBigExpFloat.toFloat32 f)
+  else AzNat.ofFloat? (AzBigExpFloat.toFloat64 f)
 
 /-- The format named at the start of a line (`f32::…`) or at its end (`… an f32`). -/
 def formatOfName : String → Option BinaryFormat
@@ -202,10 +206,7 @@ def checkNatFromFloat (fmt : BinaryFormat) (line : String) : Verdict := do
       | _, [f, ""] => pure (f, true)
       | _, _ => fail "not a convertibility line"
     let f ← expect "float" (parsePrimitiveFloat fmt f)
-    let ok := match f.toAzRat? with
-      | some q => q.den == (1 : AzNat) && q.sign
-      | none => false
-    expectEq "convertible_from" ok expected
+    expectEq "convertible_from" (naturalFromFloat? fmt f).isSome expected
   else
     match functionCall line "Natural::rounding_from", functionCall line "Natural::try_from",
         functionCall line "Natural::exact_from" with
@@ -216,41 +217,30 @@ def checkNatFromFloat (fmt : BinaryFormat) (line : String) : Verdict := do
       let n ← expect "n" (parseAzNat n)
       let o ← expect "ordering" (parseOrdering o)
       -- a negative value, `-∞` included, is 0 (above it) under `Down`, `Ceiling`, and `Nearest`;
-      -- Malachite documents a panic under the other modes, so such a line is a disagreement
-      let negative := match f with
-        | .infinity s => !s
-        | _ => match f.toAzRat? with
-          | some q => !q.sign && q != 0
-          | none => false
-      if negative then
-        match rm with
-        | .mode .Down | .mode .Ceiling | .mode .Nearest =>
-          expectEq "rounding_from" (pairString (0 : AzNat) Ordering.gt) (pairString n o)
-        | _ => disagree "rounding_from: Malachite printed a negative input that should panic"
-      else
-      let q ← expect "a finite float" f.toAzRat?
-      let (z, zo) ← match rm with
-        | .mode m => pure (AzRat.round q m)
-        | .exact =>
-          if q.den != (1 : AzNat) then disagree "Malachite printed an Exact conversion that rounds"
-          pure ((AzRat.round q .Floor).1, .eq)
-      if !z.sign then disagree s!"rounding_from: the result {z} is negative"
-      expectEq "rounding_from" (pairString z.abs zo) (pairString n o)
+      -- Malachite documents a panic under the other modes (and under `Exact` for a non-integer),
+      -- which is `none` here, so such a line is a disagreement
+      let computed := match rm with
+        | .mode m => naturalFromFloat fmt f m
+        | .exact => (naturalFromFloat? fmt f).map (·, Ordering.eq)
+      match computed with
+      | some (z, zo) => expectEq "rounding_from" (pairString z zo) (pairString n o)
+      | none => disagree "rounding_from: Malachite printed an input that should panic"
     | _, some ([f], res), _ =>
       let f ← expect "float" (parsePrimitiveFloat fmt f)
       let computed : String := match f.toAzRat? with
         | none => "Err(FloatInfiniteOrNan)"
         | some q =>
           if !q.sign then "Err(FloatNegative)"
-          else if q.den != (1 : AzNat) then "Err(FloatNonIntegerOrOutOfRange)"
-          else s!"Ok({q.num})"
+          else match naturalFromFloat? fmt f with
+            | some n => s!"Ok({n})"
+            | none => "Err(FloatNonIntegerOrOutOfRange)"
       expectEq "try_from" computed (trim res)
     | _, _, some ([f], res) =>
       let f ← expect "float" (parsePrimitiveFloat fmt f)
-      let q ← expect "a finite float" f.toAzRat?
       let n ← expect "n" (parseAzNat res)
-      if !(q.den == (1 : AzNat) && q.sign) then disagree "exact_from of a non-natural float"
-      expectEq "exact_from" q.num n
+      match naturalFromFloat? fmt f with
+      | some c => expectEq "exact_from" c n
+      | none => disagree "exact_from of a non-natural float"
     | _, _, _ => fail "not a float-to-natural line"
 
 def checkNatFromF32 : String → Verdict := checkNatFromFloat binary32
@@ -259,23 +249,26 @@ def checkNatFromF64 : String → Verdict := checkNatFromFloat binary64
 
 /-! ### Scientific mantissa and exponent -/
 
-/-- `n` rounded to the format's precision in mode `m` and split as `mantissa · 2^exponent` with
-the mantissa in `[1, 2)`, with the `Ordering` of the rounded value against `n`; a carry to the next
-power of 2 moves to the exponent. -/
+/-- `AzNat.sciMantissaAndExponentRound` / `…32`, the mantissa read back exactly. -/
 def sciMantissaAndExponent (fmt : BinaryFormat) (n : AzNat) (m : RoundingMode) :
     Option (AzBigExpFloat × Int × Ordering) :=
-  match AzBigExpFloat.setPrecRound (AzBigExpFloat.ofAzNat n) fmt.p m with
-  | (r@(.finite _ e _ _ _), o) =>
-    let ex := e - 1
-    some (AzBigExpFloat.shiftLeft r (-ex), ex.toInt, o)
-  | _ => none
+  if fmt.p == 24 then
+    (AzNat.sciMantissaAndExponentRound32 n m).map fun r =>
+      (AzBigExpFloat.ofFloat32 r.1, (r.2.1 : Int), r.2.2)
+  else
+    (AzNat.sciMantissaAndExponentRound n m).map fun r =>
+      (AzBigExpFloat.ofFloat64 r.1, (r.2.1 : Int), r.2.2)
 
-/-- The rational `m · 2^e` for a float mantissa and a natural exponent, if the mantissa is in
-`[1, 2)`. -/
-def sciValue (m : AzBigExpFloat) (e : Nat) : Option AzRat := do
-  let q ← m.toAzRat?
-  guard (AzRat.cmp q 1 != .lt && AzRat.cmp q 2 == .lt)
-  pure (q <<< e)
+/-- `AzNat.ofSciMantissaAndExponentRound` / `…32` for a mantissa of the format. -/
+def ofSciRound (fmt : BinaryFormat) (m : AzBigExpFloat) (e : Nat) (md : RoundingMode) :
+    Option (AzNat × Ordering) :=
+  if fmt.p == 24 then AzNat.ofSciMantissaAndExponentRound32 (AzBigExpFloat.toFloat32 m) e md
+  else AzNat.ofSciMantissaAndExponentRound (AzBigExpFloat.toFloat64 m) e md
+
+/-- `AzNat.ofSciMantissaAndExponentExact` / `…32`. -/
+def ofSciExact (fmt : BinaryFormat) (m : AzBigExpFloat) (e : Nat) : Option AzNat :=
+  if fmt.p == 24 then AzNat.ofSciMantissaAndExponentExact32 (AzBigExpFloat.toFloat32 m) e
+  else AzNat.ofSciMantissaAndExponentExact (AzBigExpFloat.toFloat64 m) e
 
 /-- The lines of the `sci_mantissa_and_exponent` family for floats of the format `fmt`. -/
 def checkNatSci (fmt : BinaryFormat) (line : String) : Verdict := do
@@ -327,12 +320,9 @@ def checkNatSci (fmt : BinaryFormat) (line : String) : Verdict := do
       let e ← expect "exponent" (parseNat e)
       let rm ← expect "rounding mode" (parseRounding rm)
       let printed ← expect "result" (parseOption res)
-      let computed : Option (AzNat × Ordering) := do
-        let q ← sciValue m e
-        let (z, o) ← match rm with
-          | .mode md => some (AzRat.round q md)
-          | .exact => if q.den == (1 : AzNat) then some ((AzRat.round q .Floor).1, .eq) else none
-        pure (z.abs, o)
+      let computed : Option (AzNat × Ordering) := match rm with
+        | .mode md => ofSciRound fmt m e md
+        | .exact => (ofSciExact fmt m e).map (·, Ordering.eq)
       let computedStr := match computed with
         | some (n, o) => s!"Some({pairString n o})"
         | none => "None"
@@ -351,7 +341,7 @@ def checkNatSci (fmt : BinaryFormat) (line : String) : Verdict := do
       let printed ← match printed with
         | some n => expect "n" ((parseAzNat n).map some)
         | none => pure none
-      let computed := (sciValue m e).map fun q => (AzRat.round q .Nearest).1.abs
+      let computed := (ofSciRound fmt m e .Nearest).map (·.1)
       expectEq "from_sci_mantissa_and_exponent" (optionString computed) (optionString printed)
     | _, _ => fail "not a sci-mantissa line"
 

@@ -21,6 +21,8 @@ import Azurite.AzZMod.AddMul
 import Azurite.AzZMod.SumProduct
 import Azurite.AzZMod.DivList
 import Azurite.AzNat.Prime.IsPrime
+import Azurite.AzZMod.DivShift
+import Azurite.AzZMod.DiscreteLog
 
 /-!
 # Checks for Malachite's `mod_*` operations against `AzZMod`
@@ -174,6 +176,21 @@ def checkModSquare (line : String) : Verdict := do
   let a ← residueMod m "x" x
   expectEq "square mod m" (Square.square a).val z
 
+/-- `x.mod_abs_squared(m) = z`, with `x` and `m` possibly borrowed: the `Square` instance, since
+the absolute square of a natural is its square. -/
+def checkModAbsSquared (line : String) : Verdict := do
+  let (x, args, res) ← expect "an `x.mod_abs_squared(m) = z` line"
+    (methodCall line "mod_abs_squared")
+  let m ← match args with
+    | [m] => expect "m" (parseAzNat (stripRef m))
+    | _ => fail "mod_abs_squared takes one argument"
+  let x ← expect "x" (parseAzNat (stripRef x))
+  let z ← expect "z" (parseAzNat res)
+  let hm ← modulus m
+  have : NeZero m.toNat := hm.down
+  let a ← residueMod m "x" x
+  expectEq "mod_abs_squared" (Square.square a).val z
+
 /-- `-x ≡ z mod m`, the left-hand side possibly printed as `&(-x)`. -/
 def checkModNeg (line : String) : Verdict := do
   let (lhs, z, m) ← congruenceModLine line
@@ -271,9 +288,8 @@ def checkModPowPrecomputed (line : String) : Verdict := do
 
 /-! ### Shifts, division, reducedness, and equality -/
 
-/-- `x.mod_shl(s, m) = z` or `x.mod_shr(s, m) = z`: a shift of the representative, reduced, with a
-negative count reversing the direction; `AzZMod` has no shift operation, so this is the spelling
-the mapping page gives. -/
+/-- `x.mod_shl(s, m) = z` or `x.mod_shr(s, m) = z`: `AzZMod.shl` / `AzZMod.shr` (a negative count
+reverses the direction). -/
 def checkModShift (method : String) (left : Bool) (line : String) : Verdict := do
   let (x, args, res) ← expect s!"an `x.{method}(s, m) = z` line" (methodCall line method)
   let (s, m) ← match args with
@@ -285,18 +301,16 @@ def checkModShift (method : String) (left : Bool) (line : String) : Verdict := d
   let z ← expect "z" (parseAzNat res)
   let hm ← modulus m
   have : NeZero m.toNat := hm.down
-  let _ ← residueMod m "x" x
-  let shifted :=
-    if (s < 0) != left then AzNat.shiftLeft x s.natAbs else AzNat.shiftRight x s.natAbs
-  expectEq method (AzZMod.ofAzNat m shifted).val z
+  let a ← residueMod m "x" x
+  expectEq method (if left then AzZMod.shl a s else AzZMod.shr a s).val z
 
 def checkModShl : String → Verdict := checkModShift "mod_shl" true
 
 def checkModShr : String → Verdict := checkModShift "mod_shr" false
 
-/-- `x.mod_div(y, m) = Some(q)` or `None`. Malachite documents that a quotient exists exactly when
-`gcd(y, m)` divides `x`, and that when `y` is not a unit any of the quotients may be returned, so
-the check is of that existence condition and of `q·y ≡ x` for the printed `q`. -/
+/-- `x.mod_div(y, m) = Some(q)` or `None`: `AzZMod.div?` (the least quotient). Malachite may return
+any quotient when `y` is not a unit, so the check is that both agree on existence and that the
+printed `q` has `q·y ≡ x`. -/
 def checkModDiv (line : String) : Verdict := do
   let (x, args, res) ← expect "an `x.mod_div(y, m) = r` line" (methodCall line "mod_div")
   let (y, m) ← match args with
@@ -310,7 +324,7 @@ def checkModDiv (line : String) : Verdict := do
   have : NeZero m.toNat := hm.down
   let a ← residueMod m "x" x
   let b ← residueMod m "y" y
-  let solvable := AzNat.mod x (AzNat.gcd y m) == (0 : AzNat)
+  let solvable := (AzZMod.div? a b).isSome
   match res with
   | none => expectEq "a quotient exists" solvable false
   | some q =>
@@ -318,6 +332,27 @@ def checkModDiv (line : String) : Verdict := do
     let q ← expect "quotient" (parseAzNat q)
     let qr ← residueMod m "quotient" q
     expectEq "q·y mod m" (AzZMod.mul qr b).val a.val
+
+/-- `b.mod_discrete_log(a, m) = Some(x)` or `None`: `AzZMod.discreteLog`, the least `x` with
+`aˣ ≡ b (mod m)`. -/
+def checkModDiscreteLog (line : String) : Verdict := do
+  let (b, args, res) ← expect "a `b.mod_discrete_log(a, m) = r` line"
+    (methodCall line "mod_discrete_log")
+  let (a, m) ← match args with
+    | [a, m] => pure (a, m)
+    | _ => fail "mod_discrete_log takes two arguments"
+  let b ← expect "b" (parseAzNat (stripRef b))
+  let a ← expect "a" (parseAzNat (stripRef a))
+  let m ← expect "m" (parseAzNat (stripRef m))
+  let res ← expect "result" (parseOption res)
+  let res ← match res with
+    | some x => do pure (some (← expect "x" (parseAzNat x)))
+    | none => pure none
+  let hm ← modulus m
+  have : NeZero m.toNat := hm.down
+  let bb ← residueMod m "b" b
+  let aa ← residueMod m "a" a
+  expectEq "mod_discrete_log" (optionString (AzZMod.discreteLog bb aa)) (optionString res)
 
 /-- `x.mod_div_list(y, m) = Some((start, stride, length))` or `None`: `AzZMod.divList`, which
 gives the least quotient, the stride `m / g`, and the count `g = gcd(y, m)` of the quotients of `x`

@@ -108,4 +108,10 @@ theorem toInt_lnot (x : AzNat) : (lnot x).toInt = ~~~(x.toNat : ℤ) := by
   push_cast
   ring
 
+/-- **Negation of a natural**: `neg x` is `−x` on `ℤ`. -/
+theorem toInt_neg (x : AzNat) : (neg x).toInt = -(x.toNat : ℤ) := by
+  by_cases h : x = 0
+  · subst h; simp [neg, AzInt.mkNorm, AzInt.toInt]
+  · rw [neg, AzInt.toInt_mkNorm_false _ h]
+
 end Azurite.AzNat

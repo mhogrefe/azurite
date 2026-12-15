@@ -99,6 +99,10 @@ decreasing_by omega
 def kthRoot? (m : AzNat) (k : Nat) : Option AzNat :=
   if isPow m k then some (rootInt m k) else none
 
+/-- Malachite's name for `kthRoot?` (`checked_root`): `some x` with `x ^ k = m` if there is
+one. -/
+abbrev checkedRoot (m : AzNat) (k : Nat) : Option AzNat := kthRoot? m k
+
 /-- **A `k`-th root of an odd `m` for odd `k`** (`y` a hint: the inverse of `m` modulo
 `2 ^ ⌈f/k⌉`, `f` the bit length of `m`): `some x` with `x ^ k = m` if there is one. -/
 def oddRoot? (m y : AzNat) (k : Nat) : Option AzNat :=

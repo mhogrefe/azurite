@@ -11,6 +11,7 @@ import Azurite.Oracle.AzNat
 import Azurite.Algorithm.PrimeSieve
 import Azurite.AzNat.Factor.Totient
 import Azurite.AzNat.Factor.Moebius
+import Azurite.AzNat.Factor.Squarefree
 import Azurite.AzNat.Factor.DivisorSigma
 import Azurite.AzNat.Factor.Divisors
 import Azurite.AzNat.Factor.RamanujanTau
@@ -258,12 +259,12 @@ def onlyArg (what : String) : List String → Except Failure AzNat
   | [n] => expect "n" (parseAzNat n)
   | _ => fail s!"{what} takes one argument"
 
-/-- `euler_phi(n) = r`: `AzNat.totient`, proven to be Mathlib's `Nat.totient`. -/
-def checkEulerPhi (line : String) : Verdict := do
-  let (args, res) ← expect "an `euler_phi(n) = r` line" (functionCall line "euler_phi")
-  let n ← onlyArg "euler_phi" args
+/-- `totient(n) = r`: `AzNat.totient`, proven to be Mathlib's `Nat.totient`. -/
+def checkTotient (line : String) : Verdict := do
+  let (args, res) ← expect "an `totient(n) = r` line" (functionCall line "totient")
+  let n ← onlyArg "totient" args
   let r ← expect "r" (parseAzNat res)
-  expectEq "euler_phi" (AzNat.totient n) r
+  expectEq "totient" (AzNat.totient n) r
 
 /-- `radical(n) = r`: `AzNat.radical`, proven to be Mathlib's `UniqueFactorizationMonoid.radical`
 (with `radical 0 = 1`). -/
@@ -287,6 +288,14 @@ def checkMoebiusMu (line : String) : Verdict := do
   let n ← onlyArg "moebius_mu" args
   let r ← expect "r" (parseInt res)
   expectEq "moebius_mu" (AzNat.moebius n) r
+
+/-- `is_squarefree(n) = b`: `AzNat.isSquarefree`, proven to be Mathlib's `Squarefree` (false at
+`0`, true at `1`). -/
+def checkIsSquarefree (line : String) : Verdict := do
+  let (args, res) ← expect "an `is_squarefree(n) = b` line" (functionCall line "is_squarefree")
+  let n ← onlyArg "is_squarefree" args
+  let b ← expect "true or false" (parseBool res)
+  expectEq "is_squarefree" (AzNat.isSquarefree n) b
 
 /-- `divisor_sigma(n, k) = r`, or `checked_divisor_sigma::<T>(n, k) = Some(r)` or `None`:
 `AzNat.divisorSigma`, proven to be Mathlib's `ArithmeticFunction.sigma`; the checked form is
@@ -328,14 +337,22 @@ def checkDivisors (line : String) : Verdict := do
   let ds := if sorted then ds else ds.mergeSort (fun a b => compare a b != .gt)
   expectEq "divisors" (natListString (AzNat.divisors n)) (natListString ds)
 
-/-- `inverse_euler_phi(n) = [m, ...]`: `AzNat.inverseTotient`, proven to list every `m` with
+/-- `inverse_totient(n) = [m, ...]`: `AzNat.inverseTotient`, proven to list every `m` with
 `φ(m) = n` (Mathlib's `Nat.totient`), in increasing order. -/
-def checkInverseEulerPhi (line : String) : Verdict := do
-  let (args, res) ← expect "an `inverse_euler_phi(n) = [m, ...]` line"
-    (functionCall line "inverse_euler_phi")
-  let n ← onlyArg "inverse_euler_phi" args
+def checkInverseTotientWith (f : AzNat → List AzNat) (line : String) : Verdict := do
+  let (args, res) ← expect "an `inverse_totient(n) = [m, ...]` line"
+    (functionCall line "inverse_totient")
+  let n ← onlyArg "inverse_totient" args
   let ms ← expect "[m, ...]" ((parseList res).bind parseAzNats)
-  expectEq "inverse_euler_phi" (natListString (AzNat.inverseTotient n)) (natListString ms)
+  expectEq "inverse_totient" (natListString (f n)) (natListString ms)
+
+def checkInverseTotient : String → Verdict := checkInverseTotientWith AzNat.inverseTotient
+
+/-- `inverse_totient(n) = [m, ...]` as printed by the `n.factor().inverse_totient()` demo, for
+`n ≠ 0`: `AzNat.inverseTotientOfFactor` of `AzNat.factor n`. -/
+def checkInverseTotientOfFactor (line : String) : Verdict := do
+  if line.startsWith "inverse_totient(0)" then fail "the factorization of 0 is not used"
+  checkInverseTotientWith (fun n => AzNat.inverseTotientOfFactor (AzNat.factor n)) line
 
 /-- `ramanujan_tau(n) = t`, or `checked_ramanujan_tau::<T>(n) = Some(t)` or `None`, where the
 result has the signed type of `T`'s width: `AzNat.ramanujanTau`, proven to be the `n`th

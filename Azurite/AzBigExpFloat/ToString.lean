@@ -108,10 +108,11 @@ def decimalOptions (p : Nat) : SciOptions :=
 /-! ### Exponents of any size -/
 
 /-- Floats of precision `P` whose binary exponent exceeds this in absolute value are printed
-without forming their exact rational: `16384 + 32 P`, where one round-trip probe on the bracket
+without forming their exact rational: `3072 + 5 P`, where one round-trip probe on the bracket
 was measured to become faster than on the exact rational, for `P` from `53` to `10000` bits
-(benchmark `az_float_to_string_big`, 2026-12-06). -/
-def bigDecimalExponent (P : Nat) : Nat := 16384 + 32 * P
+(benchmark `az_float_to_string_big`, retuned 2026-12-13 after `pow10Bracket` replaced the
+`exp ∘ ln` power of ten; it was `16384 + 32 P`). -/
+def bigDecimalExponent (P : Nat) : Nat := 3072 + 5 * P
 
 /-- Whether `x` is finite with a binary exponent beyond `bigDecimalExponent` in absolute value. -/
 def isBigDecimal (x : AzBigExpFloat) : Bool :=
@@ -119,12 +120,11 @@ def isBigDecimal (x : AzBigExpFloat) : Bool :=
   | finite _ e P _ _ => AzNat.ofNat (bigDecimalExponent P) < e.abs
   | _ => false
 
-/-- A bracket of `|x| · 10^s` at working precision `w`: `⌊|x| · ⌊10^s⌋⌋` and `⌈|x| · ⌈10^s⌉⌉`
-(`powIntLimPrecRound` never forms `10^|s|`). -/
+/-- A bracket of `|x| · 10^s` at working precision `w`: `⌊|x| · l⌋` and `⌈|x| · h⌉` for the
+bracket `(l, h)` of `10^s` from `pow10Bracket` (`O(log |s|)` products, never `10^|s|`). -/
 def absScaleBracket (x : AzBigExpFloat) (s : AzInt) (w : Nat) : AzBigExpFloat × AzBigExpFloat :=
-  let ten := ofAzNat (AzNat.ofNat 10)
-  ((mulPrecRound x.abs (powIntLimPrecRound ten s w .Floor).1 w .Floor).1,
-    (mulPrecRound x.abs (powIntLimPrecRound ten s w .Ceiling).1 w .Ceiling).1)
+  let t := pow10Bracket s w
+  ((mulPrecRound x.abs t.1 w .Floor).1, (mulPrecRound x.abs t.2 w .Ceiling).1)
 
 /-- For rationals `a ≤ t ≤ c`: the integer `k` nearest to `t`, when the bracket shows that
 `10^(p−1) ≤ t < 10^p` and `|t − k| < 1/2`; `none` otherwise. -/

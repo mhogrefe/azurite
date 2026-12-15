@@ -128,6 +128,100 @@ theorem azNatRangeInclusiveGen_card (a b : AzNat) :
   @fintypeCard_eq _ (azNatRangeInclusiveGen a b) _ (b.toNat + 1 - a.toNat)
     (azNatRangeInclusiveGen_gen_none a b) (azNatRangeInclusiveGen_gen_some a b)
 
+/-! ### `AzNat` bounded descending ranges -/
+
+/-- `AzNat` descending range `[a, b)`: `b-1, b-2, …, a` (Malachite's
+`exhaustive_natural_range(a, b).rev()`); index `k` is `b - 1 - k`. Empty for `a ≥ b`. -/
+@[reducible] def azNatRangeRevGen (a b : AzNat) :
+    ExhaustiveGenerator {x : AzNat // a ≤ x ∧ x < b} :=
+  ExhaustiveGenerator.ofBoundedBijOn (b.toNat - a.toNat)
+    (fun n h => ⟨AzNat.ofNat (b.toNat - 1 - n), by
+      refine ⟨?_, ?_⟩
+      · rw [AzNat.le_iff_toNat_le, AzNat.toNat_ofNat]; omega
+      · rw [AzNat.lt_iff_toNat_lt, AzNat.toNat_ofNat]; omega⟩)
+    (fun i j hi hj h => by
+      have h2 := congrArg AzNat.toNat (congrArg Subtype.val h)
+      rw [AzNat.toNat_ofNat, AzNat.toNat_ofNat] at h2; omega)
+    (fun t => by
+      have hla : a.toNat ≤ t.val.toNat := (AzNat.le_iff_toNat_le a t.val).mp t.2.1
+      have hlt : t.val.toNat < b.toNat := (AzNat.lt_iff_toNat_lt t.val b).mp t.2.2
+      refine ⟨b.toNat - 1 - t.val.toNat, by omega, ?_⟩
+      apply Subtype.ext
+      show AzNat.ofNat (b.toNat - 1 - (b.toNat - 1 - t.val.toNat)) = t.val
+      rw [show b.toNat - 1 - (b.toNat - 1 - t.val.toNat) = t.val.toNat from by omega,
+        AzNat.ofNat_toNat])
+
+/-- Positions at or past the card `b.toNat - a.toNat` are `none`. -/
+theorem azNatRangeRevGen_gen_none (a b : AzNat) (n : ℕ) (h : b.toNat - a.toNat ≤ n) :
+    @gen _ (azNatRangeRevGen a b) n = none :=
+  dite_eq_right (by omega)
+
+/-- Index `k` of the descending range is `b - 1 - k`. -/
+theorem azNatRangeRevGen_gen_val (a b : AzNat) (k : ℕ) (h : k < b.toNat - a.toNat) :
+    (@gen _ (azNatRangeRevGen a b) k).map (·.val.toNat) = some (b.toNat - 1 - k) := by
+  rw [show @gen _ (azNatRangeRevGen a b) k = some _ from dite_eq_left h]
+  simp [AzNat.toNat_ofNat]
+
+/-- **The descending range reverses the ascending one**: index `k` of `azNatRangeRevGen a b`
+is index `card − 1 − k` of `azNatRangeGen a b` (`card = b - a`). -/
+theorem azNatRangeRevGen_gen_eq (a b : AzNat) (k : ℕ) (h : k < b.toNat - a.toNat) :
+    @gen _ (azNatRangeRevGen a b) k =
+      @gen _ (azNatRangeGen a b) (b.toNat - a.toNat - 1 - k) := by
+  rw [show @gen _ (azNatRangeRevGen a b) k = some _ from dite_eq_left h,
+    show @gen _ (azNatRangeGen a b) (b.toNat - a.toNat - 1 - k) = some _ from
+      dite_eq_left (by omega)]
+  congr 1
+  apply Subtype.ext
+  show AzNat.ofNat (b.toNat - 1 - k) = AzNat.ofNat (a.toNat + (b.toNat - a.toNat - 1 - k))
+  congr 1
+  omega
+
+/-- `AzNat` descending inclusive range `[a, b]`: `b, b-1, …, a` (Malachite's
+`exhaustive_natural_inclusive_range(a, b).rev()`); index `k` is `b - k`. Empty for `a > b`. -/
+@[reducible] def azNatRangeInclusiveRevGen (a b : AzNat) :
+    ExhaustiveGenerator {x : AzNat // a ≤ x ∧ x ≤ b} :=
+  ExhaustiveGenerator.ofBoundedBijOn (b.toNat + 1 - a.toNat)
+    (fun n h => ⟨AzNat.ofNat (b.toNat - n), by
+      refine ⟨?_, ?_⟩
+      · rw [AzNat.le_iff_toNat_le, AzNat.toNat_ofNat]; omega
+      · rw [AzNat.le_iff_toNat_le, AzNat.toNat_ofNat]; omega⟩)
+    (fun i j hi hj h => by
+      have h2 := congrArg AzNat.toNat (congrArg Subtype.val h)
+      rw [AzNat.toNat_ofNat, AzNat.toNat_ofNat] at h2; omega)
+    (fun t => by
+      have hla : a.toNat ≤ t.val.toNat := (AzNat.le_iff_toNat_le a t.val).mp t.2.1
+      have hlb : t.val.toNat ≤ b.toNat := (AzNat.le_iff_toNat_le t.val b).mp t.2.2
+      refine ⟨b.toNat - t.val.toNat, by omega, ?_⟩
+      apply Subtype.ext
+      show AzNat.ofNat (b.toNat - (b.toNat - t.val.toNat)) = t.val
+      rw [show b.toNat - (b.toNat - t.val.toNat) = t.val.toNat from by omega,
+        AzNat.ofNat_toNat])
+
+/-- Positions at or past the card `b.toNat + 1 - a.toNat` are `none`. -/
+theorem azNatRangeInclusiveRevGen_gen_none (a b : AzNat) (n : ℕ)
+    (h : b.toNat + 1 - a.toNat ≤ n) : @gen _ (azNatRangeInclusiveRevGen a b) n = none :=
+  dite_eq_right (by omega)
+
+/-- Index `k` of the descending inclusive range is `b - k`. -/
+theorem azNatRangeInclusiveRevGen_gen_val (a b : AzNat) (k : ℕ) (h : k < b.toNat + 1 - a.toNat) :
+    (@gen _ (azNatRangeInclusiveRevGen a b) k).map (·.val.toNat) = some (b.toNat - k) := by
+  rw [show @gen _ (azNatRangeInclusiveRevGen a b) k = some _ from dite_eq_left h]
+  simp [AzNat.toNat_ofNat]
+
+/-- **The descending inclusive range reverses the ascending one**: index `k` is index
+`card − 1 − k` of `azNatRangeInclusiveGen a b` (`card = b + 1 - a`). -/
+theorem azNatRangeInclusiveRevGen_gen_eq (a b : AzNat) (k : ℕ) (h : k < b.toNat + 1 - a.toNat) :
+    @gen _ (azNatRangeInclusiveRevGen a b) k =
+      @gen _ (azNatRangeInclusiveGen a b) (b.toNat + 1 - a.toNat - 1 - k) := by
+  rw [show @gen _ (azNatRangeInclusiveRevGen a b) k = some _ from dite_eq_left h,
+    show @gen _ (azNatRangeInclusiveGen a b) (b.toNat + 1 - a.toNat - 1 - k) = some _ from
+      dite_eq_left (by omega)]
+  congr 1
+  apply Subtype.ext
+  show AzNat.ofNat (b.toNat - k) = AzNat.ofNat (a.toNat + (b.toNat + 1 - a.toNat - 1 - k))
+  congr 1
+  omega
+
 /-! ### `AzInt` bounded ascending ranges -/
 
 /-- `AzInt` ascending range `[a, b)`: `a, a+1, …, b-1`. -/

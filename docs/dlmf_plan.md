@@ -3979,14 +3979,14 @@ Method: no Bessel functions (DLMF's notes use 10.32.10, 10.39.2 for 7.14.4).
 
 ### §7.15 Sums — reference only (no formulas)
 
-### §7.16 Generalized Error Functions (`Azurite/Texts/DLMF/Chapter7/Section16.lean`) — DONE 2026-12-13 except the incomplete-gamma connection (DEFERRED to Chapter 8, user decision 2026-12-13)
+### §7.16 Generalized Error Functions (`Azurite/Texts/DLMF/Chapter7/Section16.lean`) — COMPLETE 2026-12-13 (incomplete-gamma connection done with Chapter 8, `Chapter8/Section2Cont`)
 
 | Item | Lean | Notes |
 |---|---|---|
 | `∫_0^x e^{−t^p} dt`, `∫_0^x e^{t^p} dt` | `generalizedErf`, `generalizedDawson` (real `p`, `Real.rpow`) | derivatives `hasDerivAt_generalizedErf`, `hasDerivAt_generalizedDawson` (`p ≥ 0`) |
 | sanity: `p = 2` gives `(√π/2) erf x`, `e^{x²}F(x)` | `generalizedErf_two`, `generalizedErf_two_eq_erf`, `generalizedDawson_two`, `generalizedDawson_two_eq_dawson` | |
 | sanity: `p = 1` | `generalizedErf_one`, `generalizedDawson_one` | |
-| expression through `γ(a, z)` (§8.2(i)) | DEFERRED until Chapter 8 | substitute `u = t^p` once `incGammaLower` has its §8.2 theory (it is defined in `Chapter7/Section11`) |
+| expression through `γ(a, z)` (§8.2(i)) | DONE 2026-12-13 in `Chapter8/Section2Cont`: `generalizedErf_eq_incGammaLower` (`∫₀ˣ e^{−tᵖ} = (1/p) γ(1/p, xᵖ)`), `generalizedDawson_eq_incGammaLower` (`∫₀ˣ e^{tᵖ} = (1/p) e^{−πi/p} γ(1/p, −xᵖ)`, principal value on the cut), `p > 0`, `x ≥ 0` | both are `(x/p) J_{1/p−1}(±xᵖ)` by the FTC in `x` and `incGammaJ_ibp` |
 
 ### §7.17 Inverse Error Functions (`Azurite/Texts/DLMF/Chapter7/Section17.lean`, `Section17Taylor.lean`, `Section17Series.lean`, `Section17Asymp.lean`) — COMPLETE 2026-12-13
 
@@ -4082,3 +4082,679 @@ Nothing new to formalize. The two concrete statements are already proven:
 - §7.22(iv), "Voigt functions via `erfc` of complex argument": `dlmf_7_19_3`.
 
 The AzFloat implementation plan for the Chapter 7 functions is in `docs/azfloat_plan.md` ("Planned: the functions of DLMF Chapter 7").
+
+
+## Chapter 8: Incomplete Gamma and Related Functions
+
+### §8.2 Definitions and Basic Properties (`Azurite/Texts/DLMF/Chapter8/Section2.lean`, `Section2Cont.lean`) — COMPLETE 2026-12-13 ("`γ*` entire in `a`" done in §8.4, `differentiable_incGammaStarCont`)
+
+Definitions already in place: `incGammaLower` (8.2.1, segment `[0, z]`, principal power; `ℜa > 0`; `Chapter7/Section11`) and `incGammaUpper` (8.2.2, horizontal ray from `z`, principal power; `z ∉ (−∞, 0]`, junk on the cut; `Chapter6/Section11`).
+
+Method:
+- **`∂_z γ`:** `γ(a, z) = z^a J_{a−1}(z)`, with `J_b(z) = ∫₀¹ tᵇ e^{−zt} dt` (`incGammaJ`, entire, `∂_z J_b = −J_{b+1}`). The FTC on `[0, 1]` gives `a J_{a−1} − z J_a = e^{−z}` (`incGammaJ_ibp`), hence `∂_z γ = z^{a−1}e^{−z}` on the slit plane.
+- **`∂_z Γ`:** differentiation under the integral along the ray, every `a`. Near `z₀` in the slit plane, all `z + s` stay at distance `≥ c/2` from `0`, with `c = ℜz₀` or `|ℑz₀|` (`slitScale`, `slit_shift`). The bound uses `‖wᵖ‖ ≤ ‖w‖^{ℜp} e^{π|ℑp|}` and `xᵠ ≤ mᵠ + Mᵠ`, and `(R + s)ᵠ e^{−s}` is integrable via `integrable_of_isBigO_exp_neg`. Finally the FTC along the ray.
+- **8.2.3:** `γ + Γ` has derivative `0` on the connected slit plane and equals `Γ(a)` at `z = 1` (split `GammaIntegral` at `1`).
+- **General values (§8.2(ii)):** points of the Riemann surface are logarithms `w`. `γ` uses the ray `t = e^w s` with the continued power (`incGammaLowerGen = e^{aw} J_{a−1}(e^w)`), and `Γ̃ = Γ(a) − γ̃`.
+  - 8.2.8–8.2.11 follow; 8.2.10 uses the reflection formula, both sides `0` at the positive integers.
+  - The general values agree with the principal ones at `w = ln z`.
+- **Continuation in `a`:**
+  - `Γ(a, z)` is entire in `a` (dominated differentiation in `a`, bound through `|ln w| ≤ |ln|w|| + π` and `|ln x| ≤ x + 1/x`).
+  - `γ` continues as `Γ(a) − Γ(a, z)`: meromorphic, simple poles at `−n` with residue `(−1)ⁿ/n!`, from `dlmf_5_2_i_residue`.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 8.2.1, 8.2.2 | `incGammaLower`, `incGammaUpper` (earlier chapters) | `incGammaLower_eq_cpow_mul` (`z ≠ 0`) |
+| `∂_z γ`, `∂_z Γ` | `hasDerivAt_incGammaLower` (`ℜa > 0`), `hasDerivAt_incGammaUpper` (all `a`), on `slitPlane` | `hasDerivAt_incGammaJ'`, `incGammaJ_ibp` |
+| 8.2.3 | `dlmf_8_2_3` (`ℜa > 0`, `z ∉ (−∞, 0]`) | DLMF's `a ≠ 0, −1, …` is the continued `γ`, see `incGammaLowerCont` |
+| 8.2.4, 8.2.5 | `incGammaP`, `incGammaQ`, `dlmf_8_2_5` | |
+| 8.2.6, 8.2.7 | `incGammaStar`, `dlmf_8_2_6`, `dlmf_8_2_7` (`z ≠ 0`) | at `z = 0` 8.2.6 gives junk `0`; the 8.2.7 integral is entire in `z` (`differentiable_incGammaStar_integral`) |
+| §8.2(ii) prose | `differentiable_incGammaUpper_param` (`Γ(·, z)` entire), `incGammaLowerCont`, `incGammaLowerCont_eq`, `meromorphic_incGammaLowerCont`, `differentiableAt_incGammaLowerCont`, `residue_incGammaLowerCont` | "`γ*` entire in `a`": `differentiable_incGammaStarCont` (§8.4, continuation `incGammaStarCont`, `z ∉ (−∞, 0]`) |
+| 8.2.8, 8.2.9 | `dlmf_8_2_8`, `dlmf_8_2_9` (on `incGammaLowerGen`/`incGammaUpperGen`), principal forms `dlmf_8_2_8_principal`, `dlmf_8_2_9_principal` | |
+| 8.2.10 | `dlmf_8_2_10` (`ℜa > 0`) | `Gamma_mul_exp_sub` (reflection) |
+| 8.2.11 | `dlmf_8_2_11` (`ℜa > 0`, `z ≠ 0`) | |
+| 8.2.12 | `dlmf_8_2_12_lower` (`ℜa > 0`), `dlmf_8_2_12_upper` (all `a`) | |
+| 8.2.13 | `dlmf_8_2_13` | |
+| 8.2.14 | `dlmf_8_2_14` (`ℜa > 0`, `z ≠ 0`); entire form `incGammaJ_ode` | |
+
+### §8.3 Graphics (`Azurite/Texts/DLMF/Chapter8/Section3.lean`) — COMPLETE 2026-12-13 (captions; the pictures are not formalizable)
+
+| Item | Lean | Notes |
+|---|---|---|
+| Figs. 8.3.4–8.3.7 captions (`γ* = x^{−a}P`, `x^{−a} − γ* = x^{−a}Q`) | `dlmf_8_3_fig4`, `dlmf_8_3_fig5` | |
+| Figs. 8.3.8, 8.3.14 (`Γ(a, 0) = Γ(a)`, `Γ(0.25) = 3.625…`, `Γ(2.5) = 1.329…`) | `incGammaUpper_zero`, `dlmf_8_3_fig8` (kernel evaluation of `gammaOneQuarterEncl 64`, `gammaOneQuarter64_data`), `dlmf_8_3_fig14` (`3√π/4`) | |
+| Figs. 8.3.11–8.3.13 (`a = 1`, entire) | `incGammaUpper_one_left` (`e^{−z}`), `incGammaLower_one_left` (`1 − e^{−z}`), `incGammaStar_one_left` (`(1 − e^{−z})/z`) | |
+| "There is a cut along the negative real axis" | `dlmf_8_3_cut_lower`, `dlmf_8_3_cut_upper` (real `a > 0`, `a ∉ ℤ`, every `x < 0`) | one-sided limits `\|x\|^a e^{±πia} J_{a−1}(x)` (`tendsto_incGammaLower_cut`), `J > 0` (`incGammaJ_ofReal_ne_zero`) |
+| Monotonicity properties in the four quadrants (Erdélyi et al. §9.6) | not formalized (reference) | |
+
+### §8.4 Special Values (`Azurite/Texts/DLMF/Chapter8/Section4.lean`) — COMPLETE 2026-12-13 except the second form of 8.4.15 (DEFERRED to §8.7)
+
+Method:
+- **8.4.7–8.4.10:** for every `z`, by the FTC with `(e^{−w} eₙ(w))′ = −e^{−w} wⁿ/n!`, along `[0, z]` for `γ` and along the ray for `Γ`.
+- **The recurrence 8.8.2:** `Γ(a + 1, z) = a Γ(a, z) + z^a e^{−z}` (`incGammaUpper_add_one`, every `a`, `z ∉ (−∞, 0]`), by integration by parts along the ray. It gives 8.4.14 (upward induction from 8.4.6) and the first form of 8.4.15 (downward induction from `Γ(0, z) = E₁(z)`).
+- **8.4.12:** the continuation `γ*(a, z) = z^{−a}(1 − Γ(a, z)/Γ(a))` (`incGammaStarCont`), with Lean's entire `1/Γ` (`1/Γ(−n) = 0`). It agrees with `γ*` for `ℜa > 0`, and is entire in `a` for `z ∉ (−∞, 0]` (this closes §8.2's "`γ*` entire in `a`").
+
+| Item | Lean | Notes |
+|---|---|---|
+| 8.4.1 | `dlmf_8_4_1` (`ℜz > 0`, both equalities) | from `dlmf_7_11_1`; for `ℜz < 0` the first equality fails (`dlmf_7_11_1_neg`) |
+| 8.4.2 | `dlmf_8_4_2` (`ℜa > 0`): the value of 8.2.7 at `0` and the limit of `γ*(a, z)` at `z = 0` | 8.2.6 itself gives junk at `0` |
+| 8.4.3 | `dlmf_8_4_3` (`z ≠ 0`) | 8.2.7 with `t = u²`; `dawson` |
+| 8.4.4, 8.4.5 | `dlmf_8_4_4` (`= dlmf_6_11_1`), `dlmf_8_4_5` (`= incGammaUpper_one_left`) | |
+| 8.4.6 | `dlmf_8_4_6` (`ℜz > 0`, both equalities) | from `dlmf_7_11_2` |
+| 8.4.7–8.4.10 | `dlmf_8_4_7`, `dlmf_8_4_8`, `dlmf_8_4_9`, `dlmf_8_4_10` (every `z`) | `hasDerivAt_exp_neg_mul_expPartialSum` |
+| 8.4.11 | `expPartialSum`, `hasDerivAt_expPartialSum` | |
+| 8.4.12 | `incGammaStarCont`, `incGammaStarCont_eq`, `differentiable_incGammaStarCont`, `dlmf_8_4_12` | |
+| 8.4.13 | `genExpIntE` (DLMF 8.19.1), `dlmf_8_4_13` (`z ≠ 0`) | |
+| 8.4.14 | `dlmf_8_4_14` (`ℜz > 0`) | `incGammaUpper_add_one` (8.8.2) |
+| 8.4.15 | `dlmf_8_4_15` (first form, `z ∉ (−∞, 0]`) | second form (`ψ(n + 1) − ln z` and the series) DEFERRED to §8.7: DLMF obtains it as the limit `a → −n` of 8.7.3 |
+
+### §8.5 Confluent Hypergeometric Representations (`Azurite/Texts/DLMF/Chapter8/Section5.lean`) — DONE 2026-12-13 except 8.5.3, 8.5.5 (DEFERRED: Kummer `U`, Whittaker `W`)
+
+Method:
+- **The series** `F(a, z) = ∑ (−z)ᵏ/(k!(a + k))` (`incGammaSeries`).
+  - For `ℜa > 0`, `J_{a−1}(z) = F(a, z)` (`incGammaJ_eq_series`). This is the Taylor series of the entire `J_{a−1}` at `0` (`taylorSeries_eq_of_entire'`), with `J_b⁽ⁿ⁾ = (−1)ⁿ J_{b+n}` (`iteratedDeriv_incGammaJ`) and `J_b(0) = 1/(b+1)`.
+- **Kummer's transformation for `b = 1 + a`:** `eᶻ F(a, z) = ∑ zⁿ/(a)_{n+1}` (`exp_mul_incGammaSeries`, `incGammaKummerSum`), for every `a ≠ 0, −1, …`.
+  - Proof: the Cauchy product with `∑ zᵏ/k!`, and the identity `∑_{k≤n} C(n,k)(−1)ᵏ/(a+k) = n!/(a)_{n+1}` (`sum_choose_alt_div`, by Pascal's rule).
+- **Off the half-plane:** `γ(a, z) = z^a F(a, z)` holds for the continued `γ` and every `a ≠ 0, −1, …` (`incGammaLowerCont_eq_series`). The proof is downward induction from `ℜa > 0`: both sides satisfy 8.8.2 (`incGammaSeries_rec`).
+
+| Item | Lean | Notes |
+|---|---|---|
+| 8.5.1 | `dlmf_8_5_1` (continued `γ`, `a ≠ 0, −1, …`, `z ∉ (−∞, 0]`), `dlmf_8_5_1_principal` (principal `γ`, `ℜa > 0`, every `z`) | `kummerM_self_one_add` (`M(a, 1+a, w) = a F(a, −w)`), `kummerM_one_one_add` |
+| 8.5.2 | `olverM` (13.2.3, entire `1/Γ`), `olverM_eq` (`= M/Γ(b)`), `dlmf_8_5_2` (every `a`, continued `γ*` = `incGammaStarCont`, `z ∉ (−∞, 0]`) | at `a = −n` both forms are `zⁿ` (`olverM_neg_nat`, with 8.4.12) |
+| 8.5.3 | DEFERRED with 6.11.2–6.11.3 and 7.11.5: needs Kummer's `U` (13.2.6) | |
+| 8.5.4 | `whittakerM` (13.14.2), `dlmf_8_5_4` (`a ≠ 0, −1, …`, `z ∉ (−∞, 0]`) | |
+| 8.5.5 | DEFERRED: needs Whittaker's `W_{κ,μ}` (13.14.3, through `U`) | |
+
+### §8.6 Integral Representations (`Azurite/Texts/DLMF/Chapter8/Section6.lean`, `Section6Ray.lean`, `Section6Stieltjes.lean`) — DONE 2026-12-13 except 8.6.2, 8.6.6 (Bessel), 8.6.9, 8.6.10–8.6.12 (DEFERRED)
+
+Method:
+- **8.6.1, 8.6.8:** termwise integration of the exponential series (`integral_tsum_of_summable_integral_norm`) gives `∫_{−π}^{π} e^{iaθ} e^{z e^{iθ}} dθ = 2 sin(πa) F(a, z)` (`integral_loop_eq`), with `F` the §8.5 series.
+  - 8.6.1's integrand is the even part of `e^{iat + z e^{it}}` (`integral_half_loop`).
+  - 8.6.8's loop is the unit circle from `−1` (`loopIntegralUnit`), with `t^{a−1}` continued along the path; it is the principal value on the open arc (`loop_cpow_eq`).
+- **8.6.3:** `s = e^{−t}` in `J_{a−1}` (`integral_comp_exp`).
+- **8.6.5:** for a real `x > 0` this is the substitution `s = xt` (`incGammaUpper_ofReal_eq_ray`). `L(a, z) = ∫ e^{−zt}(1+t)^{a−1}` is holomorphic on `ℜz > 0` (`hasDerivAt_incGammaRayIntegral`), and the identity theorem (`eqOn_of_seq`) extends the real case.
+- **8.6.7:** 8.6.5 with `1 + t = e^s` (`exp_mul_incGammaRayIntegral`).
+- **8.6.4:** for a real `x`, Fubini with `1/(x + t) = ∫ e^{−(x+t)u} du` gives `M(a, x) = Γ(1 − a) L(a, x)` (`incGammaStieltjes_ofReal`). `M` is holomorphic on the slit plane (`hasDerivAt_incGammaStieltjes`, bound from `slit_shift`), and the identity theorem extends it to `|ph z| < π`.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 8.6.1 | `dlmf_8_6_1` (continued `γ`, `a ∉ ℤ`, `z ∉ (−∞, 0]`), `dlmf_8_6_1_principal` (`ℜa > 0`, every `z`) | `integral_loop_eq`, `integral_half_loop` |
+| 8.6.2 | DEFERRED: needs `J_a` (Chapter 10); proof plan in DLMF's note (10.2.2 termwise, then 8.7.1) | |
+| 8.6.3 | `dlmf_8_6_3` (`ℜa > 0`, every `z`) | `incGammaJ_eq_integral_exp` |
+| 8.6.4 | `incGammaStieltjes`, `dlmf_8_6_4` (`ℜa < 1`, `z ∉ (−∞, 0]`) | Fubini on `(0, ∞)²` |
+| 8.6.5 | `incGammaRayIntegral`, `incGammaUpper_eq_ray`, `dlmf_8_6_5` (`ℜz > 0`) | identity theorem on `ℜz > 0` |
+| 8.6.6 | DEFERRED: needs `K_a` (Chapter 10) | |
+| 8.6.7 | `dlmf_8_6_7` (`ℜz > 0`) | |
+| 8.6.8 | `loopIntegralUnit`, `loop_cpow_eq`, `dlmf_8_6_8` (continued `γ`, `a ∉ ℤ`), `dlmf_8_6_8_principal` | the loop taken as the unit circle from `−1`; DLMF's loop is any deformation of it |
+| 8.6.9 | DEFERRED: general values `Γ(−a, z e^{±πi})` (`incGammaUpperGen`) on a path indented around the pole `t = 1` | |
+| 8.6.10–8.6.12 | DEFERRED: Mellin–Barnes integrals; need residue sums over the poles of `Γ` and decay along vertical lines (Paris–Kaminski §3.4.3) | |
+| §8.6(iii) | references only | |
+
+### §8.7 Series Expansions (`Azurite/Texts/DLMF/Chapter8/Section7.lean`) — DONE 2026-12-13 except 8.7.4–8.7.6 (DEFERRED)
+
+Method:
+- **8.7.1:** the first form is 8.5.2 with `𝐌(1, 1 + a, z) = ∑ zᵏ/Γ(a + k + 1)` (`olverM_one_one_add`), for every `a`. The second form is `γ = z^a F` (§8.5) divided by `z^a Γ(a)`.
+- **8.7.3:** 8.7.1 with `Γ = Γ(a) − γ` for the continued `γ`.
+- **8.7.2:**
+  - `Γ(a, x) − Γ(a, x + y)` is the integral along the segment from `x` to `x + y` (`incGammaUpper_sub_eq_segment`, FTC; the segment stays in `ℜt > 0`).
+  - The binomial series of `(1 + sy/x)^{a−1}` (Mathlib `one_add_cpow_hasFPowerSeriesOnBall_zero`, `choose_sub_one_eq`) is integrated termwise; its absolute convergence comes from the radius `≥ 1`.
+  - Each term is `x^{−n} e^{−x} γ(n + 1, y)`, and 8.4.7 finishes.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 8.7.1 | `dlmf_8_7_1` (first form, every `a`, continued `γ*`, `z ∉ (−∞, 0]`), `dlmf_8_7_1_second` (`a ≠ 0, −1, …`), `dlmf_8_7_1_principal` (principal `γ*`, `ℜa > 0`) | `olverM_one_one_add`, `incGammaStarCont_eq_div` |
+| 8.7.2 | `dlmf_8_7_2` (real `x > 0`, complex `|y| < x`, every `a`, continued `γ`) | `hasSum_one_add_cpow_sub_one`, `ofReal_pos_mul_cpow` |
+| 8.7.3 | `dlmf_8_7_3` (both forms, `a ≠ 0, −1, …`, `z ∉ (−∞, 0]`) | |
+| 8.7.4 | DEFERRED: needs the modified Bessel function `I_ν` (Chapter 10) | |
+| 8.7.5 | DEFERRED: needs the modified spherical Bessel functions `i_n^{(1)}` (§10.47) | DLMF's note: from 8.5.2 and 13.11.1 |
+| 8.7.6 | DEFERRED: needs the Laguerre polynomials (Chapter 18), the generating function 18.12.13 and the asymptotics 18.15.14 (for convergence, `ℜa < 1/2`) | DLMF's proof: integrate 18.12.13 over `[0, 1]`, `z = t/(1+t)`, giving 8.6.5 (done) |
+
+### §8.8 Recurrence Relations and Derivatives (`Azurite/Texts/DLMF/Chapter8/Section8.lean`) — COMPLETE 2026-12-13
+
+All functions are the continued ones: `γ = Γ(a) − Γ(a, z)`, `γ*` (`incGammaStarCont`), and `Q = Γ(a, z)/Γ(a)`, with Lean's `Γ(−n) = 0`, so that `1/Γ` is the entire function. `P` is principal (`ℜa > 0`).
+
+Method:
+- `a/Γ(a + 1) = 1/Γ(a)` for every `a` (`mul_inv_Gamma_add_one`). With 8.8.2 this gives the `Q`- and `γ*`-recurrences for every `a`.
+- Recurrences in `n` by induction.
+- `n`-th derivatives via `iteratedDeriv_eqOn_of_step` on the open slit plane.
+- 8.8.14 from `(1/Γ)′(0) = 1` (`hasDerivAt_inv_Gamma_zero`) and `Γ(0, z) = E₁(z)`.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 8.8.1 | `dlmf_8_8_1` (`a ≠ 0`; at `a = 0`, `a γ(a, z)` is a limit), `dlmf_8_8_1_principal` | |
+| 8.8.2 | `dlmf_8_8_2` (= `incGammaUpper_add_one`, every `a`) | |
+| 8.8.3 | `dlmf_8_8_3_upper` (every `a`), `dlmf_8_8_3_lower` (`a ≠ 0, −1`) | |
+| 8.8.4 | `dlmf_8_8_4` (every `a`) | |
+| 8.8.5 | `dlmf_8_8_5` (`ℜa > 0`) | via `P + Q = 1` |
+| 8.8.6 | `dlmf_8_8_6` (every `a`) | |
+| 8.8.7 | `dlmf_8_8_7` (`a ≠ 0, −1, …`) | |
+| 8.8.8 | `dlmf_8_8_8` (`a ≠ 0, −1, …`, `a ≠ 1, …, n`) | `z^{−k}` as `/ z^k` |
+| 8.8.9 | `dlmf_8_8_9` (`a ≠ 0, −1, …`) | from 8.8.7 and `Γ(a + n) = (a)ₙ Γ(a)` |
+| 8.8.10 | `dlmf_8_8_10` (`a ≠ 0, −1, …`) | |
+| 8.8.11 | `dlmf_8_8_11` (`ℜa > 0`) | |
+| 8.8.12 | `dlmf_8_8_12` (every `a`) | |
+| 8.8.13 | `dlmf_8_8_13` (every `a`) | `hasDerivAt_incGammaLowerCont` |
+| 8.8.14 | `dlmf_8_8_14` (`HasDerivAt` in `a` at `0`) | `hasDerivAt_inv_Gamma_zero` |
+| 8.8.15 | `dlmf_8_8_15` (`a ≠ 0, −1, …`) | |
+| 8.8.16 | `dlmf_8_8_16` (every `a`) | |
+| 8.8.17 | `dlmf_8_8_17` (`a ≠ 1, 2, …`) | |
+| 8.8.18 | `dlmf_8_8_18` (every `a`) | via `z^b γ*(b, z) = 1 − Q(b, z)` |
+| 8.8.19 | `dlmf_8_8_19` (every `a`) | |
+
+### §8.9 Continued Fractions (`Azurite/Texts/DLMF/Chapter8/Section9.lean`, `Section9Gauss.lean`) — 8.9.1 DONE 2026-12-13; 8.9.2 DONE for real `a < 1`, complex `a` DEFERRED
+
+Method (that of 6.9.1, the case `a = 0`):
+- By 8.6.4, `z^{−a} e^z Γ(a, z) = M(a, z)/Γ(1 − a)`. With `t = x²`, `M = −G(ζ)/ζ` (`igWeight_G`) for the Cauchy transform `G` of the even weight `|x|^{1−2a} e^{−x²}` (`igWeight`), `ζ = i√z`.
+- Moments `m_{2j} = Γ(j + 1 − a)`. Recurrence coefficients `λ = 1 − a, 1, 2 − a, 2, …` (`igWeight_lam`), from the closed forms `T(2n, 2k) = n! Γ(k + s) C(k, n)`, `T(2n+1, 2k+1) = n! Γ(k + 1 + s) C(k, n)` (`igT_closed`, `s = 1 − a`).
+- Generic over every `SymWeight`: the S-fraction `1/(z + λ₁/(1 + λ₂/(z + ⋯)))` has the contracted canonical numerators and denominators (`sfCF_canonical`), no zero denominators off the cut (`sfCF_nonzero`), and converges to `−G(ζ)/(m₀ζ)` when `∑ 1/√λₙ = ∞` (`sfCF_converges`).
+- DLMF's form is an equivalence transformation of it (`cfw_equiv`: same approximants, same zero denominators).
+
+| Item | Lean | Notes |
+|---|---|---|
+| 8.9.1 | `incGammaStarCFa`, `incGammaStarCFb`, `dlmf_8_9_1` (`a ≠ −1, −2, …`, `z ∉ (−∞, 0]`, every `Mₙ = M(⌈n/2⌉, a + n, z) ≠ 0`); entire form `incGammaStarCF_converges` (value `M(1, a + 1, z)`, every `z`), `Gamma_mul_exp_mul_incGammaStarCont` (`Section9Gauss.lean`) | Gauss's fraction: contiguous relations `kummerM_contig_A`/`_B` give exact tails `τₙ = e_{n+1}M_{n+1}/Mₙ` (`gaussM_rec`); `|eₙ| ≤ 8|z|/n` (`norm_gaussE_le`), `Mₙ → e^{z/2}` (`tendsto_gaussM`, dominated convergence), tail contraction on `|u| ≤ 1/2` (`tailw_contract`), head continuity (`continuousAt_cfw`), `cfw_equiv`. The hypothesis on `Mₙ` makes the tails defined; DLMF states the identity without it |
+| 8.9.2 | `incGammaCFa`, `incGammaCFb`, `dlmf_8_9_2` (real `a < 1`, `|ph z| < π`: no zero denominators, convergence) | `sfCF_converges`, `cfw_equiv`, `dlmf_8_6_4` |
+| 8.9.2, complex `a` or real `a ≥ 1` | DEFERRED: the weight `t^{−a} e^{−t}` is then not positive or not integrable; Jones and Thron (1985) use the parabola theorem with uniform bounds | |
+
+### §8.10 Inequalities (`Azurite/Texts/DLMF/Chapter8/Section10.lean`) — 8.10.1–8.10.8 DONE 2026-12-13 (8.10.5 for `n = 1, 2`); 8.10.9–8.10.13 DEFERRED
+
+Method:
+- Real forms `incGammaUpperR a x = Γ(a, x)`, `incGammaLowerR a x = γ(a, x)` (bridges `incGammaUpper_ofReal`, `incGammaLower_ofReal`), `R(a, x) = x^{1−a}e^xΓ(a, x) = x ∫₀^∞ e^{−xt}(1 + t)^{a−1} dt` (`incGammaRatio_eq`, from 8.6.5).
+- 8.8.2 gives `R(a, x) = 1 + ((a − 1)/x) R(a − 1, x)` (`incGammaRatio_rec`), so DLMF's `ϑ` is `R(a − 1, x)` (`incGammaTheta`).
+- Comparison with ODEs: `μ(Y − R)`, `μ = x^{a−1}e^{−x}`, has derivative `μ E(Y)`, `E(Y) = Y′ − (1 + (1 − a)/x)Y + 1`, and tends to `0` at `∞`; the sign of `E(Y)` (a rational function with signed numerator) decides the side. Same for `K = a x^{−a}e^{−x}I` (`xK′ = a − (x + a)K`) at `0⁺`, and for 8.10.2.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 8.10.1 | `dlmf_8_10_1` (`0 < a ≤ 1`), reverse `dlmf_8_10_1_rev` (`a ≥ 1`); `incGammaRatio_pos` | `(1 + t)^{a−1} ≤ 1` under `∫ e^{−xt}` |
+| 8.10.2 | `dlmf_8_10_2` (`0 < a ≤ 1`), reverse `dlmf_8_10_2_rev` (`a ≥ 1`) | `(γ − Y)′ = x^{a−2}((a−1)/a)(e^{−x}(1 + x) − 1)`, `→ 0` at `0⁺` |
+| 8.10.3 | `incGammaTheta`, `dlmf_8_10_3`, `dlmf_8_10_3_tendsto` (`ϑ → 1`, every `a`) | every `R(b, ·)` bounded on `[1, ∞)` (`incGammaRatio_bounded`, induction) |
+| 8.10.4 | `dlmf_8_10_4` (`a ≤ 2`) | 8.10.1 at `a − 1` |
+| 8.10.5, 8.10.6 | `padeA1`, `padeB1`, `padeA2`, `padeB2`; `dlmf_8_10_5_one`, `dlmf_8_10_5_two` (`a < 1`) | `E(A₁) = (1 − a)/(x + 1 − a)²`, `E(B₁) < 0`, `E(A₂) > 0`, `E(B₂) = 2(a−1)(a−2)(a−3)/(x D²)`; general `n` DEFERRED (DLMF gives only `n = 1, 2` explicitly) |
+| 8.10.7 | `dlmf_8_10_7` (complex `ℜa > 0`, `x > 0`) | `dlmf_8_2_7` at `−x`, substitution `t = xs` |
+| 8.10.8 | `incGammaI`, `incGammaK`, `dlmf_8_10_8` (`a > 0`) | `E(U) = x/(x + a + 1)²`, `E(L) = −x²/((a + 1)(x + a + 2)²)`; `a = 0` is a limit case (`aI → 1 − e^{−x}`), not stated |
+| 8.10.9–8.10.12 | DEFERRED | Gautschi/Alzer bounds with `c_a`, `d_a`, `α_a`, `β_a` |
+| 8.10.13 | DEFERRED | Vietoris; Ramanujan-type median inequality for `Γ(n, n)` |
+
+### §8.11 Asymptotic Approximations and Expansions (`Section11.lean`, `Section11Lambda.lean`, `Section11Saddle.lean`, `Section11Uniform.lean`, `Section11Rays.lean`, `Section11RayContour.lean`, `Section11RayPhase.lean`, `Section11SaddleComplex.lean`, `Section11Tricomi.lean`, `Section11SaddleExt.lean`, `Section11EndRays.lean`, `Section11EndExt.lean`) — COMPLETE 2026-12-14 (all of 8.11.1–8.11.19, with DLMF's full sectors)
+
+Method:
+- (i) `Γ(a, z)` on the Riemann surface is `incGammaUpperW a w = eiP (1 − a) w` (§2.11(ii)), `= incGammaUpper` on the principal sheet (`incGammaUpperW_log`). `u_k = (−1)^k(1 − a)_k` turns 8.11.3 into 2.11.6. For real `a`, `x`, iterating 8.8.2 gives `R_n(a, x) = (u_n/xⁿ) R(a − n, x)` (`incGammaRemR_eq`), so 8.10.1 gives the sign and size of `R_n`.
+- (ii) 8.11.4 is 8.5.1; the tail bound uses `|a + m| ≥ sin(δ/2)|a|` in `|ph a| ≤ π − δ` (`norm_add_natCast_ge`). 8.11.5 by 5.11.3 (`tendsto_scaledGamma`).
+- (iii), (v) `G(λ) = e^{λa} J_{a−1}(λa)` solves `λG′ − a(λ − 1)G = 1`; 8.11.9 is the formal solution (`temmeC_succ_mul`); the remainder is bounded with the integrating factor `λ^a e^{−aλ}` (`temme_bound_left/right/neg`). `S_n(x) = nG(x) − 1` with `a = n` (`ramanujanS_eq`).
+- Saddle: `Γ(x + 1, x)`, `γ(x + 1, x)` are the two halves of §5.11's Laplace integral (`laplace_right`, `laplace_left`) with Stirling's `aₛ` (`stirlingA_one` … `stirlingA_seven`).
+- (iv) `P(a + 1, x)` as a ratio of Laplace integrals; `τ = 1 + w/√a`, uniform Taylor bounds (`laplace_shift_bound`), Gaussian closed forms.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 8.11.1 | `incGammaU`, `dlmf_8_11_1` | |
+| 8.11.2 | `incGammaRem`, `dlmf_8_11_2`; Riemann surface `incGammaUpperW`, `incGammaRemW`, `dlmf_8_11_2_W` | |
+| 8.11.3 | `dlmf_8_11_3` (`|ph z| ≤ 3π/2 − δ`, every `a`) | `dlmf_2_11_6` |
+| §8.11(i) real bound | `incGammaRemR_eq`, `incGammaRemR_bound`, `abs_incGammaRemR_le` (`n ≥ a − 1`) | `incGammaRatio_le_one` |
+| 8.11.4 | `dlmf_8_11_4`, `dlmf_8_11_4_principal`; generalized expansion as `a → ∞` `dlmf_8_11_4_asymp` (`IsGenAsympExpansionDLMF`, scale `z^a e^{−z}/(a)_{n+1}`) | |
+| 8.11.5 | `dlmf_8_11_5`, `dlmf_8_11_5'` | second `∼` stated with `z^a a^{−a}`; DLMF's principal `(z/a)^a` equals it only when `|ph z − ph a| < π` |
+| 8.11.6 | `dlmf_8_11_6` (`|ph a| ≤ π/2 − δ`, `0 < λ < 1`) | `temmeE_bound_left` |
+| 8.11.7 | `dlmf_8_11_7` (`|ph a| ≤ π/2 − δ`, principal values); **`dlmf_8_11_7_sector`** (`|ph a| ≤ 3π/2 − δ`, on the Riemann surface: `a = e^w`, `z = e^{w + ln λ}`) | `lamK` = `Γ(a, λa)(λa)^{−a}e^{λa}` as a ray integral (`lamK_eq_laplaceContour`); Laplace's method at an endpoint on the ray `ph t = −(θ₀/2 + π/4)` (`endRayContour`, `endD_at`, `end_local`), compactness of `[0, π]` (`lamK_bound_pos`), coefficients `= c_k(λ)` by uniqueness (`endCoeff_eq`), conjugation (`lamK_bound`); beyond `π`: 8.19.18 (`lamK_add_two_pi_I`), the extra term is `O(e^{−c|a|})` (`lamK_bound_ext`) |
+| 8.11.8, 8.11.9 | `temmeB`, `dlmf_8_11_8`, `dlmf_8_11_9` | |
+| 8.11.10 | `dlmf_8_11_10` (uniform for `|y| ≤ Y`, real `a → ∞`) | erfc is `BZ.erfc` |
+| 8.11.11 | `incGammaStarW` (`γ*(b, e^w)` on the Riemann surface: `incGammaStarW_log`, period `2πi` `incGammaStarW_add_two_pi_I`, real at `−x` `incGammaStarW_neg_real`), **`dlmf_8_11_11`** (uniform for `|y| ≤ Y`) | Tricomi: `x^{1−a}γ*(1−a, −x) = −cos πa + ℜ(e^{πia}Γ(1−a, xe^{πi}))/Γ(1−a)` (`incGammaStarW_neg_eq`); `e^{πia}Γ(1−a, xe^{πi})` has derivative `e^x x^{−a}` (`tricomiU_eq`) and at `x = a` is `Γ(z+1, z)` at `z = ae^{πi}` (`tricomiU_self`, `re_saddleG_bound` from 8.11.12 on `ph z = π`); `stirling_bound`, `laplace_shift_bound_pos`, `tricomi_estimate` |
+| 8.11.12 | `dlmf_8_11_12` (real `z → +∞`); **`dlmf_8_11_12_complex`** (`|ph z| ≤ 2π − δ`, `gammaDiag`; `gammaDiag_log` on the principal sheet); every order: `saddleG_bound_ext` (`Γ(z+1, z)`, coefficients `saddleA s = Γ((s+1)/2) aₛ`) | Rays `ph t = −φ`, `φ = 0, 3π/8, 9π/16, 5π/8` with `dlmf_2_4_12` (`saddleRayContour`: `cos(θ − 2φ) > 0`, `cos(θ − φ) ≥ 0`), `Γ(a, e^w)` as a rotated-ray integral for fixed `a` (`incGammaUpperW_eq_rayInt`, identity theorem in `w`), coefficients by uniqueness against §5.11 (`saddleGCoeff_eq`), conjugation (`eiP_conj`); beyond `π`: `saddleG_add_two_pi_I` (8.19.18 + `Γ*`), with the expansion 5.11.4 of `1/Γ*` obtained on the way (`invStirlingC_eq`) |
+| 8.11.13 | `dlmf_8_11_13` (three limits) | Stirling (`Stirling.tendsto_stirlingSeq_sqrt_pi`) at `x = 1` |
+| 8.11.14, 8.11.15 | `dlmf_8_11_14`, `ramanujanS` | |
+| 8.11.16 | `dlmf_8_11_16` | `aₛ` odd terms |
+| 8.11.17 | `dlmf_8_11_17` | 8.11.18 at `x = −1` |
+| 8.11.18, 8.11.19 | `dlmf_8_11_18` (uniform `x ≤ 1 − δ`), `ramanujanD`, `dlmf_8_11_19` | |
+
+### §8.12 Uniform Asymptotic Expansions for Large Parameter (`Section12.lean`, `Section12Coeff.lean`, `Section12Bounds.lean`, `Section12Real.lean`, `Section12Main.lean`, `Section12Asymp.lean`, `Section12Expansion.lean`, `Section12Taylor.lean`, `Section12TaylorC.lean`, `Section12T.lean`, `Section12TAsymp.lean`, `Section12TOne.lean`, `Section12TExp.lean`, `Section12TFinal.lean`, `Section12Inverse.lean`) — started 2026-12-14
+
+Method:
+- `η` as a holomorphic function of `λ`: `η = (λ − 1)(2φ)^{1/2}`, `φ = (λ − 1 − ln λ)/(λ − 1)²` an iterated `dslope` (`etaPhi`, `φ(1) = 1/2`), on the open set `etaDom'` (`φ` off the cut, `dη/dλ ≠ 0`) containing `(0, ∞)`. Names use the `eta…` prefix (§8.11 owns `temmeC`/`temmeD`/`temmeQ`; Chapter 5 owns `temmePhi`).
+- Coefficients built so that the removable singularities never appear: `h₀ = η/μ`, `q_k = (h_k − h_k(1))/η` (a `dslope` at `λ = 1` over `h₀`), `h_{k+1} = dq_k/dη`, `c_k = ∑ ε_{k−j} q_j` with `ε` the reciprocal coefficients of `γ_k = h_k(1)`; off `λ = 1` this is DLMF's recursion with `ε_k` (`etaC_succ_eq`).
+- Bounds on `(0, ∞)`: off `λ = 1` every `q_k`, `h_{k+1}` is a combination of monomials `λ^a η^b μ^{−c}` in a class (`Good`: weight `2a + b − 2c ≤ 0`, positive powers of `η` only with a factor `λ`) closed under `d/dη` and `/η`; such monomials are bounded on `(0, ½] ∪ [2, ∞)`; continuity on `[½, 2]`.
+- Real `a`: `dR_K/dλ = −(a/2π)^{1/2} e^{−aη²/2} η′ (h₀ ρ_K + η c_K a^{−K})` with `ρ_K = 1/Γ*(a) − ∑_{k≤K} ε_k a^{−k}`, by the telescoping identity (recursion off `λ = 1`, continuity at `1`). `V = R_K + ρ_K Γ*(a) P(a, aλ)` has `V(0+) = 0`, `V(∞) = ρ_KΓ*(a)` and an integrable derivative, so `ρ_K = O(a^{−K−1/2})`; uniqueness against 5.11.3 gives `ε_k = (−1)^k g_k` (`etaEps_eq`), using `(∑ g_k x^k)(∑ (−1)^k g_k x^k) = 1` (Stirling's series is odd, `invStirlingC_eq_alt`). Then comparison with `½ erfc(|η|(a/2)^{1/2}) + e^{−aη²/2}/(2πa)^{1/2}` on each side of `λ = 1` (`etaRem_bound`).
+
+| Equation | Lean | Notes |
+|---|---|---|
+| 8.12.1 | `etaFun`, `etaPhi`, `dlmf_8_12_1` (real `λ > 0`: `η² = 2(λ − 1 − ln λ)`, sign of `λ − 1`), `dlmf_8_12_1_branch` (`η/(λ − 1) → 1`), `etaFun_sq` (complex) | |
+| 8.12.2 | `dlmf_8_12_2` (`λ ≠ 1`), `deriv_etaFun_one` | |
+| 8.12.3, 8.12.4 | `etaS` (`S` as a function of `λ`), `dlmf_8_12_4` (definition), `dlmf_8_12_3` (`ℜa > 0`) | |
+| 8.12.5, 8.12.6 | `etaT` (`T` as a function of `λ`, real `a > 0`, `λ > 0`), `etaTW`, `negArg` (`ze^{±πi}` as `ln z ± πi`); `dlmf_8_12_5_orig` (the form before version 1.0.16, upper sign = definition), **`dlmf_8_12_5`** (both signs, `sin πa ≠ 0`), **`dlmf_8_12_6`** (every `a > 0`; `γ*(−a, −z)` is `incGammaStarW (−a) (ln z + πi)`) | recurrence 8.8.2 on the Riemann surface (`incGammaUpperW_add_one`), connection formula (`etaTW_neg_sub`), `erfc_I_mul` (7.5.1) |
+| 8.12.7 | **`dlmf_8_12_7`** (real `a → ∞`, uniformly for `λ > 0`: error `O(a^{−K})` relative to `e^{−aη²/2}/(2πa)^{1/2}`); **`dlmf_8_12_7_sector`** (2026-12-14: complex `a → ∞` in `\|ph a\| ≤ π/2 − δ`, uniformly for `λ > 0`; `Section12Sector`, `Section12SectorBound`: `hasDerivAt_cRem` — the real proof with `\|e^{−aη²/2}\| = e^{−ℜa η²/2}`, compared with the real functions `½ erfc(±η(ℜa/2)^{1/2}) + e^{−ℜa η²/2}/(2πℜa)^{1/2}`; limits `tendsto_cRem_zero`/`_atTop` by 8.11.2–3 and `\|erfc z\| ≤ \|e^{−z²}\|`) | **Complex `λ`, full sector in `a` (2026-12-14): `dlmf_8_12_7_surface`, `dlmf_8_12_7_complex`** — for `\|ph a\| ≤ π − δ`, `\|a\| ≥ A₀` and every `w = ln λ` with `\|ph a + ℑw\| ≤ π` (principal `z = λa`, both sides of the cut), `\|R_K\| ≤ C\|a\|^{−K}\|e^{−aη²/2}/(2πa)^{1/2}\|`. DLMF's sector `\|ph λ\| ≤ 2π − δ` is not valid for a fixed `a`: **`dlmf_8_12_7_fails`** (`ph λ = 7π/4`, integer `a`; `docs/dlmf_errata.md`). Proof in `Section12W*.lean`, see the plan below |
+| 8.12.8 | **`dlmf_8_12_8`** (real `a → ∞`, uniformly for `λ > 0`) | `dT/dλ = (a/2π)^{1/2} e^{aη²/2} η′ (Γ* h₀ − 1)` (`hasDerivAt_etaT`); remainder derivative by the telescoping identity at `A = −a` (`hasDerivAt_etaTRem`), `ρ^T_K = Γ* − ∑ g_k a^{−k}`; integration outward from `λ = 1` against `(2 ± 2η/(1 + aη²)) e^{aη²/2}` (`etaTRem_le`). **Complex `a` off the real axis (2026-12-14, `Section12WT.lean`):** `etaTc` (`T` for complex `a`, `w = ln λ`); for `ℑa ≠ 0`, `σ = −sgn ℑa`: `T = σi(S(−a, η) + (c − 1)Q(−a, −z))`, `c = 1/(1 − e^{−2σπia})` (`etaTc_eq_of_im_neg`, `etaTc_eq_of_im_pos`; reflection formula and 8.2.9); **`dlmf_8_12_8_complex`**: for `δ ≤ \|ph a\| ≤ π − δ` and `−z` principal, error `≤ C\|a\|^{−K}\|e^{aη²/2}/(2πa)^{1/2}\| + Ce^{−2π\|ℑa\|}(1 + \|e^{aη²/2}\|)`; the second term is necessary — **`dlmf_8_12_8_fails`** (`ℜa < 0`, `ℑa < 0`, `λ → 0⁺`: `T → i(c − 1) ≠ 0`, `e^{aη²/2} → 0`; `docs/dlmf_errata.md`). **Near the positive real axis (2026-12-14): `dlmf_8_12_8_near_real`** — for `\|ph a\| ≤ ¼ sin δ` and `\|ℑ ln λ\| ≤ 2π − δ` (DLMF's sector for `λ`), the pure relative bound `C\|a\|^{−K}\|e^{aη²/2}/(2πa)^{1/2}\|`. Proof (`Section12WGen`, `Section12WTRem`, `WTAnchor`, `WTRoute`, `WTZone`, `WTMain`): the path method for the remainder `R^T_K` (`etaRT`, `∂_w R^T_K = (a/2)^{1/2}π^{−1/2}e^{aφ}(ρ^T_K + (e^w − 1)c_K(−a)^{−K})`), a `RemSys` for the parameter `−a`, `ph(−a) ∈ [π − δ/2, π]`; both valleys `ψ = 0`, `ψ = 2π` are anchors with limit `0` (`limT_zero`, `limT_one`; the two signs of 8.12.5 differ by `1`, `etaTWc_sub`); routes `TGeom.zoneT`; `ℑa > 0` by conjugation (`etaTc_conj`); `etaTc_ofReal` (`= etaT` for real `a`, `λ`). Between `¼ sin δ` and `δ` use `dlmf_8_12_8_complex` with a smaller `δ` |
+| 8.12.9, 8.12.10 | `etaC`, `dlmf_8_12_9`, `dlmf_8_12_10` (`λ ≠ 1`, DLMF's `(−1)^k g_k`), `dlmf_8_12_10_removable` (holomorphic on `etaDom' ⊇ (0, ∞)`) | `etaEps_eq`, `invStirlingC_eq_alt` |
+| 8.12.11, 8.12.12 | `cEta` (`c_k` as a function of `η`, via the local inverse `lamFun`), `dCoeff`, **`dlmf_8_12_11`**, **`dlmf_8_12_12_zero`**, **`dlmf_8_12_12`** | `η c₀ = λ′ − 1 − η`, `η c_{k+1} = c_k′ + ε_{k+1}(1 + η c₀)`; Leibniz at `η = 0`; convergence stated on some disc |
+| 8.12.13, 8.12.14 | `lamFun` (`λ(η)`, inverse function theorem), `mu_mul_deriv_mu` (`μμ′ = (1 + μ)η`), `lamCoeff_rec`, `betaQ` (exact rational `α_n`), `lamCoeff_eq_betaQ`, **`dlmf_8_12_13`**, **`dlmf_8_12_14`** (kernel `decide`) | convergence proved on some disc; DLMF's radius `2√π` (the singularities `η² = ∓4πi` of `λ(η)`) not proved |
+| 8.12.15 | **`dlmf_8_12_15`** (real `a → ∞`; `c_k(0)` is `etaC k 1`); **`dlmf_8_12_15_complex`** (2026-12-14: the full sector `\|ph a\| ≤ π − δ`; `Section12Diagonal`) | real: 8.12.7 at `λ = 1`; sector: `Q(a, a) = (aG(ln a) − 1)/((2πa)^{1/2}Γ*(a))` (`incGammaQ_self_eq_complex`), `saddleG_bound_ext`, 5.11.3 and `oddSer_eq`; `dlmf_8_12_15_sector` (`\|ph a\| ≤ π/2 − δ`, from 8.12.7) |
+| 8.12.16 | **`dlmf_8_12_16`** (real `a → ∞`, `sin πa ≠ 0`, both signs); **`dlmf_8_12_16_complex`** (2026-12-14: the full sector `\|ph a\| ≤ π − δ`, `σ = ±1`, `ae^{σπi}` as `ln a + σπi`; `Section12DiagonalT`) | `etaT_one`: `T(a, 0) = −Γ*(1 + aG(ln a + πi))/(2πa)^{1/2} − i/2` with `G` of 8.11.12; `saddleSum_two_mul`, `saddleA_even`; power-expansion calculus (`HasPowExpansion atTop`): `oddSer_eq` (`∑ Γ(j+1)a_{2j+1}x^j = 1 + (∑ g_k x^k)(∑ c_k(0)x^k)`, from 8.12.15 by uniqueness), `hasPowExpansion_etaT_one`; sector: `negDiag_eq` (left side `= iΓ*(a)(1 + aG(ln a + σπi))/(2πa)^{1/2}` for complex `a`), `hasPowExpansion_saddle_sector_pi` (`saddleG_bound_ext` on `\|ℑw\| ≤ 2π − δ`) |
+| 8.12.17 | **`dlmf_8_12_17`** (`c₀(0), …, c₅(0)`) | `etaC_one_eq_dCoeff`, the recursion 8.12.12 and `α₂, …, α₁₂` |
+| 8.12.18 | **`dlmf_8_12_18_upper`** (`Γ(a, z)`, `ℜ(z − a) ≥ 0`), **`dlmf_8_12_18_lower`** (`γ(a, z)`, `ℜ(z − a) ≤ 0`), **`dlmf_8_12_18`** (`Q`, `P`): for `\|ph z\| ≤ π/2 − δ`, `\|z\| ≥ X`, every order `m`, error `C\|z\|^{−(m+1)/2}` relative to `z^{a−1/2}e^{−z}`, uniformly in `a` (DONE 2026-12-14; `Section12Paris`, `Section12ParisInt`, `Section12ParisRem`, `Section12ParisMain`) | Derivation from Paris, arXiv:1611.00548 (source in the scratchpad), remainder proved here: `Γ(a, z) = z^a e^{−z} ∫₀^∞ e^{−(z−a)τ − zτ²/2} e^{−zh(τ)} dτ` (8.6.7), `h = e^τ − 1 − τ − τ²/2`; `γ` from 8.6.3 with `h(−τ)`. `\|e^w − ∑_{j≤m} wʲ/j!\| ≤ \|w\|^{m+1} max(1, e^{ℜw})` (`norm_cexp_sub_expPartialSum_le`), Taylor remainder of `hʲ` by majorization (`parisH_pow_sub_le`), `τ²/2 + h(±τ) ≥ τ²/4` on `[0, 1]`, `≥ τ/5` after (`paris_lower`), Gaussian moments `gaussMoment_le`; moments `∫₀^∞ τᵏ e^{−bτ − zτ²/2} dτ = k! z^{−(k+1)/2}(p_k d − q_k)` by integration by parts from 7.7.6 (`parisMoment_eq`); resummation `parisSum_eq`. The sign `∓` of the current DLMF (erratum 1.0.16) is the one proved |
+| 8.12.19 | `parisChi`, `parisD`, `dlmf_8_12_19` | definitions |
+| 8.12.20 | `parisA`, `parisB` for every `k` (`∑_{j≤k} (−1)ʲ S₃(k + 2j, j) p_{k+2j}`, resp. `q`; `assocStirling3` by the generating function, `parisP`, `parisQ` by the recurrence), **`dlmf_8_12_20`**; `parisAB_two` (`B₀ = 0`, `A₂`, `B₂` of Paris's table), `assocStirling3_values` (Paris's Table 1, kernel `decide`) | |
+| 8.12.21 | **`dlmf_8_12_21`** (`a > 0`, `0 < q < 1`: exactly one `x > 0`) | `strictMonoOn_etaPR`, limits `0`, `1` |
+| 8.12.22 | **`dlmf_8_12_22`** (every solution `x > 0` of `Q(a, x) = ½`, `a ≥ A`: `|x − (a − 1/3 + 8/(405a) + 184/(25515a²) + 2248/(3444525a³))| ≤ C a^{−4}`), `dlmf_8_12_22_isBigO` | `Section12Median`, `Section12MedianMain`: with `τ = aη`, `u = η(a/2)^{1/2}`, 8.12.7 (five terms) reads `(2a)^{1/2} e^{u²} ∫₀^u e^{−s²} = ∑ c_k a^{−k} + O(a^{−4})` (`med_Y`); a priori `|τ| ≤ M` from `|∫₀^u e^{−s²}| ≥ |u| e^{−u²}` (`abs_gaussInt_ge`); `abs_gaussInt_sub_le`, Taylor remainders of `c_k`, `λ(η)` (`taylor_bound_of_analyticAt`) and `d_{k,n}` for `k + n ≤ 3` (`dCoeff_values_low`) give `medF τ a⁻¹ = O(a^{−4})` (`med_equation`); one Lipschitz step against the polynomial solution `medTau` (`med_algebra`, quotients `medR1`, `medR2` checked by `ring`) |
+
+#### §8.12 complex `λ` — plan (started 2026-12-14; 8.12.7 DONE 2026-12-14, 8.12.8 done off the real axis)
+
+**Finding.** DLMF's "uniformly with respect to `λ` in `|ph λ| ≤ 2π − δ`" is false as written, even
+for real `a`: numerically (mpmath) at `a = 20, 60`, `ln λ = 1.2 + 1.75πi` the ratio
+`S/(e^{−aη²/2}(2πa)^{−1/2})` is `−211`, `−1.2·10⁵` instead of `c₀ ≈ 0.36 + 0.50i`. Reason: for an
+integer `a`, `Q(a, z)` is entire, but the continuous `η` at `ph λ = 7π/4` is not the `η` at
+`ph λ = −π/4` (`η²` differs by `4πi`), and `½ erfc(η(a/2)^{1/2}) → 1` there while `Q → 0`. The
+expansion is valid for principal `z = λa` (`|ph z| ≤ π`, `ph λ = ph z − ph a`, which gives
+`|ph λ| ≤ 2π − δ`), and at large `|λ|` up to `|ph z| < 3π/2`. To be recorded in
+`docs/dlmf_errata.md` with a Lean counterexample once the main theorem is done.
+
+**Target.** `∀ δ K, ∃ C A₀, ∀ a w, ‖a‖ ≥ A₀, |ph a| ≤ π − δ, |ph a + ℑw| ≤ π`:
+`‖R_K(a, w)‖ ≤ C ‖a‖^{−K} ‖e^{−aφ(w)}/(2πa)^{1/2}‖`, with `w = ln λ`, `φ(w) = e^w − 1 − w`.
+
+**Set-up** (`θ = ph a`, `A = ‖a‖`, `ψ = θ + ℑw = ph z`, `x = e^{ℜw}`, `p = x e^{iψ} = z/A`,
+`s = sin θ`, `c = cos θ`): `F = ℜ(aφ)/A = x cos ψ − c(1 + ln x) + (ψ − θ)s`,
+`S = (a/2π)^{1/2} ∫_w^{∞₀} e^{−aφ}(1/Γ* − η′)`, and
+`∂_w R_K = −(a/2)^{1/2} π^{−1/2} e^{−aφ} (ρ_K + (e^w − 1) c_K a^{−K})`.
+A path from `w` on which `F ≥ F(w)`, ending in a ray where `R_K → 0`, gives
+`‖R_K(w)‖ ≤ C A^{1/2−K} e^{−AF(w)}`; one extra term gives `A^{−K}`. Moves in the `w`-plane
+(`x`, `ψ` coordinates) are monotone when: right `x cos ψ ≥ c`; left `≤`; up `x sin ψ ≤ s`; down `≥`.
+
+**Final rays** (anchors), `θ ≥ 0` (`θ < 0` by conjugation):
+* `FR`: right at `|ψ₁| ≤ π/6`, `x₁ cos ψ₁ ≥ max(c, κ)`; `R_K → 0`.
+* `FR1`: right at `ψ₁ = 2π` (`θ ≥ π/4`), `R_K → −e^{2πia}`, negligible when `F(w) ≤ 2πs − m`.
+* `FL`: left (`θ ≤ π/4`, `x₁ cos ψ₁ ≤ c`); `FU`: up at `x₁ ≤ κ = ½ min(sin π/4, sin δ)` (`θ ≥ π/4`).
+  `FU` needs `η`, `c_k` on the left half-plane `ℜw < 0` (all `ℑw`).
+
+**Routes** (`ψ* = arcsin(s/x)`):
+* `x ≤ κ` (or `x ≤ ½` when `θ ≤ π/4`): `FU` / `FL`.
+* `ψ ≤ 0`: up-arc to `ψ = 0`; then `FR` if `x ≥ max(c, κ)`, else left (`FL`, or to `x = κ` and `FU`).
+* `ψ > 0`, `ℜp ≥ c`, `ℑp ≥ s`, or `ℜp ≤ c`, `ℑp ≥ s`, `c < 0`: down-arc to `ψ*`, right to `x = 2`,
+  down-arc to `arcsin(s/2)`, `FR`. For `x ≥ 2` only the last arc.
+* `ℜp ≤ c`, `c ≥ 0`: left (`FL`, or to `κ` and `FU`).
+* `ℜp ≥ c`, `ℑp ≤ s`, `cos ψ ≥ 0`: right to `x = 2`, down-arc if `2 sin ψ ≥ s`, `FR`.
+* `c < 0`, `ψ ≥ π/2`, `ℑp ≤ s` (and `x ≥ 2`, `ψ ≥ π − ψ*` for `θ ≥ π/4`): up-arc to `ψ = 2π`, `FR1`
+  (`F ≤ (1 + π/2)s` there).
+Weights: `|(e^w − 1)c_K| ≤ M(1 + x)^{1/2}` on `|ℑw| ≤ 2π − δ₁` (weight `≤ −1` of the monomials of
+`qRep`), `≤ M(1 + |w|)^N` on `ℜw ≤ −U`.
+
+**As carried out** (differences from the plan above): the weight is avoided for `e^u ≥ 2` by one
+move along the horizontal line in the plane of `p = z/|a|` (the curve `w + ln(1 + t/p)`,
+`d/dt ℜ(aφ) ≥ |a|/2`; `hp_step`), which leads to the circle `|p| = 2` or to a point with
+`ℜp ≥ 2|ℑp| + 2`; in the zone `e^u ≤ 2` the weights are bounded and each segment only needs
+`Fr ≥ Fr(start)`. Regimes: `cos θ ≥ ½` (anchors left, right) and `cos θ < ½` (`sin θ ≥ σ = ½ sin δ`;
+anchors up at `e^u ≤ κ = σ/4`, right, and `ph z = 2π`). No integrals: every estimate along a path
+is a comparison with an explicit majorant (`path_core`). `ph a < 0` by conjugation
+(`etaRW_conj`). Files: `Section12W` (`η` on `Ω`), `WBranch`, `WCoeff` (`teleW`), `WBounds`,
+`WRem`, `WPath`, `WHp`, `WLimQ`, `WLim`, `WAnchor`, `WRoute`, `WRoute2`, `WZone`, `WConj`,
+`WMain`, `WCounter`.
+
+**8.12.8 (`T`):** done off the real axis (`Section12WT.lean`, reduced to 8.12.7 at `−a`) and near
+the positive real axis on the whole strip `|ℑw| ≤ 2π − δ` (`dlmf_8_12_8_near_real`; the generic
+framework `RemSys` of `Section12WGen.lean` with routes `TGeom`). Paris's expansion 8.12.18–8.12.20 is done (2026-12-14).
+
+**8.12.7 beyond principal `z`** (DONE 2026-12-14 for `|λ| ≥ 2`; `Section12WSheet.lean`):
+**`dlmf_8_12_7_sheet`** — for `0 ≤ ph a ≤ π − δ` (`δ ≤ π/6`), `|λ| ≥ 2`, `ph z = ph a + ℑ ln λ ≥ π`,
+`ℑ ln λ ≤ 2π − δ`: `|S + e^{2πia} − e^{−aη²/2}/(2πa)^{1/2} ∑_{k<K} c_k a^{−k}| ≤
+C|a|^{−K}|e^{−aη²/2}/(2πa)^{1/2}|` (for `ph a ≤ 0`, `ph z ≤ −π`: `e^{−2πia}`). So beyond the
+principal sheet the expansion holds up to the constant `−e^{2πia}`, and 8.12.7 itself holds there
+exactly where `e^{2πia}` is of the size of the error term (`dlmf_8_12_7_sheet_valid`); for large
+`|λ|` that is `ph z < 3π/2`. Real `a` included (positive integers: `S = −1 + ⋯`, the
+counterexample of the errata). Proof: `R_K + e^{2πia}` is a `RemSys` (`RemCtx.remSys`) with limit
+`0` on the rays with `ph z ≈ 2π` (`lim_right_sheet`); routes `sheet_zone` (`ghp_step` on the sheet
+`k = 1`, arcs on `|p| = 2`; for `ph a < δ` the refined move `ghp_step'`, `sheet_high_near`).
+Checked numerically first (mpmath, 90 points, adaptive precision). **Still open (optional):** the
+zone `|λ| < 2` beyond the principal sheet, where `R_K` is close to `0` or to `−e^{2πia}` depending
+on the region.
+
+**Stages.** A: `φ`, domain `Ω = {|ℑw| < 2π} ∪ {ℜw < 0}`, `η` on `Ω` (`etaW`, square root of
+`2φ/w²` by `exists_primitive_of_simplyConnected`), link to `etaFun`. B: `c_k` on `Ω` from `qRep`,
+bounds. C: `S`, `R_K`, derivative. D: limits on the final rays (`Γ(a) − Γ(a, e^W)` as integrals
+along left and up rays, `E ≈ √2 e^{w/2}` on the right, `E = −(2φ)^{1/2}` on the left). E: segment
+lemma, integral bounds. F: routes, main theorem, conjugation, bridge to `Q(a, z)`, erratum with
+counterexample. `T` (8.12.8) afterwards.
+
+### §8.13 Zeros (`Section13.lean`, `Section13Zeros.lean`, `Section13AZeros.lean`, `Section13K.lean`, `Section13Double.lean`, `Section13Cert.lean`, `Section13Table.lean`) — COMPLETE 2026-12-14
+
+- `γ*(a, x)` for real `a`, `x` is `gStar` (the series 8.7.1, entire in both); `incGammaStarCont`
+  is only `γ*` off the cut. `rG = 1/Γ` (Lean's `Γ(−n) = 0`), `rG_sign` (`(−1)^{m+1}` on
+  `(−m − 1, −m)`), `hasDerivAt_gStar` (`x ∂ₓγ* + aγ* = e^{−x}/Γ(a)`), `gStar_eq_rG_mul_gG`
+  (`γ* = gG/Γ(a)`, `gG = ∑ (−x)ᵏ/(k!(a + k))`), `gStar_neg_nat` (8.4.12), `gStar_eq_kM`
+  (`γ* = x^{−a} − K(a, x)/Γ(a)`, `K = ∫₀^∞ e^{aσ − xe^σ}dσ`, from 8.6.7).
+- §8.13(i) by the integrating factor: `∂ₓ(x^a γ*) = x^{a−1}e^{−x}/Γ(a)` on `x > 0` and
+  `∂ₓ((−x)^a γ*) = −(−x)^{a−1}e^{−x}/Γ(a)` on `x < 0` have constant signs, so each half-line has
+  at most one zero; the signs of `γ*` at `0`, `+∞`, `−∞` decide.
+- §8.13(iii)(b): for `x > 0`, `a ∈ (−2n, 1 − 2n)`, `Φ = ln(Γ(a, x)/Γ(a))` is strictly concave
+  (`ln(1/Γ(a)) = ∑_{i≤2n} ln|a + i| − ln Γ(a + 2n + 1)`; the poles give curvature `≤ −8`,
+  `(ln K)'' ≤ K''/K ≤ 7` by splitting the integral at `σ = 1`). `x_n^* = sup` of the `x` with a
+  nonpositive value on the interval, attained by compactness (`exists_doubleZero`).
+- Table 8.13.1: certified with exact rational partial sums (`serQ`, 45 terms, kernel `decide`)
+  and explicit tails; enclosures of width `4·10⁻⁸` in `a`, `10⁻⁹` in `x` (`Section13Table`). Three
+  entries are within `10⁻⁷` of a rounding boundary (`a₁^*`, `x₄^*`, `a₆^*`); all six rows are
+  correct to 5D.
+
+| Equation | Lean | Notes |
+|---|---|---|
+| §8.13(i) | **`dlmf_8_13_i_nonneg`** (`γ* > 0` for `a ≥ 0`), **`dlmf_8_13_i_a`** (`1 − 2n < a < 2 − 2n`: exactly one real zero, negative), **`dlmf_8_13_i_b`** (`−2n < a < 1 − 2n`: exactly two, `x₋ < 0 < x₊`), **`dlmf_8_13_i_mono`** (`x₋(a)` decreasing on `(−1, 0)`), `dlmf_8_13_i_neg_nat` (`γ*(−n, 0) = 0`) | stated as the full zero sets |
+| 8.13.1 | **`dlmf_8_13_1`** (`1 + 1/a < x₋(a) < ln\|a\|`) | `gG` monotone in `a` and in `x`; `b ln(1/b) < 1 − b` |
+| §8.13(ii) | — | references only (Temme 1995a) |
+| §8.13(iii)(a) | **`dlmf_8_13_iii_a`** (`x < 0`: two zeros in each `(−2n, 2 − 2n)`); `gStar_param_zero_neg` (exactly one in each `(−m − 1, −m)`), `gStar_param_zero_mem` | `gG(·, x)` strictly decreasing between poles |
+| §8.13(iii)(b) | **`dlmf_8_13_iii_b`**, `dlmf_8_13_iii_b_of`, `doubleZero_props` (for `doubleZeroA n`, `doubleZeroX n`): two zeros for `0 < x < x_n^*`, the double zero at `x_n^*` (`γ*(·, x_n^*) ≥ 0`), none beyond; `gStar_param_zero_pos_mem` (for `x > 0` all zeros are in these intervals) | the coalescence; the complex trajectories for `x > x_n^*` (Kölbig) not formalized |
+| §8.13(iii)(c) | **`dlmf_8_13_iii_c`** (`x = 0`: zeros `a = −1, −2, …`) | |
+| Table 8.13.1 | **`dlmf_table_8_13_1`** (`n = 1, …, 6`, `\|err\| < 5·10⁻⁶`); `doubleZero_1`, …, `doubleZero_6` (the enclosures) | `doubleZero_cert` |
+
+### §8.14 Integrals (`Section14.lean`, `Section14Hyp.lean`) — COMPLETE 2026-12-14
+
+- One Fubini lemma `laplace_fubini` (`∫₀^∞ x^{α−1} ∫_U w(u)e^{−σ(u)x} du dx = Γ(α) ∫_U w σ^{−α}`) on
+  `Γ(b, x) = x^b ∫₀^∞ (1 + t)^{b−1} e^{−x(1+t)} dt` (8.6.5) and `γ(b, x) = x^b ∫₀¹ u^{b−1} e^{−xu} du`
+  gives the two master formulas `mellin_incGammaUpper` (`Γ(a + b) ∫₀¹ v^{a−1}(1 + sv)^{−a−b} dv`, after
+  `t = 1/v − 1`) and `mellin_incGammaLower` (`Γ(a + b) ∫₀¹ u^{b−1}(s + u)^{−a−b} du`); 8.14.1–8.14.4 are
+  elementary integrals of these.
+- `F(a, b; c; z)` is Mathlib's `₂F₁` (series, `|z| < 1`). Euler's integral `eulerHypF` (15.6.1 for
+  `F(1, α; 1 + β; z)`) equals it on the disk (`eulerHypF_eq`, binomial series 1.10.4 + Beta integral,
+  termwise) and is holomorphic in `ℜz < 1` (`differentiableOn_eulerHypF`).
+- For `ℜs ≤ −1/2`, `s/(1 + s)` in 8.14.6 lies outside the unit disk, so DLMF's `F` there is the
+  analytic continuation; `dlmf_8_14_6` holds for every `F` holomorphic in `ℜz < 1` agreeing with
+  `₂F₁` on the disk (identity theorem; `exists_hyp_continuation`).
+
+| Equation | Lean | Notes |
+|---|---|---|
+| 8.14.1 | **`dlmf_8_14_1`** (`γ(b, x)/Γ(b) = x^b γ*(b, x)`, `incGammaStarCont`, all `ℜb > −1`; `b = 0` needs no special case), `dlmf_8_14_1_pos` (`γ(b, x)/Γ(b)` literally, `ℜb > 0`) | from 8.14.2 |
+| 8.14.2 | **`dlmf_8_14_2`** (`a, b ≠ 0`), `dlmf_8_14_2_b_zero` (limiting value `ln(1 + a)/a`), `dlmf_8_14_2_a_zero` (`a = 0`, allowed by `ℜa > −1`: `Γ(b + 1)`) | master formula with exponent `1` |
+| 8.14.3 | **`dlmf_8_14_3`** | `ℜb > 0` is forced |
+| 8.14.4 | **`dlmf_8_14_4`** | |
+| 8.14.5 | **`dlmf_8_14_5`** (`γ(b, x) = Γ(b) − Γ(b, x)`, `incGammaLowerCont`, all `b ≠ 0, −1, −2, …`), `dlmf_8_14_5_pos` (`ℜb > 0`, literal `γ`) | induction via `γ(b + 1, x) = bγ(b, x) − x^b e^{−x}` and `hyp_one_contiguous` |
+| 8.14.6 | **`dlmf_8_14_6`** (full `ℜs > −1`, continued `F`), `dlmf_8_14_6_series` (`ℜs > −1/2`), `exists_hyp_continuation` | |
+| further references | — | Apelblat, Erdélyi, G&R, Marichev, Oberhettinger, Prudnikov: references only |
+
+### §8.15 Sums (`Section15.lean`, `Section15Hurwitz.lean`) — DONE 2026-12-14 (8.15.2 for `ℜa < −1`)
+
+- 8.15.1 is the power-series identity `F(a, λx) = ∑ₖ xᵏ(1 − λ)ᵏ/k! F(a + k, x)` for
+  `F = incGammaSeries` (8.7.1), proved by summing an absolutely convergent double series along
+  antidiagonals (binomial theorem); valid for every `a ≠ 0, −1, …`.
+- 8.15.2 (added in DLMF 1.1.3). DLMF's sketch uses residues; the proof here is real-variable:
+  - `hurJ_eq`: `∫₀^∞ (z + t)^{a−1} e^{−ct} dt = e^{cz} c^{−a} Γ(a, cz)` for imaginary `c`. Proved from 8.6.5
+    at `ℜc > 0` and real `z`, then `ℜc ↓ 0` by dominated convergence, then the identity theorem in `z`.
+  - One integration by parts (`hurJ_by_parts`) makes each term `O(k⁻²)`.
+  - The `k`-sum then goes under the integral, using the Fourier series of `B₂` (Mathlib
+    `hasSum_one_div_nat_pow_mul_fourier`).
+  - `em_hasSum`: Euler–Maclaurin to second order with the periodic `B₂(frac(h − t))` (piecewise FTC
+    on `[0, h]`, `[h + n, h + n + 1]`).
+- Restriction: `ζ(−a, w)` is taken as the series 25.11.1 (`hurwitzZetaSeries`), so `ℜa < −1`. DLMF
+  covers the remaining `a` (and `z`) by analytic continuation, which needs the continuation of
+  `ζ(s, w)` (§25.11). That is DEFERRED to Chapter 25. `ℜz > 0` throughout.
+
+| Equation | Lean | Notes |
+|---|---|---|
+| 8.15.1 | **`dlmf_8_15_1`** (`ℜa > 0`, `x > 0`, all `λ ∈ ℂ`), `dlmf_8_15_1_cont` (`a ≠ 0, −1, …`, `γ = Γ(a) − Γ(a, ·)`, `λ ∉ (−∞, 0]`), `incGammaSeries_mul_eq` | `tsum_tsum_eq_tsum_antidiagonal` |
+| 8.15.2 | **`dlmf_8_15_2`**, `dlmf_8_15_2_hasSum` (`ℜa < −1`, `ℜz > 0`, `h ∈ [0, 1]`); `hurwitzZetaSeries` (25.11.1) | DEFERRED: other `a` by continuation of `ζ` |
+| further references | — | Nemes (2017a), Reynolds–Stauffer (2021), Prudnikov et al.: references only |
+
+### §8.16 Generalizations — references only (nothing to formalize)
+
+### §8.17 Incomplete Beta Functions (`Section17.lean`, `Section17Hyp.lean`, `Section17Line.lean`, `Section17CF.lean`) — COMPLETE 2026-12-14
+
+- Real setting as in DLMF (`a, b > 0`, `0 ≤ x ≤ 1`): `incBeta` (8.17.1), `regIncBeta` (8.17.2), `betaR`
+  (8.17.3, Gamma form; `betaR_eq_incBeta_one` = 5.12.1).
+- Recurrences: from two identities, `incBeta_eq_add` and `incBeta_parts` (integration by parts),
+  plus the Beta shifts. Equations involving `I_x(a − 1, ·)` or `I_x(·, b − 1)` assume `a > 1` resp.
+  `b > 1` (DLMF: "straightforward to continue").
+- Hypergeometric forms are stated in ℂ with Mathlib `₂F₁`.
+  - 8.17.9 at `x ≥ 1/2` has `x/(x − 1) ≤ −1`, outside the unit disk. It is stated for any `F`
+    holomorphic in `ℜz < 1` agreeing with `₂F₁` on the disk (as 8.14.6), via Euler's integral
+    `eulerHypF` (§8.14). `dlmf_8_17_9_series` covers `x < 1/2`.
+  - 8.17.8 via the substitution `t = xv/(1 − x + xv)` and `eulerHypF`.
+  - 8.17.7 by termwise integration of the binomial series.
+- 8.17.10 (not proved by DLMF; Temme). Parametrized `s = c + it`. Expanding `1/(s − x) = ∑ xᵏ/s^{k+1}`
+  makes each term the vertical-line Beta integral 5.12.8 (`fourierBeta_eq`); the resulting series is
+  8.17.8's.
+- 8.17.22–23 (`Section17CF.lean`): this is Gauss's continued fraction for `F(a + b, 1; a + 1; x)`,
+  via exact tails `τₙ = dₙ g_{n+1}/gₙ` with `gₙ = F(a + b + ⌊n/2⌋, ⌈n/2⌉; a + n; x)`.
+  - Gauss's contiguous relations are proved coefficientwise and give `cfG_rec`.
+  - Since `dₙ → −x/4`, 8.9.1's "tails → 0" argument does not apply. Instead, positivity and a
+    coefficient comparison give `g_{n+1}/gₙ ≤ Rₙ → 2`. This puts the tails in `[−(1 − s), 0]`
+    (`s = 1/4 + (1 + x)/8`), where the tail maps contract.
+  - Proved for `0 ≤ x < 1`.
+- ERRATUM: the convergent-ordering claim (4m, 4m+1 below; 4m+2, 4m+3 above) is false;
+  `dlmf_8_17_23_order_fails` (`a = 1`, `b = ½`, `x = ½`, `C₂ < I`). See docs/dlmf_errata.md.
+
+| Equation | Lean | Notes |
+|---|---|---|
+| 8.17.1–8.17.3 | `incBeta`, `regIncBeta`, `betaR`, `betaR_eq_incBeta_one`, `betaR_pos` | |
+| 8.17.4 | **`dlmf_8_17_4`** | `t ↦ 1 − t` |
+| 8.17.5 | **`dlmf_8_17_5`** (`1 ≤ m ≤ n`, `x ∈ [0, 1]`) | downward induction via 8.17.18 |
+| 8.17.6 | **`dlmf_8_17_6`**, `incBeta_half_quad`, `betaR_self` (duplication) | `u = 4t(1 − t)` |
+| 8.17.7 | **`dlmf_8_17_7`** (`0 ≤ x < 1`) | termwise |
+| 8.17.8 | **`dlmf_8_17_8`** (`0 ≤ x < 1`), `integral_mobius` | |
+| 8.17.9 | **`dlmf_8_17_9`** (continued `F`, `0 ≤ x < 1`), `dlmf_8_17_9_series` (`x < 1/2`), `eq_eulerHypF_of_agree` | |
+| 8.17.10 | **`dlmf_8_17_10`** (`0 < x < c < 1`) | geometric expansion + 5.12.8 |
+| 8.17.11–8.17.21 | **`dlmf_8_17_12`** … **`dlmf_8_17_21`** (`c = a + b − 1`, `x' = 1 − x` inlined) | |
+| 8.17.22–8.17.23 | **`dlmf_8_17_22`** (`0 ≤ x < 1`), **`dlmf_8_17_23`**, `ibA`, `ibB`, `ibD`, `cfG`, `cfG_rec`, `ibCF_converges`; ERRATUM `dlmf_8_17_23_order_fails` | convergent ordering false |
+| 8.17.24 | **`dlmf_8_17_24`**, `dlmf_8_17_24_hasSum` (`m, n ≥ 1`, `0 ≤ x < 1`) | from 8.17.8 |
+| §8.17(vi) | — | Hansen reference only |
+
+### §8.18 Asymptotic Expansions of `I_x(a, b)` (`Section18.lean`, `Section18Large.lean`, `Section18Sym.lean`, `Section18Gen.lean`) — (i), (ii) DONE 2026-12-14; (iii) DONE 2026-12-14 (8.18.9 leading order); (iv) DONE 2026-12-14 (8.18.14 leading order, uniformly in `b ∈ (0, ∞)`)
+
+- §8.18(i) (`Section18.lean`): `n` integrations by parts give an exact identity with remainder
+  `Γ(a + b)/(Γ(a + n)Γ(b − n)) Jₙ`, `Jₙ ≤ M x^{a+n}/(a + n)` (`regIncBeta_expand`; entire `1/Γ` = `rG`).
+- §8.18(ii) (`Section18Large.lean`): the Laplace form and Taylor expansion of `f(s) = ((1 − e^{−s})/s)^{b−1}`
+  at `ξ`. The uniform remainder bound comes from Cauchy estimates for the holomorphic extension
+  `G(z)^{b−1}`, `G = ∫₀¹ e^{−zu} du`, `ℜG > 0` on `|ℑz| < 1/2`.
+  - 8.18.3 is proved for `n ≥ 1`. For `b < 1` and `n = 0` the uniform statement fails, since
+    `d₀ = ((1 − x)/ξ)^{b−1} → ∞` as `x → 0`; DLMF does not state the range of `n`.
+  - 8.18.6 is proved on `|t − ξ| < 1/2`.
+- §8.18(iii)–(iv) (`Section18Sym.lean`, `Section18Gen.lean`), started 2026-12-14: `x₀`, `η`, `c₀`, `ζ`,
+  `h₀` are defined, 8.18.10 and 8.18.15 have unique solutions, and the limiting values 8.18.12 and
+  8.18.17 are proved from cubic expansions of both sides (the 8.18.17 proof shows `ζ → μ`, then
+  `(ζ − μ)/u → −√(1 + μ)`, `u = (1 + μ)(x − x₀)`, then the second-order ratio).
+  - 8.18.9 (`Section18SymBound.lean`, `Section18SymExp.lean`) is proved to leading order: the `k = 0`
+    term with remainder `O(E N^{−3/2})`, `E = (x/x₀)^a((1 − x)/(1 − x₀))^b`, uniformly for
+    `x ∈ (0, 1)`, `x₀ ∈ [δ, 1 − δ]`. DLMF gives no formula for `c_k`, `k ≥ 1` (it cites Temme), so
+    the higher terms are not stated. The proof uses no Stirling formula. `R = I − ½erfc − Ec₀/√(2πN)`
+    has `dR/dx = Eη′(τη/(x − x₀) − D/√(2πN))` with a constant `τ` and
+    `D = c₀′ − β(1 − ηc₀) = O(η)`. The normalization `R(0+) = R(1−) = 0` gives `τ = O(1/N)`, and
+    comparison with `A·½erfc(|η|√(N/2)) + B·E` bounds `R`. The coefficient bounds: near `x₀`
+    (`|x − x₀| ≤ δ⁴/64`) a fourth-order expansion of `ψ` and the 51-term polynomial identity
+    `symH_eq` (`β = c₀′(0) = 1/12 − 1/(12x₀(1 − x₀))`); away from `x₀`, `|η| ≥ |x − x₀|` and
+    `x(1 − x)|η| ≤ 1`.
+  - 8.18.14 (`Section18GenExp.lean`) is proved to leading order for `μ = b/a ≥ δ`, with
+    remainder `O(E a^{−3/2})`. With `λ = ζ/μ`, the `ζ` of 8.18.15 satisfies
+    `η₈.₁₂(λ) = −√((1 + μ)/μ) η₈.₁₈(x)` (`genZeta_link`), so `Q(b, aζ) = Q(b, bλ)` has the erfc term
+    and exponential factor of 8.18.9, and `h₀ = c₀^{8.12}(λ) − √(μ/(1 + μ)) c₀^{8.18}(x)`
+    (`genH0f_eq`). The theorem is then 8.18.9 minus 8.12.7.
+  - 8.18.9 uniformly in `x₀ ∈ (0, 1)` (`Section18SymUnif.lean`, `dlmf_8_18_9_uniform`): remainder
+    `≤ C E m^{−3/2}`, `m = ab/(a + b)`, for `m ≥ A₀`; this is what covers `μ → ∞`. In the scaled
+    variable `z = (x − x₀)/S` and with `y = ηs/(x − x₀)`, `y² = αℓ(αz) + pℓ(−pz)`
+    (`ℓ(u) = 2(u − ln(1 + u))/u²`), and the coefficient bounds are `|1 − y| ≤ M|z|y`,
+    `|T̃y³ − 1| ≤ M|z|³y³` with an absolute `M` (`symC0_bound_unif`: `|c₀| ≤ M/s`,
+    `|c₀′ − β(1 − ηc₀)| ≤ (M/s³)|η|`). Near `z = 0` this is `symH_eq` again; elsewhere
+    `y² ≥ 1/(1 + |z|)` (`symPsi_le_scaled`).
+  - `b ≤ a` (`Section18Core.lean`, `Section18Small.lean`, `dlmf_8_18_14_small`): for all `0 < b ≤ a`
+    and `x ∈ (0, 1)` (no largeness of `a`, no Stirling formula),
+    `|I − Q(b, aζ) + P E h₀| ≤ 423489 P E (b/a)/a`, `P = (2πb)^{−1/2}/Γ*(b)`. With `W = b^b e^{−b}/Γ(b)`
+    (`W/b = P`) and `R = I − Q + (W/b)E h₀`: `dR/dx = E/(x(1 − x))(τ̂ + WΘ/a)` (`hasDerivAt_smRem`),
+    `Θ = x(1 − x) d(h₀/μ)/dx`. The core estimate `smCore` gives `|h₀/μ| ≤ 45`,
+    `|Θ − μ/(12σ³)| ≤ 141163|q|` (`q = 1 − (1 + μ)x`) uniformly in `μ ∈ (0, 1]`; then
+    `V = R − κI` has `|V′| ≤ c|E′|`, `c = 141163W/a²`, the limits at `x = 0, 1` give `|κ| ≤ 2c`, and
+    the Chernoff bounds `I ≤ E` (`x ≤ x₀`), `1 − I ≤ E` (`x ≥ x₀`) give `|R| ≤ 3cE`.
+    - `smCore` is a barrier argument on `Λ(q) = Υ(w)` (8.18.15 in `q`, `w = ζ − μ`): the explicit
+      `G = Λ(w/(σ(1 − wH))) − Υ(w)`, `H = h* + κ₁w ± 10w²`, is monotone because its derivative has
+      the sign of `S = ±10w²(2(μ + w) + J) − B(w)`, `|B| ≤ w²(μ + |w|)`. No expansion of the
+      implicit function is used.
+    - `dζ/dx` comes from the inverse function theorem (`hasDerivAt_genZeta`).
+  - All `b` (`dlmf_8_18_14_uniform`): error `≤ C P E (μ/√(1 + μ))/a` for `a ≥ A₀`, `b > 0`,
+    `x ∈ (0, 1)`. The factor `μ/√(1 + μ)` is the size of `h₀` (`O(μ)` as `μ → 0`, `≍ √μ` as
+    `μ → ∞`); DLMF's "uniformly for `b ∈ (0, ∞)`" is read as: the remainder is `O(1/a)` relative
+    to this size.
+- §8.18(v) (8.18.18, inverse function): reference only.
+
+| Equation | Lean | Notes |
+|---|---|---|
+| 8.18.1 | **`dlmf_8_18_1`** (`∃ C, ∀ a > 0`, remainder `≤ C·Γ(a + b)x^a(1 − x)^{b−1}/Γ(a + n + 1)`), **`dlmf_8_18_1_exact`** (`b ∈ ℕ`, `n ≥ b`), **`dlmf_8_18_1_large_b`** (`b → ∞`, with 8.17.4), `regIncBeta_expand`, `ibJ_parts`, `ibJ_bound` | |
+| 8.18.2 | `ξ = −ln x` inlined | |
+| 8.18.3 | **`dlmf_8_18_3`** (`n + 1` terms, error `≤ K a^{−(n+1)} Γ(a + b)/Γ(a) F₀`, all `a > 0`, `x ∈ (0, 1]`) | `n ≥ 1` (see above) |
+| 8.18.4 | **`dlmf_8_18_4`** (`k ≥ 1`), `lgGk_parts` | `F_k = Γ(b)⁻¹∫_ξ^∞ e^{−as}s^{b−1}(s − ξ)ᵏ` (`lgFk`) |
+| 8.18.5 | **`dlmf_8_18_5_F0`** (`Q = incGammaUpperR/Γ`), **`dlmf_8_18_5_F1`** | |
+| 8.18.6 | **`dlmf_8_18_6`** (`|t − ξ| < 1/2`), `lgDk` | |
+| 8.18.7 | **`dlmf_8_18_7`** (`0 < x < 1`) | |
+| 8.18.8 | `symX0` (and `genX0 μ = 1/(1 + μ)` for §8.18(iv)) | |
+| 8.18.9 | **`dlmf_8_18_9_uniform`** (all `x₀ ∈ (0, 1)`, remainder `≤ C E (ab/(a + b))^{−3/2}`), `symC0_bound_unif`, **`dlmf_8_18_9`** (`k = 0` term, remainder `≤ C E (a + b)^{−3/2}`, uniform), `symR`, `hasDerivAt_symR`, `symTau_bound`, `symR_bound`, `symC0_bound` (`symC0_local`, `symH_eq`), `symC0f` | higher `c_k` not given by DLMF |
+| 8.18.10 | **`dlmf_8_18_10`** (`symEta`: solution with `η/(x − x₀) > 0`), **`dlmf_8_18_10_unique`**, `symPsi_nonpos`, `symPsi_neg` | |
+| 8.18.11 | `symC0` | |
+| 8.18.12 | **`dlmf_8_18_12`** (`c₀ → (1 − 2x₀)/(3√(x₀(1 − x₀)))` as `x → x₀`), `symPsi_expand` | |
+| 8.18.13 | — | removed by DLMF (see 5.11.3) |
+| 8.18.14 | **`dlmf_8_18_14_uniform`** (all `b > 0`, remainder `≤ C P E (μ/√(1 + μ))/a`), **`dlmf_8_18_14_small`** (`b ≤ a`, all `a`, explicit constant), `smCore`, `smRem_bound`, `regIncBeta_le_symE`, `hasDerivAt_genZeta`, **`dlmf_8_18_14`** (`k = 0` term, `b ≥ δa`, remainder `≤ C E a^{−3/2}`, uniform in `x ∈ (0, 1)`), `genZeta_link`, `genH0f`, `genH0f_eq`, `genC0G`, `genS_bound` | higher `h_k` not given by DLMF |
+| 8.18.15 | **`dlmf_8_18_15`** (exactly one `ζ` with `(ζ − μ)/(x₀ − x) > 0`), `genZeta`, `genZeta_spec`, `genR_le` | |
+| 8.18.16 | `genH0` | |
+| 8.18.17 | **`dlmf_8_18_17`** (`h₀ → (1/3)((1 − μ)/√(1 + μ) − 1)` as `x → x₀`), `genPhi_expand`, `genR_expand` | |
+| 8.18.18 | — | reference only (Temme 1992b) |
+
+### §8.19 Generalized Exponential Integral (`Section19.lean`, `Section19Series.lean`, `Section19Real.lean`, `Section19Param.lean`, `Section19Int.lean`, `Section19Prod.lean`) — DONE 2026-12-15 except 8.19.16 (DEFERRED: Kummer `U`)
+
+- `E_p(z) = genExpIntE p z = z^{p−1}Γ(1 − p, z)` (8.19.1, defined in `Section4.lean`), principal
+  values. Most identities are the incomplete gamma results of §8.4–§8.9 and §8.14 with `a = 1 − p`.
+- 8.19.6: the definition gives the junk value `0` at `z = 0`; the statement is the value of the
+  integral 8.19.3 at `z = 0` and the limit of `E_p(z)` as `z → 0` in `ℜz > 0`.
+- 8.19.7 and 8.19.8 by induction on `n` with the recurrence 8.19.12 (base cases `E₁` and 6.6.2). For
+  8.19.8 the recurrence on the series is a termwise identity (`genExpTerm_step`). This also gives
+  the second form of 8.4.15 (deferred in §8.4).
+- 8.19.4: 8.6.4 gives `E_p(z) = (e^{−z}/Γ(p))∫_0^∞ t^{p−1}e^{−t}/(z + t) dt` for `|ph z| < π`
+  (`genExpIntE_stieltjes`); for `z > 0` substitute `t = zs`, then the identity theorem on `ℜz > 0`.
+- 8.19.18: the Riemann-surface `E_p` is `genExpInt` of §2.11(ii) (`Chapter2/Section11Expint.lean`,
+  where `m = 1` was proved for all `p`); general `m ∈ ℤ` here for `p ∉ ℤ`.
+- §8.19(ix): for real `p`, `genExpIntR p x = ∫_1^∞ e^{−xt}t^{−p} dt`; `E_p² < E_{p−1}E_{p+1}` from
+  `∫ e^{−xt}t^{−p−1}(t − λ)² dt > 0`, and the rest from the recurrence. The upper bound in 8.19.21
+  is strict.
+- 8.19.26: `d(tE_pE_q)/dt = (p + q − 1)E_pE_q − e^{−t}(E_p + E_q)` and `tE_pE_q → 0` at `0`, `∞`.
+- 8.19.25 needs `ℜb > 0`, which DLMF omits (errata).
+
+| Equation | Lean | Notes |
+|---|---|---|
+| 8.19.1 | `genExpIntE`, `dlmf_8_19_1` | |
+| 8.19.2 | `dlmf_8_19_2` (ray `z + s`) | |
+| 8.19.3 | `dlmf_8_19_3` (`ℜz > 0`) | from 8.6.5 |
+| 8.19.4 | **`dlmf_8_19_4`** (`ℜz > 0`, `ℜp > 0`), `genExpIntE_stieltjes` (`|ph z| < π`) | 8.6.4 + identity theorem |
+| 8.19.5 | `dlmf_8_19_5` | |
+| 8.19.6 | `dlmf_8_19_6` (integral at `z = 0`; limit in `ℜz > 0`) | |
+| 8.19.7 | `dlmf_8_19_7` (`n + 1` for `n`, so also `n = 1`) | |
+| 8.19.8 | **`dlmf_8_19_8`** (`HasSum`, terms `genExpTerm`), `genExpTerm_step` | |
+| 8.19.9 | `dlmf_8_19_9` | from 8.19.7 and 6.6.3 |
+| 8.19.10, 8.19.11 | `dlmf_8_19_10`, `dlmf_8_19_11` (`p ≠ 1, 2, …`, `|ph z| < π`) | from 8.7.3 |
+| 8.19.12 | `dlmf_8_19_12` | |
+| 8.19.13, 8.19.14 | `dlmf_8_19_13`, `dlmf_8_19_14` (`HasDerivAt`) | |
+| 8.19.15 | **`dlmf_8_19_15`** (`iteratedDeriv` in `p`, `ℜz > 0`), `genExpLogInt` | |
+| 8.19.16 | — | DEFERRED with 8.5.3: Kummer's `U` |
+| 8.19.17 | `dlmf_8_19_17` (real `p > 0`, `|ph z| < π`) | 8.9.2; complex `p` deferred there |
+| 8.19.18 | `dlmf_8_19_18` (`m = 1`, all `p`, §2.11), **`dlmf_8_19_18_int`** (`m ∈ ℤ`, `p ∉ ℤ`), `genExpInt_log'`, `incGammaUpperW_add_two_pi_int` | |
+| 8.19.19–8.19.22 | **`dlmf_8_19_19`**, **`dlmf_8_19_20`**, **`dlmf_8_19_21`**, **`dlmf_8_19_22`**; `genExpIntR`, `genExpIntR_sq_lt`, `genExpIntR_upper` (strict) | |
+| 8.19.23 | **`dlmf_8_19_23`** (ray `z + s`, `|ph z| < π`), `norm_genExpIntE_le` | |
+| 8.19.24 | **`dlmf_8_19_24`** (`a ≠ 0`), `laplace_genExpIntE` | Fubini, then 8.14.2 |
+| 8.19.25 | **`dlmf_8_19_25`** (any continuation `F` of `₂F₁` to `ℜz < 1`), `dlmf_8_19_25_series` (`ℜa > −1/2`); needs `ℜb > 0`: `dlmf_8_19_25_not_integrable` | 8.14.6 |
+| 8.19.26 | **`dlmf_8_19_26`** (real `p, q`) | |
+| 8.19.27 | `dlmf_8_19_27` (`ℜp > 0`), `genExpL_ofReal` | 8.19.25 at `a = b = 1` |
+
+### §8.20 Asymptotic Expansions of `E_p(z)` (`Section20.lean`, `Section20Large.lean`) — DONE 2026-12-15
+
+- §8.20(i) is §2.11(ii) (already formalized on the Riemann surface, `genExpInt p w`, `z = e^w`):
+  8.20.2 = 2.11.6, 8.20.3 (upper sign) = 2.11.7. New: 8.20.1 for the principal value (induction
+  with 8.19.12), 8.20.2 for the principal value, and the lower sign of 8.20.3 (from 8.19.18 at
+  `w`, with 2.11.6 at `w + 2πi`). "Exponentially small where the sectors overlap":
+  `dlmf_2_11_ii_small`. Exponentially improved expansion: §2.11(iii).
+- 8.20.6 by repeated integration by parts, with no saddle point: `E_p(λp) = ∫_1^∞ W`,
+  `W = e^{−λpt}t^{−p}`, `W′ = −p(λ + 1/t)W`. With `H_k(t) = A_k(λt)/(λt + 1)^{2k}` and
+  `G_k = tA_k(λt)/(λt + 1)^{2k+1}` (so `(λ + 1/t)G_k = H_k`), the recurrence 8.20.4 is exactly
+  `G_k′ = H_{k+1}` (`hasDerivAt_gauG`), hence `J_k = e^{−λp}A_k(λ)/((λ + 1)^{2k+1}p) + J_{k+1}/p`
+  for `J_k = ∫_1^∞ W H_k` (`gau_step`). Since `deg A_k ≤ k`, `|H_n| ≤ K/(λ + 1)ⁿ` on `t ≥ 1`, and
+  the step `k = 0` gives `E_p(λp) ≤ 2e^{−λp}/((λ + 1)p)` for `p ≥ 2`. The bound is uniform in
+  `λ ∈ [0, ∞)` with an extra factor `(λ + 1)^{−n}`.
+
+| Equation | Lean | Notes |
+|---|---|---|
+| 8.20.1 | **`dlmf_8_20_1`** (`|ph z| < π`), `genExpIntE_expansion`; Riemann surface: `genExpInt_expansion` | |
+| 8.20.2 | `dlmf_8_20_2` (= `dlmf_2_11_6`), `dlmf_8_20_2_principal` | remainder `≤ C|e^{−z}|/|z|^{n+1}`, `|z| ≥ 1` |
+| 8.20.3 | `dlmf_8_20_3_upper` (= `dlmf_2_11_7`), **`dlmf_8_20_3_lower`** | |
+| 8.20.4 | `gauA`, `dlmf_8_20_4`; degree `k − 1`: **`natDegree_gauA_succ`**, `coeff_gauA_succ` (leading coefficient `(−1)^{k−1}k!`) | |
+| 8.20.5 | `dlmf_8_20_5` | |
+| 8.20.6 | **`dlmf_8_20_6`** (`genExpIntR`, all `λ ≥ 0`, `p ≥ 2`: error `≤ C(e^{−λp}/((λ + 1)p))/((λ + 1)ⁿpⁿ)`), `dlmf_8_20_6_complex` (`genExpIntE`, `λ > 0`); `gau_expansion` (exact remainder), `genExpIntR_mul_le` | real `p`; complex `x`, `p` are references only (Temme, Dunster) |
+
+### §8.21 Generalized Sine and Cosine Integrals (`Section21.lean`, `Section21Lower.lean`, `Section21Aux.lean`) — DONE 2026-12-15 except 8.21.16, 8.21.17 (DEFERRED: spherical Bessel functions, Chapter 10)
+
+- Principal values (§8.21(ii)): `genTrig σ a z = e^{−σπia/2} Γ(a, ze^{σπi/2})`, `σ = ±1`, with
+  `Γ(a, ·)` on the Riemann surface (`incGammaUpperW` at `ln z + σπi/2`, principal `ln z`). For
+  `ℜz > 0` this is the principal `Γ(a, ±iz)`, and it is analytic in the cut plane with
+  `d/dz = −e^{−σiz}z^{a−1}`. `ci − σi·si = genTrig σ`.
+- `Si`, `Ci`: in 8.21.2 the continued `γ(a, ζ)` is `ζ^a F(a, ζ)`, `F = incGammaSeries` (8.7.1), so
+  `Ci ± iSi = z^a F(a, ∓iz)` is taken as the definition. It is correct also at the removable
+  points (`Si` at `a = 0, −2, …`, `Ci` at `a = −1, −3, …`), where `Γ(a) − Γ(a, z)` is not usable.
+  For `a ≠ 0, −1, …`: `z^a F(a, ∓iz) = e^{±πia/2}(Γ(a) − Γ(a, ze^{∓πi/2}))` in the cut plane
+  (`cpow_mul_incGammaSeries_I`: true for `ℜz > 0` by `incGammaLowerCont_eq_series`, then the
+  identity theorem; `differentiable_incGammaSeries`).
+- Improper integrals (8.21.3–8.21.5, 8.21.22, 8.21.23) are limits of `∫_0^R`. All come from the
+  fundamental theorem of calculus along `t = z + s` (`ray_integral_eq_sub`) and
+  `genTrig σ a (z + R) → 0` for `ℜa < 1`. No contour rotation is needed.
+- `genTrig σ a z = z^a E_{1−a}(ze^{σπi/2})` (`genExpInt`), so 2.11.6 gives `genTrig_expansion`
+  (`|ph z + σπ/2| ≤ 3π/2 − δ`), hence 8.21.26, 8.21.27 in `|ph z| ≤ π − δ`, and the decay used
+  above.
+- 8.21.24, 8.21.25: `d/dt genTrig σ a (z(1 − σit)) = σi z^a e^{−σiz}(1 − σit)^{a−1}e^{−zt}`
+  (`rot_integral`).
+- 8.21.6 for `−1 < ℜa ≤ 0`: integration by parts and the recurrence of `F` reduce it to the
+  cosine integral at `a + 1`; `a = 0` is `Si(z)` of §6.2.
+- 8.21.12, 8.21.13 need `ℜa < 1` (errata).
+- Not formalized: "`si`, `ci` are entire in `a`", "`Si`, `Ci` are meromorphic in `a`" (§8.21(i)).
+
+| Equation | Lean | Notes |
+|---|---|---|
+| 8.21.1 | `gensi`, `genci`, `dlmf_8_21_1`, `dlmf_8_21_1_principal` (`ℜz > 0`); `hasDerivAt_gensi`, `hasDerivAt_genci` | |
+| 8.21.2 | `genSi`, `genCi`, `dlmf_8_21_2`, `dlmf_8_21_2_principal` (`ℜz > 0`, `a ≠ 0, −1, …`) | |
+| 8.21.3 | **`dlmf_8_21_3`** (`0 < ℜa < 1`) | |
+| 8.21.4, 8.21.5 | **`dlmf_8_21_4`**, **`dlmf_8_21_5`** (`ℜa < 1`, `|ph z| < π`, along `t = z + s`) | |
+| 8.21.6, 8.21.7 | **`dlmf_8_21_6`** (`ℜa > −1`), `dlmf_8_21_7` (`ℜa > 0`), along `t = zs` | `integral_cpow_sub_one_mul_sin`, `genSi_eq_of_ne_zero` |
+| 8.21.8, 8.21.9 | **`dlmf_8_21_8`**, **`dlmf_8_21_9`** (`a ≠ 0, −1, −2, …`); `dlmf_8_21_8_zero` (`a = 0`, with `π/2`) | at the other removable points the constant is a limit, not stated |
+| 8.21.10 | `dlmf_8_21_10` | from 8.21.4, 8.21.5 and 6.2.10, 6.2.11 |
+| 8.21.11 | `dlmf_8_21_11` | 8.21.14 and 6.6.5 |
+| 8.21.12, 8.21.13 | `dlmf_8_21_12`, `dlmf_8_21_13` (`ℜa < 1`, `a ≠ 0, −1, …`), `dlmf_8_21_12_zero`; **`dlmf_8_21_12_fails`** (`a = 1`) | errata |
+| 8.21.14, 8.21.15 | `dlmf_8_21_14`, `dlmf_8_21_15` (`HasSum`) | |
+| 8.21.16, 8.21.17 | — | DEFERRED with 6.10.4–6.10.7: spherical Bessel `j_n` (Chapter 10) |
+| 8.21.18–8.21.21 | `genAuxF`, `genAuxG`, `dlmf_8_21_18`–`dlmf_8_21_21`; `genAux_eq_genTrig` | |
+| 8.21.22, 8.21.23 | **`dlmf_8_21_22`**, **`dlmf_8_21_23`** (`ℜa < 1`, `|ph z| < π`) | |
+| 8.21.24, 8.21.25 | **`dlmf_8_21_24`**, **`dlmf_8_21_25`** (`ℜz > 0`, every `a`), `rot_integral` | |
+| 8.21.26, 8.21.27 | **`dlmf_8_21_26`**, **`dlmf_8_21_27`** (`|ph z| ≤ π − δ`, `|z| ≥ 1`, error `≤ C·` first neglected term) | `genTrig_expansion` |
+
+### §8.22 Mathematical Applications (`Section22.lean`) — DONE 2026-12-15
+
+- 8.22.1: `F_p` with principal values; on the principal sheet it is the terminant of §2.11(iii)
+  (`terminant p (log z)`), `terminantF_eq_terminant`.
+- 8.22.2, 8.22.3: `1/(eᵗ − 1) = ∑_{k≥1} e^{−kt}`, termwise integration on `[0, x]` (dominated by
+  `t^{σ−1}/(eᵗ − 1) ≤ t^{σ−2}`), and `∫_0^x t^{s−1}e^{−kt} dt = k^{−s}γ(s, kx)`. The limit
+  `ζ_x(s) → ζ(s)` by dominated convergence for series (Tannery), each term `→ Γ(s)k^{−s}`, bounded by
+  `Γ(σ)k^{−σ}`.
+- Prose only: the connection with `ζ` on the critical line (Paris and Cang), zeros and uniform
+  approximations of `ζ_x` (Kölbig, Dunster), Debye functions.
+
+| Equation | Lean | Notes |
+|---|---|---|
+| 8.22.1 | `terminantF`, `dlmf_8_22_1` (`z ≠ 0`, every `p`), `terminantF_eq_terminant` | |
+| 8.22.2 | `incZeta`; "`lim_{x→∞} ζ_x(s) = ζ(s)`": **`tendsto_incZeta`** (`ℜs > 1`) | |
+| 8.22.3 | **`dlmf_8_22_3`** (`ℜs > 1`, `x > 0`, `HasSum`); `hasSum_integral_zetaTerm`, `integral_zetaTerm_eq_incGammaLower` | |
+
+### §8.23 Statistical Applications (`Section23.lean`) — DONE 2026-12-15
+
+No equations; the four statements are made precise with Mathlib's `gammaMeasure`, `betaMeasure` and
+`cdf` (as for 7.20.1). Distribution-function integrals over `Iic x` are reduced to `∫_0^x` by
+`setIntegral_Iic_eq_Ioo` (the density vanishes on `x < 0`; the points `0`, `x` are null).
+
+| Statement | Lean | Notes |
+|---|---|---|
+| "`P(a, x)`, `Q(a, x)` are the probability integrals of the gamma distribution" | `cdf_gammaMeasure` (`= γ(a, rx)/Γ(a)`, shape `a`, rate `r`, `x ≥ 0`), **`dlmf_8_23_gamma`** (`F(x) = P(a, rx)`, `1 − F(x) = Q(a, rx)`) | `integral_rpow_mul_exp_neg_mul_eq` (`∫_0^x t^{a−1}e^{−rt} = r^{−a}γ(a, rx)`) |
+| "particular forms are the chi-square distribution functions" | `chiSquaredPDFReal` (density `x^{ν/2−1}e^{−x/2}/(2^{ν/2}Γ(ν/2))`), `chiSquaredPDFReal_eq` (= gamma, shape `ν/2`, rate `1/2`), **`dlmf_8_23_chiSquared`** (`= P(ν/2, x/2)`) | not in Mathlib |
+| "`I_x(a, b)` … the beta distribution" | `cdf_betaMeasure_eq_integral`, **`dlmf_8_23_beta`** (`0 ≤ x ≤ 1`) | |
+| "the Erlang loss function … the reciprocal of `Q(a, x)`" | `erlangB` (`(ρⁿ/n!)/∑_{k≤n} ρᵏ/k!`), **`dlmf_8_23_erlang`** (`= ρⁿe^{−ρ}/(n! Q(n + 1, ρ))`, 8.4.10) | integer `n`; Jagerman's continuation in `a` not formalized |
+
+### §8.24 Physical Applications — SKIPPED (user, 2026-12-15)
+
+### §8.25 Methods of Computation (`Section25.lean`) — DONE 2026-12-15
+
+References only, plus the precise facts it relies on. The implementation plan for `AzBigExpFloat` is
+the design note "Planned: the functions of DLMF Chapter 8" at the end of `docs/azfloat_plan.md`.
+
+| Statement | Lean | Notes |
+|---|---|---|
+| §8.25(i) "the series of §§8.7, 8.19(iv), 8.21(vi) converge for all finite `z`" | `dlmf_8_7_1`, `dlmf_8_7_1_second`, `dlmf_8_7_3`, `dlmf_8_19_8`, `dlmf_8_19_10`, `dlmf_8_21_14`, `dlmf_8_21_15` | already proven |
+| §8.25(i) "for large `|z|` the asymptotic expansions are used" | §8.11, §8.20, §8.21(viii); real two-sided bound `incGammaRemR_bound` | already proven |
+| the cancellation-free form of the series for `P` (used for computation) | **`incGammaP_eq_series`** (`P(a, x) = x^a e^{−x} ∑ x^k/Γ(a + k + 1)`), **`incGammaP_bracket`**, `tsum_bracket_of_ratio` | new |
+| §8.25(ii) trapezoidal rule (Allasia–Besenghi), §8.25(iii) DiDonato–Morris, Newton inversion | — | references; the algorithms are not formalized |
+| §8.25(iv) continued fractions | `dlmf_8_9_2` (real `a < 1`) | convergence only; not a bracket |
+| §8.25(v) recurrences 8.8.5, 8.8.6; `E_p` recursions | `dlmf_8_8_5`, `dlmf_8_8_6`, `dlmf_8_19_12` | stability of the recursion schemes not formalized |
+

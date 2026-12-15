@@ -140,6 +140,64 @@ theorem bellNumbersPrefix_spec (n : ℕ) :
 theorem length_bellNumbersPrefix (n : ℕ) : (bellNumbersPrefix n).length = n :=
   (bellNumbersPrefix_spec n).1
 
+/-! ### The stream -/
+
+theorem BellNumbers.take_spec : ∀ (n k : ℕ) (s : BellNumbers), BellRow k s.row →
+    (s.take n).map toNat = (List.range n).map fun i => Nat.bell (k + i)
+  | 0, _, _, _ => rfl
+  | n + 1, k, s, h => by
+    have hhead : (s.row[0]?.getD 1).toNat = Nat.bell k := by
+      rw [List.getElem?_eq_getElem (by rw [h.1]; omega), Option.getD_some, h.2 0 _,
+        bellTri_zero_right]
+    have ih := BellNumbers.take_spec n (k + 1) ⟨bellRowNext s.row⟩ (bellRow_next h)
+    simp only [BellNumbers.take, BellNumbers.next, List.map_cons, hhead, ih, List.range_succ_eq_map,
+      List.map_cons, List.map_map, add_zero]
+    congr 1
+    refine List.map_congr_left fun i _ => ?_
+    simp only [Function.comp_apply, Nat.succ_eq_add_one]
+    congr 1; ring
+
+/-- **The stream's first `n` outputs are `B₀, …, B_{n−1}`.** -/
+theorem take_exhaustiveBellNumbers (n : ℕ) :
+    (exhaustiveBellNumbers.take n).map toNat = (List.range n).map Nat.bell := by
+  rw [BellNumbers.take_spec n 0 exhaustiveBellNumbers bellRow_init]
+  simp
+
+/-- **The stream agrees with `bellNumbersPrefix`.** -/
+theorem take_exhaustiveBellNumbers_eq (n : ℕ) :
+    exhaustiveBellNumbers.take n = bellNumbersPrefix n := by
+  obtain ⟨hlen, hval⟩ := bellNumbersPrefix_spec n
+  have h := take_exhaustiveBellNumbers n
+  have hl : (exhaustiveBellNumbers.take n).length = n := by
+    have := congrArg List.length h
+    simpa using this
+  refine List.ext_getElem (by rw [hl, hlen]) fun i h1 h2 => toNat_injective ?_
+  rw [hval i h2]
+  have := congrArg (·[i]?) h
+  simp only [List.getElem?_map, List.getElem?_range (by omega : i < n)] at this
+  rw [List.getElem?_eq_getElem h1] at this
+  simpa using this
+
+/-- **The `n`th output of the stream is `Bₙ`.** -/
+theorem next_iterate_exhaustiveBellNumbers (n : ℕ) :
+    ((fun s : BellNumbers => s.next.2)^[n] exhaustiveBellNumbers).next.1.toNat = Nat.bell n := by
+  have key : ∀ (n k : ℕ) (s : BellNumbers), BellRow k s.row →
+      BellRow (k + n) ((fun s : BellNumbers => s.next.2)^[n] s).row := by
+    intro n
+    induction n with
+    | zero => intro k s h; simpa using h
+    | succ n ih =>
+      intro k s h
+      rw [Function.iterate_succ_apply]
+      have := ih (k + 1) ⟨bellRowNext s.row⟩ (bellRow_next h)
+      rwa [show k + 1 + n = k + (n + 1) by ring] at this
+  have h := key n 0 exhaustiveBellNumbers bellRow_init
+  rw [zero_add] at h
+  set s := (fun s : BellNumbers => s.next.2)^[n] exhaustiveBellNumbers
+  show (s.row[0]?.getD 1).toNat = Nat.bell n
+  rw [List.getElem?_eq_getElem (by rw [h.1]; omega), Option.getD_some, h.2 0 _,
+    bellTri_zero_right]
+
 end Azurite.AzNat
 
 /-! ### Bell numbers and Stirling numbers of the second kind -/

@@ -13,6 +13,7 @@ public import Azurite.AzInt.Add
 public import Azurite.AzNat.CompareDouble
 public import Azurite.AzNat.Div
 public import Azurite.AzNat.Sub
+public import Azurite.AzNat.Pow2
 
 @[expose] public section
 
@@ -41,5 +42,9 @@ def balancedMod (x y : AzNat) : AzInt :=
     match cmpDouble y m with
     | .lt => AzInt.mkNorm false (y - m)
     | _ => AzInt.mkNorm true m
+
+/-- The balanced remainder of `n` modulo `2^k` (Malachite's `balanced_mod_power_of_2`): the
+`r ≡ n (mod 2^k)` with `−2^(k−1) < r ≤ 2^(k−1)`, and `0` for `k = 0`. -/
+def balancedModPow2 (n : AzNat) (k : Nat) : AzInt := balancedMod n (AzNat.pow2 k)
 
 end Azurite.AzNat

@@ -97,8 +97,8 @@ private def PW (e : Int) (p : Nat) (m : RoundingMode := .Nearest) : AzBigExpFloa
 #guard HX (R "1e1000000" 10) == HX (some (PW (10 ^ 6) 10))
 #guard (R "123.456e-1000000" 30 .Up).map (·.2) == some .gt
 -- the exact path and the certified loop agree across the threshold `sciExactExponent`
-#guard sciExactExponent (AzNat.ofNat 7) 53 == 18080
+#guard sciExactExponent (AzNat.ofNat 7) 53 == 2207
 private def X7 (e : Int) : AzBigExpFloat × Ordering :=
   ofAzRatRound (AzRat.ofSciParts 10 true (AzNat.ofNat 7) e) 53 .Nearest
-#guard (List.range 12).all fun k => R s!"7e{18075 + k}" 53 == some (X7 (18075 + k))
-#guard (List.range 12).all fun k => R s!"7e-{18075 + k}" 53 == some (X7 (-(18075 + k : Nat)))
+#guard (List.range 12).all fun k => R s!"7e{2202 + k}" 53 == some (X7 (2202 + k))
+#guard (List.range 12).all fun k => R s!"7e-{2202 + k}" 53 == some (X7 (-(2202 + k : Nat)))

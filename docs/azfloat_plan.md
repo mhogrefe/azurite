@@ -10546,3 +10546,138 @@ MPFR/Malachite code.
 - Dawson asymptotic remainder bounds with sign (from 7.12 / `faddeeva`).
 - If `iⁿerfc` uses backward recursion: a proof that `iⁿerfc x` is the minimal solution of 7.18.7 for `x > 0`. The tail convergence `cfZ_tendsto_inner` and `ierfc_ne_zero` from Section18CF are the starting points.
 - For complex arguments: `AzComplexFloat` `exp` and its `Equiv`.
+
+## Planned: the functions of DLMF Chapter 8 (design note, 2026-12-15, NOT STARTED)
+
+DLMF §8.25 only points to methods: series, quadrature, the uniform expansions of §8.12
+(DiDonato–Morris), continued fractions, recurrences. This note records how the Chapter 8 functions
+would be built on `AzBigExpFloat` with the usual pattern: `…Bracket` + Ziv loop + `Equiv/…` +
+`ZivSpec`. Bounded `AzFloat` gets thin `fitRange` wrappers as for the Γ family. Algorithms are
+derived from first principles and our own DLMF formalization, not from MPFR/Malachite code (MPFR has
+`gamma_inc` and `eint`; do not look at them).
+
+### Targets and their Lean specifications
+
+| Step | Function | Spec target (already in Lean) | Domain first implemented |
+|---|---|---|---|
+| 1 | `P(a, x)`, `Q(a, x)`, `γ(a, x)`, `Γ(a, x)` | `incGammaLowerR`, `incGammaUpperR` (Section10), `/ Real.Gamma a` | real `a > 0`, `x ≥ 0`; float and rational arguments |
+| 2 | `Γ(a, x)` for `a ≤ 0`; `E_p(x)`, `E_n(x)`, `E₁(x)` | `incGammaUpperR`; `genExpIntR` (Section19Real), `= x^{p−1}Γ(1 − p, x)` (`genExpIntR_eq_incGamma`) | real `x > 0` |
+| 3 | `I_x(a, b)` | `regIncBeta` (Section17) | real `a, b > 0`, `0 ≤ x ≤ 1` |
+| 4 | Inverses `x ↦ P⁻¹`, `I⁻¹` | monotone inverse of 1 and 3 | as for `inverf` (Chapter 7 note, step 5) |
+| 5 | `si(a, x)`, `ci(a, x)`, `Si(a, x)`, `Ci(a, x)` | `gensi`, `genci`, `genSi`, `genCi` (Section21, real `x > 0`) | real `a`, `x > 0` |
+| 6 | Complex arguments | `incGammaUpper`, `genExpIntE`, … | after `AzComplexFloat` has `exp`, `ln`, `Γ` |
+
+Chapter 6 falls out: `E₁ = E_1` (step 2) and `Si`, `si`, `Ci` are the `a = 0` cases of step 5
+(8.21.10, 8.21.11). `Ei` is not covered; it is `γ + ln x + ∑ xᵏ/(k·k!)`, a positive series (6.6.1).
+
+### Step 1 in detail: `P`, `Q` for `a > 0`, `x > 0`
+
+Two brackets, both already proven, cover every `(a, x)`:
+
+- **Series regime** (`incGammaP_bracket`, Section25). `P(a, x) = x^a e^{−x} ∑ x^k/Γ(a + k + 1)`.
+  - All terms are positive, so there is no cancellation for any `x`.
+  - With `r = x/(a + N + 1) < 1` the value lies between `x^a e^{−x} S_N` and
+    `x^a e^{−x}(S_N + t_N/(1 − r))`.
+  - For dyadic or rational `a`, `x` the term ratio `x/(a + k + 1)` is rational. So
+    `∑_{k<N} x^k/(a + 1)_k` is exact binary splitting with `AzNat/HypSplit`, as for Catalan and
+    the erf plan.
+  - The prefactor `x^a e^{−x}/Γ(a + 1) = exp(a ln x − x − ln Γ(a + 1))` is one `exp` of a log
+    enclosure. This is the Beta pattern (`lnAbsBetaEncl`), reusing the `ln` and `ln Γ` brackets.
+  - The number of terms is `N ≈ max(2x − a, 0)` + `O(w)`.
+- **Asymptotic regime** (`incGammaRemR_bound`, Section11, §8.11(i)).
+  - For real `a`, `x > 0` and `n ≥ a − 1`:
+    `Γ(a, x) = x^{a−1}e^{−x}(∑_{k<n} u_k/x^k + θ u_n/x^n)` with `θ ∈ (0, 1]` and
+    `u_k = (a − 1)⋯(a − k)` (`incGammaUR`).
+  - So the remainder is the first neglected term times a factor in `(0, 1]`: a two-sided
+    bracket.
+  - The terms are rational with ratio `(a − k)/x`, so the same exact splitting applies.
+  - The smallest term sits at `k ≈ x + a`, with relative size about `√(2πx) e^{−x}`. So this
+    regime alone reaches `w` bits once `x ≳ w ln 2` (plus a margin depending on `a`).
+- **Which regime, and the complements.**
+  - Compute `P` from the series and `Q` from the asymptotic regime; the other is `1 −` it.
+  - `Q = 1 − P` from the series loses about `log₂(P/Q)` bits when `Q` is small. The Ziv loop
+    absorbs this automatically by raising the working precision, as MCA does for `erfc` from the
+    erf series. The regime choice is therefore only a cost decision, not a correctness one.
+  - Simple rule: the asymptotic regime for `Q` when `x > a + 1` and the smallest asymptotic term
+    is below `2^{−w}`; the series otherwise.
+- **Large `a` with `x ≈ a`** (both `≫ w`).
+  - The series still works, but needs about `√(2a·w ln 2)` terms (the terms decay like
+    `exp(−k²/2a)`). Binary splitting keeps this quasi-linear, so it is acceptable up to large `a`.
+  - The uniform expansion of §8.12 (Temme; DiDonato–Morris) would be a later **Perf** item. It
+    needs explicit remainder bounds, whereas `dlmf_8_12_*` gives `O(·)` only.
+  - Do not use the continued fraction 8.9.2 as a bracket. It is proven convergent only for real
+    `a < 1` (`dlmf_8_9_2`), and for the incomplete beta the analogous convergent-ordering claim is
+    false (erratum `dlmf_8_17_23_order_fails`).
+- **Exact cases.**
+  - `P(a, 0) = 0`, `Q(a, 0) = 1`, the limits at `x = +∞`, NaN.
+  - Integer `a = n`: `Q(n, x) = e^{−x} e_{n−1}(x)` (`dlmf_8_4_10`). This is a finite exact sum
+    plus one `exp`, a fast path for `n` up to a size bound (as for `Γ(n)`).
+- **Fuel.**
+  - For integer `a = n ≥ 1` and rational `x ≠ 0`, `Q(n, x)`, `P(n, x)`, `γ(n, x)`, `Γ(n, x)` are
+    `e^{−x}·(nonzero rational)` up to an added rational. So they are irrational by
+    `transcendental_exp_rat` (Theory/Transcendental/Exp). A certified loop then makes them
+    **fuel-free** (set `N` of the `ZivSpec`).
+  - `a = 1/2` is `erfc(√x)`, open (open problems 1.16). Every other non-integer rational `a` is
+    open too (new entry 1.17). These stay on fuel with `sound`/`complete`, like `erf`.
+- **ZivSpec `complete`**: needs width lemmas for both brackets (`BracketConv`). Series: the tail
+  `t_N/(1 − r) → 0` and the splitting is exact. Asymptotic: at fixed `x` the bracket width is the
+  smallest term, which does **not** go to 0. So for each `x`, completeness must come from the
+  series regime, and the loop must fall back to the series when the asymptotic bracket is too wide.
+
+### Steps 2–5 in brief
+
+- **`Γ(a, x)`, `a ≤ 0`.**
+  - Large `x`: the asymptotic regime above, valid for every real `a`.
+  - Small `x`: 8.7.3, `Γ(a, x) = Γ(a) − ∑ (−1)^k x^{a+k}/(k!(a + k))` for `a ∉ −ℕ`.
+  - At `a = −n`: 8.4.15 (`E₁` and a finite sum), or the limit form with `ψ(n + 1)`, which needs
+    the fuel-based Euler `γ` bracket.
+  - 8.7.3 alternates, losing about `x/ln 2` bits, which is acceptable for small `x`. A Leibniz
+    bracket for the tail is needed (below).
+- **`E_p(x)`**: reduce to `Γ(1 − p, x)`.
+  - For large `x` use the exact expansion `dlmf_8_20_1`. With `0 < E_q(x) ≤ e^{−x}/x` for
+    `q ≥ 0` (from `genExpIntR_rec` and `genExpIntR_pos`), the remainder is again the first
+    neglected term times `θ ∈ (0, 1]`: the same bracket as `incGammaRemR_bound`.
+  - `E₁` for small `x`: 6.6.2 (`−γ − ln x − ∑ (−x)^k/(k·k!)`), fuel-based through `γ`.
+- **`I_x(a, b)`**: the positive series 8.17.8 (`dlmf_8_17_8`).
+  - `I_x(a, b) = x^a(1 − x)^b/(a B(a, b)) · ∑ (a + b)_k/(a + 1)_k x^k`. Its term ratio
+    `x(a + b + k)/(a + 1 + k)` is rational and eventually below `x·max(1, (a + b + N)/(a + 1 + N))`.
+  - So `tsum_bracket_of_ratio` gives the bracket directly.
+  - Use symmetry 8.17.4 (`I_x(a, b) = 1 − I_{1−x}(b, a)`) when
+    `x > (a + 1)/(a + b + 2)`, so that the ratio stays well below 1.
+  - The prefactor is one `exp` of a log enclosure with the existing `ln B` bracket.
+  - **Dyadic values occur at non-integer arguments**: `I_{1/2}(a, a) = 1/2`, `I_x(a, 1) = x^a`,
+    `I_x(1, b) = 1 − (1 − x)^b`. Integer `a`, `b` give a polynomial, exact at dyadic `x`.
+  - These must be detected before the Ziv loop (set `D` of the `ZivSpec`), or the loop hangs on
+    them.
+  - `I_x(½, ½) = (2/π) arcsin √x` can be a non-dyadic rational (`1/3` at `x = 1/4`). That is
+    harmless: only dyadic values are rounding boundaries.
+- **`P⁻¹`, `I⁻¹`**: monotone, so bracket by two evaluations (the `LambertW`/`PsiZero` pattern).
+  Starting values from 8.12 / the normal approximation; DiDonato–Morris's Newton step is only a
+  speed-up.
+- **`si`, `ci`, `Si`, `Ci` (real `x > 0`).**
+  - Small and moderate `x`: the series 8.21.14–15. They alternate, losing about `x log₂ e` bits.
+  - Then `si = Γ(a) sin(πa/2) − Si`, with existing `gamma` and `sinPi`.
+  - Large `x`: `f`, `g` through 8.21.26–27 and 8.21.20–21, with `x mod 2π` reduction through the
+    existing `SinCos`. This needs real-variable remainder bounds with sign, which are not yet
+    formalized; `dlmf_8_21_26` gives `O(·)` only.
+
+### Bounded `AzFloat`
+
+Each function is the `AzBigExpFloat` one followed by `fitRange` (Malachite's overflow/underflow
+table, decided on the rounded value). `Q(a, x)` and `E_p(x)` underflow the bounded range once
+`x ≳ 2^30 ln 2`. A cheap provable a-priori bound (`Q(a, x) ≤ x^{a−1}e^{−x}` for `a ≤ 1`, and the
+first asymptotic term otherwise) can return the underflow result without the full evaluation; that
+is optimization only. Signed zeros: `P(a, ±0) = ±0`, `γ(a, ±0) = ±0`, and `Q(a, ±0) = 1`, by the
+odd/even rule used for the Γ family.
+
+### Formalization still needed before implementation
+
+- ~~The series bracket for `P`~~ DONE 2026-12-15: `incGammaP_eq_series`, `incGammaP_bracket`,
+  generic `tsum_bracket_of_ratio` (`Texts/DLMF/Chapter8/Section25.lean`).
+- The `E_p` form of the asymptotic bracket (two lines from `dlmf_8_20_1`, `genExpIntR_pos`,
+  `genExpIntR_rec`).
+- A Leibniz (alternating) tail bracket for 8.7.3 and 6.6.2 once the terms decrease (`k > x`).
+- The real form of 8.17.8 with the `tsum_bracket_of_ratio` instance.
+- Real-variable remainder bounds with sign for 8.21.26–27 (for step 5's large-`x` branch).
+- Irrationality: `Q(n, x)` for integer `n ≥ 1`, rational `x ≠ 0`, from `transcendental_exp_rat`.
+- Width lemmas (`BracketConv`) for each bracket, for `ZivSpec.complete`.

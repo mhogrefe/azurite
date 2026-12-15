@@ -7,7 +7,11 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
+import Azurite.AzNat.Prime.ProbablePrime
+import Azurite.AzNat.SumOfSquaresCount
 import Azurite.Oracle.Parse
+import Azurite.AzNat.Digits
+import Azurite.AzNat.ParseBase
 import Azurite.AzNat.Bitwise
 import Azurite.AzNat.AssignBit
 import Azurite.AzNat.AssignBits
@@ -26,9 +30,11 @@ import Azurite.AzNat.CompareDouble
 import Azurite.AzNat.ShiftLeft
 import Azurite.AzNat.ShiftRight
 import Azurite.AzNat.ShiftRightRound
+import Azurite.AzNat.ShiftRoundWithOrdering
 import Azurite.AzNat.Square
 import Azurite.AzNat.Pow
 import Azurite.AzNat.Gcd
+import Azurite.AzNat.Lcm
 import Azurite.AzNat.SqrtRem
 import Azurite.AzNat.RootInt
 import Azurite.AzNat.JacobiSym
@@ -377,16 +383,15 @@ def checkDivRound (line : String) : Verdict := do
   let (aq, ao) ← roundedDiv x y rm
   expectEq "div_round" (pairString aq ao) (pairString q o)
 
-/-- The shift `x >> sh` rounded with `rm`. A negative `sh` (from the signed demos) shifts left,
-exactly. -/
+/-- The shift `x >> sh` rounded with `rm`: `AzNat.shiftRightRoundInt` (a negative `sh`, from the
+signed demos, shifts left exactly), and `AzNat.shiftRightExactWithOrdering?` under `Exact`. -/
 def roundedShr (x : AzNat) (sh : Int) : Rounding → Except Failure (AzNat × Ordering)
-  | .mode m =>
-    if sh < 0 then pure (AzNat.shiftLeft x (-sh).toNat, .eq)
-    else pure (AzNat.shiftRightRound x m sh.toNat)
+  | .mode m => pure (AzNat.shiftRightRoundInt x sh m)
   | .exact =>
-    if sh < 0 then pure (AzNat.shiftLeft x (-sh).toNat, .eq)
-    else if AzNat.modPow2 x sh.toNat == (0 : AzNat) then pure (AzNat.shiftRight x sh.toNat, .eq)
-    else disagree "Malachite printed an Exact shift that is not exact"
+    if sh < 0 then pure (AzNat.shiftLeftInt x (-sh), .eq)
+    else match AzNat.shiftRightExactWithOrdering? x sh.toNat .eq with
+      | some v => pure (v, .eq)
+      | none => disagree "Malachite printed an Exact shift that is not exact"
 
 /-- `x.mul_shr_round(y, k, rm) = (v, o)`: `AzNat.mulShrRound x y k`, `xy / 2^k` rounded. Under
 `Exact`, Malachite only prints a line when the quotient is exact. -/
@@ -551,6 +556,16 @@ def checkNatCanonicalizeUnit (line : String) : Verdict := do
   let y ← expect "y" (parseAzNat y)
   expectEq "canonicalize_unit" (AzNat.canonicalizeUnit x) y
 
+/-- `(x).canonicalize_gaussian_unit() = y`: `AzNat.canonicalizeGaussianUnit`, the identity on
+naturals. -/
+def checkNatCanonicalizeGaussianUnit (line : String) : Verdict := do
+  let (x, y) ← match methodCall line "canonicalize_gaussian_unit" with
+    | some (x, [], y) => pure (x, y)
+    | _ => fail "not an `(x).canonicalize_gaussian_unit() = y` line"
+  let x ← expect "x" (parseAzNat x)
+  let y ← expect "y" (parseAzNat y)
+  expectEq "canonicalize_gaussian_unit" (AzNat.canonicalizeGaussianUnit x) y
+
 /-- `(x).canonical_unit_i_pow() = k`: `AzNat.canonicalUnitIPow`, the `k` with `x / i^k` canonical,
 which is 0 for every natural. -/
 def checkNatCanonicalUnitIPow (line : String) : Verdict := do
@@ -594,9 +609,8 @@ def checkShrRound (line : String) : Verdict := do
   let (av, ao) ← roundedShr x sh rm
   expectEq "shr_round" (pairString av ao) (pairString v o)
 
-/-- `x.shl_round(i, rm) = (v, o)`: Malachite's `shl_round` by `i` is `shr_round` by `-i`, so
-this is `roundedShr` with the shift negated: an exact `shiftLeft` for `i ≥ 0`, and
-`shiftRightRound` by `-i` otherwise. -/
+/-- `x.shl_round(i, rm) = (v, o)`: `AzNat.shiftLeftRound` (Malachite's `shl_round` by `i` is
+`shr_round` by `-i`); under `Exact`, `roundedShr` with the shift negated. -/
 def checkShlRound (line : String) : Verdict := do
   let (x, args, res) ← expect "an `x.shl_round(i, rm) = (v, o)` line"
     (methodCall line "shl_round")
@@ -609,12 +623,17 @@ def checkShlRound (line : String) : Verdict := do
   let (v, o) ← expect "(value, ordering)" (parseTuple2 res)
   let v ← expect "value" (parseAzNat v)
   let o ← expect "ordering" (parseOrdering o)
-  let (av, ao) ← roundedShr x (-sh) rm
+  let (av, ao) ← match rm with
+    | .mode m => pure (AzNat.shiftLeftRound x sh m)
+    | .exact => roundedShr x (-sh) rm
   expectEq "shl_round" (pairString av ao) (pairString v o)
 
 /-! ### GCD and modular arithmetic -/
 
 def checkGcd : String → Verdict := checkMethod "gcd" AzNat.gcd
+
+/-- `x.lcm(y) = z`, for Malachite's `Natural::lcm`. -/
+def checkNatLcm : String → Verdict := checkMethod "lcm" AzNat.lcm
 
 /-- A relation printed as `x <pos> y` or `x <neg> y`. -/
 def checkRelation (pos neg : String) (f : AzNat → AzNat → Bool) (line : String) : Verdict := do
@@ -781,7 +800,8 @@ def checkSqrtRem (line : String) : Verdict := do
 
 def checkFloorRoot : String → Verdict := checkMethodNat "floor_root" AzNat.rootInt
 
-/-- `x.checked_root(k) = Some(r)` or `None`: `Some` exactly when `x` is a perfect `k`-th power. -/
+/-- `x.checked_root(k) = Some(r)` or `None`: `AzNat.checkedRoot` (= `kthRoot?`), `some` exactly
+when `x` is a perfect `k`-th power. -/
 def checkCheckedRoot (line : String) : Verdict := do
   let (x, args, res) ← expect "an `x.checked_root(k) = r` line" (methodCall line "checked_root")
   let k ← match args with
@@ -790,8 +810,7 @@ def checkCheckedRoot (line : String) : Verdict := do
   let x ← expect "x" (parseAzNat x)
   let k ← expect "k" (parseNat k)
   let res ← expect "result" (parseOption res)
-  let expected := if AzNat.isPow x k then some (AzNat.rootInt x k) else none
-  expectEq "checked_root" (optionString expected) (optionString res)
+  expectEq "checked_root" (optionString (AzNat.checkedRoot x k)) (optionString res)
 
 /-- `x.ceiling_root(k) = r`: `AzNat.ceilingRoot`, the least `r` with `x ≤ r^k`. -/
 def checkCeilingRoot : String → Verdict := checkMethodNat "ceiling_root" AzNat.ceilingRoot
@@ -960,8 +979,7 @@ def checkNatShift (op : String) (left : Bool) (line : String) : Verdict := do
   let x ← expect "x" (parseAzNat x)
   let s ← expect "shift" (parseInt s)
   let z ← expect "z" (parseAzNat z)
-  let shifted :=
-    if (s < 0) != left then AzNat.shiftLeft x s.natAbs else AzNat.shiftRight x s.natAbs
+  let shifted := if left then AzNat.shiftLeftInt x s else AzNat.shiftRightInt x s
   expectEq op shifted z
 
 def checkShl : String → Verdict := checkNatShift "<<" true
@@ -1056,6 +1074,22 @@ def checkToBits (line : String) : Verdict := do
       let n ← expect "n" (parseAzNat n)
       return ← expectEq name (toString (f n)) res
   fail "not a `to_bits_asc(n) = …` or `to_bits_desc(n) = …` line"
+
+/-- Malachite's `BitIterable`: `bits(n) = [b, …]`, `bits(n).rev() = [b, …]`, and
+`bits(n).size_hint() = (k, Some(k))`, by `AzNat.toBitsAsc`, `toBitsDesc`, and `size`. -/
+def checkBits (line : String) : Verdict := do
+  let some (lhs, rhs) := splitEquals line | fail "not an equation"
+  if !lhs.startsWith "bits(" then fail "not a `bits(n)` line"
+  let (arg, suffix) ← match (dropChars lhs "bits(".length).splitOn ")." with
+    | [a, s] => pure (a, s)
+    | [a] => if a.endsWith ")" then pure (dropRightChars a 1, "") else fail "unbalanced call"
+    | _ => fail "unexpected call shape"
+  let n ← expect "n" (parseAzNat arg)
+  match suffix with
+  | "" => expectEq "bits" (toString n.toBitsAsc) (trim rhs)
+  | "rev()" => expectEq "bits().rev()" (toString n.toBitsDesc) (trim rhs)
+  | "size_hint()" => expectEq "bits().size_hint()" s!"({n.size}, Some({n.size}))" (trim rhs)
+  | _ => fail s!"unknown method {suffix}"
 
 /-- `from_bits_asc([b, ...]) = n` or `from_bits_desc([b, ...]) = n`: `AzNat.fromBitsAsc` and
 `fromBitsDesc`, which accept trailing (or leading) `false`s. -/
@@ -1168,40 +1202,13 @@ def checkToDigitsAsc (line : String) : Verdict := do
 
 /-! ### Strings -/
 
-/-- The value of a digit character under Malachite's rule for a base up to 62: letters are
-case-insensitive up to base 36, and past it `A`–`Z` are 10–35 and `a`–`z` are 36–61. -/
-def malachiteDigit (base : Nat) (c : Char) : Option Nat :=
-  if c.isDigit then some (c.toNat - '0'.toNat)
-  else if 'A' ≤ c ∧ c ≤ 'Z' then some (c.toNat - 'A'.toNat + 10)
-  else if 'a' ≤ c ∧ c ≤ 'z' then
-    some (if base ≤ 36 then c.toNat - 'a'.toNat + 10 else c.toNat - 'a'.toNat + 36)
-  else none
+/-- Malachite's `from_string_base` (`AzNat.fromStringBase`), with a `Nat` base. -/
+def malachiteParseBase (base : Nat) (s : String) : Option AzNat :=
+  if base ≤ 62 then AzNat.fromStringBase (UInt64.ofNat base) s else none
 
-/-- Malachite's `from_string_base`: an optional single leading `+`, then Horner's rule over the
-digits, rejecting an empty digit string or a digit at least the base. Written from Malachite's
-documented rule (the `+` from its unit tests) and evaluated with `AzNat` arithmetic; it also covers
-the bases above 36 that `AzNat.parseBase` does not accept. -/
-def malachiteParseBase (base : Nat) (s : String) : Option AzNat := do
-  let s := if s.startsWith "+" then dropChars s 1 else s
-  guard (2 ≤ base ∧ base ≤ 62 ∧ !s.isEmpty)
-  let b := UInt64.ofNat base
-  s.toList.foldlM (init := (0 : AzNat)) fun acc c => do
-    let d ← malachiteDigit base c
-    guard (d < base)
-    pure ((AzNat.mulUInt64 acc b).addUInt64 (UInt64.ofNat d))
-
-/-- The character of a digit under Malachite's rule, lowercase letters up to base 36. -/
-def malachiteDigitChar (base d : Nat) : Char :=
-  if d < 10 then Char.ofNat ('0'.toNat + d)
-  else if d < 36 then
-    if base ≤ 36 then Char.ofNat ('a'.toNat + d - 10) else Char.ofNat ('A'.toNat + d - 10)
-  else Char.ofNat ('a'.toNat + d - 36)
-
-/-- Malachite's `to_string_base`, from `AzNat`'s base-`b` digits. -/
+/-- Malachite's `to_string_base` (`AzNat.toStringBase`), with a `Nat` base. -/
 def malachiteToStringBase (base : Nat) (n : AzNat) : String :=
-  let digits := AzNat.limbDigits (UInt64.ofNat base) n
-  if digits.isEmpty then "0"
-  else String.ofList (digits.toList.reverse.map fun d => malachiteDigitChar base d.toNat)
+  n.toStringBase (UInt64.ofNat base)
 
 /-- The result of a parsing demo: `Some(n)`/`None` (`from_string_base`), `Ok(n)`/`Err(())`
 (`from_str`), or a bare `n` from the `_targeted` demos, whose inputs always parse. -/
@@ -1286,13 +1293,14 @@ APR-CL, decided by the proven `isPrime`. -/
 def checkIsPrimeProven : String → Verdict :=
   checkPredicate " is proven prime" " is proven composite" AzNat.isPrime
 
-/-- `n is a probable prime` or `n is not a probable prime`, decided by the proven `isPrime`: for
-the inputs Malachite tests, a probable-prime test must agree with the truth. -/
+/-- `n is a probable prime` or `n is not a probable prime`, decided by `isProbablePrime`, which
+has Malachite's Baillie–PSW definition (`isProbablePrime_of_prime`, `isProbablePrime_mid`,
+`isProbablePrime_large`). -/
 def checkIsProbablePrime : String → Verdict :=
-  checkPredicate " is a probable prime" " is not a probable prime" AzNat.isPrime
+  checkPredicate " is a probable prime" " is not a probable prime" AzNat.isProbablePrime
 
-/-- `primes_less_than(n) = [p, …]` or `primes_less_than_or_equal_to(n) = [p, …]`: the list must be
-exactly the primes in range, in increasing order, each one decided by the proven `isPrime`. -/
+/-- `primes_less_than(n) = [p, …]` or `primes_less_than_or_equal_to(n) = [p, …]`, compared with
+`primesLessThan` / `primesLessThanOrEqualTo` (proven to be the primes in range, increasing). -/
 def checkPrimesLessThan (line : String) : Verdict := do
   let (inclusive, call) ←
     match functionCall line "primes_less_than",
@@ -1305,29 +1313,50 @@ def checkPrimesLessThan (line : String) : Verdict := do
     | [n] => expect "n" (parseNat n)
     | _ => fail "primes_less_than takes one argument"
   let ps ← expect "primes" (parseList res >>= parseAzNats)
-  let bound := if inclusive then n + 1 else n
-  let computed := (List.range bound).filterMap fun k =>
-    let a := AzNat.ofNat k
-    if AzNat.isPrime a then some a else none
+  let computed := if inclusive then AzNat.primesLessThanOrEqualTo (AzNat.ofNat n)
+    else AzNat.primesLessThan (AzNat.ofNat n)
   expectEq "primes_less_than" (toString computed) (toString ps)
 
-/-! ### Digits in any base -/
+/-- `x.method() = y`, with no arguments and a natural result. -/
+def checkNullaryMethod (method : String) (f : AzNat → AzNat) (line : String) : Verdict := do
+  let (x, args, res) ← expect s!"an `x.{method}() = y` line" (methodCall line method)
+  unless args.isEmpty || args == [""] do fail s!"{method} takes no arguments"
+  let x ← expect "x" (parseAzNat x)
+  let y ← expect "result" (parseAzNat res)
+  expectEq method (f x) y
 
-/-- The base-`b` digits of `n`, least significant first, for any base `b ≥ 2`: `limbDigits` when
-the base fits in a limb, and repeated division otherwise (a digit count never exceeds the bit
-length of `n`). -/
-def naturalDigits (b n : AzNat) : List AzNat :=
-  if b.limbs.size ≤ 1 then
-    ((AzNat.limbDigits (b.limbs.getD 0 0) n).map UInt64.toAzNat).toList
-  else Id.run do
-    let mut ds : Array AzNat := #[]
-    let mut m := n
-    for _ in [0:n.size + 1] do
-      if m == (0 : AzNat) then break
-      let (q, r) := AzNat.divMod m b
-      ds := ds.push r
-      m := q
-    return ds.toList
+/-- `n.next_prime() = p`: `AzNat.nextPrime`, proven to be the least prime `> n`. -/
+def checkNextPrime : String → Verdict := checkNullaryMethod "next_prime" AzNat.nextPrime
+
+/-- `n.next_probable_prime() = p`: `AzNat.nextProbablePrime`, proven to be the least `m > n`
+with `isProbablePrime m`. -/
+def checkNextProbablePrime : String → Verdict :=
+  checkNullaryMethod "next_probable_prime" AzNat.nextProbablePrime
+
+/-- `primes().take(n) = [p, …]`: the first `n` outputs of the stream `AzNat.exhaustivePrimes`,
+proven to be the first `n` primes. -/
+def checkPrimesTake (line : String) : Verdict := do
+  let (args, res) ← expect "a `primes().take(n) = [p, …]` line" (functionCall line "primes().take")
+  let n ← match args with
+    | [n] => expect "n" (parseNat n)
+    | _ => fail "take takes one argument"
+  let ps ← expect "primes" (parseList res >>= parseAzNats)
+  expectEq "primes().take" (toString (AzNat.exhaustivePrimes.take n)) (toString ps)
+
+/-- `sum_of_squares_count(n, k) = r`: `AzNat.sumOfSquaresCount`, proven to count the
+`x ∈ ℤ^k` with `x₁² + ⋯ + x_k² = n`. -/
+def checkSumOfSquaresCount (line : String) : Verdict := do
+  let (args, res) ← expect "a `sum_of_squares_count(n, k) = r` line"
+    (functionCall line "sum_of_squares_count")
+  let (n, k) ← match args with
+    | [n, k] => pure (n, k)
+    | _ => fail "sum_of_squares_count takes two arguments"
+  let n ← expect "n" (parseAzNat n)
+  let k ← expect "k" (parseNat k)
+  let r ← expect "result" (parseAzNat res)
+  expectEq "sum_of_squares_count" (AzNat.sumOfSquaresCount n k) r
+
+/-! ### Digits in any base -/
 
 /-- `to_digits_asc(n, b) = [d, …]` or `to_digits_desc(n, b) = [d, …]`, for a primitive or a natural
 base and digits of the same type. -/
@@ -1345,16 +1374,8 @@ def checkToDigits (line : String) : Verdict := do
   let b ← expect "base" (parseAzNat b)
   if AzNat.compare b 2 == .lt then fail "the base is below 2"
   let ds ← expect "digits" (parseList res >>= parseAzNats)
-  let computed := naturalDigits b n
-  expectEq "to_digits" (toString (if desc then computed.reverse else computed)) (toString ds)
-
-/-- The natural with base-`b` digits `ds` (least significant first), or `none` if a digit is not
-below the base: `ofLimbDigits` for a base and digits that fit in limbs, Horner's rule otherwise. -/
-def naturalFromDigits (b : AzNat) (ds : List AzNat) : Option AzNat :=
-  if ds.any fun d => AzNat.compare d b != .lt then none
-  else if b.limbs.size ≤ 1 && ds.all (·.limbs.size ≤ 1) then
-    some (AzNat.ofLimbDigits (b.limbs.getD 0 0) (ds.map (·.limbs.getD 0 0)).toArray)
-  else some (ds.foldr (fun d acc => AzNat.add (AzNat.mul acc b) d) 0)
+  let computed := if desc then AzNat.toDigitsDesc b n else AzNat.toDigitsAsc b n
+  expectEq "to_digits" (toString computed) (toString ds)
 
 /-- `Natural::from_digits_asc(b, &[d, …]) = Some(n)` or `None` (or a bare `n` from a targeted
 demo), and the same for `from_digits_desc`. -/
@@ -1373,21 +1394,8 @@ def checkFromDigits (line : String) : Verdict := do
   if AzNat.compare b 2 == .lt then fail "the base is below 2"
   let ds ← expect "digits" (parseList ds >>= parseAzNats)
   let printed ← parsedNatural res
-  let computed := naturalFromDigits b (if desc then ds.reverse else ds)
+  let computed := if desc then AzNat.ofDigitsDesc b ds else AzNat.ofDigitsAsc b ds
   expectEq "from_digits" (optionString computed) (optionString printed)
-
-/-- The base-`2^k` digits of `n`, least significant first: `limbDigitsPow2` for `k ≤ 64`, and
-`modPow2` with shifts otherwise. -/
-def powerOf2Digits (k : Nat) (n : AzNat) : List AzNat :=
-  if k ≤ 64 then ((AzNat.limbDigitsPow2 k n).map UInt64.toAzNat).toList
-  else Id.run do
-    let mut ds : Array AzNat := #[]
-    let mut m := n
-    for _ in [0:n.size + 1] do
-      if m == (0 : AzNat) then break
-      ds := ds.push (AzNat.modPow2 m k)
-      m := AzNat.shiftRight m k
-    return ds.toList
 
 /-- `n.to_power_of_2_digits_asc(k) = [d, …]` or `n.to_power_of_2_digits_desc(k) = [d, …]`. -/
 def checkToPowerOf2Digits (line : String) : Verdict := do
@@ -1403,9 +1411,37 @@ def checkToPowerOf2Digits (line : String) : Verdict := do
   if k == 0 then fail "the log base is zero"
   let n ← expect "n" (parseAzNat n)
   let ds ← expect "digits" (parseList res >>= parseAzNats)
-  let computed := powerOf2Digits k n
-  expectEq "to_power_of_2_digits" (toString (if desc then computed.reverse else computed))
-    (toString ds)
+  let computed := if desc then AzNat.toPowerOf2DigitsDesc k n else AzNat.toPowerOf2DigitsAsc k n
+  expectEq "to_power_of_2_digits" (toString computed) (toString ds)
+
+/-- Malachite's `PowerOf2DigitIterable`, for primitive or natural digits:
+`power_of_2_digits(n, k) = [d, …]`, `….rev() = [d, …]`, `….size_hint() = (m, Some(m))`, and
+`….get_digit(i) = d`. The iteration is checked by `toPowerOf2DigitsAsc`, and `get_digit` by
+`getDigitPow2`, which is 0 past the last digit, as `get_digit` is. -/
+def checkPowerOf2DigitIterable (line : String) : Verdict := do
+  let some (lhs, rhs) := splitEquals line | fail "not an equation"
+  if !lhs.startsWith "power_of_2_digits(" then fail "not a power_of_2_digits line"
+  let inner := dropChars lhs "power_of_2_digits(".length
+  let (args, suffix) ← match inner.splitOn ")." with
+    | [a, s] => pure (a, s)
+    | [a] => if a.endsWith ")" then pure (dropRightChars a 1, "") else fail "unbalanced call"
+    | _ => fail "unexpected call shape"
+  let (n, k) ← match splitArgs args with
+    | [n, k] => pure (← expect "n" (parseAzNat n), ← expect "log base" (parseNat k))
+    | _ => fail "power_of_2_digits takes two arguments"
+  if k == 0 then fail "the log base is zero"
+  let ds := AzNat.toPowerOf2DigitsAsc k n
+  if suffix == "" || suffix == "rev()" then
+    let printed ← expect "digits" (parseList rhs >>= parseAzNats)
+    let computed := if suffix == "" then ds else ds.reverse
+    expectEq "power_of_2_digits" (toString computed) (toString printed)
+  else if suffix == "size_hint()" then
+    expectEq "size_hint" s!"({ds.length}, Some({ds.length}))" (trim rhs)
+  else if suffix.startsWith "get_digit(" && suffix.endsWith ")" then
+    let i ← expect "index" (parseNat (dropRightChars (dropChars suffix "get_digit(".length) 1))
+    let d ← expect "digit" (parseAzNat rhs)
+    expectEq "get_digit" (AzNat.getDigitPow2 k i n) d
+  else fail s!"unknown method {suffix}"
 
 /-- `Natural::from_power_of_2_digits_asc(k, [d, …]) = Some(n)` or `None` (or a bare `n`), and
 the `_desc` form; the natural-digit demo prints `Natural.` for `Natural::`. -/
@@ -1424,12 +1460,9 @@ def checkFromPowerOf2Digits (line : String) : Verdict := do
   let k ← expect "log base" (parseNat k)
   if k == 0 then fail "the log base is zero"
   let ds ← expect "digits" (parseList ds >>= parseAzNats)
-  let ds := if desc then ds.reverse else ds
   let printed ← parsedNatural res
-  let computed : Option AzNat :=
-    if ds.any fun d => d.size > k then none
-    else if k ≤ 64 then some (AzNat.ofLimbDigitsPow2 k (ds.map (·.limbs.getD 0 0)).toArray)
-    else some (ds.foldr (fun d acc => AzNat.add (AzNat.shiftLeft acc k) d) 0)
+  let computed :=
+    if desc then AzNat.ofPowerOf2DigitsDesc k ds else AzNat.ofPowerOf2DigitsAsc k ds
   expectEq "from_power_of_2_digits" (optionString computed) (optionString printed)
 
 /-! ### Comparison -/

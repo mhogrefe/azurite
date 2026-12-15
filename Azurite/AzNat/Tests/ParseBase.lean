@@ -55,7 +55,8 @@ namespace Azurite
 
 -- Out-of-range bases.
 #guard AzNat.parseBase 1 "0" = none
-#guard AzNat.parseBase 37 "0" = none
+#guard AzNat.parseBase 63 "0" = none
+#guard (AzNat.parseBase 37 "0").map AzNat.toString == some "0"
 
 -- Invalid digit (digit ≥ base).
 #guard AzNat.parseBase 10 "12a" = none

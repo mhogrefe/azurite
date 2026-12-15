@@ -57,5 +57,9 @@ private def E (x : AzFloat) : Option Int := x.exponent?.map AzInt.toInt
 -- a float at the top of the range with a small rational stays in range (far case)
 #guard E (hypotFloatRatPrecRound (F "1.5" * P 1073741822) (Q "1/3") 10 .Nearest).1
   == some 1073741823
+-- a float at the bottom of the range with an ordinary rational (far-below shortcut)
+#guard D (hypotFloatRatPrecRound (P (-1073741824)) (Q "1/3") 10 .Floor) == ("0.333", .lt)
+#guard D (hypotFloatRatPrecRound (P (-1073741824)) (Q "1/3") 10 .Ceiling) == ("0.3335", .gt)
+#guard D (hypotRatFloatPrecRound (Q "-1/3") (-P (-1073741824)) 10 .Nearest) == ("0.3335", .gt)
 
 end Azurite.AzFloat

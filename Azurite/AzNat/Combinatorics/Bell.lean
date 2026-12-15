@@ -74,6 +74,29 @@ def bellNumbersPrefix.go : Nat → List AzNat → Array AzNat → Array AzNat
 /-- **The Bell numbers** `B₀, B₁, …, B_{n−1}`. -/
 def bellNumbersPrefix (n : Nat) : List AzNat := (bellNumbersPrefix.go n [1] #[]).toList
 
+/-! ### The stream of Bell numbers -/
+
+/-- **The Bell numbers as a stream** (Malachite's `BellNumbers`, from `exhaustive_bell_numbers`):
+the state is the current row of the Bell triangle, whose first entry is the next output. -/
+structure BellNumbers where
+  /-- The current row of the Bell triangle. -/
+  row : List AzNat
+
+/-- The stream `B₀, B₁, B₂, …` (Malachite's `exhaustive_bell_numbers`). -/
+def exhaustiveBellNumbers : BellNumbers := ⟨[1]⟩
+
+/-- The next Bell number and the advanced stream. -/
+def BellNumbers.next (s : BellNumbers) : AzNat × BellNumbers :=
+  (s.row[0]?.getD 1, ⟨bellRowNext s.row⟩)
+
+instance : Std.Stream BellNumbers AzNat where
+  next? s := some s.next
+
+/-- The first `n` outputs of a Bell-number stream. -/
+def BellNumbers.take : Nat → BellNumbers → List AzNat
+  | 0, _ => []
+  | n + 1, s => s.next.1 :: BellNumbers.take n s.next.2
+
 /-! ### A single Bell number by Dobinski's formula -/
 
 /-- The least `M` with `M! > bound`, running the factorial up from `M!` (`fuel` steps). -/

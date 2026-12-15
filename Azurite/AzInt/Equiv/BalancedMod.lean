@@ -14,6 +14,7 @@ public import Azurite.AzInt.Equiv.Add
 public import Azurite.AzNat.Equiv.CompareDouble
 public import Azurite.AzNat.Equiv.Div.DivMod
 public import Azurite.AzNat.Equiv.Sub
+public import Azurite.AzNat.Equiv.Pow2
 public import Mathlib.Data.Int.GCD
 
 @[expose] public section
@@ -107,5 +108,38 @@ theorem toInt_balancedMod_eq_neg_bmod (x y : AzNat) :
       simpa using this.neg
     · omega
     · omega
+
+/-! ### Modulo `2^k` -/
+
+/-- `balancedModPow2 n k`: `n mod 2^k`, minus `2^k` when it exceeds `2^(k−1)`. -/
+theorem toInt_balancedModPow2 (n : AzNat) (k : ℕ) :
+    (balancedModPow2 n k).toInt = if 2 * (n.toNat % 2 ^ k) ≤ 2 ^ k
+      then ((n.toNat % 2 ^ k : ℕ) : ℤ) else ((n.toNat % 2 ^ k : ℕ) : ℤ) - 2 ^ k := by
+  rw [balancedModPow2, toInt_balancedMod, toNat_pow2]; push_cast; rfl
+
+/-- **`balancedModPow2` is congruent to `n` modulo `2^k`.** -/
+theorem balancedModPow2_modEq (n : AzNat) (k : ℕ) :
+    (balancedModPow2 n k).toInt ≡ n.toNat [ZMOD 2 ^ k] := by
+  have := balancedMod_modEq n (AzNat.pow2 k)
+  rwa [toNat_pow2, Nat.cast_pow, Nat.cast_ofNat] at this
+
+/-- **`balancedModPow2` lies in `(−2^(k−1), 2^(k−1)]`**: `−2^k < 2r ≤ 2^k`. -/
+theorem balancedModPow2_bounds (n : AzNat) (k : ℕ) :
+    -(2 ^ k : ℤ) < 2 * (balancedModPow2 n k).toInt ∧ 2 * (balancedModPow2 n k).toInt ≤ 2 ^ k := by
+  have := balancedMod_bounds n (AzNat.pow2 k) (by rw [toNat_pow2]; positivity)
+  rwa [toNat_pow2, Nat.cast_pow, Nat.cast_ofNat] at this
+
+/-- `balancedModPow2 n 0 = 0`. -/
+theorem balancedModPow2_zero (n : AzNat) : (balancedModPow2 n 0).toInt = 0 := by
+  rw [toInt_balancedModPow2]; simp [Nat.mod_one]
+
+/-- Congruence and the bounds determine `balancedModPow2 n k`. -/
+theorem eq_toInt_balancedModPow2 (n : AzNat) (k : ℕ) (t : ℤ) (hm : t ≡ n.toNat [ZMOD 2 ^ k])
+    (h1 : -(2 ^ k : ℤ) < 2 * t) (h2 : 2 * t ≤ 2 ^ k) : t = (balancedModPow2 n k).toInt := by
+  apply eq_toInt_balancedMod n (AzNat.pow2 k) t (by rw [toNat_pow2]; positivity)
+  all_goals rw [toNat_pow2]; push_cast
+  · exact hm
+  · exact h1
+  · exact h2
 
 end Azurite.AzNat

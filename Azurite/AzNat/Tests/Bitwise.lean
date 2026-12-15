@@ -97,6 +97,10 @@ private def X (x y : String) : String := (N x ^^^ N y).toString
 #guard (lnot 0).toString == "-1"
 #guard (lnot (N "123")).toString == "-124"
 #guard (lnot (N "18446744073709551615")).toString == "-18446744073709551616"
+
+#guard (neg 0).toString == "0"
+#guard (neg (N "123")).toString == "-123"
+#guard (neg (N "18446744073709551616")).toString == "-18446744073709551616"
 #guard (lnot (N "340282366920938463463374607431768211455")).toString ==
   "-340282366920938463463374607431768211456"
 

@@ -17,6 +17,15 @@ open ExhaustiveGenerator
 
 #guard (@firstN _ (azNatRangeGen (AzNat.ofNat 3) (AzNat.ofNat 7)) 10).map (·.val.toNat) = [3, 4, 5, 6]
 #guard (@firstN _ (azNatRangeInclusiveGen (AzNat.ofNat 3) (AzNat.ofNat 7)) 10).map (·.val.toNat) = [3, 4, 5, 6, 7]
+-- descending ranges (Malachite's `.rev()`)
+#guard (@firstN _ (azNatRangeRevGen (AzNat.ofNat 3) (AzNat.ofNat 7)) 10).map (·.val.toNat) = [6, 5, 4, 3]
+#guard (@firstN _ (azNatRangeInclusiveRevGen (AzNat.ofNat 3) (AzNat.ofNat 7)) 10).map (·.val.toNat) = [7, 6, 5, 4, 3]
+#guard (@firstN _ (azNatRangeRevGen (AzNat.ofNat 7) (AzNat.ofNat 7)) 10).map (·.val.toNat) = []
+#guard (@firstN _ (azNatRangeRevGen (AzNat.ofNat 8) (AzNat.ofNat 7)) 10).map (·.val.toNat) = []
+#guard (@firstN _ (azNatRangeInclusiveRevGen (AzNat.ofNat 7) (AzNat.ofNat 7)) 10).map (·.val.toNat) = [7]
+#guard (@firstN _ (azNatRangeInclusiveRevGen (AzNat.ofNat 8) (AzNat.ofNat 7)) 10).map (·.val.toNat) = []
+#guard (@firstN _ (azNatRangeRevGen (AzNat.ofNat 0) (AzNat.ofNat 100)) 100).map (·.val.toNat) =
+  ((@firstN _ (azNatRangeGen (AzNat.ofNat 0) (AzNat.ofNat 100)) 100).map (·.val.toNat)).reverse
 #guard (@firstN _ (azIntIncreasingRangeGen (AzInt.ofInt (-2)) (AzInt.ofInt 3)) 10).map (·.val.toInt) = [-2, -1, 0, 1, 2]
 #guard (@firstN _ (azNatRangeToInfinityGen (AzNat.ofNat 5)) 10).map (·.val.toNat) = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
 #guard (@firstN _ (azIntIncreasingRangeToInfinityGen (AzInt.ofInt (-3))) 10).map (·.val.toInt) = [-3, -2, -1, 0, 1, 2, 3, 4, 5, 6]

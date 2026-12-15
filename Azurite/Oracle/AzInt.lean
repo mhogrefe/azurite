@@ -15,6 +15,7 @@ import Azurite.AzInt.DivMod
 import Azurite.AzInt.DivRound
 import Azurite.AzInt.ExactDiv
 import Azurite.AzInt.ExtendedGcd
+import Azurite.AzInt.ExtendedGcdNorm
 import Azurite.AzInt.NormalizedGcd
 import Azurite.AzInt.Pow
 import Azurite.AzInt.Pow2
@@ -26,7 +27,7 @@ import Azurite.AzInt.TrailingZeros
 import Azurite.AzInt.ShiftLeft
 import Azurite.AzInt.ShiftRight
 import Azurite.AzInt.ShiftRightRound
-import Azurite.AzNat.ShiftRightNearestTernary
+import Azurite.AzInt.ShiftRoundWithOrdering
 import Azurite.AzInt.Compare
 import Azurite.AzInt.Conversion
 import Azurite.AzInt.ToString
@@ -203,11 +204,9 @@ def checkIntPow (line : String) : Verdict := do
 /-- `gcd` on integers is the nonnegative GCD of the magnitudes, the `NormalizedGcd` instance. -/
 def checkIntGcd : String → Verdict := checkIntMethod "gcd" fun x y => NormalizedGcd.ngcd x y
 
-/-- `x.extended_gcd(y) = (g, s, t)` for two naturals. Azurite's `egcd` computes the GCD and a
-Bézout pair of its own, so the check is that the GCDs agree, that Malachite's pair satisfies
-`s·x + t·y = g` in `AzInt` arithmetic, and that it is the pair Malachite's documentation
-specifies: `(0, 0)` for two zeros, `(0, 1)` when `y` divides `x`, `(1, 0)` when `x` divides `y`,
-and otherwise one with `|s| ≤ y / g` and `|t| ≤ x / g`. -/
+/-- `x.extended_gcd(y) = (g, s, t)` for two naturals, compared exactly with
+`AzNat.extendedGcd`, which returns Malachite's normalized Bézout pair (unique by
+`AzNat.extendedGcd_unique`). -/
 def checkIntExtendedGcd (line : String) : Verdict := do
   let (x, args, res) ← expect "an `x.extended_gcd(y) = (g, s, t)` line"
     (methodCall line "extended_gcd")
@@ -220,23 +219,8 @@ def checkIntExtendedGcd (line : String) : Verdict := do
   let g ← expect "gcd" (parseAzNat g)
   let s ← expect "s" (parseAzInt s)
   let t ← expect "t" (parseAzInt t)
-  let (ag, _, _) := AzInt.egcd x y
-  if ag != g then disagree s!"gcd: Azurite computed {ag}, Malachite printed {g}"
-  let combination := AzInt.add (AzInt.mul s x.toAzInt) (AzInt.mul t y.toAzInt)
-  if combination != g.toAzInt then
-    disagree s!"Bézout identity: {s}·{x} + {t}·{y} = {combination}, not {g}"
-  let zero : AzNat := 0
-  let expected : Option (AzInt × AzInt) :=
-    if x == zero && y == zero then some (0, 0)
-    else if AzNat.mod x y == zero then some (0, 1)
-    else if AzNat.mod y x == zero then some (1, 0)
-    else none
-  match expected with
-  | some (es, et) => expectEq "normalized Bézout pair" s!"({es}, {et})" s!"({s}, {t})"
-  | none =>
-    if AzNat.compare (AzNat.mul s.abs g) y == .gt || AzNat.compare (AzNat.mul t.abs g) x == .gt
-    then disagree s!"the Bézout pair ({s}, {t}) is outside Malachite's bounds for ({x}, {y})"
-    else pure ()
+  let (eg, es, et) := AzNat.extendedGcd x y
+  expectEq "extended_gcd" s!"({eg}, {es}, {et})" s!"({g}, {s}, {t})"
 
 /-- `multi_crt_balanced([m, …], [v, …]) = Some(x)` or `None`, from
 `Integer::multi_balanced_crt`: the representative in `(−P/2, P/2]` of the residues, `P` the
@@ -620,30 +604,19 @@ def checkIntProduct : String → Verdict := checkIntListFold "product" AzInt.pro
 /-! ### Shifts of inexact values -/
 
 /-- Malachite's `shr_round_with_ordering` of `x`, an approximation whose ordering against an exact
-value is `o`, by `sh` bits. With `o = .eq` it is the plain rounded shift. Otherwise, under
-`Nearest`, it is `shiftRightNearestTernary`, whose result's ordering against the shifted exact
-value is that of the result shifted back against `x`, or `o` when they are equal; under a directed
-mode the exact value is represented by `x - sign(o)/4`, which no rounding boundary separates from
-`x`, so the result is the rounded shift of the integer `4x - sign(o)` by `sh + 2` bits. For a
-`Natural`, `Down` and `Up` are `Floor` and `Ceiling`. -/
+value is `o`, by `sh` bits: `AzNat.shiftRightRoundWithOrdering` for a `Natural` (`natural`) and
+`AzInt.shiftRightRoundWithOrdering` for an `Integer`. Under `Exact`, Malachite only prints a line
+for an exact value (`o = .eq`), handled by the plain rounded shift. -/
 def roundedShrWithOrdering (natural : Bool) (x : AzInt) (sh : Nat) (rm : Rounding)
     (o : Ordering) : Except Failure (AzInt × Ordering) :=
   match o, rm with
   | .eq, rm => roundedIntShr x sh rm
   | _, .exact => disagree "Malachite printed an Exact shift of an inexact value"
-  | o, .mode .Nearest =>
-    let v := AzInt.shiftRightNearestTernary x o sh
-    let c := AzInt.compare (AzInt.shiftLeft v sh) x
-    pure (v, if c == .eq then o else c)
   | o, .mode m =>
-    let m := if natural then
-        match m with
-        | .Down => .Floor
-        | .Up => .Ceiling
-        | m => m
-      else m
-    let t := AzInt.shiftLeft x 2 - AzInt.ofInt (match o with | .lt => -1 | _ => 1)
-    pure (AzInt.shiftRightRound t m (sh + 2))
+    if natural then
+      let (v, p) := x.abs.shiftRightRoundWithOrdering sh m o
+      pure (v.toAzInt, p)
+    else pure (x.shiftRightRoundWithOrdering sh m o)
 
 /-- `(x).shr_round_with_ordering(sh, rm, o) = (v, p)`, with `x` possibly borrowed, or
 `x := x; x.shr_round_with_ordering_assign(sh, rm, o) = p; x = v`; `natural` reads the values as

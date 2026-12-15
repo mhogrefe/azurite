@@ -18,20 +18,24 @@ public import Azurite.AzNat.ToStringBase
 
 `formatNatural x fmt` (Malachite's `format_natural_str`) formats `x` by a format string with
 a single conversion `%[flags][width][.precision]Z[conv]` and any literal text around it (`%%`
-is a literal `%`):
+is a literal `%`). The rules are GMP's (`gmp_snprintf`, which Malachite reproduces), not C's
+(2026-12-13, Malachite's corrections):
 
-  - flags `-` (left-justify), `+` (sign `+`), space (sign ` `), `#` (alternate form: `0x`/`0X`
-    before nonzero hexadecimal, a leading `0` for octal unless the digits already start with
-    one), `0` (pad the field with zeros after the sign and prefix), `'` (no effect); `-`
-    overrides `0`, `+` overrides space, and as for C integer conversions `0` is ignored when a
-    precision is given;
-  - width: the minimum field width; precision: the minimum number of digits (zeros in front),
-    `.` alone meaning `0`, and a zero value with precision `0` printing no digits;
-  - `Z`, then the conversion: `d`, `i`, `u` (decimal), `o` (octal), `x`, `X` (hexadecimal).
+  1. flags `-`, `+`, space, `#`, `0`, `'` may repeat and may also follow the width (`%5+Zd`);
+  2. of `+` and space, the one written last applies; both apply to every conversion;
+  3. `-` does not cancel `0`: a left-justified field is filled with zeros on the right;
+  4. a precision does not cancel `0`;
+  5. a `.` with no number is the default precision (all the digits), not precision `0`;
+  6. `#` adds its prefix (`0x`, `0X`, or `0` for octal) unless the digits, before any precision
+     zeros, begin with `0`.
 
-The result is `none` unless the string has exactly one such conversion and nothing else of the
-kind: `*` for the width or precision, another type character or conversion, a second
-conversion, or a width or precision above `2^31 − 1` all give `none`.
+The width is the minimum field width and the precision the minimum number of digits; a zero
+value with precision `0` has no digits. The output order is: right-justifying spaces, sign,
+prefix, precision zeros, internal zero padding, digits, left-justifying padding.
+
+The result is `none` unless the string has exactly one such conversion: `*` for the width or
+precision, another type character or conversion, a second conversion, or a width or precision
+above `2^31 − 1` all give `none`.
 
 Parsing and rendering are generic in the digit strings (`formatWith`), so that the ℕ reference
 in `Equiv/Format.lean` shares them; only the digits differ.
@@ -59,40 +63,38 @@ def formatLiteral : List Char → List Char × Option (List Char)
   | '%' :: r => ([], some r)
   | c :: r => let p := formatLiteral r; (c :: p.1, p.2)
 
-/-- The flags at the front of a conversion, applied to `sp`. -/
-def formatFlags (sp : FormatSpec) : List Char → FormatSpec × List Char
-  | '-' :: r => formatFlags { sp with minus := true } r
-  | '+' :: r => formatFlags { sp with plus := true } r
-  | ' ' :: r => formatFlags { sp with space := true } r
-  | '#' :: r => formatFlags { sp with alt := true } r
-  | '0' :: r => formatFlags { sp with zero := true } r
-  | '\'' :: r => formatFlags sp r
-  | r => (sp, r)
-
-/-- A run of decimal digits: its value and what follows. -/
-def formatNumber (acc : Nat) : List Char → Nat × List Char
-  | c :: r => if c.isDigit then formatNumber (10 * acc + (c.toNat - '0'.toNat)) r else (acc, c :: r)
-  | [] => (acc, [])
-
 /-- The largest width or precision accepted, `2^31 − 1`. -/
 def formatMax : Nat := 2147483647
 
+/-- The flags, width and precision of a conversion, one character at a time. The state `st` is
+`0` between items (`0` is the zero flag there), `1` inside the width digits and `2` after a `.`
+(digits go to the precision; a `.` alone leaves the default precision). Returns the spec and what
+follows the `Z`. -/
+def formatSpecLoop (sp : FormatSpec) (st : Nat) : List Char → Option (FormatSpec × List Char)
+  | 'Z' :: c :: rest =>
+    if c ∈ ['d', 'i', 'u', 'o', 'x', 'X'] then some ({ sp with conv := c }, rest) else none
+  | '-' :: r => formatSpecLoop { sp with minus := true } 0 r
+  | '+' :: r => formatSpecLoop { sp with plus := true, space := false } 0 r
+  | ' ' :: r => formatSpecLoop { sp with space := true, plus := false } 0 r
+  | '#' :: r => formatSpecLoop { sp with alt := true } 0 r
+  | '\'' :: r => formatSpecLoop sp 0 r
+  | '.' :: r => formatSpecLoop { sp with prec := none } 2 r
+  | c :: r =>
+    if c.isDigit then
+      let d := c.toNat - '0'.toNat
+      if st = 2 then formatSpecLoop { sp with prec := some (10 * sp.prec.getD 0 + d) } 2 r
+      else if st = 1 then formatSpecLoop { sp with width := 10 * sp.width + d } 1 r
+      else if d = 0 then formatSpecLoop { sp with zero := true } 0 r
+      else formatSpecLoop { sp with width := d } 1 r
+    else none
+  | [] => none
+
 /-- A conversion after its `%`: the spec and the rest of the string. -/
 def formatConversion (r : List Char) : Option (FormatSpec × List Char) :=
-  let (sp, r) := formatFlags ⟨false, false, false, false, false, 0, none, 'd'⟩ r
-  let (w, r) := formatNumber 0 r
-  let (prec, r) : Option Nat × List Char :=
-    match r with
-    | '.' :: r' => let q := formatNumber 0 r'; (some q.1, q.2)
-    | _ => (none, r)
-  if formatMax < w ∨ formatMax < prec.getD 0 then none
-  else
-    match r with
-    | 'Z' :: c :: rest =>
-      if c ∈ ['d', 'i', 'u', 'o', 'x', 'X'] then
-        some ({ sp with width := w, prec := prec, conv := c }, rest)
-      else none
-    | _ => none
+  match formatSpecLoop ⟨false, false, false, false, false, 0, none, 'd'⟩ 0 r with
+  | none => none
+  | some (sp, rest) => if formatMax < sp.width ∨ formatMax < sp.prec.getD 0 then none
+    else some (sp, rest)
 
 /-- The whole format string: the literal text before, the conversion, the literal text after
 (which must hold no other conversion). -/
@@ -111,33 +113,34 @@ def formatParse (s : List Char) : Option (List Char × FormatSpec × List Char) 
 def formatSign (sp : FormatSpec) : List Char :=
   if sp.plus then ['+'] else if sp.space then [' '] else []
 
-/-- The digits `ds` of a value (`isZero` when it is `0`), padded with zeros to the precision;
-no digits for a zero value with precision `0`. -/
-def formatBody (sp : FormatSpec) (ds : List Char) (isZero : Bool) : List Char :=
-  let s := if sp.prec = some 0 ∧ isZero = true then [] else ds
-  List.replicate (sp.prec.getD 0 - s.length) '0' ++ s
+/-- The digits shown: none for a zero value with precision `0`. -/
+def formatShown (sp : FormatSpec) (ds : List Char) (isZero : Bool) : List Char :=
+  if sp.prec = some 0 ∧ isZero = true then [] else ds
 
-/-- The prefix of the alternate form, given the padded digits `body`. -/
-def formatPrefix (sp : FormatSpec) (body : List Char) (isZero : Bool) : List Char :=
-  if sp.alt then
-    if sp.conv = 'x' then (if isZero then [] else ['0', 'x'])
-    else if sp.conv = 'X' then (if isZero then [] else ['0', 'X'])
-    else if sp.conv = 'o' then (if body.head? = some '0' then [] else ['0'])
-    else []
+/-- The prefix of the alternate form, unless the shown digits begin with `0`. -/
+def formatPrefix (sp : FormatSpec) (s : List Char) : List Char :=
+  if sp.alt ∧ s.head? ≠ some '0' then
+    if sp.conv = 'x' then ['0', 'x'] else if sp.conv = 'X' then ['0', 'X']
+    else if sp.conv = 'o' then ['0'] else []
   else []
 
-/-- Sign, prefix and digits, padded to the width: spaces after (`-`), zeros between the prefix
-and the digits (`0`, without a precision), or spaces before. -/
-def formatPad (sp : FormatSpec) (sign pre body : List Char) : List Char :=
-  let pad := sp.width - (sign ++ pre ++ body).length
-  if sp.minus then sign ++ pre ++ body ++ List.replicate pad ' '
-  else if sp.zero ∧ sp.prec = none then sign ++ pre ++ List.replicate pad '0' ++ body
-  else List.replicate pad ' ' ++ (sign ++ pre ++ body)
+/-- The precision zeros in front of the shown digits. -/
+def formatPrecZeros (sp : FormatSpec) (s : List Char) : List Char :=
+  List.replicate (sp.prec.getD 0 - s.length) '0'
+
+/-- Sign, prefix, precision zeros and digits, padded to the width: on the right with zeros or
+spaces (`-`), with zeros between the precision zeros and the digits (`0`), or with spaces in
+front. -/
+def formatPad (sp : FormatSpec) (sign pre zs s : List Char) : List Char :=
+  let pad := sp.width - (sign ++ pre ++ zs ++ s).length
+  if sp.minus then sign ++ pre ++ zs ++ s ++ List.replicate pad (if sp.zero then '0' else ' ')
+  else if sp.zero then sign ++ pre ++ zs ++ List.replicate pad '0' ++ s
+  else List.replicate pad ' ' ++ (sign ++ pre ++ zs ++ s)
 
 /-- The field for the digits `ds` of a value (`isZero` when it is `0`). -/
 def formatField (sp : FormatSpec) (ds : List Char) (isZero : Bool) : List Char :=
-  let body := formatBody sp ds isZero
-  formatPad sp (formatSign sp) (formatPrefix sp body isZero) body
+  let s := formatShown sp ds isZero
+  formatPad sp (formatSign sp) (formatPrefix sp s) (formatPrecZeros sp s) s
 
 /-- Formatting with `digits c` the digits for the conversion `c`. -/
 def formatWith (digits : Char → List Char) (isZero : Bool) (s : List Char) : Option (List Char) :=

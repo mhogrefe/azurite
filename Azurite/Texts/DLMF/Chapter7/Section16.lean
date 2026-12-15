@@ -27,8 +27,8 @@ Here `t^p` is the real power (`Real.rpow`). This file proves:
   `generalizedDawson_two_eq_dawson`);
 * at `p = 1` they are `1 − e^{−x}` and `e^x − 1`.
 
-**Deferred:** the expression through the incomplete gamma function `γ(a, z)` (§8.2(i)). It
-waits for Chapter 8.
+The expression through the incomplete gamma function `γ(a, z)` (§8.2(i)) is in
+`Chapter8/Section2Cont` (`generalizedErf_eq_incGammaLower`, `generalizedDawson_eq_incGammaLower`).
 -/
 
 open Complex Filter Topology Set MeasureTheory

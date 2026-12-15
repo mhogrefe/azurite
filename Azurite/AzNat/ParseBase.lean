@@ -29,6 +29,39 @@ def charToDigit (c : Char) : Option UInt64 :=
     some (UInt64.ofNat (c.toNat - 'A'.toNat + 10))
   else none
 
+/-- Convert a single character to its digit value (0–61) in the alphabet for bases 37–62,
+    case-sensitively: `'A'`–`'Z'` are 10–35 and `'a'`–`'z'` are 36–61 (Malachite's
+    `digit_from_display_byte_large`). -/
+def charToDigitLarge (c : Char) : Option UInt64 :=
+  if '0' ≤ c ∧ c ≤ '9' then
+    some (UInt64.ofNat (c.toNat - '0'.toNat))
+  else if 'A' ≤ c ∧ c ≤ 'Z' then
+    some (UInt64.ofNat (c.toNat - 'A'.toNat + 10))
+  else if 'a' ≤ c ∧ c ≤ 'z' then
+    some (UInt64.ofNat (c.toNat - 'a'.toNat + 36))
+  else none
+
+/-- The digit value of `c` in base `b`: `charToDigit` (case-insensitive) up to base 36,
+    `charToDigitLarge` above; `none` unless the value is below `b`. -/
+def charToDigitIn (b : UInt64) (c : Char) : Option UInt64 :=
+  match (if b ≤ 36 then charToDigit c else charToDigitLarge c) with
+  | some d => if d < b then some d else none
+  | none => none
+
+/-- The digit values of a character list in base `b`, most significant first. -/
+def digitsOfChars (b : UInt64) : List Char → Option (List UInt64)
+  | [] => some []
+  | c :: cs =>
+    match charToDigitIn b c, digitsOfChars b cs with
+    | some d, some ds => some (d :: ds)
+    | _, _ => none
+
+/-- The natural with base-`b` digit characters `cs`, most significant first. -/
+def ofDigitChars (b : UInt64) (cs : List Char) : Option AzNat :=
+  match digitsOfChars b cs with
+  | some ds => some (AzNat.ofLimbDigits b ds.reverse.toArray)
+  | none => none
+
 /-- Strip the conventional base prefix (`"0b"`, `"0o"`, `"0x"`) if
     present; return the detected base together with the remaining
     string. Returns `none` if no prefix is recognised. The prefix is
@@ -60,18 +93,38 @@ def buildFromChars (b : UInt64) (cs : List Char) : Option AzNat :=
   | none => none
   | some arr => some (AzNat.ofLimbDigits b arr.reverse)
 
-/-- `parseBase b s` parses `s` in base `b ∈ [2, 36]`. A leading
-    `"0b"`/`"0o"`/`"0x"` prefix is **ignored** (stripped before parsing
-    in the user-supplied base). Returns `none` on empty input, an
-    invalid digit character, a digit `≥ b`, or `b` outside `[2, 36]`. -/
+/-- `parseBase b s` parses `s` in base `b ∈ [2, 62]`. Up to base 36 a
+    leading `"0b"`/`"0o"`/`"0x"` prefix is **ignored** (stripped before
+    parsing in the user-supplied base) and letters are case-insensitive;
+    above base 36 there is no prefix and the letters follow
+    `charToDigitLarge`. Returns `none` on empty input, an invalid digit
+    character, a digit `≥ b`, or `b` outside `[2, 62]`. -/
 def parseBase (b : UInt64) (s : String) : Option AzNat :=
-  if b < 2 ∨ 36 < b then none
+  if b < 2 ∨ 36 < b then
+    if 2 ≤ b ∧ b ≤ 62 then
+      if s.isEmpty then none else ofDigitChars b s.toList
+    else none
   else
     let rest := match stripPrefix s with
       | some (_, r) => r
       | none => s
     if rest.isEmpty then none
     else buildFromChars b rest.toList
+
+/-- Drop one leading `'+'`. -/
+def stripPlus : List Char → List Char
+  | c :: rest => if c = '+' then rest else c :: rest
+  | [] => []
+
+/-- **Malachite's `from_string_base`**: parse `s` in base `b ∈ [2, 62]`, allowing one leading
+    `'+'` and leading zeros, with no base prefix. Letters are case-insensitive up to base 36 and
+    follow `charToDigitLarge` above. `none` on empty input (also after the `'+'`), an invalid
+    character, a digit `≥ b`, or `b` outside `[2, 62]` (where Malachite panics). -/
+def fromStringBase (b : UInt64) (s : String) : Option AzNat :=
+  if b < 2 ∨ 62 < b then none
+  else
+    let cs := stripPlus s.toList
+    if cs = [] then none else ofDigitChars b cs
 
 /-- `parse s` parses `s`, using the conventional prefix to pick the base
     (default decimal):

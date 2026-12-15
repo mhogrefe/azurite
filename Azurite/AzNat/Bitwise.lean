@@ -52,4 +52,7 @@ instance : XorOp AzNat := ⟨xor⟩
 /-- **Bitwise NOT**: `−x − 1`, the two's-complement complement, as an `AzInt`. -/
 def lnot (x : AzNat) : AzInt := AzInt.mkNorm false (x + 1)
 
+/-- **Negation of a natural** (Malachite's `-n` on a `Natural`): `−n` as an `AzInt`. -/
+def neg (x : AzNat) : AzInt := AzInt.mkNorm false x
+
 end Azurite.AzNat

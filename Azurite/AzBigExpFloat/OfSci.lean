@@ -30,16 +30,17 @@ with the comparison against the exact value, for a natural number `n` and an int
   dyadic rational at all (for `e < 0`) (`sciApprox_isSome_exists`).
 
 The loop costs about the same for every exponent, and the exact rounding grows with `|e|`; the
-two were measured to cross near `|e| = 16384 + 32 p` for `p` from `53` to `30000` bits, whatever
-the size of `n` (benchmark `az_float_of_sci`, 2026-12-06).
+two were measured to cross near `|e| = 2048 + 3 p` for `p` from `53` to `10000` bits, earlier for
+a large `n` (benchmark `az_float_of_sci`, retuned 2026-12-13 after `pow10Bracket` made the loop
+about 10× cheaper; it was `16384 + 32 p`).
 -/
 
 namespace Azurite.AzBigExpFloat
 
 /-- The largest `|e|` for which `ofSciRound` rounds the exact rational `± n · 10^e`: at least
 `p` plus the bit length of `n` (beyond which Ziv's loop is certified to terminate), and at least
-`16384 + 32 p`, where the loop was measured to become the faster of the two. -/
-def sciExactExponent (n : AzNat) (p : Nat) : Nat := max (p + n.size) (16384 + 32 * p)
+`2048 + 3 p`, where the loop was measured to become the faster of the two. -/
+def sciExactExponent (n : AzNat) (p : Nat) : Nat := max (p + n.size) (2048 + 3 * p)
 
 /-- `± n · 10^e` rounded to precision `p` with `mode`, with the comparison with the exact value
 (`(nan, .eq)` for `p = 0`), for an exponent of any size: the exact rational when `|e|` is at

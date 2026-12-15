@@ -49,4 +49,16 @@ private def bm (x y : String) : String :=
 #guard bm "170141183460469231731687303715884105729" "340282366920938463463374607431768211456" ==
   "-170141183460469231731687303715884105727"
 
+
+private def bm2 (x : String) (k : Nat) : String :=
+  toString (AzNat.balancedModPow2 (AzNat.parse x).get! k)
+
+#guard bm2 "0" 3 == "0"
+#guard bm2 "3" 3 == "3"
+#guard bm2 "4" 3 == "4"
+#guard bm2 "5" 3 == "-3"
+#guard bm2 "7" 3 == "-1"
+#guard bm2 "1000" 0 == "0"
+#guard bm2 "18446744073709551615" 64 == "-1"
+
 end Tests

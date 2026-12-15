@@ -34,6 +34,8 @@ private def N (s : String) : AzNat := (AzNat.parse s).get!
 
 #guard CanonicalizeUnit.canonicalizeUnit (N "0") == N "0"
 #guard CanonicalizeUnit.canonicalizeUnit (N "123") == N "123"
+#guard AzNat.canonicalizeGaussianUnit (N "0") == N "0"
+#guard AzNat.canonicalizeGaussianUnit (N "123") == N "123"
 
 #guard CanonicalUnitIPow.canonicalUnitIPow (N "0") == 0
 #guard CanonicalUnitIPow.canonicalUnitIPow (N "123") == 0
