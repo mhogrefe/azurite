@@ -10658,8 +10658,13 @@ Two brackets, both already proven, cover every `(a, x)`:
   - Small and moderate `x`: the series 8.21.14–15. They alternate, losing about `x log₂ e` bits.
   - Then `si = Γ(a) sin(πa/2) − Si`, with existing `gamma` and `sinPi`.
   - Large `x`: `f`, `g` through 8.21.26–27 and 8.21.20–21, with `x mod 2π` reduction through the
-    existing `SinCos`. This needs real-variable remainder bounds with sign, which are not yet
-    formalized; `dlmf_8_21_26` gives `O(·)` only.
+    existing `SinCos`. The brackets are `dlmf_8_21_26_real`, `dlmf_8_21_27_real` (2026-12-15):
+    for real `a`, `x > 0`, the remainder is the first neglected term (index `s > a − 1`) times
+    `θ ∈ (0, 1)`. As for `Γ(a, x)`, the bracket width at fixed `x` is the smallest term
+    (index `≈ x`), so completeness must come from the series branch.
+  - The recurrences `gensi_rec`, `genci_rec` (`si(a) = (a − 1)ci(a − 1) + x^{a−1}cos x`,
+    `ci(a) = −(a − 1)si(a − 1) − x^{a−1}sin x`) shift `a` by integers. Downward (towards
+    `a < 1`) they divide by `a − 1`, upward they multiply; stability to be analysed before use.
 
 ### Bounded `AzFloat`
 
@@ -10678,6 +10683,7 @@ odd/even rule used for the Γ family.
   `genExpIntR_rec`).
 - A Leibniz (alternating) tail bracket for 8.7.3 and 6.6.2 once the terms decrease (`k > x`).
 - The real form of 8.17.8 with the `tsum_bracket_of_ratio` instance.
-- Real-variable remainder bounds with sign for 8.21.26–27 (for step 5's large-`x` branch).
+- ~~Real-variable remainder bounds with sign for 8.21.26–27~~ DONE 2026-12-15:
+  `dlmf_8_21_26_real`, `dlmf_8_21_27_real` (`Texts/DLMF/Chapter8/Section21Real.lean`).
 - Irrationality: `Q(n, x)` for integer `n ≥ 1`, rational `x ≠ 0`, from `transcendental_exp_rat`.
 - Width lemmas (`BracketConv`) for each bracket, for `ZivSpec.complete`.

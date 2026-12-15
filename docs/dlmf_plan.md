@@ -4711,6 +4711,7 @@ counterexample. `T` (8.12.8) afterwards.
 | 8.21.22, 8.21.23 | **`dlmf_8_21_22`**, **`dlmf_8_21_23`** (`ℜa < 1`, `|ph z| < π`) | |
 | 8.21.24, 8.21.25 | **`dlmf_8_21_24`**, **`dlmf_8_21_25`** (`ℜz > 0`, every `a`), `rot_integral` | |
 | 8.21.26, 8.21.27 | **`dlmf_8_21_26`**, **`dlmf_8_21_27`** (`|ph z| ≤ π − δ`, `|z| ≥ 1`, error `≤ C·` first neglected term) | `genTrig_expansion` |
+| 8.21.26, 8.21.27, real variables with the sign of the remainder (2026-12-15, `Section21Real.lean`) | **`dlmf_8_21_26_real`** (`a < 2m + 1`), **`dlmf_8_21_27_real`** (`a < 2m + 2`): for real `a`, `x > 0` the remainder is the first neglected term times `θ ∈ (0, 1)` | Stieltjes forms **`genAuxF_stieltjes`**, **`genAuxG_stieltjes`** (`ℜa < 1`: `f = (x^{a+1}/Γ(1 − a))∫_0^∞ t^{−a}e^{−t}/(t² + x²) dt`, from `g ∓ if = x^a e^{±ix}E_{1−a}(±ix)` and `genExpIntE_stieltjes`); `trigT` (`T(b) = 1 − (b + 1)(b + 2)T(b + 2)/x²`, `0 < T < 1`), `trigT_expansion`; recurrences in `a` for `ℜz > 0`: `gensi_rec`, `genci_rec`, `genAuxF_rec` (`f(a) = z^{a−1} − (1 − a)g(a − 1)`), `genAuxG_rec` (`g(a) = (1 − a)f(a − 1)`), which carry the bracket from `a < 1` to all real `a` |
 
 ### §8.22 Mathematical Applications (`Section22.lean`) — DONE 2026-12-15
 
