@@ -10804,7 +10804,7 @@ crossover (where the optimal asymptotic remainder `≈ e^{−2ζ}` reaches `2^{�
   - They would lower the crossover `X(w)`.
   - They need the terminant `G_p` to precision, i.e. incomplete Γ (Chapter 8 plan), so they come
     after that.
-- **Exact cases and conventions (to confirm with the user before coding):**
+- **Exact cases and conventions (approved by the user 2026-12-17):**
   - `f(−0) = f(+0)`; NaN gives NaN.
   - `Ai(±∞) = +0` (as `mpfr_ai`); `Bi(+∞) = +∞`, `Bi(−∞) = +0`.
   - `Ai′(+∞) = −0`, `Bi′(+∞) = +∞`.
@@ -10848,7 +10848,7 @@ crossover (where the optimal asymptotic remainder `≈ e^{−2ζ}` reaches `2^{�
   - For large `x > 0`: 9.12.25 (`dlmf_9_12_25`, `δ = π/3`) with remainder
     `≤ (3n)!/(π 3ⁿ n! (x sin(π/4))^{3n+1})`.
   - `Gi′`: 9.12.16 and 9.12.26.
-- Conventions (to confirm):
+- Conventions (approved by the user 2026-12-17):
   - `Gi(+∞) = +0`, `Gi(−∞) = +0`, `Gi′(+∞) = −0`, `Gi′(−∞)` NaN.
   - `Hi(+∞) = Hi′(+∞) = +∞`, `Hi(−∞) = Hi′(−∞) = +0`.
 

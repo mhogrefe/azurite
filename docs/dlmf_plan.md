@@ -967,7 +967,7 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | 2.8.15–2.8.16 | `CaseIIData.dlmf_2_8_15_formal`: for any solution `(𝒜, 𝒜′)` of Airy's equation (`Ai` or `Bi`), the truncated expansion `𝒜(u^{2/3}ξ)∑_{s<n}A_s/u^{2s} + 𝒜′(u^{2/3}ξ)∑_{s<n−1}B_s/u^{2s+4/3}` satisfies 2.8.14 up to the single residual `u^{2−2n}(A″_{n−1} − ψA_{n−1})𝒜(u^{2/3}ξ)` (coefficient identities `CaseIIData.coeff_Ai`, `coeff_Ai'`); hypotheses `CaseIIData`. DEFERRED: the existence of solutions `W_{n,j}` with the error terms `O(u^{1−2n})` (Olver 1997b, Ch. 11), which need DLMF Ch. 9 Airy theory (Wronskian, asymptotics, modulus and weight-function bounds; Azurite has only the Maclaurin series in `Azurite/Theory/Airy/Series.lean`) (`Section8CaseII.lean`) | |
 | 2.8.17 | `regB g ξ = ∫_0^1 g(ξσ²) dσ` (`regPhi`), `dlmf_2_8_17_pos` / `dlmf_2_8_17_neg` (DLMF's two one-sided formulas, via equal derivatives and `O(√ξ)` at `0`), `regB_ode` (`B + 2ξB′ = g`), `regPhi_hasDerivAt`, `regPhi_smooth` (`C^∞` through the turning point) (`Section8CaseII.lean`) | `intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le`, `integral_rpow`, `intervalIntegral.integral_comp_neg`, `contDiffOn_infty` |
 | 2.8.18 | `caseIIA`, `caseIIB`, `caseIIBOf`, `dlmf_2_8_18` (all `A_s`, `B_s` are `C^∞`; `B_s + 2ξB_s′ = ψA_s − A_s″`; `2A_{s+1}′ = −B_s″ + ψB_s`; constants of integration arbitrary) (`Section8CaseII.lean`) | |
-| 2.8.19 | DEFERRED: `c = −0.36604…`, the root of `Ai(x) = Bi(x)` of smallest absolute value (needs Airy functions); used as a hypothesis | |
+| 2.8.19 | `dlmf_2_8_19` (`∃ c ∈ (−0.36605, −0.36604)`, `Ai(c) = Bi(c) > 0`, every other root has larger `\|x\|`): `Ai − Bi` strictly decreasing on `[−1/2, ∞)` (`airyAi_sub_Bi_strictAntiOn`; `f′ ≥ 0`, `g′ > 0` on `[−1/2, 0]` by the MVT with `f″ = xf`, `g″ = xg`), sign change by kernel-checked rational enclosures (`aiQ`, `biQ`, `Chapter9/SeriesValues.lean`); `dlmf_2_8_20_21` (envelopes of `Ai`, `Bi` continuous, unconditionally) (`Section8Root.lean`) | `intermediate_value_Ioo'`, `strictAntiOn_of_hasDerivWithinAt_neg` |
 | 2.8.20–2.8.21 | `envAi`, `envBi`, `envAi_envBi_continuous` ("these envelopes are continuous", given `Ai(c) = Bi(c) ≥ 0`), `abs_le_envAi` (`\|Ai\| ≤ envAi`, `\|Bi\| ≤ envBi` for `x ≤ c`) (`Section8CaseII.lean`) | `Continuous.if_le` |
 | 2.8.22–2.8.23 | DEFERRED with 2.8.15–2.8.16 | |
 | 2.8.24 | The equation `d²W/dξ² = (u²/(4ξ) + (ν² − 1)/(4ξ²) + ψ(ξ)/ξ) W` on `(α₁, α₂) ∋ 0` (in the residual form of `CaseIIIData.dlmf_2_8_25_formal`) (`Section8CaseIII.lean`) | |
@@ -1275,13 +1275,13 @@ Numerical claims are computed by `AzBigExpFloat` (interval evaluation with direc
 | "solving a nonlinear scalar equation `f(z) = 0`" | `inverse_interpolation_zero` (error of `x(0)` via 3.3.5 for the inverse function) | |
 | "combine the methods of §3.8 with direct interpolation and §3.4" | Not formalized (pointer; §3.4, §3.8 not yet available) | |
 | 3.3.39 | `dlmf_3_3_39` | |
-| Example: `a₁ = −2.33810 7410…`, `f_k = Ai(x_k)` | **Deferred**: needs certified AzBigExpFloat `Ai` (Airy arc T3–T8; blocked on `Γ(1/3)` for `c₁ = Ai(0)`, `c₂ = −Ai′(0)`). Python 60-digit series check: `Ai(−2.2) = 0.09614 53780 08`, `Ai(−2.3) = 0.02670 63330 57`, `Ai(−2.4) = −0.04333 41404 4`, `a₁ = −2.33810 74104 6` | |
-| 3.3.40 | `dlmf_3_3_40_zero` (`x = −2.33823 2462` from the printed polynomial). **Deferred**: the coefficients `1.44011 1973`, `0.08865 85832` as divided differences of the `Ai` data (they need the unrounded `Ai` values; the 10-digit rounded values give `…3659`, `…5910`) | |
-| second inverse step (`[f₀, …, f₃] x = 1.12388 6190`, `x = −2.33810 7409`) | **Deferred** (needs `Ai(x₃)`); correct-digit count proved in `dlmf_3_3_v_correct_digits` | |
+| Example: `a₁ = −2.33810 7410…`, `f_k = Ai(x_k)` | `dlmf_3_3_v_data` (the three `f_k` to ten decimals), `airyZeroA_one_bounds` (`−2.3381074110 < a₁ < −2.3381074100`: sign change of `Ai` + `θ(l) < 2π` from `θ′ = −1/(πM²)`, `M` increasing, `Bi(l) < −0.44`), `dlmf_3_3_v_correct_digits_a1` (`Section3InverseAiry.lean`; enclosures `aiQ`/`biQ` of `Chapter9/SeriesValues.lean`: exact series partial sums + tail bound + 96-bit `c₁`, `c₂`, rational interval arithmetic `QI`, `decide +kernel`) | `intermediate_value_Ioo`, `exists_hasDerivAt_eq_slope` |
+| 3.3.40 | `dlmf_3_3_40_zero` (`x = −2.33823 2462` from the printed polynomial); `dlmf_3_3_40_coeffs` (`[f₀, f₁] x = 1.44011 1973`, `[f₀, f₁, f₂] x = 0.08865 85832` as divided differences of the exact `Ai` data; the 10-digit rounded values would give `…3659`, `…5910`) | |
+| second inverse step (`[f₀, …, f₃] x = 1.12388 6190`, `x = −2.33810 7409`) | `dlmf_3_3_v_second_step`; correct-digit count `dlmf_3_3_v_correct_digits_a1` | |
 | 3.3.41 | `airyNewton2`, `dlmf_3_3_41` (corrected first factor `x + 2.2`, see errata) | |
 | 3.3.42 | `dlmf_3_3_42` (`HasDerivAt`; exact constant `0.55906 902575`) | `HasDerivAt.mul`, `HasDerivAt.const_mul` |
 | Newton's rule from `−2.5`, `x₃ = −2.33934 0514` | `dlmf_3_3_v_newton_x3` | |
-| `[x₀, …, x₃] f = −0.26608 28233`, `x = −2.33810 7373` | `airyNewton3`, `airyNewton3_hasDerivAt`, `dlmf_3_3_v_newton_final` (from the printed divided difference; sign erratum); the divided difference itself deferred (needs `Ai`; numerical drift in the 8th digit, see errata) | |
+| `[x₀, …, x₃] f = −0.26608 28233`, `x = −2.33810 7373` | `airyNewton3`, `airyNewton3_hasDerivAt`, `dlmf_3_3_v_newton_final` (from the printed divided difference; sign erratum); `dlmf_3_3_v_newton_dd`: certified `[x₀, x₁] f = 0.69439 04495`, `[x₀, x₁, x₂] f = −0.03007 14274` (printed `…275`), `[x₀, …, x₃] f = −0.26608 27969` (printed `…8233`; see errata) | |
 | "4 / 9 / 8 correct digits" | `dlmf_3_3_v_correct_digits` (given `−2.33810 7411 < a₁ ≤ −2.33810 7410`) | |
 
 ### §3.3(vi) Other Interpolation Methods (`Azurite/Texts/DLMF/Chapter3/Section3Cardinal.lean`)
@@ -2886,11 +2886,11 @@ Formalized in DLMF's corrected form (erratum V1.0.10 rewrote cases (a)–(c)). "
 | 5.2.8 | `dlmf_5_2_8`, `dlmf_5_2_8_odd` (any field of characteristic zero) | |
 | 5.2.9 | `lah` (recurrence), `lah_eq` (DLMF's closed form, `n, k ≥ 1`; `lah_mul_factorial`), `dlmf_5_2_9`, `dlmf_5_2_9_falling` (any commutative ring) | `descPochhammer_succ_eval` |
 
-### §5.3 Graphics (`Azurite/Texts/DLMF/Chapter5/Section3.lean`) — DONE (caption decimals of Figure 5.3.1 deferred to §5.4(iii))
+### §5.3 Graphics (`Azurite/Texts/DLMF/Chapter5/Section3.lean`) — DONE (caption decimals of Figure 5.3.1: `dlmf_5_3_F1_caption`, `Chapter5/Section4Table.lean`, 2026-12-16)
 
 Figure content only, as in §4.3. Mathlib's `Real.exists_isMinOn_Gamma_Ioi` gives a minimizer in `(1, 2)` and leaves uniqueness as a TODO; uniqueness is proved here by the identity theorem (two minimizers ⇒ `Γ` constant on an interval ⇒ constant off the poles, contradicting `Γ(3/2) < 1 = Γ(1)`).
 
-**Deferred:** "`x₀ = 1.46…`" and the lower half of "`Γ(x₀) = 0.88…`" (proved: `1 < x₀ < 3/2`, `Γ(x₀) < 0.89`). Closed forms available (`ψ(1) = −γ`, `ψ(3/2) = 2 − 2 ln 2 − γ`, `ψ(5/4)`, `Γ(3/2) = √π/2`) with log-convexity only give `x₀ ∈ (1.25, 1.5)` and `Γ(x₀) > 0.877`. Plan for §5.4(iii) (15 digits of both): either the concavity of `ψ` and `ψ′(3/2) = π²/2 − 4` (needs the series 5.15.1 for `ψ′`) to bracket the zero of `ψ`, or an AzBigExpFloat `Γ`/`ψ` with kernel-evaluated enclosures (as for `γ` in 3.12.4).
+**Done 2026-12-16:** "`x₀ = 1.46…`", "`Γ(x₀) = 0.88…`" as `dlmf_5_3_F1_caption` (from row `n = 0` of Table 5.4.1, `Chapter5/Section4Table.lean`).
 
 | Equation | Theorem | Mathlib |
 |---|---|---|
@@ -2908,22 +2908,22 @@ Figure content only, as in §4.3. Mathlib's `Real.exists_isMinOn_Gamma_Ioi` give
 
 | Item | Value to certify | Status |
 |---|---|---|
-| 5.4.6 | `Γ(½) = π^{1/2} = 1.77245 38509 05516 02729…` | closed form proved (`dlmf_5_4_6`); decimals TODO (AzBigExpFloat `sqrt` of the `π` bracket would do) |
-| 5.4.7 | `Γ(⅓) = 2.67893 85347 07747 63365…` | TODO (needs a `Γ` evaluator) |
-| 5.4.8 | `Γ(⅔) = 1.35411 79394 26400 41694…` | TODO (or from 5.4.7 by reflection `Γ(⅓)Γ(⅔) = 2π/√3`) |
-| 5.4.9 | `Γ(¼) = 3.62560 99082 21908 31193…` | TODO |
-| 5.4.10 | `Γ(¾) = 1.22541 67024 65177 64512…` | TODO (or from 5.4.9 by reflection `Γ(¼)Γ(¾) = π√2`) |
-| Table 5.4.1, `n = 0` | `x₀ = 1.46163 21449 68362 34126`, `Γ(x₀) = 0.88560 31944 10888 70028` (also the §5.3 Figure 5.3.1 caption `1.46…`, `0.88…`) | TODO; proved so far: unique minimizer, `1 < x₀ < 3/2`, `Γ(x₀) < 0.89`, `ψ(x₀) = 0` (§5.3) |
-| Table 5.4.1, `n = 1` | `x₁ = −0.50408 30082 64455 40926`, `Γ(x₁) = −3.54464 36111 55005 08912` | TODO |
-| Table 5.4.1, `n = 2` | `x₂ = −1.57349 84731 62390 45878`, `Γ(x₂) = 2.30240 72583 39680 13582` | TODO |
-| Table 5.4.1, `n = 3` | `x₃ = −2.61072 08684 44144 65000`, `Γ(x₃) = −0.88813 63584 01241 92010` | TODO |
-| Table 5.4.1, `n = 4` | `x₄ = −3.63529 33664 36901 09784`, `Γ(x₄) = 0.24512 75398 34366 25044` | TODO |
-| Table 5.4.1, `n = 5` | `x₅ = −4.65323 77617 43142 44171`, `Γ(x₅) = −0.05277 96395 87319 40076` | TODO |
-| Table 5.4.1, `n = 6` | `x₆ = −5.66716 24415 56885 53585`, `Γ(x₆) = 0.00932 45944 82614 85052` | TODO |
-| Table 5.4.1, `n = 7` | `x₇ = −6.67841 82130 73426 74283`, `Γ(x₇) = −0.00139 73966 08949 76730` | TODO |
-| Table 5.4.1, `n = 8` | `x₈ = −7.68778 83250 31626 03744`, `Γ(x₈) = 0.00018 18784 44909 40419` | TODO |
-| Table 5.4.1, `n = 9` | `x₉ = −8.69576 41638 16401 26649`, `Γ(x₉) = −0.00002 09252 90446 52667` | TODO |
-| Table 5.4.1, `n = 10` | `x₁₀ = −9.70267 25400 01863 73608`, `Γ(x₁₀) = 0.00000 21574 16104 52285` | TODO |
+| 5.4.6 | `Γ(½) = π^{1/2} = 1.77245 38509 05516 02729…` | `dlmf_5_4_6`, `dlmf_5_4_6_decimals` (`Section4Values.lean`) |
+| 5.4.7 | `Γ(⅓) = 2.67893 85347 07747 63365…` | `dlmf_5_4_7` (AGM formula, `gammaOneThirdEncl`, 128 bits) |
+| 5.4.8 | `Γ(⅔) = 1.35411 79394 26400 41694…` | `dlmf_5_4_8` (reflection, `gamma_two_thirds_eq`) |
+| 5.4.9 | `Γ(¼) = 3.62560 99082 21908 31193…` | `dlmf_5_4_9` (AGM formula, `gammaOneQuarterEncl`) |
+| 5.4.10 | `Γ(¾) = 1.22541 67024 65177 64512…` | `dlmf_5_4_10` (reflection, `gamma_three_quarters_eq`) |
+| Table 5.4.1, `n = 0` | `x₀ = 1.46163 21449 68362 34126`, `Γ(x₀) = 0.88560 31944 10888 70028` (also the §5.3 Figure 5.3.1 caption `1.46…`, `0.88…`) | `dlmf_table_5_4_1_zero` (any minimizer of `Γ` on `(0, ∞)`; `±5·10⁻²¹`), `dlmf_5_3_F1_caption` |
+| Table 5.4.1, `n = 1` | `x₁ = −0.50408 30082 64455 40926`, `Γ(x₁) = −3.54464 36111 55005 08912` | `dlmf_table_5_4_1_1` (`Section4Table.lean`) |
+| Table 5.4.1, `n = 2` | `x₂ = −1.57349 84731 62390 45878`, `Γ(x₂) = 2.30240 72583 39680 13582` | `dlmf_table_5_4_1_2` (`Section4Table.lean`) |
+| Table 5.4.1, `n = 3` | `x₃ = −2.61072 08684 44144 65000`, `Γ(x₃) = −0.88813 63584 01241 92010` | `dlmf_table_5_4_1_3` (`Section4Table2.lean`) |
+| Table 5.4.1, `n = 4` | `x₄ = −3.63529 33664 36901 09784`, `Γ(x₄) = 0.24512 75398 34366 25044` | `dlmf_table_5_4_1_4` (`Section4Table2.lean`) |
+| Table 5.4.1, `n = 5` | `x₅ = −4.65323 77617 43142 44171`, `Γ(x₅) = −0.05277 96395 87319 40076` | `dlmf_table_5_4_1_5` (`Section4Table2.lean`) |
+| Table 5.4.1, `n = 6` | `x₆ = −5.66716 24415 56885 53585`, `Γ(x₆) = 0.00932 45944 82614 85052` | `dlmf_table_5_4_1_6` (`Section4Table3.lean`) |
+| Table 5.4.1, `n = 7` | `x₇ = −6.67841 82130 73426 74283`, `Γ(x₇) = −0.00139 73966 08949 76730` | `dlmf_table_5_4_1_7` (`Section4Table3.lean`) |
+| Table 5.4.1, `n = 8` | `x₈ = −7.68778 83250 31626 03744`, `Γ(x₈) = 0.00018 18784 44909 40419` | `dlmf_table_5_4_1_8` (`Section4Table3.lean`) |
+| Table 5.4.1, `n = 9` | `x₉ = −8.69576 41638 16401 26649`, `Γ(x₉) = −0.00002 09252 90446 52667` | `dlmf_table_5_4_1_9` (`Section4Table4.lean`) |
+| Table 5.4.1, `n = 10` | `x₁₀ = −9.70267 25400 01863 73608`, `Γ(x₁₀) = 0.00000 21574 16104 52285` | `dlmf_table_5_4_1_10` (`Section4Table4.lean`) |
 
 Table caption: `Γ′(xₙ) = ψ(xₙ) = 0`. A certified table needs: an AzBigExpFloat (or exact-rational) enclosure of `ψ` and `Γ` near each `xₙ` (e.g. via the recurrence to `x + N` and the asymptotic series §5.11 with error bounds, or the series 5.7.6), a sign change of `ψ` bracketing each `xₙ`, and uniqueness of the zero in `(−n − 1, −n)` from `ψ′ > 0` (5.15.1).
 
@@ -2936,8 +2936,8 @@ Table caption: `Γ′(xₙ) = ψ(xₙ) = 0`. A certified table needs: an AzBigEx
 | 5.4.3 | `dlmf_5_4_3` (all real `y`; junk values at `0`), `Gamma_I_mul_Gamma_neg_I_mul` | `Complex.Gamma_mul_Gamma_one_sub`, `Complex.Gamma_conj` |
 | 5.4.4 | `dlmf_5_4_4`, `dlmf_5_4_4_norm` | `Complex.Gamma_mul_Gamma_one_sub` |
 | 5.4.5 | `dlmf_5_4_5` | `Real.sin_pi_div_four`, `Complex.sin_add` |
-| 5.4.6 | `dlmf_5_4_6` (decimals: BACKFILL) | `Real.Gamma_one_half_eq` |
-| 5.4.7–5.4.10 | BACKFILL (numerics) | |
+| 5.4.6 | `dlmf_5_4_6`, `dlmf_5_4_6_decimals` | `Real.Gamma_one_half_eq` |
+| 5.4.7–5.4.10 | `dlmf_5_4_7` … `dlmf_5_4_10` (`Section4Values.lean`, 2026-12-16) | |
 | 5.4.11 | `dlmf_5_4_11`, `dlmf_5_4_11_real` | `Complex.hasDerivAt_Gamma_one`, `Real.hasDerivAt_Gamma_one` |
 | 5.4.12 | `dlmf_5_4_12`, `dlmf_5_4_12_deriv` (`ψ′(1) = π²/6` by differentiating the duplication formula at `½`) | `Complex.digamma_one`, `Complex.digamma_two_mul` |
 | 5.4.13 | `dlmf_5_4_13`, `dlmf_5_4_13_deriv` (`ψ′(½) = π²/2` by differentiating the reflection formula at `½`; `not_int_of_dist_half`) | `Complex.digamma_one_half`, `Complex.digamma_one_sub` |
@@ -2950,7 +2950,7 @@ Table caption: `Γ′(xₙ) = ψ(xₙ) = 0`. A certified table needs: an AzBigEx
 | limit form of 5.7.6 (used for 5.4.19) | `tendsto_psiR_series` (`Section4Series.lean`; `psiR`, `psiR_add_nat`, `psiR_one_sub`, `psiR_bracket`, `continuousAt_psiR`) | `Real.eulerMascheroniSeq_lt_eulerMascheroniConstant`, `Real.eulerMascheroniConstant_lt_eulerMascheroniSeq'` |
 | Table 5.4.1 caption `Γ′(xₙ) = ψ(xₙ) = 0` | `psiZero`, `psiZero_spec`, `dlmf_5_4_iii_zero` (unique zero in `(−n, −n + 1)`), `dlmf_5_4_iii_all` (all zeros on the negative axis); `psiR_strictMonoOn`, `exists_psiR_zero` (`Section4Zeros.lean`) | `intermediate_value_Icc` |
 | 5.4.20 | `dlmf_5_4_20` (`IsBigO`), `dlmf_5_4_20_bound` (`≤ 4/(n (ln n)²)` for `n ≥ 3`); `psiZero_eq_arctan`, `abs_arctan_sub_le` | `Real.arctan_tan`, `Real.deriv_arctan`, `exists_deriv_eq_slope` |
-| Table 5.4.1 values | BACKFILL (numerics) | |
+| Table 5.4.1 values | `dlmf_table_5_4_1_zero`, `dlmf_table_5_4_1_1` … `_10` (`Section4Table*.lean`, machinery `Section4TableCore.lean`: `ψ(l) ∈ (−10⁻¹⁸, 0) < ψ(r)` at dyadic `l, r = (L, L+2)/2⁸⁰`, MVT on `ln \|Γ\|`, `Γ(l)` by the reflection pipeline; ±5·10⁻²¹) | |
 
 ### §5.5 Functional Relations (`Azurite/Texts/DLMF/Chapter5/Section5.lean`) — COMPLETE
 
@@ -3231,7 +3231,7 @@ Computation (2026-11-23): `Γ_q(x)` for real `x` and every base `q > 0` is in Az
 | "the analog of the Bohr–Mollerup theorem holds" | `dlmf_5_18_ii_bohr_mollerup` (via the general convexity squeeze `eq_of_convexOn_of_add_one`: two convex functions with equal increments `λ(x)`, equal at `1`, `λ(n+1) − λ(n) → 0`) | `ConvexOn.secant_mono` |
 | 5.18.8, 5.18.9 | `dlmf_5_18_8`, `dlmf_5_18_9` (order of `ℂ`, both sides real): `ln Γ_r − ln Γ_q` strictly convex (`strictConvexOn_lnGammaQ_sub`, `w/sinh w` decreasing `div_sinh_lt` via strict convexity of `sinh`) and zero at `1`, `2` (`strictConvexOn_one_two`) | `StrictConvexOn.secant_strict_mono`, `Complex.real_lt_real` |
 | 5.18.10 | `dlmf_5_18_10` (all `z`; at `z = −n` both sides `0`): `q = e^{−h}`, `Γ_q(z) = exp ∑ L_k(h)` (`qGamma_exp_neg_eq`), `|L_k(h)| ≤ K/(k+1)²` uniformly (`norm_qLogTerm_le`, from `Ln(1 − w) = −∑ wᵐ/m` and `y²e^{−y} ≤ (1 − e^{−y})²`), `L_k(h) → ℓ_k` (`tendsto_qLogTerm`), `exp ∑ ℓ_k = Γ(z)` (`cexp_tsum_gammaLogTerm`, Euler's limit); Tannery for `ℜz ≥ 1` (`tendsto_qGamma_of_one_le_re`), then 5.18.7 and `(1 − q^w)/(1 − q) → w` | `tendsto_tsum_of_dominated_convergence`, `Complex.hasSum_taylorSeries_neg_log`, `Complex.GammaSeq_tendsto_Gamma`, `hasSum_coe_mul_geometric_of_norm_lt_one` |
-| 5.18.11 | `qBeta` (definition), `dlmf_5_18_11`; computed for real arguments and every base `q > 0` in `AzBigExpFloat/QBeta.lean` (six float/rational variants, 2026-11-23), with `ln \|B_q\|` and `ln B_q` in `AzBigExpFloat/LnQBeta.lean`.  With this the functions of Chapter 5 are all computed in AzBigExpFloat; the decimals of §5.4 and Figure 5.3.1 remain BACKFILL | |
+| 5.18.11 | `qBeta` (definition), `dlmf_5_18_11`; computed for real arguments and every base `q > 0` in `AzBigExpFloat/QBeta.lean` (six float/rational variants, 2026-11-23), with `ln \|B_q\|` and `ln B_q` in `AzBigExpFloat/LnQBeta.lean`.  With this the functions of Chapter 5 are all computed in AzBigExpFloat; the decimals of §5.4 and Figure 5.3.1 were done 2026-12-16 (`Section4Values`, `Section4Table*`) | |
 | 5.18.12 | `dlmf_5_18_12` (`0 < q < 1`, `ℜa, ℜb > 0`), with Jackson's `q`-integral `jacksonIntegral q c f = c(1 − q) ∑ f(cqⁿ) qⁿ` and integrand `qBetaIntegrand`; convergence `hasSum_dlmf_5_18_12`. Proof: `(tq; q)_∞` split at `t = qⁿ` (`qPochhammerInf_eq_mul`), then the `q`-binomial theorem `hasSum_qBinomial` (`∑ (α; q)ₙ/(q; q)ₙ xⁿ = (αx; q)_∞/(x; q)_∞`, `|x| < 1`, real `0 < q < 1`; functional equation `qBinom_functional`, iteration `qBinom_iterate`, `S(qᴺx) → 1`, uniform coefficient bound `exists_norm_qBinomCoeff_le`) | `Multipliable.prod_mul_tprod_nat_mul'`, `Antitone.le_of_tendsto`, `Complex.norm_cpow_eq_rpow_re_of_pos` |
 
 ### §5.19 Methods of Computation (`Section19.lean`, `Section19Sphere.lean`) — COMPLETE 2026-11-13
@@ -4813,7 +4813,7 @@ on `x ≥ 0`; and the mirror symmetry of the surfaces of Figures 9.3.3–9.3.6.
 | Figure 9.3.2: `N` envelopes `Ai′`, `Bi′` | `airyN` (9.8.7), `airyN_envelope`, `airyN_pos` | |
 | Figure 9.3.1: `Bi` grows on `x ≥ 0` | `airyBi_ge` (`Bi(x) ≥ Bi(0) + √3c₂x`), `airyBiD_ge` (`Bi′(x) ≥ Bi′(0)`), `tendsto_airyBi_atTop` | positive series |
 | Figures 9.3.3–9.3.6: surfaces symmetric in `y`, phase reversed | `airyAi_conj`, `airyBi_conj`, `airyAiD_conj`, `airyBiD_conj` (`w(z̄) = conj w(z)`), `norm_airy_conj` | real coefficients |
-| Figure 9.3.1: `Ai > 0`, decreasing, `→ 0` on `x ≥ 0`; zeros on `x < 0` | — | deferred to §9.7 (asymptotics) and §9.9 (zeros) |
+| Figure 9.3.1: `Ai > 0`, decreasing, `→ 0` on `x ≥ 0`; zeros on `x < 0` | `dlmf_figure_9_3_1_Ai` (`Section3Fig.lean`, from §9.7, §9.9, §9.11) | |
 
 ### §9.4 Maclaurin Series (`Section4.lean`) — DONE 2026-12-15
 

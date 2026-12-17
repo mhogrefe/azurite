@@ -67,10 +67,12 @@ iff `j` is prime (for `j ≤ n`). -/
 def primeSieve (n : Nat) : AzNat :=
   sieveLoop n (n + 1) 2 (((lowMask (n + 1)).clearBit 0).clearBit 1)
 
-/-- The primes up to `n`, in increasing order. -/
+/-- The primes up to `n`, in increasing order.  Built on `List.range`/`List.filter` (structural
+recursion) rather than `Array.range`/`Array.filter`, so that the kernel can evaluate it
+(`decide +kernel`, e.g. through `AzNat.factorial` in the Γ/ψ enclosures). -/
 def primesUpTo (n : Nat) : Array Nat :=
   let table := primeSieve n
-  (Array.range (n + 1)).filter (fun j => table.testBit j)
+  ((List.range (n + 1)).filter (fun j => table.testBit j)).toArray
 
 /-- **The first 100 primes** (up through `541`), as a literal — the shared
 small-prime table for trial division, Miller–Rabin bases, and Pratt

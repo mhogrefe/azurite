@@ -35,7 +35,7 @@ For `d²W/dξ² = (u² ξ + ψ(ξ)) W` (2.8.14) on an interval `(α₁, α₂) �
 
 Not formalized: the error terms `O(u^{1−2n})` of 2.8.15–2.8.16 and 2.8.22–2.8.23 (Olver, Ch. 11),
 which need the Airy-function theory of DLMF Chapter 9 (Wronskian, asymptotics, modulus and weight
-bounds), and the value `c = −0.36604…` of 2.8.19.
+bounds). The value `c = −0.36604…` of 2.8.19 is certified in `Section8Root` (`dlmf_2_8_19`).
 -/
 open Filter Topology Set MeasureTheory intervalIntegral
 open scoped ContDiff

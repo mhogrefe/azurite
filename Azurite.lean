@@ -2763,6 +2763,7 @@ import Azurite.Texts.DLMF.Chapter2.Section8
 import Azurite.Texts.DLMF.Chapter2.Section8CaseI
 import Azurite.Texts.DLMF.Chapter2.Section8CaseII
 import Azurite.Texts.DLMF.Chapter2.Section8CaseIII
+import Azurite.Texts.DLMF.Chapter2.Section8Root
 import Azurite.Texts.DLMF.Chapter2.Section8Transition
 import Azurite.Texts.DLMF.Chapter2.Section8Volterra
 import Azurite.Texts.DLMF.Chapter2.Section9
@@ -2807,6 +2808,7 @@ import Azurite.Texts.DLMF.Chapter3.Section3Contour
 import Azurite.Texts.DLMF.Chapter3.Section3Divided
 import Azurite.Texts.DLMF.Chapter3.Section3Equal
 import Azurite.Texts.DLMF.Chapter3.Section3Inverse
+import Azurite.Texts.DLMF.Chapter3.Section3InverseAiry
 import Azurite.Texts.DLMF.Chapter3.Section3Newton
 import Azurite.Texts.DLMF.Chapter3.Section3Points
 import Azurite.Texts.DLMF.Chapter3.Section3PointsFiveSix
@@ -3021,6 +3023,12 @@ import Azurite.Texts.DLMF.Chapter5.Section3
 import Azurite.Texts.DLMF.Chapter5.Section4
 import Azurite.Texts.DLMF.Chapter5.Section4Gauss
 import Azurite.Texts.DLMF.Chapter5.Section4Series
+import Azurite.Texts.DLMF.Chapter5.Section4Table
+import Azurite.Texts.DLMF.Chapter5.Section4Table2
+import Azurite.Texts.DLMF.Chapter5.Section4Table3
+import Azurite.Texts.DLMF.Chapter5.Section4Table4
+import Azurite.Texts.DLMF.Chapter5.Section4TableCore
+import Azurite.Texts.DLMF.Chapter5.Section4Values
 import Azurite.Texts.DLMF.Chapter5.Section4Zeros
 import Azurite.Texts.DLMF.Chapter5.Section5
 import Azurite.Texts.DLMF.Chapter5.Section6
@@ -3276,6 +3284,7 @@ import Azurite.Texts.DLMF.Chapter9.Section2
 import Azurite.Texts.DLMF.Chapter9.Section2Connection
 import Azurite.Texts.DLMF.Chapter9.Section2Values
 import Azurite.Texts.DLMF.Chapter9.Section3
+import Azurite.Texts.DLMF.Chapter9.Section3Fig
 import Azurite.Texts.DLMF.Chapter9.Section4
 import Azurite.Texts.DLMF.Chapter9.Section5
 import Azurite.Texts.DLMF.Chapter9.Section5Bessel
@@ -3330,6 +3339,8 @@ import Azurite.Texts.DLMF.Chapter9.Section9ComplexPhase
 import Azurite.Texts.DLMF.Chapter9.Section9ComplexZeros
 import Azurite.Texts.DLMF.Chapter9.Section9Real
 import Azurite.Texts.DLMF.Chapter9.Section9Zeros
+import Azurite.Texts.DLMF.Chapter9.SeriesValues
+import Azurite.Texts.DLMF.DecimalCheck
 import Azurite.Texts.GathenGerhard.Chapter14.Algorithm_14_13
 import Azurite.Texts.GathenGerhard.Chapter14.Algorithm_14_3
 import Azurite.Texts.GathenGerhard.Chapter14.Algorithm_14_8

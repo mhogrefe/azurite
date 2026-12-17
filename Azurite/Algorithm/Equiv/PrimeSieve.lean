@@ -272,7 +272,7 @@ theorem primeSieve_testBit_iff {n j : Nat} (hj : j ≤ n) :
 /-- **The extracted list is exactly the primes up to `n`.** -/
 theorem mem_primesUpTo {n p : Nat} :
     p ∈ primesUpTo n ↔ Nat.Prime p ∧ p ≤ n := by
-  simp only [primesUpTo, Array.mem_filter, Array.mem_range]
+  simp only [primesUpTo, List.mem_toArray, List.mem_filter, List.mem_range]
   constructor
   · rintro ⟨hlt, hbit⟩
     exact ⟨(primeSieve_testBit_iff (by omega)).mp hbit, by omega⟩
@@ -283,7 +283,6 @@ theorem mem_primesUpTo {n p : Nat} :
 theorem primesUpTo_sorted (n : Nat) :
     (primesUpTo n).toList.Pairwise (· < ·) := by
   rw [primesUpTo]
-  rw [Array.toList_filter, Array.toList_range]
   exact List.pairwise_lt_range.filter _
 
 set_option maxRecDepth 4096 in

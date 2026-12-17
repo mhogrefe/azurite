@@ -29,8 +29,7 @@ public import Mathlib.Tactic.CancelDenoms
   (`x₃ = −2.33934 0514`), `dlmf_3_3_v_newton_final` (`x = −2.33810 7373`; sign erratum),
   `dlmf_3_3_v_correct_digits` (4, 9 and 8 correct digits, given `a₁ = −2.33810 7410…`). The
   values `Ai(x_k)`, `a₁`, the coefficients of 3.3.40 as divided differences of `Ai` data, and the
-  second inverse-interpolation step need certified `Ai`, not yet available (deferred; see
-  `docs/dlmf_plan.md`).
+  second inverse-interpolation step use certified `Ai` and are checked in `Section3InverseAiry`.
 -/
 
 open Polynomial Finset Lagrange
@@ -105,9 +104,9 @@ theorem inverse_interpolation_zero {n : ℕ} (fv : Fin (n + 1) → ℝ) (hfv : F
 
 /-! ### Example: the first negative zero of `Ai`
 
-The Airy-function values `f_k = Ai(x_k)` and the zero `a₁` are not yet available in Azurite (the
-AzBigExpFloat Airy functions need `Γ(1/3)`); the steps below are the exact arithmetic on the numbers
-DLMF prints. -/
+The steps below are the exact arithmetic on the numbers DLMF prints. The values `f_k = Ai(x_k)`,
+the zero `a₁` and the divided differences of the `Ai` data are certified separately in
+`Section3InverseAiry`. -/
 
 /-- 3.3.40 at `f = 0`: `x = −2.33823 2462` (to the printed ten digits). -/
 theorem dlmf_3_3_40_zero :
