@@ -4759,3 +4759,357 @@ the design note "Planned: the functions of DLMF Chapter 8" at the end of `docs/a
 | §8.25(iv) continued fractions | `dlmf_8_9_2` (real `a < 1`) | convergence only; not a bracket |
 | §8.25(v) recurrences 8.8.5, 8.8.6; `E_p` recursions | `dlmf_8_8_5`, `dlmf_8_8_6`, `dlmf_8_19_12` | stability of the recursion schemes not formalized |
 
+## Chapter 9: Airy and Related Functions
+
+§8.26–§8.28 (tables, software, references) skipped; Chapter 9 started 2026-12-15 at §9.2 (user).
+
+### §9.2 Differential Equation (`Azurite/Texts/DLMF/Chapter9/Section2.lean`, `Section2Connection.lean`, `Section2Values.lean`) — DONE 2026-12-15
+
+Definitions: DLMF introduces `Ai`, `Bi` as the solutions of 9.2.1 with the initial values
+9.2.3–9.2.6. Here `airyF`, `airyG` are the two entire solutions with `(w(0), w′(0)) = (1, 0)`,
+`(0, 1)` (the power series of 9.4.1, 9.4.3: `∑ z^{3k}/d_k`, `∑ z^{3k+1}/e_k`, denominators
+`fDen`, `gDen` of `Theory/Airy/Series`), and `airyAi = c₁f − c₂g`, `airyBi = √3(c₁f + c₂g)`
+with `c₁ = Ai(0)`, `c₂ = −Ai′(0)`; `airyAiD`, `airyBiD` are the derivatives. That these are the
+solutions with the stated initial values, and the only ones, is `airyAi_unique`, `airyBi_unique`.
+For real `x` they are `Azurite.Airy.Ai`, `Bi` (`airyAi_ofReal`, …).
+
+Method:
+- Termwise differentiation of the complex series by `hasSum_deriv_of_summable_norm` (Weierstrass):
+  only bounds on the terms are needed, taken from the real file (`Airy.summable_fTerm`, …):
+  `hasDerivAt_tsum_of_norm_le`.
+- Scaling: `u³ = v³ ⇒ f(uz) = f(vz)`, `v g(uz) = u g(vz)` (termwise), and the same for the
+  derivatives by differentiating.
+- 9.2.8–9.2.15: with `ζ = e^{πi/6}` (`zeta12`), `i = ζ³`, `√3 = 2ζ − ζ³`, every formula is a
+  polynomial identity modulo `ζ⁴ − ζ² + 1` (plus `fg′ − f′g = 1`, `c₁c₂ = 1/(2√3π)` for the
+  Wronskians); cofactors by computer algebra, checked by `linear_combination`.
+- Decimals: interval arithmetic on `gammaOneThirdEncl` (AGM formula for `Γ(1/3)`), `∛3`, `√3`, `π`
+  in the kernel, with `c₂ = 1/(∛3 Γ(1/3))`, `c₁ = ∛3 Γ(1/3)/(2√3π)`.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 9.2.1 | `dlmf_9_2_1`, `hasDerivAt_airyAi`, `hasDerivAt_airyAiD`, `hasDerivAt_airyBi`, `hasDerivAt_airyBiD` | |
+| "All solutions are entire functions of `z`" | **`airy_solution_eq`** (a solution on a connected open set is `αf + βg` there), `airy_solution_eq_of_entire`, `airyAi_unique`, `airyBi_unique` | constancy of the Wronskians with `f`, `g` |
+| 9.2.2 | `dlmf_9_2_2` (`Ai(uz)` is a solution when `u³ = 1`) | |
+| 9.2.3–9.2.6 | `dlmf_9_2_3`–`dlmf_9_2_6`; decimals **`dlmf_9_2_3_decimals`**–**`dlmf_9_2_6_decimals`** (10 digits, kernel) | `airyC₁Encl`, `airyC₂Encl`, `isEnclPos_gammaOneThird` |
+| Table 9.2.1 (numerically satisfactory pairs) | — | qualitative; linear independence is the non-vanishing of 9.2.7–9.2.9 |
+| 9.2.7 | `dlmf_9_2_7` | `airy_wronskian_FG`, `c₁_mul_c₂_complex` |
+| 9.2.8 | `dlmf_9_2_8_upper`, `dlmf_9_2_8_lower` | Wronskian written `Ai(z)·uAi′(uz) − Ai′(z)·Ai(uz)` |
+| 9.2.9 | `dlmf_9_2_9` | |
+| 9.2.10 | `dlmf_9_2_10` | |
+| 9.2.11 | `dlmf_9_2_11_upper`, `dlmf_9_2_11_lower` (stated as `2Ai(ze^{∓2πi/3}) = …`) | |
+| 9.2.12, 9.2.13 | `dlmf_9_2_12`, `dlmf_9_2_13` | |
+| 9.2.14, 9.2.15 | `dlmf_9_2_14`, `dlmf_9_2_15` | `f(ζ²z) = f(−z)`, `g(ζ²z) = −ζ²g(−z)` |
+| 9.2.16 | `dlmf_9_2_16` (`W = w′/w`, at a point with `w(z) ≠ 0`) | |
+
+### §9.3 Graphics (`Section3.lean`) — DONE 2026-12-15
+
+The captions assert nothing beyond what is plotted. Formalized: the envelopes of Figures 9.3.1,
+9.3.2, with `M`, `N` defined here from 9.8.3, 9.8.7 (`airyM`, `airyN`); the visible growth of `Bi`
+on `x ≥ 0`; and the mirror symmetry of the surfaces of Figures 9.3.3–9.3.6.
+
+| Item | Lean | Notes |
+|---|---|---|
+| Figure 9.3.1: `M` envelopes `Ai`, `Bi` | `airyM` (9.8.3), `airyM_envelope`, `airyM_pos` (`M > 0`: no common zero, by 9.2.7) | |
+| Figure 9.3.2: `N` envelopes `Ai′`, `Bi′` | `airyN` (9.8.7), `airyN_envelope`, `airyN_pos` | |
+| Figure 9.3.1: `Bi` grows on `x ≥ 0` | `airyBi_ge` (`Bi(x) ≥ Bi(0) + √3c₂x`), `airyBiD_ge` (`Bi′(x) ≥ Bi′(0)`), `tendsto_airyBi_atTop` | positive series |
+| Figures 9.3.3–9.3.6: surfaces symmetric in `y`, phase reversed | `airyAi_conj`, `airyBi_conj`, `airyAiD_conj`, `airyBiD_conj` (`w(z̄) = conj w(z)`), `norm_airy_conj` | real coefficients |
+| Figure 9.3.1: `Ai > 0`, decreasing, `→ 0` on `x ≥ 0`; zeros on `x < 0` | — | deferred to §9.7 (asymptotics) and §9.9 (zeros) |
+
+### §9.4 Maclaurin Series (`Section4.lean`) — DONE 2026-12-15
+
+The series are the definitions of §9.2 (`Ai = Ai(0)f + Ai′(0)g`); here they are stated with DLMF's
+coefficients, using `airyProd a k = ∏_{j<k}(3j + a)` and `d_k·1·4⋯(3k−2) = (3k)!`,
+`e_k·2·5⋯(3k−1) = (3k+1)!` (`fDen_mul_airyProd`, `gDen_mul_airyProd`). All `z ∈ ℂ`, as `HasSum`.
+
+| Equation | Lean | Notes |
+|---|---|---|
+| 9.4.1 | `dlmf_9_4_1`; `hasSum_airyF`, `hasSum_airyG` | |
+| 9.4.2 | `dlmf_9_4_2`; `hasSum_airyGD`, `hasSum_airyFD` | |
+| 9.4.3 | `dlmf_9_4_3` | |
+| 9.4.4 | `dlmf_9_4_4` | |
+
+### §9.5 Integral Representations (`Section5.lean`, `Section5Real.lean`, `Section5Saddle.lean`, `Section5Reid.lean`, `Section5Bessel.lean`) — COMPLETE 2026-12-15
+
+Method:
+- Rays (`Section5`): for `ω³ = −1`, `R_ω(z) = ω∫_0^∞ exp(−s³/3 − zωs) ds` (`airyRay`) satisfies
+  `R_ω″ = zR_ω − 1` (differentiation under the integral + one integration by parts); differences of
+  rays solve Airy's equation, and their values at `0` are Γ integrals, so uniqueness (§9.2)
+  identifies them.
+- Real oscillatory integrals (`Section5Real`): `∫_0^∞ e^{i(t³/3 + xt)} dt = iR_{e^{−πi/3}}(x)`,
+  rotating `[0, R]` to the ray `t = e^{πi/6}s` with a primitive of the entire integrand
+  (`Differentiable.isExactOn_univ`) and Jordan's inequality on the arc; then real/imaginary parts.
+- Saddle point (`Section5Saddle`): the contour moved to the vertical line through `t = x^{1/2}`
+  (horizontal connectors `O(S e^{−(2/3)aS²})`), then the identity theorem on `|ph z| < π`.
+- 9.5.6, 9.5.8 (`Section5Reid`, `Section5Bessel`): for `x > 0` the integral solves `w″ = xw`
+  (one integration by parts each), is bounded on `[1, ∞)` and has a limit at `0⁺`, so it is
+  `(w(0⁺)/Ai(0)) Ai` (`airy_eq_of_bounded`: the `Bi` component is killed by `Bi → ∞` and
+  `|Ai| ≤ C` from 9.5.7); then the identity theorem on the sector (`ℜz > √3|ℑz|`, resp. the image
+  of a strip under `exp`). The constant of 9.5.8 is Legendre's duplication formula.
+
+| Equation | Lean | Notes |
+|---|---|---|
+| 9.5.1 | **`dlmf_9_5_1`** (improper, limit of `∫_0^R`) | `tendsto_airyOsc` |
+| 9.5.2 | **`dlmf_9_5_2`** (`x > 0`, limit of `∫_{−1}^R`) | substitution in 9.5.1 |
+| 9.5.3 | **`dlmf_9_5_3`** | `airyBi_eq_re` |
+| 9.5.4 | **`dlmf_9_5_4`** (rays `t = e^{∓πi/3}s`) | `airyRay`, `hasDerivAt_airyRayD` |
+| 9.5.5 | **`dlmf_9_5_5`** (`∫_{−∞}^0 = −R_{−1}`) | |
+| 9.5.6 | **`dlmf_9_5_6`** (`|ph z| < π/6`; also `z = 0`); real `airyAi_reid_real` | `airy_eq_of_bounded`, `reidJ_rel`, `abs_airyAi_le` |
+| 9.5.7 | **`dlmf_9_5_7`** (`|ph z| < π`); real `airyAi_saddle_real` | `airySaddleI` |
+| 9.5.8 | **`dlmf_9_5_8`** (`z ≠ 0`, `|ph z| < 2π/3`); real `dlmf_9_5_8_real` | `bessM_rel`, `bessel_const`, `norm_two_add_mul_ge` (`|2 + tω| ≥ 1 + ℜω/|ω|`) |
+
+### §9.6 Relations to Other Functions — DEFERRED (user, 2026-12-15)
+
+All of §9.6 (9.6.1–9.6.21: Ai, Bi and their derivatives through `J_ν`, `I_ν`, `K_ν`, `Y_ν`, `H^{(1)}_ν`,
+`H^{(2)}_ν`, and Whittaker `W` / Kummer `U`) is deferred until Chapter 10 provides the Bessel
+functions (and Chapter 13 Kummer's `U`), consistent with 6.10.4, 8.19.16, 8.21.16. Plan when it is
+taken up: 9.6.2–9.6.9 by comparing the series 10.2.2, 10.25.2 with `airyF`, `airyG`
+(`d_k = 9^k k! Γ(k + 2/3)/Γ(2/3)`, `e_k = 9^k k! Γ(k + 4/3)/Γ(4/3)`), principal branches on
+`|ph z| < 2π/3` (`(ζ/2)^{±1/3} = 3^{∓1/3} z^{±1/2}`); 9.6.10–9.6.20 by solving those linear relations;
+9.6.21 from 9.5.8 and the integral 13.4.4 of `U`.
+
+### §9.7 Asymptotic Expansions — DONE (2026-12-16)
+
+Files `Chapter9/Section7` (coefficients, χ), `Section7Taylor` (alternating Taylor bounds for cos/sin),
+`Section7Saddle` (termwise expansion of `J_j(w) = ∫_0^∞ t^{2j} e^{−wt²} cos(t³/3) dt`, Gaussian
+moments `gaussMoment_eq`), `Section7Ai`, `Section7AiD`, `Section7AiDReal`, `Section7Rot`
+(`(z e^{iθ})^c = z^c e^{icθ}`, rotated expansions, differentiated connection formulas),
+`Section7Bi`, `Section7Neg`, `Section7BiRot`. All expansions are proved as **explicit uniform
+bounds** on the normalized remainder (stronger than `O(ζ^{−n})`), with `s = sin(δ/2)`.
+
+| Eq. | Lean | Notes |
+|---|---|---|
+| 9.7.1 | `airyZeta` (def) | `airyZeta_eq`: `ζ = (2/3) w³`, `w = z^{1/2}` |
+| 9.7.2 | `airyU`, `airyV` (defs), **`dlmf_9_7_2`** (product form + recurrence) | `airyU_eq_Gamma`: `u_k = Γ(3k + 1/2)/(√π (2k)! (27/2)^k)`; `airyV_succ_eq` |
+| 9.7.3 | `airyChi` (def) | `airyChi_bounds` (Gautschi 5.6.4) |
+| 9.7.4 | **`dlmf_9_7_4`** | |
+| Table 9.7.1 | **`dlmf_table_9_7_1`** (`|χ(n) − table| < 0.005`, n = 1…20) | exact `χ(n) ∈ ℚ·π ∪ ℚ` via `airyChi_add_two` |
+| 9.7.5 | **`dlmf_9_7_5`** (`|ph z| ≤ π − δ`): remainder ≤ `u_n/(|ζ|ⁿ s^{3n+1/2})`; slit-plane form `norm_airyAiRem_le` (`c = cos(ph z/2)`) | from 9.5.7 + `Section7Saddle` |
+| 9.7.6 | **`dlmf_9_7_6`**: after `n+1` terms ≤ `(u_{n+1} + (6n+1)u_n/6)/(|ζ|^{n+1} s^{3(n+1)+1/2})` | `airyAiD_eq` (differentiated 9.5.7) |
+| 9.7.7, 9.7.8 | **`dlmf_9_7_7`**, **`dlmf_9_7_8`** (`|ph z| ≤ π/3 − δ`), same bounds | 9.2.10 at `z e^{±2πi/3}` |
+| 9.7.9–9.7.12 | **`dlmf_9_7_9`** … **`dlmf_9_7_12`** (`|ph z| ≤ 2π/3 − δ`), bound × `e^{|ℑζ|}`, `n` (resp. `n+1`) terms of each series | 9.2.14–9.2.15, `sum_split`, `cos_sub_shift` |
+| 9.7.13, 9.7.14 | **`dlmf_9_7_13_upper/_lower`**, **`dlmf_9_7_14_upper/_lower`**, bound × `(3/2) e^{|ℑζ|}` | `airyBi_rot_pi_thirds_upper/_lower` |
+| §9.7(iii), (9.7.5) | **`dlmf_9_7_5_real`** (`x > 0`: `0 ≤ (−1)ⁿ ε_n ≤` first neglected term, all `n ≥ 0`) | alternating Taylor bounds |
+| §9.7(iii), (9.7.6) | **`dlmf_9_7_6_real`** (`n ≥ 1`) | two integrations by parts `ibp_cos`, `ibp_sin`: remainder `= −(2/(√π a^{1/2})) ∫ e^{−at²} D_n (a + 1/t²)` |
+| 9.7.15 | **`dlmf_9_7_15_Ai`**, **`dlmf_9_7_15_AiD`** | `n = 0`, `n = 1` cases |
+| 9.7.18, 9.7.19 | **`dlmf_9_7_18`**, **`dlmf_9_7_19`** (`R_n = airyAiRem n`, `S_n = airyAiDRem n`) | |
+
+| 9.7.17 (Ai, row 1 and csc) | **`dlmf_9_7_17_Ai`** (`|ph z| ≤ π/3`: `|R_n| ≤ u_n/|ζ|ⁿ`, all `n ≥ 0`), **`dlmf_9_7_17_Ai_csc`** (`π/3 ≤ |ph z| < 2π/3`: `× |csc ph ζ|`) | Stieltjes representation (Nemes 2017b via `halfPlane_repr_re` in `u = ζ^{1/2}`): `2√π z^{1/4}e^{ζ}Ai(z) − 1 = −∫₀^∞ ω(y)/(ζ+y²)`, `ω = (2/√π)(3/2)^{1/6}y^{4/3}e^{−y²}Ai(r) ≥ 0` (`airyAiRem_one_repr`); `∫ω/y² = 1` (dominated convergence at `ξ → 0⁺`, `airySMom_zero`), `∫ y^{2k}ω/y² = u_k` (`airySMom_eq`, uniqueness against `dlmf_9_7_5_real`); `R_n = (−1)ⁿζ^{1−n}∫ y^{2n}g/(ζ+y²)` (`Section7Stieltjes`) |
+| 9.7.17 (Ai′, row 1 and csc) | **`dlmf_9_7_17_AiD`**, **`dlmf_9_7_17_AiD_csc`** (`n ≥ 1`, `|v_n|/|ζ|ⁿ`) | `S₁ = ∫ w̃/(ζ+y²)`, `w̃ = −(2/(√π(3/2)^{1/6}))y^{2/3}e^{−y²}Ai′(r) ≥ 0`, `∫ y^{2k}w̃ = −v_{k+1}` (`Section7StieltjesD`) |
+| §9.7(iii), (9.7.11)–(9.7.12) | `airyNegPD`, `airyNegQD` (`P̃ + iQ̃ = −2√π z^{−1/4}e^{ζ}Ai′(z)`, `z = xe^{πi/3}`), **`airyAiD_neg_eq_PQ`**, **`airyBiD_neg_eq_PQ`** (`√π Ai′(−x) = x^{1/4}(sin θ P̃ − cos θ Q̃)`, …), **`dlmf_9_7_iii_PD`** (`n ≥ 1`), **`dlmf_9_7_iii_QD`** (all `n`) | `P̃ = 1 + ∫ w̃y²/(ξ²+y⁴)`, `Q̃ = −ξ∫ w̃/(ξ²+y⁴)`; differentiated 9.2.10, 9.2.12 (`Section7StieltjesNegD`) |
+| §9.7(iii), (9.7.9)–(9.7.10) | `airyNegP`, `airyNegQ` (`P + iQ = 2√π z^{1/4}e^{ζ}Ai(z)`, `z = xe^{πi/3}`), **`airyAi_neg_eq_PQ`**, **`airyBi_neg_eq_PQ`** (`√πx^{1/4}Ai(−x) = cos θ P + sin θ Q`, …), **`dlmf_9_7_iii_P`**, **`dlmf_9_7_iii_Q`** (every `n`: sign of and bounded by the first neglected term) | `P = ∫ gξ²/(ξ²+y⁴)`, `Q = ∫ gξy²/(ξ²+y⁴)` (`Section7StieltjesNeg`) |
+
+| 9.7.17 (Ai, `χ(n + 1/6) + 1`, `|ph z| ≤ 2π/3`) | **`dlmf_9_7_17_Ai_chi`** (all `n ≥ 0`; open sector `dlmf_9_7_17_Ai_chi_open`, boundary by continuity) | `K_{−1/3}` Laplace form `Ai(x) = (Ai(0)/L) ∫₀^∞ e^{−ξ(1+v)}(v(2+v))^{−5/6} dv` (`airyAi_eq_lapM`, ODE uniqueness `airy_eq_of_bounded`) makes `g` a Gaussian mixture (`airySG_eq_mix`); terminant bound `‖∫ y^{2p−1}e^{−cy²} ζ/(ζ+y²)‖ ≤ (1+χ(p))Γ(p)/(2c^p)` (`norm_terminant_le`, Nemes Prop. B.3, via `1/(ζ+y²) = d∫e^{−(ζ+y²)dτ}`, 5.9.1, 5.12.3) (`Section7Laplace`, `Section7Terminant`, `Section7StieltjesChi`) |
+| §9.7(iii) (9.7.7), 9.7.16 (Bi) | **`dlmf_9_7_7_bound`** (`x > 0`, all `n`, factor `χ(n + 1/6) + 1`), **`dlmf_9_7_16_Bi`** | real part of `R_n(x e^{2πi/3}) = √π x^{1/4}e^{−ξ}(Bi + i Ai) − ∑u_k/ξ^k` (`airyAiRem_two_thirds`) |
+| 9.7.17 (Ai′, `χ(n) + 1`, `|ph z| ≤ 2π/3`) | **`dlmf_9_7_17_AiD_chi`** (`n ≥ 1`) | `σ = 0` needs `w̃(y)/y` as a Gaussian mixture (`airySWD_div_eq`): `s^{1/6}∫v^{−5/6}φ(v)e^{−sv} = Γ(1/6)φ(0) + ∫φ′(t)Γ(1/6, st)dt` (integration by parts, `rpow_mul_integral_lapPhi`), `Γ(1/6, x) = (1/Γ(5/6))∫w^{−1/6}e^{−x(1+w)}/(1+w)` (8.6.4), `φ(v) = (1+v)(2+v)^{−5/6}`, `φ′ > 0`; mixture closure `TermGood.mix` (`Section7Good`, `Section7StieltjesChiD`) |
+| §9.7(iii) (9.7.8), 9.7.16 (Bi′) | **`dlmf_9_7_8_bound`** (`n ≥ 1`, factor `χ(n) + 1`), **`dlmf_9_7_16_BiD`** (`χ(1) = π/2`) | `airyAiDRem_two_thirds` |
+
+| 9.7.17 row 3 (`2π/3 ≤ |ph z| < π`) | **`dlmf_9_7_17_Ai_row3`** (all `n ≥ 0`: `(u_n/|ζ|ⁿ)(√(2π(n+1/6))/|cos ph ζ|^{n+1/6} + χ(n+1/6) + 1)`), **`dlmf_9_7_17_AiD_row3`** (`n ≥ 1`, `σ = 0`) | `ph ζ = (3/2) ph z`. Connection formula 9.2.12 at `z₁ = z e^{−2πi/3}`, `z₂ = z e^{−4πi/3}`: `R_n(z) = R_n(z₂) − 2√π e^{−2πi/3} z^{1/4}e^{ζ}Ai(z₁)` (`airyAiRem_row3_eq`, `airyAiDRem_row3_eq`), `ζ(z₁) = −ζ`, `ℜζ(z₁) = |ζ||cos ph ζ|`; Laplace forms continued to `ℜξ > 0` by the identity theorem (`airyAi_zOf`, `airyAiD_zOf`, `cpow_mul_cLapF`; holomorphy of Laplace mixtures `differentiableOn_laplaceMix`); Gaussian-by-Gaussian comparison with `u_n` and `|v_n|` (`stokes_Ai_le`, `stokes_AiD_le`, `neg_airyV_mix`) via `π t^p e^{−t} ≤ √(2πp)Γ(p)/2` (`pi_mul_rpow_exp_le`, from 5.6.1); `ph z < 0` by conjugation (`Section7StieltjesRow3`) |
+
+| 9.7.22 | `airyGp` (def), **`dlmf_9_7_22`**; `airyGp_eq_terminant` (`G_p(z) = e^z F_p(z)`, via 8.22.1 `terminantF_eq_terminant`), `airyGp_bound` (`|G_q(w)| ≤ C e^{−|w|}` for `|q − |w|| ≤ A`, uniformly up to `ph w = ±π`, from `terminant_uniform` of §2.11) | |
+| 9.7.20, 9.7.21 | `airyAiRemRe`, `airyAiDRemRe` (defs of `R_{m,n}`, `S_{m,n}`; `(−1)^{n−1}` written `(−1)^{n+1}`), **`dlmf_9_7_20`**, **`dlmf_9_7_21`** (all `m`, `n`); exact integral forms `airyAiRemRe_eq` (`m < n`), `airyAiDRemRe_eq` (`1 ≤ m < n`) | Resurgence of the Stieltjes density: `g(y) = (e^{−2y²}/(πy)) P(y²)` (`airySG_eq_rem`), `w̃(y) = (ye^{−2y²}/π) Q(y²)` (`airySWD_eq_rem`), `P`, `Q` the normalized `Ai`, `Ai′`; expanding `P`, `Q` produces the `G_{n−k}(2ζ)` terms by `∫ y^{2p−1}e^{−2y²}/(ζ+y²) = πζ^{p−1}G_p(2ζ)` (`integral_gauss_div_eq_airyGp`, 8.6.4), the remainders `P_m`, `Q_m` are again Stieltjes transforms (`reexp_split`) |
+| 9.7.23 | **`dlmf_9_7_23_Ai`**, **`dlmf_9_7_23_AiD`** (every `m`; `n = ⌊2\|ζ\|⌋`; `∃ C R`, `\|R_{m,n}(z)\| ≤ C e^{−2\|ζ\|}/\|ζ\|^m` for `\|ζ\| ≥ R`, `\|ph z\| < 2π/3`) | Core estimate `norm_reexp_core_le` (partial fractions in `y` + Fubini: `\|ζ − s²\| ≥ \|ζ\|` for `ℜζ ≤ 0`) reduces to `Γ(n−m)/2^{n−m}` (`Γ(x)x^{−x} ≤ e^{1−x}`, `gMom_zero_le_exp`) and one more `G_{n−m+1}(2ζ)`; generic step `reexp_asymp`; `S_{0,n}` from `S_{1,n}`. Stated on the open sector: on `\|ph z\| = 2π/3`, `2ζ` lies on the branch cut of `Γ(1 − p, ·)`, where 9.7.20 needs the one-sided limits of `G`; the constants are uniform, so the bound extends to those limits (`Section7Reexp`) |
+
+### §9.8 Modulus and Phase — DONE except 9.8.9–9.8.12 (Bessel) (2026-12-15; Nemes bounds 2026-12-16)
+
+Files `Chapter9/Section8` (θ, ϕ, 9.8.1–9.8.19), `Section8Integral` (`M² = π^{−3/2} ∫_0^∞ t^{−1/2}
+e^{xt−t³/12} dt`), `Section8Mono` (§9.8(iii)), `Section8Asym` (9.8.20), `Section8AsymN` (9.8.21),
+`Section8PhaseGen` (expansion lemma), `Section8Phase` (9.8.22, 9.8.23). DLMF restricts to `x ≤ 0`;
+9.8.1–9.8.19 are proved for all real `x`.
+
+| Eq. | Lean | Notes |
+|---|---|---|
+| 9.8.1, 9.8.2 | **`dlmf_9_8_1`**, **`dlmf_9_8_2`** (`dlmf_9_8_1_2`) | `(Ai/M, Bi/M)` turns with speed `θ′` (`eq_sin_cos_of_rotation`) |
+| 9.8.3, 9.8.7 | `airyM`, `airyN` (defs in `Section3`), **`dlmf_9_8_3`**, **`dlmf_9_8_7`** | |
+| 9.8.4 | `airyTheta` (def: `π/6 − π⁻¹∫_0^x M⁻²`), **`dlmf_9_8_4`** (`tan θ = Ai/Bi`, continuous, `θ(0) = π/6`), `airyTheta_unique` (the continuous branch on `x ≤ 0` is unique) | |
+| 9.8.5, 9.8.6 | **`dlmf_9_8_5`**, **`dlmf_9_8_6`** | |
+| 9.8.8 | `airyPhi` (def: `−π/6 + π⁻¹∫_0^x tN⁻²`), **`dlmf_9_8_8`**, `airyPhi_unique` | |
+| 9.8.9–9.8.12 | — | DEFERRED with §9.6 (Bessel `J_{±1/3}`, `Y_{1/3}`, …) |
+| 9.8.13–9.8.19 | **`dlmf_9_8_13`** … **`dlmf_9_8_19`** | Wronskian 9.2.7 + Lagrange's identity (`airy_lagrange`) |
+| (aux) | **`airyM_sq_eq_integral`**: `M²(x) = π^{−3/2} ∫_0^∞ t^{−1/2} exp(xt − t³/12) dt`, all real `x` | `J_a′ = J_{a+1}`, `J_{5/2} = 4xJ_{1/2} + 2J_{−1/2}` (IBP), uniqueness for `y‴ = 4xy′ + 2y` by the invariant `½y″f² − y′ff′ + y(f′² − xf²)` (`airy_cubic_eq_zero`), data at 0 by duplication `Γ(1/6)`, `Γ(5/6)` |
+| §9.8(iii) | **`dlmf_9_8_iii`** (all strict; `|x|^{±1/4}` ones on `x < 0`) | `(√|x|M²)′ = −π^{−3/2}J_{5/2}/(4√|x|)`, `√|x|M² < 1/π` ⇒ `M″ > 0`; `N² − 4x²MM′ = π^{−3/2}(J_{3/2} − xJ_{5/2})/2 > 0` |
+| 9.8.20 | **`dlmf_9_8_20`** (`x < 0`, every `n ≥ 0`: `0 ≤ (−1)ⁿ R_n ≤` next term) — DLMF's remainder statement, PROVED | `airyMCoeff k = (6k−1)‼/(k! 96^k)`; alternating `expRem` |
+| 9.8.21 | **`dlmf_9_8_21`** (`n ≥ 1`: `0 ≤ (−1)^{n+1} R_n ≤ |next term|`) — PROVED | `π^{3/2}N² = π^{1/2}|x|^{1/2} + ∫ e^{xt}t^{−3/2}h(t³/12)` (`airyN_sq_integral`), `h(s) = ½(1−e^{−s}) + 3se^{−s}` |
+| 9.8.22 | **`dlmf_9_8_22`**: `θ − ⅔(−x)^{3/2} → π/4` and the four listed coefficients with `O((−x)^{−27/2})` | `airy_phase_expansion`; constant from 9.7.9/9.7.11 (`cos(θ − ζ − π/4) → 1`) and `π/6 ≤ θ − ζ ≤ π/6 + 2` |
+| 9.8.23 | **`dlmf_9_8_23`**: `ϕ − ⅔(−x)^{3/2} → −π/4`, coefficients, `O((−x)^{−27/2})` | 9.7.10/9.7.12; `−π/6 − 2 ≤ ϕ − ζ ≤ −π/6` |
+
+| §9.8(iv), 9.8.22 remainder | **`dlmf_9_8_22_bound`** (every `n`: `0 ≤ (−1)^{n+1}ε_n ≤ ζc_{n+1}/(−x)^{3(n+1)}`), `c_{k+1} = (9/4)^{k+1}m_k/π` (`airyThetaCoeff`, all `> 0`), **`airyThetaCoeff_vals`** (= DLMF's four, by uniqueness `odd_coeffs_eq_zero` against `dlmf_9_8_22`) | Nemes (2021) Thm 2.1, proof formalized: `Q(ζ) = e^{−πi/6}e^{−2iζ}Ai(z₋)/Ai(z₊)`, `z_± = (3ζ/2)^{2/3}e^{±πi/3}`, zero-free on `ℜζ ≥ 0` (`airyAi_ne_zero`, §9.9(i) by `(f′f̄)′ = (z₀+t)|f|² + |f′|²`), continuous log (`exists_log_closedRHP`), half-plane representation (`halfPlane_repr_re`, rectangle Cauchy); `θ(x) − ζ − π/4 = −(ξ/π)∫₀^∞ arctan(Ai(r)/Bi(r))/(ξ²+s²) ds` (**`nemes_theta_repr`**) (`HalfPlane`, `HalfPlaneLog`, `Section9Zeros`, `Section8NemesQ`, `Section8NemesRepr`, `Section8NemesBound`) |
+| §9.8(iv), 9.8.23 remainder | **`dlmf_9_8_23_bound`** (`0 ≤ (−1)ⁿε_n ≤ ζ|c̃_{n+1}|/(−x)^{3(n+1)}`), `c̃_{k+1} = −(9/4)^{k+1}μ_k/π` (`airyPhiCoeff`, all `< 0`), **`airyPhiCoeff_vals`** | `Q̃ = e^{πi/6}e^{−2iζ}Ai′(z₋)/Ai′(z₊)`, `ϕ − ζ + π/4 = (ξ/π)∫ arctan(−Ai′(r)/Bi′(r))/(ξ²+s²)` (**`nemes_phi_repr`**); differentiated 9.2.11 (`dlmf_9_2_11_lower_deriv`) (`Section8NemesQD`, `Section8NemesBoundD`) |
+
+**Deferred**: 9.8.9–9.8.12 (Bessel, with §9.6). **Repair note (2026-12-16)**: the ϕ half of
+`Section8Phase` (`airyPhiD`, `tendsto_airyPhiD`, `dlmf_9_8_23`) had silently not been written
+(an earlier append dropped the file's closing `end`, so later `end`-anchored appends were no-ops);
+restored from the session scripts. The same failure had dropped `coulombEigenvalue`,
+`dlmf_1_18_viii_coulomb`, `integral_coulombFun_mul` from `Chapter1/Section18Coulomb`; restored too.
+
+### §9.9 Zeros — DONE for the real zeros (2026-12-16); complex zeros, `t^{−10}` terms, tables deferred
+
+Files `Chapter9/Section9Zeros` (complex), `Section9Real` (real zeros).
+
+| Eq. / statement | Lean | Notes |
+|---|---|---|
+| §9.9(i) "`Ai(z)`, `Ai′(z)` have no other zeros" | **`airyAi_ne_zero`**, **`airyAiD_ne_zero`** (`ℜz ≥ 0` or `ℑz ≠ 0`) | ray argument `(f′f̄)′ = (z₀+t)\|f\|² + \|f′\|²` |
+| §9.9(i) real zeros: infinitely many, all negative, ascending modulus | `airyZeroA`, `airyZeroAD`, `airyZeroB`, `airyZeroBD` (= `θ⁻¹(kπ)`, `ϕ⁻¹((k−1)π)`, `θ⁻¹((k−½)π)`, `ϕ⁻¹((k−½)π)` on `(−∞,0]`, `invIic`); **`airyAi_eq_zero_iff`**, **`airyAiD_eq_zero_iff`**, **`airyBi_eq_zero_iff`**, **`airyBiD_eq_zero_iff`** (`f(x) = 0 ↔ ∃ k ≥ 1, x = zero_k`), `airyZero*_spec` (`< 0`), `airyZero*_lt_succ` | `θ`, `ϕ` strictly decreasing on `(−∞,0]`, `θ(0) = π/6`, `ϕ(0) = −π/6`, unbounded by 9.8.22/9.8.23 (`airyTheta_ge`, `airyPhi_ge_neg`); signs on `x ≥ 0` (`airyAi_pos_of_nonneg`, `airyBi_pos_of_nonneg`, `airyBiD_pos_of_nonneg`, `airyPhi_neg_of_nonneg`) |
+| 9.9.1, 9.9.2 | **`dlmf_9_9_1`**, **`dlmf_9_9_2`** | by construction |
+| 9.9.3, 9.9.4 | **`dlmf_9_9_3`**, **`dlmf_9_9_4`** | Wronskian 9.2.7 (`airy_wronskian_real`) |
+| 9.9.5 | **`dlmf_9_9_5`** (`airyZeroACont`, `airyZeroADCont`: `k` real; `hasDerivAt_airyZeroACont` `= −π²M²`, `hasDerivAt_airyZeroADCont` `= π²N²/a′`) | `continuousAt_invIic`, `HasDerivAt.of_local_left_inverse` |
+| 9.9.6, 9.9.10, 9.9.18 | **`dlmf_9_9_6`**, **`dlmf_9_9_10`** (`a_k`, `b_k = −T(t)`; `T(t) = t^{2/3}·zeroT(t^{−2})` through `t^{−8}`, error `O(t^{2/3−10})`) | `x(t) = θ⁻¹(⅔t + π/4)` (`airyThetaX`), `v = \|x\|^{3/2}` satisfies `t = G(v) + O(v^{−9})` (9.8.22, `n = 4`, `airyThetaV_err`); `inv_asymp` (`G` increasing, polynomial `p` with `p⁸ + a₁sp⁶ + … − p⁷ = s⁵R`), `twothirds_asymp` (`T³ − p² = s⁵R₂`, `abs_sub_le_of_pow`) (`Section9Asym`) |
+| 9.9.8, 9.9.12, 9.9.19 | **`dlmf_9_9_8`**, **`dlmf_9_9_12`** (`a′_k`, `b′_k = −U(t)`) | same with `ϕ` (9.8.23, `airyPhiV_err`) |
+| 9.9.7, 9.9.11, 9.9.20 | **`dlmf_9_9_7`**, **`dlmf_9_9_11`** (`Ai′(a_k)`, `Bi′(b_k) = (−1)^{k−1}V(t)`) | `1/(πM) = π^{−1/2}v^{1/6}D^{−1/2}`, `D = πM²\|x\|^{1/2} = 1 + O(v^{−2})` (9.8.20, `n = 5`); `sixth_asymp_V` (sixth powers, `p − V⁶D_p³ = s⁵R`) and 9.9.3 |
+| 9.9.9, 9.9.13, 9.9.21 | **`dlmf_9_9_9`**, **`dlmf_9_9_13`** (`Ai(a′_k) = (−1)^{k−1}W(t)`, `Bi(b′_k) = (−1)^k W(t)`) | 9.8.21, `sixth_asymp_W`, 9.9.4 |
+| 9.8.22, 9.8.23 fifth terms (not printed by DLMF) | **`airyThetaCoeff_four`** (`c₅ = 1683480621875/2415919104`), **`airyPhiCoeff_four`** (`c̃₅ = −1838183317201/2415919104`), `airyTheta_five`, `airyPhi_five` (five terms, error `O((−x)^{−33/2})`) | `airy_phase_expansion5` (`W = P(u) + O(u⁶)`, `phase_deriv_bound5`), 9.8.20/9.8.21 with `n = 6` (`airyW_theta_approx6`, `airyW_phi_approx6`, factor 37/35); coefficients by uniqueness `odd_coeffs_eq_zero 5` against Nemes's bounds (`Section8Phase5`) |
+| 9.9.18–9.9.21 `t^{−10}` terms | **`dlmf_9_9_6_t10`**, **`dlmf_9_9_10_t10`** (`T`: `162375596875/334430208`), **`dlmf_9_9_8_t10`**, **`dlmf_9_9_12_t10`** (`U`: `−91145884361/191102976`), **`dlmf_9_9_7_t10`**, **`dlmf_9_9_11_t10`** (`V`: `144198303734375/42807066624`), **`dlmf_9_9_9_t10`**, **`dlmf_9_9_13_t10`** (`W`: `−204449051051945/65229815808`); errors `O(t^{α−12})` | the §9.9(iv) machinery with one more term: `phaseG6`, `inv_asymp6`, `twothirds_asymp6`, `modD6`, `modD6_pert`, `sixth_asymp_V6`, `sixth_asymp_W6`; 9.8.22/9.8.23 with `n = 5` (using the fifth coefficients), 9.8.20/9.8.21 with `n = 6`; identities `E(s) = s⁶R(s)` (`Section9Asym6Poly`, `Section9Asym6`). All four printed coefficients reproduced |
+
+| §9.9(i) location of complex zeros | **`airyBi_zero_abs_arg`**, **`airyBiD_zero_abs_arg`** (non-real zeros of `Bi`, `Bi′` lie in `π/3 < \|ph z\| < π/2`) | ray monotonicity `Im(e^{iβ}f′f̄)′ = sin(3α+β) r\|f\|² + sin β\|f′\|²` (`ray_ne_zero`, `ray_ne_zero'`, borderline `ray_ne_zero_strict`) (`Section9Complex`) |
+| §9.9(i) `β_k` | **`airyBeta`**, **`airyBi_eq_zero_iff_upper`** (zeros of `Bi` with `ℑz > 0` are exactly `β_k`, `k ≥ 1`), `airyBi_eq_zero_iff_lower` (conjugates), **`norm_airyBeta_lt`** (ascending modulus), `arg_airyBeta`, **`airyBi_complex_zeros_infinite`** | complex phase `Θ = π/4 + ζ + Φ` (`airyThetaC`), `Bi(z₊) = iAi(z₊)(1 − 2e^{2iΘ})` (`airyBi_airyZp`), zeros ⟺ `Θ = kπ + (i/2) ln 2`; complex Nemes representation `nemesPhi_eq_integral`, `0 ≤ α ≤ π/6`, Lipschitz `π/(6m)`, `ℜΦ ∈ [−π/6, 0]`, `\|ℑΦ\| ≤ π\|ℑζ\|/(6\|ζ\|)`; contraction on `2 ≤ ℜζ, 0 ≤ ℑζ ≤ 1` (`Section9ComplexPhase`, `Section9ComplexZeros`) |
+| 9.9.14 | **`dlmf_9_9_14`** (`β_k = e^{πi/3}T(t_k)` through `t^{−10}`, error `O(\|t\|^{2/3−12})`, `t_k = (3π/8)(4k−1) + (3/4)i ln 2`) | complex 9.8.22 (`norm_nemesPhi_rem_le`, `norm_airyThetaC_G_le`), complex inversion `inv_asympC` (`G₆` expanding outside a disc), `twothirds_asympC` (cubes near 1) (`Section9ComplexAsym`, `Section9ComplexInv`, `Section9ComplexBeta`, `Section9Asym6PolyC`) |
+
+| 9.9.15 | **`dlmf_9_9_15`** (`Bi′(β_k) = (−1)^k √2 e^{−πi/6} V(t_k)`, `V` through `t^{−10}`, error `O(\|t\|^{1/6−12})`, `airyBetaV`) | `Θ′ Ai(z₋)Ai(z₊) = Y′/(4π)` (differentiate `e^{2iΘ}`, Wronskian 9.2.8, `deriv_airyThetaC_mul`); at a zero `Bi′(β)² = 2e^{−πi/3}Θ′/(πY′)` (`airyBiD_airyBeta_sq`, 9.2.7); `Θ′ = G₆′(3ζ/2) + O(\|ζ\|^{−12})` by a Cauchy estimate (`norm_deriv_airyThetaC_sub_le`); cubes near 1 with `zeroHTheta6C_id`, `zeroV6C_H_id`; sign from rotated 9.7.5 (`tendsto_piBX`, `airyBetaT_phase`) (`Section9ComplexBetaD`, `Section9ComplexBetaV`) |
+
+**§9.9 complex zeros of `Bi`, `Bi′` — plan (2026-12-16; A–D done for `Bi`; E deferred)**:
+- A. Location (`Section9Complex`): on a ray `z = re^{iα}`, `Im(e^{iβ}f′f̄)′ = sin(3α+β) r|f|² + sin β |f′|²`
+  for `f = Bi` (and `Im(e^{iβ}f f̄′)′ = sin(α+β)|f′|² + r sin(β−2α)|f|²` for zeros of `Bi′`); suitable `β`
+  exclude `0 < |ph z| ≤ π/3` and `π/2 ≤ |ph z| < π`.
+- B. Counting/indexing: `z = airyZp ζ`, `Bi(z) = 2e^{−πi/6}Ai(z₋) + iAi(z₊)` (9.2.11), so `Bi(z) = 0 ⟺
+  Θ(ζ) := π/4 + ζ + nemesPhi ζ = kπ + (i/2)ln 2`; complex Nemes representation `Φ(ζ) = −(ζ/π)∫α/(ζ²+s²)`,
+  `0 ≤ α ≤ π/6` ⇒ `|Φ′| ≤ π/(6|ζ|)`, `ℜΦ ∈ [−π/6, 0]`: no zeros for `ℜζ < 2`, injective + contraction on
+  `ℜζ ≥ 2, 0 ≤ ℑζ ≤ 1` ⇒ exactly one zero `β_k` per `k ≥ 1`, `|β_k|` increasing.
+- C. 9.9.14: complex 9.8.22 remainder (same moments, `|ζ² + s²| ≥ (|ζ|² + s²)/√2`), complex inversion
+  (`ℜG′ ≥ 1/2` on `ℜv ≥ W₀`), cube comparison in a sector.
+- D. 9.9.15: `Bi′(β) = 1/(πAi(β))` (Wronskian), `4Ai(z₋)Ai(z₊) = π^{−3/2}∫t^{−1/2}e^{−wt−t³/12}` (identity
+  theorem), complex 9.8.20; sign of the square root from 9.7.5.
+- E. 9.9.16–9.9.17 with `ϕ` (Nemes QD), `Bi(β′) = −1/(πAi′(β′))`, complex 9.8.21.
+  **DEFERRED (user, 2026-12-16) until AzFloat implementations of the Airy functions exist**: the
+  counting/indexing of `β′_k` (and hence 9.9.16–9.9.17). For `k ≥ 2` the argument of B works with
+  `Θ_D = −π/4 + ζ + nemesPhiD ζ`, zeros ⟺ `Θ_D = (k−1)π + (i/2) ln 2`; for the first zero
+  (`|ζ| ≈ 0.35–0.6`) the Lipschitz bound `π/(6|ζ|)` exceeds 1 — needs certified bounds on
+  `β(s) = arctan(−Ai′/Bi′)` near `s = 0` (e.g. `β(s) ≤ (π/6)e^{−s}`, numerically true).
+
+**Deferred (§9.9)**: the
+complex zeros of `Bi`, `Bi′` (§9.9(i) "infinite number of complex zeros in `π/3 < \|ph z\| < π/2`", `β_k`,
+`β′_k`, 9.9.14–9.9.17: need a Rouché/argument-principle count and complex asymptotics); Tables 9.9.1–9.9.4
+(numerics); §9.9(iv) references (Fabijonas–Olver, Pittaluga–Sacripante error bounds).
+
+### §9.10 Integrals — DONE (2026-12-16); erratum 9.10.7
+
+Files `Chapter9/Section10` (primitives), `Section10Mellin`, `Section10Laplace`, `Section10LaplaceNeg`,
+`Section10Scorer`, `Section10AsymPos`, `Section10AsymNeg`, `Section10Stieltjes`, `Section10Plemelj`,
+`Section10StieltjesBi`, `Section10Repeated`. Improper integrals `∫^∞`, `∫_{−∞}` are stated as limits
+(`Tendsto … atTop`) or as Lebesgue integrals over `Ioi` where absolutely convergent; principal values as
+`lim_{ε→0+}(∫₀^{x−ε} + ∫_{x+ε}^∞)` (§1.4(v)).
+
+| Eq. | Lean | Notes |
+|---|---|---|
+| 9.10.1–9.10.3 | **`dlmf_9_10_1`**, **`dlmf_9_10_2`**, **`dlmf_9_10_3`** (complex `z`) | Scorer functions from their DLMF definitions 9.12.4/9.12.5: `scorerGi`, `scorerHi` (with `scorerGiD`, `scorerHiD`, `hasDerivAt_scorerGi/Hi`), using `∫_z^∞ Ai = 1/3 − ∫_0^z Ai` (`airyAiTail`), `∫_{−∞}^z Ai = 2/3 + ∫_0^z Ai` (`airyAiHead`), `∫_{−∞}^z Bi = ∫_0^z Bi` (9.10.11, 9.10.12); real-axis bridges `airyAiTail_ofReal`, `tendsto_airyAiHead_ofReal`, `tendsto_airyBiPrim_ofReal`; Wronskian 9.2.7 (`Section10Scorer`) |
+| 9.10.4 | **`dlmf_9_10_4`** (`IsEquivalent atTop`) | l'Hôpital `0/0` at `∞` (`HasDerivAt.lhopital_zero_atTop_on_Ioi`) with `Ai(x)/(e^{−ξ}/(2√π x^{1/4})) → 1` (9.7.5 real bounds) (`Section10AsymPos`) |
+| 9.10.5 | **`dlmf_9_10_5`** | l'Hôpital `∞/∞` at `∞` proved here (`tendsto_div_of_deriv_atTop`), `Bi(x)√π x^{1/4}e^{−ξ} → 1` (`dlmf_9_7_7_bound`) |
+| 9.10.6 | **`dlmf_9_10_6`** (`=O[atBot] \|x\|^{−9/4}`) | three integrations by parts `∫_a^b A = [A′/t + A/t² + 2A′/t⁴] + 8∫A′/t⁵` for any solution bounded on `(−∞,0]` (`integral_eq_ibpF`, `abs_head_sub_ibpF_le`, energy bound `\|A′(−t)\| ≤ c√t`), then 9.7.9/9.7.10 on the real axis (`airyAi_neg_real_approx`, `airyAiD_neg_real_approx`) (`Section10AsymNeg`) |
+| 9.10.7 | **`dlmf_9_10_7`** (corrected sign), **`dlmf_9_10_7_printed_false`** | ERRATUM: the leading term is `−π^{−1/2}(−x)^{−3/4} sin(⅔(−x)^{3/2} + π/4)`; the printed `+` fails (`docs/dlmf_errata.md`) |
+| 9.10.8–9.10.10 | **`dlmf_9_10_8`**, **`dlmf_9_10_9`**, **`dlmf_9_10_10`** | generic solution `w`, primitives `airyAiPrim`, `airyBiPrim` (`Section10`) |
+| 9.10.11 | **`dlmf_9_10_11_pos`** (`∫_{Ioi 0} Ai = 1/3`), **`dlmf_9_10_11_neg`** (`lim ∫_{−R}^0 Ai = 2/3`) | Mellin 9.10.17 at `α = 1`; Abel limit of 9.10.15 at `p → 0⁺` (`tendsto_laplace_of_tendsto_integral`) after proving convergence of the improper integral (`exists_tendsto_integral_neg`) |
+| 9.10.12 | **`dlmf_9_10_12`** | as 9.10.11 with 9.10.16 |
+| 9.10.13 | **`dlmf_9_10_13`** (`ℜp > 0`) | `F = negLap Ai + G(−p)` satisfies `F′ = p²F`; constant from `p → 0⁺` |
+| 9.10.14 | **`dlmf_9_10_14`** (all `p ∈ ℂ`) | `G′ = Ai′(0) + qAi(0) − q²G`; Kummer series solve it (`airyLapR`) (`Section10Laplace`) |
+| 9.10.15, 9.10.16 | **`dlmf_9_10_15`**, **`dlmf_9_10_16`** (`ℜp > 0`; `Γ(a, p³/3)` continued as `incGammaUpperW a (3 ln p − ln 3)`, `airyLapW`) | generic bounded solution (`negLap_eq`): both sides solve `K′ = A′(0) − pA(0) + p²K`, agree as `p → ∞` (`Section10LaplaceNeg`) |
+| 9.10.17 | **`dlmf_9_10_17`** (`ℜα > 0`) | contour 9.5.4, Fubini, `Γ(a)z^{−a}`, identity theorem (`Section10Mellin`) |
+| 9.10.18 | **`dlmf_9_10_18`** (`z ≠ 0`, `\|ph z\| < 2π/3`) | substitution `t = (3/2)^{2/3}y^{4/3}` turns the integral into `(4√π/9)J₀(ζ)` of the §9.7 Stieltjes representation (`integral_airyStF`), and `ζJ₀(ζ) = 2√π z^{1/4}e^{ζ}Ai(z)` (`airyAiRem_eq_airySJ`, `n = 0`) (`Section10Stieltjes`) |
+| 9.10.19 | **`dlmf_9_10_19`** (`x > 0`; PV exists and `Bi(x) = (3x^{5/4}e^{ξ}/(2π))·PV`) | `Bi(x) = 2ℜ(e^{πi/6}Ai(xe^{2πi/3}))` (9.2.10), 9.10.18 on `x e^{iθ}`, `θ → 2π/3⁻`; a general Sokhotski–Plemelj theorem on `(0,∞)` (`plemelj_pv`: the PV exists; `plemelj_tendsto`: `∫f/(D + η) → PV − kπi` for `η → 0` in `\|ℜη\| ≤ ℑη`), window split `f = (f − kD′) + kD′` with `∫D′/(D + η) = log(D + η)` (`Section10Plemelj`, `Section10StieltjesBi`) |
+| 9.10.20, 9.10.21 | **`dlmf_9_10_20`**, **`dlmf_9_10_21`** | `repeated_integral_eq` (`Section10`) |
+| 9.10.22 | **`dlmf_9_10_22`** (the repeated improper integrals `airyRepInt` exist for `t ≥ 0`; value at `0`) | `Ai(−t) = 2ℜ(e^{πi/3}Ai(te^{πi/3}))` (9.2.12); tails `airyTail` (`T_{k+1}(w) = ∫₀^∞ T_k(w + s)ds`) holomorphic on `ℜw > 0` with `T′_{k+1} = −T_k` and envelope `(1+\|v\|)^{−1/4−k/2}e^{−ℜζ}` (`re_airyZeta_add_ge`: `ℜζ(v+s) ≥ ℜζ(v) + ((\|v\|+s)^{3/2} − \|v\|^{3/2})/3`); `ℜζ = 0` on the ray, so `I_k(R) → 0`; `T_n(0) = ∫₀^∞ s^{n−1}/(n−1)! Ai` by parts, then 9.10.17 (`Section10Repeated`) |
+
+### §9.11 Products — DONE except 9.11.3 (2026-12-16; 9.11.3 deferred with §9.6, Bessel)
+
+Files `Chapter9/Section11` (differential equation, Wronskian, indefinite integrals, 9.11.19),
+`Section11Muldoon` (9.11.4), `Section11Square` (`Ai²` as an integral of `Ai`), `Section11Mellin` (9.11.15),
+`Section11Fourth` (9.11.18), `Section11Laplace` (`∫e^{px}Ai²`), `Section11Cubic` (improper `∫_{−∞}^0` of
+products of three solutions, Abelian bridge), `Section11Contour` (contour deformation), `Section11Rep`
+(`Ai`, `Bi` on vertical half-lines), `Section11Cube` (9.11.16, 9.11.17). Solutions of 9.2.1 are pairs `(w, w′)` with `HasDerivAt`; indefinite integrals
+are `HasDerivAt` statements; `𝒲` is `wronskian`/`wronskianN` of §1.13.
+
+| Eq. | Lean | Notes |
+|---|---|---|
+| 9.11.1 | **`dlmf_9_11_1`** (`w₁w₂`), **`dlmf_9_11_1_examples`** (`Ai²`, `AiBi`, `Ai(z)Ai(ze^{∓2πi/3})`), **`dlmf_9_11_1_M`** (`M²`, real) | `airyProdD`, `airyProdDD` |
+| 9.11.2 | **`dlmf_9_11_2`** (`wronskianN ![Ai², AiBi, Bi²] = 2π^{−3}`) | `π = 1/𝒲{Ai, Bi}` (`airy_pi_eq`) |
+| 9.11.3 | — | NOT DONE: needs `J₀` (only the series `besselJ0` of §3.5 exists) and a conditionally convergent oscillatory integral; with §9.6 (Bessel) |
+| 9.11.4 | **`dlmf_9_11_4`** (all `z ∈ ℂ`) | moments `muldoonI k` entire, `I_k′ = I_{k+1}`, `I₃ − 4zI₁ − 2I₀ = 0` (integrand `−4 d/dt[t^{1/2}e^{zt−t³/12}]`); entire solutions of 9.11.1 with zero data vanish (`ode3_eq_zero`: `w^{(n+3)}(0) = (4n+2)w^{(n)}(0)`, Taylor series); initial values by duplication + reflection (`muldoon_const_*`) |
+| 9.11.5–9.11.10 | **`dlmf_9_11_5`** … **`dlmf_9_11_10`** | product rule; all six printed primitives verified |
+| 9.11.11 | **`dlmf_9_11_11`** (`w₁ ≠ 0`, `𝒲 ≠ 0`, `f` differentiable at `w₂/w₁`) | `𝒲` constant (`wronskian_airy_const`) |
+| 9.11.12–9.11.14 | **`dlmf_9_11_12`** (`Ai ≠ 0`), **`dlmf_9_11_13`** (`Ai ≠ 0`, `Bi/Ai ∈ slitPlane`), **`dlmf_9_11_14`** (`Ai² + Bi² ≠ 0`) | |
+| 9.11.15 | **`dlmf_9_11_15`** (`ℜα > 0`) | `Ai²(x) = (c/π)∫₀^∞ Ai(c(x+t²))dt`, `c = 4^{1/3}`, `x ≥ 0` (`airyAi_sq_eq_sqInt`: both solve 9.11.1 (`sqInt_ode`), equal data at `0` via 9.10.17 (`sqInt_airy_zero`), real uniqueness by an energy estimate (`ode3_eq_zero_real`)); `t² = xr`, Fubini, scaled Mellin 9.10.17 (`mellin_airyAi_scale`), beta 5.12.3 |
+| 9.11.16, 9.11.17 | **`dlmf_9_11_16`**, **`dlmf_9_11_17`** (`lim_{R→∞} ∫_{−R}^R`) | regularize by `e^{εx}`: `∫e^{px}Ai² = e^{p³/12}(π/p)^{1/2}/(2π)` (`laplace_airyAi_sq`, from `Ai² = (c/π)∫Ai(c(x+t²))dt` on all of `ℝ` + 9.10.13); `Ai = ℜK_c/π`, `Bi = (∫_{−∞}^c e^{s³/3−xs} + ℑK_c)/π` with `K_c(x) = ∫_0^∞ e^{(c−iτ)³/3 − x(c−iτ)}dτ` (rays of 9.5.4/9.5.5 deformed, `deform_lower`: primitives on balls inside `ℜu + ℑu < ε`); Fubini gives `∫_0^∞ h_ε(c−iτ)dτ` and `∫_{−∞}^c h_ε`, `h_ε(u) = e^{u³/3}L(ε−u)`; deform to the ray `c + re^{−πi/3}`, `c = ε/2`, dominated convergence `ε → 0⁺`; `Q = ∫e^{−t³/4}(π/t)^{1/2}/(2π) = √3Γ²(1/3)/(6π)`; improper integrals converge by `W = (S/(3x))′ + S/(3x²) − (2/3)[(T/x²)′ + 2T/x³]` (`exists_tendsto_integral_neg_triple`), Abelian bridge `tendsto_integral_symm_of_abel` |
+| 9.11.18 | **`dlmf_9_11_18`** | Mellin–Parseval: `mellinInv_mellin_eq` on `ℜα = ½` with 9.11.15; `M(½+iy)M(½−iy) = sinh(πy/3)/(12πy cosh πy)` (reflection formula, `airySqMellin_mul_conj`); `∫_ℝ sinh(πy/3)/(y cosh πy) = ln 3` (`integral_sinh_div_mul_cosh`: Fubini with Table 1.14.1 row 7 at `x = 0`, `∫₀^{π/3} sec(s/2) = ln 3`) |
+| 9.11.19 | **`dlmf_9_11_19`** | primitives `−π arctan(Ai/Bi)`, `π arctan(Ai′/Bi′)`; `Ai, Ai′ → 0` at `+∞` (`tendsto_airyAi_atTop`, `tendsto_airyAiD_atTop`) |
+
+Prose: "numerically satisfactory triads … §9.7" (not formalized, numerics); the Dirac-delta representation
+(§1.17(ii)) and the references (Reid, Albright, Gordon, Prudnikov, Laurenzi, Vallée–Soares) are pointers.
+
+### §9.12 Scorer Functions — DONE except deferrals (2026-12-16; deferred: 9.12.22–9.12.23 with §9.6, complex-zero simplicity (user, 2026-12-16), decimals of the `Gi′` zero until AzFloat Scorer)
+
+Files `Chapter9/Section12` (equation, initial values, connection formulas), `Section12Int` (integral
+representations), `Section12Series` (Maclaurin), `Section12Asym` (9.12.25–9.12.29), `Section12Log` (9.12.30,
+9.12.31), `Section12Mellin` (9.12.24), `Section12Zeros`, `Section12ZerosGi` (§9.12(ix)). `Gi = scorerGi`, `Hi = scorerHi` (`Section10Scorer`, defined by 9.12.4
+and 9.12.5). Uniqueness for 9.12.1 (`airy_inhom_eq`): two solutions with equal data at `0`. Connection
+formulas reduce to identities in `ζ = e^{πi/6}` modulo `ζ⁴ − ζ² + 1`. Asymptotic expansions carry explicit
+remainder bounds (stronger than `∼`).
+
+| Eq. | Lean | Notes |
+|---|---|---|
+| 9.12.1 | **`dlmf_9_12_1`** | `Gi″ = zGi − 1/π`, `Hi″ = zHi + 1/π` (`hasDerivAt_scorerGiD`, `hasDerivAt_scorerHiD`) |
+| 9.12.2 | **`dlmf_9_12_2`** (`𝒲{w₁, w₂} ≠ 0`), **`dlmf_9_12_2_converse`** | `airy_inhom_eq` |
+| 9.12.3 | **`dlmf_9_12_3`** | rotations `a Hi(cz)`, `c³ = 1` |
+| 9.12.4, 9.12.5 | **`dlmf_9_12_4`** (real), **`dlmf_9_12_5`** (real, limit form) | definitions of `Section10Scorer` |
+| 9.12.6, 9.12.7 | **`dlmf_9_12_6`**, **`dlmf_9_12_7`** (with the decimals) | from 9.2.5, 9.2.6 decimals / 3 |
+| 9.12.8–9.12.10 | — | numerically satisfactory sets: qualitative (§2.7(iv)), not formalized |
+| 9.12.11–9.12.14 | **`dlmf_9_12_11`**, **`dlmf_9_12_12`**, **`dlmf_9_12_13_upper/_lower`**, **`dlmf_9_12_14_upper/_lower`** | `airy_inhom_eq` + `linear_combination (q) * zeta12_cyclotomic` (cofactors by polynomial division) |
+| 9.12.15–9.12.18 | **`dlmf_9_12_15`** … **`dlmf_9_12_18`** (`HasSum`) | 9.12.17/18: termwise integration of 9.12.20 (`hasSum_scorerMoment`, dominated convergence); 9.12.15/16 from 9.12.12 (`cos_gi_coeff`) |
+| 9.12.19 | **`dlmf_9_12_19`** (improper, limit form) | 9.5.3 − 9.12.20 |
+| 9.12.20 | **`dlmf_9_12_20`**, `scorerHiD_eq_integral` | `Hi = −R_{−1}/π` (ray integral of §9.5), uniqueness |
+| 9.12.21 | **`dlmf_9_12_21`** | `Gi = (R_{e^{πi/3}} + R_{e^{−πi/3}})/(2π)` (9.5.5) |
+| 9.12.22, 9.12.23 | — | DEFERRED with §9.6 (`K_{1/3}`) |
+| 9.12.24 | **`dlmf_9_12_24`** (`ℜt = c ∈ (−1, 0)`, `z ≠ 0`, `|ph(−z)| < 2π/3`; `e^{πi}z = −z`, principal branch; DLMF states no domain) | real axis: `Hi(−x) = R₁(x)/π`, Mellin transform `Γ(s)3^{−(s+2)/3}Γ((1−s)/3)/π` (`mellin_airyRay`), `mellinInv_mellin_eq` on `ℜs = −c` (vertical integrability: `Γ(s)` integrable, `Γ((1−s)/3)` bounded), `t = −s` (`scorerHi_neg_eq_MB`); continuation: `|Γ(1/3+t/3)Γ(−t)| ≤ C(1+|y|)e^{−2π|y|/3}` from `norm_Gamma_eq_mul_exp` (`norm_scorerMB_gamma_le`), holomorphy on the sector (`differentiableOn_scorerMB`, `differentiableOn_integral_of_holo`), identity theorem (`eqOn_of_seq`) |
+| 9.12.25–9.12.28 | **`dlmf_9_12_25`** … **`dlmf_9_12_28`**: remainder after `n` terms `≤ (3n+m)!/(π3ⁿn!(|z| sin(3δ/4))^{3n+m+1})` | Watson's lemma on the ray `arg t = −ph(−z)/4` (`scorer_rotate`, `scorerMoment_asym`), `|e^{−x} − ∑_{k<n}(−x)^k/k!| ≤ |x|ⁿ/n!` on `ℜx ≥ 0` (`norm_expNegRem_le`); Gi via 9.12.12 |
+| 9.12.29 | **`dlmf_9_12_29`** (`δ ≤ π/3`): 9.12.27 bound + `|e^ζ/(√π z^{1/4})|` × 9.7.5 bound | 9.12.14 + `airyAi_rot_eq` (`ζ e^{∓πi} = −ζ`) |
+| 9.12.30 | **`dlmf_9_12_30`** (`∫_0^z` along the segment, `scorerGiInt`) | 9.12.12: `½∫_0^{ζ²z}Hi(−t) + ½∫_0^{ζ^{10}z}Hi(−t)` |
+| 9.12.31 | **`dlmf_9_12_31`** (`scorerHiNegInt`), remainder `≤ (3m+2)!/(π3^{m+1}(m+1)!(|z| sin(3δ/4))^{3m+3})` | Fubini: `π∫_0^z Hi(−t) = ∫_0^∞ e^{−s³/3}(1 − e^{−zs})/s`; rotate; Frullani part `ln b − (ln a)/3 + 2γ/3` (`frullani_cube_lin`; `∫(e^{−u³} − e^{−u})/u = 2γ/3` from `(Γ(1+s/3) − Γ(1+s))/s → 2γ/3`); Watson part (`logWatson`) |
+| §9.12(ix) | **`dlmf_9_12_ix_Hi`** (no real zeros of `Hi`, `Hi′`), **`dlmf_9_12_ix_Gi`** (`Gi(x) ≠ 0`, `x ≥ 0`) | 9.12.20, 9.12.4 |
+| §9.12(ix), `Gi′` | **`dlmf_9_12_ix_GiD`** (exactly one zero on `x ≥ 0`, in `(0, 4)`, simple) | `h = Gi′`: `h″ = xh + Gi`, `Gi > 0` ⇒ no local max with `h ≥ 0` (`not_isLocalMax_of_deriv`); `h(0) = Bi′(0)/3 > 0`, `h < 0` on `[4, ∞)` (9.12.26, one term) |
+| §9.12(ix), negative zeros | **`dlmf_9_12_ix_Gi_neg`**, **`dlmf_9_12_ix_GiD_neg`** (zeros below every `X`), **`dlmf_9_12_ix_neg_infinite`** | `Gi = M cos θ − Hi`, `Gi′ = N cos φ − Hi′` (9.12.11, 9.8.2, 9.8.6), `Hi ≤ 1/(π|x|)`, `Hi′ ≤ 1/(πx²)`, `√|x|M² ≥ c₀` (`airyMScaled` monotone), `N² ≥ 1/(π²M²) ≥ √|x|/π`; generic `exists_zero_below` |
+| §9.12(ix), interlacing, real simplicity | **`dlmf_9_12_ix_interlace`** (both directions + no common zero), **`dlmf_9_12_ix_Gi_simple`**, **`dlmf_9_12_ix_GiD_simple`** (all real zeros) | Rolle; `Bi > 0` on `[−1, 0]` (`Bi(c) ≥ (5/6)Bi(0) − Bi′(0)`, decimals 9.2.5–9.2.6) ⇒ `Gi′ ≥ Bi′(0)/3` there; energy `Bi′² − xBi² ≥ Bi′(0)²` ⇒ `xGi > 1/π` at zeros `x ≤ −1` of `Gi′` with `Gi < 0` (`giDR_zero_curv`), double zeros impossible; `not_zero_zero_of_deriv_pos` |
+| §9.12(ix), rest | — | DEFERRED (user, 2026-12-16): simplicity of the complex zeros of `Gi`, `Hi` (real zeros: done above; `Hi` has none); the decimals `0.60907 54170 7` of the `Gi′` zero (AzFloat enclosure of 9.12.16). Source status (Gil–Segura–Temme, CWI report MAS-R0222 = J. Approx. Theory 120 (2003), read 2026-12-16): they say the simplicity of all real or complex zeros "does not follow from the inhomogeneous differential equations" and prove none of it; complex zeros get only asymptotic expansions (§§4–5) and numerical tables. The interlacing is their Conjecture 3, simplicity of negative real `Gi` zeros is numerical, Lemma 10 (`Gi′` negative zeros simple) assumes Conjecture 3, Lemma 12 (one positive `Gi′` zero) uses a numerically observed fact. All of these real-axis statements are now proved here. Complex-zero simplicity has no proof in the literature we know |
+
+### §9.13 Generalized Airy Functions — (ii) DONE, (i) DEFERRED with §9.6 (2026-12-16)
+
+§9.13(i) (9.13.1–9.13.24: Swanson–Headley `A_n`, `B_n`, Olver's `U_m`, `V_m`, `W_m`, Smirnov's
+`U₁`, `U₂`) defines every function through `I_p`, `K_p`, `J_ν`, so it is deferred with §9.6 until
+Chapter 10 provides the Bessel functions. §9.13(ii): files `Chapter9/Section13Paths` (toolkit: the
+branch `cutPow` of `t^{−p}` with `0 ≤ ph t < 2π`, ray integrals `vray`, decay `reidF_bound`, primitives
+along rays `tendsto_vray`, `vray_sub_vray`), `Section13` (definitions, 9.13.25–9.13.30, 9.13.33,
+9.13.35–9.13.37), `Section13Conn` (9.13.34), `Section13Ode` (9.13.31, 9.13.32). Paths: `𝓛₁` = rays from
+`−1` in directions `e^{±2πi/3}`, `𝓛₂ = e^{2πi/3}𝓛₁`, `𝓛₃ = e^{−2πi/3}𝓛₁` (they avoid the cut `[0, ∞)`),
+`𝓛₀` = unit circle, `𝓘_k` = rays from `0`.
+
+| Eq. | Lean | Notes |
+|---|---|---|
+| 9.13.25 | `reidA1`, `reidA2`, `reidA3`; **`dlmf_9_13_25`** (absolute convergence on all six rays, all `z`, `p`) | `L1_geom`: on `𝓛₁`, `|ph(−t)| < π/3`, `|t| ≥ 1` |
+| 9.13.26 | `reidB0`; **`dlmf_9_13_26`** (`p ∈ ℤ`) | circle |
+| 9.13.27 | `reidB1`, `reidB2`, `reidB3`; **`dlmf_9_13_27`** (`p ≤ 0`), **`dlmf_9_13_27_not_integrable`** (`p ≥ 1`: diverges) | ERRATUM: DLMF allows `p = 0, ±1, ±2, …`, but `t^{−p}` is not integrable at `0` for `p ≥ 1` |
+| 9.13.28 | **`dlmf_9_13_28`** | 9.13.35 at `p = 0` and 9.5.4 (`airyRay_eq_neg_reidB`) |
+| 9.13.29 | **`dlmf_9_13_29`** | 9.13.33 + 9.13.28 |
+| 9.13.30 | **`dlmf_9_13_30`** | Cauchy (entire integrand); 9.12.20 |
+| 9.13.31 | **`dlmf_9_13_31_A`**, **`dlmf_9_13_31_B`** (`B₀`: `p ∈ ℤ`; `B₁–B₃`: `p ≤ 0`) | `∂_z f(z, p) = f(z, p − 1)` (dominated differentiation, `hasDerivAt_vray_reidF`, `hasDerivAt_reidB0`) + 9.13.32 (`ode_of_deriv`) |
+| 9.13.32 | **`dlmf_9_13_32_A`** (all `p ∈ ℂ`), **`dlmf_9_13_32_B`** (`p ≤ 0`), **`dlmf_9_13_32_B0`** (`p ∈ ℤ`) | `−∫ d/dt[t^{1−p}e^{zt−t³/3}]`: vertex terms cancel on `𝓛_k`, vanish at `0` on `𝓘_k`, `∮ g′ = 0` on `𝓛₀` |
+| 9.13.33 | **`dlmf_9_13_33`** | rotation of the paths, `cutPow_rot` (`cpow_rot` on `|ph(−t)| < π/3`) |
+| 9.13.34 | **`dlmf_9_13_34`** (`p ∈ ℤ`) | rays paired by direction; primitive on the half-plane `ℜ(tω̄) > ¼` turns each pair into an arc (`pair_arc`); three arcs = clockwise unit circle |
+| 9.13.35–9.13.37 | **`dlmf_9_13_35_37`** (`p ≤ 0`) | entire integrand: rays with the same direction from `0` and from the vertex differ by `G(vertex) − G(0)` (`reid_shift`) |
+
+### §9.14 Incomplete Airy Functions — DONE (2026-12-16)
+
+No numbered equations: §9.14 defines incomplete Airy functions as 9.5.4 with one limit replaced by a
+variable `w`. File `Chapter9/Section14`: `airyIncLower z w = (2πi)⁻¹∫_{∞e^{−πi/3}}^{w}`,
+`airyIncUpper z w = (2πi)⁻¹∫_{w}^{∞e^{πi/3}}` of `exp(t³/3 − zt)` (ray to `0`, then the segment
+`[0, w]`).
+
+| Item | Lean | Notes |
+|---|---|---|
+| definition | `airyIncLower`, `airyIncUpper`, `airyIncF`, `airySeg` | ray integrals = `R_{e^{±πi/3}}` of §9.5 (`vray_airyIncF`) |
+| well-definedness | **`dlmf_9_14_lower_unique`** | path independence: the unique antiderivative of `(2πi)⁻¹e^{w³/3−zw}` tending to `0` at `∞e^{−πi/3}` |
+| properties | **`dlmf_9_14_lower`**, **`dlmf_9_14_upper`** (derivative in `w`; limits `0` and `Ai(z)` along any ray `a + Re^{∓πi/3}`), **`dlmf_9_14_sum`** (`lower + upper = Ai`) | primitive on `ℂ`, `tendsto_primitive_airyIncF` (§9.13 toolkit) |

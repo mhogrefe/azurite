@@ -198,3 +198,18 @@ The per-equation ledger is `docs/dlmf_plan.md`.
 | §8.17(v) (after 8.17.23) | "The `4m` and `4m + 1` convergents are less than `I_x(a, b)`, and the `4m + 2` and `4m + 3` convergents are greater than `I_x(a, b)`" | False in general. For `a = 1`, `b = 1/2`, `x = 1/2`: `C₂ = 2^{1/2}/5 < 1 − 2^{−1/2} = I_x`. Numerically (exact rational arithmetic), the stated pattern holds only while the `d_{2m}` involved are positive (`m < b`), and not always even then (e.g. `a = 5/2`, `b = 36/5`, `x = 2/5`: `C₂ < I_x`). Once `n ≳ 2b` all `dₙ < 0` and the convergents are monotone, so the pattern fails for large `n` whenever `x > 0`. The continued fraction itself does converge to `I_x(a, b)` for `0 ≤ x < 1` | `dlmf_8_17_23_order_fails`; convergence `dlmf_8_17_22` (`Chapter8/Section17CF.lean`) |
 | 8.19.25 | `∫₀^∞ e^{−at} t^{b−1} E_p(t) dt = Γ(b)(1 + a)^{−b}/(p + b − 1) · F(1, b; p + b; a/(1 + a))` for `ℜa > −1`, `ℜ(p + b) > 1` | The condition `ℜb > 0` is also needed (as in 8.14.6, of which this is a case). Without it the integral can diverge: for `a = 0`, `p = 3`, `b = −1/2`, `E₃(t) ≥ E₃(1) > 0` on `(0, 1]`, so the integrand is `≥ E₃(1) t^{−3/2}`, which is not integrable at `0`. (For `ℜp < 1` the condition `ℜ(p + b) > 1` already implies `ℜb > 0`.) | `dlmf_8_19_25_not_integrable` (`Chapter8/Section19Prod.lean`); the valid statement `dlmf_8_19_25` (`Chapter8/Section19Int.lean`) |
 | 8.21.12, 8.21.13 | `Si(a, ∞) = Γ(a) sin(½πa)` for `a ≠ −1, −3, −5, …`; `Ci(a, ∞) = Γ(a) cos(½πa)` for `a ≠ 0, −2, −4, …` | The condition `ℜa < 1` is also needed (it is the condition of 8.21.4, 8.21.5, from which these are derived). For `ℜa ≥ 1` the limits do not exist: `Si(1, x) = 1 − cos x` and `Ci(1, x) = sin x`, while the formulas would give `1` and `0` | `dlmf_8_21_12_fails`, `genSi_one`; the valid statements `dlmf_8_21_12`, `dlmf_8_21_13` (`Chapter8/Section21Lower.lean`) |
+
+## Chapter 9
+
+### Errors
+
+| DLMF | DLMF states | What is true | Lean |
+| --- | --- | --- | --- |
+| 9.10.7 | `∫_{−∞}^x Bi(t) dt = π^{−1/2}(−x)^{−3/4} sin(⅔(−x)^{3/2} + ¼π) + O(\|x\|^{−9/4})`, `x → −∞` | The sign of the leading term is wrong: `∫_{−∞}^x Bi(t) dt = −π^{−1/2}(−x)^{−3/4} sin(⅔(−x)^{3/2} + ¼π) + O(\|x\|^{−9/4})`. Integrating by parts, `∫_{−∞}^x Bi = Bi′(x)/x + O(\|x\|^{−9/4})`, and `Bi′(−y) ~ π^{−1/2}y^{1/4} cos(⅔y^{3/2} − ¼π)` (9.7.12). Numerically `∫_{−∞}^{−10} Bi = −0.01504`, printed leading term `+0.01240`; at `x = −20`, `+0.03906` against `−0.03950`. The printed form is false, since `sin(⅔(−x)^{3/2} + ¼π) = 1` for arbitrarily large `−x`. (9.10.6 for `Ai` is correct.) | `dlmf_9_10_7_printed_false`; corrected `dlmf_9_10_7` (`Chapter9/Section10AsymNeg.lean`) |
+| 9.13.27 | `B_k(z, p) = ∫_{𝓘_k} t^{−p} exp(zt − ⅓t³) dt`, `k = 1, 2, 3`, `p = 0, ±1, ±2, …` (paths `𝓘_k` from `0`, Figure 9.13.2) | For `p = 1, 2, …` the integral diverges: `|t^{−p}e^{zt−t³/3}| ≥ e^{−|z|−1/3}r^{−p}` on `0 < r < 1`, which is not integrable at `0`. The definition (and 9.13.35–9.13.37) only makes sense for `p = 0, −1, −2, …` | `dlmf_9_13_27_not_integrable`; `dlmf_9_13_27`, `dlmf_9_13_35_37` (`p ≤ 0`) (`Chapter9/Section13.lean`) |
+
+### Imprecisions
+
+| DLMF | Issue | Lean |
+| --- | --- | --- |
+| 9.12.24 | No domain for `z` is stated, and `e^{πi}z` has no specified branch. The integral converges exactly for `\|ph w\| < 2π/3` with `w = 3^{1/3}e^{πi}z`, so `e^{πi}z` must be read as `−z` with the principal branch: the formula holds for `z ≠ 0`, `\|ph(−z)\| < 2π/3`, on any line `ℜt = c ∈ (−1, 0)`. (Imprecision.) | `dlmf_9_12_24` (`Chapter9/Section12Mellin.lean`) |

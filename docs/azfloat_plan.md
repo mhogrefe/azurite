@@ -3102,6 +3102,11 @@ bound in terms of the computed gap `a_N − b_N`; (4) directed-rounding enclosur
 
 ## Airy functions `Ai`, `Bi` (plan started 2026-10-18)
 
+> **Superseded 2026-12-16** by "Planned: the functions of DLMF Chapter 9" at the end of this file.
+> Since this note was written the DLMF Chapter 9 formalization has closed T4–T6 (and much more):
+> every asymptotic region now has a proven, explicit remainder bound. The series-region design
+> below is unchanged and is reused there.
+
 **Goal.** `Ai`, `Bi` (and, almost for free, `Ai′`, `Bi′`) for every real `AzBigExpFloat` argument,
 correctly rounded in every mode, with proven error bounds; then a port to Malachite. MPFR has only
 `mpfr_ai` (Taylor series only, documented as slow/incomplete for large `|x|`) and no `Bi`, `Ai′`,
@@ -10687,3 +10692,235 @@ odd/even rule used for the Γ family.
   `dlmf_8_21_26_real`, `dlmf_8_21_27_real` (`Texts/DLMF/Chapter8/Section21Real.lean`).
 - Irrationality: `Q(n, x)` for integer `n ≥ 1`, rational `x ≠ 0`, from `transcendental_exp_rat`.
 - Width lemmas (`BracketConv`) for each bracket, for `ZivSpec.complete`.
+
+## Planned: the functions of DLMF Chapter 9 (design note, 2026-12-16, NOT STARTED)
+
+DLMF §9.17 lists five methods:
+1. Maclaurin series near `0` plus asymptotic expansions (the exponentially improved forms of §9.7(v)
+   for more accuracy).
+2. Numerical integration of the ODE along stable directions.
+3. Integral representations: the Stieltjes transform 9.10.18, steepest-descent trapezoidal rule,
+   Gauss–Laguerre on 9.5.8.
+4. Bessel-function algorithms (§9.6).
+5. Newton/Halley for the zeros, started from the §9.9 expansions.
+
+This note records how the Chapter 9 functions would be built on `AzBigExpFloat` with the house
+pattern: `…Bracket` + Ziv loop + `Equiv/…` + `ZivSpec`, `…Rat` variants, then thin `fitRange`
+wrappers for bounded `AzFloat`. Algorithms come from first principles and our own DLMF
+formalization, not from MPFR/Malachite code. MPFR's `mpfr_ai` (Taylor series only, no `Bi`) is not
+to be read; its special-value conventions may be consulted.
+
+### Which §9.17 methods, and why
+
+- **(i) series + asymptotics — chosen.**
+  - Both halves now have *proven, explicit* error bounds in Lean (table below).
+  - The series sums can be formed *exactly* as rationals for dyadic arguments.
+  - This gives correct rounding with ordinary Ziv brackets and quasi-linear cost at every `x`.
+- **(ii) ODE integration — not used for real arguments.**
+  - A rigorous enclosure needs a validated ODE solver (Taylor models), a separate project.
+  - The one place it would help, the oscillatory region `x ≪ 0`, is covered by the proven `P`/`Q`
+    bounds below.
+  - Possible later use: a "bit-burst"/Taylor-stepping continuation for complex `z` between the
+    series and asymptotic regions. Each step is an exact-rational Taylor series of the ODE at a
+    dyadic centre, with Cauchy-type tail bounds.
+- **(iii) quadrature — not used for evaluation.**
+  - Quadrature error bounds are weaker than the series/asymptotic ones.
+  - The integral representations already did their job as *proof tools*: the Stieltjes forms behind
+    9.7.17, Nemes's phase bounds, and 9.12.20.
+- **(iv) via Bessel — blocked and unnecessary.**
+  - Chapter 10 is deferred.
+  - Bessel algorithms for order `±1/3` would use the same series and expansions anyway.
+- **(v) zeros — Newton from §9.9, with a certified index (below).**
+
+### Targets and their Lean specifications
+
+| Step | Function | Spec target (already in Lean) | Domain first implemented |
+|---|---|---|---|
+| 1 | `Ai`, `Ai′`, `Bi`, `Bi′` | `Airy.Ai`, `Airy.AiD`, `Airy.Bi`, `Airy.BiD` (`Theory/Airy/Series`), `= airyAi x` etc. by `airyAi_ofReal`, … | real; float and rational arguments |
+| 2 | `Gi`, `Gi′`, `Hi`, `Hi′` | `scorerGi`, `scorerGiD`, `scorerHi`, `scorerHiD` (`Chapter9/Section10Scorer`, `Section12`); real forms `giR`, `giDR`, `hiR`, `hiDR` (`Section12ZerosGi`) | real |
+| 3 | real zeros `a_k`, `a′_k`, `b_k`, `b′_k`; values `Ai′(a_k)`, `Ai(a′_k)`, … | `airyZeroA`, `airyZeroAD`, `airyZeroB`, `airyZeroBD` (`Section9Real`) | `k : ℕ`, `k ≥ 1` |
+| 4 | the nonnegative zero of `Gi′` (`0.60907 54170 7…`, deferred DLMF item) and the negative zeros of `Gi`, `Gi′` | `dlmf_9_12_ix_GiD` (existence, uniqueness, `(0, 4)`), `dlmf_9_12_ix_interlace` | real |
+| 5 | `∫₀ˣ Ai`, `∫₀ˣ Bi` (§9.10) | Section10 | real |
+| 6 | modulus/phase `M`, `N`, `θ`, `φ` (§9.8) | `airyM`, `airyN`, `airyTheta`, `airyPhi` | real `x ≤ 0` |
+| 7 | complex `Ai`, `Bi`, …; Reid `A_k(z, p)`, incomplete Airy | `airyAi` etc., `reidA1`, `airyIncLower` | after `AzComplexFloat` has `exp`, `sqrt`, `cpow`, `sin/cos` |
+
+Steps 1–2 are the core; 3–4 reuse them; 5–6 are cheap add-ons; 7 waits for `AzComplexFloat`.
+
+### Step 1: `Ai`, `Ai′`, `Bi`, `Bi′` for real `x`
+
+Notation: `ζ = (2/3)|x|^{3/2}`; `w` is the working precision; `X(w) = ((3/4) w ln 2)^{2/3}` is the
+crossover (where the optimal asymptotic remainder `≈ e^{−2ζ}` reaches `2^{−w}`).
+
+- **Series region `|x| ≤ X(w)`: as in the 2026-10-18 note (unchanged).**
+  - `Ai = c₁f − c₂g` and `Bi = √3(c₁f + c₂g)`; `f`, `g` are summed exactly by binary splitting with
+    `AzNat/HypSplit`.
+    - Term ratios are `x³/((3k+2)(3k+3))` and `x³/((3k+3)(3k+4))`, rational for dyadic `x`.
+    - Truncation uses `abs_f_sub_sum_le` and `abs_g_sub_sum_le`.
+    - `Ai′`, `Bi′` use the derivative series `fD`, `gD`. Their tail bounds still need writing (T7);
+      the term recurrences are there.
+  - Constants: `c₁ = 3^{−2/3}/Γ(2/3)`, `c₂ = 3^{−1/3}/Γ(1/3)`.
+    - `Γ(1/3)` is now fuel-free (`GammaSpecial`), and `Γ(2/3) = 2π/(√3 Γ(1/3))`.
+    - `cbrt` and `π` exist.
+    - So the old dependency list is empty.
+  - Cancellation:
+    - It occurs only in `Ai`, `Ai′` at `x > 0` (both `c₁f` and `c₂g` are about `e^{ζ}`, the result
+      about `e^{−ζ}`).
+    - It needs `⌈2ζ lg e⌉` guard bits, which is `≤ w` at the crossover. So the series region never
+      works at more than about `2w` bits.
+    - `Bi`, `Bi′` at `x ≥ 0` have all terms positive.
+    - At `x < 0` amplitudes are `≍ |x|^{∓1/4}`; only zeros of the function cost extra (Ziv).
+- **`x ≥ X(w)`: asymptotic, with brackets taken straight from proven theorems.**
+
+  | Function | Expansion | Remainder bound (Lean) |
+  |---|---|---|
+  | `Ai` | 9.7.5 | `dlmf_9_7_5_real`: `0 ≤ (−1)ⁿεₙ ≤` first neglected term, so consecutive partial sums bracket the value |
+  | `Ai′` | 9.7.6 | `dlmf_9_7_6_real`, same form (`n ≥ 1`) |
+  | `Bi` | 9.7.7 | `dlmf_9_7_7_bound` (factor `χ(n+1/6) + 1`, with `airyChi_bounds`) |
+  | `Bi′` | 9.7.8 | `dlmf_9_7_8_bound` (factor `χ(n) + 1`) |
+
+  - Ingredients: `exp(±ζ)`, `x^{1/4} = √√x`, `√π`, and `ζ = (2/3)x√x`.
+    - `ζ` is not dyadic. Carry an enclosure of `ζ` (the `LConv` calculus, `Equiv/EnclConv`) and
+      evaluate `exp` on it; the `…Rat`-style "enclosed argument" path from the Γ family does this.
+  - The sum `∑ uₖ ζ^{−k}` has rational `uₖ` (`airyU`, recurrence in `dlmf_9_7_2`). Evaluate it by
+    Horner in interval arithmetic, or by rectangular splitting (MCA §4.4.3) for large `n`.
+- **`x ≤ −X(w)`: the oscillatory region (old item T6 is now DONE).**
+  - Representation: `√π x^{1/4} Ai(−x) = cos θ · P + sin θ · Q`, and the `Bi` analogue
+    (`airyAi_neg_eq_PQ`, `airyBi_neg_eq_PQ`), with `θ = ζ + π/4`.
+  - `P`, `Q` have explicit sign-and-first-neglected-term remainders (`dlmf_9_7_iii_P`,
+    `dlmf_9_7_iii_Q`, every `n`), so again partial sums bracket the value.
+  - `Ai′`, `Bi′`: `airyAiD_neg_eq_PQ`, `airyBiD_neg_eq_PQ` with `dlmf_9_7_iii_PD` (`n ≥ 1`) and
+    `dlmf_9_7_iii_QD`.
+  - Cost driver: `cos θ`, `sin θ` for `θ` up to `≈ x^{3/2}`.
+    - `SinCos` does one exact argument reduction, so it needs `π` to `w + lg θ` bits.
+    - `θ` itself is an enclosure, not a dyadic. Feed `SinCos` an interval and widen the bracket by
+      its width (the Lipschitz constant of `sin`, `cos` is `1`).
+  - Alternative near the zeros: the modulus/phase form `Ai = M sin θ`, `Bi = M cos θ` (9.8.1–2)
+    with Nemes's bounds on `M²` (9.8.20) and `θ` (`dlmf_9_8_22_bound`).
+    - It gives relative accuracy for `Ai(−x)` *near its zeros* (`θ − kπ` small) without the
+      cancellation of `cos θ P + sin θ Q`.
+    - It is worth a second code path only if Ziv retries near zeros show up in timings.
+- **Exponentially improved expansions (9.7.20–9.7.23, `dlmf_9_7_23_Ai`/`AiD`, `airyGp_bound`):**
+  optional later.
+  - They would lower the crossover `X(w)`.
+  - They need the terminant `G_p` to precision, i.e. incomplete Γ (Chapter 8 plan), so they come
+    after that.
+- **Exact cases and conventions (to confirm with the user before coding):**
+  - `f(−0) = f(+0)`; NaN gives NaN.
+  - `Ai(±∞) = +0` (as `mpfr_ai`); `Bi(+∞) = +∞`, `Bi(−∞) = +0`.
+  - `Ai′(+∞) = −0`, `Bi′(+∞) = +∞`.
+  - `Ai′(−∞)` and `Bi′(−∞)` are NaN: the amplitude `|x|^{1/4}` is unbounded and oscillating.
+  - Malachite has no Airy functions; these are our extension of the `mpfr_ai` convention.
+  - Checked 2026-12-16 against the MPFR 4.2.2 manual (documentation only, no code read). `mpfr_ai`
+    is the only Airy function: no `Bi`, `Ai′`, `Bi′`, Scorer functions or zeros. It documents NaN →
+    NaN and ±Inf → +0, nothing about zero inputs (the general rules apply: `Ai(±0) = Ai(0) > 0`,
+    no signed-zero question). MPFR's own note: "not intended to be used with large arguments",
+    "works with abs(x) typically smaller than 500"; the manual lists it as "incomplete,
+    experimental" since 3.0. Our conventions agree with its two documented special values; the
+    rest are ours.
+- **Bounded `AzFloat`:** decide overflow and underflow early from proven inequalities.
+  - `Bi(x) ≥ e^{ζ}/(√π x^{1/4}) · (1 − (χ(7/6) + 1)u₁/ζ)` (`dlmf_9_7_7_bound`, `n = 1`) for large
+    `x`, so `ζ > (2^{30}+2) ln 2` means certain overflow.
+  - `0 < Ai(x) ≤ e^{−ζ}/(2√π x^{1/4})` (`dlmf_9_7_5_real` with `n = 0`) gives certain underflow.
+  - So `fitRange` never has to see `exp` of a `2^{30}`-scale argument.
+
+### Step 2: Scorer functions
+
+- **`Hi` series region.**
+  - 9.12.17 gives `Hi(x) = (3^{−2/3}/π) ∑ Γ((k+1)/3)(3^{1/3}x)^k/k!`.
+  - Splitting `k mod 3` gives `Γ((k+1)/3) = (rational) · {Γ(1/3), Γ(2/3), 1}`.
+  - So `Hi` is three exact binary-splitting series (rational term ratios) times known constants.
+  - All terms are positive for `x > 0`: no cancellation.
+  - The new lemma needed is the `k mod 3` split as a `HasSum` statement (from `scorerHi_hasSum`,
+    `Section12Series`, and `Γ(n + a) = (a)ₙ Γ(a)`).
+  - `Hi′` is analogous (9.12.18).
+- **`Hi(−x)`, `x > 0` large.**
+  - The series cancels badly: the terms are about `e^{ζ}`, the value about `1/(πx)`.
+  - Use 9.12.27 at `ph(−z) = 0`: `dlmf_9_12_27` with `δ = 2π/3` gives a remainder
+    `≤ (3n)!/(π 3ⁿ n! x^{3n+1})`.
+  - The optimal `n ≈ x³/9` makes the error superexponentially small, so the crossover is only
+    `x ≈ (3 w ln 2)^{1/3}`.
+  - `Hi′(−x)`: `dlmf_9_12_28`.
+- **`Gi`.**
+  - For `x ≤ 0`: `Gi = Bi − Hi` (9.12.11). There is no cancellation beyond the zeros of `Gi` (Ziv),
+    because `Hi(x) → 0` for `x → −∞`.
+  - For `0 ≤ x ≤` crossover: `Gi = Bi − Hi` cancels about `2ζ lg e` bits, exactly like `Ai`.
+    Alternatively use the Maclaurin series of `Gi` (9.12.15), which has the same cancellation.
+  - For large `x > 0`: 9.12.25 (`dlmf_9_12_25`, `δ = π/3`) with remainder
+    `≤ (3n)!/(π 3ⁿ n! (x sin(π/4))^{3n+1})`.
+  - `Gi′`: 9.12.16 and 9.12.26.
+- Conventions (to confirm):
+  - `Gi(+∞) = +0`, `Gi(−∞) = +0`, `Gi′(+∞) = −0`, `Gi′(−∞)` NaN.
+  - `Hi(+∞) = Hi′(+∞) = +∞`, `Hi(−∞) = Hi′(−∞) = +0`.
+
+### Steps 3–4: zeros
+
+- **Certified index.** By definition `a_k = θ⁻¹(kπ)` on `(−∞, 0]` (`airyZeroA`, `θ` strictly
+  decreasing).
+  - If rigorous bounds give `θ(lo) > kπ > θ(hi)`, then `a_k ∈ (lo, hi)`, and it is the *k*-th zero.
+  - The bounds on `θ` come from Nemes's `dlmf_9_8_22_bound` (explicit, every `n`).
+  - Near the origin, where that expansion is weak, count sign changes of `Ai` from `0` using the
+    interlacing `a′_k` / `a_k` and the Wronskian 9.9.3.
+- **Refinement.**
+  - Start from 9.9.6 (`T(t)` through `t^{−10}`, `dlmf_9_9_6_t10`).
+  - Then run interval Newton with enclosures of `Ai`, `Ai′` from step 1 (one evaluation of each per
+    step; `Ai″ = x Ai` is free for Halley).
+  - Ziv bracket: `[lo, hi]` with `Ai(lo)`, `Ai(hi)` of opposite strict signs inside the certified
+    index interval.
+- `a′_k`, `b_k`, `b′_k` work the same way with `φ`, `θ − π/2`, `φ − π/2` (`dlmf_9_8_23_bound`).
+- `Ai′(a_k)` and the other values at zeros: evaluate step 1 on the enclosure of `a_k`; the
+  `Lipschitz × width` widening is proven-style, as in `LConv`.
+- **Gi′ zero `0.60907 54170 7…`.**
+  - Bracket by bisection on the sign of `Gi′ = Bi′ − Hi′` in `(0, 4)`.
+  - Uniqueness and simplicity are already proven (`dlmf_9_12_ix_GiD`), so a sign change certifies
+    the zero.
+  - Then reproduce DLMF's decimals in the kernel (`decide +kernel` on an `Encl`, as for the 9.2.5
+    constants). This closes the last deferred numeric item of §9.12.
+  - Negative zeros of `Gi`, `Gi′`: the index comes from the interlacing (`dlmf_9_12_ix_interlace`)
+    plus counting from `0`.
+
+### Fuel and the `ZivSpec` sets
+
+- **Fuel-free at `x = 0` (new, cheap).** The values are `Ai(0) = 3^{−1/6}Γ(1/3)/(2π)`,
+  `Ai′(0) = −3^{−1/3}/Γ(1/3)`, `Bi(0) = √3 Ai(0)`, `Bi′(0) = −√3 Ai′(0)`, and
+  `Gi(0) = ½Hi(0) = Bi(0)/3`, `Gi′(0) = ½Hi′(0) = Bi′(0)/3`.
+  - Each is algebraic times `π^a Γ(1/3)^b` with `b ≠ 0`.
+  - The algebraic independence of `π` and `Γ(1/3)` (Chudnovsky, formalized: `GDeg`, `AlgOver ϖ`,
+    `irrational_gamma_frac`) makes all of them non-dyadic.
+  - So `x = 0` goes into the `N` set with a certified loop.
+  - New lemma: the `GDeg` degree count for these eight monomials (the `3^{±1/6}`, `√3` factors are
+    algebraic).
+- **Every dyadic `x ≠ 0`: fuel.** Nothing is known, and it is *not* a Siegel–Shidlovskii
+  consequence; see `docs/open_problems.md` 1.18.
+  - `f`, `g` are E-functions, so `f(x)`, `g(x)` are algebraically independent over `ℚ̄` for algebraic
+    `x ≠ 0`.
+  - But `Ai(x) = c₁f(x) − c₂g(x)` with `c₁c₂ = 1/(2√3π)`, so "not dyadic" needs independence of
+    `{π, Γ(1/3)}` from `{f(x), g(x)}`.
+  - The same holds for `Gi`, `Hi`, and for the zeros `a_k` (also open).
+- **`complete` needs `BracketConv`.**
+  - Series region: exact sums plus one rounding per constant, so the widths are `O(2^{−w})` by the
+    `EnclConv` rules.
+  - Asymptotic regions: the bracket is two consecutive partial sums, width ≈ the first neglected
+    term, which is `≤ 2^{−w}` once `x ≥ X(w)` and `n` is near optimal.
+  - Zeros: interval-Newton contraction (a width lemma of the `LambertW`/`PsiZero` kind).
+
+### Theory still to write (all small; the analysis is done)
+
+| Item | Content |
+|---|---|
+| T7 | tail bounds for the derivative series `fD`, `gD` (as `abs_f_sub_sum_le`) |
+| T8 | implementation equivalences: binary-splitting recurrences = partial sums; bracket correctness in each region; `ZivSpec` |
+| T9 | `Hi`, `Hi′` series split by `k mod 3` into exact-rational series × `{Γ(1/3), Γ(2/3), 1}` |
+| T10 | `GDeg` non-dyadicity of the eight values at `0` |
+| T11 | zero index certificate: `θ(lo) > kπ > θ(hi) → airyZeroA k ∈ (lo, hi)` (from `invIic` and `airyTheta_strictAnti`), and the `φ` analogue |
+| T12 | interval-Newton contraction lemma for Ziv convergence of the zeros |
+
+### Order and size
+
+1. Steps 1a (series region, `Ai`/`Bi` and derivatives) and 1b (`x ≥ X`) and T7, T8, T10.
+2. Step 1c (`x ≤ −X`).
+3. Step 2 (Scorer) and T9.
+4. Steps 3–4 (zeros) and T11, T12; this closes the Gi′ decimals.
+5. Steps 5–6.
+6. Bounded `AzFloat` wrappers.
+7. Timings (pause for the user first).
+8. Step 7 (complex) after `AzComplexFloat` grows `exp`/`cpow`/`sin`/`cos`.

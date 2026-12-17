@@ -251,3 +251,142 @@ theorem memLp_coulombFun {n ℓ : ℕ} (hn : ℓ + 1 ≤ n) :
   rw [Real.norm_eq_abs, sq_abs, coulombFun, mul_pow, eval_pow, mul_assoc, ← Real.exp_add, mul_comm]
   congr 2
   rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+
+/-- The Coulomb eigenvalues `λ_n = −1/(2n²)`. -/
+noncomputable def coulombEigenvalue (n : ℕ) : ℝ := -(1 / (2 * (n : ℝ) ^ 2))
+
+/-- **DLMF §1.18(viii), Example 2**, the Schrödinger–Coulomb problem `V = −1/r`: for every `ℓ`,
+each `n ≥ ℓ + 1` gives an eigenvalue `−1/(2n²)` of `ℒ_ℓ` with a smooth eigenfunction
+`u_{n,ℓ} ∈ L²(0, ∞)` vanishing at `0`. The eigenvalues are negative, strictly increasing in `n`,
+and accumulate at the onset `0` of the continuum, so `N = ∞`. -/
+theorem dlmf_1_18_viii_coulomb (ℓ : ℕ) :
+    (∀ n, ℓ + 1 ≤ n → ∃ u : ℝ → ℝ, ContDiff ℝ ∞ u ∧ u 0 = 0 ∧ (∃ r > 0, u r ≠ 0) ∧
+      MemLp u 2 (volume.restrict (Ioi 0)) ∧
+      ∀ r > 0, radialOp ℓ (fun r => -r⁻¹) u r = coulombEigenvalue n * u r) ∧
+    (∀ n, ℓ + 1 ≤ n → coulombEigenvalue n < 0) ∧
+    StrictMonoOn coulombEigenvalue (Ici 1) ∧
+    Tendsto coulombEigenvalue atTop (𝓝 0) := by
+  refine ⟨fun n hn => ⟨coulombFun n ℓ, contDiff_coulombFun n ℓ, coulombFun_zero hn,
+    exists_coulombFun_ne_zero hn, memLp_coulombFun hn, fun r hr => ?_⟩, fun n hn => ?_, ?_, ?_⟩
+  · rw [radialOp_coulombFun hn hr.ne', coulombEigenvalue]
+  · have : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
+    unfold coulombEigenvalue
+    have : 0 < 1 / (2 * (n : ℝ) ^ 2) := by positivity
+    linarith
+  · intro m hm n hn hmn
+    have hm' : (1 : ℝ) ≤ m := by exact_mod_cast (show 1 ≤ m from hm)
+    have hmn' : (m : ℝ) < n := by exact_mod_cast hmn
+    unfold coulombEigenvalue
+    rw [neg_lt_neg_iff]
+    apply one_div_lt_one_div_of_lt (by positivity)
+    nlinarith
+  · have h : Tendsto (fun n : ℕ => 2 * (n : ℝ) ^ 2) atTop atTop :=
+      ((tendsto_pow_atTop two_ne_zero).comp tendsto_natCast_atTop_atTop).const_mul_atTop
+        (by norm_num)
+    have := h.inv_tendsto_atTop.neg
+    rw [neg_zero] at this
+    refine this.congr fun n => ?_
+    simp [coulombEigenvalue]
+
+/-! ### Orthogonality -/
+
+theorem hasDerivAt_coulombFun (n ℓ : ℕ) (r : ℝ) :
+    HasDerivAt (coulombFun n ℓ) (deriv (coulombFun n ℓ) r) r :=
+  ((contDiff_coulombFun n ℓ).differentiable (by simp) r).hasDerivAt
+
+theorem hasDerivAt_deriv_coulombFun (n ℓ : ℕ) (r : ℝ) :
+    HasDerivAt (deriv (coulombFun n ℓ)) (deriv (deriv (coulombFun n ℓ)) r) r := by
+  have h : DifferentiableAt ℝ (deriv (coulombFun n ℓ)) r := by
+    rw [deriv_coulombFun]
+    have := hasDerivAt_exp_mul_eval (1 / n) (coulombD n ℓ) r
+    simp only [mul_one_div] at this
+    exact this.differentiableAt
+  exact h.hasDerivAt
+
+/-- The Wronskian `u_n′ u_m − u_n u_m′`. -/
+noncomputable def coulombWronskian (n m ℓ : ℕ) (r : ℝ) : ℝ :=
+  deriv (coulombFun n ℓ) r * coulombFun m ℓ r - coulombFun n ℓ r * deriv (coulombFun m ℓ) r
+
+theorem tendsto_coulombWronskian {n m ℓ : ℕ} (hn : ℓ + 1 ≤ n) (hm : ℓ + 1 ≤ m) :
+    Tendsto (coulombWronskian n m ℓ) atTop (𝓝 0) := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
+  have hm' : (0 : ℝ) < m := by exact_mod_cast (show 0 < m by omega)
+  have h := tendsto_eval_mul_exp_neg
+    (coulombD n ℓ * coulombPoly m ℓ - coulombPoly n ℓ * coulombD m ℓ)
+    (b := 1 / n + 1 / m) (by positivity)
+  refine h.congr fun r => ?_
+  simp only [coulombWronskian, deriv_coulombFun, coulombFun, eval_sub, eval_mul]
+  have : Real.exp (-((1 / n + 1 / m) * r)) = Real.exp (-(r / n)) * Real.exp (-(r / m)) := by
+    rw [← Real.exp_add]; congr 1; ring
+  rw [this]
+  ring
+
+/-- The Lagrange identity `(λ_n − λ_m) u_n u_m = −½ (u_n″ u_m − u_n u_m″)`, valid at every `r`. -/
+theorem coulomb_lagrange {n m ℓ : ℕ} (hn : ℓ + 1 ≤ n) (hm : ℓ + 1 ≤ m) (r : ℝ) :
+    (coulombEigenvalue n - coulombEigenvalue m) * (coulombFun n ℓ r * coulombFun m ℓ r) =
+      -(1 / 2) * (deriv (deriv (coulombFun n ℓ)) r * coulombFun m ℓ r -
+        coulombFun n ℓ r * deriv (deriv (coulombFun m ℓ)) r) := by
+  rcases eq_or_ne r 0 with rfl | hr
+  · simp [coulombFun_zero hn, coulombFun_zero hm]
+  · have h1 := radialOp_coulombFun hn hr
+    have h2 := radialOp_coulombFun hm hr
+    simp only [radialOp] at h1 h2
+    unfold coulombEigenvalue
+    linear_combination (coulombFun n ℓ r) * h2 - (coulombFun m ℓ r) * h1
+
+/-- DLMF (1.18.61) for the Coulomb problem: `u_n ⊥ u_m` in `L²(0, ∞)` for `n ≠ m`. -/
+theorem integral_coulombFun_mul {n m ℓ : ℕ} (hn : ℓ + 1 ≤ n) (hm : ℓ + 1 ≤ m) (hnm : n ≠ m) :
+    ∫ r in Ioi 0, coulombFun n ℓ r * coulombFun m ℓ r = 0 := by
+  have hsq : ∀ k, ℓ + 1 ≤ k → IntegrableOn (fun r => coulombFun k ℓ r ^ 2) (Ioi 0) :=
+    fun k hk => by
+      have := (memLp_two_iff_integrable_sq_norm (continuous_coulombFun k ℓ).aestronglyMeasurable).mp
+        (memLp_coulombFun hk)
+      change Integrable (fun r => coulombFun k ℓ r ^ 2) (volume.restrict (Ioi 0))
+      simpa only [Real.norm_eq_abs, sq_abs] using this
+  have hint : IntegrableOn (fun r => coulombFun n ℓ r * coulombFun m ℓ r) (Ioi 0) := by
+    refine (((hsq n hn).add (hsq m hm)).div_const 2).mono'
+      ((continuous_coulombFun n ℓ).mul (continuous_coulombFun m ℓ)).aestronglyMeasurable
+      (ae_of_all _ fun r => ?_)
+    rw [Real.norm_eq_abs, abs_le, Pi.add_apply]
+    constructor <;> nlinarith [sq_nonneg (coulombFun n ℓ r - coulombFun m ℓ r),
+      sq_nonneg (coulombFun n ℓ r + coulombFun m ℓ r)]
+  have hftc : ∀ b, (coulombEigenvalue n - coulombEigenvalue m) *
+      ∫ r in (0 : ℝ)..b, coulombFun n ℓ r * coulombFun m ℓ r =
+        -(1 / 2) * coulombWronskian n m ℓ b := fun b => by
+    have hW : ∀ r, HasDerivAt (coulombWronskian n m ℓ)
+        (deriv (deriv (coulombFun n ℓ)) r * coulombFun m ℓ r -
+          coulombFun n ℓ r * deriv (deriv (coulombFun m ℓ)) r) r := fun r =>
+      (((hasDerivAt_deriv_coulombFun n ℓ r).mul (hasDerivAt_coulombFun m ℓ r)).sub
+        ((hasDerivAt_coulombFun n ℓ r).mul (hasDerivAt_deriv_coulombFun m ℓ r))).congr_deriv
+        (by ring)
+    have hcont : Continuous fun r => deriv (deriv (coulombFun n ℓ)) r * coulombFun m ℓ r -
+        coulombFun n ℓ r * deriv (deriv (coulombFun m ℓ)) r := by
+      refine continuous_iff_continuousAt.mpr fun r => ?_
+      have hc : ∀ k, ContinuousAt (deriv (deriv (coulombFun k ℓ))) r := fun k => by
+        have h2 := ((contDiff_coulombFun k ℓ).iterate_deriv 2).continuous
+        simpa using h2.continuousAt
+      exact ((hc n).mul (continuous_coulombFun m ℓ).continuousAt).sub
+        ((continuous_coulombFun n ℓ).continuousAt.mul (hc m))
+    rw [← intervalIntegral.integral_const_mul]
+    simp_rw [coulomb_lagrange hn hm]
+    rw [intervalIntegral.integral_const_mul,
+      intervalIntegral.integral_eq_sub_of_hasDerivAt (fun r _ => hW r)
+        (hcont.intervalIntegrable _ _)]
+    simp [coulombWronskian, coulombFun_zero hn, coulombFun_zero hm]
+  have hlim := ((intervalIntegral_tendsto_integral_Ioi 0 hint tendsto_id).const_mul
+    (coulombEigenvalue n - coulombEigenvalue m))
+  have hlim' : Tendsto (fun b => (coulombEigenvalue n - coulombEigenvalue m) *
+      ∫ r in (0 : ℝ)..b, coulombFun n ℓ r * coulombFun m ℓ r) atTop (𝓝 0) := by
+    simp_rw [hftc]
+    simpa using (tendsto_coulombWronskian hn hm).const_mul (-(1 / 2 : ℝ))
+  have heq := tendsto_nhds_unique hlim hlim'
+  have hne : coulombEigenvalue n - coulombEigenvalue m ≠ 0 := by
+    have hmono := (dlmf_1_18_viii_coulomb ℓ).2.2.1
+    have h1 : (n : ℕ) ∈ Ici 1 := by simp; omega
+    have h2 : (m : ℕ) ∈ Ici 1 := by simp; omega
+    rcases lt_or_gt_of_ne hnm with h | h
+    · linarith [hmono h1 h2 h]
+    · linarith [hmono h2 h1 h]
+  exact (mul_eq_zero.mp heq).resolve_left hne
+
+end Azurite.DLMF
