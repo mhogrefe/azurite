@@ -1333,6 +1333,11 @@ Theory of the distributions of Malachite's random generators (no computation).
 | `Texts/DLMF/Chapter2/Section10Legendre` | DLMF §2.10(iv) Example: Legendre polynomials `Pₙ` (Bonnet recurrence), the generating function 2.10.33 (Taylor coefficients from a first-order ODE via the coefficient calculus of `laurentCoeff`) … [details](module_map/texts.md#texts-524) |
 | `Texts/DLMF/Chapter2/Section10Parts` | DLMF §2.10(ii), summation by parts 2.10.9–2.10.10 and the example `S(α, β, n) = ∑ e^{ijβ} j^α` (2.10.11–2.10.18) … [details](module_map/texts.md#texts-525) |
 | `Texts/DLMF/Chapter2/Section11` | DLMF §2.11(i), the example `I(m) = ∫_0^π cos(mt)/(t² + 1) dt` (2.11.1): the derivatives of `1/(t² + 1)` as `(−1)^k k! ℑ((t − i)^{−k−1})` with bounds … [details](module_map/texts.md#texts-526) |
+| `Texts/DLMF/Chapter2/Section11ErfcLocal` | DLMF 2.11.15 near the Stokes line: Olver's (3.10) `∫_ℝ e^{−ay²}/(y + ic) dy` in terms of `erfc`, the representation `F − i e^{−πiq} ½ erfc(√(ρ/2) c) = P ∫ e^{−ρτ}τ^{ρ−1}G` for `0 < \|θ − π\| < r` (`stokes_repr`), Laplace's method by moments for a remainder `O((u − 1)^{2K}(u^M + u^{−M}))` (`laplace_moments`) … [details](module_map/texts.md#texts-526a) |
+| `Texts/DLMF/Chapter2/Section11ErfcStokes` | DLMF 2.11.15 away from the Stokes line, `\|θ\| ≤ π − δ` and `\|θ − 2π\| ≤ π − δ`, from 2.11.13 and 7.12.1, with DLMF's `h_{2s}` (`hFormula`) … [details](module_map/texts.md#texts-526b) |
+| `Texts/DLMF/Chapter2/Section11ErfcTaylor` | The regular part `G` of the integrand near the saddle point: analytic continuation across the pole (`stokesGhat`), Taylor coefficients and remainder from Cauchy's formula on a fixed circle, uniform bounds in `(θ, α)` by compactness, the remainder bound on the whole positive axis … [details](module_map/texts.md#texts-526c) |
+| `Texts/DLMF/Chapter2/Section11ErfcUniform` | DLMF 2.11.15–2.11.18 (`dlmf_2_11_15` on `[−π + δ, 3π − δ]`, `dlmf_2_11_17`, `dlmf_2_11_18`, `h_{2s}(π)` by continuity) and the conjugate result (`dlmf_2_11_15_conj`) … [details](module_map/texts.md#texts-526d) |
+| `Texts/DLMF/Chapter2/Section11ErfcW` | The variable `w(τ) = (τ − 1)(2q(τ))^{1/2}`, `w²/2 = τ − ln τ − 1`, of Olver (1991a): analytic near the positive axis, real and increasing on it, the substitution `u ↦ w(u)`, Lipschitz bounds near `τ = 1`, and the branch `w(−e^{iθ}) = −ic(θ)` … [details](module_map/texts.md#texts-526e) |
 | `Texts/DLMF/Chapter2/Section11Euler` | DLMF §2.11(vi), Euler's transformation: the real exponential integral `E₁` (6.2.1), the expansion 2.11.24 with exact signed remainder, a convergent Euler-constant-free evaluation of `E₁(a) − E₁(b)` with Taylor remainder bound … [details](module_map/texts.md#texts-527) |
 | `Texts/DLMF/Chapter2/Section11Expint` | DLMF §2.11(ii): the generalized exponential integral `E_p(z) = z^{p−1}∫_z^∞ e^{−t}t^{−p}dt` on the Riemann surface of `ln` (`z = e^w`; entire in `w`, via `Complex.wedgeIntegral`) … [details](module_map/texts.md#texts-528) |
 | `Texts/DLMF/Chapter2/Section11ExpintAsymp` | DLMF §2.11(ii): the ray representation of `∫_z^∞ e^{−t}t^{−p}dt` (path rotated so that it ends on the principal sheet) and its bound in `|ph z| ≤ 3π/2 − δ`; 2.11.6 with explicit remainder; 2.11.7 in `π/2 + δ ≤ ph z ≤ 7π/2 − δ` … [details](module_map/texts.md#texts-529) |
@@ -1340,16 +1345,25 @@ Theory of the distributions of Malachite's random generators (no computation).
 | `Texts/DLMF/Chapter2/Section11Levin` | DLMF §2.11(vi), Levin's transformation: the Whittaker-expansion terms 2.11.30, the transformation 2.11.32 over any field (homogeneous), Table 2.11.1 to 8D (exact rationals times the AzBigExpFloat enclosure of `e^{−1/2}`) … [details](module_map/texts.md#texts-530) |
 | `Texts/DLMF/Chapter2/Section11Numerics` | DLMF §2.11(i), the numerical claims computed by `AzBigExpFloat` interval evaluation and checked in the kernel: `q_s(π)` to 5D, 2.11.4 to 7D, `I(10) = −0.0004558` to 7D (from `½πe^{−10}`, the three terms and the remainder bound), and the ratio "approximately 700" (in fact 713). |
 | `Texts/DLMF/Chapter2/Section11Resurgence` | DLMF §2.11(v), exponentially-improved expansions (continued): the remainders 2.11.19 and the re-expansions 2.11.20/2.11.21 of rank-one formal solutions in terminants … [details](module_map/texts.md#texts-531) |
+| `Texts/DLMF/Chapter2/Section11ReexpGeneral` | DLMF 2.11.22–2.11.23 for the general rank-one equation: `R^{(1)}_{m,n} = O(e^{−|z|−z}z^{−m})` in `\|ph z\| ≤ π` and `O(z^{−m})` to `5π/2 − δ`, likewise `R^{(2)}_{m,n}` (`RankOneData.dlmf_2_11_22_23`) … [details](module_map/texts.md#texts-531b) |
 | `Texts/DLMF/Chapter2/Section11Stokes` | DLMF §2.11(iv), Stokes phenomenon: 2.11.6 and 2.11.7 both valid in `π/2 < ph z < 3π/2` … [details](module_map/texts.md#texts-532) |
 | `Texts/DLMF/Chapter2/Section11Terminant` | DLMF §2.11(iii), 2.11.9–2.11.12: the terminant function `F_q(z) = Γ(q)/(2π) E_q(z)/z^{q−1}`, the exact re-expansion 2.11.10, the integral representation 2.11.11–2.11.12, and the path rotated through `−θ` for `|θ| < π` (Fubini from the ray representation). |
 | `Texts/DLMF/Chapter2/Section11TerminantAsymp` | DLMF §2.11(iii), 2.11.13–2.11.14 by Laplace's method via moments: the Gamma-distribution moments `∫ e^{−ρu}u^{ρ+m−1}(u−1)^k du` (recursion by integration by parts, uniform `O(ρ^{−⌈k/2⌉})` bounds, polynomials `m_k(1/ρ)`) … [details](module_map/texts.md#texts-533) |
 | `Texts/DLMF/Chapter2/Section11TerminantStirling` | DLMF 2.11.13 with DLMF's prefactor `e^{−ρ−z}/(2πρ)^{1/2}` and coefficients `a_{2s}` (Cauchy product with Stirling's `gₖ`), uniform; 2.11.14 in that normalization. |
 | `Texts/DLMF/Chapter2/Section8CaseI` | DLMF §2.8(ii) Case I: No Transition Points: for `W″ = (u² + ψ)W` on a real interval, the solutions `W_{n,1} = e^{uξ}(∑ A_s/u^s + O(u^{−n}))` and `W_{n,2} = e^{−uξ}(∑ (−1)^s A_s/u^s + O(u^{−n}))` … [details](module_map/texts.md#texts-534) |
 | `Texts/DLMF/Chapter2/Section8CaseII` | DLMF §2.8(iii) Case II: Simple Turning Point: the coefficient `B_s` of 2.8.17 as `∫_0^1 g(ξσ²) dσ` (both of DLMF's one-sided formulas, smoothness through the turning point, `B + 2ξB′ = g`), the `C^∞` coefficient chain 2.8.18 … [details](module_map/texts.md#texts-535) |
+| `Texts/DLMF/Chapter2/Section8SepVolterra` | Volterra equations with a separable kernel `f₁(x)g₁(v) − f₂(x)g₂(v)` bounded by `P(x)Q(v)`: Picard solution with `|ε| ≤ P F e^{Λ}`, the second-order ODE it solves, derivative bound, and the mirror image from the upper end (for DLMF §2.8(iii)). |
+| `Texts/DLMF/Chapter2/Section8AiryEnv` | DLMF 2.8.19–2.8.21 envelopes for the error bounds: `airyC`, `Ai > 0` on `[−1, ∞)`, `env Bi/env Ai` nondecreasing, Olver's `λ` (`env Ai · env Bi ≤ λ|x|^{−1/2}`, from 9.8.20 and 9.7.15–16), and the split of an `env Ai` error into `Ai·O + Ai′·O` (modulus functions of §9.8). |
+| `Texts/DLMF/Chapter2/Section8CaseIIError` | DLMF 2.8.15–2.8.16 and 2.8.22–2.8.23: Airy-type solutions of `W″ = (u²ξ + ψ)W` with error `env Ai(u^{2/3}ξ) O(u^{1−2n})` (and differentiated), via the Airy-kernel Volterra equation (Olver Ch. 11); DLMF's own hypotheses (`C^∞` `ψ`, coefficients 2.8.17–2.8.18, finite variations of `|ξ|^{1/2}B₀`, `|ξ|^{1/2}B_{n−1}`) in `dlmf_2_8_15_22`, `dlmf_2_8_16_23`. |
 | `Texts/DLMF/Chapter2/Section8Root` | DLMF 2.8.19: `c = −0.36604…`, the root of `Ai = Bi` of smallest absolute value (`dlmf_2_8_19`; `Ai − Bi` strictly decreasing on `[−1/2, ∞)`), and 2.8.20–2.8.21 unconditionally (`dlmf_2_8_20_21`). |
 | `Texts/DLMF/Chapter2/Section8CaseIII` | DLMF §2.8(iv) Case III: Simple Pole: Bessel pairs from the recurrences of `I_ν`, `K_ν`, `J_ν`, `Y_ν` (any functions satisfying them), the formal expansions 2.8.25–2.8.26 and 2.8.29–2.8.30 with their exact residual … [details](module_map/texts.md#texts-536) |
 | `Texts/DLMF/Chapter2/Section7Rank` | DLMF §2.7(ii) Irregular Singularities of Rank 1, classification: the rank of a singularity (`PoleOrderCond`, `HasRank`: `ℓ − 1` for the least `ℓ` with `(z−z₀)^ℓ f`, `(z−z₀)^{2ℓ} g` analytic), rank 0 versus regular singularities … [details](module_map/texts.md#texts-537) |
 | `Texts/DLMF/Chapter2/Section7Formal` | DLMF §2.7(ii), the formal solutions 2.7.8 and the recurrence 2.7.11: the coefficients `rankOneCoeff` in DLMF's form (`dlmf_2_7_11`) … [details](module_map/texts.md#texts-538) |
+| `Texts/DLMF/Chapter2/Section7Ray` | Volterra integral equations along rays in the complex plane (Olver 1997b, Ch. 7, §2): ray regions, holomorphy of ray integrals by Cauchy's estimate, Picard iteration with `|δ|, |δ′| ≤ C|z|^{−q}` (`ray_volterra`), and uniqueness of recessive solutions via the Wronskian along a ray (`eqOn_of_ray`) … [details](module_map/texts.md#texts-538b) |
+| `Texts/DLMF/Chapter2/Section7RankOne` | DLMF §2.7(ii), the normalized rank-one equation `v″ + (κ + P)v′ + Qv = 0` for `w = e^{λz}z^μ v`: residual of the truncated formal solution (`rkRho = O(z^{−N−2})`), `P = O(1/z)`, `Q = O(1/z²)`, and solutions on ray regions (`RankOneData.exists_ray_solution`) … [details](module_map/texts.md#texts-538c) |
+| `Texts/DLMF/Chapter2/Section7Solutions` | DLMF §2.7(ii), the solution of Theorem 2.1 (Olver 1997b, Ch. 7) in the logarithmic variable `z = e^ζ`: three regions, gluing and independence of the truncation order, extension to `ℜζ > ln a` by §1.13, expansion in the closed sector `|ph((λ₂ − λ₁)z)| ≤ π` (`RankOneData.exists_log_solution`) … [details](module_map/texts.md#texts-538d) |
+| `Texts/DLMF/Chapter2/Section7Stokes` | DLMF 2.7.14–2.7.17: expansions in sectors (`HasExpansionOn`), the connection argument (`connection`), existence, uniqueness and independence of `w₁`, `w₂` in the sectors 2.7.15–2.7.16 and the connection formulas 2.7.17 (`RankOneData.dlmf_2_7_14_17`) … [details](module_map/texts.md#texts-538e) |
+| `Texts/DLMF/Chapter2/Section7Late` | DLMF 2.7.12–2.7.13, 2.7.18: late coefficients `a_{s,j}` in inverse factorials with `Λ₁ = −i e^{(μ₂−μ₁)πi}C₁/(2π)`, `Λ₂ = iC₂/(2π)` (`RankOneData.dlmf_2_7_12_13_18`) … [details](module_map/texts.md#texts-538f) |
 | `Texts/DLMF/Chapter2/Section7Fabry` | DLMF §2.7(ii), Fabry's transformation 2.7.19 for the case `f₀² = 4g₀`: the transformed equation (`isODESolution_fabry`, `fabry_inverse`), its coefficients again of the form 2.7.7 (`RankOneData.fabry`, via `evenSpread`/`oddSpread`) … [details](module_map/texts.md#texts-539) |
 | `Texts/DLMF/Chapter2/Section7Frobenius` | DLMF §2.7(i), the Frobenius solutions 2.7.4: the majorant bound `‖aₛ‖ ρ^s ≤ K` for every `ρ < R` (from `\|Q(α+s)\| ≥ s² − C₁ s − C₂`), hence convergence on the whole ball … [details](module_map/texts.md#texts-540) |
 | `Texts/DLMF/Chapter2/Section7LGVolterra` | DLMF §2.7(iii), the Volterra equation behind the Liouville–Green theorem: ends of an open interval (`ioLowerEnd`, `ioUpperEnd`, finite or infinite) … [details](module_map/texts.md#texts-541) |
@@ -1773,6 +1787,272 @@ Theory of the distributions of Malachite's random generators (no computation).
 | `Texts/DLMF/Chapter9/Section12`, `Section12Int`, `Section12Series`, `Section12Asym`, `Section12Log`, `Section12Mellin`, `Section12Zeros`, `Section12ZerosGi` | DLMF §9.12 Scorer functions (2026-12-16): inhomogeneous Airy equation 9.12.1–9.12.3 (uniqueness `airy_inhom_eq`), initial values, connection formulas 9.12.11–9.12.14 (identities modulo the 12th cyclotomic polynomial), Maclaurin series 9.12.15–9.12.18, integral representations 9.12.19–9.12.21, asymptotic expansions 9.12.25–9.12.29 with explicit remainder bounds (Watson's lemma on rotated rays), `∫₀^z Gi`, `∫₀^z Hi(−t)` with `ln z + (2γ + ln 3)/3` 9.12.30–9.12.31, the Mellin–Barnes integral 9.12.24 (Mellin inversion on the negative axis, continuation to `|ph(−z)| < 2π/3`), real zeros of `Hi`, `Hi′`, `Gi` (`x ≥ 0`), the unique nonnegative zero of `Gi′`, infinitely many interlaced negative zeros of `Gi`, `Gi′`, simplicity of all real zeros. Deferred: simplicity of complex zeros, decimals of the `Gi′` zero; 9.12.22–9.12.23 with §9.6 |
 | `Texts/DLMF/Chapter9/Section13Paths`, `Section13`, `Section13Conn`, `Section13Ode` | DLMF §9.13(ii) Reid's generalized Airy functions (2026-12-16): the branch `t^{−p}` with `0 ≤ ph t < 2π` (`cutPow`), ray integrals and primitives (`vray`, `tendsto_vray`, `vray_sub_vray`, `reidF_bound`), `A₁, A₂, A₃` on concrete paths `𝓛_k`, `B₀` on the unit circle, `B₁, B₂, B₃` on rays from `0`; convergence 9.13.25–9.13.27 (erratum: `B_k` diverges for `p ≥ 1`), `A₁(z, 0) = Ai`, `B₁(z, 0) = πHi`, rotations 9.13.33, connection formulas 9.13.34–9.13.37, the difference equation 9.13.32 and the ODE 9.13.31. §9.13(i) deferred with §9.6 (Bessel) |
 | `Texts/DLMF/Chapter9/Section14` | DLMF §9.14 incomplete Airy functions (2026-12-16): 9.5.4 with one limit replaced by `w` (`airyIncLower`, `airyIncUpper`); derivative in `w`, limits `0` / `Ai(z)` at the two ends, `lower + upper = Ai`, uniqueness (path independence) |
+| `Texts/DLMF/Chapter10/Section2`, `Section2Nu`, `Section2Y`, `Section2Sing` | DLMF §10.2 (2026-12-17): `J_ν` from the series 10.2.2 (= Mathlib `Complex.besselJ`), `Y_ν` (10.2.3, limiting value 10.2.4), `H^{(1,2)}_ν = J_ν ± iY_ν`, cylinder functions; Bessel's equation 10.2.1 for all of them on the cut plane, analyticity in `z` and entireness in `ν`, reality, singularity classification (regular at `0` with indices `±ν`, irregular of rank 1 at `∞`). Toolkit: entire power series `pseries`/`IsEntireCoeff`, uniform `1/Γ` bound, `∂J_ν/∂ν` and its inhomogeneous equation |
+| `Texts/DLMF/Chapter10/Section3` | DLMF §10.3 graphics (2026-12-17): `J₀(0) = 1`, moduli `M_ν`, `N_ν` as envelopes, reflection symmetries `J_{ν̄}(z̄) = conj J_ν(z)`, `Y_ν(z̄) = conj Y_ν(z)`, `H^{(1)}_ν(z̄) = conj H^{(2)}_ν(z)`, integer-order `J_n` symmetric in `x` and `y` |
+| `Texts/DLMF/Chapter10/Section4` | DLMF §10.4 connection formulas (2026-12-17): 10.4.1–10.4.8 for all `z`, with the limiting values at integer `ν` for 10.4.5, 10.4.7, 10.4.8 |
+| `Texts/DLMF/Chapter10/Section41U` | DLMF 10.41.9–10.41.11 (early, for §10.19): Debye's polynomials `U_k`, `V_k` from the recurrence, smoothness, `U_k(0) = 0`, the differentiated recurrence, the printed `U_1..U_3`, `V_1..V_3`. |
+| `Texts/DLMF/Chapter10/Section5` | DLMF §10.5 (2026-12-17): Wronskians and cross-products 10.5.1–10.5.5 (`wronskian`), via the invariant `Φ(u)` of the series `G_ν`; derivative recurrences 10.6.2 for `J_ν`, `Y_ν` (all orders) and for `∂J_ν/∂ν` |
+| `Texts/DLMF/Chapter10/Section6` | DLMF §10.6 (2026-12-17): recurrences 10.6.1–10.6.3 for all cylinder functions, `z^p 𝒞_ν(λz^q)` (10.6.4–10.6.5), `((1/z)d/dz)^k` and `k`-th derivatives (10.6.6–10.6.7), Goodwin cross-products 10.6.8–10.6.10 |
+| `Texts/DLMF/Chapter10/Section7` | DLMF §10.7(i) limiting forms as `z → 0` (2026-12-17): 10.7.1–10.7.7 as `IsEquivalent` along `𝓝[≠] 0`, `(1/Γ)′` at the poles; §10.7(ii) deferred to §10.17 |
+| `Texts/DLMF/Chapter10/Section8` | DLMF §10.8 power series (2026-12-17): `Y_n` (10.8.1), `Y₀` with harmonic numbers (10.8.2), `J_νJ_μ` (10.8.3, Vandermonde); `(1/Γ)′ = −ψ/Γ` |
+| `Texts/DLMF/Chapter10/Section9` | DLMF §10.9 integral representations (in progress, 2026-12-17): 10.9.1–10.9.4 (Bessel's integrals for `J_n`, Neumann's integral for `Y₀`, Poisson's integral, both forms); Fourier coefficients of `e^{iz sin θ}`, log-moments `∫ cos^{2k} ln sin` |
+| `Texts/DLMF/Chapter10/Section9Schlafli` | DLMF §10.9 Schläfli's integrals (in progress, 2026-12-17): `J_ν` as the summed Hankel keyhole loop of `e^{s − z²/(4s)} s^{−ν−1}` (10.9.19), Schläfli 10.9.6 for `x > 0` |
+| `Texts/DLMF/Chapter10/Section9Sommerfeld` | DLMF §10.9 Sommerfeld's path: Hankel's integrals 10.9.10–10.9.11, Mehler–Sonine 10.9.8–10.9.9, `ζ`-generalized Hankel integrals 10.9.15–10.9.16 |
+| `Texts/DLMF/Chapter10/Section9Zeta` | DLMF §10.9 `ζ`-generalized Schläfli integrals 10.9.13–10.9.14 (shifted Schläfli loop, analytic continuation) |
+| `Texts/DLMF/Chapter10/Section9Contour` | DLMF §10.9(ii) Schläfli–Sommerfeld 10.9.17–10.9.18, Schläfli 10.9.19, Hankel's loop 10.9.20 (keyhole, continuation in `ν`) |
+| `Texts/DLMF/Chapter10/Section9MellinBarnes` | DLMF §10.9(ii) Mellin–Barnes integrals for `H^{(1,2)}` 10.9.24–10.9.25 (Mellin inversion on `z = iy`, continuation) |
+| `Texts/DLMF/Chapter10/Section9MellinBarnesJ` | DLMF §10.9(ii) Mellin–Barnes integrals for `J_ν` 10.9.22–10.9.23 (residues on rectangles, Gamma growth bounds) |
+| `Texts/DLMF/Chapter10/Section9Products` | DLMF §10.9(iii) products: 10.9.26 (termwise with 5.12.5 and 10.8.3) |
+| `Texts/DLMF/Chapter10/Section9ProductsMB` | DLMF §10.9(iii) Mellin–Barnes integral for `J_μ(x) J_ν(x)`, 10.9.29 (residues, five-Gamma vertical bounds, one-step ratio) |
+| `Texts/DLMF/Chapter10/Section9Gegenbauer` | DLMF §10.9(iii) 10.9.27 (corrected branch; Bessel ODE in `ζ` via an exact `θ`-derivative, uniqueness of entire solutions) |
+| `Texts/DLMF/Chapter10/Section10` | DLMF §10.10 continued fractions for `J_ν/J_{ν−1}` (exact tails, generic tail-convergence lemmas) |
+| `Texts/DLMF/Chapter10/Section11` | DLMF §10.11 analytic continuation: `J_ν`, `Y_ν`, `H^{(1,2)}_ν` on the Riemann surface of `ln z` (`besselJL`, `besselYL`, `hankelH1L`, `hankelH2L`, coordinate `w = ln z`), 10.11.1–10.11.9, one-sided limits and discontinuity on the cut |
+| `Texts/DLMF/Chapter10/Section12` | DLMF §10.12 generating function 10.12.1 (Cauchy product regrouped by `genEquiv`), Jacobi–Anger 10.12.2–10.12.5, 10.12.6 via `∑ m t^m J_m`, `∑ m² t^m J_m` |
+| `Texts/DLMF/Chapter10/Section13`, `Section13Products` | DLMF §10.13 other differential equations: master 10.13.5 (`w = z^r 𝒞_ν(λz^q)`) and instances 10.13.1–10.13.4, 10.13.6, 10.13.7, 10.13.8 (derivative chains `iterate_deriv_chain`, `cylPhi`, `cylPsi`); products 10.13.9–10.13.10 via 1.13.23, 10.13.11 via `ϑ`-jets (`thetaOp`, `ThetaJet`) |
+| `Texts/DLMF/Chapter10/Section14` | DLMF §10.14 inequalities: 10.14.1 (`|J_ν| ≤ 1` by iterating Neumann's product formula from the crude bound 2), 10.14.3, 10.14.4 (Poisson), 10.14.8 Kapteyn (Bessel's integral shifted to the saddle circle), 10.14.9 on `kapteynRegion` |
+| `Texts/DLMF/Chapter10/Section14Watson` | DLMF §10.14 via Watson §8.5–8.53: `J_ν(νx) = (1/π)∫₀^π e^{−νF(θ,x)}` (contour deformation through a primitive of the entire integrand), `J_ν′(νx)` by differentiation under the integral, Watson's `F` inequalities; 10.14.2, 10.14.5, 10.14.6 |
+| `Texts/DLMF/Chapter10/Section14Paris` | DLMF 10.14.7 (Paris's inequality) by a Riccati barrier argument for `J_{ν+1}/J_ν` on `(0, ν]`; real-axis `besselJR` with derivative formulas |
+| `Texts/DLMF/Chapter10/Section14Hansen` | DLMF 10.14.1 second inequality: Watson's `J_μ² + 2∑J_{μ+n}² ≤ 1` via finite telescoping sums and a Mellin–Barnes function `G` (10.9.29, one residue) |
+| `Texts/DLMF/Chapter10/Section15` | DLMF §10.15 derivatives with respect to order: 10.15.1 (termwise, `besselCD`), 10.15.2, 10.15.3–10.15.5 (differentiated recurrences and the finite sum `ordS`, two-step induction), reflection `besselY_neg_all` |
+| `Texts/DLMF/Chapter10/Section15Half` | DLMF 10.15.6–10.15.9: `J_{±½}` closed forms, `∂J_ν/∂ν` at `ν = ±½` via `Ci`, `Si` (inhomogeneous `y″ + y` equation, analytic extension through `0`, `eq_zero_of_harmonic`), `∂Y_ν/∂ν` from 10.15.2 |
+| `Texts/DLMF/Chapter10/Section16` | DLMF §10.16 relations to other functions: `J_{±1/2}`, `Y_{±1/2}`, `H_{±1/2}` (10.16.1–10.16.2), Kummer's second transformation and 10.16.5 (uniqueness for `zy″ + py′ + zy = 0` among entire functions, `eq_zero_of_ode`; Kummer's equation for the `M` series), Whittaker form 10.16.7, `₀F₁` form 10.16.9, Olver's `𝐅` (15.2.2) and the limit 10.16.10 (Tannery) |
+| `Texts/DLMF/Chapter10/Section17` | DLMF §10.17 Hankel's coefficients `a_k` (10.17.1, both forms), `b_k` (10.17.8), `ω`; the Laplace integrals `∫₀^∞ s^{ν−½}(1 ± is/2)^{ν−½}e^{−zs}ds` with `z`-derivatives and their differential equation; `z^ν e^{±iz}𝓛` solves Bessel's equation |
+| `Texts/DLMF/Chapter10/Section17Rep` | DLMF §10.17: Laplace representation of `H^{(1,2)}_ν` for `ℜν > −½`, `ℜz > 0` (contour shift of Poisson's integral, Wronskian decomposition, decay comparison on rays, leading term `z^{ν+½}𝓛 → Γ(ν+½)`, continuation in `ν`) |
+| `Texts/DLMF/Chapter10/Section17Hankel` | DLMF 10.17.5–10.17.6 (Hankel's expansions, all `ν`, full sectors on the log surface) and 10.2.5–10.2.6: Watson's sector lemma for `t^{ν−½}(1 ± it/2)^{ν−½}`, binomial coefficients, holomorphy of rotated-ray Laplace integrals and their identification with `H^{(1,2)}`, reflection in `ν`, continuation formula 10.11.5 |
+| `Texts/DLMF/Chapter10/Section17Derivs` | DLMF 10.17.3–10.17.4 (`J`, `Y` from the Hankel expansions, even/odd split), 10.17.9–10.17.12 (derivative expansions: `H′ = (ν/z)H_ν − H_{ν+1}` on the log surface, `b_k(ν) = a_k(ν+1) − ν a_{k−1}(ν)`), 10.7.8 |
+| `Texts/DLMF/Chapter10/Section17Olver` | DLMF 10.17.13–10.17.14 (Olver's error bounds, both signs, all complex `ν`): variation of parameters along a path (`path_volterra`), backward Gronwall, the ODE of `√(πt/2)e^{−iω}H⁽¹⁾_ν` on the log surface, admissible paths `HankelPath`/`HankelPath2`, variation `olverVar` |
+| `Texts/DLMF/Chapter10/Section17OlverPaths` | DLMF 10.17.15: explicit paths (ray, perpendicular and horizontal half-lines) with `𝒱(t^{−m}) ≤ \|z\|^{−m}`, `χ(m)\|z\|^{−m}`, `2χ(m)\|ℑz\|^{−m}`; sector-by-sector bounds on `R^±_ℓ` |
+| `Texts/DLMF/Chapter10/Section17Exp` | DLMF 10.17.16–10.17.18 (exponentially-improved Hankel expansions, both signs, all `ν`): Boyd's resurgence representation of `R^±_ℓ` from the half-plane representation, jump over `2πi`, Gronwall growth near `0`, complex-density re-expansion (core estimate, split), `G_p(z̄) = conj G_p(z)` |
+| `Texts/DLMF/Chapter10/Section17Real` | DLMF §10.17(iii) real error bounds: Hankel remainders at most the first neglected term (`hankelH1/2_real_bound`); Watson's `P`, `Q` (`besselJ_eq_PQ`, `besselY_eq_PQ`) with remainders `θ`·(first neglected term) (`dlmf_10_17_iii_even/_odd`) via Taylor's integral remainder for `(1+iY)^α` and Watson's kernel inequality |
+| `Texts/DLMF/Chapter10/Section18Lift` | Generic polar lift for §10.18: a nonvanishing C¹ curve on `(0, ∞)` with one-signed angular speed near `0` and a limiting direction at `0+` has the continuous phase `a + ∫₀ˣ ℑ(h̄h′)/\|h\|²` (`polar_lift`), via a non-winding bound. |
+| `Texts/DLMF/Chapter10/Section18` | DLMF §10.18 groundwork: `H⁽¹⁾_ν` on the positive axis (real/imaginary parts, derivatives), `M = \|H\|`, `N = \|H′\|`, the Wronskian `ℑ(H̄H′) = 2/(πx)`, `M, N > 0`, the angular speed of `H′` from Bessel's equation. |
+| `Texts/DLMF/Chapter10/Section18Phase` | DLMF 10.18.1–10.18.8: the phases `besselTheta`, `besselPhiD` as integrals of the angular speeds, limits at `0+` (directions `−i`, `i` from §10.7), 10.18.4–10.18.7, derivatives 10.18.8. |
+| `Texts/DLMF/Chapter10/Section18Identities` | DLMF 10.18.9–10.18.16: real `J, Y, J′, Y′`, `R = JJ′ + YY′`, Lagrange's identity `M²N² = R² + (2/(πx))²`, `M′`, `N′`, `M″`, the cubic ODE for `x(J² + Y²)`, `MN sin(φ − θ) = 2/(πx)`. |
+| `Texts/DLMF/Chapter10/Section18Coeff` | DLMF 10.18.17 coefficients: the Cauchy-product coefficients `∑ iʲ(−i)ˡaⱼaₗ` of `\|N1\|²` satisfy a two-step recurrence from that of Hankel's `a_k`, giving the closed product form. |
+| `Texts/DLMF/Chapter10/Section18Asymp` | DLMF 10.18.17 (`M²` expansion, all real `ν`), 10.18.20 (`N²` coefficients), the tail-integration lemma `abs_le_of_deriv_tail`, leading `N²` term. |
+| `Texts/DLMF/Chapter10/Section18AsympN` | DLMF 10.18.19 (`N²` expansion, all real `ν`) via `F = x²N² + (x² − ν²)M²`, `F′ = 2xM²`. |
+| `Texts/DLMF/Chapter10/Section18Theta` | `J_ν > 0` on `(0, 1]` (Poisson 10.9.4), `θ_ν` strictly increasing, `θ_ν(1) = arctan(Y/J)` continuous in `ν ≥ 0`. |
+| `Texts/DLMF/Chapter10/Section18ThetaAsymp` | Reciprocals of asymptotic series in `x^{−2}` (`recipCoeffR` via `PowerSeries` inverse, `recip_asymp`); `θ_ν′` series, `C_ν = lim(θ_ν − x)`, the `θ` expansion, `C_ν ≡ −(ν/2 + ¼)π (mod 2π)`. |
+| `Texts/DLMF/Chapter10/Section18ThetaC` | DLMF 10.18.18: uniform Hankel remainder for `ν ∈ [0, V]`, uniform `\|θ_ν′ − 1\| ≤ B/t²` (via `θ′ ≤ (πx/2)N²`, `H′ = (ν/x)H_ν − H_{ν+1}`), `C_ν` continuous by dominated convergence, `ν = ½` value (10.16.1), `C_ν = −(ν/2 + ¼)π`; the expansion and the four printed coefficients. |
+| `Texts/DLMF/Chapter10/Section18Phi` | DLMF 10.18.21: generic phase expansion (`phase_expansion`), `φ_ν′` series, `0 < φ − θ < π`, `H′/H → i`, `lim(φ_ν − x) = −(ν/2 − ¼)π`; the expansion and the three printed coefficients. |
+| `Texts/DLMF/Chapter10/Section18Joint` | DLMF §10.18(i): `θ_ν(x)`, `φ_ν(x)` jointly continuous in `(ν, x)` for `ν ≥ 0`, `x > 0`; `J_ν(z)`, `Y_ν(z)`, `H⁽¹⁾_ν(z)` jointly continuous on `ℜz > 0` (via Schläfli's integrals); `φ − θ = arg(H′/H)`. |
+| `Texts/DLMF/Chapter10/Section19` | DLMF §10.19(i): large-order limiting forms 10.19.1 (`J_ν(z)` from the series and Stirling) and 10.19.2 (`Y_ν`, `−iH⁽¹⁾_ν`, `iH⁽²⁾_ν`, by telescoping the cross product 10.5.2 in `ν`); `J_μ(z) → 0`, two-step ratio bound. |
+| `Texts/DLMF/Chapter10/Section19Coord` | Debye's Liouville coordinates for 10.19.3–4: `q = (1 + σe^{2s})^{1/2}`, `ξ = q + s − ln(1 + q)` (`ξ_s = q`); inverses `ξ ↦ s` as order isomorphisms (`orderIsoOfTendsto`), the `σ = −1` coordinate glued to a linear tail. |
+| `Texts/DLMF/Chapter10/Section19Liouville` | Debye's Liouville transformation (`W = q^{1/2}w` solves `W″ = (ν² + ψ)W`, `ψ = −(q² − 1)(q² − 5)/(4q⁶)`), coefficients `A_k = U_k(1/q)` with recurrence 2.8.13, generic `CaseIData` instance. |
+| `Texts/DLMF/Chapter10/Section19DebyeData` | The two LG setups (`I_ν(νz)` on `ℝ`, `J_ν(νz)` on `(−∞, ξ(s₂))`), integrability of `dp/dξ` via monotone limits. |
+| `Texts/DLMF/Chapter10/Section19Bessel` | Bessel functions in `s = ln z`: `ℜ(cF(aeˢ))` for any solution `F` of Bessel's equation solves `w_ss = ν²q²w`; as LG solutions. |
+| `Texts/DLMF/Chapter10/Section19Identify` | LG solutions: constant Wronskian, recessive solutions proportional, linear combinations, decomposition on the recessive/dominant basis. |
+| `Texts/DLMF/Chapter10/Section19Limits` | The normalizing limits: `Φ → ν^νe^{−ν}/Γ(ν+1)` at `z → 0`; `e^{−iνπ/2}J_ν(ix)(2πx)^{1/2}e^{−x} → 1` (Hankel on `ph z = π/2`); `Φ_I → (2πν)^{−1/2}` at `z → ∞`. |
+| `Texts/DLMF/Chapter10/Section19Debye` | DLMF 10.19.3 for `J`: one-sided LG identification (`debye_side`), the modified-Bessel relations, the constant (`debye_const_algebra`), `dlmf_10_19_3_J`. |
+| `Texts/DLMF/Chapter10/Section19DebyeY` | DLMF 10.19.3 for `Y`: alternating sums, the recessive/dominant Wronskian identity `S·S⁻ = 1 + O(ν^{−n})`, `Y`'s small-argument limit, a Schläfli bound, `dlmf_10_19_3_Y`. |
+| `Texts/DLMF/Chapter10/Section19Osc` | A-priori bound for oscillatory Liouville–Green remainders: `R_ξξ + 2iνR_ξ = q`, `R, R_ξ → 0` at one end ⇒ `|R_ξ| ≤ ∫|q|`, `|R| ≤ ∫|q|/ν`; with `q = kR + F`, `∫|k| ≤ ν/2`: `|R| ≤ 2∫|F|/ν`. |
+| `Texts/DLMF/Chapter10/Section19OscCoord` | The oscillatory region in `t = cot β`: coefficients `C_k` (rotated 10.41.9) and their recurrence, coordinates `ρ`, `x = νρ/t`, `ξ = tan β − β`, Bessel's equation in Liouville form (`W`, `G`). |
+| `Texts/DLMF/Chapter10/Section19OscDebye` | `Y = e^{−iνξ}W/c` for `H⁽¹⁾_ν`: derivative relations, limits at `β → ½π` from Hankel's expansion, `osc_hankel_expansion`. |
+| `Texts/DLMF/Chapter10/Section19OscU` | `U_k`, `V_k` as polynomials and at complex arguments (`debyeUC`, `debyeVC`); `C_k(t) = (−i)ᵏU_k(it)`, `D_k(t) = (−i)ᵏV_k(it)`. |
+| `Texts/DLMF/Chapter10/Section19OscMain` | DLMF 10.19.6–10.19.7: even/odd splitting of real and imaginary parts, `β` coordinates, `dlmf_10_19_6_J/Y`, `dlmf_10_19_7_J/Y`. |
+| `Texts/DLMF/Chapter10/Section19TransCoeff` | DLMF 10.19.10–10.19.15: the transition-region coefficients `P_k`, `Q_k`, `R_k`, `S_k` for all `k` by the saddle-point generating procedure (computable `ℚ`-polynomial lists); the printed values checked by the kernel. |
+| `Texts/DLMF/Chapter10/Section19TransAiry` | Airy-type valley-ray integrals `∫ s^m e^{s³/6+as} ds` for the transition region: rotation invariance within a valley, `a`-derivatives, identification with 9.5.4–9.5.5 (`Ai ∓ iBi`), reduction of `∫ e(a,s) e^{s³/6+as}` to the coefficient lists. |
+| `Texts/DLMF/Chapter10/Section19TransBounds` | Bounds for the transition-region saddle contour: `ℜ(e^{iφ}(sinh t − t)) ≤ −u³/20` on the steepest ray (sinh-series tail bound). |
+| `Texts/DLMF/Chapter10/Section19TransLocal` | The local expansion at the saddle: `G(ε) = ∑ c_j εʲ` as an entire power series, `(e^G)⁽ᵏ⁾(0) = k! e_k`, the Cauchy-estimate remainder bound, and the exponent identity at `t = s/w`. |
+| `Texts/DLMF/Chapter10/Section19TransContour` | Deforming the Sommerfeld contour of 10.9.18 for an entire integrand via a primitive (`deform_neg`, `deform_pos`). |
+| `Texts/DLMF/Chapter10/Section19TransFar` | The far part of the transition-region contour: pointwise bound of `e^{x sinh t − νt}`, piece and tail estimates for any entire integrand with that kind of bound (`trans_far_generic`), `transH1_far` (`πi H⁽¹⁾` = local integrals + `O(e^{−c|ν|})`, `|ph ν| ≤ ½π − δ`). |
+| `Texts/DLMF/Chapter10/Section19TransH1` | Assembly of the transition-region expansion of `H⁽¹⁾`: change of variables `t = s/ν^{1/3}`, truncated local expansion and completed Airy rays, `transH1_raw`, `transH1_airy`, `dlmf_10_19_9_H1_sector` (10.19.9 for `H⁽¹⁾`, `|ph ν| ≤ ½π − δ`). |
+| `Texts/DLMF/Chapter10/Section19TransH2` | `H⁽²⁾` by reflection (10.11.9 with `ν̄`, `ā`; `hankelH2_trans_eq_conj`), `transH2_airy`, `transJY`; `dlmf_10_19_8_J`, `dlmf_10_19_8_Y`, `dlmf_10_19_9_H2_sector` (`|ph ν| ≤ ½π − δ`). |
+| `Texts/DLMF/Chapter10/Section19TransDeriv` | Derivatives in the transition region: `sinh(s/w)` series (`transSh`), `D = transSh·e^G` with coefficients `e′_k` (`iteratedDeriv_transFD`), generic Cauchy remainder, far part via `H_{ν∓1}` (`transH1D_far`), rays and assembly (`transH1D_raw`), reduction (`trRayIB_sum_eq_D`), `transH1D_airy`. |
+| `Texts/DLMF/Chapter10/Section19TransDerivMain` | `H′ = (H_{ν−1} − H_{ν+1})/2`, `H⁽²⁾′` by reflection, `transJYD`; `dlmf_10_19_12_J`, `dlmf_10_19_12_Y`, `dlmf_10_19_13_H1_sector`, `dlmf_10_19_13_H2_sector`. |
+| `Texts/DLMF/Chapter10/Section19TransHom` | Rotation homogeneity of the transition coefficients for all `k`: `P_k(ωa) = ω^k P_k(a)`, `Q_k(ωa) = ω^{k+2}Q_k(a)`, `R_k`, `S_k` like `P_k` (`ω³ = 1`), via weight predicates `QHom`/`BHom` closed under the list operations. |
+| `Texts/DLMF/Chapter10/Section19TransSector` | 10.19.9 on the log surface (`ν = e^L`, `transW`, `transT1`): `transH1L_principal` (`|ℑL| ≤ ½π − δ`) and `transH1L_upper` (`½π + δ ≤ ℑL ≤ 3π/2 − δ`, via 10.11.5, 10.4.6 and the homogeneity). |
+| `Texts/DLMF/Chapter10/Section19TransPL` | Phragmén–Lindelöf on a half-strip of width `< π/2` (`halfStrip_phragmenLindelof`; maximum principle on rectangles with the damping `exp(−εe^{2(z − im)})`). |
+| `Texts/DLMF/Chapter10/Section19TransBand` | 10.19.9 for `H⁽¹⁾` in the band `3π/8 ≤ ph ν ≤ 5π/8` (`transH1L_band`: holomorphy in `L` of the 10.9.10 integral, growth `exp(Be^{ℜL})`, edges from the principal/upper sectors, half-strip Phragmén–Lindelöf) and on DLMF's full sector `−½π + δ ≤ ph ν ≤ 3π/2 − δ` (**`dlmf_10_19_9_H1`**). |
+| `Texts/DLMF/Chapter10/Section19TransFull` | 10.19.9 for `H⁽²⁾` on `−3π/2 + δ ≤ ph ν ≤ ½π − δ` by conjugation (`conj_transW`, **`dlmf_10_19_9_H2`**). |
+| `Texts/DLMF/Chapter10/Section19TransDFull` | 10.19.13 on the full sectors: `hankD1L_eq`, `hankD1L_shift` (`H⁽¹⁾′_{−μ}(e^{w+πi}) = H⁽²⁾′_μ(e^w)`), principal/upper/band regions (`transD1L_principal`, `transD1L_upper`, `transD1L_band`), **`dlmf_10_19_13_H1`**, `hankD2L_conj`, **`dlmf_10_19_13_H2`**. |
+| `Texts/DLMF/Chapter10/Section20Zeta` | §10.20(i) `ζ(z)` (`unifZeta`): 10.20.1–10.20.3, the unified form `(3/2)^{2/3} s G(s)^{2/3}` (`s = 1 − z²`, `G = ∑ sⁿ/(2n+3)`), `C^∞` on `(0, ∞)`, `ζ′(1) = −2^{1/3}`, strictly decreasing, `ζ(0+) = ∞`, `ζ(1) = 0`, `ζ(∞) = −∞`. |
+| `Texts/DLMF/Chapter10/Section20Formal` | DLMF 10.20.10–10.20.11 algebraically: in `ℝ[w, w⁻¹, p]` with `d/dζ` (`ufD`) and `ε = 1/ν` power series, DLMF's `A_k`, `B_k` satisfy the §2.8(iii) recurrences 2.8.17–2.8.18 (`ufAk_rec1`, `ufAk_rec2`), via Debye/Airy formal solutions, the formal Wronskian and the matching identity `a𝒜 − εwb𝓑 = 𝒰`. |
+| `Texts/DLMF/Chapter10/Section20Coord` | The inverse `z(ζ)` of 10.20.2–10.20.3 and `q = (ζ/(1 − z²))^{1/2} = −1/(zζ′(z))`, both `C^∞` on `ℝ`; `dz/dζ = −zq`, `ζq′ = q/2 + ζq² − q⁴`. |
+| `Texts/DLMF/Chapter10/Section20Even` | The even coordinates `ℝ[ζ, ζ⁻¹, q]` of DLMF's coefficients, `d/dζ` there and the map `ι` into `ℝ[w, w⁻¹, p]`; parity of Debye's `U_k`. |
+| `Texts/DLMF/Chapter10/Section20Eval` | 10.20.10–10.20.11 as real functions of `ζ ≠ 0`: DLMF's formula for `0 < z < 1`, the branch-replaced formula for `z > 1` (real), and 2.8.17–2.8.18 as ODEs. |
+| `Texts/DLMF/Chapter10/Section20Smooth` | `A_k`, `B_k` and `ψ` are `C^∞` on `−∞ < ζ < ∞` (removable singularity at `ζ = 0`; Hadamard's lemma). |
+| `Texts/DLMF/Chapter10/Section20Liouville` | Bessel's equation in `ζ`: `W = q^{−1/2}u(z(ζ))` solves `W″ = (ν²ζ + ψ)W` on `ℝ`; `ψ = ¾(q′/q)² − ½q″/q`; canonical `C^∞` `A_k`, `B_k` with the §2.8(iii) recurrences on `ℝ` (`CaseIIData`). |
+| `Texts/DLMF/Chapter10/Section20Weight` | Weights of monomials in `ℝ[w, y, p]` (size as `ζ → ±∞`), lowered by `d/dζ`; the `p = 1` projection; polynomial forms of `A_k`, `ψ`, `ψA_k − A_k″`. |
+| `Texts/DLMF/Chapter10/Section20Decay` | `ψ`, `ψA_k − A_k″` are `O(\|ζ\|^{−2})` at `±∞`; the §2.8(iii) variations `𝒱(\|ζ\|^{1/2}B₀)`, `𝒱(\|ζ\|^{1/2}B_k)` are finite on `ℝ`. |
+| `Texts/DLMF/Chapter10/Section20Asymp` | `AsympTo N F f`: `F(ν) = ∑_{i<N} fᵢν^{−i} + O(ν^{−N})`, closed under sums and products (the product of expansions expands the product). |
+| `Texts/DLMF/Chapter10/Section20Bound` | `A_k(ζ)`, `B_k(ζ)` are bounded on `ℝ` (weight-`0` polynomials in `ζ^{−1/2}`, `p`). |
+| `Texts/DLMF/Chapter10/Section20JWr` | `J_ν(νz)` in the variable `ζ`: Bessel's equation for `J_ν(νx)`, `W_J = q^{−1/2}J_ν(νz(ζ))` super-exponentially small as `ζ → +∞`, polynomial growth of the §2.8 solution `W₁`, vanishing Wronskian `W_J W₁′ − W_J′W₁ = 0`. |
+| `Texts/DLMF/Chapter10/Section20JConst` | DLMF 10.20.4: the constant in `W_J = cW₁` from Debye 10.19.3 and Airy 9.7.5–9.7.6 at `z₀ = sech 1` (`ufMatch` evaluated there), `c = √2ν^{−1/3}(1 + O(ν^{1−2n}))`; `dlmf_10_20_4_q` (all `z > 0`), `dlmf_10_20_4` (`z ≠ 1`, DLMF's prefactor). |
+| `Texts/DLMF/Chapter10/Section20YWr` | `Y_ν(νz)` in the variable `ζ`: `W_Y = q^{−1/2}Y_ν(νz(ζ))` solves `W″ = (ν²ζ + ψ)W`; Liouville Wronskian `W_J W_Y′ − W_J′W_Y = −2/π`. |
+| `Texts/DLMF/Chapter10/Section20YAsymp` | `W_J`, `W_Y` as `ζ → −∞` at fixed `ν` (Hankel 10.7.8 on the real axis, phase `νz − νπ/2 − π/4` vs `(2/3)ν(−ζ)^{3/2} − π/4`, amplitude `((z² − 1)/z²)^{1/4}`). |
+| `Texts/DLMF/Chapter10/Section20YBi` | `Bi(−s)`, `Bi′(−s)`, `M(−s)` on the negative axis (9.7.11, 9.8.20–21); `U_m(0) = 0`, so `A_k = O(\|ζ\|^{−3/2})` (`k ≥ 1`), `B_k = O(\|ζ\|^{−2})` as `ζ → −∞`. |
+| `Texts/DLMF/Chapter10/Section20YConst` | DLMF 10.20.5: the Bi-type §2.8 solution `W₂` (error from `ζ = −∞`) satisfies `W_Y = −√2ν^{−1/3}W₂` exactly (basis `W_J`, `W_Y`; phases at `ζ → −∞`); `dlmf_10_20_5_q`, `dlmf_10_20_5`. |
+| `Texts/DLMF/Chapter10/Section20H` | DLMF 10.20.6: `H^{(1)} = J + iY` via 9.2.11 (`Ai − iBi = 2e^{−πi/3}Ai(xe^{2πi/3})` and its derivative), real remainders combined into complex ones relative to `\|Ai − iBi\| = M`, `\|Ai′ − iBi′\| = N`; `H^{(2)}` by conjugation; `dlmf_10_20_6_H1_q`, `dlmf_10_20_6_H2_q`, `dlmf_10_20_6`. |
+| `Texts/DLMF/Chapter10/Section20FormalD` | DLMF 10.20.12–10.20.13 algebraically: Debye's `𝒱` (`2𝒱 = 2𝒰 − ε(p(1 − p²)𝒰 + 2y𝒰′)`), `εa′`, `εb′` for the Airy series, the matching `b𝒟 − εya𝒞 = 𝒱` (from differentiating `a𝒜 − εwb𝓑 = 𝒰`), and `C_k = A_k′ + ζB_k + χA_k`, `D_k = A_k + B_{k−1}′ + χB_{k−1}` (`ufCk_eq`, `ufDk_eq`), `χ = y²/4 + wp(1 − p²)/2`. |
+| `Texts/DLMF/Chapter10/Section20CD` | `C_k(ζ)`, `D_k(ζ)` as `C^∞` functions on `ℝ` (`unifCc`, `unifDc`), DLMF's 10.20.12–10.20.13 on both branches, `χ = q′/(2q)`; growth by weights: `C_k = O(1 + \|ζ\|^{1/2})`, `D_k`, `A_n′ + χA_n`, `χ` bounded. |
+| `Texts/DLMF/Chapter10/Section20Env` | `\|Ai(x)\|(1 + \|x\|^{1/2}) ≤ K env Ai′(x)`, `env Ai ≤ K env Ai′`, and the same for `Bi` (`x ≥ 1`: `\|Ai′\| ≥ x^{1/2}Ai` from 9.7.5–6; `x ≤ −1`: `\|x\|^{1/2}M ≤ N` from 9.8.20–21; compactness between). |
+| `Texts/DLMF/Chapter10/Section20JD` | DLMF 10.20.7–10.20.8 for all `z > 0` (`dlmf_10_20_7_q`, `dlmf_10_20_8_q`): `u′ = −(W′ + χW)/(z q^{1/2})` (`liouville_deriv`), the coefficient identities `sum_identity_C`, `sum_identity_D`, the common estimate `deriv_core`. |
+| `Texts/DLMF/Chapter10/Section20HD` | DLMF 10.20.7–10.20.9 with DLMF's prefactor `(2/z)((1 − z²)/(4ζ))^{1/4}` (`z ≠ 1`); `H^{(1)′} = J′ + iY′` with 9.2.11, `H^{(2)′}` by conjugation. |
+| `Texts/DLMF/Chapter10/Section20ValuesU` | Rational list polynomials evaluated on `ℝ` (`vzEval`; sums, products, `qDer`, `qInt`, reversal), Debye's `U_k` as computable lists (`uL`, `debyeU_eq_qEval`), rational `u_k`, `v_k`, the truncated `G`, and the kernel-checked coefficient lists for 10.20.14 (`vzKA_vals`, `vzKB_vals`). |
+| `Texts/DLMF/Chapter10/Section20Values` | DLMF 10.20.14 (`dlmf_10_20_14`): with `r = (1 − z²)^{1/2}`, `A_k(ζ) = G^{−2k}K(r)/r^{6k}`, the truncated `K` vanishes to order `r^{6k}`, and the `C^∞` `A_k`, `B_k` take the limit values at `ζ = 0`. |
+| `Texts/DLMF/Chapter10/Section20Cx` | §10.20(ii) groundwork: `G(s) = ∫₀¹ t²/(1 − st²) dt` (`ucG`) holomorphic on `ℂ \ [1, ∞)` with values in the slit plane; `ζ(z) = (3/2)^{2/3}(1 − z²)G(1 − z²)^{2/3}` on `ℜz > 0` (`zetaRH`), equal to the real `ζ` on `(0, ∞)`. |
+| `Texts/DLMF/Chapter10/Section20CxZeta` | `ζ(z)` on the cut plane `ℂ \ (−∞, 0]` (`zetaCut`): `φ = ln(1 + w) − ln z − w`, `ζ³ = (9/4)φ²`, gluing by the identity theorem, holomorphic cube root through a logarithm on the slit plane. |
+| `Texts/DLMF/Chapter10/Section20CxGeom` | `ζ(z)` on the cut plane: zeros (only `z = 1`), 10.20.1 `(dζ/dz)² = (1 − z²)/(ζz²)`, `ζ(z̄) = conj ζ(z)`. |
+| `Texts/DLMF/Chapter10/Section20CxArg` | `ℑζ < 0` on the upper half-plane; `ζ = (3/2)^{2/3}φ^{2/3}` on the closed upper-left quadrant; `ζ^{3/2} = (3/2)φ` off the real axis; `ℜ((2/3)ζ^{3/2}) = −log|z e^w/(1 + w)|`. |
+| `Texts/DLMF/Chapter10/Section20CxAiry` | Weighted complex Airy bounds (Olver Ch. 11 §8): `|Ai(u)| ≤ C(1 + |u|)^{−1/4}e^{−ℜξ(u)}`, `|Ai′(u)| ≤ C(1 + |u|)^{1/4}e^{−ℜξ(u)}` for all `u`; `Ai(ue^{±2πi/3})` and derivatives with weight `e^{ℜξ(u)}` in the half-planes `∓ph u ≥ 0`. |
+| `Texts/DLMF/Chapter10/Section20CxVolterra` | Variation of parameters along a `C¹` path for `e″ = ce + g` with Airy-type comparison solutions (`path_vop`) and the backward-Gronwall error bound (`path_vop_bound`) — Olver Ch. 11 §9. |
+| `Texts/DLMF/Chapter10/Section20CxKap` | The Kapteyn modulus `|z e^w/(1 + w)|` (radial monotonicity, unit circle, real rays); `τ₀ = coth τ₀`; 10.20.17 (curves = Kapteyn curve in the unit disk), 10.20.18 (`c`, `P₁, P₂ = ±ic`); the domain `𝐊`, `𝐊 = {F ≤ 1, |z| ≤ 1}`, `kapteynRegion = 𝐊 ∪ {real |x| ≥ 1}`, 10.14.9 on `𝐊`. |
+| `Texts/DLMF/Chapter10/Section20CxQ` | `q(z) = −1/(zζ′(z))` on the cut plane: holomorphic, zero-free, `q²(1 − z²) = ζ`, equal to the real `q` on `(0, ∞)`. |
+| `Texts/DLMF/Chapter10/Section20CxLiouville` | The `q`-ODE for complex `z`; a holomorphic `q^{−1/2}`; Bessel's equation in Liouville form `D²Y = (ν²ζ + ψ)Y`, `D = −zq d/dz`. |
+| `Texts/DLMF/Chapter10/Section20CxCoef` | `A_k`, `B_k`, `ψ` (10.20.10–11) for complex `z ≠ 1` by evaluating `ℝ[ζ, ζ⁻¹, q]`; derivative intertwining; 2.8.17–2.8.18; Liouville `ψ` = DLMF's `ψ`. |
+| `Texts/DLMF/Chapter10/Section20CxReg` | Removable singularity at `z = 1`: holomorphic `A_k`, `B_k` on the cut plane (`ucAh`, `ucBh`), equal to the real `C^∞` coefficients on `(0, ∞)`; `q^{−1/2}` positive on `(0, ∞)`. |
+| `Texts/DLMF/Chapter10/Section20CxResid` | §2.8(iii) in a complex variable: `CaseIIDataC` and the formal residual of 2.8.15. |
+| `Texts/DLMF/Chapter10/Section20CxData` | `D = −zq d/dz`; Bessel's `A_k`, `B_k`, `ψ` satisfy 2.8.17–2.8.18 on the whole cut plane (`caseIIDataC_bessel`). |
+| `Texts/DLMF/Chapter10/Section20CxPath` | `log F = log|z| + 1 − log 2 + O(|z|²)`; the `C^∞` radial-then-arc path `radArc` and the bound `F(z(σ)) ≤ e^{4r₁²}F(z(s))` along it. |
+| `Texts/DLMF/Chapter10/Section20CxKernel` | `e^{−ℜξ(ν^{2/3}ζ)} = F^ν`, `ph(ν^{2/3}ζ) ≤ 0` in the closed upper half-plane; the Airy kernel bound. |
+| `Texts/DLMF/Chapter10/Section20CxBessel` | `J_ν(νz)` and `Ŷ = q^{−1/2}J_ν(νz)` on the cut plane: Bessel's equation, Liouville form, agreement with the real `W_J`, `D` on `(0, ∞)`. |
+| `Texts/DLMF/Chapter10/Section20CxErr` | The approximant `W_n`, the error `E = Ŷ/Λ − W_n` and its equation; variation of parameters for `E` along a path (`errE_path_rep`). |
+| `Texts/DLMF/Chapter10/Section20CxBdry` | Real Airy envelopes against `(1 + u)^{∓1/4}e^{−ξ}` (lower bound for `Bi`); `W_n`, `DW_n`, `Ŷ`, `DŶ` on `(0, ∞)`; the boundary Wronskians at the real end are `O(ν^{1−2n})` (`cx_boundary_terms`). |
+| `Texts/DLMF/Chapter10/Section20CxRad` | `radArc` is `C^∞`; `F^ν` quasi-monotone along it; the error bound along `radArc` with the boundary terms (`errE_radArc_bound`). |
+| `Texts/DLMF/Chapter10/Section20CxPt` | `ψ`, `A_k`, `ψA_k − A_k″` as values of the `(w, y, p)` polynomials at `ptC z`. |
+| `Texts/DLMF/Chapter10/Section20CxSize` | `|φ|` (hence `|ζ|`) for `|z| ≥ 10⁴` and `|z| ≤ e^{−16}`. |
+| `Texts/DLMF/Chapter10/Section20CxWt` | Weighted polynomials at `ptC z` are `O(|ζ|^{−2})` at both ends. |
+| `Texts/DLMF/Chapter10/Section20CxMaj` | The majorant `|H||ζ′| ≤ K(1+|log|z||)^{−5/3}/|z|` on a closed sector (`integrand_majorant`). |
+| `Texts/DLMF/Chapter10/Section20CxVar` | Variation integrals along `radArc` are uniformly bounded (`integral_le_majF_radArc`). |
+| `Texts/DLMF/Chapter10/Section20CxFin` | The error bound `|E| ≤ KP/(ν^{2n−2}ν^{2/3})` in the sector `0 ≤ ph z ≤ π − δ` (`errE_sector_bound`). |
+| `Texts/DLMF/Chapter10/Section20CxCoefBd` | `A_k` and `|ζ|^{1/2}B_k` are bounded on closed sectors (`sector_bound_of_wt`). |
+| `Texts/DLMF/Chapter10/Section20CxNext` | `W_{n+1} − W_n = O(P/ν^{2n−1})`; the sharp bound `|E_n| ≤ KP/ν^{2n−1}` (`errE_sector_bound_sharp`). |
+| `Texts/DLMF/Chapter10/Section20CxEnv` | `kapF` continuous on `ℂ`; envelope `envP`, remainder `etaJ`; reflection `conj_symm_of_real`. |
+| `Texts/DLMF/Chapter10/Section20CxMain` | **DLMF 10.20.4 for complex `z`**, `|ph z| ≤ π − δ` (`dlmf_10_20_4_complex`). |
+| `Texts/DLMF/Chapter10/Section20CxHAppr` | `r·H^{(1)}_ν(νz)` in Liouville form; approximant on `Ai(xω)` (`apprWH`), error `errEH`. |
+| `Texts/DLMF/Chapter10/Section20CxHPath` | Paths `arcUp` to `i∞` along which `F` is non-decreasing (`kapF_arcUp_mono`). |
+| `Texts/DLMF/Chapter10/Section20CxHEnv` | The recessive envelope `envPH`; `|W^H_n| ≤ K envPH`. |
+| `Texts/DLMF/Chapter10/Section20CxHFar` | `E_H`, `DE_H` near `i∞` for fixed `ν` (Hankel 10.17.5, Cauchy estimates). |
+| `Texts/DLMF/Chapter10/Section20CxHVar` | Variation integrals along `arcUp`. |
+| `Texts/DLMF/Chapter10/Section20CxHRep` | Variation of parameters for `E_H`; boundary Wronskians at `i∞`, `bH`. |
+| `Texts/DLMF/Chapter10/Section20CxHBd` | The error bound for `E_H − bH·Ai(uω)` along `arcUp` (`errEH_arcUp_bound`). |
+| `Texts/DLMF/Chapter10/Section20CxHConst` | `bH = O(ν^{1/3−2n+1})` from the real 10.20.6 (`bH_small`). |
+| `Texts/DLMF/Chapter10/Section20CxHMain` | `H^{(1)}` error bound in the closed upper sector (`errEH_upper_closed`). |
+| `Texts/DLMF/Chapter10/Section20CxHFinal` | **DLMF 10.20.6 for complex `z`** (`dlmf_10_20_6_H1_complex`, `dlmf_10_20_6_H2_complex`). |
+| `Texts/DLMF/Chapter10/Section20CxDVol` | Variation of parameters for the derivative; `errE1_path_bound`. |
+| `Texts/DLMF/Chapter10/Section20CxDJ` | `E` at every point of `radArc`, `DE` at its start (`errE1_radArc_bound`). |
+| `Texts/DLMF/Chapter10/Section20CxDCoef` | Complex `χ`, `C_k`, `D_k`, `E_n`: holomorphy, polynomial forms, sector bounds, reflection. |
+| `Texts/DLMF/Chapter10/Section20CxDId` | Sum identities and `DŶ + χŶ = −zr⁻¹νJ′`. |
+| `Texts/DLMF/Chapter10/Section20CxDMain` | The exact `J′` identity and the upper-sector bound (`etaJD_upper`). |
+| `Texts/DLMF/Chapter10/Section20CxDFinal` | **DLMF 10.20.7 for complex `z`** (`dlmf_10_20_7_complex`). |
+| `Texts/DLMF/Chapter10/Section20CxDHVop` | The `H` representation package; `DE_H` along `arcUp`. |
+| `Texts/DLMF/Chapter10/Section20CxDH` | The exact `H^{(1)′}` identity and the upper-sector bound (`etaHD_upper`). |
+| `Texts/DLMF/Chapter10/Section20CxDHFinal` | **DLMF 10.20.9 for complex `z`** (`dlmf_10_20_9_H1_complex`, `dlmf_10_20_9_H2_complex`). |
+| `Texts/DLMF/Chapter10/Section20CxDY` | **DLMF 10.20.8 for complex `z`** by connection (`dlmf_10_20_8_complex`). |
+| `Texts/DLMF/Chapter10/Section20CxY` | **DLMF 10.20.5 for complex `z`** by connection (`dlmf_10_20_5_complex`). |
+| `Texts/DLMF/Chapter10/Section20CxCut` | **DLMF 10.20.15** (boundary values of `ζ` on the cut) and **10.20.16** (the segments `BE₁`, `BE₂` pull back to the curves 10.20.17). |
+| `Texts/DLMF/Chapter10/Section21Rho` | §10.21(i)–(ii): `ρ_ν(t)` (inverse phase), `𝒞_ν` zeros, `j_{ν,m}`, `y_{ν,m}`, 10.21.4–8, 10.21.10 (ρ), 10.21.12, simplicity. |
+| `Texts/DLMF/Chapter10/Section21Sigma` | `J′_ν > 0` on `(0, ν]`, `σ_ν(t)`, `j′_{ν,m}`, `y′_{ν,m}`, 10.21.1, 10.21.7, 10.21.9, 10.21.10 (σ), 10.21.13. |
+| `Texts/DLMF/Chapter10/Section21Interlace` | **DLMF 10.21.2** (interlacing in `ν`). |
+| `Texts/DLMF/Chapter10/Section21RhoODE` | **DLMF 10.21.11** (ODE for `ρ_ν`). |
+| `Texts/DLMF/Chapter10/Section21Lommel` | Zeros of `J_ν` (`ν ≥ −1`) and `J′_ν` (`ν ≥ 0`) are real (Lommel). |
+| `Texts/DLMF/Chapter10/Section21Delta` | **DLMF 10.21.14** (forward differences). |
+| `Texts/DLMF/Chapter10/Section21Mono` | §10.21(iv): `j_{ν,m}` strictly increasing in `ν ≥ 0` (Sturm comparison, `dlmf_10_21_iv_J`). |
+| `Texts/DLMF/Chapter10/Section21LargeCoeff` | **DLMF 10.21.25–10.21.26**: large-order zero coefficients `α_k`, `β_k` (`besselZeroA`, `besselZeroB`, general `k`, printed values by kernel); formal solvability in `(ℚ[α])[ε]` (`zF_zDelta_dvd`, `zFD_zDelta_sub_dvd`). |
+| `Texts/DLMF/Chapter10/Section21LargeRes` | Residual of the formal zero: `B(α+δ)∑P_kεᵏ − εB′∑Q_kεᵏ = O(ε^{N+1})` uniformly in `B″ = −2aB` (`zero_residual`, Taylor chain `taylor_chain`). |
+| `Texts/DLMF/Chapter10/Section21LargeAiry` | **DLMF 10.21.24**: `α(t)` with `θ(−2^{1/3}α) = πt` (`besselZeroAlpha`, `tendsto_airyTheta_atTop`), `B_t = Ai cos πt − Bi sin πt` (`zB`, `B″ = −2aB`), `B′_t(α) = 2^{1/3}/(πM)` (Wronskian); `α = −2^{−1/3}a_m`, `−2^{−1/3}b_m`. |
+| `Texts/DLMF/Chapter10/Section21LargeExp` | Real-`ν` transition expansion of `𝒞_ν(ν + aν^{1/3})` (`cyl_expansion`), first-order `J`, `Y`, phase match `|θ_ν − θ + π/2| < π/3` (`bessel_airy_phase`, via `cos_phase_gt`, `phase_branch`). |
+| `Texts/DLMF/Chapter10/Section21LargeZero` | **DLMF 10.21.22, 10.21.32, 10.21.33**: `ρ_ν(t) ∼ ν∑α_kν^{−2k/3}` (`besselRho_large`: sign change + IVT + branch identification). |
+| `Texts/DLMF/Chapter10/Section21LargeDeriv` | **DLMF 10.21.23, 10.21.34, 10.21.35**: `𝒞′_ν(ρ_ν(t)) ∼ (2/ν)^{2/3}/(πM)∑β_kν^{−2k/3}` (`besselRhoD_large`, `cylD_expansion`, `zChain_lipschitz`). |
+| `Texts/DLMF/Chapter10/Section21LargeSigmaCoeff` | **DLMF 10.21.30–10.21.31**: `α′_k` (`besselZeroAD`), `β′_k` (`besselZeroBD`) as the formal zero of `Ψ` at fixed `α′ ≠ 0` over `ℝ[ε]` (`sDelta`), uniqueness `zFP_unique`; printed Laurent values via one kernel check (`sigmaPrint_check`). |
+| `Texts/DLMF/Chapter10/Section21LargeSigmaAiry` | **DLMF 10.21.29**: `α′(t)` (`besselZeroAlphaD`, `t ≥ 0`), `B′_t(α′) = 0`, `B_t(α′) = 1/(πN)`; `α′ = −2^{−1/3}a′_m`, `−2^{−1/3}b′_m`. |
+| `Texts/DLMF/Chapter10/Section21LargeSigmaRes` | Residuals at the formal zero of `Ψ` (`fixed_residual_gen`, `sigma_residual`). |
+| `Texts/DLMF/Chapter10/Section21LargeSigmaExp` | First-order `J′`, `Y′`; derivative-phase match `|φ_ν − ϕ − π/2| < π/3` (`bessel_airy_phaseD`). |
+| `Texts/DLMF/Chapter10/Section21LargeSigmaZero` | `besselSigma_large`: `σ_ν(t) = ν + aν^{1/3}`, `|a − α′ − δ_N| ≤ Mε^{N+1}`. |
+| `Texts/DLMF/Chapter10/Section21LargeSigmaForms` | **DLMF 10.21.27, 10.21.28, 10.21.36–10.21.39** (`besselSigmaC_large`). |
+| `Texts/DLMF/Chapter10/Section21UnifBound` | §10.21(viii) bounds on `(−∞, 0]`: `B_k = O((1−ζ)^{−1/2})`, `B_k′`, `A_k′` bounded (weight calculus), `zq ≤ C√(1−ζ)`, `q` bounded, second-order Taylor for `z(ζ)`. |
+| `Texts/DLMF/Chapter10/Section21UnifAiry` | `M²√(1−x) ≍ 1`, `N² ≤ C√(1−x)`, `MN ≤ K` on `x ≤ 0`; `env Ai ≤ √2M`, `env Ai′ ≤ 2N`. |
+| `Texts/DLMF/Chapter10/Section21UnifWindow` | Windows `|θ − kπ| ≤ ϑ` around `a_k` (`winL`, `winR`): `|Ai| ≤ ϑM`, `|Ai′| ≥ 1/(2πM)` inside, `|Ai| ≥ (2/π)ϑM` outside, `|θ′| ≥ 1` on `x ≤ −1`. |
+| `Texts/DLMF/Chapter10/Section21UnifJWin` | `UnifJData` (envelope-form 10.20.4, `n = 3`): `W ≈ Ai·S_A`, `W′ ≈ ν^{2/3}Ai′`; no zeros off the windows, exactly one per window (`UnifJData.zeros`), located at `a_k − B₀ν^{−4/3} + O(ν^{−10/3}(1−ζ_k)^{−1/2})` (`UnifJData.locate`). |
+| `Texts/DLMF/Chapter10/Section21UnifJ` | **DLMF 10.21.41** (`dlmf_10_21_41`, uniformly in `m`), **10.21.45** (`unifH`, `h² = 2q`); `unif_J_zeros` (counting via `strictMono_eq_of_range_eq`). |
+| `Texts/DLMF/Chapter10/Section21UnifJD` | **DLMF 10.21.42** (`dlmf_10_21_42`, uniformly in `m`): `W′` at the zero (`UnifJData.deriv_at_zero`), `|Ai′(a_m)|M(a_m) = 1/π`, `log(zq^{1/2})` Lipschitz, `h = √2q^{1/2}`. |
+| `Texts/DLMF/Chapter10/Section21UnifDWindow` | Windows `|ϕ(x) − jπ| ≤ ϑ′` around the zeros `a′_{j+1}` of `Ai′` (`windowPhi`, `winDL/winDR`, `phi_dist` via `X₀ = ϕ⁻¹(−π/12)`), `|Ai|N ≥ 1/(2π)` in them, `|Ai′| ≥ (2/π)ϑ′N` off them; `deriv_unifCc_bound`, `unifCc_lip`. |
+| `Texts/DLMF/Chapter10/Section21UnifJDWin` | `U = W′ + χW`: `UnifJData.approx_U`, `zerosD` (none off the windows, a sign change in each, `W ≠ 0` in them), `locateD_crude`, `locateD` (`x* = a′ − C₀/(a′ν^{2/3}) + O(ν^{−4/3}/s)`, `W(ζ*) = Ai(a′)(1 + O(ν^{−4/3}))`); `airyD_second_order`, `airyAi_mul_airyN_zeroD`. |
+| `Texts/DLMF/Chapter10/Section21UnifJDZeros` | **DLMF 10.21.43** (`dlmf_10_21_43`), **10.21.44** (`dlmf_10_21_44`), uniformly in `m`: `unif_Jd_zeros_data` (counting; uniqueness by the sign of `J″ = −(1 − ν²/t²)J` at zeros of `J′`, `false_of_two_zeros_of_deriv_pos`), `besselWJd_add_chi`, `log_unifQ_lip`. |
+| `Texts/DLMF/Chapter10/Section21UnifYWindow` | θ-windows `|θ(x) − (k − ½)π| ≤ ϑ` around the zeros `b_k` of `Bi` (in `(−∞, −1)` since `θ(−1) ≤ π/4 + 2/3 < π/2`): `window_airyBi`, `window_airyBiD`, `off_window_airyBi`, `winLY/winRY`, `cos_winLY/RY`. |
+| `Texts/DLMF/Chapter10/Section21UnifYWin` | `UnifYData` (data of `besselWY_eq`, `n = 3`), `approx_Bi`, `approx_BiD`, `zeros`, `deriv_lower`, `locate` (`Bi` copies of the `J` versions); `eBi_le_sqrt_two_mul_airyM`, `envBiD_le_K_airyN` (`x ≤ 0`). |
+| `Texts/DLMF/Chapter10/Section21UnifY` | **`besselYr_neg_deriv_pos_of`** (`Y_ν(ν) < 0 < Y′_ν(ν)` ⇒ `Y_ν < 0 < Y′_ν` on `(0, ν]`), `unif_Y_zeros_data` (for large `ν`: those signs from the expansion at `ζ = 0`; `y_{ν,m}` in the `m`-th window), **`dlmf_10_21_41_Y`**, `besselWYd_add_chi`. |
+| `Texts/DLMF/Chapter10/Section21UnifYD` | **`dlmf_10_21_42_Y`** (`Y′_ν(y_{ν,m})`, uniformly in `m`), `UnifYData.deriv_at_zero`, `airyBiD_mul_airyM_zero`, `besselWYd_of_zero`. |
+| `Texts/DLMF/Chapter10/Section21UnifYDWindow` | φ-windows `|ϕ(x) − (j + ½)π| ≤ ϑ′` around `b′_{j+1}`: `windowDY_airyBi(D_lower/upper)`, `off_windowDY_airyBiD`, `winDLY/winDRY`, `cos_winDLY/DRY`. |
+| `Texts/DLMF/Chapter10/Section21UnifYDWin` | `UnifYData.approx_U`, `zerosD`, `locateD_crude`, `locateD` (`Bi′` copies); `airyBi_mul_airyN_zeroDY`, `airyBD_second_order`. |
+| `Texts/DLMF/Chapter10/Section21UnifYDZeros` | **`besselYdZero_complete`** (`y′_{ν,m}` are all positive zeros of `Y′_ν` once `Y′_ν > 0` on `(0, ν]`), `unif_Yd_zeros_data`, **`dlmf_10_21_43_Y`**, **`dlmf_10_21_44_Y`**. |
+| `Texts/DLMF/Chapter10/Section22Indef` | **DLMF 10.22.1, 10.22.3–10.22.7** (indefinite integrals of cylinder functions, as antiderivatives); `hasDerivAt_cylinderC_mul(_sub)`. |
+| `Texts/DLMF/Chapter10/Section22Struve` | Struve `struveH` (**11.2.1**), its derivative identities, **DLMF 10.22.2**. |
+| `Texts/DLMF/Chapter10/Section22Fin` | Toolkit for `J_ν` on `[0, x]` (complex order: `1/Γ` decay along `ν + ℕ`, bounds, integrability, continuity at 0, `∫(J_{μ−1} − J_{μ+1}) = 2J_μ`); **DLMF 10.22.8, 10.22.9**. |
+| `Texts/DLMF/Chapter10/Section22Prod` | **DLMF 10.22.27–10.22.30** (products `tJ_{ν−1}²`, `t(J_{ν−1}² − J_{ν+1}²)`, `tJ_0²`, `J_nJ_{n+1}`). |
+| `Texts/DLMF/Chapter10/Section22Pow` | **DLMF 10.22.10** (`∫_0^x t^μJ_ν`; product form for all `ℜ(μ+ν+1) > 0`, Γ form for `½ν−½μ+½ ∉ −ℕ`). |
+| `Texts/DLMF/Chapter10/Section22Psi` | **DLMF 10.22.11**; the series form of **10.22.39** (`∫_0^x (1 − J_0)/t`); harmonic-binomial identity. |
+| `Texts/DLMF/Chapter10/Section22Frac` | **DLMF 10.22.36** (fractional integral of `J_ν`); Chu–Vandermonde for rising products, scaled Beta integral, termwise integration. |
+| `Texts/DLMF/Chapter10/Section22Trig` | **DLMF 10.22.13–10.22.17** (trigonometric arguments; folding about `½π`). |
+| `Texts/DLMF/Chapter10/Section22TrigY` | **DLMF 10.22.18** (limit `ν → 0` of 10.22.17; maximum-modulus bound on `Y_{2ν}`). |
+| `Texts/DLMF/Chapter10/Section22Sonine` | **DLMF 10.22.19–10.22.20**; termwise integration of `J_l(z sin θ)sin^pθ cos^{2b−1}θ`. |
+| `Texts/DLMF/Chapter10/Section22SonineY` | **DLMF 10.22.21** (integer `μ` by continuity in `μ`). |
+| `Texts/DLMF/Chapter10/Section22Double` | Termwise integration of products of power series in `sin^{2r}θ`, `cos^{2r}θ`; **DLMF 10.22.26**. |
+| `Texts/DLMF/Chapter10/Section22Mixed` | **DLMF 10.22.25** (`J_μ I_ν`; Chu–Vandermonde). |
+| `Texts/DLMF/Chapter10/Section22Square` | **DLMF 10.22.22**; rising-factorial Vandermonde. |
+| `Texts/DLMF/Chapter10/Section22Rothe` | Hagen–Rothe convolution; **DLMF 10.22.24**, 10.22.23 at `α = 0` (false for `α ≠ 0`). |
+| `Texts/DLMF/Chapter10/Section22Conv` | **DLMF 10.22.31–10.22.35** (convolutions on `[0, x]`). |
+| `Texts/DLMF/Chapter10/Section22Orth` | Lommel integrals `∫₀¹ tJ_ν(at)J_ν(bt)dt`; **DLMF 10.22.37–10.22.38** (orthogonality on `[0, 1]`). |
+| `Texts/DLMF/Chapter10/Section22OrthInf` | `∫₀^∞ J_μJ_ρ dt/t`; **DLMF 10.22.55** (orthogonality on `(0, ∞)`). |
+| `Texts/DLMF/Chapter10/Section22Gauss` | Termwise Gaussian integrals; **DLMF 10.22.51, 10.22.52, 10.22.54**; `kummerMReg` (13.2.3), Kummer's transformation, `e^{−x}I_κ(x)`. |
+| `Texts/DLMF/Chapter10/Section22Mellin` | Mellin transform of `J_ν`; **DLMF 10.22.41, 10.22.43, 10.22.45**. |
+| `Texts/DLMF/Chapter10/Section22MellinY` | Mellin transform of `Y_ν`, order-uniform bounds of `J`, `Y`; **DLMF 10.22.42, 10.22.44**. |
+| `Texts/DLMF/Chapter10/Section22Log` | **DLMF 10.22.39, 10.22.40** (`∫_x^∞ J₀(t)dt/t`, `∫_x^∞ Y₀(t)dt/t`). |
+| `Texts/DLMF/Chapter10/Section22GaussY` | **DLMF 10.22.53** (Gaussian integral of `Y_{2ν}`). |
+| `Texts/DLMF/Chapter10/Section22Hyp` | Olver's `𝐅(a, b; c; z)` on `ℂ ∖ [1, ∞)` (`hyp2F1Reg`, 15.2.2), existence of the continuation, Pfaff near `0`. |
+| `Texts/DLMF/Chapter10/Section22Laplace` | Laplace integrals; **DLMF 10.22.49, 10.22.50**. |
+| `Texts/DLMF/Chapter10/Section25K` | `besselK` from 10.27.4; 10.27.1; limit at integer orders. |
+| `Texts/DLMF/Chapter10/Section22Lorentz` | **DLMF 10.22.46** (`J_ν(at)/(t² + b²)^{μ+1}`). |
+| `Texts/DLMF/Chapter10/Section22SonineInf` | **DLMF 10.22.48** (Sonine integral over `(0, ∞)`), with its `K_μ` and `H^{(1)}_μ` analogues. |
+| `Texts/DLMF/Chapter10/Section22LorentzY` | **DLMF 10.22.47** (`Y_ν(at)/(t² + b²)`); 10.9.12 for `Y_ν`, `0 < ℜν < ½`. |
+| `Texts/DLMF/Chapter10/Section32K` | Integral representations of `K_ν`: 10.27.3, 10.27.8, 10.32.8–10.32.10, `K_{1/2}`. |
+| `Texts/DLMF/Chapter10/Section22WSTail` | Weber–Schafheitlin integrals: `J_μ(at) = O(t^{−1/2})` uniformly in `μ`, regularized value, holomorphy in `λ`, `μ`. |
+| `Texts/DLMF/Chapter10/Section22HypParam` | `𝐅(a, b; c; x)`, `|x| < 1`, is holomorphic in its parameters. |
+| `Texts/DLMF/Chapter10/Section22WSK` | Mellin transform of `K_ν` (10.43.19); `∫ t^{−λ}K_ν(zt)J_μ(at)dt` and its boundary values. |
+| `Texts/DLMF/Chapter10/Section22WS` | **DLMF 10.22.56**; 10.22.62–10.22.64 for `a ≠ b`. |
+| `Texts/DLMF/Chapter10/Section22WSEq` | **DLMF 10.22.57**; 10.22.62–10.22.64 at `a = b`. |
+| `Texts/DLMF/Chapter10/Section22WSQuad` | Quadratic transformation 15.8.16; **DLMF 10.22.58**. |
+| `Texts/DLMF/Chapter10/Section22WSLog` | **DLMF 10.22.65**. |
+| `Texts/DLMF/Chapter10/Section22Exp` | **DLMF 10.22.59–10.22.61** (`e^{ibt}` with `J_μ`, `Y₀`). |
+| `Texts/DLMF/Chapter10/Section22Weber` | **DLMF 10.22.67** (Weber’s second exponential integral). |
+| `Texts/DLMF/Chapter10/Section22WeberMix` | **DLMF 10.22.68** and **10.22.66**; `assocLegendreQ` (14.3.7); `integral_mix_JJ`. |
+| `Texts/DLMF/Chapter10/Section22Cauchy` | **DLMF 10.22.69**, **10.22.70** and its extension: contour integral on the logarithmic surface (`cauchy_JH`). |
+| `Texts/DLMF/Chapter10/Section22TripTail` | Triple products: antiderivative combination, regularized value `tripVal`, holomorphy in the orders. |
+| `Texts/DLMF/Chapter10/Section22TripConv` | Uniqueness of Laplace transforms (`eq_of_laplace_line`); the convolution `tripW` and its values. |
+| `Texts/DLMF/Chapter10/Section22TripLap` | Laplace transform in `a²` of the triple product. |
+| `Texts/DLMF/Chapter10/Section22Trip` | **DLMF 10.22.71**, **10.22.72**; `ferrersP` (14.3.1). |
+| `Texts/DLMF/Chapter10/Section22TripHeron` | **DLMF 10.22.73**, **10.22.74**, with the case `A = 0`. |
+| `Texts/DLMF/Chapter10/Section22TripH` | `∫ t^{1+ν}K_ν(zt)J_ν(bt)J_ν(ct)dt`, and `H^{(1)}_ν(ζt)` up to real `ζ`. |
+| `Texts/DLMF/Chapter10/Section22TripY` | **DLMF 10.22.75**. |
+| `Texts/DLMF/Chapter10/Section22Inversion` | Pointwise inversion of integral transforms from a kernel comparison with Fourier (`transform_inversion`). |
+| `Texts/DLMF/Chapter10/Section22Quarter` | Quarter-circle contours (`re_integral_quarter`), Jordan’s bound, asymptotics of `z^{1/2}H^{(1)}_ν(z)`. |
+| `Texts/DLMF/Chapter10/Section22QuarterB` | `z^{1/2}J_ν`, `z^{1/2}H^{(1)}_ν` on the first quadrant; `H^{(1)}_ν` has no zeros there (`ν` real). |
+| `Texts/DLMF/Chapter10/Section22HankelK` | The truncated Hankel kernel near and far from the diagonal. |
+| `Texts/DLMF/Chapter10/Section22Hankel` | **DLMF 10.22.76**, **10.22.77** (Hankel’s inversion theorem). |
+| `Texts/DLMF/Chapter10/Section22HankelExt` | **DLMF 10.22.79**. |
+| `Texts/DLMF/Chapter10/Section22WeberT` | **DLMF 10.22.78** (Weber transform). |
+| `Texts/DLMF/Chapter10/Section23Mult` | **DLMF 10.23.1** (multiplication theorem); cylinder functions on the logarithmic surface (`cylL`); growth of `𝒞_{ν±k}(z)` in `k`. |
+| `Texts/DLMF/Chapter10/Section23Neumann` | **DLMF 10.23.2–10.23.5** (Neumann’s addition theorem and special cases). |
+| `Texts/DLMF/Chapter10/Section23Graf` | **DLMF 10.23.6**, **10.23.7** (Graf’s addition theorem); uniqueness of Laurent series on the unit circle. |
+| `Texts/DLMF/Chapter10/Section23GegPoly` | Gegenbauer polynomials `gegC` (18.5.10), 18.5.11, geometric bounds. |
+| `Texts/DLMF/Chapter10/Section23GegSum` | Summation core of Gegenbauer’s addition theorem (`geg_master`, `geg_finite`). |
+| `Texts/DLMF/Chapter10/Section23Gegenbauer` | **DLMF 10.23.8**, **10.23.9** (Gegenbauer’s addition theorem), **10.23.15**. |
+| `Texts/DLMF/Chapter10/Section23Expansion` | **DLMF 10.23.10–10.23.14** (Neumann’s expansion, Neumann polynomials `neumannO`). |
+| `Texts/DLMF/Chapter10/Section23Examples` | **DLMF 10.23.16**, **10.23.17** (`Y_n` as Bessel series), **10.22.12**. |
+| `Texts/DLMF/Chapter10/Section23FBWeak` | Riemann–Lebesgue lemma for uniformly bounded kernels (`tendsto_integral_mul_of_bounded`). |
+| `Texts/DLMF/Chapter10/Section23FBZeros` | Positive zeros of `J_ν`, `ν > −1`: enumeration `IsBesselZeroSeq`, separating radii `fbRad`, lower bounds on arcs. |
+| `Texts/DLMF/Chapter10/Section23FBContour` | Fourier–Bessel kernel as Hankel kernel plus an arc integral (`fb_contour`), `exists_removable`. |
+| `Texts/DLMF/Chapter10/Section23FBArc` | The arc term is bounded and tends to `0` weakly (`tendsto_fbK`). |
+| `Texts/DLMF/Chapter10/Section23FourierBessel` | **DLMF 10.23.18–10.23.21** (Fourier–Bessel series). |
+| `Texts/DLMF/Chapter10/Section24` | **DLMF §10.24** (10.24.1–10.24.9): `besselJt`, `besselYt` (`J̃_ν`, `Ỹ_ν`), phase `gammaPhase` (`γ_ν`). |
+| `Texts/DLMF/Chapter10/Section25Def` | `besselI` from **DLMF 10.25.2** (definition; coefficients `besselIC`). |
+| `Texts/DLMF/Chapter10/Section21McMahonRev` | Generic reversion of a phase expansion through `O(x^{−9})` (`mcmahon_rev`). |
+| `Texts/DLMF/Chapter10/Section21McMahon` | **DLMF 10.21.19–10.21.20** (McMahon's expansions for `ρ_ν`, `σ_ν`, `j`, `y`, `j′`, `y′`). |
+| `Texts/DLMF/Chapter10/Section21Prod` | Even entire functions as products over their zeros, from log-derivative bounds on circles (`even_entire_product`). |
+| `Texts/DLMF/Chapter10/Section21ProdJ` | **DLMF 10.21.15** (product for `J_ν`). |
+| `Texts/DLMF/Chapter10/Section21ProdJd` | **DLMF 10.21.16** (product for `J′_ν`). |
+| `Texts/DLMF/Chapter10/Section19DebyeD` | DLMF 10.19.4: regrouping into `V_k` (`debyeVT_identity`), differentiating the LG representations, `dlmf_10_19_4_J`, `dlmf_10_19_4_Y`. |
 | `Texts/DLMF/Chapter6/Section2Aux` | DLMF §6.2(iii): the auxiliary functions `f` (`auxF`), `g` (`auxG`) (6.2.17–6.2.18), `Si`, `Ci` in terms of them (6.2.19–6.2.20), `f′ = −g`, `g′ = f − 1/z` (6.2.21); `hasDerivAt_Ci`, `hasDerivAt_si`. |
 | `Texts/DLMF/Chapter5/Section11BoydMain` | DLMF 5.11.11 for `K ≥ 3` (`min(sec(ph z), 2K^{1/2})` form, and the `2K^{1/2}` branch up to the imaginary axis). |
 | `Texts/DLMF/Chapter5/Section11Shift` | DLMF 5.11.7–5.11.8: `Γ(az + b) ∼ √(2π)e^{−az}(az)^{az+b−½}`; `Ln Γ(z + h)` expansion with Bernoulli-polynomial coefficients; general `HasPowExpansion.subst_comp`, `hasPowExpansion_log_one_add`. |

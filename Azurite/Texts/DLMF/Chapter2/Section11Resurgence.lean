@@ -25,9 +25,9 @@ The re-expansion of the remainders of the formal solutions 2.7.14 of a rank-one 
 * **2.11.19** (`odeRem`): `R^{(j)}_n(z) = w_j(z) − e^{λ_jz} z^{μ_j} ∑_{s<n} a_{s,j}/z^s`.
 * **2.11.20**, **2.11.21** (`reexpRem₁`, `reexpRem₂`, `dlmf_2_11_20`, `dlmf_2_11_21`): these
   define `R^{(1)}_{m,n}` and `R^{(2)}_{m,n}` (the factor `(−1)^{n−1}` is written `(−1)^{n+1}`).
-* **2.11.22**, **2.11.23** in general: DEFERRED. They rest on the solutions `w_j` of 2.7.14–2.7.16
-  and the Stokes multipliers of 2.7.17, whose existence is deferred in §2.7(ii)
-  (Olde Daalhuis and Olver, 1994).
+* **2.11.22**, **2.11.23** in general: `RankOneData.dlmf_2_11_22_23` in
+  `Section11ReexpGeneral` (Olde Daalhuis and Olver, 1994), from the solutions and Stokes
+  multipliers of 2.7.14–2.7.17 (`RankOneData.dlmf_2_7_14_17`).
 
 **The analytic core** is proved in general: the terminant is exponentially improved *uniformly up
 to and on the Stokes lines*. `terminant_uniform`: `F_{ρ+α}(ρe^{iθ}) = O(e^{−ρ}|e^{−z}|)`, that is

@@ -21,7 +21,7 @@ import Azurite.AzNat.Format
 /-!
 # Oracle checks for GMP-style formatted output
 
-`format_natural_str(x, "fmt") = Some("s")` (or `None`), as Malachite's demo prints it, against
+`x.gmp_format_str("fmt") = Some("s")` (or `None`), as Malachite's demo prints it, against
 `AzNat.formatNatural`. The format string and the result are Rust `Debug` string literals.
 -/
 
@@ -29,16 +29,15 @@ namespace Azurite.Oracle
 
 open Azurite
 
-/-- `format_natural_str(x, "fmt") = Some("s")` or `= None`, against `AzNat.formatNatural x fmt`. -/
+/-- `x.gmp_format_str("fmt") = Some("s")` or `= None`, against `AzNat.formatNatural x fmt`. -/
 def checkNatFormatNatural (line : String) : Verdict := do
-  let (lhs, rhs) ← expect "a `format_natural_str(x, fmt) = r` line" (splitEquals line)
-  let pre := "format_natural_str("
-  if !(lhs.startsWith pre && lhs.endsWith ")") then fail "not a format_natural_str line"
-  let inner := dropRightChars (dropChars lhs pre.length) 1
-  -- The natural has no comma, and the format string follows the first `, `.
-  let (x, fmt) ← match inner.splitOn ", " with
-    | x :: rest => pure (x, ", ".intercalate rest)
-    | [] => fail "no arguments"
+  let (lhs, rhs) ← expect "a `x.gmp_format_str(fmt) = r` line" (splitEquals line)
+  let mid := ".gmp_format_str("
+  if !lhs.endsWith ")" then fail "not a gmp_format_str line"
+  -- The natural has no `.`, and the format string follows the first `.gmp_format_str(`.
+  let (x, fmt) ← match (dropRightChars lhs 1).splitOn mid with
+    | x :: rest@(_ :: _) => pure (x, mid.intercalate rest)
+    | _ => fail "not a gmp_format_str line"
   let x ← expect "x" (parseAzNat x)
   let fmt ← expect "format string" (parseRustString fmt)
   let printed ← match ← expect "an option" (parseOption rhs) with
@@ -46,7 +45,7 @@ def checkNatFormatNatural (line : String) : Verdict := do
     | some s => some <$> expect "result string" (parseRustString s)
   let computed := AzNat.formatNatural x fmt
   if computed != printed then
-    disagree s!"format_natural_str: Azurite computed {repr computed}, Malachite printed \
+    disagree s!"gmp_format_str: Azurite computed {repr computed}, Malachite printed \
       {repr printed}"
 
 end Azurite.Oracle

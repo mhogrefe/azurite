@@ -392,6 +392,31 @@ DLMF §2.10(ii), summation by parts 2.10.9–2.10.10 and the example `S(α, β, 
 
 DLMF §2.11(i), the example `I(m) = ∫_0^π cos(mt)/(t² + 1) dt` (2.11.1): the derivatives of `1/(t² + 1)` as `(−1)^k k! ℑ((t − i)^{−k−1})` with bounds, the exact and Poincaré forms of 2.11.2 by repeated integration by parts on `[0, π]`, 2.11.3, the tail `∫_π^∞` and `I(m) + ∫_π^∞ = ½πe^{−m}`, the expansion of `I(m) − ½πe^{−m}` with a remainder on `[π, ∞)` only, and the non-uniqueness of the function represented by an asymptotic series.
 
+<a id="texts-526a"></a>
+### `Texts/DLMF/Chapter2/Section11ErfcLocal`
+
+DLMF 2.11.15 near the Stokes line (Olver 1991a, §3, in the variable `τ`): Olver's (3.10) `∫_ℝ e^{−ay²}/(y + ic) dy = ∓πi e^{ac²} erfc(±√a c)` for `ℜc ≷ 0`, from the Faddeeva representation 7.7.2 (`integral_gauss_div_left/right`); the pole `τ₀ = −e^{iθ}` (`stokesTau0`) and the regular part `G(τ) = τ^α/(τ − τ₀) − τ₀^{α−1} τ w′(τ)/(w(τ) − w(τ₀))` (`stokesG`); the representation `F_q(ρe^{iθ}) − i e^{−πiq} ½ erfc(√(ρ/2) c(θ)) = P ∫_0^∞ e^{−ρτ}τ^{ρ−1} G(τ) dτ`, `P = e^{−z}e^{(1−q)iθ}/(2π)`, on both sides of `θ = π` (`stokes_repr`, via 2.11.12, the connection formula of the terminant and the substitution `u ↦ w(u)`); Laplace's method by moments: a Taylor remainder `O((u − 1)^{2K}(u^M + u^{−M}))` gives `μ_0 ∑_{s<K} λₛ/ρˢ + O(μ_0 ρ^{−K})` with constants depending only on the bounds (`laplace_moments`).
+
+<a id="texts-526b"></a>
+### `Texts/DLMF/Chapter2/Section11ErfcStokes`
+
+DLMF 2.11.15 away from the Stokes line: the Gaussian factor `E = e^{iρ(π−θ)}e^{−ρ−z} = e^{−(√(ρ/2) c)²}` (`stokesE`), DLMF's coefficients 2.11.17 (`hFormula`), the truncated approximant (`stokesApprox`); the term-by-term match of the erfc expansion 7.12.1 with the `(2s − 1)!!/c^{2s+1}` part of `h_{2s}` (`stokes_alg`); 2.11.15 for `|θ| ≤ π − δ` (`stokesRem_left`, from 2.11.13) and `|θ − 2π| ≤ π − δ` (`stokesRem_right`, through the connection formula and `erfc(−ζ) = 2 − erfc ζ`); §2.11(iv): the erfc term is `O(E/√ρ)` for `|θ| ≤ π − δ` and `2 + O(E/√ρ)` for `π + δ ≤ θ ≤ 3π − δ`, `|E| ≤ e^{−ρ(1−cos δ)}` (`dlmf_2_11_iv_erfc_small`, `dlmf_2_11_iv_erfc_two`).
+
+<a id="texts-526c"></a>
+### `Texts/DLMF/Chapter2/Section11ErfcTaylor`
+
+The regular part `G` near the saddle point `τ = 1`: a disc `|τ − 1| < R` on which `w` is analytic with `|w′ − 1| ≤ 1/2` (`StokesDisc`, two-sided Lipschitz bounds); the analytic continuation of `G` across the pole by difference quotients (`stokesGhat`, `stokesGhat_eq`, `differentiableOn_stokesGhat`); Taylor coefficients `stokesTc` and remainder `stokesTr` from Cauchy's formula on the circle `|ξ − 1| = r` (`stokesGhat_taylor`, `norm_stokesTc_le`, `norm_stokesTr_le`); joint continuity in `(θ, α, ξ)`, the uniform bound on the circle by compactness, continuity of the coefficients in `(θ, α)` (`continuousOn_stokesTc`); the bound `|G(u)| ≤ C(u^M + u^{−M})` away from `u = 1` (`stokesG_far_bound`, using `u w′(u) = (u − 1)/w(u)`) and the remainder bound on the whole positive axis (`exists_stokesG_rem_bound`).
+
+<a id="texts-526d"></a>
+### `Texts/DLMF/Chapter2/Section11ErfcUniform`
+
+DLMF 2.11.15–2.11.18 and the conjugate result. Near `θ = π`: the local coefficients `κₛ = φ ∑_{j≤s} gⱼ λ_{s−j}` (`stokesKappa`, Stirling's `gⱼ`, phase `φ = e^{iθ + iα(π−θ)}`), `P μ_0 = e^{−πiq}E/√(2πρ) · φ Γ*(ρ)` (`stokes_pref_eq`), the uniform expansion for `0 < |θ − π| ≤ r₂` (`stokesLocal`) and at `θ = π` by continuity (`stokesNear`); uniqueness of asymptotic coefficients (`asymp_coeff_unique`) identifies `κₛ` with DLMF's `h_{2s}` off `π` (`stokes_coeff_eq`), and the removable singularity of 2.11.17 at `θ = π` (`stokesH`, `tendsto_hFormula_pi`). Main theorems `dlmf_2_11_15` (uniformly for `θ ∈ [−π + δ, 3π − δ]`, `|α| ≤ A`), `dlmf_2_11_17`, `dlmf_2_11_18`; the conjugation symmetry `terminant_conj` (from §8.11's `eiP_conj`) and `dlmf_2_11_15_conj` (`−3π + δ ≤ θ ≤ π − δ`).
+
+<a id="texts-526e"></a>
+### `Texts/DLMF/Chapter2/Section11ErfcW`
+
+Olver's variable for 2.11.15: `w(τ) = (τ − 1)(2q(τ))^{1/2}` with `q = dslope (dslope (τ − ln τ − 1) 1) 1`, so `w²/2 = τ − ln τ − 1` (`stokesW_sq`) and `w w′ = 1 − τ⁻¹`; analytic on a neighbourhood of the positive axis (`stokesU`), real, increasing and onto `ℝ` there (`realW`, `strictMonoOn_realW`, `image_realW`), the substitution `∫ g(y) dy = ∫_0^∞ w′(x) g(w(x)) dx` (`integral_comp_realW`); near `τ = 1`, `|w(a) − w(b) − (a − b)| ≤ |a − b|/2` (`stokesW_sub_le`) and the branch `w(e^{i(θ−π)}) = −ic(θ)` (`stokesW_tau0`).
+
 <a id="texts-527"></a>
 ### `Texts/DLMF/Chapter2/Section11Euler`
 
@@ -415,7 +440,12 @@ DLMF §2.11(vi), Levin's transformation: the Whittaker-expansion terms 2.11.30, 
 <a id="texts-531"></a>
 ### `Texts/DLMF/Chapter2/Section11Resurgence`
 
-DLMF §2.11(v), exponentially-improved expansions (continued): the remainders 2.11.19 and the re-expansions 2.11.20/2.11.21 of rank-one formal solutions in terminants; the terminant is `O(e^{−|z|−z})` uniformly in `|ph z| ≤ π` including the Stokes lines (pole–saddle coalescence handled by a logarithm, sharp Laplace bound `Γ(ρ+m)ρ^{−ρ−m} = O(e^{−ρ}ρ^{−1/2})`) and `O(1)` beyond; worked example `w″ + (1 + p/z)w′ = 0` (`w₁ = Γ(1−p, z)`, `w₂ = 1`, coefficients from 2.7.11, Stokes multipliers, exact 2.11.20, 2.11.22, 2.11.23); general 2.11.22/2.11.23 deferred with 2.7.14–2.7.17
+DLMF §2.11(v), exponentially-improved expansions (continued): the remainders 2.11.19 and the re-expansions 2.11.20/2.11.21 of rank-one formal solutions in terminants; the terminant is `O(e^{−|z|−z})` uniformly in `|ph z| ≤ π` including the Stokes lines (pole–saddle coalescence handled by a logarithm, sharp Laplace bound `Γ(ρ+m)ρ^{−ρ−m} = O(e^{−ρ}ρ^{−1/2})`) and `O(1)` beyond; worked example `w″ + (1 + p/z)w′ = 0` (`w₁ = Γ(1−p, z)`, `w₂ = 1`, coefficients from 2.7.11, Stokes multipliers, exact 2.11.20, 2.11.22, 2.11.23); general 2.11.22/2.11.23 in `Section11ReexpGeneral`
+
+<a id="texts-531b"></a>
+### `Texts/DLMF/Chapter2/Section11ReexpGeneral`
+
+DLMF 2.11.22–2.11.23 for the general rank-one equation (normalized `λ₂ − λ₁ = 1`; Olde Daalhuis and Olver 1994, Theorem 2.2), main theorem `RankOneData.dlmf_2_11_22_23`. Cauchy's integral formula on the half-strip `ℜζ > R₀`, `θ < ℑζ < θ + 2π` of the logarithmic variable with kernel `e^{ζ₀}/(e^ζ − e^{ζ₀})` (`cauchyK`, `rect_cauchy` via `dslope`, `halfstrip_cauchy`; kernel integrals `integral_cauchyK_left/right`, left-side cancellation `integral_pow_cauchyK_left`) gives their representation (3.9) of the remainder (`stripRem_repr`). The terminant as `∫ e^{qx − e^x}/(e^x + z) dx` (`integral_gexp_div`), the pole subtraction of their Lemma 6.1 as `|G(x) − G(ξ)| ≤ Ψ|e^{x−ξ} − 1|` (`pole_sub_bound`), and the growth bounds `superexp_le`, `gamma_rpow_le` give the abstract bound `reexp_bound` for `|ph z| < π` (their §6 contour rotation is replaced by continuity up to the Stokes lines). Applications `reexp_one_open/closed`, `reexp_two_open/closed`; beyond the Stokes lines by the connection formulas `reexpRem₁_conn`, `reexpRem₂_conn` with `m` terms of the other solution (no late-coefficient bounds needed): `reexp_one_beyond`, `reexp_two_beyond`.
 
 <a id="texts-532"></a>
 ### `Texts/DLMF/Chapter2/Section11Stokes`
@@ -435,7 +465,7 @@ DLMF §2.8(ii) Case I: No Transition Points: for `W″ = (u² + ψ)W` on a real 
 <a id="texts-535"></a>
 ### `Texts/DLMF/Chapter2/Section8CaseII`
 
-DLMF §2.8(iii) Case II: Simple Turning Point: the coefficient `B_s` of 2.8.17 as `∫_0^1 g(ξσ²) dσ` (both of DLMF's one-sided formulas, smoothness through the turning point, `B + 2ξB′ = g`), the `C^∞` coefficient chain 2.8.18, the formal expansions 2.8.15–2.8.16 with their exact residual for any solution of Airy's equation, and the continuity of the envelopes 2.8.20–2.8.21. The error estimates (Olver Ch. 11) are deferred pending Airy-function theory.
+DLMF §2.8(iii) Case II: Simple Turning Point: the coefficient `B_s` of 2.8.17 as `∫_0^1 g(ξσ²) dσ` (both of DLMF's one-sided formulas, smoothness through the turning point, `B + 2ξB′ = g`), the `C^∞` coefficient chain 2.8.18, the formal expansions 2.8.15–2.8.16 with their exact residual for any solution of Airy's equation, and the continuity of the envelopes 2.8.20–2.8.21. The error estimates (Olver Ch. 11) are in `Section8CaseIIError`.
 
 <a id="texts-536"></a>
 ### `Texts/DLMF/Chapter2/Section8CaseIII`
@@ -451,6 +481,31 @@ DLMF §2.7(ii) Irregular Singularities of Rank 1, classification: the rank of a 
 ### `Texts/DLMF/Chapter2/Section7Formal`
 
 DLMF §2.7(ii), the formal solutions 2.7.8 and the recurrence 2.7.11: the coefficients `rankOneCoeff` in DLMF's form (`dlmf_2_7_11`), and the theorem that every truncation `w_N = e^{λz} z^μ ∑_{s≤N} aₛ z^{−s}` satisfies `w_N″ + f w_N′ + g w_N = e^{λz} z^μ O(z^{−N−2})` as `z → ∞` (`RankOneData.dlmf_2_7_8`), via the coefficient sequence of the bracket (`bracketSeq`) and the bound `HasRadiusGE.isBigO_pow`; sequence tools `seqConv`, `truncSeq`, `frobT`, `frobW`.
+
+<a id="texts-538b"></a>
+### `Texts/DLMF/Chapter2/Section7Ray`
+
+Volterra integral equations along rays (Olver 1997b, Ch. 7, §2), the analytic engine of DLMF 2.7.14. A ray region `R` for a unit direction `e` is open, swept forward by `z + τe` (`τ ≥ 0`) and receding (`|z + τe|² ≥ |z|² + τ²`). For `ℜ(κe) ≤ 0` the operators `V[G](z) = −e∫₀^∞ (1 − e^{κτe})/κ · G(z + τe) dτ` and `V₁[G]` (kernel `e^{κτe}`) are holomorphic with `V[G]′ = V₁[G]`, `V₁[G]′ = G − κV₁[G]` (`RayRegion.hasDerivAt_rayV`, `RayRegion.hasDerivAt_rayV1`; Cauchy's estimate plus integration by parts along the ray). Picard iteration (`rayIter`, `rayIter_spec`) solves `δ″ + κδ′ = −ρ − Pδ′ − Qδ` with `|P|, |Q| ≤ β/|z|`, `|ρ| ≤ M|z|^{−q−1}` and the contraction condition `2Lβc_{q+1} ≤ ½`, `c_q = ∫₀^∞ (1 + s²)^{−q/2} ds → 0` (`tendsto_rayC`), giving `|δ|, |δ′| ≤ C|z|^{−q}` (`ray_volterra`). Uniqueness: a bounded solution of `ω′ = −(k + p)ω` with `|p| ≤ η < −ℜk` vanishes at `0` (`eq_zero_of_hasDerivAt_ray`), so two solutions with bounded Wronskian tending to `1` along rays coincide (`eqOn_of_ray`).
+
+<a id="texts-538c"></a>
+### `Texts/DLMF/Chapter2/Section7RankOne`
+
+DLMF §2.7(ii), the normalized equation. For a root `λ` of 2.7.9 with `f₀ + 2λ ≠ 0`, `w = e^{λz}z^μ v` turns 2.7.1 into `v″ + (κ + P)v′ + Qv = 0` (`rkP`, `rkQ`, `κ = f₀ + 2λ`). The truncation `v_N = ∑_{s≤N} aₛ z^{−s}` (`rkV`, derivative `rkV1`) leaves the residual `rkRho`, the bracket series of 2.7.8 (`RankOneData.rkV_hasDerivAt`, `RankOneData.invSeries_bracket`), so `ρ_N = O(z^{−N−2})` (`RankOneData.exists_rkRho_bound`); `P = O(1/z)` and `Q = O(1/z²)` by 2.7.9–2.7.10 (`RankOneData.exists_rkP_bound`, `RankOneData.exists_rkQ_bound`). Combined with `ray_volterra`: for all large `N` there is a solution with `|u − v_N|, |u′ − v_N′| ≤ C|z|^{−N−1}` on every ray region far out (`RankOneData.exists_ray_solution`). Series helpers `invSeries`, `HasRadiusGE.isBigO_sub_sum`, `exists_bound_of_isBigO_cobounded`.
+
+<a id="texts-538d"></a>
+### `Texts/DLMF/Chapter2/Section7Solutions`
+
+DLMF §2.7(ii), Olver's Theorem 2.1 (Ch. 7) in the logarithmic variable `z = e^ζ` (`logF`, `logG`; the transferred solution `rkW = e^{λz}(cz)^μ u`, `IsRkSolution.log`). With `u = e^{iθ₀}z`, `e^{iθ₀} = (λ₂ − λ₁)/|λ₂ − λ₁|`, the regions `ℜu > b`, `{ℑu > 0, |u| > b}`, `{ℑu < 0, |u| > b}` (`uRegion`, `rotRegion`) are ray regions; solutions there agree with each other and do not depend on `N` (`RankOneData.eqOn_of_bounds`, `RankOneData.glue`). The glued solution is extended to `ℜζ > ln a` (`logHalf`, simply connected) by §1.13 and the identity theorem, with `W = e^{λz}((λ₂ − λ₁)z)^μ(∑_{s<K} aₛz^{−s} + O(z^{−K}))`, `W′ = e^{λz}((λ₂ − λ₁)z)^μ(λz + O(1))` for `|ph((λ₂ − λ₁)z)| < π` (`RankOneData.exists_log_solution_open`) and, by continuity, for `|ph| ≤ π` (`RankOneData.exists_log_solution`).
+
+<a id="texts-538e"></a>
+### `Texts/DLMF/Chapter2/Section7Stokes`
+
+DLMF 2.7.14–2.7.17 (Olver 1997b, Ch. 7, Theorems 2.1–2.2). Expansions in sectors `phSector ω lo hi` of the logarithmic variable (`HasExpansionOn`, recessive solutions `IsRecessiveOn`, exponential smallness `norm_rkE_le_of_cos`). The connection argument (`connection`): if `V` has an expansion in `|ph u| ≤ π` and `X` is recessive in `π/2 < ph u < 3π/2`, then `V(ζ) = e^{2πiμ}V(ζ − 2πi) + CX(ζ)` and the expansion persists to `ph u = 3π/2 − δ`. Main theorem `RankOneData.dlmf_2_7_14_17`: solutions `w₁`, `w₂` with `wⱼ ∼ e^{λⱼz}((λ₂ − λ₁)z)^{μⱼ}∑ a_{s,j}z^{−s}` in the sectors 2.7.15–2.7.16 (every `δ > 0`), unique, a fundamental pair, with the connection formulas 2.7.17. `IsODESolution.comp_log` returns to 2.7.1 on the cut annulus.
+
+<a id="texts-538f"></a>
+### `Texts/DLMF/Chapter2/Section7Late`
+
+DLMF 2.7.12–2.7.13 and 2.7.18 (Olde Daalhuis and Olver 1994, Theorem 2.1). Gamma integrals in the logarithmic variable (`gexp`, `integral_gexp`, `integral_Ioi_gexp`, tail bound `norm_integral_Iic_gexp_le`), `exists_pow_le_Gamma`, `Gamma_re_le_norm` (from 5.6.7). `ray_gamma_asymp`: `∫_{X₀}^∞ e^{(s+κ)X − e^X}u(X)dX = ∑_{j<J}BⱼΓ(s+κ−j) + O(Γ(s+κ−J))` for `u ∼ ∑ Bⱼe^{−jX}`. `rect_coeff`: Cauchy on the rectangle `R₀ ≤ ℜζ ≤ R`, `θ ≤ ℑζ ≤ θ+2π` (the keyhole in `ζ = ln z`) gives `2πiAₛ` as the jump integral plus a left-side term. `late_coeff` combines them; `late_coeff_one`/`late_coeff_two` apply it to `w₁`, `w₂` with the connection formulas 2.7.17; main theorem `RankOneData.dlmf_2_7_12_13_18`.
 
 <a id="texts-539"></a>
 ### `Texts/DLMF/Chapter2/Section7Fabry`

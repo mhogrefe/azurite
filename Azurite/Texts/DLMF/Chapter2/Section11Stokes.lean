@@ -33,9 +33,11 @@ public import Azurite.Texts.DLMF.Chapter2.Section11TerminantAsymp
   `|e^{−z}| = e^{−|z| cos θ} ≤ e^{|z|}` with equality exactly on `θ = π + 2πk`
   (`stokes_line_max_dominance`).
 
-Not formalized: the asymptotics of `erfc` itself (§7.12, not yet available), hence the smooth
-switching and the accuracy claims on `θ = π` (they rest on 2.11.15, deferred in §2.11(iii)), and
-Figure 2.11.1.
+2.11.15–2.11.18 themselves, including `θ = π`, are in `Section11ErfcUniform` (`dlmf_2_11_15`);
+the size of the erfc term on either side of `θ = π` (`O(E/√ρ)`, resp. `2 + O(E/√ρ)`) is
+`dlmf_2_11_iv_erfc_small` / `dlmf_2_11_iv_erfc_two` in `Section11ErfcStokes`.
+Not formalized: the smooth switching and the accuracy recipe on `θ = π` (qualitative/heuristic),
+and Figure 2.11.1.
 -/
 
 open Filter Topology Set MeasureTheory Complex
