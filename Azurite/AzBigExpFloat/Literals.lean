@@ -18,7 +18,7 @@ public import Azurite.AzRat.FromSci
 /-!
 # Literals and display
 
-* Integer literals `(n : AzBigExpFloat)` are exact, at the precision of their bit length (`0` and `1`
+* Integer literals `(n : AzBigExpFloat)` are exact, at the least precision that holds them (`0` and `1`
   come from the `Zero` and `One` instances).
 * Scientific literals `(2.5 : AzBigExpFloat)`, `(1e-3 : AzBigExpFloat)` are the exact decimal rounded to
   nearest at `literalPrecision = 53` bits, the precision of a binary64 `Float`; other precisions

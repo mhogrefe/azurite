@@ -965,7 +965,7 @@ def checkBigExponentFloatFromExact (line : String) : Verdict := do
     | [n] => expect "n" (parseAzInt n)
     | _ => fail "from takes one argument"
   let z ← expect "z" (parseFloat res)
-  expectFloat "from" (exactFromInteger n) z
+  expectFloat "from" (AzBigExpFloat.ofAzInt n) z
 
 /-- The exact `from` form, else `Float`'s `from_T_prec[_round]` and `try_from` forms. -/
 def checkBigExponentFloatFromIntegerWith (typeName : String) (line : String) : Verdict :=

@@ -70,13 +70,18 @@ private def E (z : Int) : Option AzInt := some (AzInt.ofInt z)
 /-! ## Exact conversions -/
 
 #guard R (ofAzNat (AzNat.ofNat 1000)) == "1000"
-#guard (ofAzNat (AzNat.ofNat 1000)).precision? == some 10
+#guard (ofAzNat (AzNat.ofNat 1000)).precision? == some 7
 #guard (ofAzNat (AzNat.ofNat 1000)).exponent? == E 10
 #guard (ofAzNat (AzNat.ofNat 1000)).significand? == some (AzNat.ofNat (1000 * 2 ^ 54))
 #guard (ofAzNat 0).isZero
 #guard R (ofAzNat (AzNat.ofNat (2 ^ 64))) == "18446744073709551616"
-#guard (ofAzNat (AzNat.ofNat (2 ^ 64))).precision? == some 65
-#guard (ofAzNat (AzNat.ofNat (2 ^ 64))).significand?.map AzNat.size == some 128
+#guard (ofAzNat (AzNat.ofNat (2 ^ 64))).precision? == some 1
+#guard (ofAzNat (AzNat.ofNat (2 ^ 64))).significand?.map AzNat.size == some 64
+#guard (ofAzNat (AzNat.ofNat (3 * 2 ^ 200))).precision? == some 2
+#guard (ofAzNat (AzNat.ofNat (2 ^ 200 + 1))).precision? == some 201
+#guard R (ofAzNat (AzNat.ofNat (2 ^ 70 + 2 ^ 65))) == "1217485108864830406656"
+#guard (ofAzInt (AzInt.ofInt (-48))).precision? == some 2
+#guard R (ofAzInt (AzInt.ofInt (-48))) == "-48"
 #guard R (ofAzInt (AzInt.ofInt (-5))) == "-5"
 #guard (ofAzInt (AzInt.ofInt (-5))).precision? == some 3
 #guard (ofAzInt (AzInt.ofInt (-5))).exponent? == E 3

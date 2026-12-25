@@ -691,9 +691,15 @@ import Azurite.AzBigExpFloat.WrightOmega
 import Azurite.AzBigExpFloat.WrightOmegaBracket
 import Azurite.AzBigExpFloat.Ziv
 import Azurite.AzBigExpFloat.ZivPair
-import Azurite.AzComplexFloat.Arith
-import Azurite.AzComplexFloat.Basic
-import Azurite.AzComplexFloat.Equiv.Arith
+import Azurite.AzComplexBigExpFloat.Arith
+import Azurite.AzComplexBigExpFloat.Basic
+import Azurite.AzComplexBigExpFloat.Equiv.Arith
+import Azurite.AzComplexBigExpFloat.Equiv.Exp
+import Azurite.AzComplexBigExpFloat.Equiv.ExpSeries
+import Azurite.AzComplexBigExpFloat.Equiv.Lift
+import Azurite.AzComplexBigExpFloat.Exp
+import Azurite.AzComplexBigExpFloat.ExpParts
+import Azurite.AzComplexBigExpFloat.ExpSeries
 import Azurite.AzFermat.Basic
 import Azurite.AzFermat.Equiv.Basic
 import Azurite.AzFermat.Equiv.FFT
@@ -4335,6 +4341,7 @@ import Azurite.Theory.Transcendental.DigammaStirling
 import Azurite.Theory.Transcendental.Dottie
 import Azurite.Theory.Transcendental.EulerGamma
 import Azurite.Theory.Transcendental.Exp
+import Azurite.Theory.Transcendental.ExpGaussian
 import Azurite.Theory.Transcendental.GammaAGM
 import Azurite.Theory.Transcendental.GammaNearZero
 import Azurite.Theory.Transcendental.GelfondSchneider

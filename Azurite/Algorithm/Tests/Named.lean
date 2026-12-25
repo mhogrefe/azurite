@@ -7,7 +7,7 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
-import Azurite.AzComplexFloat.Basic
+import Azurite.AzComplexBigExpFloat.Basic
 import Azurite.AzFermat.Basic
 import Azurite.AzBigExpFloat.Basic
 import Azurite.AzInt.Basic
@@ -30,7 +30,7 @@ namespace Azurite
 #guard Named.nameOf AzInt == "AzInt"
 #guard Named.nameOf AzRat == "AzRat"
 #guard Named.nameOf AzBigExpFloat == "AzBigExpFloat"
-#guard Named.nameOf AzComplexFloat == "AzComplexFloat"
+#guard Named.nameOf AzComplexBigExpFloat == "AzComplexBigExpFloat"
 #guard Named.nameOf (AzZMod 7) == "AzZMod"
 #guard Named.nameOf (AzZModPow2 64) == "AzZModPow2"
 #guard Named.nameOf (AzPolynomial AzInt) == "AzPolynomial"

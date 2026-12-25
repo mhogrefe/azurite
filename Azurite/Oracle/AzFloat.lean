@@ -1825,13 +1825,6 @@ def checkFloatPartialEqInteger (line : String) : Verdict := do
 
 /-! ### Conversion -/
 
-/-- Malachite's exact conversion of an integer: the precision is the number of significant bits
-without the trailing zero bits (`1000` has precision 7, not 10), where `ofAzInt` keeps them. -/
-def exactFromInteger (z : AzInt) : AzBigExpFloat :=
-  match z.abs.trailingZeros with
-  | none => .zero
-  | some t => (AzBigExpFloat.setPrecRound (AzBigExpFloat.ofAzInt z) (z.abs.size - t) .Floor).1
-
 /-- `Float::try_from(z) = Ok("Z")` or `Err(Overflow)`, `Float::from_T_prec(z, p) = (Z, o)`, or
 `Float::from_T_prec_round(z, p, rm) = (Z, o)`, for a natural or an integer `z` (printed in
 decimal) and `T` its type name: exact conversion, or rounding to `p` bits, fitted into the
@@ -1860,7 +1853,7 @@ def checkFloatFromInteger (typeName : String) (line : String) : Verdict := do
     expectFloatPair s!"from_{typeName}_prec" computed printed
   | _, _, some ([z], res) =>
     let z ← expect "z" (parseAzInt z)
-    let exact : Fl := ofBigF (exactFromInteger z)
+    let exact : Fl := ofBigF (AzBigExpFloat.ofAzInt z)
     -- beyond the dialect's range, the exact value overflows to an infinity
     let overflows := (FloatDialect.big exact).isInfinite
     let printed ← expect "result" (parseResult res)
@@ -1890,7 +1883,7 @@ def checkFloatFromUnsigned (line : String) : Verdict := do
     | [u] => expect "u" (parseHexNatural u)
     | _ => fail "Float::from takes one argument"
   let z ← expect "Z" (parseFloat res)
-  expectFloat "from" (ofBigF (exactFromInteger u.toAzInt)) z
+  expectFloat "from" (ofBigF (AzBigExpFloat.ofAzInt u.toAzInt)) z
 
 /-- `Float::from_rational_prec(q, p) = (Z, o)` or `Float::from_rational_prec_round(q, p, rm) =
 (Z, o)`: `ofAzRatRound`. -/
@@ -2462,7 +2455,7 @@ def malachiteExpM1 (x : Fl) (p : Nat) (m : RoundingMode) : Fl × Ordering :=
   match FloatDialect.big x with
   | .finite false e _ _ _ =>
     if AzInt.ofInt 32 ≤ e then
-      FloatDialect.expM1PrecRound (ofBigF (exactFromInteger (-(AzNat.ofNat (p + 2)).toAzInt))) p m
+      FloatDialect.expM1PrecRound (ofBigF (AzBigExpFloat.ofAzInt (-(AzNat.ofNat (p + 2)).toAzInt))) p m
     else FloatDialect.expM1PrecRound x p m
   | x' => FloatDialect.expM1PrecRound (withInput x (expInput x')) p m
 
@@ -2600,7 +2593,7 @@ def malachitePow2M1 (x : Fl) (p : Nat) (m : RoundingMode) : Fl × Ordering :=
   match FloatDialect.big x with
   | .finite false e _ _ _ =>
     if AzInt.ofInt 32 ≤ e then
-      FloatDialect.pow2M1PrecRound (ofBigF (exactFromInteger (-(AzNat.ofNat (p + 2)).toAzInt))) p m
+      FloatDialect.pow2M1PrecRound (ofBigF (AzBigExpFloat.ofAzInt (-(AzNat.ofNat (p + 2)).toAzInt))) p m
     else FloatDialect.pow2M1PrecRound x p m
   | x' => FloatDialect.pow2M1PrecRound (withInput x (expInput x')) p m
 
@@ -2655,7 +2648,7 @@ def powM1Substituted (f : Fl → Nat → RoundingMode → Fl × Ordering) (x : F
     (p : Nat) (m : RoundingMode) : Fl × Ordering :=
   match FloatDialect.big x with
   | .finite false e _ _ _ =>
-    if AzInt.ofInt 32 ≤ e then f (ofBigF (exactFromInteger (-(AzNat.ofNat (p + 2)).toAzInt))) p m
+    if AzInt.ofInt 32 ≤ e then f (ofBigF (AzBigExpFloat.ofAzInt (-(AzNat.ofNat (p + 2)).toAzInt))) p m
     else f x p m
   | x' => f (withInput x (powInput x')) p m
 
@@ -2784,7 +2777,7 @@ def powIntSubstitute (x : AzBigExpFloat) (n : AzInt) : Option AzBigExpFloat :=
     if n = 0 then none
     else
       let a := AzBigExpFloat.abs x
-      let nf := exactFromInteger n
+      let nf := AzBigExpFloat.ofAzInt n
       let (l₁, l₂) :=
         ((AzBigExpFloat.log2PrecRound a 64 .Floor).1, (AzBigExpFloat.log2PrecRound a 64 .Ceiling).1)
       let (l₁, l₂) := if n.sign then (l₁, l₂) else (l₂, l₁)

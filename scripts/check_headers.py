@@ -26,6 +26,7 @@ source extensions above.
 
 import datetime
 import re
+import os
 import subprocess
 import sys
 
@@ -106,6 +107,8 @@ def main() -> int:
     missing = []
     for rel in files:
         path = f"{root}/{rel}"
+        if not os.path.exists(path):
+            continue  # tracked, but moved or deleted in the working tree
         with open(path, encoding="utf-8") as fh:
             content = fh.read()
         lines = content.split("\n")

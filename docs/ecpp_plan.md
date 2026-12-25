@@ -128,7 +128,7 @@ is the one formalized.)
 3. **Generator** (unproven) — **first version done 2026-11-23**, in `Primality/ECPP/Gen/`.
    * `Forms.lean`: reduced forms, class numbers, fundamental discriminants and their prime
      discriminants, `discriminantTable` (small `Nat` arithmetic).
-   * `ClassPoly.lean`: `hilbertClassPoly D` by `AzComplexFloat` — `q = e^(2πiτ)`, the
+   * `ClassPoly.lean`: `hilbertClassPoly D` by `AzComplexBigExpFloat` — `q = e^(2πiτ)`, the
      pentagonal series for `∏ (1 − qⁿ)`, `f = Δ(2τ)/Δ(τ)`, `j = (256f + 1)³/f`, conjugate
      roots paired into real quadratic factors, coefficients accepted only near integers.
    * `Modular.lean`: `AzZMod.inv?`, `sqrtSmall?`, `cornacchia4`, `smallPrimes`,
@@ -287,7 +287,7 @@ No new function on `AzNat` or `AzZMod` themselves was needed.
 | `ECPP.PackedMod`, `PackedMod.make n g` | structure | arithmetic modulo `n` and a monic `g`: Montgomery data of `n`, `g` and the inverse of the reversed `g` as `EvalPM`, coefficients in Montgomery form |
 | `ECPP.genusChar d f` | `Int` | the genus character of the prime discriminant `d` on a reduced form |
 | `ECPP.positiveSubsets ds` | `List (List Bool)` | the sets of prime discriminants with positive product |
-| `ECPP.GenusPoly`, `genusClassPolyAt D p`, `genusClassPoly D` | structure, `Option GenusPoly` | a factor of `H_{−D}` over the genus field: the integers `A_S(k)` by `AzBigExpFloat`/`AzComplexFloat` |
+| `ECPP.GenusPoly`, `genusClassPolyAt D p`, `genusClassPoly D` | structure, `Option GenusPoly` | a factor of `H_{−D}` over the genus field: the integers `A_S(k)` by `AzBigExpFloat`/`AzComplexBigExpFloat` |
 | `ECPP.genusPolyMod n G` | `Option (AzPolynomial (AzZMod n))` | that factor modulo `n`, from the square roots of the prime discriminants |
 | `ECPP.classPolyRoot n D` | `Option (AzZMod n)` | a root of `H_{−D}` modulo `n`: through the genus factor, else through `H_{−D}` |
 | `PackedMod.reduce`, `sqr`, `mulLinear r`, `powLinear r e` | `Array AzNat` | reduction of a packed product, square, times `X + r`, `(X + r)^e` modulo `g` |
@@ -302,9 +302,9 @@ No new function on `AzNat` or `AzZMod` themselves was needed.
 | `AzPolynomial.kroneckerWidth m n` | `Nat` | limbs per coefficient over `AzZMod m`: `2^(64 w) > n · m²` |
 | `AzPolynomial.kroneckerDense a s`, `useKroneckerNat p q`, `useKroneckerInt p q` | `Bool` | the dispatch rules |
 | `AzPolynomialMulConfig R` (`dmul`, law `dmul_eq`), `.basecase`, `.karatsuba`, `.karatsubaWith t` | class / values | the multiplication of `AzPolynomial R`: `*` is `dmul`, **proven** the schoolbook product (`mul_eq_mulBasecaseFold`); one instance per coefficient type |
-| `ECPP.cpow z k p` | `AzComplexFloat` | `z^k` by binary powering at precision `p` |
-| `ECPP.eulerProduct q bits p` | `AzComplexFloat` | `∏ (1 − qⁿ)` by the pentagonal series |
-| `ECPP.jOfForm D A B p` | `AzComplexFloat` | `j((−B + √−D)/(2A))` |
+| `ECPP.cpow z k p` | `AzComplexBigExpFloat` | `z^k` by binary powering at precision `p` |
+| `ECPP.eulerProduct q bits p` | `AzComplexBigExpFloat` | `∏ (1 − qⁿ)` by the pentagonal series |
+| `ECPP.jOfForm D A B p` | `AzComplexBigExpFloat` | `j((−B + √−D)/(2A))` |
 | `ECPP.mulLinear`, `mulQuadratic` | `List AzBigExpFloat` | a real polynomial times `X − r`, `X² + sX + t` |
 | `ECPP.nearInteger? x` | `Option AzInt` | a float within `2^(−8)` of an integer, as that integer |
 | `ECPP.hilbertClassPolyAt D p`, `hilbertClassPoly D` | `Option (List AzInt)` | `H_{−D}`, constant term first |
@@ -346,11 +346,11 @@ Small-number helpers on `Nat`/`Int` (not `Az*`): `reducedForms`, `classNumber`,
 `smallNonResidue`, `classPolyBits`; records `RedForm`, `GenParams` (with `tables`, `tierTables`),
 `GenTables`, `SqrtCache`.
 
-### `AzComplexFloat` (2026-11-23)
+### `AzComplexBigExpFloat` (2026-11-23)
 
-A new type, namespace `Azurite.AzComplexFloat`: a pair `re`, `im` of `AzBigExpFloat`s.  Every
+A new type, namespace `Azurite.AzComplexBigExpFloat`: a pair `re`, `im` of `AzBigExpFloat`s.  Every
 rounded function takes `(pRe pIm : Nat) (mRe mIm : RoundingMode)` — a pair of precisions
-and a pair of modes for the real and imaginary parts, as in MPC and rug — and returns `Rounded = AzComplexFloat × Ordering × Ordering`.  Proven: for finite operands each
+and a pair of modes for the real and imaginary parts, as in MPC and rug — and returns `Rounded = AzComplexBigExpFloat × Ordering × Ordering`.  Proven: for finite operands each
 component is the correct rounding of the exact complex value (`Equiv/Arith.lean`).
 
 | Function | What it is |
@@ -362,13 +362,14 @@ component is the correct rounding of the exact complex value (`Equiv/Arith.lean`
 | `mulPrecRound z w pRe pIm mRe mIm` | `ac − bd`, `ad + bc`, one rounding each |
 | `sqrPrecRound z pRe pIm mRe mIm` | `a² − b²`, `2ab` |
 | `mulFloatPrecRound z x pRe pIm mRe mIm`, `divFloatPrecRound` | by a real float |
-| `normSqrPrecRound z p mode` | `a² + b²` as an `AzBigExpFloat × Ordering` |
+| `absSquaredPrecRound z p mode` | `a² + b²` as an `AzBigExpFloat × Ordering` |
 | `divPrecRound z w pRe pIm mRe mIm` | finite operands, nonzero divisor; `NaN` otherwise |
 | `cisPrecRound x pRe pIm mRe mIm` | `cos x + i sin x` for a real float `x` |
 
 Open for the full type (not needed by the generator): the conventions for infinities and
 division by zero in `divPrecRound` (to follow MPC), precision-less variants (`add`, `mul`, …), `abs`/`arg`, `sqrt`, `exp`, `ln`, string
-conversion.  `divPrecRound` forms exact sums, whose precision grows with the gap between
+conversion.  (2026-12-25: renamed from `AzComplexFloat`; `normSqrPrecRound` is now `absSquaredPrecRound`;
+infinities follow Annex G; `exp` and `expM1` added.)  `divPrecRound` forms exact sums, whose precision grows with the gap between
 the exponents of the terms.
 
 ## 2026-11-25 — batched trial division

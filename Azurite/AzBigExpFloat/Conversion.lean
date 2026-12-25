@@ -14,6 +14,7 @@ public import Azurite.AzInt.Conversion
 public import Azurite.AzInt.Equiv.Basic
 public import Azurite.AzInt.Sub
 public import Azurite.AzNat.ShiftRight
+public import Azurite.AzNat.TrailingZeros
 public import Azurite.AzRat.Conversion
 public import Azurite.AzRat.LogBase
 public import Azurite.AzRat.Shift
@@ -24,7 +25,9 @@ public import Azurite.AzRat.ToSci
 /-!
 # Conversions between `AzBigExpFloat` and the exact types
 
-* `ofAzNat` / `ofAzInt`: exact, at the precision of the input's bit length (`0 ↦ zero`).
+* `ofAzNat` / `ofAzInt`: exact, at the least precision that holds the value: the number of bits
+  from the highest `1` of the absolute value to its lowest `1` (`0 ↦ zero`; `1000` has precision
+  `7`, a power of two has precision `1`), as in Malachite.
 * `ofAzRatRound q p mode`: `q` rounded to precision `p` with the given mode, together with the
   `Ordering` of the result against `q`; `ofAzRat` rounds to nearest.  Derived from first
   principles: with `e = ⌊log₂ |q|⌋` the `p`-bit significand is the rounding of `q · 2^(p−1−e)`
@@ -36,13 +39,18 @@ public import Azurite.AzRat.ToSci
 
 namespace Azurite.AzBigExpFloat
 
-/-- A natural number as a float, exactly, at the precision of its bit length. -/
-def ofAzNat (n : AzNat) : AzBigExpFloat :=
-  mkFinite true (AzNat.ofNat n.size).toAzInt n.size n
+/-- `±n` as a float, exactly, at the least precision that holds it: the bit length of `n`
+without its trailing zeros. -/
+def ofSignAzNat (s : Bool) (n : AzNat) : AzBigExpFloat :=
+  match n.trailingZeros with
+  | none => zero
+  | some t => mkFinite s (AzNat.ofNat n.size).toAzInt (n.size - t) (n.shiftRight t)
 
-/-- An integer as a float, exactly, at the precision of its bit length. -/
-def ofAzInt (z : AzInt) : AzBigExpFloat :=
-  mkFinite z.sign (AzNat.ofNat z.abs.size).toAzInt z.abs.size z.abs
+/-- A natural number as a float, exactly, at the least precision that holds it. -/
+def ofAzNat (n : AzNat) : AzBigExpFloat := ofSignAzNat true n
+
+/-- An integer as a float, exactly, at the least precision that holds it. -/
+def ofAzInt (z : AzInt) : AzBigExpFloat := ofSignAzNat z.sign z.abs
 
 /-- `q` rounded to precision `p` with mode `mode`, and how the result compares with `q`.
 A zero precision gives `NaN`. -/

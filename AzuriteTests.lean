@@ -227,7 +227,8 @@ import Azurite.AzBigExpFloat.Tests.ToString
 import Azurite.AzBigExpFloat.Tests.TreeT
 import Azurite.AzBigExpFloat.Tests.WrightOmega
 import Azurite.AzBigExpFloat.Tests.WrightOmegaRat
-import Azurite.AzComplexFloat.Tests.Arith
+import Azurite.AzComplexBigExpFloat.Tests.Arith
+import Azurite.AzComplexBigExpFloat.Tests.Exp
 import Azurite.AzFloat.Tests.Compound
 import Azurite.AzFloat.Tests.Core
 import Azurite.AzFloat.Tests.Elementary

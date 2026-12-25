@@ -10,7 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.Primality.ECPP.Gen.Forms
-public import Azurite.AzComplexFloat.Arith
+public import Azurite.AzComplexBigExpFloat.Arith
 public import Azurite.AzBigExpFloat.Pi
 public import Azurite.AzBigExpFloat.Exp
 public import Azurite.AzBigExpFloat.Sqrt
@@ -43,7 +43,7 @@ invariants, with much smaller coefficients (see the section on them).
 
 namespace Azurite.ECPP
 
-open AzComplexFloat
+open AzComplexBigExpFloat
 
 def N' : RoundingMode := .Nearest
 
@@ -53,15 +53,15 @@ def fsub (x y : AzBigExpFloat) (p : Nat) : AzBigExpFloat := (AzBigExpFloat.subPr
 def fdiv (x y : AzBigExpFloat) (p : Nat) : AzBigExpFloat := (AzBigExpFloat.divPrecRound x y p N').1
 def fnat (n : Nat) : AzBigExpFloat := AzBigExpFloat.ofAzNat (AzNat.ofNat n)
 
-def cmul (z w : AzComplexFloat) (p : Nat) : AzComplexFloat := (mulPrecRound z w p p N' N').1
-def csqr (z : AzComplexFloat) (p : Nat) : AzComplexFloat := (sqrPrecRound z p p N' N').1
-def cadd (z w : AzComplexFloat) (p : Nat) : AzComplexFloat := (addPrecRound z w p p N' N').1
-def csub (z w : AzComplexFloat) (p : Nat) : AzComplexFloat := (subPrecRound z w p p N' N').1
-def cdiv (z w : AzComplexFloat) (p : Nat) : AzComplexFloat := (divPrecRound z w p p N' N').1
+def cmul (z w : AzComplexBigExpFloat) (p : Nat) : AzComplexBigExpFloat := (mulPrecRound z w p p N' N').1
+def csqr (z : AzComplexBigExpFloat) (p : Nat) : AzComplexBigExpFloat := (sqrPrecRound z p p N' N').1
+def cadd (z w : AzComplexBigExpFloat) (p : Nat) : AzComplexBigExpFloat := (addPrecRound z w p p N' N').1
+def csub (z w : AzComplexBigExpFloat) (p : Nat) : AzComplexBigExpFloat := (subPrecRound z w p p N' N').1
+def cdiv (z w : AzComplexBigExpFloat) (p : Nat) : AzComplexBigExpFloat := (divPrecRound z w p p N' N').1
 
 /-- `z^n` by binary powering at precision `p`. -/
-def cpow (z : AzComplexFloat) (n p : Nat) : AzComplexFloat := Id.run do
-  let mut acc := AzComplexFloat.one
+def cpow (z : AzComplexBigExpFloat) (n p : Nat) : AzComplexBigExpFloat := Id.run do
+  let mut acc := AzComplexBigExpFloat.one
   let mut b := z
   let mut e := n
   for _ in [0:n.size] do
@@ -71,8 +71,8 @@ def cpow (z : AzComplexFloat) (n p : Nat) : AzComplexFloat := Id.run do
   return acc
 
 /-- `∏ (1 − qⁿ)` by the pentagonal number series, for `|q| ≤ 2^(−bitsPerPower)`. -/
-def eulerProduct (q : AzComplexFloat) (bitsPerPower p : Nat) : AzComplexFloat := Id.run do
-  let mut s := AzComplexFloat.one
+def eulerProduct (q : AzComplexBigExpFloat) (bitsPerPower p : Nat) : AzComplexBigExpFloat := Id.run do
+  let mut s := AzComplexBigExpFloat.one
   for k in [1:p + 2] do
     let e₁ := k * (3 * k - 1) / 2
     if e₁ * bitsPerPower > p + 8 then break
@@ -81,7 +81,7 @@ def eulerProduct (q : AzComplexFloat) (bitsPerPower p : Nat) : AzComplexFloat :=
   return s
 
 /-- `j(τ)` for the form `(A, B, ·)` of discriminant `−D`, at precision `p`. -/
-def jOfForm (D A B p : Nat) : AzComplexFloat :=
+def jOfForm (D A B p : Nat) : AzComplexBigExpFloat :=
   let pi := AzBigExpFloat.pi p
   let sqrtD := (AzBigExpFloat.sqrtPrecRound (fnat D) p N').1
   let r := (AzBigExpFloat.expPrecRound (-(fdiv (fmul pi sqrtD p) (fnat A) p)) p N').1
@@ -91,7 +91,7 @@ def jOfForm (D A B p : Nat) : AzComplexFloat :=
   let q2 := csqr q p
   let ratio := cdiv (eulerProduct q2 (2 * bits) p) (eulerProduct q bits p) p
   let f := cmul q (cpow ratio 24 p) p
-  let g := cadd ((mulFloatPrecRound f (fnat 256) p p N' N').1) AzComplexFloat.one p
+  let g := cadd ((mulFloatPrecRound f (fnat 256) p p N' N').1) AzComplexBigExpFloat.one p
   cdiv (cmul g (csqr g p) p) f p
 
 /-- Multiply a real polynomial (constant term first) by `X² + s X + t`. -/
@@ -117,12 +117,12 @@ def nearInteger? (x : AzBigExpFloat) : Option AzInt :=
 
 /-- The real polynomial `∏ (X − inv f)` over the forms, a form `(A, B, C)` marked `paired`
 standing for `(A, ±B, C)` with conjugate values. -/
-def formsPoly (forms : List RedForm) (inv : RedForm → AzComplexFloat) (p : Nat) :
+def formsPoly (forms : List RedForm) (inv : RedForm → AzComplexBigExpFloat) (p : Nat) :
     List AzBigExpFloat :=
   forms.foldl (fun c f =>
     let j := inv f
     if f.paired then
-      mulQuadratic c (-(j.re <<< AzInt.ofInt 1)) (normSqrPrecRound j p N').1 p
+      mulQuadratic c (-(j.re <<< AzInt.ofInt 1)) (absSquaredPrecRound j p N').1 p
     else mulLinear c j.re p) [AzBigExpFloat.one]
 
 /-- `g` at the precisions `p₀`, `2p₀`, `4p₀`, until it gives a result. -/
@@ -177,13 +177,13 @@ def weberKind (D : Nat) : Option Nat :=
   if D % 8 = 7 then (if D % 3 = 0 then some 3 else some 1) else none
 
 /-- `ζ₄₈^k = e^(2πik/48)`. -/
-def zeta48 (k : Int) (p : Nat) : AzComplexFloat :=
+def zeta48 (k : Int) (p : Nat) : AzComplexBigExpFloat :=
   let θ := fdiv (fmul (AzBigExpFloat.pi p) (fnat (k % 48).toNat) p) (fnat 24) p
   (cisPrecRound θ p p N' N').1
 
 /-- A Weber function at `τ = (−B + √−D)/(2A)`: `𝔣`, `𝔣₁`, `𝔣₂` for `which = 0, 1, 2`.  All
 the powers of `q` come from `w = e^(2πiτ/48)`. -/
-def weberFn (which D A B p : Nat) : AzComplexFloat :=
+def weberFn (which D A B p : Nat) : AzComplexBigExpFloat :=
   let pi := AzBigExpFloat.pi p
   let sqrtD := (AzBigExpFloat.sqrtPrecRound (fnat D) p N').1
   let den := fnat (48 * A)
@@ -202,7 +202,7 @@ def weberFn (which D A B p : Nat) : AzComplexFloat :=
 
 /-- The Weber invariant of the form `f` of discriminant `−D` (`D ≡ 7 (mod 8)`), cubed when
 `cube`. -/
-def weberValue (D : Nat) (cube : Bool) (f : RedForm) (p : Nat) : AzComplexFloat :=
+def weberValue (D : Nat) (cube : Bool) (f : RedForm) (p : Nat) : AzComplexBigExpFloat :=
   let a : Int := f.a
   let b : Int := f.b
   let c : Int := f.c
@@ -272,7 +272,7 @@ structure GenusPoly where
 
 /-- The genus factor for the invariant `inv` at precision `p`, if every `A_S(k)` comes out
 near an integer. -/
-def genusPolyAt (inv : RedForm → AzComplexFloat) (D p : Nat) : Option GenusPoly := do
+def genusPolyAt (inv : RedForm → AzComplexBigExpFloat) (D p : Nat) : Option GenusPoly := do
   let ds := primeDiscriminants D
   let forms := reducedForms D
   let keyOf (f : RedForm) : List Int := ds.map fun d => genusChar d f

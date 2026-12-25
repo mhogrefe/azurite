@@ -53,28 +53,91 @@ theorem finiteVal_self (s : Bool) (m : AzNat) :
   unfold finiteVal
   rw [toInt_toAzInt, AzNat.toNat_ofNat, sub_self, zpow_zero, mul_one]
 
-theorem toVal_ofAzNat (n : AzNat) : toVal (ofAzNat n) = some ((n.toNat : ℝ) : EReal) := by
-  unfold ofAzNat
+/-- A nonzero `n` is its odd part times `2^t`, `t` the number of its trailing zeros. -/
+theorem trailingZeros_spec {n : AzNat} (hn : n ≠ 0) :
+    ∃ t k : ℕ, n.trailingZeros = some t ∧ n.toNat = 2 ^ t * k ∧ (n.shiftRight t).toNat = k
+      ∧ k % 2 = 1 ∧ (n.shiftRight t).size = n.size - t ∧ t < n.size := by
+  have h0 : n.toNat ≠ 0 := fun h => hn (AzNat.toNat_injective (h.trans AzNat.toNat_zero.symm))
+  have hfin : FiniteMultiplicity 2 n.toNat :=
+    Nat.finiteMultiplicity_iff.mpr ⟨by norm_num, Nat.pos_of_ne_zero h0⟩
+  obtain ⟨k, hk, hodd⟩ := hfin.exists_eq_pow_mul_and_not_dvd
+  have hsh : (n.shiftRight (multiplicity 2 n.toNat)).toNat = k := by
+    rw [AzNat.toNat_shiftRight]
+    exact Nat.div_eq_of_eq_mul_right (by positivity) hk
+  have hk0 : k ≠ 0 := by rintro rfl; exact hodd (dvd_zero _)
+  have hs : n.size = k.size + multiplicity 2 n.toNat := by
+    rw [← AzNat.size_toNat]
+    conv_lhs => rw [hk, mul_comm, ← Nat.shiftLeft_eq, Nat.size_shiftLeft hk0]
+  have hkpos : 0 < k.size := Nat.size_pos.mpr (Nat.pos_of_ne_zero hk0)
+  refine ⟨multiplicity 2 n.toNat, k, AzNat.trailingZeros_eq_padicValNat n hn, hk, hsh, by omega,
+    ?_, by omega⟩
+  rw [← AzNat.size_toNat, hsh]; omega
+
+theorem toVal_ofSignAzNat (s : Bool) (n : AzNat) :
+    toVal (ofSignAzNat s n) = some (((if s then 1 else -1) * (n.toNat : ℝ) : ℝ) : EReal) := by
+  unfold ofSignAzNat
   by_cases hn : n = 0
   · subst hn
+    rw [AzNat.trailingZeros_zero]
     simp
-  · rw [toVal_mkFinite _ _ _ _ hn, finiteVal_self]
-    simp
+  · obtain ⟨t, k, ht, hnk, hsh, hodd, hsz, hlt⟩ := trailingZeros_spec hn
+    have hm : n.shiftRight t ≠ 0 := by
+      intro h; rw [h, AzNat.toNat_zero] at hsh; omega
+    rw [ht]
+    dsimp only
+    rw [toVal_mkFinite _ _ _ _ hm]
+    congr 2
+    unfold finiteVal
+    have he : (n.size : ℤ) - ((n.size - t : ℕ) : ℤ) = (t : ℤ) := by omega
+    rw [toInt_toAzInt, AzNat.toNat_ofNat, hsz, he, zpow_natCast, hsh, hnk]
+    push_cast; ring
+
+/-- **The precision of an exact conversion is least**: `n = 2^t · k` with `k` odd gets the bit
+length of `k`. -/
+theorem precision?_ofSignAzNat (s : Bool) {t k : ℕ} {n : AzNat} (hn : n.toNat = 2 ^ t * k)
+    (hk : k % 2 = 1) : (ofSignAzNat s n).precision? = some k.size := by
+  have hn0 : n ≠ 0 := by
+    rintro rfl
+    rw [AzNat.toNat_zero] at hn
+    have := Nat.mul_eq_zero.mp hn.symm
+    rcases this with h | h
+    · exact absurd h (by positivity)
+    · omega
+  obtain ⟨t', k', ht, hnk, hsh, hodd, hsz, hlt⟩ := trailingZeros_spec hn0
+  have hkk : k' = k := by
+    rw [hnk] at hn
+    have h1 : t' = t := by
+      rcases lt_trichotomy t' t with h | h | h
+      · obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_lt h
+        have : k' = 2 * (2 ^ d * k) := by
+          apply Nat.eq_of_mul_eq_mul_left (show 0 < 2 ^ t' by positivity)
+          rw [hn]; ring
+        omega
+      · exact h
+      · obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_lt h
+        have : k = 2 * (2 ^ d * k') := by
+          apply Nat.eq_of_mul_eq_mul_left (show 0 < 2 ^ t by positivity)
+          rw [← hn]; ring
+        omega
+    subst h1
+    exact Nat.eq_of_mul_eq_mul_left (by positivity) hn
+  have hm : n.shiftRight t' ≠ 0 := by
+    intro h; rw [h, AzNat.toNat_zero] at hsh; omega
+  unfold ofSignAzNat mkFinite
+  rw [ht]
+  dsimp only
+  rw [dite_eq_right hm]
+  simp only [precision?]
+  rw [hsz, max_self, ← hsz, ← AzNat.size_toNat, hsh, hkk]
+
+theorem toVal_ofAzNat (n : AzNat) : toVal (ofAzNat n) = some ((n.toNat : ℝ) : EReal) := by
+  rw [ofAzNat, toVal_ofSignAzNat]; simp
 
 theorem toVal_ofAzInt (z : AzInt) : toVal (ofAzInt z) = some ((z.toInt : ℝ) : EReal) := by
-  unfold ofAzInt
-  by_cases hz : z.abs = 0
-  · rw [hz, mkFinite_zero]
-    have : z.toInt = 0 := by
-      unfold AzInt.toInt
-      rw [hz, AzNat.toNat_zero]
-      cases z.sign <;> simp
-    rw [this]
-    simp
-  · rw [toVal_mkFinite _ _ _ _ hz, finiteVal_self]
-    congr 2
-    unfold AzInt.toInt
-    rcases Bool.eq_false_or_eq_true z.sign with hs | hs <;> simp [hs]
+  rw [ofAzInt, toVal_ofSignAzNat]
+  congr 2
+  unfold AzInt.toInt
+  rcases Bool.eq_false_or_eq_true z.sign with hs | hs <;> simp [hs]
 
 /-! ### `toAzRat?` -/
 

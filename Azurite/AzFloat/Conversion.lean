@@ -30,10 +30,10 @@ namespace Azurite.AzFloat
 /-- Clamp an `AzBigExpFloat` into range (`Nearest`: overflow to `±∞`, underflow to `±0`). -/
 def ofBig (x : AzBigExpFloat) : AzFloat := (fitRange (x, .eq) (x.precision?.getD 1) .Nearest true).1
 
-/-- A natural number, exactly (at its bit length), or `+∞` beyond the exponent range. -/
+/-- A natural number, exactly (at the least precision), or `+∞` beyond the exponent range. -/
 def ofAzNat (n : AzNat) : AzFloat := ofBig (AzBigExpFloat.ofAzNat n)
 
-/-- An integer, exactly (at its bit length), or `±∞` beyond the exponent range. -/
+/-- An integer, exactly (at the least precision), or `±∞` beyond the exponent range. -/
 def ofAzInt (z : AzInt) : AzFloat := ofBig (AzBigExpFloat.ofAzInt z)
 
 /-- A rational rounded to precision `p` with `mode` (Malachite's

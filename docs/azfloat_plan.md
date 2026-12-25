@@ -10523,7 +10523,7 @@ MPFR/Malachite code.
 | 5 | `inverf`, `inverfc` | `inverf`, `inverfc` (Section17) | monotone inverse: bracket by evaluating `erf` at two dyadics (pattern of `LambertW`, `PsiZero`); starting values from 7.17.2 near 0 and 7.17.3 near ±1 |
 | 6 | Fresnel `C`, `S`; aux `f`, `g` | `fresnelCR`, `fresnelSR`; `fresnelAuxF/G` | series for small `x`; for large `x`, 7.5.3–7.5.4 with the 7.12.2–7.12.3 remainder bounds (Section12Fresnel/Rem) and exact `x² mod 4` reduction into `SinCosPi` |
 | 7 | `iⁿerfc` | `ierfc` (Section18) | `x < 0`: forward recursion 7.18.7 (stable); `x ≥ 0`: the minimal solution, via backward recursion or the continued fraction 7.18.13 for the ratios, times `erfc` |
-| 8 | Voigt `U`, `V`, Faddeeva `w`, complex `erf`/`erfc` | `voigtU`/`voigtV`, `faddeeva`, `erfc` | needs complex `exp` in `AzComplexFloat` first (MPC/rug conventions); then Laplace CF 7.9.3 for large `ℑ`, series otherwise; `U + iV` by 7.19.3 |
+| 8 | Voigt `U`, `V`, Faddeeva `w`, complex `erf`/`erfc` | `voigtU`/`voigtV`, `faddeeva`, `erfc` | needs complex `exp` in `AzComplexBigExpFloat` first (MPC/rug conventions); then Laplace CF 7.9.3 for large `ℑ`, series otherwise; `U + iV` by 7.19.3 |
 | 9 | Goodwin–Staton `G` | `goodwinStaton` | after the Chapter 6 functions (`Ei`/`E₁`), which have no AzFloat implementation yet |
 
 ### `erf`/`erfc`, the first step, in detail
@@ -10550,7 +10550,7 @@ MPFR/Malachite code.
 - ~~The series 4.23 tail bound~~ DONE 2026-12-13: `Texts/BrentZimmermann/Chapter4/ErrorFunctionSeriesTail.lean` (`erfExpSum_bracket`, `erf_bracket`: for `x ≥ 0` and `r = 2x²/(2N+3) < 1`, `∑_{j<N} t_j ≤ S(x) ≤ ∑_{j<N} t_j + t_N/(1 − r)`; `erfExpSum_tail_le_two_pow`: the `j₀` criterion of `erfSeriesTerm_le_two_pow` applies via `(2N+1)‼ ≥ 2^N N!`).
 - Dawson asymptotic remainder bounds with sign (from 7.12 / `faddeeva`).
 - If `iⁿerfc` uses backward recursion: a proof that `iⁿerfc x` is the minimal solution of 7.18.7 for `x > 0`. The tail convergence `cfZ_tendsto_inner` and `ierfc_ne_zero` from Section18CF are the starting points.
-- For complex arguments: `AzComplexFloat` `exp` and its `Equiv`.
+- For complex arguments: `AzComplexBigExpFloat` `exp` and its `Equiv`.
 
 ## Planned: the functions of DLMF Chapter 8 (design note, 2026-12-15, NOT STARTED)
 
@@ -10570,7 +10570,7 @@ derived from first principles and our own DLMF formalization, not from MPFR/Mala
 | 3 | `I_x(a, b)` | `regIncBeta` (Section17) | real `a, b > 0`, `0 ≤ x ≤ 1` |
 | 4 | Inverses `x ↦ P⁻¹`, `I⁻¹` | monotone inverse of 1 and 3 | as for `inverf` (Chapter 7 note, step 5) |
 | 5 | `si(a, x)`, `ci(a, x)`, `Si(a, x)`, `Ci(a, x)` | `gensi`, `genci`, `genSi`, `genCi` (Section21, real `x > 0`) | real `a`, `x > 0` |
-| 6 | Complex arguments | `incGammaUpper`, `genExpIntE`, … | after `AzComplexFloat` has `exp`, `ln`, `Γ` |
+| 6 | Complex arguments | `incGammaUpper`, `genExpIntE`, … | after `AzComplexBigExpFloat` has `exp`, `ln`, `Γ` |
 
 Chapter 6 falls out: `E₁ = E_1` (step 2) and `Si`, `si`, `Ci` are the `a = 0` cases of step 5
 (8.21.10, 8.21.11). `Ei` is not covered; it is `γ + ln x + ∑ xᵏ/(k·k!)`, a positive series (6.6.1).
@@ -10742,9 +10742,9 @@ to be read; its special-value conventions may be consulted.
 | 4 | the nonnegative zero of `Gi′` (`0.60907 54170 7…`, deferred DLMF item) and the negative zeros of `Gi`, `Gi′` | `dlmf_9_12_ix_GiD` (existence, uniqueness, `(0, 4)`), `dlmf_9_12_ix_interlace` | real |
 | 5 | `∫₀ˣ Ai`, `∫₀ˣ Bi` (§9.10) | Section10 | real |
 | 6 | modulus/phase `M`, `N`, `θ`, `φ` (§9.8) | `airyM`, `airyN`, `airyTheta`, `airyPhi` | real `x ≤ 0` |
-| 7 | complex `Ai`, `Bi`, …; Reid `A_k(z, p)`, incomplete Airy | `airyAi` etc., `reidA1`, `airyIncLower` | after `AzComplexFloat` has `exp`, `sqrt`, `cpow`, `sin/cos` |
+| 7 | complex `Ai`, `Bi`, …; Reid `A_k(z, p)`, incomplete Airy | `airyAi` etc., `reidA1`, `airyIncLower` | after `AzComplexBigExpFloat` has `exp`, `sqrt`, `cpow`, `sin/cos` |
 
-Steps 1–2 are the core; 3–4 reuse them; 5–6 are cheap add-ons; 7 waits for `AzComplexFloat`.
+Steps 1–2 are the core; 3–4 reuse them; 5–6 are cheap add-ons; 7 waits for `AzComplexBigExpFloat`.
 
 ### Step 1: `Ai`, `Ai′`, `Bi`, `Bi′` for real `x`
 
@@ -10923,4 +10923,4 @@ crossover (where the optimal asymptotic remainder `≈ e^{−2ζ}` reaches `2^{�
 5. Steps 5–6.
 6. Bounded `AzFloat` wrappers.
 7. Timings (pause for the user first).
-8. Step 7 (complex) after `AzComplexFloat` grows `exp`/`cpow`/`sin`/`cos`.
+8. Step 7 (complex) after `AzComplexBigExpFloat` grows `exp`/`cpow`/`sin`/`cos`.
