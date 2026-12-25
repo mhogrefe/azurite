@@ -3488,13 +3488,18 @@ Partial numerators `a₁ = e^{−z}`, `a_k = ⌊k/2⌋` (`e1CFa`), denominators 
 | 6.10.3 | `e1c` (definition), `dlmf_6_10_3` | |
 | Nielsen (1906a, p. 283) pointer (incomplete gamma, logarithmic integral; "Formula (3) is incorrect") | reference only | |
 
-### §6.10(ii) Expansions in Series of Spherical Bessel Functions — DEFERRED 2026-11-14
+### §6.10(ii) Expansions in Series of Spherical Bessel Functions (`Azurite/Texts/DLMF/Chapter6/Section10Spherical.lean`) — COMPLETE 2026-12-25 (gate256)
 
-6.10.4 (Si), 6.10.5 (Cin), 6.10.6 (Ei), 6.10.7 (`aₙ`) are deferred until Chapter 10 provides `J_ν` and
-`I_ν` (user decision: define `jₙ`, `iₙ⁽¹⁾` from §10.47(ii), `√(π/2z) J_{n+1/2}`, not from the power
-series 10.53). Planned proof of 6.10.4: with `w = z/2`, the recurrences 10.51 give
-`d/dw (w jₙ²) = w(jₙ₋₁jₙ − jₙjₙ₊₁)` (`n ≥ 1`), so `d/dw (w ∑_{n<N} jₙ²) = sin 2w/(2w) − w j_{N−1}j_N`
-and the tail term tends to `0`; 6.10.5–6.10.6 are expected to telescope likewise with the `aₙ` weights.
+`𝗃_n`, `𝗂⁽¹⁾_n` are those of §10.47(ii). Method: the derivatives of the partial sums telescope, by the recurrence relations in
+`Chapter10/Section47Rec.lean`; `|𝗃_n(w)| ≤ |w|ⁿe^{|w|²/4}/n!` bounds the remainder.
+
+| Equation | Lean | Notes |
+|---|---|---|
+| 6.10.4 | **`dlmf_6_10_4`** (every `z`) | `w = ½z`; partial-sum derivative `sin(2w)/w − 2w𝗃_N𝗃_{N+1}` |
+| 6.10.5 | **`dlmf_6_10_5`** (every `z`) | two integrations: `(w²𝗃_n𝗃_{n+1})′ = w²(𝗃_n² − 𝗃_{n+1}²)` |
+| 6.10.6 | **`dlmf_6_10_6`** (real `x ≠ 0`), `hasSum_neg_ein_neg` (`−Ein(−z)`, every `z`) | 6.10.4, 6.10.5 at `ix` |
+| 6.10.7 | `sphCinA` (definition) | |
+| 6.10.8 | **`dlmf_6_10_8`** (every `z`, with summability) | |
 
 ### §6.11 Relations to Other Functions (`Azurite/Texts/DLMF/Chapter6/Section11.lean`) — 6.11.1 DONE 2026-11-14
 
@@ -3797,7 +3802,9 @@ All series converge for every complex `z`; each is stated as a `HasSum` or with 
 | 7.6.5 | `dlmf_7_6_5` (series `fresnelSerA`, `fresnelSerB`, summable by `fresnel_series_pm`) | 7.5.8 ± and 7.6.2 at `ζ = ½√π(1 ∓ i)z` (`hasSum_erf_mul_rot`), even/odd split `fresnelSer_split` |
 | 7.6.6 | `dlmf_7_6_6` | `hasSum_originSegInt`, `Complex.hasSum_sin` |
 | 7.6.7 | `dlmf_7_6_7` | as 7.6.5 |
-| 7.6.8–7.6.11 | DEFERRED | They need the modified spherical Bessel functions `i⁽¹⁾ₙ` and the spherical Bessel functions `jₙ` (§10.47), plus Chebyshev `T_{2n+1}` (§18.3, available in Mathlib) for 7.6.9. Revisit after Chapter 10 §10.47. |
+| 7.6.8 | **`dlmf_7_6_8`** (`Section6Spherical.lean`; 2026-12-25, gate256) | derivative of the partial sums telescopes, `(z𝗂⁽¹⁾_n(z²))′ = u(𝗂⁽¹⁾_{n−1} + 𝗂⁽¹⁾_{n+1})(u)`, `u = z²` |
+| 7.6.9 | **`dlmf_7_6_9`** (all complex `a`, `z`; DLMF `−1 ≤ a ≤ 1`) | differentiate in `a`; `T′_{2n+1} = (2n+1)U_{2n}`, `U_{n+2} − U_n = 2T_{n+2}` |
+| 7.6.10, 7.6.11 | **`dlmf_7_6_10`**, **`dlmf_7_6_11`** | `(z𝗃_n(u))′ = u(𝗃_{n−1} − 𝗃_{n+1})(u)`, `u = ½πz²` |
 
 ### §7.7 Integral Representations (`Section7.lean`, `Section7Analytic.lean`, `Section7Aux.lean`, `Section7Barnes.lean`) — COMPLETE 2026-12-13
 
@@ -4191,7 +4198,7 @@ Method:
 | 8.6.10–8.6.12 | DEFERRED: Mellin–Barnes integrals; need residue sums over the poles of `Γ` and decay along vertical lines (Paris–Kaminski §3.4.3) | |
 | §8.6(iii) | references only | |
 
-### §8.7 Series Expansions (`Azurite/Texts/DLMF/Chapter8/Section7.lean`) — DONE 2026-12-13 (8.7.4: 2026-12-24, gate234) except 8.7.5–8.7.6 (DEFERRED)
+### §8.7 Series Expansions (`Azurite/Texts/DLMF/Chapter8/Section7.lean`) — DONE 2026-12-13 (8.7.4: 2026-12-24, gate234; 8.7.5: 2026-12-25, gate255) except 8.7.6 (DEFERRED)
 
 Method:
 - **8.7.1:** the first form is 8.5.2 with `𝐌(1, 1 + a, z) = ∑ zᵏ/Γ(a + k + 1)` (`olverM_one_one_add`), for every `a`. The second form is `γ = z^a F` (§8.5) divided by `z^a Γ(a)`.
@@ -4207,7 +4214,7 @@ Method:
 | 8.7.2 | `dlmf_8_7_2` (real `x > 0`, complex `|y| < x`, every `a`, continued `γ`) | `hasSum_one_add_cpow_sub_one`, `ofReal_pos_mul_cpow` |
 | 8.7.3 | `dlmf_8_7_3` (both forms, `a ≠ 0, −1, …`, `z ∉ (−∞, 0]`) | |
 | 8.7.4 | **`dlmf_8_7_4`** (`a ≠ 0, −1, …`; `z ∉ (−∞, 0]`, DLMF `x > 0`; `Section6Bessel.lean`) | double series; `∑_{n+j=N} e_n(−1)/j! = 1`; 8.7.3 |
-| 8.7.5 | DEFERRED: needs the modified spherical Bessel functions `i_n^{(1)}` (§10.47) | DLMF's note: from 8.5.2 and 13.11.1 |
+| 8.7.5 | **`dlmf_8_7_5`** (every `a`, continued `γ*`, `z ∉ (−∞, 0]`; `Section7Spherical.lean`) | power series of `e^w𝗂⁽¹⁾_n(w)` (10.39.5); the coefficient of `z^m` is a telescoping sum (`sum_ig75`); then 8.7.1. DLMF's route is 13.11.1 |
 | 8.7.6 | DEFERRED: needs the Laguerre polynomials (Chapter 18), the generating function 18.12.13 and the asymptotics 18.15.14 (for convergence, `ℜa < 1/2`) | DLMF's proof: integrate 18.12.13 over `[0, 1]`, `z = t/(1+t)`, giving 8.6.5 (done) |
 
 ### §8.8 Recurrence Relations and Derivatives (`Azurite/Texts/DLMF/Chapter8/Section8.lean`) — COMPLETE 2026-12-13
@@ -5988,4 +5995,53 @@ Source: dlmf.nist.gov/10.46 (V1.2.9), fetched 2026-12-25. No errata.
 | Laplace transform of `φ` (no formula on the page) | **`laplace_wrightPhi`** (`ρ > 0`: `s^{−1}E_{ρ,β}(z/s)`, `ℜs > 0`), **`laplace_wrightPhi_neg`** (`−1 < ρ < 0`: `φ(ρ, β; −t)` has transform `E_{−ρ,β−ρ}(−s)`, all `s`) | termwise; Hankel’s loop 5.9.2 |
 | Asymptotics (Wright, Wong–Zhao, Paris), incomplete Bessel functions (Cicchetti–Faraone) | reference only | |
 
-Next: §10.47.
+### §10.47 Spherical Bessel Functions: Definitions and Basic Properties (`Azurite/Texts/DLMF/Chapter10/Section47.lean`) — DONE 2026-12-25 (gate255)
+
+Source: dlmf.nist.gov/10.47 (V1.2.9), fetched 2026-12-25. No errata. Convention: `√(½π/z)` is read as `√(½π)z^{−1/2}`
+(`sphPre`), principal `z^{−1/2}`. This is the principal `(½π/z)^{1/2}` off the cut (`sphPre_eq`); on the cut the latter
+has the opposite sign (`half_pi_div_cpow_neg`) and the functions would not be one-valued there.
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| 10.47.1, 10.47.2 | **`dlmf_10_47_1`**, **`dlmf_10_47_2`** (all standard solutions, every `z ≠ 0`), `isSphBesselSol_sph`, `isModSphBesselSol_sph` | `sphW m z = ½√π(½z)^m E_{m+½}(z)`, `m = n, −n−1` |
+| Singularities | **`dlmf_10_47_1_singularities`**, **`dlmf_10_47_2_singularities`** | indices `n`, `−n−1`; rank 1 at `∞` |
+| 10.47.3–10.47.9 | `sphJ`, `sphY`, `sphH1`, `sphH2`, `sphI1`, `sphI2`, `sphK`; **`dlmf_10_47_3`**–**`dlmf_10_47_9`** (both forms) | `𝗃_n(0)`, `𝗂⁽¹⁾_n(0)` are the limits `δ_{n0}` |
+| Entire functions | **`dlmf_10_47_entire`** (all seven), `sphJ_entire`, `sphI1_entire` | |
+| (iii) Numerically satisfactory pairs | `sphJ_sphI1_at_zero`, `sphY_sphK_at_zero`, `sphK_at_infty`, `sphH1_at_infty`, `sphH2_at_infty` (`z → ∞` in any manner), `sphI1_at_infty` (`ℜz → +∞`), `sph_linearIndependent` | the term itself is qualitative; Table 10.2.1 as in §10.2 |
+| 10.47.10–10.47.13 | **`dlmf_10_47_10`**–**`dlmf_10_47_13`** | `z ≠ 0` (10.47.12: every `z`) |
+| 10.47.14–10.47.17 | **`dlmf_10_47_14`**–**`dlmf_10_47_17`** | `z ≠ 0` (10.47.14, 10.47.16: every `z`) |
+
+Unblocked by this section, all DONE 2026-12-25: 8.7.5, 6.10.4–6.10.8, 7.6.8–7.6.11.
+
+### §10.48 Graphs (`Azurite/Texts/DLMF/Chapter10/Section48.lean`) — DONE 2026-12-25 (gate257)
+
+Source: dlmf.nist.gov/10.48 (V1.2.9), fetched 2026-12-25. Seven figures, no equations; formalized is what they display (`x > 0`), for
+every `n` except where noted. No errata beyond DLMF's own (axis labels of Figure 10.48.5).
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| Figures 10.48.1, 10.48.2 (`𝗃_n`, `𝗒_n`) | `dlmf_figure_10_48_1_zero`, `sphJr_pos_of_lt`, `sphYr_neg_of_lt`, **`sphJr_sphYr_zeros`**, **`sph_zeros_interlace`**, `tendsto_sphYr_zero`, `tendsto_sph_atTop` | zeros `j_{n+½,m}`, `y_{n+½,m}` of §10.21 |
+| Successive extrema decrease | **`sph_extrema_lt`** (`𝗃_n`: all; `𝗒_n`: for `x² > n(n+1)`), `deriv_sphJ_pos` | Sonin's function (`sonin_lt`). Not proved: that the extrema of `𝗒_n` all lie beyond `√(n(n+1))` |
+| Figure 10.48.3 (`√(𝗃_n² + 𝗒_n²)`) | `sphM_envelope`, **`sphM_strictAntiOn`**, `sphM_limits` | from `M_ν` decreasing (§10.21) |
+| Figure 10.48.4 (`√(𝗃_5′² + 𝗒_5′²)`) | `sphN_envelope` (every `n`), **`sphN_five_sq`** (closed form), **`sphN_five`** (decreasing, limits) | monotonicity for `n = 5` only; numerically true for `n ≤ 12` |
+| Figures 10.48.5–10.48.7 (`𝗂⁽¹⁾_n`, `𝗄_n`) | `dlmf_figure_10_48_5_zero`, `sphI1r_strictMonoOn`, `sphKr_strictAntiOn`, `sphI1r_sphKr_limits`, `sphI1r_sphKr_lt_order` | §10.26 |
+| Figures 10.48.5–10.48.7 (`𝗂⁽²⁾_n`) | **`sphI2r_even`** (one minimum), **`sphI2r_odd`** (increasing from `−∞`, one zero), `tendsto_sphI2r_sub` | `𝗂⁽²⁾_n = 𝗂⁽¹⁾_n + (−1)ⁿ(2/π)𝗄_n` |
+
+### §10.49 Explicit Formulas (`Azurite/Texts/DLMF/Chapter10/Section49.lean`) — COMPLETE 2026-12-25 (gate258)
+
+Source: dlmf.nist.gov/10.49 (V1.2.9), fetched 2026-12-25. No errata. Every formula is proved for all `z ≠ 0`.
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| 10.49.1 | **`dlmf_10_49_1`**, `hankelA_order_rec` (`a_{k+1}(ν+1) = a_{k+1}(ν−1) + 2νa_k(ν)`), `sphT_rec` | `sphT n x = ∑_{k≤n} a_k(n+½)xᵏ` |
+| 10.49.2, 10.49.4 | **`dlmf_10_49_2_4`** | second sum empty for `n = 0` |
+| 10.49.3, 10.49.5 | **`dlmf_10_49_3`**, **`dlmf_10_49_5`** | |
+| 10.49.6, 10.49.7 | **`dlmf_10_49_6`**, **`dlmf_10_49_7`** | induction with the recurrence relation (DLMF: 10.17 terminates) |
+| 10.49.8–10.49.13 | **`dlmf_10_49_8`**–**`dlmf_10_49_13`** | §10.47 connection formulas |
+| Bessel polynomials | `besselPoly`, `besselPoly_monic`, `sphK_eq_besselPoly`, `sphT_eq_besselYGen` (18.34.1 with `a = 2`) | |
+| 10.49.14–10.49.16 | **`dlmf_10_49_14`**, **`dlmf_10_49_15`**, **`dlmf_10_49_16`** | `rayleigh_of` from `f_n′ = (n/z)f_n ± f_{n+1}` |
+| 10.49.17 | `sphS` (definition) | |
+| 10.49.18, 10.49.20 | **`dlmf_10_49_18`**, **`dlmf_10_49_20`**, `sphT_mul_neg` | product of the finite expansions, `hankelConv_closed` (10.18.17) |
+| 10.49.19 | **`dlmf_10_49_19`** | |
+
+Next: §10.50.

@@ -2973,6 +2973,10 @@ import Azurite.Texts.DLMF.Chapter10.Section44Neumann
 import Azurite.Texts.DLMF.Chapter10.Section45
 import Azurite.Texts.DLMF.Chapter10.Section46
 import Azurite.Texts.DLMF.Chapter10.Section46Laplace
+import Azurite.Texts.DLMF.Chapter10.Section47
+import Azurite.Texts.DLMF.Chapter10.Section47Rec
+import Azurite.Texts.DLMF.Chapter10.Section48
+import Azurite.Texts.DLMF.Chapter10.Section49
 import Azurite.Texts.DLMF.Chapter10.Section5
 import Azurite.Texts.DLMF.Chapter10.Section6
 import Azurite.Texts.DLMF.Chapter10.Section7
@@ -3400,6 +3404,7 @@ import Azurite.Texts.DLMF.Chapter5.Section9Regions
 import Azurite.Texts.DLMF.Chapter5.Section9Temme
 import Azurite.Texts.DLMF.Chapter5.Section9Trig
 import Azurite.Texts.DLMF.Chapter6.Section10Factorial
+import Azurite.Texts.DLMF.Chapter6.Section10Spherical
 import Azurite.Texts.DLMF.Chapter6.Section11
 import Azurite.Texts.DLMF.Chapter6.Section12
 import Azurite.Texts.DLMF.Chapter6.Section12Chi
@@ -3469,6 +3474,7 @@ import Azurite.Texts.DLMF.Chapter7.Section4
 import Azurite.Texts.DLMF.Chapter7.Section5
 import Azurite.Texts.DLMF.Chapter7.Section5Goodwin
 import Azurite.Texts.DLMF.Chapter7.Section6
+import Azurite.Texts.DLMF.Chapter7.Section6Spherical
 import Azurite.Texts.DLMF.Chapter7.Section7
 import Azurite.Texts.DLMF.Chapter7.Section7Analytic
 import Azurite.Texts.DLMF.Chapter7.Section7Aux
@@ -3587,6 +3593,7 @@ import Azurite.Texts.DLMF.Chapter8.Section6Bessel
 import Azurite.Texts.DLMF.Chapter8.Section6Ray
 import Azurite.Texts.DLMF.Chapter8.Section6Stieltjes
 import Azurite.Texts.DLMF.Chapter8.Section7
+import Azurite.Texts.DLMF.Chapter8.Section7Spherical
 import Azurite.Texts.DLMF.Chapter8.Section8
 import Azurite.Texts.DLMF.Chapter8.Section9
 import Azurite.Texts.DLMF.Chapter8.Section9Gauss

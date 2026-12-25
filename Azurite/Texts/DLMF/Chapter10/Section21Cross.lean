@@ -237,7 +237,7 @@ theorem hasDerivAt_crossA {δ : ℝ} (hδ : |δ| < 1) (κ : ℝ) {x : ℝ} (hx :
       have hK := (besselKr_pos δ (two_mul_sinh_pos hx4 ht)).le
       rw [show |besselKrD δ (2 * u * Real.sinh t)| * (2 * Real.sinh t) =
         (2 * u * Real.sinh t * |besselKrD δ (2 * u * Real.sinh t)|) / u by field_simp]
-      calc _ ≤ 2 * besselKr δ (2 * (x / 4) * Real.sinh t) / u := 
+      calc _ ≤ 2 * besselKr δ (2 * (x / 4) * Real.sinh t) / u :=
             div_le_div_of_nonneg_right (h1.trans (mul_le_mul_of_nonneg_left h2 zero_le_two)) hu0.le
         _ ≤ 2 * besselKr δ (2 * (x / 4) * Real.sinh t) / (x / 2) := by
             have : x / 2 < u := hu
