@@ -1593,7 +1593,7 @@ Numerical claims are computed by `AzBigExpFloat` (interval evaluation with direc
 | "If `f` is meromorphic, with poles near the saddle point, then the foregoing method can be modified" | Not formalized (prose) | |
 | 3.5.46 (Hilbert transform as principal value, §1.14(v)) | `dlmf_3_5_46` (the limits of `(1/π)(∫_{x−R}^{x−ε} + ∫_{x+ε}^{x+R}) f(t)/(t − x) dt` give `hilbert f x`) | |
 | Kress and Martensen (1970) | Not formalized (reference) | |
-| Hankel (§10.22(v)), Kontorovich–Lebedev (§10.43(v)), Mellin (§1.14(iv)) transforms | Not formalized (pointers) | |
+| Hankel (§10.22(v)), Kontorovich–Lebedev (§10.43(v)), Mellin (§1.14(iv)) transforms | Not formalized here (pointers) | Kontorovich–Lebedev: `dlmf_10_43_31_a`, `dlmf_10_43_31_b` |
 
 ### §3.5(x) Cubature Formulas (`Azurite/Texts/DLMF/Chapter3/Section5Cubature.lean`, `Section5CubatureTable.lean`, `Section5MonteCarlo.lean`)
 
@@ -3438,7 +3438,7 @@ Conditionally convergent integrals (the second of 6.7.1, and 6.7.4) are improper
 | 6.7.10 (`z ∈ ℂ`) | `dlmf_6_7_10` | as 6.7.9 (half difference) |
 | 6.7.11 (`a, b ∈ ℝ`) | `dlmf_6_7_11` (`Cin(b)` as `(Cin b).re`; real by `Cin_ofReal`) | `ein_eq_integral_EinDeriv`, `Cin_eq_integral_cinC`, `reCLM` |
 
-### §6.7(iii) Integral Representations: Auxiliary Functions (`Azurite/Texts/DLMF/Chapter6/Section7Aux.lean`) — DONE 2026-11-14 (6.7.15–6.7.16 DEFERRED to Chapter 10)
+### §6.7(iii) Integral Representations: Auxiliary Functions (`Azurite/Texts/DLMF/Chapter6/Section7Aux.lean`) — DONE 2026-11-14 (6.7.15–6.7.16 DONE 2026-12-24)
 
 Key identity: `g(z) ± i f(z) = e^{∓iz} E1Gen(ln z ∓ πi/2)` on the cut plane
 (`auxG_add_I_mul_auxF`, 6.5.7 continued by the identity theorem `eqOn_slitPlane_of_re_pos`).
@@ -3451,7 +3451,7 @@ Key identity: `g(z) ± i f(z) = e^{∓iz} E1Gen(ln z ∓ πi/2)` on the cut plan
 | 6.7.13 second (`ℜz ≥ 0`) | `dlmf_6_7_13_second` (Lebesgue; `z = 0` from `integral_Ioi_inv_one_add_sq`) | `tendsto_integral_laplace` (logarithm `ln z + ln(t ± i)`, `tendsto_integral_of_E1Gen_lift`), `pf_f` |
 | 6.7.14 first (`\|ph z\| < π`) | `dlmf_6_7_14_first` (improper) | as 6.7.13 |
 | 6.7.14 second (`ℜz ≥ 0`, `z ≠ 0`) | `dlmf_6_7_14_second` (improper; Lebesgue for `ℜz > 0`) | `pf_g` |
-| 6.7.15, 6.7.16 (`K₀`) | DEFERRED: needs the modified Bessel function `K₀` (§10.25(ii)) | |
+| 6.7.15, 6.7.16 (`\|ph z\| < π`) | `dlmf_6_7_15_16` (`Section7K.lean`, 2026-12-24) | 10.32.10 with Fubini for `z > 0`, 6.7.13–6.7.14; continuation (`differentiableOn_auxK`, `\|K₀(w)\| ≤ K₀(ℜw)`) |
 
 ### §6.7(iv) Compendia — references only (no equations); noted 2026-11-14
 
@@ -4166,7 +4166,7 @@ Method:
 | 8.5.4 | `whittakerM` (13.14.2), `dlmf_8_5_4` (`a ≠ 0, −1, …`, `z ∉ (−∞, 0]`) | |
 | 8.5.5 | DEFERRED: needs Whittaker's `W_{κ,μ}` (13.14.3, through `U`) | |
 
-### §8.6 Integral Representations (`Azurite/Texts/DLMF/Chapter8/Section6.lean`, `Section6Ray.lean`, `Section6Stieltjes.lean`) — DONE 2026-12-13 except 8.6.2, 8.6.6 (Bessel), 8.6.9, 8.6.10–8.6.12 (DEFERRED)
+### §8.6 Integral Representations (`Azurite/Texts/DLMF/Chapter8/Section6.lean`, `Section6Ray.lean`, `Section6Stieltjes.lean`) — DONE 2026-12-13 (8.6.2, 8.6.6: 2026-12-24, gate234, `Section6Bessel.lean`) except 8.6.9, 8.6.10–8.6.12 (DEFERRED)
 
 Method:
 - **8.6.1, 8.6.8:** termwise integration of the exponential series (`integral_tsum_of_summable_integral_norm`) gives `∫_{−π}^{π} e^{iaθ} e^{z e^{iθ}} dθ = 2 sin(πa) F(a, z)` (`integral_loop_eq`), with `F` the §8.5 series.
@@ -4180,18 +4180,18 @@ Method:
 | Item | Lean | Notes |
 |---|---|---|
 | 8.6.1 | `dlmf_8_6_1` (continued `γ`, `a ∉ ℤ`, `z ∉ (−∞, 0]`), `dlmf_8_6_1_principal` (`ℜa > 0`, every `z`) | `integral_loop_eq`, `integral_half_loop` |
-| 8.6.2 | DEFERRED: needs `J_a` (Chapter 10); proof plan in DLMF's note (10.2.2 termwise, then 8.7.1) | |
+| 8.6.2 | **`dlmf_8_6_2`** (`ℜa > 0`, every `z`; `Section6Bessel`) | `t = s²`, `hasSum_integral_gauss` (10.22.54 termwise) at `s = ν = a` |
 | 8.6.3 | `dlmf_8_6_3` (`ℜa > 0`, every `z`) | `incGammaJ_eq_integral_exp` |
 | 8.6.4 | `incGammaStieltjes`, `dlmf_8_6_4` (`ℜa < 1`, `z ∉ (−∞, 0]`) | Fubini on `(0, ∞)²` |
 | 8.6.5 | `incGammaRayIntegral`, `incGammaUpper_eq_ray`, `dlmf_8_6_5` (`ℜz > 0`) | identity theorem on `ℜz > 0` |
-| 8.6.6 | DEFERRED: needs `K_a` (Chapter 10) | |
+| 8.6.6 | **`dlmf_8_6_6`** (`ℜa < 1`, `z ∉ (−∞, 0]`; `Section6Bessel`) | 10.32.10 and Fubini give 8.6.4 for `x > 0` (`integral_igK_ofReal`); identity theorem (`differentiableOn_integral_igK`) |
 | 8.6.7 | `dlmf_8_6_7` (`ℜz > 0`) | |
 | 8.6.8 | `loopIntegralUnit`, `loop_cpow_eq`, `dlmf_8_6_8` (continued `γ`, `a ∉ ℤ`), `dlmf_8_6_8_principal` | the loop taken as the unit circle from `−1`; DLMF's loop is any deformation of it |
 | 8.6.9 | DEFERRED: general values `Γ(−a, z e^{±πi})` (`incGammaUpperGen`) on a path indented around the pole `t = 1` | |
 | 8.6.10–8.6.12 | DEFERRED: Mellin–Barnes integrals; need residue sums over the poles of `Γ` and decay along vertical lines (Paris–Kaminski §3.4.3) | |
 | §8.6(iii) | references only | |
 
-### §8.7 Series Expansions (`Azurite/Texts/DLMF/Chapter8/Section7.lean`) — DONE 2026-12-13 except 8.7.4–8.7.6 (DEFERRED)
+### §8.7 Series Expansions (`Azurite/Texts/DLMF/Chapter8/Section7.lean`) — DONE 2026-12-13 (8.7.4: 2026-12-24, gate234) except 8.7.5–8.7.6 (DEFERRED)
 
 Method:
 - **8.7.1:** the first form is 8.5.2 with `𝐌(1, 1 + a, z) = ∑ zᵏ/Γ(a + k + 1)` (`olverM_one_one_add`), for every `a`. The second form is `γ = z^a F` (§8.5) divided by `z^a Γ(a)`.
@@ -4206,7 +4206,7 @@ Method:
 | 8.7.1 | `dlmf_8_7_1` (first form, every `a`, continued `γ*`, `z ∉ (−∞, 0]`), `dlmf_8_7_1_second` (`a ≠ 0, −1, …`), `dlmf_8_7_1_principal` (principal `γ*`, `ℜa > 0`) | `olverM_one_one_add`, `incGammaStarCont_eq_div` |
 | 8.7.2 | `dlmf_8_7_2` (real `x > 0`, complex `|y| < x`, every `a`, continued `γ`) | `hasSum_one_add_cpow_sub_one`, `ofReal_pos_mul_cpow` |
 | 8.7.3 | `dlmf_8_7_3` (both forms, `a ≠ 0, −1, …`, `z ∉ (−∞, 0]`) | |
-| 8.7.4 | DEFERRED: needs the modified Bessel function `I_ν` (Chapter 10) | |
+| 8.7.4 | **`dlmf_8_7_4`** (`a ≠ 0, −1, …`; `z ∉ (−∞, 0]`, DLMF `x > 0`; `Section6Bessel.lean`) | double series; `∑_{n+j=N} e_n(−1)/j! = 1`; 8.7.3 |
 | 8.7.5 | DEFERRED: needs the modified spherical Bessel functions `i_n^{(1)}` (§10.47) | DLMF's note: from 8.5.2 and 13.11.1 |
 | 8.7.6 | DEFERRED: needs the Laguerre polynomials (Chapter 18), the generating function 18.12.13 and the asymptotics 18.15.14 (for convergence, `ℜa < 1/2`) | DLMF's proof: integrate 18.12.13 over `[0, 1]`, `z = t/(1+t)`, giving 8.6.5 (done) |
 
@@ -4859,15 +4859,21 @@ Method:
 | 9.5.7 | **`dlmf_9_5_7`** (`|ph z| < π`); real `airyAi_saddle_real` | `airySaddleI` |
 | 9.5.8 | **`dlmf_9_5_8`** (`z ≠ 0`, `|ph z| < 2π/3`); real `dlmf_9_5_8_real` | `bessM_rel`, `bessel_const`, `norm_two_add_mul_ge` (`|2 + tω| ≥ 1 + ℜω/|ω|`) |
 
-### §9.6 Relations to Other Functions — DEFERRED (user, 2026-12-15)
+### §9.6 Relations to Other Functions (`Chapter9/Section6.lean`, `Section6Principal.lean`) — DONE 2026-12-24 (gate228) except 9.6.21–9.6.22 (DEFERRED: Kummer `U`, Whittaker `W`)
 
-All of §9.6 (9.6.1–9.6.21: Ai, Bi and their derivatives through `J_ν`, `I_ν`, `K_ν`, `Y_ν`, `H^{(1)}_ν`,
-`H^{(2)}_ν`, and Whittaker `W` / Kummer `U`) is deferred until Chapter 10 provides the Bessel
-functions (and Chapter 13 Kummer's `U`), consistent with 6.10.4, 8.19.16, 8.21.16. Plan when it is
-taken up: 9.6.2–9.6.9 by comparing the series 10.2.2, 10.25.2 with `airyF`, `airyG`
-(`d_k = 9^k k! Γ(k + 2/3)/Γ(2/3)`, `e_k = 9^k k! Γ(k + 4/3)/Γ(4/3)`), principal branches on
-`|ph z| < 2π/3` (`(ζ/2)^{±1/3} = 3^{∓1/3} z^{±1/2}`); 9.6.10–9.6.20 by solving those linear relations;
-9.6.21 from 9.5.8 and the integral 13.4.4 of `U`.
+Source: dlmf.nist.gov/9.6 (V1.2.9), per-equation TeX. The page states no phase condition: the formulas hold for all phases of `z` when `ζ = ⅔z^{3/2}` and the roots of `z` are continued with `z` (theorems `…_L`, `z = eʷ`, `ln ζ = airyLogZeta w`), and with principal values exactly on `−⅔π < ph z ≤ ⅔π` (`airyLogZeta_log`; see errata, Imprecisions).
+
+| DLMF | Lean | Notes |
+| --- | --- | --- |
+| 9.6.1 | `airyZeta` (§9.7), `cexp_airyLogZeta` | |
+| 9.6.2–9.6.9 (all forms) | **`dlmf_9_6_2_L`**–**`dlmf_9_6_9_L`** (every `w`); **`dlmf_9_6_2`**–**`dlmf_9_6_9`** (principal, `−⅔π < ph z ≤ ⅔π`; `H⁽¹⁾(ζe^{πi/2})` for `ph z ≤ ⅓π`, `H⁽²⁾(ζe^{−πi/2})` for `ph z > −⅓π`) | series term by term (`airyF_eq_besselE`, …: `d_k = 9ᵏk!Γ(k + ⅔)/Γ(⅔)`), then linear algebra over `ℚ(√3, i)` (`cexp_table`, `hankelL_third`, `hankelL_two_thirds`; `grind`) |
+| 9.6.10 | `airyZOf`, **`dlmf_9_6_10`** (inverse to 9.6.1) | |
+| 9.6.11–9.6.20 | **`dlmf_9_6_11_L`**–**`dlmf_9_6_20_L`**; **`dlmf_9_6_11`**–**`dlmf_9_6_20`** (principal, every `ζ ≠ 0`) | |
+| 9.6.21, 9.6.22 | DEFERRED | Kummer `U` (13.2.6), Whittaker `W`, with 6.11.2, 7.11.5, 8.5.3, 10.16.6, 10.16.8 |
+| 9.6.23, 9.6.24 | **`dlmf_9_6_23`**, **`dlmf_9_6_24`** (principal) | `whittakerM` (13.14.2) |
+| 9.6.25, 9.6.26 | **`dlmf_9_6_25_L`**, **`dlmf_9_6_26_L`**, **`dlmf_9_6_25`**, **`dlmf_9_6_26`** | `airy_kummer`: `f, g, f′, g′ = e^{−ζ}M(·, ·, 2ζ)·zʲ` for either `ζ` with `ζ² = (4/9)z³` (`gamma_mul_besselE_eq`) |
+
+Unblocked: 9.8.9–9.8.12, 9.12.22–9.12.23 (DONE 2026-12-24, gate229), 9.11.3 (DONE 2026-12-24, gate230), §9.13(i) (DONE 2026-12-24, gate233).
 
 ### §9.7 Asymptotic Expansions — DONE (2026-12-16)
 
@@ -4911,7 +4917,7 @@ bounds** on the normalized remainder (stronger than `O(ζ^{−n})`), with `s = s
 | 9.7.20, 9.7.21 | `airyAiRemRe`, `airyAiDRemRe` (defs of `R_{m,n}`, `S_{m,n}`; `(−1)^{n−1}` written `(−1)^{n+1}`), **`dlmf_9_7_20`**, **`dlmf_9_7_21`** (all `m`, `n`); exact integral forms `airyAiRemRe_eq` (`m < n`), `airyAiDRemRe_eq` (`1 ≤ m < n`) | Resurgence of the Stieltjes density: `g(y) = (e^{−2y²}/(πy)) P(y²)` (`airySG_eq_rem`), `w̃(y) = (ye^{−2y²}/π) Q(y²)` (`airySWD_eq_rem`), `P`, `Q` the normalized `Ai`, `Ai′`; expanding `P`, `Q` produces the `G_{n−k}(2ζ)` terms by `∫ y^{2p−1}e^{−2y²}/(ζ+y²) = πζ^{p−1}G_p(2ζ)` (`integral_gauss_div_eq_airyGp`, 8.6.4), the remainders `P_m`, `Q_m` are again Stieltjes transforms (`reexp_split`) |
 | 9.7.23 | **`dlmf_9_7_23_Ai`**, **`dlmf_9_7_23_AiD`** (every `m`; `n = ⌊2\|ζ\|⌋`; `∃ C R`, `\|R_{m,n}(z)\| ≤ C e^{−2\|ζ\|}/\|ζ\|^m` for `\|ζ\| ≥ R`, `\|ph z\| < 2π/3`) | Core estimate `norm_reexp_core_le` (partial fractions in `y` + Fubini: `\|ζ − s²\| ≥ \|ζ\|` for `ℜζ ≤ 0`) reduces to `Γ(n−m)/2^{n−m}` (`Γ(x)x^{−x} ≤ e^{1−x}`, `gMom_zero_le_exp`) and one more `G_{n−m+1}(2ζ)`; generic step `reexp_asymp`; `S_{0,n}` from `S_{1,n}`. Stated on the open sector: on `\|ph z\| = 2π/3`, `2ζ` lies on the branch cut of `Γ(1 − p, ·)`, where 9.7.20 needs the one-sided limits of `G`; the constants are uniform, so the bound extends to those limits (`Section7Reexp`) |
 
-### §9.8 Modulus and Phase — DONE except 9.8.9–9.8.12 (Bessel) (2026-12-15; Nemes bounds 2026-12-16)
+### §9.8 Modulus and Phase — DONE (2026-12-15; Nemes bounds 2026-12-16; 9.8.9–9.8.12 2026-12-24, gate229)
 
 Files `Chapter9/Section8` (θ, ϕ, 9.8.1–9.8.19), `Section8Integral` (`M² = π^{−3/2} ∫_0^∞ t^{−1/2}
 e^{xt−t³/12} dt`), `Section8Mono` (§9.8(iii)), `Section8Asym` (9.8.20), `Section8AsymN` (9.8.21),
@@ -4925,7 +4931,8 @@ e^{xt−t³/12} dt`), `Section8Mono` (§9.8(iii)), `Section8Asym` (9.8.20), `Sec
 | 9.8.4 | `airyTheta` (def: `π/6 − π⁻¹∫_0^x M⁻²`), **`dlmf_9_8_4`** (`tan θ = Ai/Bi`, continuous, `θ(0) = π/6`), `airyTheta_unique` (the continuous branch on `x ≤ 0` is unique) | |
 | 9.8.5, 9.8.6 | **`dlmf_9_8_5`**, **`dlmf_9_8_6`** | |
 | 9.8.8 | `airyPhi` (def: `−π/6 + π⁻¹∫_0^x tN⁻²`), **`dlmf_9_8_8`**, `airyPhi_unique` | |
-| 9.8.9–9.8.12 | — | DEFERRED with §9.6 (Bessel `J_{±1/3}`, `Y_{1/3}`, …) |
+| 9.8.9, 9.8.10 | **`dlmf_9_8_9`**, **`dlmf_9_8_10`** (`x < 0`; `Section8Bessel`) | `|H⁽¹⁾_ν(ξ)|²` from 9.6.17–9.6.18 (`besselM_third_sq`, `besselM_two_thirds_sq`) |
+| 9.8.11, 9.8.12 | **`dlmf_9_8_11`**, **`dlmf_9_8_12`** (continuous branch `besselTheta ν ξ` for all `x < 0`; principal `arctan` for `ξ < j_{ν,1}`) | equal derivatives (9.8.14, 10.18.8) and limits at `0` (`airyTheta_neg_eq`, `airyPhi_neg_eq`) |
 | 9.8.13–9.8.19 | **`dlmf_9_8_13`** … **`dlmf_9_8_19`** | Wronskian 9.2.7 + Lagrange's identity (`airy_lagrange`) |
 | (aux) | **`airyM_sq_eq_integral`**: `M²(x) = π^{−3/2} ∫_0^∞ t^{−1/2} exp(xt − t³/12) dt`, all real `x` | `J_a′ = J_{a+1}`, `J_{5/2} = 4xJ_{1/2} + 2J_{−1/2}` (IBP), uniqueness for `y‴ = 4xy′ + 2y` by the invariant `½y″f² − y′ff′ + y(f′² − xf²)` (`airy_cubic_eq_zero`), data at 0 by duplication `Γ(1/6)`, `Γ(5/6)` |
 | §9.8(iii) | **`dlmf_9_8_iii`** (all strict; `|x|^{±1/4}` ones on `x < 0`) | `(√|x|M²)′ = −π^{−3/2}J_{5/2}/(4√|x|)`, `√|x|M² < 1/π` ⇒ `M″ > 0`; `N² − 4x²MM′ = π^{−3/2}(J_{3/2} − xJ_{5/2})/2 > 0` |
@@ -4937,7 +4944,7 @@ e^{xt−t³/12} dt`), `Section8Mono` (§9.8(iii)), `Section8Asym` (9.8.20), `Sec
 | §9.8(iv), 9.8.22 remainder | **`dlmf_9_8_22_bound`** (every `n`: `0 ≤ (−1)^{n+1}ε_n ≤ ζc_{n+1}/(−x)^{3(n+1)}`), `c_{k+1} = (9/4)^{k+1}m_k/π` (`airyThetaCoeff`, all `> 0`), **`airyThetaCoeff_vals`** (= DLMF's four, by uniqueness `odd_coeffs_eq_zero` against `dlmf_9_8_22`) | Nemes (2021) Thm 2.1, proof formalized: `Q(ζ) = e^{−πi/6}e^{−2iζ}Ai(z₋)/Ai(z₊)`, `z_± = (3ζ/2)^{2/3}e^{±πi/3}`, zero-free on `ℜζ ≥ 0` (`airyAi_ne_zero`, §9.9(i) by `(f′f̄)′ = (z₀+t)|f|² + |f′|²`), continuous log (`exists_log_closedRHP`), half-plane representation (`halfPlane_repr_re`, rectangle Cauchy); `θ(x) − ζ − π/4 = −(ξ/π)∫₀^∞ arctan(Ai(r)/Bi(r))/(ξ²+s²) ds` (**`nemes_theta_repr`**) (`HalfPlane`, `HalfPlaneLog`, `Section9Zeros`, `Section8NemesQ`, `Section8NemesRepr`, `Section8NemesBound`) |
 | §9.8(iv), 9.8.23 remainder | **`dlmf_9_8_23_bound`** (`0 ≤ (−1)ⁿε_n ≤ ζ|c̃_{n+1}|/(−x)^{3(n+1)}`), `c̃_{k+1} = −(9/4)^{k+1}μ_k/π` (`airyPhiCoeff`, all `< 0`), **`airyPhiCoeff_vals`** | `Q̃ = e^{πi/6}e^{−2iζ}Ai′(z₋)/Ai′(z₊)`, `ϕ − ζ + π/4 = (ξ/π)∫ arctan(−Ai′(r)/Bi′(r))/(ξ²+s²)` (**`nemes_phi_repr`**); differentiated 9.2.11 (`dlmf_9_2_11_lower_deriv`) (`Section8NemesQD`, `Section8NemesBoundD`) |
 
-**Deferred**: 9.8.9–9.8.12 (Bessel, with §9.6). **Repair note (2026-12-16)**: the ϕ half of
+**Repair note (2026-12-16)**: the ϕ half of
 `Section8Phase` (`airyPhiD`, `tendsto_airyPhiD`, `dlmf_9_8_23`) had silently not been written
 (an earlier append dropped the file's closing `end`, so later `end`-anchored appends were no-ops);
 restored from the session scripts. The same failure had dropped `coulombEigenvalue`,
@@ -5018,7 +5025,7 @@ Files `Chapter9/Section10` (primitives), `Section10Mellin`, `Section10Laplace`, 
 | 9.10.20, 9.10.21 | **`dlmf_9_10_20`**, **`dlmf_9_10_21`** | `repeated_integral_eq` (`Section10`) |
 | 9.10.22 | **`dlmf_9_10_22`** (the repeated improper integrals `airyRepInt` exist for `t ≥ 0`; value at `0`) | `Ai(−t) = 2ℜ(e^{πi/3}Ai(te^{πi/3}))` (9.2.12); tails `airyTail` (`T_{k+1}(w) = ∫₀^∞ T_k(w + s)ds`) holomorphic on `ℜw > 0` with `T′_{k+1} = −T_k` and envelope `(1+\|v\|)^{−1/4−k/2}e^{−ℜζ}` (`re_airyZeta_add_ge`: `ℜζ(v+s) ≥ ℜζ(v) + ((\|v\|+s)^{3/2} − \|v\|^{3/2})/3`); `ℜζ = 0` on the ray, so `I_k(R) → 0`; `T_n(0) = ∫₀^∞ s^{n−1}/(n−1)! Ai` by parts, then 9.10.17 (`Section10Repeated`) |
 
-### §9.11 Products — DONE except 9.11.3 (2026-12-16; 9.11.3 deferred with §9.6, Bessel)
+### §9.11 Products — DONE (2026-12-16; 9.11.3 2026-12-24, gate230)
 
 Files `Chapter9/Section11` (differential equation, Wronskian, indefinite integrals, 9.11.19),
 `Section11Muldoon` (9.11.4), `Section11Square` (`Ai²` as an integral of `Ai`), `Section11Mellin` (9.11.15),
@@ -5031,7 +5038,7 @@ are `HasDerivAt` statements; `𝒲` is `wronskian`/`wronskianN` of §1.13.
 |---|---|---|
 | 9.11.1 | **`dlmf_9_11_1`** (`w₁w₂`), **`dlmf_9_11_1_examples`** (`Ai²`, `AiBi`, `Ai(z)Ai(ze^{∓2πi/3})`), **`dlmf_9_11_1_M`** (`M²`, real) | `airyProdD`, `airyProdDD` |
 | 9.11.2 | **`dlmf_9_11_2`** (`wronskianN ![Ai², AiBi, Bi²] = 2π^{−3}`) | `π = 1/𝒲{Ai, Bi}` (`airy_pi_eq`) |
-| 9.11.3 | — | NOT DONE: needs `J₀` (only the series `besselJ0` of §3.5 exists) and a conditionally convergent oscillatory integral; with §9.6 (Bessel) |
+| 9.11.3 | **`dlmf_9_11_3`** (`x ≥ 0`, `lim_{R→∞}∫₀^R`; `Section11J0`, `Section11Kappa`) | 10.9.9 and the order of integration reversed (`|∫₀^U sin(a cosh u)du| ≤ 3a^{−1/2}`; tails `≤ 8/(R cosh u)` by one integration by parts) give `8G(x)`, `G = ∫₀^∞ −Ai′(κx)/κ du`, `κ = (4cosh²u)^{1/3}`; `G‴ = 4xG′ + 2G` since the integrand is `∂_u[−6 sinh u cosh u Ai′(κx)/κ]`; `2GG″ − G′² − 4xG² = 0` by decay, so `√G` solves Airy's equation and is a multiple of `Ai`; constant from 5.12.7 at `x = 0` |
 | 9.11.4 | **`dlmf_9_11_4`** (all `z ∈ ℂ`) | moments `muldoonI k` entire, `I_k′ = I_{k+1}`, `I₃ − 4zI₁ − 2I₀ = 0` (integrand `−4 d/dt[t^{1/2}e^{zt−t³/12}]`); entire solutions of 9.11.1 with zero data vanish (`ode3_eq_zero`: `w^{(n+3)}(0) = (4n+2)w^{(n)}(0)`, Taylor series); initial values by duplication + reflection (`muldoon_const_*`) |
 | 9.11.5–9.11.10 | **`dlmf_9_11_5`** … **`dlmf_9_11_10`** | product rule; all six printed primitives verified |
 | 9.11.11 | **`dlmf_9_11_11`** (`w₁ ≠ 0`, `𝒲 ≠ 0`, `f` differentiable at `w₂/w₁`) | `𝒲` constant (`wronskian_airy_const`) |
@@ -5044,7 +5051,7 @@ are `HasDerivAt` statements; `𝒲` is `wronskian`/`wronskianN` of §1.13.
 Prose: "numerically satisfactory triads … §9.7" (not formalized, numerics); the Dirac-delta representation
 (§1.17(ii)) and the references (Reid, Albright, Gordon, Prudnikov, Laurenzi, Vallée–Soares) are pointers.
 
-### §9.12 Scorer Functions — DONE except deferrals (2026-12-16; deferred: 9.12.22–9.12.23 with §9.6, complex-zero simplicity (user, 2026-12-16), decimals of the `Gi′` zero until AzFloat Scorer)
+### §9.12 Scorer Functions — DONE except deferrals (2026-12-16; 9.12.22–9.12.23 2026-12-24, gate229; deferred: complex-zero simplicity (user, 2026-12-16), decimals of the `Gi′` zero until AzFloat Scorer)
 
 Files `Chapter9/Section12` (equation, initial values, connection formulas), `Section12Int` (integral
 representations), `Section12Series` (Maclaurin), `Section12Asym` (9.12.25–9.12.29), `Section12Log` (9.12.30,
@@ -5066,7 +5073,8 @@ remainder bounds (stronger than `∼`).
 | 9.12.19 | **`dlmf_9_12_19`** (improper, limit form) | 9.5.3 − 9.12.20 |
 | 9.12.20 | **`dlmf_9_12_20`**, `scorerHiD_eq_integral` | `Hi = −R_{−1}/π` (ray integral of §9.5), uniqueness |
 | 9.12.21 | **`dlmf_9_12_21`** | `Gi = (R_{e^{πi/3}} + R_{e^{−πi/3}})/(2π)` (9.5.5) |
-| 9.12.22, 9.12.23 | — | DEFERRED with §9.6 (`K_{1/3}`) |
+| 9.12.22 | **`dlmf_9_12_22`** (`z ≠ 0`, `|ph z| < ⅓π`; `Section12Bessel`) | `t = ⅔(xv)^{3/2}` and 9.6.15 turn it into `πHi(−x) = 3∫₀^∞Ai(xv)/(1+v³)dv` (`three_mul_scU`: both solve `W″ + xW = 1`, same data at `0`); continuation in `ln z` (`differentiableOn_thirdG`) |
+| 9.12.23 | **`dlmf_9_12_23`** (`x > 0`, symmetric-cut principal value) | boundary value `ph z → ⅓π` of 9.12.22 by `plemelj_tendsto` along `airyStEta`, with 9.12.13 |
 | 9.12.24 | **`dlmf_9_12_24`** (`ℜt = c ∈ (−1, 0)`, `z ≠ 0`, `|ph(−z)| < 2π/3`; `e^{πi}z = −z`, principal branch; DLMF states no domain) | real axis: `Hi(−x) = R₁(x)/π`, Mellin transform `Γ(s)3^{−(s+2)/3}Γ((1−s)/3)/π` (`mellin_airyRay`), `mellinInv_mellin_eq` on `ℜs = −c` (vertical integrability: `Γ(s)` integrable, `Γ((1−s)/3)` bounded), `t = −s` (`scorerHi_neg_eq_MB`); continuation: `|Γ(1/3+t/3)Γ(−t)| ≤ C(1+|y|)e^{−2π|y|/3}` from `norm_Gamma_eq_mul_exp` (`norm_scorerMB_gamma_le`), holomorphy on the sector (`differentiableOn_scorerMB`, `differentiableOn_integral_of_holo`), identity theorem (`eqOn_of_seq`) |
 | 9.12.25–9.12.28 | **`dlmf_9_12_25`** … **`dlmf_9_12_28`**: remainder after `n` terms `≤ (3n+m)!/(π3ⁿn!(|z| sin(3δ/4))^{3n+m+1})` | Watson's lemma on the ray `arg t = −ph(−z)/4` (`scorer_rotate`, `scorerMoment_asym`), `|e^{−x} − ∑_{k<n}(−x)^k/k!| ≤ |x|ⁿ/n!` on `ℜx ≥ 0` (`norm_expNegRem_le`); Gi via 9.12.12 |
 | 9.12.29 | **`dlmf_9_12_29`** (`δ ≤ π/3`): 9.12.27 bound + `|e^ζ/(√π z^{1/4})|` × 9.7.5 bound | 9.12.14 + `airyAi_rot_eq` (`ζ e^{∓πi} = −ζ`) |
@@ -5078,11 +5086,35 @@ remainder bounds (stronger than `∼`).
 | §9.12(ix), interlacing, real simplicity | **`dlmf_9_12_ix_interlace`** (both directions + no common zero), **`dlmf_9_12_ix_Gi_simple`**, **`dlmf_9_12_ix_GiD_simple`** (all real zeros) | Rolle; `Bi > 0` on `[−1, 0]` (`Bi(c) ≥ (5/6)Bi(0) − Bi′(0)`, decimals 9.2.5–9.2.6) ⇒ `Gi′ ≥ Bi′(0)/3` there; energy `Bi′² − xBi² ≥ Bi′(0)²` ⇒ `xGi > 1/π` at zeros `x ≤ −1` of `Gi′` with `Gi < 0` (`giDR_zero_curv`), double zeros impossible; `not_zero_zero_of_deriv_pos` |
 | §9.12(ix), rest | — | DEFERRED (user, 2026-12-16): simplicity of the complex zeros of `Gi`, `Hi` (real zeros: done above; `Hi` has none); the decimals `0.60907 54170 7` of the `Gi′` zero (AzFloat enclosure of 9.12.16). Source status (Gil–Segura–Temme, CWI report MAS-R0222 = J. Approx. Theory 120 (2003), read 2026-12-16): they say the simplicity of all real or complex zeros "does not follow from the inhomogeneous differential equations" and prove none of it; complex zeros get only asymptotic expansions (§§4–5) and numerical tables. The interlacing is their Conjecture 3, simplicity of negative real `Gi` zeros is numerical, Lemma 10 (`Gi′` negative zeros simple) assumes Conjecture 3, Lemma 12 (one positive `Gi′` zero) uses a numerically observed fact. All of these real-axis statements are now proved here. Complex-zero simplicity has no proof in the literature we know |
 
-### §9.13 Generalized Airy Functions — (ii) DONE, (i) DEFERRED with §9.6 (2026-12-16)
+### §9.13 Generalized Airy Functions — (ii) DONE 2026-12-16, (i) DONE 2026-12-24
 
-§9.13(i) (9.13.1–9.13.24: Swanson–Headley `A_n`, `B_n`, Olver's `U_m`, `V_m`, `W_m`, Smirnov's
-`U₁`, `U₂`) defines every function through `I_p`, `K_p`, `J_ν`, so it is deferred with §9.6 until
-Chapter 10 provides the Bessel functions. §9.13(ii): files `Chapter9/Section13Paths` (toolkit: the
+**§9.13(i)** (9.13.1–9.13.24). Formulas from the page source (V1.2.9). mpmath check of 9.13.4–9.13.12 for `n = 1, …, 4`: all agree. Stages:
+A. 9.13.1–9.13.8 — DONE 2026-12-24 (gate231, `Section13Gen`).
+B. Asymptotics 9.13.9–9.13.12 (`O(ζ⁻¹)`, sectors `3pπ − δ`, `2pπ − δ`, `pπ − δ`) — DONE 2026-12-24 (gate232, `Section13GenAsym`).
+C. Olver's `U_m`, `V_m`, `V̄_m`, `W_m` (9.13.13–9.13.18) and Smirnov's `U₁`, `U₂` (9.13.19–9.13.24) — DONE 2026-12-24 (gate233, `Section13Olver`).
+
+| Eq. | Lean | Notes |
+|---|---|---|
+| 9.13.1 | **`dlmf_9_13_1`** | `Φ_a(u) = ∑uᵏ/(k!Γ(a+k+1))` (`genAiryPhi`), `Φ_a′ = Φ_{a+1}`, `uΦ_{a+2} + (a+1)Φ_{a+1} = Φ_a`; `F = Φ_{−p}(p²z^{n+2})`, `G = zΦ_p(p²z^{n+2})` |
+| 9.13.2, "all solutions are entire" | **`dlmf_9_13_2`** (any connected open domain; `c₁I_p + c₂e^{pπi}K_p` on the log surface, and conversely) | `isFundamentalPair_genAiry` (constant Wronskians) |
+| 9.13.3 | `genAiryP`, `genAiryZeta`, `genAiryLogZeta`, **`dlmf_9_13_3`** | |
+| 9.13.4 | **`dlmf_9_13_4_L`** (all phases), **`dlmf_9_13_4`** (`−2pπ < ph z ≤ 2pπ`; DLMF `z > 0`) | |
+| "`A_1 = Ai`, `B_1 = Bi`" | **`genAiry_one`** | 9.6.2, 9.6.4 |
+| 9.13.5 | **`dlmf_9_13_5`** | |
+| 9.13.6, 9.13.7 | **`dlmf_9_13_6_L`**, **`dlmf_9_13_7_L`** (all phases; `n` even: every `z`), **`dlmf_9_13_6_7_odd`** (principal) | |
+| 9.13.8 | **`dlmf_9_13_8`** | value at `0`, reflection formula |
+| 9.13.9, 9.13.11 | **`dlmf_9_13_9`**, **`dlmf_9_13_11`** (`…_L` on the surface); `∃ E, ‖E‖ ≤ C/‖ζ‖` for `‖z‖ ≥ R` | 10.25.3 (`K_p`), 10.30.4 (`I_{±p}`); `|ph ζ| = |ph z|/(2p)` |
+| 9.13.10, 9.13.12 | **`dlmf_9_13_10`**, **`dlmf_9_13_12`** (`n` odd / even) | `n` odd: 10.27.9 gives `J_{−p} ± J_p` through `K_p(ζe^{∓πi/2})` (`besselJL_pm_asymp`); `n` even: 9.13.6–9.13.7 |
+| 9.13.13, 9.13.14 | **`dlmf_9_13_13`**, **`dlmf_9_13_14`** (`z > 0`) | `z = βt`, `β = (½m)^{2/m}` (`olverScale`), `m = n + 2` |
+| 9.13.15, 9.13.16 | definitions `olverAiryU` (`U_m`, `V_m`), `olverAiryVbar`; **`dlmf_9_13_15_16`** (`m` even: 9.13.16 is a theorem) | normalization: `U_m(t) = t^{−(m−2)/4}e^{−t^{m/2}}(1 + O(t^{−m/2}))` (**`olverAiryU_asymp`**), `V̄_m ∼ csc(π/m)t^{−(m−2)/4}e^{t^{m/2}}` (**`olverAiryVbar_asymp`**) |
+| 9.13.17 | **`dlmf_9_13_17`** (`W_m(±t)`) | `W_m` (`olverAiryW`) DEFINED by solving 9.13.23–24 (user, 2026-12-24; DLMF gives no formula); **`olverAiryW_eq_besselJ`**: `W_m(±t) = (½π)^{1/2}csc(π/m)t^{1/2}(J_{−1/m} ∓ J_{1/m})(t^{m/2})` |
+| 9.13.18 | **`dlmf_9_13_18`**, **`dlmf_9_13_18_recessive`** (corrected sector), **`dlmf_9_13_18_misprint`** | ERRATUM: the sector is `(2j − 1)π/m ≤ ph t ≤ (2j + 1)π/m` |
+| 9.13.19–9.13.21 | `smirnovU1`, `smirnovU2`, **`dlmf_9_13_19`** (real `α > −2`, `x > 0`) | |
+| 9.13.22–9.13.24 | **`dlmf_9_13_23_24`** (`m` even, `t > 0`) | `U₁(x, n)`, `U₂(x, n)` extend to entire functions, even and odd (`smirnovU_eq`) |
+
+Prose: zeros (Swanson–Headley, Headley–Barwell, Laforgia–Muldoon) are references only.
+
+§9.13(ii): files `Chapter9/Section13Paths` (toolkit: the
 branch `cutPow` of `t^{−p}` with `0 ≤ ph t < 2π`, ray integrals `vray`, decay `reidF_bound`, primitives
 along rays `tendsto_vray`, `vray_sub_vray`), `Section13` (definitions, 9.13.25–9.13.30, 9.13.33,
 9.13.35–9.13.37), `Section13Conn` (9.13.34), `Section13Ode` (9.13.31, 9.13.32). Paths: `𝓛₁` = rays from
@@ -5149,7 +5181,7 @@ ln(½z)J_ν + (½z)^ν ∑ c_k′(ν)(¼z²)^k` satisfies `z²D″ + zD′ + (z�
 | "`H^{(1,2)}_ν(z)` entire in `ν`" | **`dlmf_10_2_5_entire_nu`**, **`dlmf_10_2_6_entire_nu`** | |
 | Branch conventions (principal values) | the definitions use the principal `cpow`, `log` | |
 | Cylinder functions `𝒞_ν` | `cylinderC A B ν z = A J_ν + B Y_ν`, **`cylinderC_combination`** (every combination of `J`, `Y`, `H^{(1)}`, `H^{(2)}`), `cylinderC_besselJ`, … | |
-| Table 10.2.1 (numerically satisfactory pairs) | DEFERRED: qualitative, needs the Wronskians (§10.5) and limiting forms (§10.7) | |
+| Table 10.2.1 (numerically satisfactory pairs) | DEFERRED: until AzFloat numerics (user, 2026-12-25); qualitative, needs the Wronskians (§10.5) and limiting forms (§10.7) | |
 
 ### §10.3 Graphics (`Azurite/Texts/DLMF/Chapter10/Section3.lean`) — DONE 2026-12-17 (figure content available from §10.2)
 
@@ -5239,7 +5271,7 @@ All identities for every `z` (principal branches as in §10.2). `ν ∉ ℤ`: al
 | "For negative `n` use 10.4.1"; `H^{(1,2)}_n` via 10.4.3 | `dlmf_10_4_1_Y`, `dlmf_10_4_3_H1/H2` | |
 | 10.8.3 | **`dlmf_10_8_3`** (`z ≠ 0`) | Cauchy product; coefficient identity `besselC_conv` = Vandermonde for falling factorials (Mathlib `Ring.descPochhammer_smeval_add`), `prod_desc_eq_asc` |
 
-### §10.9 Integral Representations (`Azurite/Texts/DLMF/Chapter10/Section9.lean`, `Section9Schlafli`, `Section9Sommerfeld`, `Section9Zeta`) — IN PROGRESS (stages 1–5 done 2026-12-17 except 10.9.5, 10.9.12, 10.9.21 (→ §10.32), 10.9.28, 10.9.30 (→ §10.25))
+### §10.9 Integral Representations (`Azurite/Texts/DLMF/Chapter10/Section9.lean`, `Section9Schlafli`, `Section9Sommerfeld`, `Section9Zeta`) — DONE (stages 1–5 2026-12-17; 10.9.5, 10.9.12, 10.9.21 with §10.32, 10.9.28, 10.9.30 2026-12-24)
 
 Staged: (1) Poisson 10.9.4 [done]; (2) 10.9.4 θ-form, 10.9.1, 10.9.2, 10.9.3 [done]; (3) Schläfli 10.9.6–10.9.7, Mehler–Sonine 10.9.8–10.9.12, 10.9.13–10.9.16; (4) contour integrals 10.9.17–10.9.25 (Hankel/Schläfli loops, Mellin–Barnes); (5) products 10.9.26–10.9.29; 10.9.28 needs `I_ν` (§10.25), 10.9.30 needs `K₀` (§10.25(ii)).
 
@@ -5257,8 +5289,8 @@ Staged: (1) Poisson 10.9.4 [done]; (2) 10.9.4 θ-form, 10.9.1, 10.9.2, 10.9.3 [d
 | 10.9.9 | **`dlmf_10_9_9_J`**, **`dlmf_10_9_9_Y`** | 10.9.8 at `ν = 0` |
 | 10.9.10 | **`dlmf_10_9_10`** (`ℑz > 0`); truncated form `tendsto_integral_hankelH1` (`ℜz > 0`, `ℑz ≥ 0`, and `ℑz > 0` or `|ℜν| < 1`) | Sommerfeld path: Cauchy on two rectangles (`sommerfeld_rect`) moves `−R → 0 → πi → R + πi` onto `ℑw = π/2`; vertical sides → 0 (`tendsto_sides`: Jordan's inequality `sideK_le_jordan` when `|ℜν| < 1`, `sideK_le_min` when `ℑz > 0`); the path value is `πi H^{(1)}` by 10.9.6–10.9.7 (`pi_I_mul_hankelH1`, `integral_schlafliY_eq`); continuation from the first quadrant (`differentiableOn_hankelInt`, `integrable_exp_abs_sub_sinh_abs`) |
 | 10.9.11 | **`dlmf_10_9_11`** (`ℑz < 0`) | conjugation: `besselY_conj_general`, `hankelH1_conj_general` (complex `ν`) |
-| 10.9.12 | DEFERRED to §10.32 | Laplace transform of `(t²−1)^{−ν−½}` = `K_{−ν}` (10.32.8); needs `K_ν` |
-| 10.9.5 | DEFERRED to §10.32 | same Poisson-type `H`/`K` representation (rays from `t = 1`); needs `K_ν` |
+| 10.9.12 | **`dlmf_10_9_12`** (`\|ℜν\| < ½`, `x > 0`; limits of `∫₁^R`) | `Section32Poisson.lean` (2026-12-24): 10.32.8 continued to `z = ∓ix` (`tendsto_integral_exp_sq_sub_one_boundary`, by parts on `[2, ∞)`) |
+| 10.9.5 | **`dlmf_10_9_5`** (`ℜν > −½`, `ℜz > 0`) | `Section32Poisson.lean` (2026-12-24): Cauchy on `[0, 1] × [0, ∞)` (`integral_poissonC_quarter`) with the Laplace representation of `H^{(1)}` (`hankelH1_eq_poissonC`); continuation in `ν` |
 | 10.9.13 | **`dlmf_10_9_13`** (`ℜ(z ± ζ) > 0`, `(z²−ζ²)^{1/2} = (z+ζ)^{1/2}(z−ζ)^{1/2}`); **`dlmf_10_9_13_ser`** (DLMF's `ℜ(z + ζ) > 0`, left side as the entire continuation `(½(z+ζ))^ν Σ (−¼(z²−ζ²))^k/(k!Γ(ν+k+1))`) | `Section9Zeta.lean`: right side = `(2πi)⁻¹ ×` Schläfli loop of `G(w) = exp(½a eʷ − ½b e⁻ʷ − νw)`, `a = z+ζ`, `b = z−ζ` (`zetaLoop_zero`); real shift of the loop (`zetaLoop_eq`, Cauchy on a rectangle) reduces `a = r b` to 10.9.6 (`zetaLoop_shift`, `zetaLoop_ray`); continuation in `a` then in `b` (`zetaLoop_eq_ser_of_re_pos`, `zetaLoop_eq_ser`); branch identity `cpow_div_mul_besselJ` |
 | 10.9.14 | **`dlmf_10_9_14`** (`ℜ(z ± ζ) > 0`, all `ν`) | `ν ∉ ℤ`: 10.9.13 at `(ν, ζ)` and `(−ν, −ζ)`, `θ ↦ π − θ`; integers: continuity in `ν` (`continuous_zetaRay_nu`) |
 | 10.9.15 | **`dlmf_10_9_15`** (`ℑ(z ± ζ) > 0`) | `(a, b)` form `integral_hankelAB_eq`: real translation `t ↦ t + ½ ln r` on the ray `a = r b` (`integral_hankelAB_ray`), continuation in `a` (`differentiableOn_hankelAB`). Branch: `(z²−ζ²)^{1/2}` must be `(z+ζ)^{1/2}(z−ζ)^{1/2}`; the principal branch fails (`ζ = 0`, `z = −1 + i`) — see errata |
@@ -5267,26 +5299,25 @@ Staged: (1) Poisson 10.9.4 [done]; (2) 10.9.4 θ-form, 10.9.1, 10.9.2, 10.9.3 [d
 | 10.9.18 | **`dlmf_10_9_18_H1`**, **`dlmf_10_9_18_H2`** (`ℜz > 0`, paths `−∞ → 0 → ±πi → ∞ ± πi`) | `pi_I_mul_hankelH1`; `H^{(2)} = 2J − H^{(1)}` with 10.9.17 |
 | 10.9.19 | **`dlmf_10_9_19`** (keyhole of radius `δ`, `t^{−ν−1}` continuous, principal on the positive axis) | = `besselJ_eq_schlafliLoop` |
 | 10.9.20 | **`dlmf_10_9_20`** (`ν ≠ ½, 3/2, …`, `z ≠ 0`; loop = keyhole `hankelLoop20` of radius `δ ∈ (0, 1)` around `t = 1`, branches explicit) | loop independent of `δ` (`hasDerivAt_hankelLoop20`: circle part in log-coordinates, Cauchy on a rectangle `keyCircle_eq`); `δ → 0` for `ℜν > −½` gives `2i cos νπ` × Poisson (`hankelLoop20_eq`, 10.9.4); `π/(Γ(½−ν)Γ(ν+½)) = cos νπ` (`pi_mul_inv_Gamma_half`); identity theorem in `ν` (`differentiable_intervalIntegral_mul_cexp`, `differentiable_hankelLoop20`) |
-| 10.9.21 | DEFERRED to §10.32 | Poisson-type `H` loops from `1 ± i∞`; same `K_ν` input as 10.9.5, 10.9.12 |
+| 10.9.21 | **`dlmf_10_9_21_H1`**, **`dlmf_10_9_21_H2`** (`ν ≠ ½, 3/2, …`, `ℜz > 0`; keyholes `hankelLoop21`, `hankelLoop21'` of radius `δ ∈ (0, 1)`) | `Section32Loop.lean` (2026-12-24): as 10.9.20; `δ → 0` gives `2cos νπ ∫` along `1 + i[0, ∞)`; `H^{(2)}` by conjugation |
 | 10.9.22 | **`dlmf_10_9_22`** (`ℜν > 0`, `x > 0`, line `ℜt = −a`, `0 < a < ½ℜν`) | `Section9MellinBarnesJ.lean`: `t ↦ −t` gives the 10.9.23 integrand on `ℜs = a`; residues on `[−N−½, a] × [−T, T]` (`rect_mbJ`); `T → ∞` by 5.11.9 (`exists_Gamma_vertical_bounds`, `exists_bound_mbJ_vertical`, `tendsto_mbJ_horizontal`, `integrable_mbJ_vertical`); `N → ∞` by the factorial ratio `norm_mbJ_shift_le` |
 | 10.9.23 | **`dlmf_10_9_23`** (`z ≠ 0`, path `−∞ − ic → d − ic → d + ic → −∞ + ic`) | residues `residue_mbJ` (via `GammaNum`, `residue_eq_of_eq_div_add`) on `[−N−½, d] × [−c, c]` (`rectBoundary_eq_sum_residues`); decay to the left by reflection and `|Γ(w)| ≥ m(⌊ℜw⌋ − 1)!` (`exists_norm_Gamma_ge_factorial`, `exists_bound_mbJ`, `integrableOn_mbJ_Iic`, `tendsto_mbJ_left`) |
 | 10.9.24 | **`dlmf_10_9_24`** (`ℑz > 0`, `c > max(ℜν, 0)`) | `Section9MellinBarnes.lean`: on `z = iy`, Mellin inversion (1.14.35) of `K(y) = ∫ e^{−y cosh t − νt}` with `𝓜K(s) = 2·4^{s/2−1}Γ((s+ν)/2)Γ((s−ν)/2)` (Fubini `integrable_kF`, 5.12.7 `integral_exp_div_cosh_cpow`); continuation in `z` (`differentiableOn_mbH`, locally uniform `arg` bounds) |
 | 10.9.25 | **`dlmf_10_9_25`** (`ℑz < 0`) | conjugation of 10.9.24 |
 | 10.9.26 | **`dlmf_10_9_26`** (`ℜ(μ + ν) > −1`, `z ≠ 0`) | `Section9Products.lean`: termwise integration of `J_{μ+ν}(2z cos θ)` (`intervalIntegral.hasSum_integral_of_dominated_convergence`, `intervalIntegrable_cos_rpow`), each term by 5.12.5, compared with 10.8.3 (`dlmf_5_2_5` for `(λ+k+1)_k`) |
 | 10.9.27 | **`dlmf_10_9_27`** (corrected: `ℜν > −½`, `z, ζ ≠ 0`, `ph z + ph ζ ∈ (−π, π]`); **`gegenbauer_general`** (all `z, ζ ≠ 0`: RHS · `z^ν ζ^ν` = `(zζ)^ν` · LHS) — ERRATUM | `Section9Gegenbauer.lean`: RHS = `(zζ)^ν Ψ(ζ)` (`integral_gegenbauer_eq`); `ζΨ″ + (2ν+1)Ψ′ + ζΨ = 0` (`gegΨ_ode`) since the Bessel operator of the integrand is `∂_θ[sin^{2ν+1}θ E(zζ sin²θ) sin((z−ζ)cos θ)]` (`hasDerivAt_gegH`, E-equation `pseries_besselC_ode`); differentiation under the integral with `K sin^{2ℜν}θ` bounds; uniqueness of entire solutions vanishing at 0 (`eq_zero_of_bessel_ode`, iterated derivatives + Taylor); constants by Poisson 10.9.4 (`gegΨ_zero_poisson`) and Legendre duplication |
-| 10.9.28 | DEFERRED to §10.25 | needs `I_ν` |
+| 10.9.28 | **`dlmf_10_9_28`** (`ℜν > −1`, `z, ζ ≠ 0`, `I_ν(zζ/t)` with `ph z + ph ζ − ph t`; limit of `∫_{c−iT}^{c+iT}`), **`dlmf_10_9_28_principal`** (`\|ph z + ph ζ\| ≤ ½π`) — IMPRECISION (branch) | `Section9WeberInv.lean` (2026-12-24): 10.22.67 is a Laplace transform (`laplace_weberF`, continued in `z`, `ζ`); inversion 1.14.20 |
 | 10.9.29 | **`dlmf_10_9_29`** (`x > 0`, line `ℜt = σ`, `−ℜ(μ+ν)/2 − ¼ < σ < 0`) | `Section9ProductsMB.lean`: residues `residue_mbP` (= `−` the 10.8.3 terms, `mbPh_term_eq`, `hasSum_dlmf_10_8_3`); rectangles `rect_mbP`; five-Gamma vertical bound `exists_bound_mbP_vertical` (5.11.9); right lines vanish by the one-step ratio `norm_mbP_succ_le`, `norm_mbP_add_nat_le` |
-| 10.9.30 | DEFERRED to §10.25(ii) | needs `K₀` |
+| 10.9.30 | **`dlmf_10_9_30`** (`ℜz > 0`, all `ν`) | `Section9Nicholson.lean` (2026-12-24): `besselK_mul_boundary` — limit `θ → ½π` of the convolution formula for `K_μ(xe^{iθ})K_ν(xe^{−iθ})` — with `μ = ν`; continuation in `z` |
 
-### §10.10 Continued Fractions (`Azurite/Texts/DLMF/Chapter10/Section10.lean`) — DONE 2026-12-17
+### §10.10 Continued Fractions (`Azurite/Texts/DLMF/Chapter10/Section10.lean`) — DONE 2026-12-17; hypotheses reduced to DLMF's 2026-12-25 (gate235)
 
-Proof by exact tails `R_k = J_{ν+k}/J_{ν+k−1}` (`ratioJ`, recurrence 10.6.1 `two_div_sub_ratioJ`), `R_k → 0` (`tendsto_besselJ_ratio` via `Γ(μ+1)E_μ → 1`, `tendsto_Gamma_mul_pseries`, Tannery), contraction of far tails, continuity of the head (generic `cfConverges_of_tails`, `cfw_of_tails`, `cfNonzero_of_tails`, `tailw_contract_big`; §8.9 `tailw_contract`, `continuousAt_cfw`).
+General theorem **`cfConverges_of_minimal`** (one half of Pincherle's theorem): `f_k = b_{k+1}f_{k+1} + a_{k+2}f_{k+2}`, `f₀ ≠ 0`, `f_k ≠ 0` for large `k`, `a_{k+1}f_{k+1}/f_k → 0`, contracting far tails ⇒ the fraction converges to `b₀ + a₁f₁/f₀`. Zeros among the `f_k` are allowed: the far tail approximants tend to the exact tail without reaching it, and only finitely many tail values make a denominator vanish (`finite_not_cfNonzero`); the head is 1.12.21. Smallness from `Γ(μ+1)(½z)^{−μ}J_μ → 1` (`tendsto_Gamma_mul_pseries`, `tendsto_scaled_ratio`). Both signs of the recurrence at once: `cfConverges_rec_one`, `cfConverges_rec_two`.
 
 | DLMF | Lean | Notes |
 | --- | --- | --- |
-| 10.10.1 | **`dlmf_10_10_1`** (`z ≠ 0`; `besselKA`, `besselKB`) | tails `−R_k`, `|bₙ| → ∞` contraction |
-| 10.10.2 | **`dlmf_10_10_2`** (`ν ≠ 0, −1, …`, `z ≠ 0`; `besselSA`, `besselSB`) | tails `−zR_k/(2(ν+k−1))`, `aₙ → 0` contraction |
-| Hypothesis | both assume `J_{ν+k}(z) ≠ 0` for all `k ≥ −1` (all tails defined), as `dlmf_8_9_1`; DLMF assumes only `J_{ν−1}(z) ≠ 0` (vanishing intermediate tails would need Möbius continuity at `∞`) | |
+| 10.10.1 | **`dlmf_10_10_1`** (`z ≠ 0`, `J_{ν−1}(z) ≠ 0`; `besselKA`, `besselKB`) | `|bₙ| → ∞` contraction |
+| 10.10.2 | **`dlmf_10_10_2`** (`ν ≠ 0, −1, …`, `J_{ν−1}(z) ≠ 0`; `besselSA`, `besselSB`) | `aₙ → 0` contraction; `z = 0` included |
 
 ### §10.11 Analytic Continuation (`Azurite/Texts/DLMF/Chapter10/Section11.lean`) — DONE 2026-12-17
 
@@ -5530,7 +5561,7 @@ Stages:
 1. §10.21(i)–(ii) real zeros via phases: `besselRho`, `besselSigma`, `j/y/j′/y′` as m-th positive zeros, 10.21.1, 10.21.4–10.21.9, 10.21.12–10.21.13; simplicity (ODE uniqueness); 10.21.10 (`dθ/dx = 2/(πxM²)`, inverse-function derivative), 10.21.11 (ODE for `ρ` from the ODE of `M²`); interlacing 10.21.2 (Rolle on `x^{∓ν}J_ν`, 10.6.6–7) and 10.21.3 (Wronskian/phase comparisons); `ν ≥ −1` ⇒ zeros of `J_ν` real (Lommel integral), `ν ≥ 0` ⇒ zeros of `J′_ν` real; no common zeros of `J_n` (Bourget — likely DEFER); complex-zero count `2⌊−ν⌋` for `ν < −1` (Hurwitz — likely DEFER); 10.21.14 (definitions only).
 2. §10.21(vi) McMahon 10.21.19–10.21.20 (10.21.21 if `J″` zeros are cheap): reversion of the 10.18.18/10.18.21 phase expansions at `θ = πt − π/2`.
 3. §10.21(iii) products 10.21.15–10.21.16: Hadamard for `z^{−ν}J_ν` (order 1, even) — check Mathlib; else via Mittag-Leffler for `J′/J` + growth.
-4. §10.21(iv) 10.21.17–10.21.18 need `K₀` (§10.25) — DEFER; monotonicity in `ν` of `j_{ν,m}` etc., `j_{ν,m}/ν` decreasing.
+4. §10.21(iv) 10.21.17–10.21.18 need `K₀` (§10.25) — DONE 2026-12-24; monotonicity in `ν` of `j_{ν,m}` etc., `j_{ν,m}/ν` decreasing.
 5. §10.21(vii) large order 10.21.22–10.21.39 from §10.20 + §9.8 modulus/phase; coefficient reversion; 10.21.40 numerics (AzFloat `Encl`).
 6. §10.21(viii) 10.21.41–10.21.45 uniform in `m` (Olver 1954) — hardest real part.
 7. §10.21(ix) complex zeros: constants 10.21.46–47; asymptote claims (strings `ℑz = ±a/n`, `−d/n`), zeros near `∂𝐊` — assess after stage 5.
@@ -5542,6 +5573,7 @@ Stage 1 DONE 2026-12-22 (gates 169–173) apart from the deferrals: `Section21In
 Stage 2 DONE 2026-12-22 (gate174): `Section21McMahonRev` (generic reversion: `g = F + κ + O(x^{−9})`, `g(ρ) = a + κ`, `ρ → ∞` ⇒ `ρ = S(a) + O(a^{−9})` (`mcmahon_rev`); `S(F(1/r)) − 1/r = P(r) + r⁹·(exact binomial remainders)/Vⁿ` (`mcmSF_eq`), hypothesis `P(r) = r⁹N(r)`; `M` continuous near `0` ⇒ bounded (`mcmSF_bound`); MVT for `S`); `Section21McMahon` (`besselPhiCoeff_three` — the 4th `φ_ν` coefficient `(5μ⁴+2380μ³−88354μ²+629196μ−543483)/229376`, which DLMF does not print; `mcmP_theta`, `mcmP_phi` — the reversion identities, `N(r)` found by exact rational arithmetic (scratch Python) and checked by `ring`; **`dlmf_10_21_19_rho`**, **`dlmf_10_21_19`** (`j_{ν,m}`, `y_{ν,m}`), **`dlmf_10_21_20_sigma`**, **`dlmf_10_21_20`** (`j′_{ν,m}`, `y′_{ν,m}`): all printed terms, error `O(a^{−9})`; all eight printed McMahon coefficients agree with the reversion, no errata). Not done: the "−⋯" beyond the printed terms (a general-order reversion would need formal-series composition; the printed content is complete); 10.21.21 (`j″_{ν,m}`, Wong–Lang; needs a theory of the zeros of `J″_ν`) DEFERRED. NEXT: Stage 3 (products 10.21.15–16) or Stage 5 (large order).
 Stage 3 DONE 2026-12-22 (gates 175–177): `Section21Prod` (**`even_entire_product`** — an even entire `D`, `D(0) ≠ 0`, simple zeros exactly `±a_k`, `|D′/D| ≤ B` on circles `a_N < R_N < a_{N+1}` ⇒ `D(z) = D(0)∏(1 − z²/a_k²)`; no Hadamard, no residue theorem: `D = ∏(ζ² − a_k²)H_N` via `dslope` (`exists_factor_pairs`), Cauchy's formula for `F = H_N′/H_N` with the rational parts integrating to `0` (`circleIntegral_rational_zero`, partial fractions) ⇒ `|F(z)| ≤ |z|B/(R_N − |z|)` (`logDerivH_bound`, exceptional points by continuity), Grönwall along `[0, z]` ⇒ `|H_N(z)/H_N(0) − 1| ≤ e^{|z|M} − 1` (`ratio_sub_one_le`)); `Section21ProdJ` (`E_ν′ = −(z/2)E_{ν+1}`; `besselJ_cos_asymp` (10.17.3 one term); **`norm_cos_omega_ge`** `|cos ω| ≥ (2/5)e^{|ℑζ|}` on `|ζ| = (n + ν/2 + 1/4)π`, `ℜζ ≥ 0`; `besselJ_ratio_bound` `|J_{ν+1}/J_ν| ≤ 10`; `besselE_logDeriv_bound` (left half by oddness); `besselJZero_lt_circle` via `θ_ν`; zeros of `E_ν` via Lommel reality; **`dlmf_10_21_15`** (`ν ≥ 0`, all `z`)); `Section21ProdJd` (`D_ν = (ν/2)E_ν − (z²/4)E_{ν+1}`, `J′_ν = (½z)^{ν−1}D_ν`, `D_ν(0) = 1/(2Γ(ν))`, simple zeros via `J″_ν(j′) ≠ 0`, `besselJd_ratio_bound` (`2J′ = J_{ν−1} − J_{ν+1}`, `√(πζ/2)J′ ≈ −cos ω_{ν+1}`), `logDeriv_besselJdE_eq` (Bessel's ODE), separation via `φ_ν`; **`dlmf_10_21_16`** (`ν > 0`, cut plane)). NEXT: Stage 4 (monotonicity; 10.21.17–18 need `K₀`) or Stage 5 (large order).
 Stage 4 (provable part) DONE 2026-12-22 (gate178): `Section21Mono` (**`dlmf_10_21_iv_J`**: `j_{ν,m} < j_{μ,m}` for `0 ≤ ν < μ` — Sturm comparison with `W = x(J_ν′J_μ − J_νJ_μ′)`, `W′ = (ν² − μ²)J_νJ_μ/x` (`hasDerivAt_besselWr`), `W(0+) = 0` (`tendsto_besselWr_zero`), endpoint signs of `J_μ′` at zeros (`deriv_nonneg_of_zero_left`, `deriv_nonpos_of_zero_right`), `sturm_first`, `sturm_between`, counting induction). DEFERRED (need 10.21.17–18, i.e. `K₀`/Nicholson, §10.25): monotonicity of `y_{ν,m}` (the Sturm argument fails at `0`: `W → ±∞` for `Y`), `j′_{ν,m}`, `y′_{ν,m}`; `j_{ν,m}/ν`, `j′_{ν,m}/ν` decreasing; `j″_ν`, `j‴_ν` (need a theory of the zeros of `J″`, `J‴`). §10.21(v) has no equations.
+Stage 4 REST + 10.21.3 DONE 2026-12-24 (gate227), from the two-order Nicholson formula `besselK_mul_boundary` (`Section9Nicholson`). `Section21Cross`: for real `|μ − ν| < 1`, `J_μY_ν − Y_μJ_ν = (4/π²) sin((μ−ν)π)∫₀^∞K_{μ−ν}(2x sinh t)e^{−(μ+ν)t} dt` (**`besselCross_eq`**: imaginary part, no `∂_λK_λ` needed), `x²(J′_μY′_ν − Y′_μJ′_ν)` = the same with weight `x² cosh 2t − μν` (**`besselCrossD_eq`**: `x∂_x` twice under the integral, dominated by `y|K′(y)| ≤ 2K(y/2)`), joint limits `tendsto_crossInt`. `Section21Nu`: **`dlmf_10_21_17`**, **`dlmf_10_21_18`** (every real `ν`, any continuous zero branch; the latter for `c′ > 0`, `c′² ≠ ν²`), **`dlmf_10_21_iv_exists`**, **`dlmf_10_21_iv_exists_deriv`** ("definable as continuous and increasing functions of `ν`"; `exists_continuous_zero`), `strictMonoOn_besselRho_nu`, `strictMonoOn_besselSigma_nu`, **`dlmf_10_21_iv_increasing`** (`j`, `y`, `j′`, `y′` on `ν ≥ 0`, including `j′_{0,1} = 0`). `Section21Ratio`: **`dlmf_10_21_iv_ratio`** (`j_{ν,m}/ν`, `j′_{ν,m}/ν`; `two_mul_integral_lt`, `besselWr_eq_integral`). `Section21Chain`: `strictAntiOn_besselM` (all real `ν`), `besselPhiD_sub_theta_mem` (`φ − θ ∈ (½π, π)`), **`dlmf_10_21_3`**, **`dlmf_10_21_i_Yd`** (all positive zeros of `Y′_ν`). Numerics (mpmath, `ν = 0.4, 1.7`, `m = 1, 2`): both derivative formulas agree with difference quotients to 8 digits. No errata. STILL DEFERRED in (i), (iv): complex zeros of `J_ν`, `ν < −1`; Bourget; zeros of `J″_ν`, `J‴_ν` (10.21.21 and their monotonicity).
 Stage 5 PROGRESS 2026-12-22 (gate179; route chosen by user: uniform §10.19 refactor). 5a DONE: the transition expansions are now uniform for `‖a‖ ≤ A` — `transH1_far_unif`, `transJ_expand_unif` (majorants `tlAbs` (coefficient-abs of a `QPoly`), `trBU` for `trB`), `transH1_raw_unif`, `transH1_airy_unif` (the extra `‖D₀P_n(a)‖` bounded by compactness), `re_transX_pos_unif`, `hankelH2_trans_eq_conj_unif`, `transH2_airy_unif`, **`transJY_unif`** (10.19.8 uniform), and the derivative chain `transH1D_far_unif`, `transJD_expand_unif`, `transH1D_raw_unif`, `transH1D_airy_unif`, `hankelH2_trans_eq_conj_idx_unif`, `transH2D_airy_unif`, `slitPlane_transX_unif`, **`transJYD_unif`** (10.19.12 uniform); every old fixed-`a` theorem is now a one-line corollary (same names, same statements). Plan for the rest: with `B(a) = Ai(−2^{1/3}a)cos πt − Bi(−2^{1/3}a)sin πt` (`B″ = −2aB`), `C_ν(ν + aν^{1/3}) = 2^{1/3}ν^{−1/3}[F(a,ε) + O(ε^n)]`, `ε = ν^{−2/3}`, `F = B·∑P_kε^k − εB′·∑Q_kε^k`; `α` from `θ(−2^{1/3}α) = πt` (`airyTheta`); 5b: the formal solution `a = α + ∑γ_kε^k` (`γ_k ∈ ℚ[α]`, `α_{k+1} = γ_k`) computed exactly and checked against 10.21.25, `|F(S(ε),ε)| ≤ Kε^5` via Taylor of `B` at `α` (derivatives `= r_k(α)B′(α)` by the ODE) with the low-order cancellation checked computably (`QPoly`/`BPoly` + `decide +kernel`, as for `transPq_vals`); 5c: sign change of `C_ν` at `a = S(ε) ± Mε^5` (uniform expansion, `∂_aF ≈ B′(α)`), identification as `ρ_ν(t)` via `θ_ν(ν + aν^{1/3}) = θ(−2^{1/3}a) − π/2` (phase branch fixed at a point left of the turning point), ⇒ 10.21.22, 10.21.24–25, 10.21.32–33; 5d: `C′_ν(ρ_ν)` (10.21.23, 26, 34–35) from `transJYD_unif`; 5e: `σ_ν` (10.21.27–31, 36–39) with `φ`, `N` of §9.8; 5f: 10.21.40 numerics (AzFloat, Airy zeros of §9.9).
 5b DONE 2026-12-22 (gate180): `Section21LargeCoeff` — computable `besselZeroA k` (`α_k`, general `k`, via `zGam`: `γ_{N+1} = −[ε^{N+1}] F_{N+1}(Δ_N)`, `F_N(Δ) = ∑_{m ≤ N} (1/m!) (∑_{j ≤ N} (Dᵐ(P_j, −Q_{j−1}))₂ εʲ) Δᵐ`, pair derivative `D(u,v) = (u′ − 2av, u + v′)`) and `besselZeroB k` (`β_k`, same series for `(εS_{j−1}, R_j)`); **10.21.25 and 10.21.26 checked by `decide +kernel`** (`besselZeroA_vals`, `besselZeroB_vals`, ≈ 10 s); formal solvability `zF_zDelta_dvd` (`X^{N+1} ∣ F_N(Δ_N)`) and `zFD_zDelta_sub_dvd` via the list → `(ℚ[X])[X]` bridge `tlP`/`tlPP` and the abstract `zFP_cong`/`zFP_step`. `Section21LargeRes` — `taylor_chain` (Taylor remainder along an explicit derivative chain), `evPP` bridge, **`zero_residual`**: for `B″ = −2aB`, `B(α) = 0`, `|α| ≤ A`, `a = α + δ_N`, `δ_N = ∑_{k<N} α_{k+2}(α) ε^{k+1}` (`zDeltaR_eq`): `‖B(a)∑_{k≤N}P_kεᵏ − εB′(a)∑_{k<N}Q_kεᵏ‖ ≤ LKε^{N+1}` and `‖B′(a)∑R_kεᵏ + εB(a)∑S_kεᵏ − B′(α)∑_{k≤N}β_kεᵏ‖ ≤ LKε^{N+1}`, uniform in `B` (`|B|,|B′| ≤ L` on `[−A−1, A+1]`). Next 5c: sign change of `𝒞_ν` at `a = α + δ_N ± Mε^{N+1}` (uniform 10.19.8 + this residual + `∂_aΦ ≈ B′(α) ≠ 0`), identification with `ρ_ν(t)` via phases.
 5c DONE 2026-12-22 (gate181): `Section21LargeAiry` (**10.21.24** `dlmf_10_21_24`, `besselZeroAlpha` for all `t > 0` via `tendsto_airyTheta_atTop`; `besselZeroAlpha_nat/half` = `−a_m/2^{1/3}`, `−b_m/2^{1/3}`; `zB`/`zBD` chain; `zBD_besselZeroAlpha` = `2^{1/3}/(πM(−2^{1/3}α))` from the Wronskian), `Section21LargeExp` (`cyl_expansion`: `𝒞_ν(ν + aw) = 2^{1/3}w⁻¹Φ_N(a) + O(w^{−(2N+3)})` uniform in `|a| ≤ A`; `first_order_JY`; `bessel_airy_phase`: `|θ_ν(ν + aw) − θ(−2^{1/3}a) + π/2| < π/3`, branch fixed at `a = −A` where `x < ν < j_{ν,1}`), `Section21LargeZero` (`besselRho_large`: `ρ_ν(t) = ν + aw`, `|a − α − δ_N| ≤ Mε^{N+1}`; sign change of `𝒞_ν` at `α + δ_N ± Mε^{N+1}` (`zero_residual`, `Φ′ ≈ B′(α)` via `zChain_one_sub` + `norm_sub_le_of_deriv`), IVT, `k = 0` from the phase; **`dlmf_10_21_22`** (every `n`, error `Cν^{1−2n/3}`), **`dlmf_10_21_32`**, **`dlmf_10_21_33`**). `set_option maxHeartbeats 1000000` on `besselRho_large` (one long proof; `linarith only` throughout). Next 5d: `𝒞′_ν(ρ_ν(t))` (10.21.23, 10.21.34–35) from `transJYD_unif` + `zero_residual` second part (β_k); then 5e σ_ν.
@@ -5610,4 +5642,350 @@ Source: dlmf.nist.gov/10.24, fetched 2026-12-24. No errata.
 | Numerically satisfactory pairs | `tanh_mul_besselYt_small` (`tanh(½πν)Ỹ_ν` has the amplitude of `J̃_ν`, phase shifted by `½π`); large `x`: `dlmf_10_24_6` | the term itself is qualitative |
 | Uniform expansions, zeros (Dunster 1990a) | reference only | |
 
-Next: §10.25.
+### §10.25 Modified Bessel Functions: Definitions (`Azurite/Texts/DLMF/Chapter10/Section25.lean`; `Section25Def`, `Section25K`) — DONE 2026-12-24 (gate214)
+
+Source: dlmf.nist.gov/10.25 (V1.2.9), fetched 2026-12-24. No errata.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 10.25.1 | `IsModBesselSol`, `dlmf_10_25_1` (`I_ν`, `K_ν`, cut plane), `dlmf_10_25_1_of_bessel` ("replacing `z` by `±iz`") | |
+| "singularities of the same kind" | `dlmf_10_25_1_regular`, `dlmf_10_25_1_indices`, `dlmf_10_25_1_infinity` | as in §10.2(i) |
+| 10.25.2 | `besselI` (`Section25Def`) | |
+| `I_ν`: analytic, cut, entire in `ν` | `besselI_analytic`, `besselI_entire_int`, `besselI_cut`, `besselI_not_continuousAt_cut`, `besselIL_entire_nu` (every branch) | `besselIL`: `I_ν` on the logarithmic surface |
+| 10.25.3 | `dlmf_10_25_3` (`\|ph z\| ≤ 3π/2 − δ`, error `O(1/z)`), `dlmf_10_25_3_principal`, `dlmf_10_25_3_unique` | `K_ν` is defined by 10.27.4 (`Section25K`); the uniqueness theorem shows it is the solution DLMF defines by 10.25.3 |
+| `K_ν`: analytic, cut, branch point at `0` for all `ν`, entire in `ν` | `besselK_analytic`, `besselK_cut`, `besselKL_jump`, `besselK_branch_point`, `besselKL_entire_nu`, `besselK_entire_nu` | jump `−πi(I_ν + I_{−ν})` |
+| real for `ν` real, `ph z = 0` | `besselI_besselK_ofReal_im`, `besselI_pos` (`ν > −1`) | |
+| `𝒵_ν` | `modBesselZ`, `isModBesselSol_modBesselZ` | |
+| Table 10.25.1 | DEFERRED: until AzFloat numerics (user, 2026-12-25); qualitative, as Table 10.2.1 | |
+| 10.27.8 (first form) on the surface | `besselKL_eq_hankel` | for §10.27, §10.34, §10.40 |
+
+Unblocked by `I_ν`, `K_ν`: 10.9.28, 10.9.30, 6.7.15–6.7.16 (all DONE 2026-12-24, gate226), 10.21.17–10.21.18 and 10.21.3 (DONE 2026-12-24, gate227; see §10.21).
+
+### §10.26 Graphics (`Azurite/Texts/DLMF/Chapter10/Section26.lean`) — DONE 2026-12-24 (gate215); §10.26(iii) in §10.45
+
+Source: dlmf.nist.gov/10.26 (V1.2.9), fetched 2026-12-24. Figures only; formalized is what they display (`x > 0`, `ν` real; `besselIr`, `besselKr` real-valued).
+
+| Item | Lean | Notes |
+|---|---|---|
+| Figures 10.26.1, 10.26.3, 10.26.5 (`I_ν`, `I_ν′`) | `dlmf_figure_10_26_1_zero`, `besselIr_pos`, `deriv_besselIr_pos`, `besselIr_strictMonoOn`, `besselIr_lt_order` (decreasing in `ν ≥ 0`), `tendsto_besselIr_zero`, `tendsto_besselIr_besselKr_atTop` | order: `W = x(I_ν′I_μ − I_νI_μ′)`, `W′ = (ν² − μ²)I_νI_μ/x`; `I_μ/I_ν` increases to `1` |
+| Figures 10.26.1, 10.26.4, 10.26.6 (`K_ν`, `K_ν′`) | `besselKr_pos`, `deriv_besselKr_neg`, `besselKr_strictAntiOn`, `besselKr_lt_order` (increasing in `ν ≥ 0`), `tendsto_besselKr_zero` | from `K_ν(x) = ½∫e^{−x cosh t}cosh νt dt` (`besselKr_integral`) |
+| Figure 10.26.2 (scaled) | `exp_neg_mul_besselIr_zero_strictAntiOn`, `exp_mul_besselKr_strictAntiOn`, `tendsto_besselIr_scaled`, `tendsto_besselKr_scaled` | the maximum of `e^{−x}I_1(x)` is not formalized |
+| §10.26(ii) (10.27.6, 10.27.8 applied to §10.3(ii)) | `besselI_eq_besselJ`, `besselK_eq_hankelH1_of_arg`, `norm_besselI_besselK` | upper signs, `−π < ph z ≤ ½π` |
+| Figures 10.26.7–10.26.10 (`Ĩ_ν`, `K̃_ν`) | DONE in §10.45 (`besselIt_besselKt_zeros`, `besselKt_pos`, `besselKt_antitoneOn`) | defined in 10.45.2 |
+
+Also: `hasDerivAt_besselI`, `hasDerivAt_besselK` (parts of 10.29.1–10.29.2, `ℜz > 0`); most of §10.37 (monotonicity).
+
+### §10.27 Connection Formulas (`Azurite/Texts/DLMF/Chapter10/Section27.lean`; 10.27.1, 10.27.4 in `Section25K`) — DONE 2026-12-24 (gate216)
+
+Source: dlmf.nist.gov/10.27 (V1.2.9), fetched 2026-12-24. No errata. Every formula is proved on the logarithmic surface for all `z = e^w` (suffix `_L`), then for principal values. DLMF's closed sectors: at an endpoint where `ze^{±½πi}` has phase `−π` the principal value is the one from the other side of the cut; those endpoints are covered by the surface versions.
+
+| Item | Lean | Notes |
+|---|---|---|
+| `I_{−ν}`, `K_{−ν}` solve 10.25.1 | `isModBesselSol_neg` | |
+| 10.27.1, 10.27.4 | `dlmf_10_27_1`, `dlmf_10_27_4` | |
+| 10.27.2, 10.27.3 | `dlmf_10_27_2(_L)`, `dlmf_10_27_3(_L)` | all `ν`, `z ≠ 0` |
+| 10.27.5 | `dlmf_10_27_5(_L)`, `dlmf_10_27_5_limit` | value, and limit of 10.27.4 |
+| 10.27.6–10.27.8 | `dlmf_10_27_6`, `dlmf_10_27_7`, `dlmf_10_27_8` (and `_L`) | both signs; lower sign by 10.11.1, 10.11.5 |
+| 10.27.9–10.27.11 | `dlmf_10_27_9`, `dlmf_10_27_10`, `dlmf_10_27_11` (and `_L`) | `besselKL_half_shift` |
+
+### §10.28 Wronskians and Cross-Products (`Azurite/Texts/DLMF/Chapter10/Section28.lean`) — DONE 2026-12-24 (gate217)
+
+Source: dlmf.nist.gov/10.28 (V1.2.9), fetched 2026-12-24. No errata.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 10.28.1 | `dlmf_10_28_1` (cut plane), `dlmf_10_28_1_cross` (cross-product, `z ≠ 0`) | 10.5.1 with 10.27.6 |
+| 10.28.2 | `dlmf_10_28_2` (cut plane), `dlmf_10_28_2_cross` (cross-product, `z ≠ 0`) | 10.5.2 with 10.27.6, 10.27.8 |
+| derivatives (10.29.2) | `besselI_deriv_add`, `besselI_deriv_sub`, `besselK_deriv_add` | continued from `ℜz > 0` |
+
+### §10.29 Recurrence Relations and Derivatives (`Azurite/Texts/DLMF/Chapter10/Section29.lean`) — DONE 2026-12-24 (gate218)
+
+Source: dlmf.nist.gov/10.29 (V1.2.9), fetched 2026-12-24. No errata. For `𝒵_ν = A I_ν + B e^{νπi}K_ν` (`modBesselZ A B`). The sentence after 10.29.3 (Onoe's modified quotients) is a literature pointer.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 10.29.1 | `dlmf_10_29_1` (`z ≠ 0`), `dlmf_10_29_1_deriv` (cut plane) | `besselI_rec`, `besselK_rec`: 10.6.1 with 10.27.6, 10.27.8 |
+| 10.29.2 | `dlmf_10_29_2` | also `besselK_deriv_sub`, `hasDerivAt_modBesselZ` |
+| 10.29.3 | `dlmf_10_29_3` | |
+| 10.29.4 | `dlmf_10_29_4_pos`, `dlmf_10_29_4_neg` | `zdOp` iterated |
+| 10.29.5 | `dlmf_10_29_5` | `choose_add_sum` |
+
+### §10.30 Limiting Forms (`Azurite/Texts/DLMF/Chapter10/Section30.lean`) — DONE 2026-12-24 (gate219)
+
+Source: dlmf.nist.gov/10.30 (V1.2.9), fetched 2026-12-24. No errata. `z → 0` along `𝓝[≠] 0`, principal values. The pointers after 10.30.3 (10.45.2, 10.45.7: imaginary order) belong to §10.45; after 10.30.5, `K_ν` is 10.25.3 (§10.25).
+
+| Item | Lean | Notes |
+|---|---|---|
+| 10.30.1 | `dlmf_10_30_1` | series |
+| 10.30.2, 10.30.3 | `dlmf_10_30_2`, `dlmf_10_30_3` | 10.7.7, 10.7.2 with 10.27.8 (`tendsto_nhdsNE_of_sectors`) |
+| 10.30.4 | `dlmf_10_30_4_L` (`O(1/z)` relative error), `dlmf_10_30_4` (`∼`) | `besselIL_two_term` with 10.25.3 |
+| 10.30.5 | `dlmf_10_30_5_L` (full sector, both signs), `dlmf_10_30_5` (principal values, `±ph z ≤ π`) | |
+
+`pi_I_mul_besselIL` (`πi I_ν = e^{−νπi}K_ν(z) − K_ν(ze^{πi})`, and its mirror) is the case `m = ±1` of 10.34.2.
+
+### §10.31 Power Series (`Azurite/Texts/DLMF/Chapter10/Section31.lean`) — DONE 2026-12-24 (gate220)
+
+Source: dlmf.nist.gov/10.31 (V1.2.9), fetched 2026-12-24. No errata. `I_ν` is 10.25.2 with 10.27.1; `K_ν`, `ν ∉ ℤ`, is 10.27.4; negative `n` by 10.27.3.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 10.31.1 | `dlmf_10_31_1` | 10.27.5 with `hasDerivAt_besselI_nu`, `pseries_besselCD_neg_nat`, `tsum_digamma_add` |
+| 10.31.2 | `dlmf_10_31_2` | `n = 0`; coefficients are `harmonic k` |
+| 10.31.3 | `dlmf_10_31_3` | Cauchy product, `besselC_conv` (§10.8) |
+
+### §10.32 Integral Representations (`Azurite/Texts/DLMF/Chapter10/Section32.lean`, `Section32K.lean`) — DONE 2026-12-24 (stages A–E, gate221–gate225)
+
+Source: dlmf.nist.gov/10.32 (V1.2.9), fetched 2026-12-24.
+
+Stages: A (from §10.9 and the loops) [done]; B: 10.32.6, 10.32.7, 10.32.11 (oscillatory integrals along the real line), 10.9.5, 10.9.12, 10.9.21 [done]; C: 10.32.14 (Mellin–Barnes, `|ph z| < 3π/2`) [done]; D: products 10.32.16–10.32.18 [done]; E: 10.32.19 (Mellin–Barnes for `K_μK_ν`) [done].
+
+| Item | Lean | Notes |
+|---|---|---|
+| 10.32.1 | `dlmf_10_32_1` (three forms) | 10.32.2 at `ν = 0`; 10.9.1 |
+| 10.32.2 | `dlmf_10_32_2_theta`, `dlmf_10_32_2_t` (both signs) | 10.9.4 at `iz` (`besselI_eq_of_besselJ`), `t = cos θ` |
+| 10.32.3 | `dlmf_10_32_3` (`n ∈ ℤ`) | 10.9.2 at `−iz` |
+| 10.32.4 | `dlmf_10_32_4` | `dlmf_10_9_13_ser` with `z = 0`, `ζ = z` |
+| 10.32.5 | `dlmf_10_32_5` (both signs, `z ≠ 0`) | 10.9.3 at `±iz` with 10.27.8; `besselK_zero_eq_integral` on `[0, ½π]` |
+| 10.32.6 | `dlmf_10_32_6` (both forms; limits of `∫₀^R`) | `Section32Osc`: 10.32.7 at `ν = 0`, `u = sinh t` |
+| 10.32.7 | `dlmf_10_32_7_cos`, `dlmf_10_32_7_sin` (`ν ≠ 0`) | `Section32Osc`: contour shift to `ℑt = ∓½π`; `tendsto_integral_cos_sinh` without the divisions |
+| 10.32.11 | `dlmf_10_32_11` (limit of `∫₀^R`) | `Section32Basset`: by parts, Fubini with the Gaussian sine integral, 10.32.10, continuation in `z` |
+| 10.32.8 | `dlmf_10_32_8_t`, `dlmf_10_32_8_cosh` | `integral_exp_mul_sq_sub_one` (`Section32K`), `t = cosh` |
+| 10.32.9 | `dlmf_10_32_9` | `besselK_eq_integral` |
+| 10.32.10 | `dlmf_10_32_10` (`\|ph z\| < ¼π`) | real case continued (`differentiableOn_param_integral`) |
+| 10.32.12 | `dlmf_10_32_12` (contour as in 10.9.17) | `zetaLoop_eq`, `zetaLoop_eq_ser` with `b = −z` |
+| 10.32.13 | `dlmf_10_32_13` | 10.9.24 at `iz` |
+| 10.32.14 | `dlmf_10_32_14_L` (`\|ph z\| < 3π/2`, log surface), `dlmf_10_32_14` (principal values), `dlmf_10_32_14_line_L` (`\|ℜν\| < ½`, a single line) | `Section32MB`: separating contour = line `ℜt = c < ½ − \|ℜν\|` with positive circles around the poles `0, …, −(M−1)` of `Γ(t)` to its right; Laplace integral (`besselK_laplace`) with `mbT_eq` (5.13.1 for `M = 0`, then integration in `x`), Fubini, continuation in `z` |
+| 10.32.15 | `dlmf_10_32_15` (`z ≠ 0`) | 10.9.26 at `iz` |
+| 10.32.16 | `dlmf_10_32_16` (both signs, DLMF's full range) | `Section32ProdJ`: loops of 10.9.17 and 10.32.12, tails `macKQ`, `macKR` of `∫_ℝ e^{−x cosh r − νr} dr`, for `ℜμ > \|ℜν\|`; then the recurrence `integral_macJ_rec` |
+| 10.32.17 | `dlmf_10_32_17` (both signs) | `Section32Prod`: convolution (`besselK_mul_eq_conv`, `conv_same_eq`) |
+| 10.32.18 | `dlmf_10_32_18` (`K_ν(zζ/t)` on the log surface), `dlmf_10_32_18_principal` | `Section32Prod`: Fubini for `z, ζ > 0`, continuation in `z` then `ζ`; `exists_norm_besselKL_le`. IMPRECISION (branch), see errata |
+| 10.32.19 | `dlmf_10_32_19` | `Section32MBProd`: 10.32.13 in symmetric form (`besselK_mb_symm`) in 10.32.17, Fubini, 5.12.7 (`integral_cosh_mul_two_cosh_cpow`) |
+
+Not formalized: the literature pointers after 10.32.19 (Paris and Kaminski, integrals for `J_νK_ν`, `I_νK_ν`) and §10.32(iv).
+
+### §10.33 Continued Fractions (`Azurite/Texts/DLMF/Chapter10/Section33.lean`) — DONE 2026-12-25 (gate235)
+
+Source: dlmf.nist.gov/10.33 (V1.2.9). As §10.10, from the recurrence 10.29.1. mpmath checks include a case with `I_{ν+1}(z) = 0`.
+
+| DLMF | Lean | Notes |
+| --- | --- | --- |
+| 10.33.1 | **`dlmf_10_33_1`** (`z ≠ 0`, `I_{ν−1}(z) ≠ 0`; `besselIKA`, `besselKB`) | `cfConverges_rec_one` with `σ = 1` |
+| 10.33.2 | **`dlmf_10_33_2`** (`ν ≠ 0, −1, …`, `I_{ν−1}(z) ≠ 0`; `besselISA`, `besselSB`) | `cfConverges_rec_two` with `σ = 1`; `z = 0` included |
+
+### §10.34 Analytic Continuation (`Azurite/Texts/DLMF/Chapter10/Section34.lean`) — DONE 2026-12-25 (gate236)
+
+Source: dlmf.nist.gov/10.34 (V1.2.9). On the surface of `ln z` as §10.11 (`z e^{mπi}` ↦ `w + mπi`; `besselIL`, `besselKL` of §10.25). Checked numerically against ODE continuation around `z = 0`.
+
+| DLMF | Lean | Notes |
+| --- | --- | --- |
+| 10.34.1 | **`dlmf_10_34_1`** | `besselIL_shift` |
+| 10.34.2 | **`dlmf_10_34_2`** (`ν ∉ ℤ`) | 10.27.4 |
+| 10.34.3 | **`dlmf_10_34_3`** (all `ν`, both signs) | `pi_I_mul_besselIL` |
+| 10.34.4 | **`dlmf_10_34_4`** (`ν ∉ ℤ`, both signs) | |
+| 10.34.5, 10.34.6 | **`dlmf_10_34_5`**, **`dlmf_10_34_6`** (both signs); "limiting values": `dlmf_10_34_5_limit`, `dlmf_10_34_6_limit` | from 10.11.7 |
+| 10.34.7 | **`dlmf_10_34_7`** (real `ν`, `ph z ≠ π`, `z ≠ 0`), **`dlmf_10_34_7_complex`** (`ν̄`), **`dlmf_10_34_7_surface`** | `besselIL_conj`, `besselKL_conj` |
+| `m = ±1`, principal branch | `dlmf_10_34_1_principal`, `dlmf_10_34_2_principal` | `log_neg_of_arg` |
+
+### §10.35 Generating Function and Associated Series (`Azurite/Texts/DLMF/Chapter10/Section35.lean`) — DONE 2026-12-25 (gate237)
+
+Source: dlmf.nist.gov/10.35 (V1.2.9). §10.12 at `iz` with `J_m(iz) = i^m I_m(z)` (`besselJ_int_I_mul`). Series as `HasSum`, `I₀(z)` moved to the other side.
+
+| DLMF | Lean | Notes |
+| --- | --- | --- |
+| 10.35.1 | **`dlmf_10_35_1`** (`t ≠ 0`, all `z`) | 10.12.1 at `(iz, −it)` |
+| 10.35.2 | **`dlmf_10_35_2`** (`z, θ ∈ ℂ`) | `hasSum_pairI` at `t = e^{iθ}` |
+| 10.35.3 | **`dlmf_10_35_3`**; even/odd parts `cosh(z sin θ)`, `sinh(z sin θ)`: **`dlmf_10_35_3_parts`** | 10.12.2 at `iz` |
+| 10.35.4 | **`dlmf_10_35_4`** | `θ = 0` |
+| 10.35.5 | **`dlmf_10_35_5`** (both signs) | 10.35.2 at `θ = 0, π` |
+| 10.35.6 | **`dlmf_10_35_6`** | 10.12.5 at `iz` |
+
+### §10.36 Other Differential Equations (`Azurite/Texts/DLMF/Chapter10/Section36.lean`) — DONE 2026-12-25 (gate238)
+
+Source: dlmf.nist.gov/10.36 (V1.2.9). `𝒵_ν = modBesselZ A B ν`, principal branch, arguments in the cut plane; proofs as §10.13 with 10.25.1. All equations checked numerically.
+
+| DLMF | Lean | Notes |
+| --- | --- | --- |
+| 10.13.1–10.13.6 with `λ² ↦ −λ²`, `𝒞 ↦ 𝒵` | **`dlmf_10_36_13_1`**, …, **`dlmf_10_36_13_6`** (10.13.4: `_upper`, `_lower`) | master `dlmf_10_36_13_5` (`modF`) |
+| 10.13.8 with `λ² ↦ −λ²` | **`dlmf_10_36_13_8`** (`w^{(2n)} = λ^{2n}z^{−n}w`) | `hasDerivAt_modF_half`, `modPhi`, `modPsi` |
+| 10.36.1 | **`dlmf_10_36_1`** (`w = 𝒵_ν′`) | |
+| 10.36.2 | **`dlmf_10_36_2`** (both signs) | `modBesselZ_exp_ode` |
+| products: 10.13.9–10.13.11 with `z ↦ iz` | **`dlmf_10_36_13_9`**, **`dlmf_10_36_13_10`**, **`dlmf_10_36_13_11`** | `ThetaJet` |
+
+### §10.37 Inequalities; Monotonicity (`Azurite/Texts/DLMF/Chapter10/Section37.lean`) — DONE 2026-12-25 (gate239)
+
+Source: dlmf.nist.gov/10.37 (V1.2.9).
+
+| DLMF | Lean | Notes |
+| --- | --- | --- |
+| `I_ν(x)`, `K_ν(x)` for fixed `ν ≥ 0`, and for fixed `x > 0` | **`dlmf_10_37_x`**, **`dlmf_10_37_nu`** (`ν ∈ [0, ∞)`) | from §10.26 |
+| 10.37.1 | **`dlmf_10_37_1`** (`0 ≤ ν < μ`, `|ph z| ≤ ½π`, `z ≠ 0`) | not Everitt–Jones' route: `|K_ν(z)|² = ½∫₀^∞ exp(−½t − ℜ(z²)/t)K_ν(|z|²/t)dt/t` (`norm_sq_besselK`, 10.32.18 with `ζ = z̄`) for `ℜz > 0`; Nicholson 10.9.30 on `ℜz = 0` (`norm_sq_hankelH1_ofReal`) |
+| "10.37.1 holds for `|ph z| < π` … definitely not the case" | **`dlmf_10_37_1_sharp`** (fails on every ray `½π < |ph z| < π`) | `K_{3/2} = (1 + 1/z)K_{1/2}`; `besselK_three_half_lt`: reversed for nonreal `z`, `ℜz < −½` |
+| Cited literature (Paris, Laforgia, Pal′tsev, Petropoulou, Segura, Gaunt) | pointers, not formalized | |
+
+### §10.38 Derivatives with Respect to Order (`Azurite/Texts/DLMF/Chapter10/Section38.lean`) — DONE 2026-12-25 (gate240)
+
+Source: dlmf.nist.gov/10.38 (V1.2.9). All formulas checked numerically.
+
+| DLMF | Lean | Notes |
+| --- | --- | --- |
+| 10.38.1 | **`dlmf_10_38_1`** (`z ≠ 0`, `ν ≠ −1, −2, …`), **`dlmf_10_38_1_neg`** (`ν ≠ 1, 2, …`) | `hasDerivAt_besselI_nu_qser` (all `ν`) |
+| 10.38.2 | **`dlmf_10_38_2`** (`ν ∉ ℤ`) | `sin_mul_besselKD` (all `ν`) |
+| 10.38.3, 10.38.4 | **`dlmf_10_38_3`**, **`dlmf_10_38_4`** (`n = 0, 1, …`) | 10.15.3, 10.15.4 at `σz`, `σ = ±i` (`ModRot`) |
+| 10.38.5 | **`dlmf_10_38_5`** | `n = 0` |
+| 10.38.6 | **`dlmf_10_38_6`**, **`dlmf_10_38_6_neg`** (`x > 0`) | analytic continuation of 10.15.6, 10.15.7 to `y = ix`: the entire functions `ordGe`, `ordG7e` vanish identically |
+| 10.38.7 | **`dlmf_10_38_7`** (both signs) | 10.38.2 at `ν = ±½` |
+| Brychkov–Geddes (2005) | pointer, not formalized | |
+
+### §10.39 Relations to Other Functions (`Azurite/Texts/DLMF/Chapter10/Section39.lean`) — DONE 2026-12-25 (gate241) except 10.39.3, 10.39.4, 10.39.6, 10.39.8 (DEFERRED)
+
+Source: dlmf.nist.gov/10.39 (V1.2.9). From `I_ν(z) = (½z)^ν E_ν(iz)` and §10.16. Checked numerically.
+
+| DLMF | Lean | Notes |
+| --- | --- | --- |
+| 10.39.1, 10.39.2 | **`dlmf_10_39_1`**, **`dlmf_10_39_2`** (`z ∉ (−∞, 0]`) | 10.39.2 from 10.27.2 |
+| Airy functions | pointer to §9.6(i)–(ii) | |
+| 10.39.3, 10.39.4 | DEFERRED (Ch. 12) | parabolic cylinder `U(a, z)` (§12.2) undefined |
+| 10.39.5 | **`dlmf_10_39_5`** (`2ν ≠ −1, −2, …`, both signs, all `z`) | `gamma_mul_besselE_eq` at `±iz` |
+| 10.39.6 | DEFERRED (Ch. 13) | Kummer's `U`, with 10.16.6, 9.6.21–22 |
+| 10.39.7 | **`dlmf_10_39_7`** (`2ν ≠ −1, −2, …`, `z ≠ 0`) | no restriction on `ph z` |
+| 10.39.8 | DEFERRED (Ch. 13) | Whittaker's `W_{0,ν}`, with 10.16.8 |
+| 10.39.9 | **`dlmf_10_39_9`** (`ν ≠ −1, −2, …`) | |
+| 10.39.10 | **`dlmf_10_39_10`** (joint limit) | 10.16.10 at `iz` (`tendsto_olverF_besselE`) |
+
+### §10.40 Asymptotic Expansions for Large Argument (`Azurite/Texts/DLMF/Chapter10/Section40.lean`, `Section40Nu.lean`, `Section40Prod.lean`, `Section40Real.lean`) — DONE 2026-12-25 (gate242)
+
+Source: dlmf.nist.gov/10.40 (V1.2.9). `besselKN ν w = (2z/π)^{½}e^zK_ν(z)` is the normalized `H⁽¹⁾_ν` of §10.17 at `ze^{πi/2}`. On the log surface `z = eʷ` unless noted. Checked numerically (products, `ν`-derivative, §10.40(ii)).
+
+| DLMF | Lean | Notes |
+| --- | --- | --- |
+| 10.40.1, 10.40.3 | **`dlmf_10_40_1`**, **`dlmf_10_40_3`** (principal, `|ph z| ≤ ½π − δ`) | 10.40.5 with the recessive term absorbed; `b_k` by 10.29.2 |
+| 10.40.2, 10.40.4 | **`dlmf_10_40_2`**, **`dlmf_10_40_4`** (`|ph z| ≤ 3π/2 − δ`), `dlmf_10_40_2_principal` | 10.17.5, 10.17.11 |
+| 10.40.5 | **`dlmf_10_40_5`** (both signs) | 10.34.3, `m = 0` (`besselIL_eq_KN`) |
+| 10.40.6, 10.40.7 | **`dlmf_10_40_6`**, **`dlmf_10_40_7`** with general terms `besselM2Coeff`, `besselN2Coeff`; printed terms `dlmf_10_40_6_7_coeffs` | `d_{p+2} = c_{p+2} + (½(p+1)² − ν²)c_p` (`hankelConvB_add_two`), complex `ν` |
+| 10.40.8 | **`dlmf_10_40_8`** (`|z| ≥ 1`) | Cauchy's estimate on `|μ − ν| = 1` for the remainder 10.40.10, uniform by 10.40.11 |
+| 10.40.9 | `besselKalpha` (polynomial form), **`dlmf_10_40_9`** (as printed, no vanishing factor) | |
+| §10.40(ii) | **`dlmf_10_40_ii`** (`ℓ ≥ \|ν\| − ½`; `ℓ ≥ 1` not needed) | 10.32.8 and the binomial remainder |
+| 10.40.10–10.40.12 | **`dlmf_10_40_10`**, **`dlmf_10_40_11`**, **`dlmf_10_40_12`**; `I_ν`: `dlmf_10_40_iii_I` | paths with `ℜt` monotone (erratum: DLMF has `\|ℜt\|`) |
+| 10.40.13, 10.40.14 | **`dlmf_10_40_13`** (`ℓ ≥ ℓ₀(ν)`), **`dlmf_10_40_14`** (`|ph z| < π`, open as 10.17.18) | |
+
+### §10.41 Asymptotic Expansions for Large Order (`Azurite/Texts/DLMF/Chapter10/Section41*.lean`) — DONE 2026-12-25 (stage A gate243, stage B gate244, stage C gate245)
+
+Source: dlmf.nist.gov/10.41 (V1.2.9). Stages: (A) §10.41(i)–(iii), 10.41.1–10.41.11 — DONE; (B) §10.41(iv), 10.41.12–10.41.13 and derivatives — DONE; (C) §10.41(v), 10.41.14–10.41.15: `z`-asymptotics of the Airy-type expansions of §10.20 — DONE.
+
+Method (stage A), not the real-variable machinery of §10.19: with `w = ln z`, `dη/dw = q = (1+z²)^{½}` and `ℜq > 0` for `|ph z| < ½π`, so `ℜη` increases along every ray. `Y = ce^{±νη}q^{½}F(νz)` and the truncated series satisfy the same second-order system up to `−2(∓1)^{n−1}ν^{1−n}dU_n/dη` (`debyeC_residual`); a Gronwall bound along the ray (`debye_ray_volterra`) from `z = ∞` (`K_ν`, normalized by 10.40.2) or `z = 0` (`I_ν`). For `I_ν` the constant is `κ = 1 + O(ν^{−n})` by `z → +∞` and 10.40.1. No Stirling series.
+
+| DLMF | Lean | Notes |
+| --- | --- | --- |
+| 10.41.1, 10.41.2 | **`dlmf_10_41_1`**, **`dlmf_10_41_2`** (`z ≠ 0`, principal values) | 10.19.1, 10.19.2 at `±iz` (`exists_modRot_cpow`) |
+| 10.41.3, 10.41.4 | **`dlmf_10_41_3`** (`ν ≥ ν₀`), **`dlmf_10_41_4`** (`ν ≥ 1`), uniformly for `|ph z| ≤ ½π − δ` | covers §10.41(ii) (`0 < z < ∞`) and (iii) |
+| 10.41.5, 10.41.6 | **`dlmf_10_41_5`**, **`dlmf_10_41_6`** (same sector) | `debyeVT_identityC` |
+| 10.41.7, 10.41.8 | `besselEta`; `p = (1 + z²)^{−½}` in the statements | |
+| 10.41.9 | `debyeU`, `debyeV` (`Section41U`); complex `p`: `debyeUC`, `debyeVC` | |
+| 10.41.10, 10.41.11 | **`dlmf_10_41_10`**, **`dlmf_10_41_11`** (`Section41U`, 2026-12-20) | |
+| Figures 10.41.1, 10.41.2 | not formalized (mapping `z ↦ η`; `c`, `𝐊` are in §10.20) | |
+| 10.41.12 | **`dlmf_10_41_12`** (`ν > 0`, `ℓ ≥ 1`, `|ph z| ≤ ½π − δ`, principal values); derivative **`dlmf_10_41_12_deriv`** | the error function of `K_ν` at `t = −1/z` (`debyeErr_neg`; `U_k(−p) = (−1)^kU_k(p)`) |
+| 10.41.13 | **`dlmf_10_41_13`** (`|ph z| ≤ 3π/2 − δ`, log surface; `(1+z²)^{¼}`, `η`, `p` continued: `debyeSM`, `debyeSEta`, `debyeSP`, `debyeS_eq`), `dlmf_10_41_13_principal`; derivative **`dlmf_10_41_13_deriv`** | positive axis: `debye_compare_raw` with residual `O(p^{ℓ})` (`p^k \| U_k`); sector: with `t = 1/z` the error is (analytic in `t`) `+ O(t^ℓ)` by 10.40.2, and the real bound forces the analytic part to be `O(t^ℓ)` (`norm_le_of_real_bound`) |
+| 10.41.14, 10.41.15 | **`dlmf_10_41_14`**, **`dlmf_10_41_15`** (`ν > 0`, `ℓ ≥ 0`, `\|ph z\| ≤ π − δ`; prefactor `2^{½}r(z)^{−1}`, `prefC_pow_four`; `A_k = ucAh k`, `B_k = ucBh k`); **`dlmf_10_41_v`**: the same two error terms serve `J`, `Y`, `H^{(1)}`, `H^{(2)}`, and the `B`-error is `O(ζ^{−3ℓ−2})` (DLMF: `O(ζ^{−3ℓ−1})`) | `H^{(1,2)}(νz)` by 10.41.13 at `ze^{∓πi/2}`, `Ai(e^{±2πi/3}ν^{2/3}ζ)` by 9.7.5–6 with the same exponential factor; `ufMatch` evaluated at `ζ^{½} = ±ic` and truncated (`match_trunc`); solved for the errors by the Wronskian 9.2.9 |
+| §10.41(v), remaining prose | pointer only (failure as `z → 0+`; numerical use) | |
+
+### §10.42 Zeros (`Azurite/Texts/DLMF/Chapter10/Section42.lean`) — DONE 2026-12-25 (gate246)
+
+Source: dlmf.nist.gov/10.42 (V1.2.9); no numbered equations.
+
+| DLMF | Lean | Notes |
+| --- | --- | --- |
+| zeros of `I_ν`, `K_ν` from those of `J_ν`, `H^{(1)}_ν` | **`dlmf_10_42_I`**, **`dlmf_10_42_K`** (surface and principal values) | 10.27.6, 10.27.8 |
+| real zeros of `I_ν`, `ν` real | **`dlmf_10_42_real_zeros`** (`z ≠ 0`; exactly `±x₀` if `−2ℓ < ν < −(2ℓ−1)`, else none), every branch: `dlmf_10_42_real_zeros_branch` | `I_{−μ} = I_μ + (2/π) sin(μπ)K_μ`; `I_ν/K_ν` increasing by 10.28.2 |
+| rotation through `−½π`; conjugate sector | **`dlmf_10_42_rotation`**, **`dlmf_10_42_conj`** | the plotted zeros (`n = 1, 5, 10`) not formalized |
+| `K_ν ≠ 0` in `\|ph z\| ≤ ½π`, `ν` real | **`dlmf_10_42_K_ne_zero`** | `hankelH1_ne_zero_quad`, conjugation |
+| number of zeros in `\|ph z\| ≤ π`; complex `ν` | references only (Watson pp. 511–513; Ferreira–Sesma) | optional: Watson's count by the argument principle |
+
+### §10.43 Integrals (`Azurite/Texts/DLMF/Chapter10/Section43*.lean`) — DONE 2026-12-25 (stages A–E, gates 247–251)
+
+Source: `docs/dlmf_10_43_source.md`. Stages: (A) §10.43(i) and 10.43.6–10 — DONE; (B) 10.43.4, 10.43.5 — DONE; (C) §10.43(iii) Bickley functions 10.43.11–17 — DONE; (D) §10.43(iv) 10.43.18–29 — DONE; (E) §10.43(v) Kontorovich–Lebedev transform 10.43.30–32, conditions (a) and (b) — DONE.
+
+| DLMF | Lean | Notes |
+| --- | --- | --- |
+| 10.43.1, 10.43.3 | **`dlmf_10_43_1`**, **`dlmf_10_43_3`** (`HasDerivAt`, cut plane; `±` = `s` with `s² = 1`) | 10.29.2 |
+| 10.43.2 | **`dlmf_10_43_2`** (`ν + ½ ∉ {0, −1, …}`, erratum as for 10.22.2) | `struveL` (11.2.2), `Section43Struve` |
+| 10.43.4 | **`dlmf_10_43_4`**, **`dlmf_10_43_4_second`** (`HasSum`; integrability in `integral_besselI_zero_sub_one_div`) | 10.22.11–12 for complex `z` (`hasSum_harmonic_half_pow_besselJ`, `hasSum_harmonic_besselJ_odd_complex`) at `z = ix`, `Section43Log` |
+| 10.43.5 | **`dlmf_10_43_5`** (`HasSum`; integrability and closed form in `integral_Ioi_besselK_zero_div`) | 10.43.19 as `s → 0+`; pole = `tendsto_mellinYPole` + `(1 − cos ½πs)/s² → ⅛π²` |
+| 10.43.6 | **`dlmf_10_43_6`** (`x ≥ 0`) | induction on `n` for the derivative of the right side |
+| 10.43.7–10.43.10 | **`dlmf_10_43_7`**–**`dlmf_10_43_10`** (complex `ν`, with integrability) | 10.43.3 and limits at `0`, `∞` (`tendsto_cpow_mul_besselK_zero`, `tendsto_cpow_succ_mul_besselK_zero`, `tendsto_besselK_scaled_atTop`) |
+
+Bickley functions (`Section43Bickley`, `x > 0`):
+
+| DLMF | Lean | Notes |
+|---|---|---|
+| 10.43.11 | **`dlmf_10_43_11`** (`ℜα > 0`), `bickleyKi_unique` ("analytic continuation elsewhere"), `differentiable_bickleyKi` | Fubini |
+| 10.43.12 | `bickleyKi`, `dlmf_10_43_12` | the definition here; all `α ∈ ℂ` |
+| 10.43.13–10.43.15 | **`dlmf_10_43_13`**–**`dlmf_10_43_15`** | `dKi_α/dx = −Ki_{α−1}` (`hasDerivAt_bickleyKi`) |
+| 10.43.16 | **`dlmf_10_43_16`** (`ℜα > 0`), **`dlmf_10_43_16_continuation`** (`α ≠ 0, −2, …`) | 5.12.7; erratum (imprecision): `tendsto_bickleyKi_zero`, `tendsto_norm_bickleyKi_atTop` |
+| 10.43.17 | **`dlmf_10_43_17`** (all `α`) | `d(sinh t (cosh t)^{−α}e^{−x cosh t})` |
+
+Integrals over `(0, ∞)` (§10.43(iv)):
+
+| Eq. | Lean | Notes |
+| --- | --- | --- |
+| 10.43.18, 10.43.19 | **`dlmf_10_43_18`**, **`dlmf_10_43_19`** (with integrability) | `integral_besselK_mellin`, reflection; `Section43Gauss` |
+| 10.43.20, 10.43.21 | **`dlmf_10_43_20`**, **`dlmf_10_43_21`** (complex `a`, `\|ℑa\| < 1`, with integrability) | 10.43.26 at `μ = 0`, `ν = ∓½`, `λ = −½`; 15.4.5 = `mul_hyp2F1Reg_one_one`; `Section43KJ` |
+| 10.43.22 | **`dlmf_10_43_22`** (`−1 < a < 1`), **`dlmf_10_43_22_legendre`** (`ℜa > 0`, `a ∉ (0, 1]`, principal values), **`dlmf_10_43_22_legendre_split`** (`ℜa > −1`, `a ∉ (−1, 1]`) | the split form reads `(a²−1)^e` as `(a−1)^e(a+1)^e`, which is needed for `a` on the negative imaginary axis; `Section43Legendre` |
+| 10.43.23–10.43.25 | **`dlmf_10_43_23`** (all `b`), **`dlmf_10_43_24`**, **`dlmf_10_43_25`** | 10.22.51–52 at `ib`; 10.27.4; branches `ℜp > 0`, `ℜ(b/p) > 0` as for 10.22.52 |
+| 10.43.26, 10.43.27 | **`dlmf_10_43_26`**, **`dlmf_10_43_27`** (complex `a`, `b ≠ 0`, with integrability) | termwise for `a > \|b\|`, then continuation in `a`; `norm_besselK_le_exp` |
+| 10.43.28, 10.43.29 | **`dlmf_10_43_28`**, **`dlmf_10_43_29`** (`a, b > 0`), `…_complex` | `integral_gauss_JJ_complex` (10.22.67 for complex `a`, `b`); limit of `(I_{−s}² − I_s²)/sin sπ` |
+
+Kontorovich–Lebedev transform (§10.43(v)):
+
+| Eq. | Lean | Notes |
+| --- | --- | --- |
+| 10.43.30 | `klTransform`, `dlmf_10_43_30` | definition |
+| 10.43.31 | **`dlmf_10_43_31_a`**, **`dlmf_10_43_31_b`** (value `½(g(x+) + g(x−))`; `…_continuousAt`), from **`kontorovich_lebedev`** (`∫\|g\|x^{−1}(1+x)^{1/2}dx < ∞`, bounded variation near `x`); the integral is `lim ∫₀^Y` | Christoffel–Darboux in the order (`kl_christoffel`) + Cauchy: `klS_eq`; uniform bound `exists_norm_klK_le`; `exists_klS_asymp` (Dirichlet kernel in `ln(ξ/x)`, error `O(1/ln Y)`); 1.14.3 |
+| 10.43.32 | hypotheses of `dlmf_10_43_31_b`, absolutely convergent | erratum (imprecision): **`dlmf_10_43_32_conditional_false`** |
+
+§10.43(vi) is references only.
+
+### §10.44 Sums (`Azurite/Texts/DLMF/Chapter10/Section44*.lean`) — DONE 2026-12-25 (gate252)
+
+Source: dlmf.nist.gov/10.44 (V1.2.9), fetched 2026-12-25. `𝒵_ν` is `modBesselZ A B ν`. Method: §10.23 at `±iz` on the logarithmic surface (`exists_modZL_eq_cylL`), the sign chosen so that `±iz` stays on the principal branch.
+
+| Eq. | Lean | Notes |
+| --- | --- | --- |
+| 10.44.1 | **`dlmf_10_44_1_upper`**, **`dlmf_10_44_1_lower`** (`ℜλ > 0`, principal `𝒵_ν(λz)`), **`dlmf_10_44_1_I`** (`𝒵 = I`, all `λ ≠ 0`) | erratum (imprecision) as for 10.23.1: `dlmf_10_44_1_neg_one` |
+| 10.44.2 | **`dlmf_10_44_2_I`**, **`dlmf_10_44_2_J`** (all `ν`, `z`) | 10.23.1 at `λ = i` |
+| 10.44.3 | **`dlmf_10_44_3_add`**, **`dlmf_10_44_3_sub`** (principal `𝒵_ν(u ± v)`), `dlmf_10_44_3_of_re_pos`, **`dlmf_10_44_3_I`** (`𝒵 = I`, `ν ∈ ℤ`, all `u, v`) | Graf at `α = 0` |
+| Graf, Gegenbauer (cited from Watson) | **`mod_graf`**, `mod_graf_I`, **`mod_gegenbauer`**, `mod_gegenbauer_I` | analogues of 10.23.7, 10.23.8; `Section44Add` |
+| 10.44.4 | **`dlmf_10_44_4`** | `plane_zero` at `iz` |
+| 10.44.5, 10.44.6 | **`dlmf_10_44_5`**, **`dlmf_10_44_6`** (`z ≠ 0`, with summability) | 10.23.17 at `±iz` |
+
+§10.44(iv) is references only.
+
+### §10.45 Functions of Imaginary Order (`Azurite/Texts/DLMF/Chapter10/Section45.lean`) — DONE 2026-12-25 (gate253)
+
+Source: dlmf.nist.gov/10.45 (V1.2.9), fetched 2026-12-25. No errata.
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| 10.45.1 | **`dlmf_10_45_1`** (`Ĩ_ν`, `K̃_ν`), `dlmf_10_45_1_complex` (`𝒵_{iν}`, complex `ν`, `z`) | |
+| 10.45.2 | `besselIt`, `besselKt` (definitions), `besselKt_eq` (`K_{iν}(x)` is real) | |
+| 10.45.3 | **`dlmf_10_45_3`** | conjugation 10.34.7 |
+| 10.45.4 | **`dlmf_10_45_4`**, `besselIt_besselKt_linearIndependent` | real part of 10.28.2 |
+| 10.45.5 | **`dlmf_10_45_5`** | 10.40.1–2 with one term |
+| 10.45.6 | **`dlmf_10_45_6`** (`ν ≠ 0`), `dlmf_10_45_6_zero` (`I_0 = 1 + O(x²)`) | `besselI_imag_small` |
+| 10.45.7, 10.45.8 | **`dlmf_10_45_7`**, **`dlmf_10_45_8`** | `K̃_ν = −(π/sinh πν)ℑI_{iν}` (`besselKt_eq_im`); 10.31.2 |
+| Numerically satisfactory pairs | `sinh_mul_besselKt_small` (`π^{−1}sinh(πν)K̃_ν` has the amplitude of `Ĩ_ν`, phase shifted by `½π`); large `x`: `dlmf_10_45_5` | the term itself is qualitative |
+| Figures 10.26.7–10.26.10 | `besselIt_besselKt_zeros` (zeros accumulate at `0`, `ν ≠ 0`), `besselKt_pos`, `besselKt_antitoneOn` (`x ≥ \|ν\|`), `besselKt_atTop` | `x w w′` is nondecreasing for `x ≥ \|ν\|` |
+| Uniform expansions, zeros (Dunster 1990a) | reference only | |
+
+### §10.46 Generalized and Incomplete Bessel Functions; Mittag-Leffler Function (`Azurite/Texts/DLMF/Chapter10/Section46.lean`, `Section46Laplace.lean`) — DONE 2026-12-25 (gate254)
+
+Source: dlmf.nist.gov/10.46 (V1.2.9), fetched 2026-12-25. No errata.
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| 10.46.1 | `wrightPhi` (definition), **`dlmf_10_46_1`** (convergence for all `β`, `z`), `wrightPhi_entire` | `ρ > −1`; for `ρ < 0` by reflection and `Γ(p)Γ(q) ≤ Γ(p+q)` (`Gamma_mul_Gamma_le`) |
+| 10.46.2 | **`dlmf_10_46_2`**, `besselJ_eq_wrightPhi` | |
+| 10.46.3 | `mittagLefflerE` (definition), **`dlmf_10_46_3`**, `mittagLefflerE_entire`; `mittagLefflerE_one_one`, `_two_one`, `_half_one` (`e^z`, `cosh`, `w(z)`) | 5.6.7 |
+| Laplace transform of `φ` (no formula on the page) | **`laplace_wrightPhi`** (`ρ > 0`: `s^{−1}E_{ρ,β}(z/s)`, `ℜs > 0`), **`laplace_wrightPhi_neg`** (`−1 < ρ < 0`: `φ(ρ, β; −t)` has transform `E_{−ρ,β−ρ}(−s)`, all `s`) | termwise; Hankel’s loop 5.9.2 |
+| Asymptotics (Wright, Wong–Zhao, Paris), incomplete Bessel functions (Cicchetti–Faraone) | reference only | |
+
+Next: §10.47.

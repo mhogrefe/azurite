@@ -228,18 +228,17 @@ theorem hasSum_half_pow_besselJ_nat (k : ℕ) (z : ℂ) :
     Complex.Gamma_nat_eq_factorial, pow_add]
   ring
 
-/-- **DLMF 10.22.11**: `∫_0^x (1 − J_0(t))/t dt = ½∑_{k≥1} (ψ(k+1) − ψ(1))/k! · (½x)^kJ_k(x)`. -/
-theorem dlmf_10_22_11 {x : ℝ} (hx : 0 < x) :
-    HasSum (fun k : ℕ => 1 / 2 * ((digamma ((k + 1 : ℕ) + 1) - digamma 1) / ((k + 1) ! : ℂ)) *
-        (1 / 2 * (x : ℂ)) ^ (k + 1) * besselJ ((k + 1 : ℕ) : ℂ) (x : ℂ))
-      (∫ t in (0 : ℝ)..x, (1 - besselJ 0 (t : ℂ)) / t) := by
-  set u : ℂ := 1 / 4 * (x : ℂ) ^ 2
-  set T : ℕ → ℂ := fun k => 1 / 2 * (harmonicC k / (k ! : ℂ)) * ((1 / 2 * (x : ℂ)) ^ k *
-    besselJ k (x : ℂ))
+/-- `∑_{k≥0} ½(H_k/k!)(½z)^kJ_k(z) = ∑_{n≥1} (−1)^{n−1}(¼z²)ⁿ/(2n(n!)²)`, `z ∈ ℂ`. -/
+theorem hasSum_harmonic_half_pow_besselJ (z : ℂ) :
+    HasSum (fun k : ℕ => 1 / 2 * (harmonicC k / (k ! : ℂ)) * ((1 / 2 * z) ^ k * besselJ k z))
+      (qser oneSubJ0Coeff z) := by
+  set u : ℂ := 1 / 4 * z ^ 2
+  set T : ℕ → ℂ := fun k => 1 / 2 * (harmonicC k / (k ! : ℂ)) * ((1 / 2 * z) ^ k *
+    besselJ k z)
   set F : ℕ × ℕ → ℂ := fun p => 1 / 2 * (harmonicC p.1 / (p.1 ! : ℂ)) *
     ((-1) ^ p.2 * u ^ (p.1 + p.2) / ((p.2 ! : ℂ) * ((p.1 + p.2) ! : ℂ)))
   have hT : ∀ k, HasSum (fun m => F (k, m)) (T k) := fun k =>
-    (hasSum_half_pow_besselJ_nat k (x : ℂ)).mul_left _
+    (hasSum_half_pow_besselJ_nat k z).mul_left _
   -- absolute summability on `ℕ × ℕ`
   set r := ‖u‖
   have hr : 0 ≤ r := norm_nonneg _
@@ -294,7 +293,7 @@ theorem dlmf_10_22_11 {x : ℝ} (hx : 0 < x) :
       push_cast
       field_simp
   -- the sum of `T`
-  have htsum : ∑' k, T k = qser oneSubJ0Coeff (x : ℂ) := by
+  have htsum : ∑' k, T k = qser oneSubJ0Coeff z := by
     rw [show (fun k => T k) = fun k => ∑' m, F (k, m) from funext fun k => (hT k).tsum_eq.symm,
       tsum_tsum_eq_tsum_antidiagonal hFs.of_norm]
     simp only [hdiag, qser, pseries, u]
@@ -302,14 +301,20 @@ theorem dlmf_10_22_11 {x : ℝ} (hx : 0 < x) :
     refine Summable.of_norm_bounded (hFs.prod) fun k => ?_
     rw [← (hT k).tsum_eq]
     exact norm_tsum_le_tsum_norm (hFs.comp_injective (fun a b h => by simpa using h))
-  have hHas : HasSum T (∫ t in (0 : ℝ)..x, (1 - besselJ 0 (t : ℂ)) / t) := by
-    rw [integral_one_sub_besselJ_zero_div hx.le, ← htsum]; exact hTs.hasSum
+  rw [← htsum]; exact hTs.hasSum
+
+/-- **DLMF 10.22.11**: `∫_0^x (1 − J_0(t))/t dt = ½∑_{k≥1} (ψ(k+1) − ψ(1))/k! · (½x)^kJ_k(x)`. -/
+theorem dlmf_10_22_11 {x : ℝ} (hx : 0 < x) :
+    HasSum (fun k : ℕ => 1 / 2 * ((digamma ((k + 1 : ℕ) + 1) - digamma 1) / ((k + 1) ! : ℂ)) *
+        (1 / 2 * (x : ℂ)) ^ (k + 1) * besselJ ((k + 1 : ℕ) : ℂ) (x : ℂ))
+      (∫ t in (0 : ℝ)..x, (1 - besselJ 0 (t : ℂ)) / t) := by
+  have hHas := hasSum_harmonic_half_pow_besselJ (x : ℂ)
+  rw [← integral_one_sub_besselJ_zero_div hx.le] at hHas
   -- drop the `k = 0` term and rewrite `H_k` by `ψ`
-  have hT0 : T 0 = 0 := by simp [T, harmonicC]
   have h1 := (hasSum_nat_add_iff' 1).2 hHas
-  simp only [Finset.range_one, Finset.sum_singleton, hT0, sub_zero] at h1
+  simp only [Finset.range_one, Finset.sum_singleton] at h1
+  rw [show harmonicC 0 = 0 by simp [harmonicC], zero_div, mul_zero, zero_mul, sub_zero] at h1
   refine h1.congr_fun fun k => ?_
-  simp only [T]
   rw [show ((k + 1 : ℕ) : ℂ) + 1 = (k + 1 : ℕ) + 1 by rfl, digamma_succ_sub_one]
   push_cast
   ring

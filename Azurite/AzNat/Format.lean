@@ -16,7 +16,7 @@ public import Azurite.AzNat.ToStringBase
 /-!
 # `printf`-style formatting of a natural number
 
-`formatNatural x fmt` (Malachite's `Natural::gmp_format_str`) formats `x` by a format string with
+`formatNatural x fmt` (Malachite's `gmp_format!(fmt, x)` with a `Natural`) formats `x` by a format string with
 a single conversion `%[flags][width][.precision]Z[conv]` and any literal text around it (`%%`
 is a literal `%`). The rules are GMP's (`gmp_snprintf`, which Malachite reproduces), not C's
 (2026-12-13, Malachite's corrections):

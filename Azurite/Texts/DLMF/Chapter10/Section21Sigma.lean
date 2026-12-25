@@ -27,7 +27,7 @@ and increasing on `(ν, ∞)` (10.18.8), `φ_ν → ∞`. **`besselSigma ν t`**
 That `j′_{ν,m}` is the `m`-th positive zero of `J′_ν` (`ν > 0`, `dlmf_10_21_i_Jd`) needs
 `J′_ν > 0` on `(0, ν]` (`besselJrD_pos`): `(xJ′_ν)′ = (ν²/x − x)J_ν > 0` while `J_ν > 0`, and
 `xJ′_ν → 0` at `0+`; on the way, `ν < j_{ν,1}`. Then `φ_ν ∈ (−π/2, π/2)` on `(0, ν]`.
-(The analogue for `y′_{ν,m}` needs `Y′_ν > 0` on `(0, ν]`, i.e. part of 10.21.3; deferred with it.)
+(The analogue for `y′_{ν,m}` needs `Y′_ν > 0` on `(0, ν]`, part of 10.21.3: see `Section21Chain`.)
 
 `φ_0 = θ_1 + π` (`besselPhiD_zero_eq`: `N_0 = M_1` by `J′_0 = −J_1`) gives **10.21.1**.
 **10.21.10** (second part): `𝒞_ν(σ_ν) = 2/(πσN_ν(σ)) = ((σ² − ν²)/(2σ) dσ/dt)^{−1/2}`.
@@ -422,7 +422,7 @@ theorem dlmf_10_21_i_Jd {ν : ℝ} (hν : 0 < ν) :
   · exact (besselSigma_spec (hadm 1 le_rfl)).1
 
 /-- `Y′_ν(y′_{ν,m}) = 0`, `y′_{ν,m}` strictly increasing, `ν < y′_{ν,m}` (`ν ≥ 0`, `m ≥ 1`). That
-these are all the positive zeros of `Y′_ν` needs `Y′_ν > 0` on `(0, ν]` (with 10.21.3). -/
+these are all the positive zeros of `Y′_ν` is `dlmf_10_21_i_Yd` (with 10.21.3). -/
 theorem besselYdZero_spec {ν : ℝ} (hν : 0 ≤ ν) :
     (∀ m : ℕ, 1 ≤ m → ν < besselYdZero ν m ∧ deriv (besselY ν) (besselYdZero ν m) = 0) ∧
       StrictMono (fun m : ℕ => besselYdZero ν (m + 1)) := by

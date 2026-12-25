@@ -301,9 +301,10 @@ theorem dlmf_10_23_16 {z : ℂ} (hz : z ≠ 0) :
 
 /-! ### DLMF 10.22.12 -/
 
-theorem hasSum_harmonic_besselJ_odd {x : ℝ} (hx : 0 < x) :
-    HasSum (fun k : ℕ => 2 * ((1 + 2 * (k : ℂ)) * harmonicC k * besselJ (1 + 2 * k) x))
-      (x * ∫ t in (0 : ℝ)..x, (1 - besselJ 0 (t : ℂ)) / t) := by
+/-- `2∑_{k≥0} (2k+1)H_kJ_{2k+1}(z) = z∑_{n≥1} (−1)^{n−1}(¼z²)ⁿ/(2n(n!)²)`, `z ∈ ℂ`. -/
+theorem hasSum_harmonic_besselJ_odd_complex (z : ℂ) :
+    HasSum (fun k : ℕ => 2 * ((1 + 2 * (k : ℂ)) * harmonicC k * besselJ (1 + 2 * k) z))
+      (z * qser oneSubJ0Coeff z) := by
   have hnat : ∀ k : ℕ, (1 + 2 * k) * k ≤ 4 ^ k := fun k => by
     induction k with
     | zero => simp
@@ -311,15 +312,15 @@ theorem hasSum_harmonic_besselJ_odd {x : ℝ} (hx : 0 < x) :
       rcases Nat.eq_zero_or_pos k with rfl | hk
       · norm_num
       · rw [pow_succ]; nlinarith
-  obtain ⟨V, h1, h2⟩ := hasSum_besselJ_step2 1 (x : ℂ) (β := fun k => (1 + 2 * (k : ℂ)) * harmonicC k)
+  obtain ⟨V, h1, h2⟩ := hasSum_besselJ_step2 1 z (β := fun k => (1 + 2 * (k : ℂ)) * harmonicC k)
     zero_le_one fun k => by
       rw [norm_mul, show (1 + 2 * (k : ℂ)) = ((1 + 2 * k : ℕ) : ℂ) by push_cast; ring,
         Complex.norm_natCast, one_mul]
       calc _ ≤ ((1 + 2 * k : ℕ) : ℝ) * k := by gcongr; exact norm_harmonicC_le k
         _ ≤ 4 ^ k := by exact_mod_cast hnat k
-  have hV : V = ∫ t in (0 : ℝ)..x, (1 - besselJ 0 (t : ℂ)) / t := by
-    rw [integral_one_sub_besselJ_zero_div hx.le, qser, pseries]
-    refine h1.unique ((oneSubJ0Coeff_entire.summable (1 / 4 * (x : ℂ) ^ 2)).hasSum.congr_fun
+  have hV : V = qser oneSubJ0Coeff z := by
+    rw [qser, pseries]
+    refine h1.unique ((oneSubJ0Coeff_entire.summable (1 / 4 * z ^ 2)).hasSum.congr_fun
       fun m => ?_)
     rcases Nat.eq_zero_or_pos m with rfl | hm
     · simp [oneSubJ0Coeff, harmonicC]
@@ -330,17 +331,23 @@ theorem hasSum_harmonic_besselJ_odd {x : ℝ} (hx : 0 < x) :
         obtain ⟨j, rfl⟩ : ∃ j, m = j + 1 := ⟨m - 1, by omega⟩
         rw [pow_succ, Nat.add_sub_cancel]; ring
       rw [sum_alt_harmonic_stepT hm.ne', stepT_of_lt 1 (Nat.lt_succ_self m), oneSubJ0Coeff,
-        ite_eq_right hm.ne', neg_pow (1 / 4 * (x : ℂ) ^ 2), hs, add_comm 1 m, Nat.factorial_succ]
+        ite_eq_right hm.ne', neg_pow (1 / 4 * z ^ 2), hs, add_comm 1 m, Nat.factorial_succ]
       push_cast
       field_simp
       ring
   rw [hV] at h2
   have h3 := h2.mul_left 2
-  have e : 2 * ((1 / 2 * (x : ℂ)) ^ 1 * ∫ t in (0 : ℝ)..x, (1 - besselJ 0 (t : ℂ)) / t) =
-      x * ∫ t in (0 : ℝ)..x, (1 - besselJ 0 (t : ℂ)) / t := by ring
+  have e : 2 * ((1 / 2 * z) ^ 1 * qser oneSubJ0Coeff z) =
+      z * qser oneSubJ0Coeff z := by ring
   rw [e] at h3
   refine h3.congr_fun fun k => ?_
   push_cast; ring
+
+theorem hasSum_harmonic_besselJ_odd {x : ℝ} (hx : 0 < x) :
+    HasSum (fun k : ℕ => 2 * ((1 + 2 * (k : ℂ)) * harmonicC k * besselJ (1 + 2 * k) x))
+      (x * ∫ t in (0 : ℝ)..x, (1 - besselJ 0 (t : ℂ)) / t) := by
+  rw [integral_one_sub_besselJ_zero_div hx.le]
+  exact hasSum_harmonic_besselJ_odd_complex x
 
 /-- `z = 2∑_{k≥0} (2k+1)J_{2k+1}(z)` (10.23.15 at `ν = 1`). -/
 theorem hasSum_odd_besselJ {z : ℂ} (hz : z ≠ 0) :

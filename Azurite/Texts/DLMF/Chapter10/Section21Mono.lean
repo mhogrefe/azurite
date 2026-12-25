@@ -24,7 +24,7 @@ consecutive zeros of `J_μ` (`sturm_between`). A counting induction gives
 **`dlmf_10_21_iv_J`**: `j_{ν,m} < j_{μ,m}`.
 
 (The other monotonicity statements of §10.21(iv) — for `y_{ν,m}`, `j′_{ν,m}`, `y′_{ν,m}`, and
-`j_{ν,m}/ν`, `j′_{ν,m}/ν` decreasing — rest on 10.21.17–10.21.18, i.e. on `K₀` (§10.25).)
+`j_{ν,m}/ν`, `j′_{ν,m}/ν` decreasing — rest on 10.21.17–18: `Section21Nu`, `Section21Ratio`.)
 -/
 
 open Filter Topology Set
