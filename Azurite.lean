@@ -507,6 +507,7 @@ import Azurite.AzBigExpFloat.ExpConstants
 import Azurite.AzBigExpFloat.ExpM1
 import Azurite.AzBigExpFloat.ExpM1Rat
 import Azurite.AzBigExpFloat.ExpM1Tiny
+import Azurite.AzBigExpFloat.ExpPolar
 import Azurite.AzBigExpFloat.ExpRat
 import Azurite.AzBigExpFloat.Factorial
 import Azurite.AzBigExpFloat.FallingFactorial
@@ -720,7 +721,9 @@ import Azurite.AzComplexBigExpFloat.Ln
 import Azurite.AzComplexBigExpFloat.LnParts
 import Azurite.AzComplexBigExpFloat.LnSeries
 import Azurite.AzComplexBigExpFloat.Polar
+import Azurite.AzComplexBigExpFloat.PowComplex
 import Azurite.AzComplexBigExpFloat.PowInt
+import Azurite.AzComplexBigExpFloat.PowParts
 import Azurite.AzComplexBigExpFloat.Sqrt
 import Azurite.AzComplexBigExpFloat.ToString
 import Azurite.AzComplexFloat.Arith
@@ -5427,6 +5430,7 @@ import Azurite.Theory.Transcendental.BarnesG
 import Azurite.Theory.Transcendental.Catalan
 import Azurite.Theory.Transcendental.CatalanIrrational
 import Azurite.Theory.Transcendental.Cos
+import Azurite.Theory.Transcendental.CpowGaussian
 import Azurite.Theory.Transcendental.DigammaStirling
 import Azurite.Theory.Transcendental.Dottie
 import Azurite.Theory.Transcendental.EulerGamma
