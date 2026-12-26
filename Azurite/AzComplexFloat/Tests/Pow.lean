@@ -59,7 +59,10 @@ private def special (l : String) : Bool :=
 #guard special "2 0 nan 0 = NaN 0.0"
 #guard special "2 0 nan 1 = NaN NaN"
 #guard special "inf 5 1 0 = Infinity 0.0"
-#guard special "-inf 3 1/2 0 = -0.0 Infinity"
+#guard special "inf 5 1 -0 = Infinity 0.0"
+#guard special "inf -5 1 0 = Infinity 0.0"
+#guard special "inf -5 1 -0 = Infinity -0.0"
+#guard special "-inf 3 1/2 0 = 0.0 Infinity"
 #guard special "-inf -3 1/2 0 = 0.0 -Infinity"
 #guard special "inf inf 1 0 = Infinity Infinity"
 #guard special "-inf inf 1 0 = -Infinity Infinity"
@@ -153,6 +156,27 @@ private def signs (l : String) : Bool :=
 #guard signs "B 2 0 0 0 + +0"
 #guard signs "B -0 -1 -3 0 +0 -"
 #guard signs "B -0 1/2 -3 0 +0 +"
+
+/-! ## Bases with one infinite part -/
+
+#guard signs "B inf 5 1 0 + +0"
+#guard signs "B inf -5 1 0 + -0"
+#guard signs "B inf 5 -1 0 +0 -0"
+#guard signs "B inf -5 -1 0 +0 +0"
+#guard signs "B inf 0 1 0 + +0"
+#guard signs "B inf -0 1 0 + -0"
+#guard signs "B -inf 5 1 0 - +0"
+#guard signs "B -inf -5 1 0 - -0"
+#guard signs "B -inf 5 2 0 + -0"
+#guard signs "B -inf -5 2 0 + +0"
+#guard signs "B 5 inf 1 0 +0 +"
+#guard signs "B -5 inf 1 0 -0 +"
+#guard signs "B 5 -inf 1 0 +0 -"
+#guard signs "B -5 -inf 1 0 -0 -"
+#guard signs "B -0 inf 1 0 -0 +"
+#guard signs "B 5 inf 2 0 - +0"
+#guard signs "B -5 inf 2 0 - -0"
+#guard signs "B inf inf 2 0 +0 +"
 
 /-! ## Exact zeros of Gaussian integers -/
 

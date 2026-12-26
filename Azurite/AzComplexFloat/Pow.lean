@@ -31,7 +31,8 @@ sign of `−sin φ dφ` or `cos φ dφ` with
   `dφ = u dθ + θ du + L dv`, `dθ = (a db − b da) / |z|²`.
 
 It is `+0` if two of these terms have different signs or if there is none, and also if `φ` is not finite.  For `z = 0`,
-`dθ` has the sign of `b` if `a` is `+0`, and the opposite one if `a` is `−0`.  The zero parts of an exact operand, such as a
+`dθ` has the sign of `b` if `a` is `+0`, and the opposite one if `a` is `−0`.  If one part of `z` is infinite
+and the other finite, the finite one counts as a tiny number with its sign, like a zero: `(∞ − 5i)^1 = ∞ − 0i`.  The zero parts of an exact operand, such as a
 Gaussian integer, are not replaced.
 -/
 
@@ -72,6 +73,8 @@ def PowOperand.argChange (z : PowOperand) : Int :=
   if z.val.isZero then (if z.re < 0 then -z.im else z.im)
   else if z.val.im.isZero then signOf z.val.re * z.im
   else if z.val.re.isZero then -(signOf z.val.im * z.re)
+  else if z.val.re.isInfinite && z.val.im.isFinite then signOf z.val.re * signOf z.val.im
+  else if z.val.im.isInfinite && z.val.re.isFinite then -(signOf z.val.im * signOf z.val.re)
   else 0
 
 /-- The sign of the argument `θ`, `0` if it is `0` or undefined. -/

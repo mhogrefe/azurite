@@ -235,6 +235,7 @@ import Azurite.AzComplexBigExpFloat.Tests.Ln
 import Azurite.AzComplexBigExpFloat.Tests.Polar
 import Azurite.AzComplexBigExpFloat.Tests.Pow
 import Azurite.AzComplexBigExpFloat.Tests.PowComplex
+import Azurite.AzComplexBigExpFloat.Tests.PowGaussianRat
 import Azurite.AzComplexBigExpFloat.Tests.PowInt
 import Azurite.AzComplexBigExpFloat.Tests.PowReal
 import Azurite.AzComplexBigExpFloat.Tests.Sqrt
@@ -245,6 +246,7 @@ import Azurite.AzComplexFloat.Tests.Limits
 import Azurite.AzComplexFloat.Tests.Ln
 import Azurite.AzComplexFloat.Tests.Polar
 import Azurite.AzComplexFloat.Tests.Pow
+import Azurite.AzComplexFloat.Tests.PowGaussianRat
 import Azurite.AzComplexFloat.Tests.Sqrt
 import Azurite.AzComplexFloat.Tests.ToString
 import Azurite.AzFloat.Tests.Compound

@@ -712,6 +712,7 @@ import Azurite.AzComplexBigExpFloat.Equiv.Ln
 import Azurite.AzComplexBigExpFloat.Equiv.LnSeries
 import Azurite.AzComplexBigExpFloat.Equiv.Polar
 import Azurite.AzComplexBigExpFloat.Equiv.Pow
+import Azurite.AzComplexBigExpFloat.Equiv.PowGaussianRat
 import Azurite.AzComplexBigExpFloat.Equiv.PowInt
 import Azurite.AzComplexBigExpFloat.Equiv.PowRule
 import Azurite.AzComplexBigExpFloat.Equiv.Sqrt
@@ -728,11 +729,15 @@ import Azurite.AzComplexBigExpFloat.Pow
 import Azurite.AzComplexBigExpFloat.PowAxis
 import Azurite.AzComplexBigExpFloat.PowAxisSeries
 import Azurite.AzComplexBigExpFloat.PowComplex
+import Azurite.AzComplexBigExpFloat.PowGaussianRat
 import Azurite.AzComplexBigExpFloat.PowInt
 import Azurite.AzComplexBigExpFloat.PowIntPart
 import Azurite.AzComplexBigExpFloat.PowLoop
 import Azurite.AzComplexBigExpFloat.PowNear
 import Azurite.AzComplexBigExpFloat.PowParts
+import Azurite.AzComplexBigExpFloat.PowRatExact
+import Azurite.AzComplexBigExpFloat.PowRatPart
+import Azurite.AzComplexBigExpFloat.PowRatRoot
 import Azurite.AzComplexBigExpFloat.PowReal
 import Azurite.AzComplexBigExpFloat.PowRoot
 import Azurite.AzComplexBigExpFloat.PowSeries
@@ -745,12 +750,14 @@ import Azurite.AzComplexFloat.Equiv.Exp
 import Azurite.AzComplexFloat.Equiv.Ln
 import Azurite.AzComplexFloat.Equiv.Polar
 import Azurite.AzComplexFloat.Equiv.Pow
+import Azurite.AzComplexFloat.Equiv.PowGaussianRat
 import Azurite.AzComplexFloat.Equiv.Sqrt
 import Azurite.AzComplexFloat.Exp
 import Azurite.AzComplexFloat.GaussianRat
 import Azurite.AzComplexFloat.Ln
 import Azurite.AzComplexFloat.Polar
 import Azurite.AzComplexFloat.Pow
+import Azurite.AzComplexFloat.PowGaussianRat
 import Azurite.AzComplexFloat.Sqrt
 import Azurite.AzComplexFloat.ToString
 import Azurite.AzFermat.Basic
@@ -5454,6 +5461,7 @@ import Azurite.Theory.Transcendental.Exp
 import Azurite.Theory.Transcendental.ExpGaussian
 import Azurite.Theory.Transcendental.GammaAGM
 import Azurite.Theory.Transcendental.GammaNearZero
+import Azurite.Theory.Transcendental.GaussianRatPow
 import Azurite.Theory.Transcendental.GelfondSchneider
 import Azurite.Theory.Transcendental.GlaisherKinkelin
 import Azurite.Theory.Transcendental.Gudermannian
