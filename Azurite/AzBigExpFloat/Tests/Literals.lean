@@ -31,7 +31,7 @@ private def D (s : String) : AzBigExpFloat := ofAzRat ((AzRat.fromSci s).get!) 5
 /-! ## Literals -/
 
 #guard (5 : AzBigExpFloat) == X "5" 3
-#guard (1000000 : AzBigExpFloat) == X "1000000" 20
+#guard (1000000 : AzBigExpFloat) == X "1000000" 14
 #guard (0 : AzBigExpFloat) == zero
 #guard (1 : AzBigExpFloat) == one
 #guard (2.5 : AzBigExpFloat) == X "2.5" 53

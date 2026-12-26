@@ -92,3 +92,32 @@ found from `e^a` and `cos b`. -/
 #guard E ⟨inf, inf⟩ == ("Infinity", "NaN", .eq, .eq)
 #guard E ⟨X "1", inf⟩ == ("NaN", "NaN", .eq, .eq)
 #guard E ⟨.nan, X "1"⟩ == ("NaN", "NaN", .eq, .eq)
+
+/-! ## Results extremely close to a number with few bits
+
+The precision that would separate them from it is about `10^22` bits, so these only finish because the
+difference itself is enclosed. -/
+
+/-- `2^(−10^22)`. -/
+private def e : AzBigExpFloat := .powerOf2 (-AzInt.ofInt (10 ^ 22))
+private def half (x : AzBigExpFloat) : AzBigExpFloat := x >>> AzInt.ofInt 1
+private def ee : AzBigExpFloat := AzBigExpFloat.exactMul e e
+
+-- `e^(ei) − 1 = −e²/2 + e⁴/24 + (e − e³/6)i`
+#guard
+  let r := expM1PrecRound ⟨.zero, e⟩ 10 10 .Nearest .Nearest
+  r.1.re.eqIEEE (-half ee) && r.1.im.eqIEEE e && r.2 == (.lt, .gt)
+#guard
+  let r := expM1PrecRound ⟨.zero, e⟩ 10 10 .Ceiling .Floor
+  AzBigExpFloat.lt (-half ee) r.1.re && AzBigExpFloat.lt r.1.im e && r.2 == (.gt, .lt)
+-- `e^(e + ei) − 1 = e − e³/3 + (e + e²)i`
+#guard
+  let r := expM1PrecRound ⟨e, e⟩ 10 10 .Nearest .Nearest
+  r.1.re.eqIEEE e && r.1.im.eqIEEE e && r.2 == (.gt, .lt)
+-- `e` much smaller than the other part
+#guard
+  let r := expPrecRound ⟨P2 (-20), e⟩ 10 10 .Nearest .Nearest
+  toString r.1.re == "1.0" && r.1.im.eqIEEE e && r.2 == (.lt, .lt)
+#guard
+  let r := expM1PrecRound ⟨e, P2 (-20)⟩ 10 53 .Nearest .Nearest
+  toString r.1.im == "9.536743164061055e-7"

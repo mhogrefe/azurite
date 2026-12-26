@@ -13,6 +13,7 @@ public import Azurite.AzComplexBigExpFloat.Basic
 public import Azurite.AzBigExpFloat.MulAddMul
 public import Azurite.AzBigExpFloat.Div
 public import Azurite.AzBigExpFloat.Sum
+public import Azurite.AzBigExpFloat.SumQuot
 public import Azurite.AzBigExpFloat.Shift
 public import Azurite.AzBigExpFloat.SinCos
 
@@ -33,10 +34,11 @@ part, imaginary part) with the exact value.  `Equiv/Arith.lean` proves each one 
   infinite factor and every `NaN` part of the other one by `0`, and the parts of the result are `∞`
   times those of the product of the replacements (`NaN` for `∞ · 0`).
 * `sqrPrecRound`: `a² − b²` and `2ab`, with the same treatment of infinities.
-* `divPrecRound`: for finite operands and a nonzero divisor, the exact numerators `ac + bd`,
-  `bc − ad` and the exact denominator `c² + d²` are formed and each quotient is rounded once.  (The
-  exact sums cost a precision that grows with the gap between the exponents of the terms.)  An
-  infinity divided by a finite nonzero number is an infinity, and a finite number divided by an
+* `divPrecRound`: for finite operands and a nonzero divisor, the quotients of `ac + bd` and `bc − ad` by
+  `c² + d²`, each rounded once by `sumQuotPrecRound`, which never forms these sums exactly (their terms
+  can have very different exponents).  An
+  infinity divided by a finite nonzero number is its product with the conjugate of the divisor, an
+  infinity, and a finite number divided by an
   infinity is `0`.  Division by zero gives `NaN` in both parts, since the zeros have no sign.
 * `absSquaredPrecRound`: `a² + b²`, one rounding; `+∞` for an infinity.
 * `cisPrecRound`: `cos x + i sin x` for a real float `x`.
@@ -126,14 +128,13 @@ follow Annex G, and division by zero gives `NaN` in both parts. -/
 def divPrecRound (z w : AzComplexBigExpFloat) (pRe pIm : Nat) (mRe mIm : RoundingMode) : Rounded :=
   if w.isZero then (nan, .eq, .eq)
   else if z.isFinite && w.isFinite then
-    let den := AzBigExpFloat.exactAdd (AzBigExpFloat.exactMul w.re w.re)
-      (AzBigExpFloat.exactMul w.im w.im)
-    let nr := AzBigExpFloat.exactAdd (AzBigExpFloat.exactMul z.re w.re)
-      (AzBigExpFloat.exactMul z.im w.im)
-    let ni := AzBigExpFloat.exactSub (AzBigExpFloat.exactMul z.im w.re)
-      (AzBigExpFloat.exactMul z.re w.im)
-    pair (AzBigExpFloat.divPrecRound nr den pRe mRe) (AzBigExpFloat.divPrecRound ni den pIm mIm)
-  else if z.isInfinite && w.isFinite then infMul z.annexG w.conj
+    let den := [AzBigExpFloat.exactMul w.re w.re, AzBigExpFloat.exactMul w.im w.im]
+    pair
+      (AzBigExpFloat.sumQuotPrecRound
+        [AzBigExpFloat.exactMul z.re w.re, AzBigExpFloat.exactMul z.im w.im] den pRe mRe)
+      (AzBigExpFloat.sumQuotPrecRound
+        [AzBigExpFloat.exactMul z.im w.re, -AzBigExpFloat.exactMul z.re w.im] den pIm mIm)
+  else if z.isInfinite && w.isFinite then mulPrecRound z w.conj pRe pIm mRe mIm
   else if z.isFinite && w.isInfinite then (zero, .eq, .eq)
   else (nan, .eq, .eq)
 

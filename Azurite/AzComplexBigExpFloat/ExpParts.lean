@@ -13,6 +13,7 @@ public import Azurite.AzComplexBigExpFloat.Equiv.ExpSeries
 public import Azurite.AzBigExpFloat.Equiv.EnclConv
 public import Azurite.AzBigExpFloat.Equiv.SinCosBracket
 public import Azurite.AzBigExpFloat.Equiv.ExpApprox
+public import Azurite.AzBigExpFloat.Equiv.BetaWidth
 public import Azurite.Theory.Transcendental.ExpGaussian
 
 @[expose] public section
@@ -35,6 +36,9 @@ sum is never formed, only rounded, so a gap between the exponents of `c` and `A 
   the terms from degree `1` on, `e^a sin b` is `b` plus the terms from degree `2` on, and
   `e^a cos b − 1` is the series from degree `1` on.  The enclosure has a small *relative* error, so
   the almost complete cancellation in `e^a cos b − 1` near `a = b²/2` is harmless.
+* `e^a cos b − 1` can also be extremely close to a rounding boundary: for `a = 0` it is `−b²/2 + b⁴/24 − …`.
+  So a `(p + 1)`-bit approximation `t` of it (`expM1ReBoundary`) is taken for `c`, and the enclosure is
+  that of the difference from `t`, with a small error relative to the difference.
 * Otherwise it is the product of the brackets of `e^a` and of `cos b` or `sin b`, with `c = 0`, or
   `c = −1` for `e^a cos b − 1`.
 * If `a ≤ −(p + 70)` then `e^a cos b − 1` rounds like the same expression with `a` replaced by
@@ -310,6 +314,14 @@ theorem norm_le_normExp {a b : AzBigExpFloat} (ha : a.isFinite = true) (hb : b.i
       zpow_le_zpow_right₀ (by norm_num) (azInt_toInt_mono (le_max_right _ _))
     linarith
 
+theorem expOf_le_normExp (a b : AzBigExpFloat) : (expOf b).toInt ≤ (normExp a b).toInt := by
+  unfold normExp
+  rw [AzInt.toInt_add, AzInt.toInt_one]
+  split_ifs
+  · omega
+  · have := azInt_toInt_mono (le_max_right (expOf a) (expOf b))
+    omega
+
 theorem normExp_le_of_expIsSmall {a b : AzBigExpFloat} {p : ℕ} (h : expIsSmall a b p = true) :
     (normExp a b).toInt ≤ -1 := by
   have h1 := azInt_toInt_mono (of_decide_eq_true h)
@@ -317,32 +329,52 @@ theorem normExp_le_of_expIsSmall {a b : AzBigExpFloat} {p : ℕ} (h : expIsSmall
   omega
 
 theorem seriesEncl_eCv (im : Bool) (start : ℕ) {a b : AzBigExpFloat} (ha : a.isFinite = true)
-    (hb : b.isNormal = true) {p : ℕ} (hs : expIsSmall a b p = true) :
-    ECv (expSeriesEncl im start a b (normExp a b))
-      (expRest im start ((fval a : ℂ) + fval b * Complex.I)) := by
-  refine ⟨fun w => (60 * |expRest im start ((fval a : ℂ) + fval b * Complex.I)| + 64)
+    (hb : b.isNormal = true) {p : ℕ} (hs : expIsSmall a b p = true) {t : AzBigExpFloat}
+    (ht : t.isFinite = true) :
+    ECv (expSeriesEncl im start a b (normExp a b) t)
+      (expRest im start ((fval a : ℂ) + fval b * Complex.I) - fval t) := by
+  refine ⟨fun w => (60 * |expRest im start ((fval a : ℂ) + fval b * Complex.I) - fval t| + 64)
     * (1 / 2 : ℝ) ^ w, ?_, fun w hw => expSeriesEncl_spec im ha
-      ((isNormal_iff_isFinite_ne_zero b).mp hb).1 (normExp_le_of_expIsSmall hs)
-      (norm_le_normExp ha hb) (by omega)⟩
+      hb (normExp_le_of_expIsSmall hs) (expOf_le_normExp a b)
+      (norm_le_normExp ha hb) ht (by omega)⟩
   have h := (tendsto_pow_atTop_nhds_zero_of_lt_one (r := (1 / 2 : ℝ)) (by norm_num)
-    (by norm_num)).const_mul (60 * |expRest im start ((fval a : ℂ) + fval b * Complex.I)| + 64)
+    (by norm_num)).const_mul (60 * |expRest im start ((fval a : ℂ) + fval b * Complex.I) - fval t| + 64)
   rwa [mul_zero] at h
+
+/-- An approximation of the series from degree `1` on (the real part of `e^z − 1`) with `p + 1` bits: the
+only boundary of the rounding to `p` bits that this value can be extremely close to. -/
+def expM1ReBoundary (a b : AzBigExpFloat) (p : ℕ) : AzBigExpFloat :=
+  (setPrecRound (expSeriesEncl false 1 a b (normExp a b) zero (p + zivGuardBits)).1 (p + 1) .Nearest).1
+
+theorem isFinite_expM1ReBoundary {a b : AzBigExpFloat} (ha : a.isFinite = true)
+    (hb : b.isNormal = true) {p : ℕ} (hs : expIsSmall a b p = true) :
+    (expM1ReBoundary a b p).isFinite = true := by
+  obtain ⟨l, -, hl, -⟩ := expSeriesEncl_spec false (start := 1) ha hb (normExp_le_of_expIsSmall hs)
+    (expOf_le_normExp a b) (norm_le_normExp ha hb)
+    (t := zero) rfl (w := p + zivGuardBits) (by unfold zivGuardBits; omega)
+  have : NeZero (p + 1) := ⟨Nat.succ_ne_zero p⟩
+  unfold expM1ReBoundary
+  rw [setPrecRound_eq_roundVal hl]
+  obtain ⟨v, hv, -⟩ := roundVal_nearest_abs (p + 1) l
+  exact isFinite_of_toVal_coe hv
 
 /-! ### `e^a cos b` and `e^a sin b` -/
 
 /-- The bracket of `e^a cos b`: a float and an enclosure whose sum contains it. -/
 def expReData (a b : AzBigExpFloat) (p : ℕ) : AzBigExpFloat × (ℕ → Encl) :=
-  if expIsSmall a b p then (one, expSeriesEncl false 1 a b (normExp a b))
+  if expIsSmall a b p then (one, expSeriesEncl false 1 a b (normExp a b) zero)
   else (zero, prodEncl (expBracketAt a) (cosBracket b (expOf b)))
 
 /-- The bracket of `e^a sin b`. -/
 def expImData (a b : AzBigExpFloat) (p : ℕ) : AzBigExpFloat × (ℕ → Encl) :=
-  if expIsSmall a b p then (b, expSeriesEncl true 2 a b (normExp a b))
+  if expIsSmall a b p then (b, expSeriesEncl true 2 a b (normExp a b) zero)
   else (zero, prodEncl (expBracketAt a) (sinEncl b))
 
 /-- The bracket of `e^a cos b − 1`. -/
 def expM1ReData (a b : AzBigExpFloat) (p : ℕ) : AzBigExpFloat × (ℕ → Encl) :=
-  if expIsSmall a b p then (zero, expSeriesEncl false 1 a b (normExp a b))
+  if expIsSmall a b p then
+    let t := expM1ReBoundary a b p
+    (t, expSeriesEncl false 1 a b (normExp a b) t)
   else (-one, prodEncl (expBracketAt a) (cosBracket b (expOf b)))
 
 variable {a b : AzBigExpFloat}
@@ -360,8 +392,8 @@ theorem expReData_spec (ha : a.isFinite = true) (hb : b.isNormal = true) (p : �
       cv + x = Real.exp (fval a) * Real.cos (fval b) := by
   unfold expReData
   split_ifs with h
-  · refine ⟨1, _, toVal_one', seriesEncl_eCv false 1 ha hb h, ?_⟩
-    rw [expRest_re_one]; ring
+  · refine ⟨1, _, toVal_one', seriesEncl_eCv false 1 ha hb h (t := zero) rfl, ?_⟩
+    rw [expRest_re_one, show fval zero = 0 from rfl]; ring
   · exact ⟨0, _, by rw [toVal_zero, EReal.coe_zero],
       (expEncl_eCv ha).prod (Real.exp_pos _).le (cosEncl_eCv hb), zero_add _⟩
 
@@ -371,8 +403,8 @@ theorem expImData_spec (ha : a.isFinite = true) (hb : b.isNormal = true) (p : �
   unfold expImData
   split_ifs with h
   · refine ⟨fval b, _, toVal_of_isFinite ((isNormal_iff_isFinite_ne_zero b).mp hb).1,
-      seriesEncl_eCv true 2 ha hb h, ?_⟩
-    rw [expRest_im_two]; ring
+      seriesEncl_eCv true 2 ha hb h (t := zero) rfl, ?_⟩
+    rw [expRest_im_two, show fval zero = 0 from rfl]; ring
   · exact ⟨0, _, by rw [toVal_zero, EReal.coe_zero],
       (expEncl_eCv ha).prod (Real.exp_pos _).le (sinEncl_eCv hb), zero_add _⟩
 
@@ -381,8 +413,12 @@ theorem expM1ReData_spec (ha : a.isFinite = true) (hb : b.isNormal = true) (p : 
       cv + x = Real.exp (fval a) * Real.cos (fval b) - 1 := by
   unfold expM1ReData
   split_ifs with h
-  · refine ⟨0, _, by rw [toVal_zero, EReal.coe_zero], seriesEncl_eCv false 1 ha hb h, ?_⟩
-    rw [expRest_re_one]; ring
+  · have ht := isFinite_expM1ReBoundary ha hb h
+    dsimp only
+    generalize expM1ReBoundary a b p = t at ht
+    have hs := seriesEncl_eCv false 1 ha hb h ht
+    rw [expRest_re_one] at hs
+    exact ⟨fval t, _, toVal_of_isFinite ht, hs, by ring⟩
   · exact ⟨-1, _, toVal_neg_of_coe toVal_one',
       (expEncl_eCv ha).prod (Real.exp_pos _).le (cosEncl_eCv hb), by ring⟩
 
@@ -544,22 +580,15 @@ theorem roundVal_neg_one_add (p : ℕ) [NeZero p] (mode : RoundingMode) {s t : �
       (by rw [l1]; omega)
     all_goals rw [z1]; push_cast; constructor <;> nlinarith
 
-/-- **`e^a cos b − 1`, the real part of `e^(a + ib) − 1`, is correctly rounded.** -/
-theorem expM1RePrecRound_eq (ha : a.isFinite = true) (hb : b.isNormal = true) (p : ℕ) [NeZero p]
-    (mode : RoundingMode) : expM1RePrecRound a b ha hb p mode
-      = roundVal p mode (some ((Real.exp (fval a) * Real.cos (fval b) - 1 : ℝ) : EReal)) := by
-  rw [expM1RePrecRound, expM1ReCore_eq]
-  rcases (expM1ReClamp_spec ha p).2 with h | ⟨h1, h2⟩
-  · rw [h]
-  rw [h2]
-  have hcos : Real.cos (fval b) ≠ 0 := fun h => by
-    have := irrational_exp_mul_cos_fval ha hb
-    rw [h, mul_zero] at this
-    exact this.ne_zero rfl
+/-- For `x ≤ −(p + 70)`, `eˣ cos y − 1` rounds as at `−(p + 70)`. -/
+theorem roundVal_exp_mul_cos_sub_one_clamp (p : ℕ) [NeZero p] (mode : RoundingMode) {x y : ℝ}
+    (hcos : Real.cos y ≠ 0) (hx : x ≤ -((p : ℝ) + 70)) :
+    roundVal p mode (some ((Real.exp (-((p : ℝ) + 70)) * Real.cos y - 1 : ℝ) : EReal))
+      = roundVal p mode (some ((Real.exp x * Real.cos y - 1 : ℝ) : EReal)) := by
   have hE : ∀ x : ℝ, x ≤ -((p : ℝ) + 70) →
-      |Real.exp x * Real.cos (fval b)| < (1 / 2 : ℝ) ^ (p + 1) := fun x hx => by
+      |Real.exp x * Real.cos y| < (1 / 2 : ℝ) ^ (p + 1) := fun x hx => by
     rw [abs_mul, abs_of_pos (Real.exp_pos _)]
-    have e1 : Real.exp x * |Real.cos (fval b)| ≤ Real.exp x :=
+    have e1 : Real.exp x * |Real.cos y| ≤ Real.exp x :=
       mul_le_of_le_one_right (Real.exp_pos _).le (Real.abs_cos_le_one _)
     have e2 : Real.exp x ≤ Real.exp (-((p : ℝ) + 2)) := Real.exp_le_exp.mpr (by linarith)
     have e3 : Real.exp (-((p : ℝ) + 2)) = Real.exp (-1) ^ (p + 2) := by
@@ -574,13 +603,27 @@ theorem expM1RePrecRound_eq (ha : a.isFinite = true) (hb : b.isNormal = true) (p
     have e6 : (1 / 2 : ℝ) ^ (p + 2) < (1 / 2 : ℝ) ^ (p + 1) :=
       pow_lt_pow_right_of_lt_one₀ (by norm_num) (by norm_num) (by omega)
     linarith
-  have key := roundVal_neg_one_add p mode (hE _ le_rfl) (hE _ h1)
-    (by have h0 := mul_pos (Real.exp_pos (-((p : ℝ) + 70))) (Real.exp_pos (fval a))
-        have h3 : 0 < Real.cos (fval b) * Real.cos (fval b) := mul_self_pos.mpr hcos
+  have key := roundVal_neg_one_add p mode (hE _ le_rfl) (hE _ hx)
+    (by have h0 := mul_pos (Real.exp_pos (-((p : ℝ) + 70))) (Real.exp_pos x)
+        have h3 : 0 < Real.cos y * Real.cos y := mul_self_pos.mpr hcos
         have := mul_pos h0 h3
         linarith)
   rw [show ∀ x : ℝ, x - 1 = -1 + x from fun x => by ring, show ∀ x : ℝ, x - 1 = -1 + x from
     fun x => by ring]
   exact key
+
+/-- **`e^a cos b − 1`, the real part of `e^(a + ib) − 1`, is correctly rounded.** -/
+theorem expM1RePrecRound_eq (ha : a.isFinite = true) (hb : b.isNormal = true) (p : ℕ) [NeZero p]
+    (mode : RoundingMode) : expM1RePrecRound a b ha hb p mode
+      = roundVal p mode (some ((Real.exp (fval a) * Real.cos (fval b) - 1 : ℝ) : EReal)) := by
+  rw [expM1RePrecRound, expM1ReCore_eq]
+  rcases (expM1ReClamp_spec ha p).2 with h | ⟨h1, h2⟩
+  · rw [h]
+  rw [h2]
+  have hcos : Real.cos (fval b) ≠ 0 := fun h => by
+    have := irrational_exp_mul_cos_fval ha hb
+    rw [h, mul_zero] at this
+    exact this.ne_zero rfl
+  exact roundVal_exp_mul_cos_sub_one_clamp p mode hcos h1
 
 end Azurite.AzBigExpFloat

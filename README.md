@@ -164,7 +164,8 @@ Azurite/
   UInt64/                        limb-level helpers with toNat semantics
   AzNat/ AzInt/ AzRat/           multi-precision naturals, integers, rationals
   AzBigExpFloat/                       arbitrary-precision floats, correctly rounded functions
-  AzComplexBigExpFloat/                complex floats (arithmetic, components correctly rounded)
+  AzComplexBigExpFloat/                complex floats, unbounded exponents (parts correctly rounded)
+  AzComplexFloat/                      complex floats, bounded exponents, signed zeros
   AzZMod/ AzZModPow2/ AzPolyMod/ residue rings ℤ/m, ℤ/2^k, R[x]/(f)
   AzPolynomial/ AzMvPolynomial/  polynomials in one and several variables
   AzPolynomialQ/ AzRationalFunction/ AzMvRationalFunction/

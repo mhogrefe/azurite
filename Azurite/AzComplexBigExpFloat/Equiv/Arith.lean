@@ -11,6 +11,7 @@ module
 
 public import Azurite.AzComplexBigExpFloat.Equiv.Lift
 public import Azurite.AzBigExpFloat.Equiv.Shift
+public import Azurite.AzBigExpFloat.Equiv.SumQuot
 public import Azurite.AzBigExpFloat.Equiv.SinCos
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
@@ -96,12 +97,11 @@ noncomputable def sqr (v : CVal) : CVal := mul v v
 
 open Classical in
 /-- Division: undefined for the divisor `0`; the complex quotient for finite operands; for an infinity
-and a finite divisor `w`, `∞` times the product of `annexG v` and the conjugate of `w`; `0` for a finite
-dividend and an infinity; undefined otherwise. -/
+and a finite divisor `w`, the product with the conjugate of `w`; `0` for a finite dividend and an infinity; undefined otherwise. -/
 noncomputable def div (v w : CVal) : CVal :=
   if w = CVal.ofComplex 0 then (none, none)
   else if IsFin v ∧ IsFin w then CVal.ofComplex (val v / val w)
-  else if IsInf v ∧ IsFin w then infMul (annexG v * (starRingEnd ℂ) (val w))
+  else if IsInf v ∧ IsFin w then mul v (CVal.ofComplex ((starRingEnd ℂ) (val w)))
   else if IsFin v ∧ IsInf w then CVal.ofComplex 0
   else (none, none)
 
@@ -537,27 +537,24 @@ theorem divPrecRound_eq_liftC₂ (z w : AzComplexBigExpFloat) :
       intro h
       obtain ⟨h1, h2⟩ := mul_self_add_mul_self_eq_zero.mp h
       exact hw0 (Complex.ext h1 h2)
-    have hden : (exactAdd (exactMul w.re w.re) (exactMul w.im w.im)).toVal
-        = some ((fval w.re * fval w.re + fval w.im * fval w.im : ℝ) : EReal) := by
-      rw [toVal_exactAdd (isFinite_exactMul hw1 hw1) (isFinite_exactMul hw2 hw2),
-        fval_exactMul hw1 hw1, fval_exactMul hw2 hw2]
-    have hnr : (exactAdd (exactMul z.re w.re) (exactMul z.im w.im)).toVal
-        = some ((fval z.re * fval w.re + fval z.im * fval w.im : ℝ) : EReal) := by
-      rw [toVal_exactAdd (isFinite_exactMul hz1 hw1) (isFinite_exactMul hz2 hw2),
-        fval_exactMul hz1 hw1, fval_exactMul hz2 hw2]
-    have hni : (exactSub (exactMul z.im w.re) (exactMul z.re w.im)).toVal
-        = some ((fval z.im * fval w.re - fval z.re * fval w.im : ℝ) : EReal) := by
-      unfold exactSub
-      have hf : (-(exactMul z.re w.im)).isFinite = true :=
-        isFinite_of_toVal_coe (toVal_neg_finite (isFinite_exactMul hz1 hw2))
-      rw [toVal_exactAdd (isFinite_exactMul hz2 hw1) hf, fval_exactMul hz2 hw1,
-        fval_of_toVal_coe (toVal_neg_finite (isFinite_exactMul hz1 hw2)), fval_exactMul hz1 hw2,
-        sub_eq_add_neg]
+    have hf : ∀ {x y : AzBigExpFloat}, x.isFinite = true → y.isFinite = true → AllFinite [x, y] :=
+      fun hx hy a ha => by
+        rcases List.mem_cons.mp ha with rfl | ha
+        · exact hx
+        · rw [List.mem_singleton.mp ha]; exact hy
+    have hs : ∀ x y : AzBigExpFloat, realSum [x, y] = fval x + fval y := fun x y => by
+      rw [realSum_cons, realSum_cons, realSum_nil, add_zero]
+    have hn := toVal_neg_finite (isFinite_exactMul hz1 hw2)
+    have hD0 : 0 < realSum [exactMul w.re w.re, exactMul w.im w.im] := by
+      rw [hs, fval_exactMul hw1 hw1, fval_exactMul hw2 hw2]
+      exact lt_of_le_of_ne (add_nonneg (mul_self_nonneg _) (mul_self_nonneg _)) hD.symm
+    have hfD := hf (isFinite_exactMul hw1 hw1) (isFinite_exactMul hw2 hw2)
     dsimp only
-    rw [divPrecRound_eq_liftVal₂, divPrecRound_eq_liftVal₂]
-    unfold liftVal₂
-    rw [hden, hnr, hni, Option.bind_some, Option.bind_some, Option.bind_some, Option.bind_some,
-      Spec.div_coe_coe _ _ hD, Spec.div_coe_coe _ _ hD]
+    rw [sumQuotPrecRound_eq (hf (isFinite_exactMul hz1 hw1) (isFinite_exactMul hz2 hw2)) hfD hD0,
+      sumQuotPrecRound_eq (hf (isFinite_exactMul hz2 hw1) (isFinite_of_toVal_coe hn)) hfD hD0]
+    simp only [hs, fval_exactMul hz1 hw1, fval_exactMul hz2 hw2, fval_exactMul hz2 hw1,
+      fval_exactMul hw1 hw1, fval_exactMul hw2 hw2, fval_of_toVal_coe hn, fval_exactMul hz1 hw2,
+      ← sub_eq_add_neg]
     have h1 : (toComplex z / toComplex w).re
         = (fval z.re * fval w.re + fval z.im * fval w.im)
           / (fval w.re * fval w.re + fval w.im * fval w.im) := by
@@ -580,14 +577,10 @@ theorem divPrecRound_eq_liftC₂ (z w : AzComplexBigExpFloat) :
     rw [hz, hw, Bool.and_self, ite_eq_left rfl,
       ite_eq_left ⟨(isInf_toCVal z).mpr hz, (isFin_toCVal w).mpr hw⟩]
     obtain ⟨hw1, hw2⟩ := (isFinite_iff w).mp hw
-    have hc : w.conj.isFinite = true := (isFinite_iff _).mpr
-      ⟨hw1, isFinite_of_toVal_coe (toVal_neg_finite hw2)⟩
-    have hv : toComplex w.conj = (starRingEnd ℂ) (toComplex w) := by
-      apply Complex.ext
-      · rfl
-      · rw [Complex.conj_im]; exact fval_of_toVal_coe (toVal_neg_finite hw2)
-    rw [infMul_eq (annexG_spec z).1 hc pRe pIm mRe mIm, (annexG_spec z).2, hv, toCVal_of_isFinite hw,
-      CSpec.val_ofComplex]
+    have hv : toCVal w.conj = CVal.ofComplex ((starRingEnd ℂ) (toComplex w)) := by
+      refine Prod.ext (toVal_of_isFinite hw1) ?_
+      exact toVal_neg_finite hw2
+    rw [mulPrecRound_eq_liftC₂, liftC₂, hv, toCVal_of_isFinite hw, CSpec.val_ofComplex]
   have l2 : (z.isInfinite && w.isFinite) = false := by
     rw [← Bool.not_eq_true, Bool.and_eq_true]; exact h2
   have r2 : ¬ (CSpec.IsInf (toCVal z) ∧ CSpec.IsFin (toCVal w)) := by

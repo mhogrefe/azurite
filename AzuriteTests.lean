@@ -229,6 +229,17 @@ import Azurite.AzBigExpFloat.Tests.WrightOmega
 import Azurite.AzBigExpFloat.Tests.WrightOmegaRat
 import Azurite.AzComplexBigExpFloat.Tests.Arith
 import Azurite.AzComplexBigExpFloat.Tests.Exp
+import Azurite.AzComplexBigExpFloat.Tests.ExpGaussianRat
+import Azurite.AzComplexBigExpFloat.Tests.GaussianRat
+import Azurite.AzComplexBigExpFloat.Tests.Ln
+import Azurite.AzComplexBigExpFloat.Tests.Sqrt
+import Azurite.AzComplexFloat.Tests.Arith
+import Azurite.AzComplexFloat.Tests.Exp
+import Azurite.AzComplexFloat.Tests.GaussianRat
+import Azurite.AzComplexFloat.Tests.Limits
+import Azurite.AzComplexFloat.Tests.Ln
+import Azurite.AzComplexFloat.Tests.Sqrt
+import Azurite.AzComplexFloat.Tests.ToString
 import Azurite.AzFloat.Tests.Compound
 import Azurite.AzFloat.Tests.Core
 import Azurite.AzFloat.Tests.Elementary

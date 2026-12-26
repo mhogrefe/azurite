@@ -17,6 +17,8 @@ public import Azurite.AzNat.Equiv.Combinatorics.Binomial
 public import Azurite.AzNat.Equiv.Combinatorics.RisingFallingFactorial
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 @[expose] public section
 
@@ -196,6 +198,72 @@ theorem abs_expRest_tail (im : Bool) {z : ℂ} {t : ℝ} (hz : ‖z‖ ≤ t) (h
         mul_le_mul_of_nonneg_left hc (by positivity)
     _ ≤ t ^ n := by rw [mul_one]; exact pow_le_pow_left₀ (norm_nonneg _) hz n
 
+/-- The derivative of the exponential without its first `k + 1` terms is the one without `k` terms. -/
+theorem hasDerivAt_exp_sub_sum (k : ℕ) (w : ℂ) :
+    HasDerivAt (fun w : ℂ => Complex.exp w - ∑ m ∈ range (k + 1), w ^ m / (m ! : ℂ))
+      (Complex.exp w - ∑ m ∈ range k, w ^ m / (m ! : ℂ)) w := by
+  refine (Complex.hasDerivAt_exp w).sub ?_
+  induction k with
+  | zero => simpa using hasDerivAt_const w (1 : ℂ)
+  | succ k ih =>
+    have h := (hasDerivAt_pow (k + 1) w).div_const ((k + 1)! : ℂ)
+    have e : ((k + 1 : ℕ) : ℂ) * w ^ (k + 1 - 1) / ((k + 1)! : ℂ) = w ^ k / (k ! : ℂ) := by
+      rw [Nat.factorial_succ, Nat.add_sub_cancel]
+      have h1 : ((k + 1 : ℕ) : ℂ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero k
+      push_cast at h1 ⊢
+      rw [mul_div_mul_left _ _ h1]
+    rw [e] at h
+    have h2 := ih.add h
+    rw [← sum_range_succ] at h2
+    refine h2.congr_of_eventuallyEq (Filter.Eventually.of_forall fun v => ?_)
+    show ∑ m ∈ range (k + 1 + 1), v ^ m / (m ! : ℂ) = _
+    rw [sum_range_succ]
+    rfl
+
+/-- **The tail of the imaginary part has a factor `b`.** -/
+theorem abs_im_exp_tail {x y t : ℝ} (hz : ‖(x : ℂ) + y * Complex.I‖ ≤ t) (ht : t ≤ 1) {k : ℕ}
+    (hk : 2 ≤ k) :
+    |(Complex.exp ((x : ℂ) + y * Complex.I)
+      - ∑ m ∈ range (k + 1), ((x : ℂ) + y * Complex.I) ^ m / (m ! : ℂ)).im| ≤ |y| * t ^ k := by
+  set z := (x : ℂ) + y * Complex.I with hzd
+  set E : ℂ → ℂ := fun w => Complex.exp w - ∑ m ∈ range (k + 1), w ^ m / (m ! : ℂ) with hE
+  have ht0 : 0 ≤ t := (norm_nonneg _).trans hz
+  have hx : (x : ℂ) ∈ Metric.closedBall (0 : ℂ) t := by
+    rw [mem_closedBall_zero_iff, Complex.norm_real, Real.norm_eq_abs]
+    refine le_trans ?_ hz
+    have := Complex.abs_re_le_norm z
+    simpa [hzd] using this
+  have hz' : z ∈ Metric.closedBall (0 : ℂ) t := mem_closedBall_zero_iff.mpr hz
+  have hb : ∀ w ∈ Metric.closedBall (0 : ℂ) t,
+      ‖Complex.exp w - ∑ m ∈ range k, w ^ m / (m ! : ℂ)‖ ≤ t ^ k := fun w hw => by
+    have hw' : ‖w‖ ≤ t := mem_closedBall_zero_iff.mp hw
+    have h := Complex.exp_bound (hw'.trans ht) (n := k) (by omega)
+    refine h.trans ?_
+    have h1 : ((k.succ : ℕ) : ℝ) * ((k ! : ℝ) * k)⁻¹ ≤ 1 := by
+      have hk1 : (2 : ℝ) ≤ k := by exact_mod_cast hk
+      have hf : (2 : ℝ) ≤ k ! := by exact_mod_cast (Nat.factorial_le hk)
+      rw [← div_eq_mul_inv, div_le_one (by positivity)]
+      push_cast
+      nlinarith
+    calc ‖w‖ ^ k * (((k.succ : ℕ) : ℝ) * ((k ! : ℝ) * k)⁻¹) ≤ ‖w‖ ^ k * 1 :=
+          mul_le_mul_of_nonneg_left h1 (by positivity)
+      _ ≤ t ^ k := by rw [mul_one]; exact pow_le_pow_left₀ (norm_nonneg _) hw' _
+  have hmv := (convex_closedBall (0 : ℂ) t).norm_image_sub_le_of_norm_hasDerivWithin_le
+    (fun w _ => (hasDerivAt_exp_sub_sum k w).hasDerivWithinAt) hb hx hz'
+  have hreal : (E x).im = 0 := by
+    have : E x = ((Real.exp x - ∑ m ∈ range (k + 1), x ^ m / (m ! : ℝ) : ℝ) : ℂ) := by
+      rw [hE]; push_cast; rfl
+    rw [this, Complex.ofReal_im]
+  have hd : ‖z - (x : ℂ)‖ = |y| := by
+    rw [hzd, add_sub_cancel_left, norm_mul, Complex.norm_I, mul_one, Complex.norm_real,
+      Real.norm_eq_abs]
+  rw [hd, mul_comm] at hmv
+  have him : (E z).im = (E z - E x).im := by
+    rw [Complex.sub_im (E z) (E x), hreal, sub_zero]
+  calc |(E z).im| = |(E z - E x).im| := by rw [← him]
+    _ ≤ ‖E z - E x‖ := Complex.abs_im_le_norm _
+    _ ≤ |y| * t ^ k := hmv
+
 theorem expSeriesCount_tail {g : AzInt} (hg : g.toInt ≤ -1) (start w : ℕ) :
     ((2 : ℝ) ^ g.toInt) ^ (start + expSeriesCount g w) ≤ (1 / 2 : ℝ) ^ w := by
   have hm1 : 1 ≤ negExpNat g ∧ (negExpNat g : ℤ) ≤ -g.toInt := by
@@ -271,21 +339,66 @@ theorem expSeries_arith {F u T v s s₁ s₂ q₁ q₂ r₁ r₂ : ℝ} (hF0 : 0
   refine ⟨by linarith, by linarith, ?_⟩
   linarith
 
+/-- **The bound of the tail**, for both parts. -/
+theorem expSeriesTail_spec (im : Bool) {start : ℕ} (hb : b.isNormal = true) {g : AzInt}
+    (hg : g.toInt ≤ -1) (hbg : (expOf b).toInt ≤ g.toInt) {x : ℝ}
+    (hz : ‖(x : ℂ) + fval b * Complex.I‖ ≤ (2 : ℝ) ^ g.toInt) (w : ℕ) :
+    |expRest im start ((x : ℂ) + fval b * Complex.I) - ∑ i ∈ range (expSeriesCount g w),
+      cPart im (((x : ℂ) + fval b * Complex.I) ^ (start + i)) / (start + i)!|
+        ≤ (2 : ℝ) ^ (expSeriesTail im b g (start + expSeriesCount g w)).toInt ∧
+      (2 : ℝ) ^ (expSeriesTail im b g (start + expSeriesCount g w)).toInt ≤ (1 / 2 : ℝ) ^ w := by
+  have hM : 5 ≤ expSeriesCount g w := by unfold expSeriesCount; exact Nat.le_add_left _ _
+  have hc := expSeriesCount_tail hg start w
+  set M := expSeriesCount g w with hMd
+  have ht1 : (2 : ℝ) ^ g.toInt ≤ 1 := zpow_le_one_of_nonpos₀ (by norm_num) (by omega)
+  cases im with
+  | false =>
+    have e : (expSeriesTail false b g (start + M)).toInt = g.toInt * ((start + M : ℕ) : ℤ) := by
+      unfold expSeriesTail
+      rw [ite_eq_right Bool.false_ne_true, AzInt.toInt_mul, AzNat.toInt_toAzInt, AzNat.toNat_ofNat]
+    rw [e, zpow_mul, zpow_natCast]
+    exact ⟨abs_expRest_tail false hz ht1 start M (by omega), hc⟩
+  | true =>
+    obtain ⟨k, hk⟩ : ∃ k, start + M = k + 1 := ⟨start + M - 1, by omega⟩
+    have e : (expSeriesTail true b g (start + M)).toInt = (expOf b).toInt + g.toInt * (k : ℤ) := by
+      unfold expSeriesTail
+      rw [ite_eq_left rfl, AzInt.toInt_add, AzInt.toInt_mul, AzNat.toInt_toAzInt, AzNat.toNat_ofNat, hk,
+        Nat.add_sub_cancel]
+    have hpow : (0 : ℝ) < ((2 : ℝ) ^ g.toInt) ^ k := by positivity
+    rw [e, zpow_add₀ (by norm_num), zpow_mul, zpow_natCast]
+    refine ⟨?_, ?_⟩
+    · have h := abs_im_exp_tail hz ht1 (k := k) (by omega)
+      have hdiv : ∀ z : ℂ, ∀ n : ℕ, cPart true (z ^ n) / n ! = cPart true (z ^ n / (n ! : ℂ)) :=
+        fun z n => by rw [div_eq_inv_mul, div_eq_inv_mul, ← cPart_ofReal_mul]; push_cast; rfl
+      have e2 : expRest true start ((x : ℂ) + fval b * Complex.I) - ∑ i ∈ range M,
+          cPart true (((x : ℂ) + fval b * Complex.I) ^ (start + i)) / (start + i)!
+          = (Complex.exp ((x : ℂ) + fval b * Complex.I)
+            - ∑ m ∈ range (k + 1), ((x : ℂ) + fval b * Complex.I) ^ m / (m ! : ℂ)).im := by
+        rw [← hk, show ∀ c : ℂ, c.im = cPart true c from fun c => by simp [cPart], cPart_sub, cPart_sum,
+          sum_range_add, expRest, sub_sub]
+        simp only [hdiv]
+      rw [e2]
+      exact h.trans (mul_le_mul_of_nonneg_right (abs_fval_bounds hb).2.le hpow.le)
+    · refine le_trans ?_ hc
+      rw [hk, pow_succ']
+      exact mul_le_mul_of_nonneg_right (zpow_le_zpow_right₀ (by norm_num) hbg) hpow.le
+
 /-- **The enclosure of the series.** -/
-theorem expSeriesEncl_spec (im : Bool) {start : ℕ} (ha : a.isFinite = true) (hb : b.isFinite = true)
-    {g : AzInt} (hg : g.toInt ≤ -1)
-    (hz : ‖(fval a : ℂ) + fval b * Complex.I‖ ≤ (2 : ℝ) ^ g.toInt) {w : ℕ} (hw : 1 ≤ w) :
-    AEncl (expSeriesEncl im start a b g w)
-      (expRest im start ((fval a : ℂ) + fval b * Complex.I))
-      ((60 * |expRest im start ((fval a : ℂ) + fval b * Complex.I)| + 64) * (1 / 2 : ℝ) ^ w) := by
+theorem expSeriesEncl_spec (im : Bool) {start : ℕ} (ha : a.isFinite = true) (hbn : b.isNormal = true)
+    {g : AzInt} (hg : g.toInt ≤ -1) (hbg : (expOf b).toInt ≤ g.toInt)
+    (hz : ‖(fval a : ℂ) + fval b * Complex.I‖ ≤ (2 : ℝ) ^ g.toInt) {t : AzBigExpFloat}
+    (htf : t.isFinite = true) {w : ℕ} (hw : 1 ≤ w) :
+    AEncl (expSeriesEncl im start a b g t w)
+      (expRest im start ((fval a : ℂ) + fval b * Complex.I) - fval t)
+      ((60 * |expRest im start ((fval a : ℂ) + fval b * Complex.I) - fval t| + 64)
+        * (1 / 2 : ℝ) ^ w) := by
   have : NeZero w := ⟨by omega⟩
+  have hb := ((isNormal_iff_isFinite_ne_zero b).mp hbn).1
+  obtain ⟨htl, hTu⟩ := expSeriesTail_spec im (start := start) hbn hg hbg hz w
   set z := (fval a : ℂ) + fval b * Complex.I with hzdef
-  set v := expRest im start z with hv
+  set v := expRest im start z - fval t with hv
   set M := expSeriesCount g w with hM
   set u := (1 / 2 : ℝ) ^ w with hu
-  set t := (2 : ℝ) ^ g.toInt with ht
-  have ht0 : 0 < t := by positivity
-  have ht1 : t ≤ 1 := zpow_le_one_of_nonpos₀ (by norm_num) (by omega)
   have hu0 : 0 < u := by positivity
   have hu1 : u ≤ 1 / 2 := by
     calc u ≤ (1 / 2 : ℝ) ^ 1 := pow_le_pow_of_le_one (by norm_num) (by norm_num) hw
@@ -294,22 +407,36 @@ theorem expSeriesEncl_spec (im : Bool) {start : ℕ} (ha : a.isFinite = true) (h
     rw [hM]; unfold expSeriesCount; generalize w / negExpNat g = k; omega
   set F : ℝ := ((start + M - 1)! : ℝ) with hF
   have hF0 : 0 < F := by positivity
-  set s := ∑ i ∈ range M, cPart im (z ^ (start + i)) / (start + i)! with hs
-  set T := t ^ (start + M) with hT
+  set s := ∑ i ∈ range M, cPart im (z ^ (start + i)) / (start + i)! - fval t with hs
+  set T := (2 : ℝ) ^ (expSeriesTail im b g (start + M)).toInt with hT
   have hT0 : 0 < T := by positivity
-  have hTu : T ≤ u := expSeriesCount_tail hg start w
-  have htail : |v - s| ≤ T := abs_expRest_tail im hz ht1 start M hM2
+  have htail : |v - s| ≤ T := by
+    rw [hv, hs, sub_sub_sub_cancel_right]
+    exact htl
   obtain ⟨ht1', ht2'⟩ := abs_le.mp htail
   -- the values of the ingredients
-  have hL : ∀ mode, sumPrecRound (expSeriesTerms im start M a b) w mode
-      = roundVal w mode (some ((F * s : ℝ) : EReal)) := fun mode => by
-    rw [sumPrecRound_eq, Spec.sum_of_isFinite (isFinite_expSeriesTerms im start M ha hb),
-      realSum_expSeriesTerms im start M ha hb]
   have hFv : (ofAzNat (AzNat.factorial (start + M - 1))).toVal = some (F : EReal) := by
     rw [toVal_ofAzNat, AzNat.toNat_factorial]
-  have hTv : (powerOf2 (g * (AzNat.ofNat (start + M)).toAzInt)).toVal = some (T : EReal) := by
-    rw [toVal_powerOf2, AzInt.toInt_mul, AzNat.toInt_toAzInt, AzNat.toNat_ofNat, zpow_mul,
-      zpow_natCast]
+  have hFt := toVal_neg_of_coe (toVal_exactMul_coe hFv (toVal_of_isFinite htf))
+  unfold expSeriesEncl
+  dsimp only
+  rw [← hM]
+  generalize hLdef : -exactMul (ofAzNat (AzNat.factorial (start + M - 1))) t ::
+    expSeriesTerms im start M a b = L
+  have hL : ∀ mode, sumPrecRound L w mode = roundVal w mode (some ((F * s : ℝ) : EReal)) :=
+    fun mode => by
+    have hfin : ∀ x ∈ L, x.isFinite = true := fun x hx => by
+      rw [← hLdef] at hx
+      rcases List.mem_cons.mp hx with rfl | hx
+      · exact isFinite_of_toVal_coe hFt
+      · exact isFinite_expSeriesTerms im start M ha hb x hx
+    have hsum : realSum L = F * s := by
+      rw [← hLdef, realSum_cons, fval_of_toVal_coe hFt, realSum_expSeriesTerms im start M ha hb, hs]
+      ring
+    rw [sumPrecRound_eq, Spec.sum_of_isFinite hfin, hsum]
+  generalize ofAzNat (AzNat.factorial (start + M - 1)) = Ff at hFv
+  have hTv : (powerOf2 (expSeriesTail im b g (start + M))).toVal = some (T : EReal) := by
+    rw [toVal_powerOf2]
   obtain ⟨s₁, hs₁, h1a, h1b⟩ := roundVal_floor_abs w (F * s)
   obtain ⟨s₂, hs₂, h2a, h2b⟩ := roundVal_ceiling_abs w (F * s)
   rw [← hL] at hs₁ hs₂
