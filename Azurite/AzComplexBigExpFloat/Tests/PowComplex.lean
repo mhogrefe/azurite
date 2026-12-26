@@ -73,3 +73,53 @@ private def check (l : String) : Bool :=
 #guard check "D 1 -7 8371589123192905 -10 3 -45 1 1 -346 -13 lt 714397746508087689 -66 lt"
 #guard check "N 339 -8 2861610866270569 -29 -339 -36 1 -2 -257 -9 gt -1039033226626900528 -61 gt"
 #guard check "D -1 -14 -3 0 -1 0 -3 0 -483 -20 lt -873256767087869597 -68 lt"
+
+/-! ## Extremely small parts -/
+
+private def ep : AzBigExpFloat := .powerOf2 (AzInt.ofInt (-10 ^ 22))
+private def fp : AzBigExpFloat := .powerOf2 (AzInt.ofInt (-10 ^ 30))
+private def ml (x y : AzBigExpFloat) : AzBigExpFloat := .exactMul x y
+
+/-- Is the part `r`, computed by `f`, just below (`.lt`) or above (`.gt`) `t`, or equal to it? -/
+private def near (f : RoundingMode → AzBigExpFloat × Ordering) (t : AzBigExpFloat) : Option Ordering :=
+  let (a, oa) := f .Floor
+  let (b, ob) := f .Ceiling
+  if a.eqIEEE t && b.eqIEEE t then (if oa == .eq then some .eq else none)
+  else if b.eqIEEE t && a.lt t && ob == .gt && oa == .lt then some .lt
+  else if a.eqIEEE t && t.lt b && ob == .gt && oa == .lt then some .gt
+  else none
+
+/-- The position of a part relative to `t`, with 10 bits. -/
+private def pos (sn : Bool) (a b u v t : AzBigExpFloat) : Option Ordering :=
+  if ha : a.isFinite = true then
+    if hb : b.isFinite = true then
+      if hu : u.isFinite = true then
+        if hv : v.isNormal = true then
+          if h0 : a.isNormal = true ∨ b.isNormal = true then
+            near (cpowNonrealPart sn a b u v ha hb hu hv
+              (h0.imp fval_normal_ne_zero fval_normal_ne_zero) 10) t
+          else none
+        else none
+      else none
+    else none
+  else none
+
+-- `(1 + ei)^i = 1 − e + (e²/2 − e³/2) i`
+#guard pos false one ep zero one one == some .lt
+#guard pos true one ep zero one (ml (F 1 (-1)) (ml ep ep)) == some .lt
+-- `(1 + ei)^(2 − ei) = 1 + e⁴/6 + (2e + 3e³/2) i`
+#guard pos false one ep two (-ep) one == some .gt
+#guard pos true one ep two (-ep) (ml two ep) == some .gt
+-- `(1 + ei)^(1 + ei) = 1 − e² + (e − e³/2) i`
+#guard pos false one ep one ep one == some .lt
+#guard pos true one ep one ep ep == some .lt
+-- `3^(2 + ei)`, `(1 + i)^(2 + ei)`, `i^(2 + ei)`
+#guard pos false (F 3 0) zero two ep (F 9 0) == some .lt
+#guard pos true one one two ep two == some .lt
+#guard pos false zero one two ep (-one) == some .gt
+#guard pos true zero one two ep zero == some .eq
+-- two scales: `(1 + ei)^(e + fi)` and `(1 + fi)^(1 + ei)`
+#guard pos false one ep ep fp one == some .gt
+#guard pos true one ep ep fp (ml ep ep) == some .lt
+#guard pos false one fp one ep one == some .lt
+#guard pos true one fp one ep fp == some .lt

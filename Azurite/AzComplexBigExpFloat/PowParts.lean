@@ -9,7 +9,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 module
 
-public import Azurite.AzBigExpFloat.ExpPolar
+public import Azurite.AzBigExpFloat.SmallEncl
 public import Azurite.AzComplexBigExpFloat.LnParts
 public import Azurite.Theory.Transcendental.CpowGaussian
 
@@ -25,7 +25,6 @@ For a finite `z = a + bi ≠ 0` with `L = ln |z|` and `θ = arg z`, and `w = (u 
 
 * `argEncl`: `θ` in `(−π, π]`, also on the axes.
 * `cpowEncl`: a part of `z ^ w` (`cpowEncl_eCv`).
-* `cpowPartPrecRound`: a part that is irrational, correctly rounded by a certified loop.
 -/
 
 namespace Azurite.AzBigExpFloat
@@ -71,21 +70,6 @@ theorem piBracket_eCv : ECv piBracket Real.pi :=
     obtain ⟨l, h, hl, hh, -, h1, h2, h3⟩ := piBracket_spec_width hw
     exact ⟨l, h, hl, hh, h1.le, h2, h3⟩⟩
 
-theorem ECv.half {A : ℕ → Encl} {x : ℝ} (hA : ECv A x) : ECv (fun w => Encl.half (A w)) (x / 2) := by
-  obtain ⟨ε, hε, h⟩ := hA
-  refine ⟨fun w => ε w / 2, by simpa using hε.div_const 2, fun w hw => ?_⟩
-  obtain ⟨lo, hi, hlo, hhi, h1, h2, h3⟩ := h w hw
-  have hs : ∀ {y : AzBigExpFloat} {r : ℝ}, y.toVal = some (r : EReal) →
-      (y <<< AzInt.ofInt (-1)).toVal = some ((r / 2 : ℝ) : EReal) := fun {y r} hy => by
-    rw [toVal_shiftLeft_of_toVal hy, AzInt.toInt_ofInt, zpow_neg_one, ← div_eq_mul_inv]
-  exact ⟨lo / 2, hi / 2, hs hlo, hs hhi, by linarith, by linarith, by linarith⟩
-
-theorem ECv.neg {A : ℕ → Encl} {x : ℝ} (hA : ECv A x) : ECv (fun w => (-(A w).2, -(A w).1)) (-x) := by
-  obtain ⟨ε, hε, h⟩ := hA
-  refine ⟨ε, hε, fun w hw => ?_⟩
-  obtain ⟨lo, hi, hlo, hhi, h1, h2, h3⟩ := h w hw
-  exact ⟨-hi, -lo, toVal_neg_of_coe hhi, toVal_neg_of_coe hlo, by linarith, by linarith, by linarith⟩
-
 theorem argEncl_eCv (ha : a.isFinite = true) (hb : b.isFinite = true)
     (h0 : fval a ≠ 0 ∨ fval b ≠ 0) : ECv (argEncl a b) (Complex.arg ⟨fval a, fval b⟩) := by
   have hz : ∀ {x : AzBigExpFloat}, x.isFinite = true → (x.isZero = true ↔ fval x = 0) := fun {x} hx => by
@@ -122,7 +106,7 @@ theorem argEncl_eCv (ha : a.isFinite = true) (hb : b.isFinite = true)
         · rw [Complex.arg_eq_neg_pi_div_two_iff.mpr ⟨ha0, h⟩, abs_neg, abs_of_pos (by positivity)]
         · rw [Complex.arg_eq_pi_div_two_iff.mpr ⟨ha0, h⟩, abs_of_pos (by positivity)]
       rw [e]
-      exact piBracket_eCv.half
+      exact piBracket_eCv.halfEncl
     · have haz : ¬ a.isZero = true := fun h => ha0 ((hz ha).mp h)
       simp only [haz, Bool.false_eq_true, ↓reduceIte]
       have hn : ∀ {x : AzBigExpFloat}, x.isFinite = true → fval x ≠ 0 → x.isNormal = true := fun {x} hx h =>
@@ -145,7 +129,7 @@ theorem argEncl_eCv (ha : a.isFinite = true) (hb : b.isFinite = true)
   rw [hE]
   by_cases hs : b.isNegative = true
   · simp only [hs, ↓reduceIte]
-    have := hTv.neg
+    have := hTv.negEncl
     rwa [abs_of_neg (Complex.arg_neg_iff.mpr (hnb.1 hs)), neg_neg] at this
   · simp only [hs, Bool.false_eq_true, ↓reduceIte]
     rwa [abs_of_nonneg (Complex.arg_nonneg_iff.mpr (hnb.2 (by simpa using hs)))] at hTv
@@ -185,30 +169,5 @@ theorem cpowEncl_eCv (ha : a.isFinite = true) (hb : b.isFinite = true) (h0 : fva
       = (fval v * L + fval u * θ) / fval d := fun L θ => by ring
   rw [e1, e2]
   cases sn <;> rfl
-
-/-- A part of `z ^ w` that is irrational, rounded to precision `p` with `mode`, and the comparison with the
-exact value. -/
-def cpowPartPrecRound (a b u v d : AzBigExpFloat) (ha : a.isFinite = true) (hb : b.isFinite = true)
-    (h0 : fval a ≠ 0 ∨ fval b ≠ 0) (hu : u.isFinite = true) (hv : v.isFinite = true)
-    (hd : d.isFinite = true) (hd0 : 0 < fval d)
-    (hirr : Irrational (partOf sn ((⟨fval a, fval b⟩ : ℂ) ^ (⟨fval u / fval d, fval v / fval d⟩ : ℂ))))
-    (p : ℕ) [NeZero p] (mode : RoundingMode) : AzBigExpFloat × Ordering :=
-  zivLoopCertified (shiftApprox zero (cpowEncl sn a b u v d)) p mode (p + zivGuardBits)
-    (shiftApprox_isSome_exists (cv := 0) (by rw [toVal_zero, EReal.coe_zero])
-      (cpowEncl_eCv sn ha hb h0 hu hv hd hd0) (by rwa [zero_add]) p mode _
-      (by unfold zivGuardBits; omega))
-
-/-- **An irrational part of `z ^ w` is correctly rounded.** -/
-theorem cpowPartPrecRound_eq (ha : a.isFinite = true) (hb : b.isFinite = true)
-    (h0 : fval a ≠ 0 ∨ fval b ≠ 0) (hu : u.isFinite = true) (hv : v.isFinite = true)
-    (hd : d.isFinite = true) (hd0 : 0 < fval d)
-    (hirr : Irrational (partOf sn ((⟨fval a, fval b⟩ : ℂ) ^ (⟨fval u / fval d, fval v / fval d⟩ : ℂ))))
-    (p : ℕ) [NeZero p] (mode : RoundingMode) :
-    cpowPartPrecRound sn a b u v d ha hb h0 hu hv hd hd0 hirr p mode
-      = roundVal p mode (some ((partOf sn
-        ((⟨fval a, fval b⟩ : ℂ) ^ (⟨fval u / fval d, fval v / fval d⟩ : ℂ)) : ℝ) : EReal)) := by
-  rw [cpowPartPrecRound, shiftApprox_loop_eq (cv := 0) (by rw [toVal_zero, EReal.coe_zero])
-    (cpowEncl_eCv sn ha hb h0 hu hv hd hd0) (by rwa [zero_add]) p mode (by unfold zivGuardBits; omega),
-    zero_add]
 
 end Azurite.AzBigExpFloat

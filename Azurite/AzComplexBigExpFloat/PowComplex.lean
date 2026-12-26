@@ -9,7 +9,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 module
 
-public import Azurite.AzComplexBigExpFloat.PowParts
+public import Azurite.AzComplexBigExpFloat.PowReal
 public import Azurite.AzComplexBigExpFloat.Equiv.Polar
 
 @[expose] public section
@@ -23,7 +23,7 @@ floats with `a + bi ≠ 0` and `v ≠ 0`, correctly rounded (`cpowNonrealPart_eq
 * `1 ^ w = 1`.
 * For `z = −1`, `i`, `−i`, which are the only other floats with `|z| = 1` (`dyadic_unit`), the angle of `z ^ w` is
   `uθ = 2π k u / 4` with `k = 2`, `1`, `−1`, and the part is exactly `0` if the cosine or sine of it is.
-* Every other part is irrational, by Schanuel's conjecture, and the certified loop of `PowParts.lean` ends.
+* Every other part is irrational, by Schanuel's conjecture, and the certified loop of `PowLoop.lean` ends.
 -/
 
 namespace Azurite.AzBigExpFloat
@@ -210,8 +210,7 @@ theorem irrational_cpow_float (sn : Bool) (ha : a.isFinite = true) (hb : b.isFin
     (hu : u.isFinite = true) (hv : v.isNormal = true) (h0 : fval a ≠ 0 ∨ fval b ≠ 0)
     (h1 : ¬ (fval a = 1 ∧ fval b = 0))
     (hz : (isUnitNotOne a b && quarterTurnIsZero sn (unitAngle a b u)) = false) :
-    Irrational (partOf sn ((⟨fval a, fval b⟩ : ℂ) ^ (⟨fval u / fval one, fval v / fval one⟩ : ℂ))) := by
-  rw [show fval one = 1 from fval_of_toVal_coe toVal_one', div_one, div_one]
+    Irrational (partOf sn ((⟨fval a, fval b⟩ : ℂ) ^ (⟨fval u, fval v⟩ : ℂ))) := by
   have hv0 := fval_normal_ne_zero hv
   by_cases hU : isUnitNotOne a b = true
   · obtain ⟨hf, θ, hθ⟩ := partOf_unit sn ha hb hu hU (fval v)
@@ -253,8 +252,6 @@ theorem irrational_cpow_float (sn : Bool) (ha : a.isFinite = true) (hb : b.isFin
     rw [ea, eb, eu, ev]
     exact irrational_cpow_part sn hz0 (by exact_mod_cast hn) (by exact_mod_cast hv0)
 
-theorem isFinite_one : one.isFinite = true := isFinite_of_toVal_coe toVal_one'
-
 /-- A part of `(a + bi) ^ (u + vi)` for finite floats with `a + bi ≠ 0` and `v ≠ 0`, rounded to precision `p` with
 `mode`, and the comparison with the exact value. -/
 def cpowNonrealPart (sn : Bool) (a b u v : AzBigExpFloat) (ha : a.isFinite = true) (hb : b.isFinite = true)
@@ -262,8 +259,8 @@ def cpowNonrealPart (sn : Bool) (a b u v : AzBigExpFloat) (ha : a.isFinite = tru
     (mode : RoundingMode) : AzBigExpFloat × Ordering :=
   if h1 : (eqIEEE a one && b.isZero) = true then (if sn then (zero, .eq) else setPrecRound one p mode)
   else if hz : (isUnitNotOne a b && quarterTurnIsZero sn (unitAngle a b u)) = true then (zero, .eq)
-  else cpowPartPrecRound sn a b u v one ha hb h0 hu ((isNormal_iff_isFinite_ne_zero v).mp hv).1 isFinite_one
-    (by rw [show fval one = 1 from fval_of_toVal_coe toVal_one']; exact one_pos)
+  else cpowPartPrecRound sn a b u v
+    (if hu0 : u.isNormal = true then realAlt sn a b u v ha hb hu0 h0 p else fun _ => none) ha hb h0 hu ((isNormal_iff_isFinite_ne_zero v).mp hv).1
     (irrational_cpow_float sn ha hb hu hv h0 (fun h => h1 (by
       rw [Bool.and_eq_true]
       exact ⟨(eqIEEE_iff _ _).mpr ⟨_, by rw [toVal_of_isFinite ha, h.1], toVal_one'⟩,
@@ -276,7 +273,7 @@ theorem cpowNonrealPart_eq (sn : Bool) (ha : a.isFinite = true) (hb : b.isFinite
       = roundVal p mode (some ((partOf sn
         ((⟨fval a, fval b⟩ : ℂ) ^ (⟨fval u, fval v⟩ : ℂ)) : ℝ) : EReal)) := by
   unfold cpowNonrealPart
-  split_ifs with h1 hsn hz
+  split_ifs with h1 hsn hz hu0
   · rw [Bool.and_eq_true] at h1
     have e : (⟨fval a, fval b⟩ : ℂ) = 1 := by
       obtain ⟨w, h2, h3⟩ := (eqIEEE_iff _ _).mp h1.1
@@ -296,7 +293,9 @@ theorem cpowNonrealPart_eq (sn : Bool) (ha : a.isFinite = true) (hb : b.isFinite
   · rw [Bool.and_eq_true] at hz
     obtain ⟨hf, θ, hθ⟩ := partOf_unit sn ha hb hu hz.1 (fval v)
     rw [hθ, (quarterTurnIsZero_iff sn hf).mp hz.2, mul_zero, EReal.coe_zero, roundVal_zero]
-  · rw [cpowPartPrecRound_eq, show fval one = 1 from fval_of_toVal_coe toVal_one', div_one, div_one]
+  · exact cpowPartPrecRound_eq sn ha hb h0 hu _ _ p mode fun w hw q hq =>
+      realAlt_spec sn ha hb _ ((isNormal_iff_isFinite_ne_zero v).mp hv).1 h0 p hw hq
+  · exact cpowPartPrecRound_eq sn ha hb h0 hu _ _ p mode fun _ _ _ hq => absurd hq (by simp)
 
 end
 

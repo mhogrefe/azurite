@@ -675,6 +675,7 @@ import Azurite.AzBigExpFloat.SinhCoshBracket
 import Azurite.AzBigExpFloat.SinhCoshRat
 import Azurite.AzBigExpFloat.SinhRat
 import Azurite.AzBigExpFloat.SinhRatBracket
+import Azurite.AzBigExpFloat.SmallEncl
 import Azurite.AzBigExpFloat.Sqrt
 import Azurite.AzBigExpFloat.SqrtParts
 import Azurite.AzBigExpFloat.SqrtPiBracket
@@ -721,9 +722,17 @@ import Azurite.AzComplexBigExpFloat.Ln
 import Azurite.AzComplexBigExpFloat.LnParts
 import Azurite.AzComplexBigExpFloat.LnSeries
 import Azurite.AzComplexBigExpFloat.Polar
+import Azurite.AzComplexBigExpFloat.PowAxis
+import Azurite.AzComplexBigExpFloat.PowAxisSeries
 import Azurite.AzComplexBigExpFloat.PowComplex
 import Azurite.AzComplexBigExpFloat.PowInt
+import Azurite.AzComplexBigExpFloat.PowIntPart
+import Azurite.AzComplexBigExpFloat.PowLoop
+import Azurite.AzComplexBigExpFloat.PowNear
 import Azurite.AzComplexBigExpFloat.PowParts
+import Azurite.AzComplexBigExpFloat.PowReal
+import Azurite.AzComplexBigExpFloat.PowRoot
+import Azurite.AzComplexBigExpFloat.PowSeries
 import Azurite.AzComplexBigExpFloat.Sqrt
 import Azurite.AzComplexBigExpFloat.ToString
 import Azurite.AzComplexFloat.Arith
@@ -3763,6 +3772,7 @@ import Azurite.Theory.Apery.Certificate
 import Azurite.Theory.Apery.Defs
 import Azurite.Theory.Apery.Integrality
 import Azurite.Theory.Apery.Theorem
+import Azurite.Theory.BinomialTail
 import Azurite.Theory.CatalanIrrational.Analysis.BlaschkeAnalytic
 import Azurite.Theory.CatalanIrrational.Analysis.BlaschkeCauchyAnalytic
 import Azurite.Theory.CatalanIrrational.Analysis.BlaschkeDensityLogDerivative
@@ -5433,6 +5443,7 @@ import Azurite.Theory.Transcendental.Cos
 import Azurite.Theory.Transcendental.CpowGaussian
 import Azurite.Theory.Transcendental.DigammaStirling
 import Azurite.Theory.Transcendental.Dottie
+import Azurite.Theory.Transcendental.DyadicPower
 import Azurite.Theory.Transcendental.EulerGamma
 import Azurite.Theory.Transcendental.Exp
 import Azurite.Theory.Transcendental.ExpGaussian

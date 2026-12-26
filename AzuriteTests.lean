@@ -235,6 +235,7 @@ import Azurite.AzComplexBigExpFloat.Tests.Ln
 import Azurite.AzComplexBigExpFloat.Tests.Polar
 import Azurite.AzComplexBigExpFloat.Tests.PowComplex
 import Azurite.AzComplexBigExpFloat.Tests.PowInt
+import Azurite.AzComplexBigExpFloat.Tests.PowReal
 import Azurite.AzComplexBigExpFloat.Tests.Sqrt
 import Azurite.AzComplexFloat.Tests.Arith
 import Azurite.AzComplexFloat.Tests.Exp
