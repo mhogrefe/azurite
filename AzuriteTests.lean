@@ -232,12 +232,14 @@ import Azurite.AzComplexBigExpFloat.Tests.Exp
 import Azurite.AzComplexBigExpFloat.Tests.ExpGaussianRat
 import Azurite.AzComplexBigExpFloat.Tests.GaussianRat
 import Azurite.AzComplexBigExpFloat.Tests.Ln
+import Azurite.AzComplexBigExpFloat.Tests.Polar
 import Azurite.AzComplexBigExpFloat.Tests.Sqrt
 import Azurite.AzComplexFloat.Tests.Arith
 import Azurite.AzComplexFloat.Tests.Exp
 import Azurite.AzComplexFloat.Tests.GaussianRat
 import Azurite.AzComplexFloat.Tests.Limits
 import Azurite.AzComplexFloat.Tests.Ln
+import Azurite.AzComplexFloat.Tests.Polar
 import Azurite.AzComplexFloat.Tests.Sqrt
 import Azurite.AzComplexFloat.Tests.ToString
 import Azurite.AzFloat.Tests.Compound

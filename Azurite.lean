@@ -587,6 +587,7 @@ import Azurite.AzBigExpFloat.Mul
 import Azurite.AzBigExpFloat.MulAddMul
 import Azurite.AzBigExpFloat.MulAddMulRat
 import Azurite.AzBigExpFloat.MulRat
+import Azurite.AzBigExpFloat.MulTrig
 import Azurite.AzBigExpFloat.NatFloat
 import Azurite.AzBigExpFloat.NatPrimitiveFloat
 import Azurite.AzBigExpFloat.OfSci
@@ -707,6 +708,7 @@ import Azurite.AzComplexBigExpFloat.Equiv.GaussianRat
 import Azurite.AzComplexBigExpFloat.Equiv.Lift
 import Azurite.AzComplexBigExpFloat.Equiv.Ln
 import Azurite.AzComplexBigExpFloat.Equiv.LnSeries
+import Azurite.AzComplexBigExpFloat.Equiv.Polar
 import Azurite.AzComplexBigExpFloat.Equiv.Sqrt
 import Azurite.AzComplexBigExpFloat.Exp
 import Azurite.AzComplexBigExpFloat.ExpGaussianRat
@@ -716,6 +718,7 @@ import Azurite.AzComplexBigExpFloat.GaussianRat
 import Azurite.AzComplexBigExpFloat.Ln
 import Azurite.AzComplexBigExpFloat.LnParts
 import Azurite.AzComplexBigExpFloat.LnSeries
+import Azurite.AzComplexBigExpFloat.Polar
 import Azurite.AzComplexBigExpFloat.Sqrt
 import Azurite.AzComplexBigExpFloat.ToString
 import Azurite.AzComplexFloat.Arith
@@ -723,10 +726,12 @@ import Azurite.AzComplexFloat.Basic
 import Azurite.AzComplexFloat.Equiv.Arith
 import Azurite.AzComplexFloat.Equiv.Exp
 import Azurite.AzComplexFloat.Equiv.Ln
+import Azurite.AzComplexFloat.Equiv.Polar
 import Azurite.AzComplexFloat.Equiv.Sqrt
 import Azurite.AzComplexFloat.Exp
 import Azurite.AzComplexFloat.GaussianRat
 import Azurite.AzComplexFloat.Ln
+import Azurite.AzComplexFloat.Polar
 import Azurite.AzComplexFloat.Sqrt
 import Azurite.AzComplexFloat.ToString
 import Azurite.AzFermat.Basic
