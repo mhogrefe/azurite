@@ -184,6 +184,91 @@ theorem nonfinite_cls {x : AzBigExpFloat} (h : ¬ x.isFinite = true) :
   | zero => exact absurd rfl h
   | finite => exact absurd rfl h
 
+/-- **The special parts** follow the rule, given the kinds of the logarithm and of the exponent and a direction. -/
+theorem powSpecialOf_eq (sn : Bool) {L θ u v : Option EReal} {d : AzBigExpFloat}
+    (k1 : ¬ (clsE L = .zero ∧ clsE θ = .zero)) (k2 : ¬ (clsE u = .zero ∧ clsE v = .zero))
+    (k3 : clsE L = .nan → clsE θ = .nan) (hθi : ∀ s, clsE θ ≠ .inf s)
+    (k5 : (clsE L = .nan ∨ ∃ s, clsE L = .inf s) ∨ (clsE u = .nan ∨ ∃ s, clsE u = .inf s) ∨
+      (clsE v = .nan ∨ ∃ s, clsE v = .inf s))
+    (hdir' : ∀ φ : ℝ, CSpec.bind₂ Spec.add (CSpec.mulZ u θ) (CSpec.mulZ v L) = some (φ : EReal) →
+      ∃ ρ : ℝ, 0 < ρ ∧ d = (roundVal 2 .Nearest (some ((ρ * cosSin sn φ : ℝ) : EReal))).1)
+    (p : ℕ) [NeZero p] (mode : RoundingMode) :
+    ((powSpecialOf sn (fun _ => d) (sumClsE (CSpec.bind₂ Spec.sub (CSpec.mulZ u L) (CSpec.mulZ v θ)),
+        sumClsE (CSpec.bind₂ Spec.add (CSpec.mulZ u θ) (CSpec.mulZ v L))), .eq) : AzBigExpFloat × Ordering)
+      = roundVal p mode (CSpec.part sn (CSpec.powRule L θ u v)) := by
+  have hnf := kinds_not_fin _ _ _ _ k1 k2 k3 hθi k5
+  rw [← clsE_mulZ, ← clsE_mulZ, ← clsE_map_neg, ← sumClsE_add, ← bind₂_sub, ← clsE_mulZ, ← clsE_mulZ,
+    ← sumClsE_add] at hnf
+  -- the direction
+  have hdir : ∀ (n : AzBigExpFloat) (φ : ℝ), n = .infinity true ∨ n = .nan →
+      CSpec.bind₂ Spec.add (CSpec.mulZ u (θ))
+        (CSpec.mulZ v (L)) = some (φ : EReal) →
+      ((polarSpecial n (d), .eq) : AzBigExpFloat × Ordering)
+        = roundVal p mode (CSpec.part sn (CSpec.fromPolar n.toVal (some φ))) := fun n φ hn hφ => by
+    obtain ⟨ρ, hρ, hd⟩ := hdir' φ hφ
+    rw [polarSpecial_eq (by rcases hn with rfl | rfl <;> rfl) hd p mode,
+      mulTrig_pos_mul (by rcases hn with rfl | rfl <;> simp) hρ]
+    cases sn <;> rfl
+  have hinf : roundVal p mode (some ⊤) = (.infinity true, .eq) := roundVal_inf p mode true
+  unfold CSpec.powRule
+  generalize CSpec.bind₂ Spec.sub (CSpec.mulZ u (L))
+    (CSpec.mulZ v (θ)) = A at hnf ⊢
+  generalize hΦ : CSpec.bind₂ Spec.add (CSpec.mulZ u (θ))
+    (CSpec.mulZ v (L)) = Φ at hnf hdir ⊢
+  have nanCase : ∀ r : Option EReal, r ≠ some 0 → r ≠ some ⊤ → r ≠ some ⊥ →
+      ((AzBigExpFloat.nan, .eq) : AzBigExpFloat × Ordering)
+        = roundVal p mode (CSpec.part sn (CSpec.fromPolar r none)) := fun r h2 h3 h4 => by
+    unfold CSpec.fromPolar CSpec.part
+    simp only [h2, h3, h4, ↓reduceIte, or_self, ite_self]
+    rfl
+  cases A with
+  | none =>
+    rw [show sumClsE none = .nan from rfl, Option.bind_none]
+    by_cases hφ : sumClsE Φ = .fin
+    · have e := eq_coe_of_sumClsE hφ
+      rw [hφ]
+      conv_rhs => rw [e, angle_coe]
+      exact hdir .nan _ (Or.inr rfl) e
+    · rw [angle_of_ne_fin hφ]
+      have : ∀ c : SumCls, c ≠ .fin → powSpecialOf sn (fun _ => d) (SumCls.nan, c)
+          = AzBigExpFloat.nan := fun c hc => by cases c <;> first | rfl | exact absurd rfl hc
+      rw [this _ hφ]
+      exact nanCase none (by simp) (by simp) (by simp)
+  | some A =>
+    induction A with
+    | bot =>
+      rw [sumClsE_bot, Option.bind_some, show Spec.exp ⊥ = some 0 by simp [Spec.exp]]
+      have : CSpec.part sn (CSpec.fromPolar (some 0) (CSpec.angle none Φ)) = some 0 := by
+        unfold CSpec.fromPolar CSpec.part CSpec.mulTrig
+        cases CSpec.angle none Φ <;> cases sn <;> simp
+      rw [this, roundVal_zero]
+      rfl
+    | top =>
+      rw [sumClsE_top, Option.bind_some, show Spec.exp ⊤ = some ⊤ by simp [Spec.exp]]
+      by_cases hφ : sumClsE Φ = .fin
+      · have e := eq_coe_of_sumClsE hφ
+        rw [hφ]
+        conv_rhs => rw [e, angle_coe]
+        exact hdir (.infinity true) _ (Or.inl rfl) e
+      · rw [angle_of_ne_fin hφ]
+        have : ∀ c : SumCls, c ≠ .fin → powSpecialOf sn (fun _ => d) (SumCls.inf true, c)
+            = if sn then AzBigExpFloat.nan else .infinity true := fun c hc => by
+          cases c <;> first | rfl | exact absurd rfl hc
+        rw [this _ hφ]
+        unfold CSpec.fromPolar CSpec.part
+        cases sn
+        · simp [hinf]
+        · simp
+    | coe a =>
+      have hφ := hnf (sumClsE_coe a)
+      rw [sumClsE_coe, Option.bind_some, Spec.exp_coe, angle_of_ne_fin hφ]
+      have : ∀ c : SumCls, c ≠ .fin → powSpecialOf sn (fun _ => d) (SumCls.fin, c)
+          = AzBigExpFloat.nan := fun c hc => by cases c <;> first | rfl | exact absurd rfl hc
+      rw [this _ hφ]
+      refine nanCase _ ?_ (by simp) (by simp)
+      rw [Ne, Option.some.injEq, EReal.coe_eq_zero]
+      exact (Real.exp_pos a).ne'
+
 /-- **The special parts** follow the rule. -/
 theorem powSpecialPart_eq (zn sn : Bool) {z w : AzComplexBigExpFloat} (hw : w.isZero = false)
     (h1 : isOne z = false) (hs : ¬ (z.isFinite = true ∧ z.isZero = false ∧ w.isFinite = true)) (p : ℕ) [NeZero p]
@@ -264,81 +349,9 @@ theorem powSpecialPart_eq (zn sn : Bool) {z w : AzComplexBigExpFloat} (hw : w.is
         rw [isFinite_iff, not_and_or] at hwf
         exact Or.inr (hwf.imp nonfinite_cls nonfinite_cls)
     · exact Or.inl (hL (by simpa using hf))
-  have hnf := kinds_not_fin _ _ _ _ k1 k2 k3 hθi k5
-  rw [← clsE_mulZ, ← clsE_mulZ, ← clsE_map_neg, ← sumClsE_add, ← bind₂_sub, ← clsE_mulZ, ← clsE_mulZ,
-    ← sumClsE_add] at hnf
-  -- the direction
-  have hdir : ∀ (n : AzBigExpFloat) (φ : ℝ), n = .infinity true ∨ n = .nan →
-      CSpec.bind₂ Spec.add (CSpec.mulZ w.re.toVal (CSpec.powArg zn (toCVal z)))
-        (CSpec.mulZ w.im.toVal (CSpec.lnAbs false (toCVal z))) = some (φ : EReal) →
-      ((polarSpecial n (powDirPart zn sn z w), .eq) : AzBigExpFloat × Ordering)
-        = roundVal p mode (CSpec.part sn (CSpec.fromPolar n.toVal (some φ))) := fun n φ hn hφ => by
-    obtain ⟨ρ, hρ, hd⟩ := powDirPart_spec zn sn z w hφ hθi
-    rw [polarSpecial_eq (by rcases hn with rfl | rfl <;> rfl) hd p mode,
-      mulTrig_pos_mul (by rcases hn with rfl | rfl <;> simp) hρ]
-    cases sn <;> rfl
-  have hinf : roundVal p mode (some ⊤) = (.infinity true, .eq) := roundVal_inf p mode true
   unfold powSpecialPart
   rw [powKinds_eq]
-  unfold CSpec.powRuleAt CSpec.powRule
-  rw [show (toCVal w).1 = w.re.toVal from rfl, show (toCVal w).2 = w.im.toVal from rfl]
-  generalize CSpec.bind₂ Spec.sub (CSpec.mulZ w.re.toVal (CSpec.lnAbs false (toCVal z)))
-    (CSpec.mulZ w.im.toVal (CSpec.powArg zn (toCVal z))) = A at hnf ⊢
-  generalize hΦ : CSpec.bind₂ Spec.add (CSpec.mulZ w.re.toVal (CSpec.powArg zn (toCVal z)))
-    (CSpec.mulZ w.im.toVal (CSpec.lnAbs false (toCVal z))) = Φ at hnf hdir ⊢
-  have nanCase : ∀ r : Option EReal, r ≠ some 0 → r ≠ some ⊤ → r ≠ some ⊥ →
-      ((AzBigExpFloat.nan, .eq) : AzBigExpFloat × Ordering)
-        = roundVal p mode (CSpec.part sn (CSpec.fromPolar r none)) := fun r h2 h3 h4 => by
-    unfold CSpec.fromPolar CSpec.part
-    simp only [h2, h3, h4, ↓reduceIte, or_self, ite_self]
-    rfl
-  cases A with
-  | none =>
-    rw [show sumClsE none = .nan from rfl, Option.bind_none]
-    by_cases hφ : sumClsE Φ = .fin
-    · have e := eq_coe_of_sumClsE hφ
-      rw [hφ]
-      conv_rhs => rw [e, angle_coe]
-      exact hdir .nan _ (Or.inr rfl) e
-    · rw [angle_of_ne_fin hφ]
-      have : ∀ c : SumCls, c ≠ .fin → powSpecialOf sn (fun _ => powDirPart zn sn z w) (SumCls.nan, c)
-          = AzBigExpFloat.nan := fun c hc => by cases c <;> first | rfl | exact absurd rfl hc
-      rw [this _ hφ]
-      exact nanCase none (by simp) (by simp) (by simp)
-  | some A =>
-    induction A with
-    | bot =>
-      rw [sumClsE_bot, Option.bind_some, show Spec.exp ⊥ = some 0 by simp [Spec.exp]]
-      have : CSpec.part sn (CSpec.fromPolar (some 0) (CSpec.angle none Φ)) = some 0 := by
-        unfold CSpec.fromPolar CSpec.part CSpec.mulTrig
-        cases CSpec.angle none Φ <;> cases sn <;> simp
-      rw [this, roundVal_zero]
-      rfl
-    | top =>
-      rw [sumClsE_top, Option.bind_some, show Spec.exp ⊤ = some ⊤ by simp [Spec.exp]]
-      by_cases hφ : sumClsE Φ = .fin
-      · have e := eq_coe_of_sumClsE hφ
-        rw [hφ]
-        conv_rhs => rw [e, angle_coe]
-        exact hdir (.infinity true) _ (Or.inl rfl) e
-      · rw [angle_of_ne_fin hφ]
-        have : ∀ c : SumCls, c ≠ .fin → powSpecialOf sn (fun _ => powDirPart zn sn z w) (SumCls.inf true, c)
-            = if sn then AzBigExpFloat.nan else .infinity true := fun c hc => by
-          cases c <;> first | rfl | exact absurd rfl hc
-        rw [this _ hφ]
-        unfold CSpec.fromPolar CSpec.part
-        cases sn
-        · simp [hinf]
-        · simp
-    | coe a =>
-      have hφ := hnf (sumClsE_coe a)
-      rw [sumClsE_coe, Option.bind_some, Spec.exp_coe, angle_of_ne_fin hφ]
-      have : ∀ c : SumCls, c ≠ .fin → powSpecialOf sn (fun _ => powDirPart zn sn z w) (SumCls.fin, c)
-          = AzBigExpFloat.nan := fun c hc => by cases c <;> first | rfl | exact absurd rfl hc
-      rw [this _ hφ]
-      refine nanCase _ ?_ (by simp) (by simp)
-      rw [Ne, Option.some.injEq, EReal.coe_eq_zero]
-      exact (Real.exp_pos a).ne'
+  exact powSpecialOf_eq sn k1 k2 k3 hθi k5 (fun φ hφ => powDirPart_spec zn sn z w hφ hθi) p mode
 
 /-! ### The functions -/
 
