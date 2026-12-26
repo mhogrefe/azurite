@@ -16,7 +16,7 @@ public import Azurite.AzComplexBigExpFloat.PowAxis
 /-!
 # The binomial series next to an axis, with exact terms
 
-Let `z = i^k (s + ti)` as in `PowAxis.lean`, and let `ku` be an integer and `R = s^u` a float with `p + 1` bits.  Both parts of
+Let `z = i^k (s + ti)` as in `PowAxis.lean`, and let `ku` be an integer and `R = s^u` a float with `axisPrec p s` bits.  Both parts of
 
   `z ^ u = i^(ku) R ∑ u(u−1)⋯(u−n+1)/n! (ti/s)^n`
 
@@ -152,7 +152,7 @@ def axisSeries? (sn : Bool) (p : ℕ) [NeZero p] (a b u : AzBigExpFloat) (N : �
   let q := exactMul (ofAzInt (AzInt.ofInt k.1)) u
   let g := quarterTurn false q
   let h := quarterTurn true q
-  let r := powPrecRound s u (p + 1) .Floor
+  let r := powPrecRound s u (axisPrec p s) .Floor
   let c := axisBounds u s t
   if s.isPositive ∧ g.2 = .eq ∧ h.2 = .eq ∧ r.2 = .eq ∧ le c.1 (powerOf2 (AzInt.ofInt (-1))) then
     let T := upMul r.1 (upMul c.2 (upPow c.1 N))
@@ -164,7 +164,6 @@ def axisSeries? (sn : Bool) (p : ℕ) [NeZero p] (a b u : AzBigExpFloat) (N : �
 theorem axisSeries?_spec (sn : Bool) (p : ℕ) [NeZero p] {a b u : AzBigExpFloat} (ha : a.isFinite = true)
     (hb : b.isFinite = true) (hu : u.isFinite = true) {N : ℕ} {d : SeriesData}
     (hd : axisSeries? sn p a b u N = some d) : d.IsFor (partOf sn (cval a b ^ ((fval u : ℝ) : ℂ))) := by
-  have : NeZero (p + 1) := ⟨Nat.succ_ne_zero p⟩
   unfold axisSeries? at hd
   dsimp only at hd
   split_ifs at hd with hc
@@ -216,7 +215,7 @@ theorem axisSeries?_spec (sn : Bool) (p : ℕ) [NeZero p] {a b u : AzBigExpFloat
     push_cast; ring
   -- the bounds
   obtain ⟨W, hW, hwW, b1, b2⟩ := axisBounds_spec hu hsf htf hs
-  have hT := (show AtLeast (powPrecRound s u (p + 1) .Floor).1 R from ⟨R, hR, hR0.le, le_rfl⟩).mul (b2.mul (b1.pow N))
+  have hT := (show AtLeast (powPrecRound s u (axisPrec p s) .Floor).1 R from ⟨R, hR, hR0.le, le_rfl⟩).mul (b2.mul (b1.pow N))
   obtain ⟨c, hc, -, hc1⟩ := b1
   have hc2 : c ≤ 1 / 2 := by
     have := (le_eq_true_iff hc (toVal_powerOf2 (AzInt.ofInt (-1)))).mp h4
@@ -228,13 +227,13 @@ theorem axisSeries?_spec (sn : Bool) (p : ℕ) [NeZero p] {a b u : AzBigExpFloat
   obtain ⟨m1, m2⟩ := axisMono_spec hu hsf htf hs (N + 1) (N + 2) le_rfl
   have r1 := toVal_exactMul_coe hR g1
   have r2 := toVal_exactMul_coe hR g2
-  have hGm : MonoFinite [((0 : ℕ), exactMul (powPrecRound s u (p + 1) .Floor).1 (quarterTurn false q).1),
-      ((1 : ℕ), exactMul (powPrecRound s u (p + 1) .Floor).1 (quarterTurn true q).1)] := fun m hm => by
+  have hGm : MonoFinite [((0 : ℕ), exactMul (powPrecRound s u (axisPrec p s) .Floor).1 (quarterTurn false q).1),
+      ((1 : ℕ), exactMul (powPrecRound s u (axisPrec p s) .Floor).1 (quarterTurn true q).1)] := fun m hm => by
     rcases List.mem_cons.mp hm with rfl | hm
     · exact isFinite_of_toVal_coe r1
     · rw [List.mem_singleton.mp hm]; exact isFinite_of_toVal_coe r2
-  have hGv : monoSum [((0 : ℕ), exactMul (powPrecRound s u (p + 1) .Floor).1 (quarterTurn false q).1),
-      ((1 : ℕ), exactMul (powPrecRound s u (p + 1) .Floor).1 (quarterTurn true q).1)] = G := by
+  have hGv : monoSum [((0 : ℕ), exactMul (powPrecRound s u (axisPrec p s) .Floor).1 (quarterTurn false q).1),
+      ((1 : ℕ), exactMul (powPrecRound s u (axisPrec p s) .Floor).1 (quarterTurn true q).1)] = G := by
     rw [monoSum_cons, monoSum_cons]
     simp only [monoVal, fval_of_toVal_coe r1, fval_of_toVal_coe r2, pow_zero, pow_one, monoSum, List.map_nil,
       List.sum_nil, add_zero, mul_one]
@@ -250,7 +249,7 @@ theorem axisSeries?_spec (sn : Bool) (p : ℕ) [NeZero p] {a b u : AzBigExpFloat
     mul_pos (by exact_mod_cast (N + 1).factorial_pos) (pow_pos hs _)
   obtain ⟨T, hT1, -, hT2⟩ := hT
   subst hd
-  have hP := toVal_powerOf2 (expOf (upMul (powPrecRound s u (p + 1) .Floor).1
+  have hP := toVal_powerOf2 (expOf (upMul (powPrecRound s u (axisPrec p s) .Floor).1
     (upMul (axisBounds u s t).2 (upPow (axisBounds u s t).1 N))))
   refine ⟨m5, _, _, toVal_exactAdd (isFinite_of_toVal_coe hT1) (isFinite_of_toVal_coe hP), hDv, hD0, ?_⟩
   rw [fval_of_toVal_coe hT1, fval_of_toVal_coe hP]

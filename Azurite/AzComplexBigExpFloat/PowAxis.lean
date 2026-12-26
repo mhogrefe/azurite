@@ -24,7 +24,8 @@ extremely close to `i^(ku) s^u`, which can have few bits: `(9 + ei)^(1/2)` is cl
 
   `z ^ w = i^(ku) s^u e^E`,  `E = (uλ − vθ) + (vL + uδ) i`.
 
-`λ` and `δ` are enclosed with small relative errors.  If `s^u` is not a float with `p + 1` bits it is put into the exponent.  As
+`λ` and `δ` are enclosed with small relative errors.  If `s^u` is not a float with `p + 1` bits more than `s` has (`axisPrec`: a
+small part can be close to a short multiple of `s^u u t / s`), it is put into the exponent.  As
 in `PowSeries.lean`, only the validity of the bracket is claimed (`axisData?_spec`).
 -/
 
@@ -214,6 +215,12 @@ theorem pow_float_of_pos {s u : AzBigExpFloat} (hs : s.isFinite = true) (hu : u.
     rw [Spec.powVal_coe, ite_eq_right (EReal.coe_ne_top _), ite_eq_right (EReal.coe_ne_bot _),
       ite_eq_right (by exact_mod_cast h0.ne'), ite_eq_left (Or.inl (by exact_mod_cast h0)), EReal.toReal_coe]
 
+/-- The precision up to which `s^u` is treated as exact: if `s^u u t / s` has at most `p + 1` bits, then `s^u` has at most
+`p + 1` bits more than `s`. -/
+def axisPrec (p : ℕ) (s : AzBigExpFloat) : ℕ := p + 1 + s.precision?.getD 1
+
+instance (p : ℕ) (s : AzBigExpFloat) : NeZero (axisPrec p s) := ⟨by unfold axisPrec; omega⟩
+
 /-- The bracket of a part of `(a + bi) ^ (u + vi)` next to an axis: exact terms, and the enclosure of the rest. -/
 def axisData? (sn : Bool) (p : ℕ) [NeZero p] (a b u v : AzBigExpFloat) :
     Option (List AzBigExpFloat × (ℕ → Encl)) :=
@@ -225,7 +232,7 @@ def axisData? (sn : Bool) (p : ℕ) [NeZero p] (a b u v : AzBigExpFloat) :
     let g := quarterTurn sn q
     let h := quarterTurn (!sn) q
     if g.2 = .eq ∧ h.2 = .eq then
-      let r := powPrecRound s u (p + 1) .Floor
+      let r := powPrecRound s u (axisPrec p s) .Floor
       let exact := r.2 == .eq
       let R := if exact then r.1 else one
       let L := lnAbsRel p a b
@@ -311,8 +318,7 @@ theorem axisData?_spec (sn : Bool) (p : ℕ) [NeZero p] {u v : AzBigExpFloat} (h
   simp only [Complex.add_re, Complex.add_im, Complex.log_re, Complex.log_im, Complex.re_ofReal_mul,
     Complex.im_ofReal_mul, Complex.I_re, Complex.I_im, mul_zero, mul_one, add_zero] at hre him
   -- the exact factor
-  set r := powPrecRound s u (p + 1) .Floor with hr
-  have : NeZero (p + 1) := ⟨Nat.succ_ne_zero p⟩
+  set r := powPrecRound s u (axisPrec p s) .Floor with hr
   rw [pow_float_of_pos hsf hu hs] at hr
   set ex := r.2 == .eq with hex
   set lam := if ex then Real.log ‖cval s t‖ - Real.log (fval s) else Real.log ‖cval a b‖ with hlam

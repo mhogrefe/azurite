@@ -260,7 +260,8 @@ def cpowNonrealPart (sn : Bool) (a b u v : AzBigExpFloat) (ha : a.isFinite = tru
   if h1 : (eqIEEE a one && b.isZero) = true then (if sn then (zero, .eq) else setPrecRound one p mode)
   else if hz : (isUnitNotOne a b && quarterTurnIsZero sn (unitAngle a b u)) = true then (zero, .eq)
   else cpowPartPrecRound sn a b u v
-    (if hu0 : u.isNormal = true then realAlt sn a b u v ha hb hu0 h0 p else fun _ => none) ha hb h0 hu ((isNormal_iff_isFinite_ne_zero v).mp hv).1
+    (altFirst p mode (axisGenAlt sn p a b u v)
+      (if hu0 : u.isNormal = true then realAlt sn a b u v ha hb hu0 h0 p else fun _ => none)) ha hb h0 hu ((isNormal_iff_isFinite_ne_zero v).mp hv).1
     (irrational_cpow_float sn ha hb hu hv h0 (fun h => h1 (by
       rw [Bool.and_eq_true]
       exact ⟨(eqIEEE_iff _ _).mpr ⟨_, by rw [toVal_of_isFinite ha, h.1], toVal_one'⟩,
@@ -294,8 +295,15 @@ theorem cpowNonrealPart_eq (sn : Bool) (ha : a.isFinite = true) (hb : b.isFinite
     obtain ⟨hf, θ, hθ⟩ := partOf_unit sn ha hb hu hz.1 (fval v)
     rw [hθ, (quarterTurnIsZero_iff sn hf).mp hz.2, mul_zero, EReal.coe_zero, roundVal_zero]
   · exact cpowPartPrecRound_eq sn ha hb h0 hu _ _ p mode fun w hw q hq =>
-      realAlt_spec sn ha hb _ ((isNormal_iff_isFinite_ne_zero v).mp hv).1 h0 p hw hq
-  · exact cpowPartPrecRound_eq sn ha hb h0 hu _ _ p mode fun _ _ _ hq => absurd hq (by simp)
+      altFirst_spec (fun q h => by
+        rw [cpowVal_eq_cval]
+        exact axisGenAlt_spec sn p ha hb hu ((isNormal_iff_isFinite_ne_zero v).mp hv).1 hw h)
+        (fun q h => realAlt_spec sn ha hb _ ((isNormal_iff_isFinite_ne_zero v).mp hv).1 h0 p hw h) hq
+  · exact cpowPartPrecRound_eq sn ha hb h0 hu _ _ p mode fun w hw q hq =>
+      altFirst_spec (fun q h => by
+        rw [cpowVal_eq_cval]
+        exact axisGenAlt_spec sn p ha hb hu ((isNormal_iff_isFinite_ne_zero v).mp hv).1 hw h)
+        (fun q h => absurd h (by simp)) hq
 
 end
 

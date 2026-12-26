@@ -68,11 +68,18 @@ theorem sumIsNeg_spec {l : List AzBigExpFloat} (hl : AllFinite l) :
 
 /-! ### The logarithm of the absolute value -/
 
-/-- The enclosures of `ln |a + bi|`, by the series if it is small for the precision `p`. -/
+/-- Is `a + bi` one of `1`, `−1`, `i`, `−i`?  These are the floats with the absolute value `1`. -/
+def isUnitFloat (a b : AzBigExpFloat) : Bool :=
+  (eqIEEE a.abs one && b.isZero) || (a.isZero && eqIEEE b.abs one)
+
+/-- The enclosures of `ln |a + bi|`: an exact `0` for `|a + bi| = 1`, and the series if the logarithm is small for the
+precision `p`. -/
 def lnAbsRel (p : ℕ) (a b : AzBigExpFloat) : ℕ → Encl :=
-  match (lnOffsets false a b).find? (offsetIsSmall p) with
-  | some o => lnSeriesEnclC o.1 o.2 (offsetExp o.1 o.2) zero
-  | none => lnAbsEncl a b
+  if isUnitFloat a b then fun _ => (zero, zero)
+  else
+    match (lnOffsets false a b).find? (offsetIsSmall p) with
+    | some o => lnSeriesEnclC o.1 o.2 (offsetExp o.1 o.2) zero
+    | none => lnAbsEncl a b
 
 variable {a b : AzBigExpFloat}
 
@@ -80,6 +87,25 @@ theorem lnAbsRel_eCv (p : ℕ) (ha : a.isFinite = true) (hb : b.isFinite = true)
     (h0 : fval a ≠ 0 ∨ fval b ≠ 0) :
     ECv (lnAbsRel p a b) (Real.log ‖(⟨fval a, fval b⟩ : ℂ)‖) := by
   unfold lnAbsRel
+  by_cases hU : isUnitFloat a b = true
+  · rw [ite_eq_left hU]
+    have habs : ∀ {x : AzBigExpFloat}, x.isFinite = true → eqIEEE x.abs one = true → |fval x| = 1 := fun {x} hx h => by
+      obtain ⟨w, h1, h2⟩ := (eqIEEE_iff _ _).mp h
+      rw [toVal_abs_of_isFinite hx] at h1
+      rw [toVal_one'] at h2
+      exact_mod_cast (Option.some.inj h1).trans (Option.some.inj h2).symm
+    have hz : ∀ {x : AzBigExpFloat}, x.isZero = true → fval x = 0 := fun {x} h => by
+      cases x <;> simp [isZero] at h; rfl
+    have hn : ‖(⟨fval a, fval b⟩ : ℂ)‖ = 1 := by
+      unfold isUnitFloat at hU
+      rw [Complex.norm_def, Complex.normSq_apply]
+      simp only [Bool.or_eq_true, Bool.and_eq_true] at hU
+      rcases hU with ⟨h1, h2⟩ | ⟨h1, h2⟩
+      · rw [hz h2, mul_zero, add_zero, ← abs_mul_abs_self, habs ha h1]; simp
+      · rw [hz h1, mul_zero, zero_add, ← abs_mul_abs_self, habs hb h2]; simp
+    rw [hn, Real.log_one]
+    exact ECv.exact (by rw [toVal_zero, EReal.coe_zero])
+  rw [ite_eq_right hU]
   split
   · next o ho =>
     obtain ⟨hx, hy, hS⟩ := lnOffsets_spec false ha hb (List.mem_of_find?_eq_some ho)

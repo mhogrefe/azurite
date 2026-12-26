@@ -9,7 +9,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 module
 
-public import Azurite.AzComplexBigExpFloat.PowIntPart
+public import Azurite.AzComplexBigExpFloat.PowAxisGen
 
 @[expose] public section
 
@@ -23,7 +23,8 @@ public import Azurite.AzComplexBigExpFloat.PowIntPart
 * For `E ≥ 0` the exponent is an integer (`powIntPart`).
 * For `E < 0` the principal `2^(−E)`-th root of `z` is taken exactly if its parts are floats (`exactRoot?`), and raised to the
   power `±o`.
-* Otherwise that root is not in `ℚ(i)`, and a part of the power is `0` or irrational.  It is `0` only for the
+* Otherwise that root is not in `ℚ(i)`, and a part of the power is `0` or irrational (next to an axis it can still be
+  extremely close to a short number: the brackets of `PowAxisGen.lean` and `PowAxisSeries.lean` are tried).  It is `0` only for the
   real part at `z < 0` and `E = −1`, where the imaginary part is `±|z|^u`.  In all other cases the certified loop of
   `PowLoop.lean` ends.
 -/
@@ -32,54 +33,9 @@ namespace Azurite.AzBigExpFloat
 
 open AzComplexBigExpFloat
 
-/-- The sign, the odd integer `o` and the exponent `E` with `u = ±o · 2^E`, for a finite `u ≠ 0`. -/
-def oddForm (u : AzBigExpFloat) : Bool × AzNat × AzInt :=
-  match u with
-  | .finite s e _ m _ =>
-    let c := m.trailingZeros.getD 0
-    (s, m.shiftRight c, e - (AzNat.ofNat m.size).toAzInt + (AzNat.ofNat c).toAzInt)
-  | _ => (true, 1, 0)
-
-theorem oddForm_spec {u : AzBigExpFloat} (hu : u.isNormal = true) : (oddForm u).2.1.toNat % 2 = 1 ∧
-    fval u = (if (oddForm u).1 then 1 else -1) * (oddForm u).2.1.toNat * 2 ^ (oddForm u).2.2.toInt := by
-  cases u with
-  | finite s e q m hv =>
-    have hm : m ≠ 0 := finiteValid_ne_zero hv
-    have h1 := toNat_eq_shiftRight_trailingZeros_mul m hm
-    unfold oddForm
-    dsimp only
-    constructor
-    · rw [AzNat.trailingZeros_eq_padicValNat m hm, Option.getD_some, AzNat.toNat_shiftRight] at *
-      have h2 := Nat.not_dvd_ordCompl Nat.prime_two (toNat_ne_zero_of_ne_zero hm)
-      rw [Nat.factorization_def _ Nat.prime_two] at h2
-      omega
-    · generalize m.trailingZeros.getD 0 = c at h1
-      generalize m.shiftRight c = o at h1
-      show finiteVal s e m = _
-      unfold finiteVal
-      rw [AzInt.toInt_add, AzInt.toInt_sub, AzNat.toInt_toAzInt, AzNat.toInt_toAzInt, AzNat.toNat_ofNat,
-        AzNat.toNat_ofNat, zpow_add₀ two_ne_zero, zpow_natCast]
-      have h3 : (m.toNat : ℝ) = o.toNat * 2 ^ c := by exact_mod_cast h1
-      rw [h3]; ring
-  | _ => simp [isNormal] at hu
-
-/-- `±o`. -/
-def signedInt (s : Bool) (o : AzNat) : AzInt := AzInt.mkNorm s o
-
-theorem toInt_signedInt (s : Bool) (o : AzNat) :
-    (signedInt s o).toInt = (if s then 1 else -1) * (o.toNat : ℤ) := by
-  unfold signedInt
-  rw [AzInt.toInt_mkNorm]
-  cases s <;> simp
-
 section
 
 variable {a b u : AzBigExpFloat}
-
-theorem cval_ne_zero (h0 : fval a ≠ 0 ∨ fval b ≠ 0) : cval a b ≠ 0 := fun h => by
-  rcases h0 with h' | h'
-  · exact h' (by have := congrArg Complex.re h; simpa [cval] using this)
-  · exact h' (by have := congrArg Complex.im h; simpa [cval] using this)
 
 theorem cval_mem_gaussField (ha : a.isFinite = true) (hb : b.isFinite = true) : cval a b ∈ gaussField := by
   obtain ⟨p, hp⟩ := exists_rat_fval ha
@@ -152,27 +108,6 @@ theorem irrational_root_zpow (sn : Bool) (ha : a.isFinite = true) (hb : b.isFini
   rw [h4, Nat.succ_eq_add_one, pow_succ, pow_mul] at h5
   exact absurd h5 (not_lt.mpr (sq_nonneg _))
 
-/-- `z ^ u = (z ^ (1/2^k)) ^ n` for `u = n / 2^k`. -/
-theorem cpow_eq_root_zpow (z : ℂ) {w : ℝ} {n : ℤ} {k : ℕ} (h : w = n * (2 ^ k : ℝ)⁻¹) :
-    z ^ (w : ℂ) = (z ^ ((2 ^ k : ℕ) : ℂ)⁻¹) ^ n := by
-  rw [← Complex.cpow_int_mul]
-  congr 1
-  rw [h]; push_cast; rfl
-
-/-- The data of `u = n / 2^k`: `n = ±o` and `k = −E`. -/
-theorem oddForm_neg (hu : u.isNormal = true) (hE : ¬ (oddForm u).2.2.sign = true) :
-    fval u = ((signedInt (oddForm u).1 (oddForm u).2.1).toInt : ℝ) * (2 ^ (oddForm u).2.2.abs.toNat : ℝ)⁻¹ ∧
-      (signedInt (oddForm u).1 (oddForm u).2.1).toInt % 2 = 1 := by
-  obtain ⟨h1, h2⟩ := oddForm_spec hu
-  rw [toInt_signedInt]
-  constructor
-  · rw [h2]
-    have : (oddForm u).2.2.toInt = -((oddForm u).2.2.abs.toNat : ℤ) := by
-      unfold AzInt.toInt; rw [ite_eq_right hE]
-    rw [this, zpow_neg, zpow_natCast]
-    cases (oddForm u).1 <;> push_cast <;> ring
-  · cases (oddForm u).1 <;> simp <;> omega
-
 theorem irrational_cpow_real (sn : Bool) (ha : a.isFinite = true) (hb : b.isFinite = true)
     (hu : u.isNormal = true) (h0 : fval a ≠ 0 ∨ fval b ≠ 0) (hpos : ¬ (b.isZero && a.isPositive) = true)
     (hE : ¬ (oddForm u).2.2.sign = true) (hr : exactRoot? (oddForm u).2.2.abs.toNat a b = none)
@@ -209,7 +144,7 @@ def cpowRealPart (sn : Bool) (a b u : AzBigExpFloat) (ha : a.isFinite = true) (h
       if h1 : (b.isZero && (oddForm u).2.2.abs.toNat == 1) = true then
         signTimes (quarterTurn sn (ofAzInt (signedInt (oddForm u).1 (oddForm u).2.1))).1
           (powPrecRound (-a) u p) mode
-      else cpowPartPrecRound sn a b u zero (axisSeriesAlt sn p a b u) ha hb h0 ((isNormal_iff_isFinite_ne_zero u).mp hu).1 rfl
+      else cpowPartPrecRound sn a b u zero (altFirst p mode (axisGenAlt sn p a b u zero) (axisSeriesAlt sn p a b u)) ha hb h0 ((isNormal_iff_isFinite_ne_zero u).mp hu).1 rfl
         (irrational_cpow_real sn ha hb hu h0 hpos hE hr h1) p mode
 
 /-- **A part of `z ^ u` is correctly rounded** for finite floats `z ≠ 0` and `u ≠ 0`. -/
@@ -314,8 +249,11 @@ theorem cpowRealPart_eq (sn : Bool) (ha : a.isFinite = true) (hb : b.isFinite = 
         have h7 : ∀ t : ℝ, partOf sn (Complex.exp ((t : ℂ) * Complex.I)) = cosSin sn t := fun t => by
           unfold partOf cosSin; rw [Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
         rw [h7]; ring
-      · rw [cpowPartPrecRound_eq sn ha hb h0 huf rfl _ p mode fun _ _ _ hq => by
-          rw [cpowVal_real]; exact axisSeriesAlt_spec sn p ha hb huf hq, cpowVal_real]
+      · rw [cpowPartPrecRound_eq sn ha hb h0 huf rfl _ p mode fun w hw q hq => by
+          rw [cpowVal_real]
+          exact altFirst_spec (fun q h => by
+            have := axisGenAlt_spec sn p ha hb huf rfl hw h
+            rwa [cval_zero_right] at this) (fun q h => axisSeriesAlt_spec sn p ha hb huf h) hq, cpowVal_real]
 
 /-! ### Next to a real power -/
 
