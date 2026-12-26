@@ -711,7 +711,9 @@ import Azurite.AzComplexBigExpFloat.Equiv.Lift
 import Azurite.AzComplexBigExpFloat.Equiv.Ln
 import Azurite.AzComplexBigExpFloat.Equiv.LnSeries
 import Azurite.AzComplexBigExpFloat.Equiv.Polar
+import Azurite.AzComplexBigExpFloat.Equiv.Pow
 import Azurite.AzComplexBigExpFloat.Equiv.PowInt
+import Azurite.AzComplexBigExpFloat.Equiv.PowRule
 import Azurite.AzComplexBigExpFloat.Equiv.Sqrt
 import Azurite.AzComplexBigExpFloat.Exp
 import Azurite.AzComplexBigExpFloat.ExpGaussianRat
@@ -722,6 +724,7 @@ import Azurite.AzComplexBigExpFloat.Ln
 import Azurite.AzComplexBigExpFloat.LnParts
 import Azurite.AzComplexBigExpFloat.LnSeries
 import Azurite.AzComplexBigExpFloat.Polar
+import Azurite.AzComplexBigExpFloat.Pow
 import Azurite.AzComplexBigExpFloat.PowAxis
 import Azurite.AzComplexBigExpFloat.PowAxisSeries
 import Azurite.AzComplexBigExpFloat.PowComplex
@@ -741,11 +744,13 @@ import Azurite.AzComplexFloat.Equiv.Arith
 import Azurite.AzComplexFloat.Equiv.Exp
 import Azurite.AzComplexFloat.Equiv.Ln
 import Azurite.AzComplexFloat.Equiv.Polar
+import Azurite.AzComplexFloat.Equiv.Pow
 import Azurite.AzComplexFloat.Equiv.Sqrt
 import Azurite.AzComplexFloat.Exp
 import Azurite.AzComplexFloat.GaussianRat
 import Azurite.AzComplexFloat.Ln
 import Azurite.AzComplexFloat.Polar
+import Azurite.AzComplexFloat.Pow
 import Azurite.AzComplexFloat.Sqrt
 import Azurite.AzComplexFloat.ToString
 import Azurite.AzFermat.Basic
@@ -5462,6 +5467,7 @@ import Azurite.Theory.Transcendental.PolygammaValues
 import Azurite.Theory.Transcendental.PsiZero
 import Azurite.Theory.Transcendental.QGamma
 import Azurite.Theory.Transcendental.Ramanujan
+import Azurite.Theory.Transcendental.RationalPower
 import Azurite.Theory.Transcendental.Schanuel
 import Azurite.Theory.Transcendental.SchanuelCorollaries
 import Azurite.Theory.Transcendental.Sinh
