@@ -62,8 +62,8 @@ theorem val_toNat_shr (a : AzZModPow2 k) (s : ℤ) :
   by_cases h0 : s = 0
   · subst h0; simp [Nat.mod_eq_of_lt a.isLt]
   by_cases hs : 0 ≤ s
-  · rw [if_neg (by omega), if_pos hs, neg_neg]
-  · rw [if_pos (by omega), if_neg hs]
+  · rw [ite_eq_right (by omega), ite_eq_left hs, neg_neg]
+  · rw [ite_eq_left (by omega), ite_eq_right hs]
 
 /-! ### Division -/
 
@@ -126,13 +126,13 @@ theorem div?_spec (x y : AzZModPow2 k) :
         eq_comm]
     by_cases hx0 : x.val.limbs.size = 0
     · have hX0 : X = 0 := (AzNat.toNat_eq_zero_iff _).mpr hx0
-      rw [if_pos hx0]
+      rw [ite_eq_left hx0]
       refine ⟨fun q hq => ?_, fun h => by cases h⟩
       cases hq
       refine ⟨(hsol _).mpr hX0, fun q' _ => ?_⟩
       rw [val_toNat_ofAzNat, AzNat.toNat_zero, Nat.zero_mod]; exact Nat.zero_le _
     · have hX0 : X ≠ 0 := fun h => hx0 ((AzNat.toNat_eq_zero_iff _).mp h)
-      rw [if_neg hx0]
+      rw [ite_eq_right hx0]
       refine ⟨fun q hq => (by cases hq), fun _ hex => ?_⟩
       obtain ⟨q, hq⟩ := hex
       exact hX0 ((hsol q).mp hq)
@@ -163,7 +163,7 @@ theorem div?_spec (x y : AzZModPow2 k) :
       rw [hYY']; exact modEq_two_pow_iff hsk.le
     simp only [AzNat.isMultipleOfPow2_eq]
     by_cases hd : 2 ^ s ∣ X
-    · rw [if_pos (by simpa using hd)]
+    · rw [ite_eq_left (by simpa using hd)]
       set yo : AzZModPow2 (k - s) := ofAzNat (k - s) (y.val >>> s) with hyo
       have hyov : yo.val.toNat = Y' % 2 ^ (k - s) := by rw [hyo, val_toNat_ofAzNat, hY'eq]
       have hodd : yo.isOdd = true := by
@@ -171,7 +171,7 @@ theorem div?_spec (x y : AzZModPow2 k) :
         have h2 : 2 ∣ 2 ^ (k - s) := dvd_pow_self 2 (by omega)
         rw [Nat.mod_mod_of_dvd _ h2]
         omega
-      rw [dif_pos hodd]
+      rw [dite_eq_left hodd]
       set I := (yo.invOdd hodd).val.toNat with hI
       have hinv : Y' * I ≡ 1 [MOD 2 ^ (k - s)] := by
         have h := congrArg (fun z : AzZModPow2 (k - s) => z.val.toNat) (mul_invOdd yo hodd)
@@ -204,7 +204,7 @@ theorem div?_spec (x y : AzZModPow2 k) :
         have : q'.val.toNat % 2 ^ (k - s) = r := by
           rw [Nat.ModEq, Nat.mod_eq_of_lt hrlt] at h; exact h
         rw [← this]; exact Nat.mod_le _ _
-    · rw [if_neg (by simpa using hd)]
+    · rw [ite_eq_right (by simpa using hd)]
       refine ⟨fun q hq => (by cases hq), fun _ hex => ?_⟩
       obtain ⟨q, hq⟩ := hex
       exact hd ((hsol _).mp ((mul_eq_iff_modEq _ _ _).mp hq)).1

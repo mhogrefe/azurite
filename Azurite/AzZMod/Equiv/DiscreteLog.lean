@@ -86,9 +86,9 @@ theorem bruteLog_spec [NeZero m.toNat] (b a : AzZMod m) :
   | k + 1, x, p, hp, hlt => by
     unfold bruteLog
     by_cases hb : p = b
-    · rw [if_pos hb]
+    · rw [ite_eq_left hb]
       exact ⟨fun r h => (by cases h; exact ⟨hp ▸ hb, hlt⟩), fun h => (by cases h)⟩
-    · rw [if_neg hb]
+    · rw [ite_eq_right hb]
       have hlt' : ∀ y < x + 1, a ^ y ≠ b := fun y hy hy' => by
         rcases Nat.lt_succ_iff_lt_or_eq.mp hy with h | rfl
         · exact hlt y h hy'
@@ -108,11 +108,11 @@ theorem liftLog_nat {x0 n t : ℕ} (hx0 : x0 < n) :
     have h1 : y % n = x0 := by rw [Nat.ModEq, Nat.mod_eq_of_lt hx0] at hy; exact hy
     exact ⟨y / n, by have := Nat.mod_add_div y n; rw [h1] at this; linarith⟩
   by_cases ht : t ≤ x0
-  · simp only [r, if_pos ht]
+  · simp only [r, ite_eq_left ht]
     refine ⟨ht, rfl, fun y _ hy => ?_⟩
     obtain ⟨j, rfl⟩ := hform y hy
     omega
-  · simp only [r, if_neg ht]
+  · simp only [r, ite_eq_right ht]
     set D := t - x0 with hD
     set c := (D + n - 1) / n with hc
     have hcD : D ≤ c * n := by
@@ -137,8 +137,8 @@ theorem toNat_liftLog (x0 n t : AzNat) :
       else x0.toNat + (t.toNat - x0.toNat + n.toNat - 1) / n.toNat * n.toNat := by
   unfold liftLog
   by_cases h : t ≤ x0
-  · rw [if_pos h, if_pos ((AzNat.le_iff_toNat_le _ _).mp h)]
-  · rw [if_neg h, if_neg (fun h' => h ((AzNat.le_iff_toNat_le _ _).mpr h'))]
+  · rw [ite_eq_left h, ite_eq_left ((AzNat.le_iff_toNat_le _ _).mp h)]
+  · rw [ite_eq_right h, ite_eq_right (fun h' => h ((AzNat.le_iff_toNat_le _ _).mpr h'))]
     rw [AzNat.toNat_add, AzNat.toNat_mul, AzNat.toNat_div, AzNat.toNat_sub, AzNat.toNat_add,
       AzNat.toNat_sub, AzNat.toNat_one]
 
@@ -195,7 +195,7 @@ theorem tailLog_spec (b a m2 : AzNat) (t : ℕ) (h : ¬ m2.limbs.size = 0)
       a.toNat ^ x.toNat ≡ b.toNat [MOD m2.toNat] ∧
       ∀ y, t ≤ y → a.toNat ^ y ≡ b.toNat [MOD m2.toNat] → x.toNat ≤ y) ∧
     (tailLog b a m2 t h = none → ∀ y, ¬ a.toNat ^ y ≡ b.toNat [MOD m2.toNat]) := by
-  haveI : NeZero m2.toNat := ⟨fun h0 => h ((AzNat.toNat_eq_zero_iff _).mp h0)⟩
+  have : NeZero m2.toNat := ⟨fun h0 => h ((AzNat.toNat_eq_zero_iff _).mp h0)⟩
   set a2 : AzZMod m2 := ofAzNat m2 a with ha2
   set b2 : AzZMod m2 := ofAzNat m2 b with hb2
   have ha2v : a2.val.toNat = a.toNat % m2.toNat := by rw [ha2]; exact AzNat.toNat_mod _ _
@@ -269,7 +269,7 @@ theorem discreteLog_spec [NeZero m.toNat] (b a : AzZMod m) :
     have hsmall : ∀ y < t, a ^ y ≠ b := fun y hy => hbr.2 hbl y (by omega)
     simp only
     by_cases hd : (b.val % m1).limbs.size ≠ 0
-    · rw [if_pos hd]
+    · rw [ite_eq_left hd]
       refine ⟨fun x hx => (by cases hx), fun _ y hy => ?_⟩
       rcases Nat.lt_or_ge y t with hyt | hyt
       · exact hsmall y hyt hy
@@ -277,14 +277,14 @@ theorem discreteLog_spec [NeZero m.toNat] (b a : AzZMod m) :
         apply hd
         rw [← AzNat.toNat_eq_zero_iff, AzNat.toNat_mod]
         exact Nat.mod_eq_zero_of_dvd this
-    · rw [if_neg hd]
+    · rw [ite_eq_right hd]
       have hm1B : m1.toNat ∣ B := by
         push Not at hd
         rw [← AzNat.toNat_eq_zero_iff, AzNat.toNat_mod] at hd
         exact Nat.dvd_of_mod_eq_zero hd
       have hsz : ¬ m2.limbs.size = 0 := fun h => by
         rw [← AzNat.toNat_eq_zero_iff] at h; omega
-      rw [dif_neg hsz]
+      rw [dite_eq_right hsz]
       obtain ⟨ht1, ht2⟩ := tailLog_spec b.val a.val m2 t hsz (Nat.Coprime.symm hgcd)
       refine ⟨fun x hx => ?_, fun hn y hy => ?_⟩
       · obtain ⟨hxt, hxs, hxmin⟩ := ht1 x hx

@@ -90,15 +90,14 @@ theorem dlmf_9_6_2 {z : ℂ} (hz : z ≠ 0) (h1 : -(2 * π / 3) < arg z) (h2 : a
   have ha := arg_airyZeta_principal hz h1 h2
   have h := dlmf_9_6_2_L (log z)
   simp only [half_cpow_div_three hz, cexp_half_log hz, Complex.exp_log hz, airyLogZeta_log hz h1 h2,
-      besselIL_log _ hζ, besselJL_log _ hζ, besselKL_log _ hζ, hankelH1L_log _ hζ, hankelH2L_log _ hζ] at h
+      besselIL_log _ hζ, besselKL_log _ hζ] at h
   obtain ⟨e1, e2, e3, e4, e5, e6, e7⟩ := h
   refine ⟨e1, e2, e3, fun h3 => ?_, fun h3 => ?_⟩
   · have hU := (log_I_mul_of_arg hζ (by rw [ha]; linarith)).symm
-    simp only [hU, hankelH1L_log _ (mul_ne_zero I_ne_zero hζ), hankelH2L_log _
-        (mul_ne_zero I_ne_zero hζ)] at e4 e5
+    simp only [hU, hankelH1L_log _ (mul_ne_zero I_ne_zero hζ)] at e4 e5
     exact ⟨e4, e5⟩
   · have hV := (log_neg_I_mul_of_arg hζ (by rw [ha]; linarith)).symm
-    simp only [hV, hankelH1L_log _ (neg_I_mul_ne hζ), hankelH2L_log _ (neg_I_mul_ne hζ)] at e6 e7
+    simp only [hV, hankelH2L_log _ (neg_I_mul_ne hζ)] at e6 e7
     exact ⟨e6, e7⟩
 
 /-- **DLMF 9.6.3**, principal values, `ζ = ⅔z^{3/2}` (`airyZeta`), `−⅔π < ph z ≤ ⅔π`; the Hankel
@@ -119,16 +118,15 @@ theorem dlmf_9_6_3 {z : ℂ} (hz : z ≠ 0) (h1 : -(2 * π / 3) < arg z) (h2 : a
   have hπ := Real.pi_pos
   have ha := arg_airyZeta_principal hz h1 h2
   have h := dlmf_9_6_3_L (log z)
-  simp only [half_cpow_div_three hz, cexp_half_log hz, Complex.exp_log hz, airyLogZeta_log hz h1 h2,
-      besselIL_log _ hζ, besselJL_log _ hζ, besselKL_log _ hζ, hankelH1L_log _ hζ, hankelH2L_log _ hζ] at h
+  simp only [Complex.exp_log hz, airyLogZeta_log hz h1 h2,
+      besselIL_log _ hζ, besselKL_log _ hζ] at h
   obtain ⟨e1, e2, e3, e4, e5, e6, e7⟩ := h
   refine ⟨e1, e2, e3, fun h3 => ?_, fun h3 => ?_⟩
   · have hU := (log_I_mul_of_arg hζ (by rw [ha]; linarith)).symm
-    simp only [hU, hankelH1L_log _ (mul_ne_zero I_ne_zero hζ), hankelH2L_log _
-        (mul_ne_zero I_ne_zero hζ)] at e4 e5
+    simp only [hU, hankelH1L_log _ (mul_ne_zero I_ne_zero hζ)] at e4 e5
     exact ⟨e4, e5⟩
   · have hV := (log_neg_I_mul_of_arg hζ (by rw [ha]; linarith)).symm
-    simp only [hV, hankelH1L_log _ (neg_I_mul_ne hζ), hankelH2L_log _ (neg_I_mul_ne hζ)] at e6 e7
+    simp only [hV, hankelH2L_log _ (neg_I_mul_ne hζ)] at e6 e7
     exact ⟨e6, e7⟩
 
 /-- **DLMF 9.6.4**, principal values, `ζ = ⅔z^{3/2}` (`airyZeta`), `−⅔π < ph z ≤ ⅔π`; the Hankel
@@ -145,14 +143,13 @@ theorem dlmf_9_6_4 {z : ℂ} (hz : z ≠ 0) (h1 : -(2 * π / 3) < arg z) (h2 : a
   have ha := arg_airyZeta_principal hz h1 h2
   have h := dlmf_9_6_4_L (log z)
   simp only [half_cpow_div_three hz, cexp_half_log hz, Complex.exp_log hz, airyLogZeta_log hz h1 h2,
-      besselIL_log _ hζ, besselJL_log _ hζ, besselKL_log _ hζ, hankelH1L_log _ hζ, hankelH2L_log _ hζ] at h
+      besselIL_log _ hζ] at h
   obtain ⟨e1, e2, e3⟩ := h
   refine ⟨e1, fun h3 h4 => ?_⟩
   have hU := (log_I_mul_of_arg hζ (by rw [ha]; linarith)).symm
   have hV := (log_neg_I_mul_of_arg hζ (by rw [ha]; linarith)).symm
-  simp only [hU, hV, hankelH1L_log _ (mul_ne_zero I_ne_zero hζ), hankelH2L_log _
-      (mul_ne_zero I_ne_zero hζ), hankelH1L_log _ (neg_I_mul_ne hζ), hankelH2L_log _
-      (neg_I_mul_ne hζ)] at e2 e3
+  simp only [hU, hV, hankelH2L_log _
+      (mul_ne_zero I_ne_zero hζ), hankelH1L_log _ (neg_I_mul_ne hζ)] at e2 e3
   exact ⟨e2, e3⟩
 
 /-- **DLMF 9.6.5**, principal values, `ζ = ⅔z^{3/2}` (`airyZeta`), `−⅔π < ph z ≤ ⅔π`; the Hankel
@@ -168,15 +165,14 @@ theorem dlmf_9_6_5 {z : ℂ} (hz : z ≠ 0) (h1 : -(2 * π / 3) < arg z) (h2 : a
   have hπ := Real.pi_pos
   have ha := arg_airyZeta_principal hz h1 h2
   have h := dlmf_9_6_5_L (log z)
-  simp only [half_cpow_div_three hz, cexp_half_log hz, Complex.exp_log hz, airyLogZeta_log hz h1 h2,
-      besselIL_log _ hζ, besselJL_log _ hζ, besselKL_log _ hζ, hankelH1L_log _ hζ, hankelH2L_log _ hζ] at h
+  simp only [Complex.exp_log hz, airyLogZeta_log hz h1 h2,
+      besselIL_log _ hζ] at h
   obtain ⟨e1, e2, e3⟩ := h
   refine ⟨e1, fun h3 h4 => ?_⟩
   have hU := (log_I_mul_of_arg hζ (by rw [ha]; linarith)).symm
   have hV := (log_neg_I_mul_of_arg hζ (by rw [ha]; linarith)).symm
-  simp only [hU, hV, hankelH1L_log _ (mul_ne_zero I_ne_zero hζ), hankelH2L_log _
-      (mul_ne_zero I_ne_zero hζ), hankelH1L_log _ (neg_I_mul_ne hζ), hankelH2L_log _
-      (neg_I_mul_ne hζ)] at e2 e3
+  simp only [hU, hV, hankelH2L_log _
+      (mul_ne_zero I_ne_zero hζ), hankelH1L_log _ (neg_I_mul_ne hζ)] at e2 e3
   exact ⟨e2, e3⟩
 
 /-- **DLMF 9.6.6**, principal values, `ζ = ⅔z^{3/2}` (`airyZeta`), `−⅔π < ph z ≤ ⅔π`. -/
@@ -191,7 +187,7 @@ theorem dlmf_9_6_6 {z : ℂ} (hz : z ≠ 0) (h1 : -(2 * π / 3) < arg z) (h2 : a
   have ha := arg_airyZeta_principal hz h1 h2
   have h := dlmf_9_6_6_L (log z)
   simp only [half_cpow_div_three hz, cexp_half_log hz, Complex.exp_log hz, airyLogZeta_log hz h1 h2,
-      besselIL_log _ hζ, besselJL_log _ hζ, besselKL_log _ hζ, hankelH1L_log _ hζ, hankelH2L_log _ hζ] at h
+      besselJL_log _ hζ, hankelH1L_log _ hζ, hankelH2L_log _ hζ] at h
   exact h
 
 /-- **DLMF 9.6.7**, principal values, `ζ = ⅔z^{3/2}` (`airyZeta`), `−⅔π < ph z ≤ ⅔π`. -/
@@ -205,8 +201,8 @@ theorem dlmf_9_6_7 {z : ℂ} (hz : z ≠ 0) (h1 : -(2 * π / 3) < arg z) (h2 : a
   have hπ := Real.pi_pos
   have ha := arg_airyZeta_principal hz h1 h2
   have h := dlmf_9_6_7_L (log z)
-  simp only [half_cpow_div_three hz, cexp_half_log hz, Complex.exp_log hz, airyLogZeta_log hz h1 h2,
-      besselIL_log _ hζ, besselJL_log _ hζ, besselKL_log _ hζ, hankelH1L_log _ hζ, hankelH2L_log _ hζ] at h
+  simp only [Complex.exp_log hz, airyLogZeta_log hz h1 h2,
+      besselJL_log _ hζ, hankelH1L_log _ hζ, hankelH2L_log _ hζ] at h
   exact h
 
 /-- **DLMF 9.6.8**, principal values, `ζ = ⅔z^{3/2}` (`airyZeta`), `−⅔π < ph z ≤ ⅔π`. -/
@@ -221,7 +217,7 @@ theorem dlmf_9_6_8 {z : ℂ} (hz : z ≠ 0) (h1 : -(2 * π / 3) < arg z) (h2 : a
   have ha := arg_airyZeta_principal hz h1 h2
   have h := dlmf_9_6_8_L (log z)
   simp only [half_cpow_div_three hz, cexp_half_log hz, Complex.exp_log hz, airyLogZeta_log hz h1 h2,
-      besselIL_log _ hζ, besselJL_log _ hζ, besselKL_log _ hζ, hankelH1L_log _ hζ, hankelH2L_log _ hζ] at h
+      besselJL_log _ hζ, hankelH1L_log _ hζ, hankelH2L_log _ hζ] at h
   exact h
 
 /-- **DLMF 9.6.9**, principal values, `ζ = ⅔z^{3/2}` (`airyZeta`), `−⅔π < ph z ≤ ⅔π`. -/
@@ -235,8 +231,8 @@ theorem dlmf_9_6_9 {z : ℂ} (hz : z ≠ 0) (h1 : -(2 * π / 3) < arg z) (h2 : a
   have hπ := Real.pi_pos
   have ha := arg_airyZeta_principal hz h1 h2
   have h := dlmf_9_6_9_L (log z)
-  simp only [half_cpow_div_three hz, cexp_half_log hz, Complex.exp_log hz, airyLogZeta_log hz h1 h2,
-      besselIL_log _ hζ, besselJL_log _ hζ, besselKL_log _ hζ, hankelH1L_log _ hζ, hankelH2L_log _ hζ] at h
+  simp only [Complex.exp_log hz, airyLogZeta_log hz h1 h2,
+      besselJL_log _ hζ, hankelH1L_log _ hζ, hankelH2L_log _ hζ] at h
   exact h
 
 /-! ### 9.6.10–9.6.20 -/
@@ -306,9 +302,8 @@ theorem dlmf_9_6_11 {ζ : ℂ} (hζ : ζ ≠ 0) :
     besselJ (-(1 / 3)) ζ = 1 / 2 * (3 / airyZOf ζ) ^ (1 / 2 : ℂ) * (((√3 : ℝ) : ℂ) * airyAi (-airyZOf ζ) +
         airyBi (-airyZOf ζ)) := by
   have h := dlmf_9_6_11_L (2 / 3 * (log ζ + Real.log (3 / 2)))
-  simp only [airyLogZeta_of, sqrt3_mul_cexp hζ, sqrt3_mul_cexp' hζ, ← airyZOf_eq hζ, besselIL_log _ hζ,
-      besselJL_log _ hζ,
-    besselKL_log _ hζ, hankelH1L_log _ hζ, hankelH2L_log _ hζ] at h
+  simp only [airyLogZeta_of, sqrt3_mul_cexp hζ, ← airyZOf_eq hζ,
+      besselJL_log _ hζ] at h
   exact h
 
 /-- **DLMF 9.6.12**, principal values, every `ζ ≠ 0`, `z = airyZOf ζ` (9.6.10). -/
@@ -318,9 +313,8 @@ theorem dlmf_9_6_12 {ζ : ℂ} (hζ : ζ ≠ 0) :
     besselJ (-(2 / 3)) ζ = 1 / 2 * (((√3 : ℝ) : ℂ) / airyZOf ζ) * (-(((√3 : ℝ) : ℂ) * airyAiD
         (-airyZOf ζ)) + airyBiD (-airyZOf ζ)) := by
   have h := dlmf_9_6_12_L (2 / 3 * (log ζ + Real.log (3 / 2)))
-  simp only [airyLogZeta_of, sqrt3_mul_cexp hζ, sqrt3_mul_cexp' hζ, ← airyZOf_eq hζ, besselIL_log _ hζ,
-      besselJL_log _ hζ,
-    besselKL_log _ hζ, hankelH1L_log _ hζ, hankelH2L_log _ hζ] at h
+  simp only [airyLogZeta_of, sqrt3_mul_cexp' hζ, ← airyZOf_eq hζ,
+      besselJL_log _ hζ] at h
   exact h
 
 /-- **DLMF 9.6.13**, principal values, every `ζ ≠ 0`, `z = airyZOf ζ` (9.6.10). -/
@@ -330,9 +324,7 @@ theorem dlmf_9_6_13 {ζ : ℂ} (hζ : ζ ≠ 0) :
     besselI (-(1 / 3)) ζ = 1 / 2 * (3 / airyZOf ζ) ^ (1 / 2 : ℂ) * (((√3 : ℝ) : ℂ) * airyAi (airyZOf ζ) +
         airyBi (airyZOf ζ)) := by
   have h := dlmf_9_6_13_L (2 / 3 * (log ζ + Real.log (3 / 2)))
-  simp only [airyLogZeta_of, sqrt3_mul_cexp hζ, sqrt3_mul_cexp' hζ, ← airyZOf_eq hζ, besselIL_log _ hζ,
-      besselJL_log _ hζ,
-    besselKL_log _ hζ, hankelH1L_log _ hζ, hankelH2L_log _ hζ] at h
+  simp only [airyLogZeta_of, sqrt3_mul_cexp hζ, ← airyZOf_eq hζ, besselIL_log _ hζ] at h
   exact h
 
 /-- **DLMF 9.6.14**, principal values, every `ζ ≠ 0`, `z = airyZOf ζ` (9.6.10). -/
@@ -342,9 +334,7 @@ theorem dlmf_9_6_14 {ζ : ℂ} (hζ : ζ ≠ 0) :
     besselI (-(2 / 3)) ζ = 1 / 2 * (((√3 : ℝ) : ℂ) / airyZOf ζ) * (-(((√3 : ℝ) : ℂ) * airyAiD
         (airyZOf ζ)) + airyBiD (airyZOf ζ)) := by
   have h := dlmf_9_6_14_L (2 / 3 * (log ζ + Real.log (3 / 2)))
-  simp only [airyLogZeta_of, sqrt3_mul_cexp hζ, sqrt3_mul_cexp' hζ, ← airyZOf_eq hζ, besselIL_log _ hζ,
-      besselJL_log _ hζ,
-    besselKL_log _ hζ, hankelH1L_log _ hζ, hankelH2L_log _ hζ] at h
+  simp only [airyLogZeta_of, sqrt3_mul_cexp' hζ, ← airyZOf_eq hζ, besselIL_log _ hζ] at h
   exact h
 
 /-- **DLMF 9.6.15**, principal values, every `ζ ≠ 0`, `z = airyZOf ζ` (9.6.10). -/
@@ -352,9 +342,8 @@ theorem dlmf_9_6_15 {ζ : ℂ} (hζ : ζ ≠ 0) :
     besselK (1 / 3) ζ = π * (3 / airyZOf ζ) ^ (1 / 2 : ℂ) * airyAi (airyZOf ζ) ∧
     besselK (-(1 / 3)) ζ = π * (3 / airyZOf ζ) ^ (1 / 2 : ℂ) * airyAi (airyZOf ζ) := by
   have h := dlmf_9_6_15_L (2 / 3 * (log ζ + Real.log (3 / 2)))
-  simp only [airyLogZeta_of, sqrt3_mul_cexp hζ, sqrt3_mul_cexp' hζ, ← airyZOf_eq hζ, besselIL_log _ hζ,
-      besselJL_log _ hζ,
-    besselKL_log _ hζ, hankelH1L_log _ hζ, hankelH2L_log _ hζ] at h
+  simp only [airyLogZeta_of, sqrt3_mul_cexp hζ, ← airyZOf_eq hζ,
+    besselKL_log _ hζ] at h
   exact h
 
 /-- **DLMF 9.6.16**, principal values, every `ζ ≠ 0`, `z = airyZOf ζ` (9.6.10). -/
@@ -362,9 +351,8 @@ theorem dlmf_9_6_16 {ζ : ℂ} (hζ : ζ ≠ 0) :
     besselK (2 / 3) ζ = -(π * (((√3 : ℝ) : ℂ) / airyZOf ζ) * airyAiD (airyZOf ζ)) ∧
     besselK (-(2 / 3)) ζ = -(π * (((√3 : ℝ) : ℂ) / airyZOf ζ) * airyAiD (airyZOf ζ)) := by
   have h := dlmf_9_6_16_L (2 / 3 * (log ζ + Real.log (3 / 2)))
-  simp only [airyLogZeta_of, sqrt3_mul_cexp hζ, sqrt3_mul_cexp' hζ, ← airyZOf_eq hζ, besselIL_log _ hζ,
-      besselJL_log _ hζ,
-    besselKL_log _ hζ, hankelH1L_log _ hζ, hankelH2L_log _ hζ] at h
+  simp only [airyLogZeta_of, sqrt3_mul_cexp' hζ, ← airyZOf_eq hζ,
+    besselKL_log _ hζ] at h
   exact h
 
 /-- **DLMF 9.6.17**, principal values, every `ζ ≠ 0`, `z = airyZOf ζ` (9.6.10). -/
@@ -373,9 +361,8 @@ theorem dlmf_9_6_17 {ζ : ℂ} (hζ : ζ ≠ 0) :
     hankelH1 (1 / 3) ζ = cexp (-(π * I / 6)) * (3 / airyZOf ζ) ^ (1 / 2 : ℂ) * (airyAi (-airyZOf ζ) - I *
         airyBi (-airyZOf ζ)) := by
   have h := dlmf_9_6_17_L (2 / 3 * (log ζ + Real.log (3 / 2)))
-  simp only [airyLogZeta_of, sqrt3_mul_cexp hζ, sqrt3_mul_cexp' hζ, ← airyZOf_eq hζ, besselIL_log _ hζ,
-      besselJL_log _ hζ,
-    besselKL_log _ hζ, hankelH1L_log _ hζ, hankelH2L_log _ hζ] at h
+  simp only [airyLogZeta_of, sqrt3_mul_cexp hζ, ← airyZOf_eq hζ,
+    hankelH1L_log _ hζ] at h
   exact h
 
 /-- **DLMF 9.6.18**, principal values, every `ζ ≠ 0`, `z = airyZOf ζ` (9.6.10). -/
@@ -384,9 +371,8 @@ theorem dlmf_9_6_18 {ζ : ℂ} (hζ : ζ ≠ 0) :
     hankelH1 (2 / 3) ζ = cexp (π * I / 6) * (((√3 : ℝ) : ℂ) / airyZOf ζ) * (airyAiD (-airyZOf ζ) - I *
         airyBiD (-airyZOf ζ)) := by
   have h := dlmf_9_6_18_L (2 / 3 * (log ζ + Real.log (3 / 2)))
-  simp only [airyLogZeta_of, sqrt3_mul_cexp hζ, sqrt3_mul_cexp' hζ, ← airyZOf_eq hζ, besselIL_log _ hζ,
-      besselJL_log _ hζ,
-    besselKL_log _ hζ, hankelH1L_log _ hζ, hankelH2L_log _ hζ] at h
+  simp only [airyLogZeta_of, sqrt3_mul_cexp' hζ, ← airyZOf_eq hζ,
+    hankelH1L_log _ hζ] at h
   exact h
 
 /-- **DLMF 9.6.19**, principal values, every `ζ ≠ 0`, `z = airyZOf ζ` (9.6.10). -/
@@ -395,9 +381,8 @@ theorem dlmf_9_6_19 {ζ : ℂ} (hζ : ζ ≠ 0) :
     hankelH2 (1 / 3) ζ = cexp (π * I / 6) * (3 / airyZOf ζ) ^ (1 / 2 : ℂ) * (airyAi (-airyZOf ζ) + I *
         airyBi (-airyZOf ζ)) := by
   have h := dlmf_9_6_19_L (2 / 3 * (log ζ + Real.log (3 / 2)))
-  simp only [airyLogZeta_of, sqrt3_mul_cexp hζ, sqrt3_mul_cexp' hζ, ← airyZOf_eq hζ, besselIL_log _ hζ,
-      besselJL_log _ hζ,
-    besselKL_log _ hζ, hankelH1L_log _ hζ, hankelH2L_log _ hζ] at h
+  simp only [airyLogZeta_of, sqrt3_mul_cexp hζ, ← airyZOf_eq hζ,
+    hankelH2L_log _ hζ] at h
   exact h
 
 /-- **DLMF 9.6.20**, principal values, every `ζ ≠ 0`, `z = airyZOf ζ` (9.6.10). -/
@@ -406,9 +391,8 @@ theorem dlmf_9_6_20 {ζ : ℂ} (hζ : ζ ≠ 0) :
     hankelH2 (2 / 3) ζ = cexp (-(π * I / 6)) * (((√3 : ℝ) : ℂ) / airyZOf ζ) * (airyAiD (-airyZOf ζ) + I *
         airyBiD (-airyZOf ζ)) := by
   have h := dlmf_9_6_20_L (2 / 3 * (log ζ + Real.log (3 / 2)))
-  simp only [airyLogZeta_of, sqrt3_mul_cexp hζ, sqrt3_mul_cexp' hζ, ← airyZOf_eq hζ, besselIL_log _ hζ,
-      besselJL_log _ hζ,
-    besselKL_log _ hζ, hankelH1L_log _ hζ, hankelH2L_log _ hζ] at h
+  simp only [airyLogZeta_of, sqrt3_mul_cexp' hζ, ← airyZOf_eq hζ,
+    hankelH2L_log _ hζ] at h
   exact h
 
 /-! ### 9.6.23–9.6.26 -/
@@ -586,7 +570,7 @@ theorem dlmf_9_6_23 : airyBi z =
     two_pow_third 5 (5 / 3) (by push_cast; norm_num)]
   generalize (3 : ℂ) ^ (1 / 6 : ℂ) = t at *
   generalize (2 : ℂ) ^ (1 / 3 : ℂ) = τ at *
-  simp only [zpow_neg, zpow_ofNat, zpow_one]
+  simp only [zpow_neg, zpow_ofNat]
   rw [← t6]
   field_simp
 
@@ -616,7 +600,7 @@ theorem dlmf_9_6_24 : airyBiD z =
     two_pow_third 10 (10 / 3) (by push_cast; norm_num)]
   generalize (3 : ℂ) ^ (1 / 6 : ℂ) = t at *
   generalize (2 : ℂ) ^ (1 / 3 : ℂ) = τ at *
-  simp only [zpow_neg, zpow_ofNat, zpow_one]
+  simp only [zpow_neg, zpow_ofNat]
   rw [← t6]
   field_simp
   rw [τ3]; ring

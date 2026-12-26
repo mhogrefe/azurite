@@ -155,8 +155,8 @@ theorem isProbablePrime_of_prime {n : AzNat} (hn : Nat.Prime n.toNat) :
     isProbablePrime n = true := by
   unfold isProbablePrime
   by_cases h64 : n.size ≤ 64
-  · rw [if_pos h64]; exact (isPrime_eq_true_iff n).mpr hn
-  rw [if_neg h64]
+  · rw [ite_eq_left h64]; exact (isPrime_eq_true_iff n).mpr hn
+  rw [ite_eq_right h64]
   have hbig := two_pow_le_of_size h64
   have hodd := odd_of_prime hn (by
     have : (3 : ℕ) ≤ 2 ^ 64 := by norm_num
@@ -167,7 +167,7 @@ theorem isProbablePrime_of_prime {n : AzNat} (hn : Nat.Prime n.toNat) :
       have := mem_oddPrimesBelow.mp hp
       exact ⟨this.2.1, by omega⟩
   by_cases h128 : n.size ≤ 128
-  · rw [if_pos h128]
+  · rw [ite_eq_left h128]
     split_ifs with h1 h2 h3 h4
     · exact (isPrime_eq_true_iff n).mpr hn
     · exfalso
@@ -181,7 +181,7 @@ theorem isProbablePrime_of_prime {n : AzNat} (hn : Nat.Prime n.toNat) :
         exact hsmall 314 (by norm_num) p hp.1)] at h4
       exact Bool.false_ne_true h4
     · exact bpswCore_of_prime hn
-  · rw [if_neg h128]
+  · rw [ite_eq_right h128]
     have hbig' := two_pow_le_of_size h128
     have hlen := oddPrimesBelow_length_ge hbig'
     rw [size_toNat] at hlen
@@ -204,12 +204,12 @@ theorem isProbablePrime_eq_isPrime {n : AzNat} (h : n.toNat < 331704406467988738
     isProbablePrime n = isPrime n := by
   unfold isProbablePrime
   by_cases h64 : n.size ≤ 64
-  · rw [if_pos h64]
-  rw [if_neg h64]
+  · rw [ite_eq_left h64]
+  rw [ite_eq_right h64]
   have h128 : n.size ≤ 128 := by
     rw [← size_toNat]
     exact Nat.size_le.mpr (by omega)
-  rw [if_pos h128, if_pos ((lt_iff_toNat_lt _ _).mpr (by rw [toNat_sorensonWebsterBound]; exact h))]
+  rw [ite_eq_left h128, ite_eq_left ((lt_iff_toNat_lt _ _).mpr (by rw [toNat_sorensonWebsterBound]; exact h))]
 
 /-- **Between the Sorenson–Webster bound and `2^128`**: `n` is odd, not divisible by an odd prime
 `≤ 137` (`≤ 313` from `357913941 · 2^64` on), a strong probable prime to base 2 and a Lucas
@@ -246,7 +246,7 @@ theorem isProbablePrime_mid {n : AzNat} (h1 : 3317044064679887385961981 ≤ n.to
   have hll : n < llSmallLimit ↔ n.toNat < 357913941 * 2 ^ 64 := by
     rw [lt_iff_toNat_lt, llSmallLimit, toNat_ofNat]
   unfold isProbablePrime
-  rw [if_neg h64, if_pos h128, if_neg hsw, bpswCore]
+  rw [ite_eq_right h64, ite_eq_left h128, ite_eq_right hsw, bpswCore]
   by_cases hodd : n.toNat % 2 = 1
   · have ht : n.testBit 0 = true := hbit.mpr hodd
     simp only [ht, Bool.true_eq_false, decide_false, Bool.false_or]
@@ -254,10 +254,10 @@ theorem isProbablePrime_mid {n : AzNat} (h1 : 3317044064679887385961981 ≤ n.to
     · have hnd := h137.mp hd
       simp only [Bool.false_eq_true, ↓reduceIte]
       by_cases hl : n < llSmallLimit
-      · rw [if_pos hl, Bool.and_eq_true]
+      · rw [ite_eq_left hl, Bool.and_eq_true]
         have : ¬ 357913941 * 2 ^ 64 ≤ n.toNat := by rw [hll] at hl; omega
         tauto
-      · rw [if_neg hl]
+      · rw [ite_eq_right hl]
         have hl' : 357913941 * 2 ^ 64 ≤ n.toNat := by rw [hll] at hl; omega
         cases hd2 : anyDivides n oddPrimes139To313
         · simp only [Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true]
@@ -292,7 +292,7 @@ theorem isProbablePrime_large {n : AzNat} (h : 2 ^ 128 ≤ n.toNat) :
     have : (2 : ℕ) ^ 64 ≤ 2 ^ 128 := Nat.pow_le_pow_right (by norm_num) (by norm_num)
     omega
   unfold isProbablePrime
-  rw [if_neg h64, if_neg h128, size_toNat, bpswCore]
+  rw [ite_eq_right h64, ite_eq_right h128, size_toNat, bpswCore]
   simp only [Bool.and_eq_true, Bool.not_eq_true', ← Bool.not_eq_true, anyDivides_eq_true_iff,
     isSquare_eq_true_iff, not_exists, not_and]
   have hbit : n.testBit 0 = true ↔ n.toNat % 2 = 1 := by
@@ -310,9 +310,9 @@ theorem searchFrom_spec (test : AzNat → Bool) :
   | fuel + 1, m, ⟨k, h1, h2, hk⟩ => by
     unfold searchFrom
     by_cases ht : test m = true
-    · rw [if_pos ht]
+    · rw [ite_eq_left ht]
       exact ⟨ht, le_rfl, fun k h1 h2 => by omega⟩
-    · rw [if_neg ht]
+    · rw [ite_eq_right ht]
       have hm : test (ofNat m.toNat) = false := by
         rw [ofNat_toNat]; simpa using ht
       have hk' : m.toNat + 1 ≤ k := by

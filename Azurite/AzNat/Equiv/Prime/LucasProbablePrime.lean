@@ -108,7 +108,7 @@ theorem toNat_intModAz {n : AzNat} (hn : 0 < n.toNat) (d : ℤ) :
   have hmod : (r0.toNat : ℤ) ≡ (d.natAbs : ℤ) [ZMOD n.toNat] := by
     rw [hr0n]; push_cast; exact Int.mod_modEq _ _
   by_cases hneg : d < 0 ∧ r0.limbs.size ≠ 0
-  · rw [if_pos hneg, toNat_sub]
+  · rw [ite_eq_left hneg, toNat_sub]
     have hr0pos : 0 < r0.toNat := by
       rw [Nat.pos_iff_ne_zero, Ne, toNat_eq_zero_iff]; exact hneg.2
     rw [Nat.cast_sub hlt.le]
@@ -118,7 +118,7 @@ theorem toNat_intModAz {n : AzNat} (hn : 0 < n.toNat) (d : ℤ) :
     have : ((n.toNat : ℤ) - r0.toNat) ≡ 0 - (-d) [ZMOD n.toNat] :=
       Int.ModEq.sub (Int.emod_self.symm ▸ Int.mod_modEq _ _ |>.symm.trans (by simp [Int.ModEq])) hmod
     simpa using this
-  · rw [if_neg hneg]
+  · rw [ite_eq_right hneg]
     refine key _ (by omega) (by omega) ?_
     by_cases hd : d < 0
     · have hz : r0.limbs.size = 0 := by by_contra h; exact hneg ⟨hd, h⟩
@@ -296,7 +296,7 @@ theorem exists_selfridgeD_nonresidue {p : ℕ} [hp : Fact p.Prime] (hp2 : p ≠ 
   have hip : i < p := ZMod.val_lt _
   refine ⟨2 * i, by omega, ?_⟩
   have hD : selfridgeD (2 * i) = ((4 * i + 5 : ℕ) : ℤ) := by
-    unfold selfridgeD; rw [if_pos (by omega)]; congr 1; ring
+    unfold selfridgeD; rw [ite_eq_left (by omega)]; congr 1; ring
   rw [hD, ← jacobiSym.legendreSym.to_jacobiSym, legendreSym.eq_neg_one_iff]
   have : (((4 * i + 5 : ℕ) : ℤ) : ZMod p) = a := by
     push_cast
@@ -328,7 +328,7 @@ theorem isLucasProbablePrime_iff {n : AzNat} (h3 : 3 ≤ n.toNat) (hodd : n.toNa
     (hsq : ¬ IsSquare n.toNat) {Q : ℤ} (hQ : selfridgeQ n = some Q) :
     isLucasProbablePrime n = true ↔ (n.toNat : ℤ) ∣ lucasU Q (n.toNat + 1) := by
   unfold isLucasProbablePrime
-  rw [dif_pos (by omega)]
+  rw [dite_eq_left (by omega)]
   have ht : n.testBit 0 = true := by
     rw [testBit_eq_toNat_testBit, Nat.testBit_zero]; simp [hodd]
   have hs : isSquare n = false := by
@@ -346,7 +346,7 @@ theorem isLucasProbablePrime_of_prime {p : AzNat} (hp : Nat.Prime p.toNat) :
   have : Fact (Nat.Prime p.toNat) := ⟨hp⟩
   by_cases hp2 : p.toNat = 2
   · unfold isLucasProbablePrime
-    rw [dif_pos (by omega)]
+    rw [dite_eq_left (by omega)]
     have ht : p.testBit 0 = false := by
       rw [testBit_eq_toNat_testBit, Nat.testBit_zero, hp2]; rfl
     simp [ht, hp2]

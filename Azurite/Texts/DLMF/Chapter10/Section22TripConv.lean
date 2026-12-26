@@ -136,7 +136,6 @@ theorem integral_exp_tripF0 {ν : ℂ} (hν : 1 / 2 < ν.re) {S : ℂ} (hS : 0 <
       (s := Ioc (-1 : ℝ) 1) fun w hw => by
         rw [tripF0_eq_zero hν fun h => hw (Ioo_subset_Ioc_self h), mul_zero]]
     refine setIntegral_congr_fun measurableSet_Ioc fun w hw => ?_
-    beta_reduce
     rw [tripF0_of_mem ν (Ioc_subset_Icc_self hw), poissonC,
       show 1 - w ^ 2 = (1 - w) * (1 + w) by ring, ofReal_mul,
       mul_cpow_ofReal_nonneg (by linarith [hw.2]) (by linarith [hw.1])]
@@ -198,10 +197,9 @@ theorem laplace_tripW {ν d : ℂ} (hν : 1 / 2 < ν.re) (hd : 0 < d.re) {S : �
       integral_exp_tripF0 hν hS]
     congr 1
     have h := dlmf_5_9_1 hd (μ := 1) one_pos hS
-    simp only [ofReal_one, div_one, one_div, inv_one, one_mul, Real.rpow_one] at h
+    simp only [ofReal_one, div_one, one_div, one_mul, Real.rpow_one] at h
     rw [eg, integral_indicator measurableSet_Ioi, cpow_neg, mul_comm (S ^ d)⁻¹, h]
     refine setIntegral_congr_fun measurableSet_Ioi fun v _ => ?_
-    beta_reduce
     ring_nf
 
 /-! ### The values -/
@@ -209,7 +207,6 @@ theorem laplace_tripW {ν d : ℂ} (hν : 1 / 2 < ν.re) (hd : 0 < d.re) {S : �
 theorem tripW_low {ν : ℂ} (hν : 1 / 2 < ν.re) (d : ℂ) {u : ℝ} (hu : u ≤ -1) : tripW ν d u = 0 := by
   rw [tripW_eq]
   refine (integral_congr_ae (Eventually.of_forall fun w => ?_)).trans (integral_zero _ _)
-  beta_reduce
   by_cases hw : w ∈ Ioo (-1 : ℝ) 1
   · rw [tripG0, indicator_of_notMem (by simp only [mem_Ioi, not_lt]; linarith [hw.1]), mul_zero]
   · rw [tripF0_eq_zero hν hw, zero_mul]
@@ -248,7 +245,6 @@ theorem tripW_mid {ν d : ℂ} (hν : 1 / 2 < ν.re) (hd : 0 < d.re) {u : ℝ} (
       have h6 : 0 < 1 - t := by linarith [ht.2]
       have e3 : 1 - ((1 + u) * t - 1) ^ 2 = (1 + u) * (2 * (t * (1 - y * t))) := by rw [hy]; ring
       have e4 : u - ((1 + u) * t - 1) = (1 + u) * (1 - t) := by ring
-      beta_reduce
       rw [tripF0_of_mem ν ⟨by linarith, by linarith⟩, tripG0,
         indicator_of_mem (by rw [e4]; exact mul_pos hu h6), e3, e4, ofReal_mul (1 + u),
         ofReal_pos_mul_cpow hu, ofReal_mul 2, ofReal_pos_mul_cpow two_pos, ofReal_mul t,

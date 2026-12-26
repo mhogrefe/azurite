@@ -261,7 +261,7 @@ noncomputable def tripJf (a b c : ℝ) (μ ν : ℂ) (t : ℝ) : ℂ :=
 
 theorem continuousOn_tripJf {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (μ ν : ℂ) :
     ContinuousOn (tripJf a b c μ ν) (Ioi 0) :=
-  ContinuousOn.mul (fun t ht => (hasDerivAt_cpow_ofReal _ ht).continuousAt.continuousWithinAt)
+  ContinuousOn.mul (fun _t ht => (hasDerivAt_cpow_ofReal _ ht).continuousAt.continuousWithinAt)
     (((continuousOn_besselJ_scaled μ ha).mul (continuousOn_besselJ_scaled ν hb)).mul
       (continuousOn_besselJ_scaled ν hc))
 

@@ -31,7 +31,7 @@ namespace Azurite.DLMF
 /-! ### Bounds near `0` -/
 
 /-- `‖J_l(z)‖ ≤ A‖z‖^{ℜl}` for `0 < ‖z‖ ≤ 1`, uniformly for `‖l‖ ≤ ρ`. -/
-theorem exists_norm_besselJ_disk_le {ρ : ℝ} (hρ : 0 ≤ ρ) : ∃ A : ℝ, 0 ≤ A ∧ ∀ l : ℂ, ‖l‖ ≤ ρ →
+theorem exists_norm_besselJ_disk_le {ρ : ℝ} (_hρ : 0 ≤ ρ) : ∃ A : ℝ, 0 ≤ A ∧ ∀ l : ℂ, ‖l‖ ≤ ρ →
     ∀ z : ℂ, z ≠ 0 → ‖z‖ ≤ 1 → ‖besselJ l z‖ ≤ A * ‖z‖ ^ l.re := by
   obtain ⟨B, hB0, hB⟩ := exists_norm_inv_Gamma_le_ball 0 ρ
   refine ⟨2 ^ ρ * Real.exp (π * ρ) * (B * Real.exp 1), by positivity, fun l hl z hz hz1 => ?_⟩
@@ -572,7 +572,6 @@ theorem tendsto_cauchyF_sides {a b : ℝ} (hb : 0 < b) (hab : b ≤ a) {μ ν z 
           ← Real.exp_mul]
         congr 1; rw [hm]; push_cast; ring
       rw [cauchyF, mul_div_assoc, norm_mul, norm_mul]
-      beta_reduce
       rw [e]
       calc _ ≤ (A * (Real.exp (-X) ^ μ.re * b ^ μ.re)) *
             (C * (Real.exp (-X) ^ (-(|ν.re| + δ)) * a ^ (-(|ν.re| + δ)))) *

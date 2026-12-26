@@ -308,7 +308,6 @@ theorem dlmf_10_22_77 {ν : ℝ} (hν : -1 < ν) {f : ℝ → ℂ} (hf : Integra
   rw [uIoc_of_le hR] at ht
   have e : ∫ z in Ioi (0 : ℝ), (jr ν (z * t) : ℂ) * f z = hankelTransform ν f t := by
     refine setIntegral_congr_fun measurableSet_Ioi fun z hz => ?_
-    beta_reduce
     rw [jr_mul_ofReal ν hz ht.1]; ring
   rw [e, jr_mul_ofReal ν hy ht.1, mul_comm y t, mul_comm (y : ℂ) t]; ring
 

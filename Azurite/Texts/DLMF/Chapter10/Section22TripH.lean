@@ -452,7 +452,7 @@ theorem tendsto_tripHp_ray {a b c : ℝ} (ha : 0 < a) (hD : tripDen a b c ≠ 0)
   unfold tripHp
   exact tendsto_tripPhi_ray ha hD ν ht _ _ _ _
 
-theorem tendsto_tripHr_ray {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hD : tripDen a b c ≠ 0)
+theorem tendsto_tripHr_ray {a b c : ℝ} (ha : 0 < a) (_hb : 0 < b) (_hc : 0 < c) (hD : tripDen a b c ≠ 0)
     (ν : ℂ) {t : ℝ} (ht : 0 < t) : Tendsto (fun ε => tripHr b c ν (sonineRay a ε) t) (𝓝[>] 0)
       (𝓝 (tripHr b c ν a t)) :=
   (Tendsto.comp (g := fun p : ℂ × ℂ × ℂ => tripPsi p.1 b c (1 + ν) ν ν p.2.1 p.2.2
@@ -512,7 +512,6 @@ theorem tendsto_tripHr_tail {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
           gcongr
           exact h3.trans (by gcongr)
       _ = _ := by
-        beta_reduce
         rw [show ν.re - 3 / 2 = ν.re + -(3 / 2) by ring, Real.rpow_add ht0]; ring
   · filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
     have ht0 : (0 : ℝ) < t := one_pos.trans ht

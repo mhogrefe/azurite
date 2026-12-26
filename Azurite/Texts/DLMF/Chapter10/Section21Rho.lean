@@ -55,7 +55,7 @@ theorem neg_pi_div_two_lt_besselTheta (hν : 0 ≤ ν) {x : ℝ} (hx : 0 < x) :
   linarith
 
 theorem tendsto_besselTheta_atTop (hν : 0 ≤ ν) : Tendsto (besselTheta ν) atTop atTop :=
-  ((tendsto_besselTheta_sub hν).add_atTop tendsto_id).congr fun x => sub_add_cancel _ _
+  ((tendsto_besselTheta_sub hν).add_atTop tendsto_id).congr fun _x => sub_add_cancel _ _
 
 theorem exists_besselTheta_eq (hν : 0 ≤ ν) {c : ℝ} (hc : -(π / 2) < c) :
     ∃ x, 0 < x ∧ besselTheta ν x = c := by
@@ -87,7 +87,7 @@ variable {ν : ℝ}
 
 theorem besselRho_spec (hν : 0 ≤ ν) {t : ℝ} (ht : 0 < t) :
     0 < besselRho ν t ∧ besselTheta ν (besselRho ν t) = π * t - π / 2 := by
-  rw [besselRho, dif_pos ⟨hν, ht⟩]
+  rw [besselRho, dite_eq_left ⟨hν, ht⟩]
   exact Classical.choose_spec (exists_besselTheta_eq hν (neg_pi_div_two_lt_of_pos ht))
 
 theorem besselRho_pos (hν : 0 ≤ ν) {t : ℝ} (ht : 0 < t) : 0 < besselRho ν t :=
@@ -101,7 +101,7 @@ theorem besselRho_eq_iff (hν : 0 ≤ ν) {t x : ℝ} (ht : 0 < t) (hx : 0 < x) 
   · intro h; exact (strictMonoOn_besselTheta hν).injOn (mem_Ioi.2 h0) (mem_Ioi.2 hx) (h1.trans h.symm)
 
 theorem besselRho_of_nonpos {t : ℝ} (ht : t ≤ 0) : besselRho ν t = 0 := by
-  rw [besselRho, dif_neg]; rintro ⟨-, h⟩; linarith
+  rw [besselRho, dite_eq_right]; rintro ⟨-, h⟩; linarith
 
 /-- Every `x > 0` is `ρ_ν(t)` for `t = (θ_ν(x) + π/2)/π > 0`. -/
 theorem exists_besselRho_eq (hν : 0 ≤ ν) {x : ℝ} (hx : 0 < x) :

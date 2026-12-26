@@ -172,7 +172,7 @@ theorem continuousOn_besselPhiD' (hν : 0 ≤ ν) : ContinuousOn (besselPhiD ν)
   (hasDerivAt_besselPhiD hν hx).continuousAt.continuousWithinAt
 
 theorem tendsto_besselPhiD_atTop (hν : 0 ≤ ν) : Tendsto (besselPhiD ν) atTop atTop :=
-  ((besselPhiD_expansion hν).1.add_atTop tendsto_id).congr fun x => sub_add_cancel _ _
+  ((besselPhiD_expansion hν).1.add_atTop tendsto_id).congr fun _x => sub_add_cancel _ _
 
 theorem strictMonoOn_besselPhiD (hν : 0 ≤ ν) : StrictMonoOn (besselPhiD ν) (Ioi ν) := by
   refine strictMonoOn_of_deriv_pos (convex_Ioi ν)
@@ -273,7 +273,7 @@ variable {ν : ℝ}
 
 theorem besselSigma_spec {t : ℝ} (h : SigmaAdm ν t) :
     ν < besselSigma ν t ∧ besselPhiD ν (besselSigma ν t) = π * t + π / 2 := by
-  rw [besselSigma, dif_pos h]
+  rw [besselSigma, dite_eq_left h]
   exact Classical.choose_spec (exists_besselPhiD_eq (sigmaAdm_nonneg h) (sigmaAdm_c h))
 
 theorem besselSigma_pos {t : ℝ} (h : SigmaAdm ν t) : 0 < besselSigma ν t :=
@@ -305,7 +305,7 @@ theorem besselN_zero_eq {t : ℝ} (ht : 0 < t) : besselN 0 t = besselM 1 t := by
   rw [besselN, besselM, ofReal_zero, ofReal_one, (dlmf_10_6_3 hs).1, (dlmf_10_6_3 hs).2.1]
   simp [neg_re]
 
-theorem besselPhiD_zero_eq {x : ℝ} (hx : 0 < x) : besselPhiD 0 x = besselTheta 1 x + π := by
+theorem besselPhiD_zero_eq {x : ℝ} (_hx : 0 < x) : besselPhiD 0 x = besselTheta 1 x + π := by
   rw [besselPhiD, besselTheta]
   have : ∫ t in Ioc 0 x, 2 * (t ^ 2 - (0 : ℝ) ^ 2) / (π * t ^ 3 * besselN 0 t ^ 2) =
       ∫ t in Ioc 0 x, 2 / (π * t * besselM 1 t ^ 2) := by
@@ -448,7 +448,7 @@ theorem besselYdZero_spec {ν : ℝ} (hν : 0 ≤ ν) :
 theorem dlmf_10_21_1 :
     besselJdZero 0 1 = 0 ∧ ∀ m : ℕ, 2 ≤ m → besselJdZero 0 m = besselJZero 1 (m - 1) := by
   refine ⟨?_, fun m hm => ?_⟩
-  · rw [besselJdZero, besselSigma, dif_neg]
+  · rw [besselJdZero, besselSigma, dite_eq_right]
     rintro (⟨h, -⟩ | ⟨-, h⟩) <;> simp at h
   · have hm' : (2 : ℝ) ≤ m := by exact_mod_cast hm
     have hadm : SigmaAdm 0 ((m : ℝ) - 1) := Or.inr ⟨rfl, by linarith⟩
@@ -505,7 +505,7 @@ theorem exists_besselSigma_eq {ν : ℝ} (hν : 0 ≤ ν) {x : ℝ} (hx : bessel
     · exact lt_trans (besselSigma_spec (Or.inl ⟨h, le_rfl⟩)).1 hx
     · rw [← h]
       have : besselSigma 0 0 = 0 := by
-        rw [besselSigma, dif_neg]; rintro (⟨h, -⟩ | ⟨-, h⟩) <;> simp at h
+        rw [besselSigma, dite_eq_right]; rintro (⟨h, -⟩ | ⟨-, h⟩) <;> simp at h
       rw [← h, this] at hx; exact hx
   have hφ : π / 2 < besselPhiD ν x := by
     rcases hν.lt_or_eq with h | h
@@ -533,7 +533,7 @@ theorem besselSigma_zero_lt {ν t : ℝ} (hν : 0 ≤ ν) (ht : 0 < t) :
   rcases hν.lt_or_eq with h | h
   · exact besselSigma_lt (Or.inl ⟨h, le_rfl⟩) (sigmaAdm_of_pos hν ht) ht
   · have : besselSigma ν 0 = 0 := by
-      rw [besselSigma, dif_neg]; rintro (⟨h', -⟩ | ⟨-, h'⟩) <;> simp_all
+      rw [besselSigma, dite_eq_right]; rintro (⟨h', -⟩ | ⟨-, h'⟩) <;> simp_all
     rw [this]; exact besselSigma_pos (sigmaAdm_of_pos hν ht)
 
 theorem strictMonoOn_besselSigma {ν : ℝ} (hν : 0 ≤ ν) : StrictMonoOn (besselSigma ν) (Ici 0) := by

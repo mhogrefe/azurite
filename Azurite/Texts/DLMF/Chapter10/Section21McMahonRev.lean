@@ -271,7 +271,7 @@ theorem mcmahon_rev {N : ℝ → ℝ} (hN : Continuous N)
       ≤ |mcmS d0 d1 d2 d3 (a t) - mcmS d0 d1 d2 d3 y| + |mcmS d0 d1 d2 d3 y - x| := by
         rw [abs_sub_comm x]; exact abs_sub_le _ _ _
     _ ≤ 2 * (C0 / x ^ 9) + B / x ^ 9 := by
-        have := hS.trans (mul_le_mul_of_nonneg_left (by rwa [abs_sub_comm]) (by norm_num))
+        have := hS.trans (mul_le_mul_of_nonneg_left (by rw [abs_sub_comm]) (by norm_num))
         linarith
     _ = (B + 2 * C0) * (1 / x ^ 9) := by ring
     _ ≤ (B + 2 * C0) * (2 ^ 9 / a t ^ 9) := mul_le_mul_of_nonneg_left hpow hBC

@@ -450,12 +450,12 @@ theorem besselCross_eq {μ ν : ℝ} (h : |μ - ν| < 1) {x : ℝ} (hx : 0 < x) 
   have hp : ∀ t ∈ Ioi (0 : ℝ), nichF μ ν x t = cexp (I * δ * (π / 2)) *
       ((Real.exp (-((μ + ν) * t)) * besselKr δ (2 * x * Real.sinh t) : ℝ) : ℂ) := fun t ht => by
     have hs := Real.sinh_pos_iff.2 (mem_Ioi.1 ht)
-    rw [nichF, if_pos (mem_Ioi.1 ht), abs_of_pos hs, hK t ht, hδ]
+    rw [nichF, ite_eq_left (mem_Ioi.1 ht), abs_of_pos hs, hK t ht, hδ]
     push_cast; ring_nf
   have hn : ∀ t ∈ Ioi (0 : ℝ), nichF μ ν x (-t) = cexp (-(I * δ * (π / 2))) *
       ((Real.exp (-(-(μ + ν) * t)) * besselKr δ (2 * x * Real.sinh t) : ℝ) : ℂ) := fun t ht => by
     have hs := Real.sinh_pos_iff.2 (mem_Ioi.1 ht)
-    rw [nichF, if_neg (by have := mem_Ioi.1 ht; linarith), Real.sinh_neg, abs_neg, abs_of_pos hs,
+    rw [nichF, ite_eq_right (by have := mem_Ioi.1 ht; linarith), Real.sinh_neg, abs_neg, abs_of_pos hs,
       hK t ht, hδ]
     push_cast; ring_nf
   have iA : IntegrableOn (fun t => Real.exp (-((μ + ν) * t)) * besselKr δ (2 * x * Real.sinh t)) (Ioi 0) := by

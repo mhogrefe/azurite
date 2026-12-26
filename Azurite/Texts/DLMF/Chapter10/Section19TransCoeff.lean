@@ -12,7 +12,7 @@ module
 public import Mathlib.Data.Rat.Defs
 public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Algebra.BigOperators.Group.List.Basic
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 
 @[expose] public section
 

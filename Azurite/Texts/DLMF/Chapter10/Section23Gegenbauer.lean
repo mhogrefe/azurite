@@ -63,9 +63,9 @@ theorem grafCond_of_strip {u v β : ℂ} {H : ℝ} (hu : u ≠ 0) (hH : ‖v‖ 
     refine lt_of_le_of_lt ?_ hH
     gcongr; simp; linarith
 
-theorem exists_small_radius {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ < 1) : ∃ r : ℝ, 0 < r ∧ θ * (1 + 2 * r) < 1 := by
+theorem exists_small_radius {θ : ℝ} (h1 : θ < 1) : ∃ r : ℝ, 0 < r ∧ θ * (1 + 2 * r) < 1 := by
   refine ⟨(1 - θ) / 4, by linarith, ?_⟩
-  nlinarith [mul_nonneg h0 h0]
+  nlinarith [mul_pos (sub_pos.2 h1) (sub_pos.2 h1)]
 
 /-! ### 10.23.8 for cylinder functions -/
 
@@ -172,7 +172,7 @@ theorem geg_addL (A B : ℂ) {ν : ℂ} (hν : NonPole ν) {u v α : ℂ} (h : G
   have h0 : 0 ≤ θ := by positivity
   have hθ1 : θ < 1 := lt_of_le_of_lt (le_mul_of_one_le_right h0 (Real.one_le_exp hH0.le)) hH2
   have hvu : ‖v‖ < ‖u‖ := (div_lt_one hun).1 hθ1
-  obtain ⟨r, hr, hr1⟩ := exists_small_radius h0 hθ1
+  obtain ⟨r, hr, hr1⟩ := exists_small_radius hθ1
   set τ : ℂ → ℂ := fun x => 1 + (v ^ 2 - 2 * u * v * x) / u ^ 2 with hτ
   have hτb : ∀ x ∈ ball (0 : ℂ) r, τ x ∈ ball (1 : ℂ) 1 := fun x hx => by
     have hx' : ‖x‖ < r := mem_ball_zero_iff.1 hx

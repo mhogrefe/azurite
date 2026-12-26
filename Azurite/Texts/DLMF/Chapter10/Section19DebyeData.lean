@@ -119,8 +119,8 @@ theorem debyeCaseIData_I (n : ℕ) :
       (debyeA' (debyeQ 1) debyeSI) (debyeA'' (debyeQ 1) debyeSI) n :=
   debye_caseIData n isOpen_univ ordConnected_univ univ_nonempty
     (fun ξ _ => hasDerivAt_debyeSI ξ) (fun ξ _ => hasDerivAt_debyeQ_one ξ)
-    (fun ξ _ => debyeQ_one_pos _) integrable_debyeH_I (M := 1)
-    (fun ξ _ => inv_le_one_of_one_le₀ (one_le_debyeQ_one _))
+    (fun _ξ _ => debyeQ_one_pos _) integrable_debyeH_I (M := 1)
+    (fun _ξ _ => inv_le_one_of_one_le₀ (one_le_debyeQ_one _))
 
 /-! ### `σ = −1` -/
 

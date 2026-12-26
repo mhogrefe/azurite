@@ -72,7 +72,7 @@ theorem exists_mellin_partial_bound {l κ : ℂ} (h : -1 < (-l + κ).re) (hl : 0
     exact intervalIntegral.integral_mono_interval le_rfl hy (h1.trans (le_max_left _ _))
       (Eventually.of_forall fun _ => norm_nonneg _) hi.norm
 
-theorem integral_scaled_mellin (l κ : ℂ) {c : ℝ} (hc : 0 < c) {R : ℝ} (hR : 0 ≤ R) :
+theorem integral_scaled_mellin (l κ : ℂ) {c : ℝ} (hc : 0 < c) {R : ℝ} (_hR : 0 ≤ R) :
     ∫ t in (0 : ℝ)..R, (t : ℂ) ^ (-l) * besselJ κ (c * t) =
       (c : ℂ) ^ (l - 1) * ∫ s in (0 : ℝ)..(c * R), (s : ℂ) ^ (-l) * besselJ κ s := by
   have hcc : (c : ℂ) ≠ 0 := ofReal_ne_zero.2 hc.ne'

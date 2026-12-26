@@ -253,7 +253,7 @@ theorem exists_klG_remainder {α β : ℝ} (hα : 0 < α) (hαβ : α ≤ β) : 
       _ = (2 * M ^ 4 + 2 * M ^ 3) * (1 / Y) + 2 * M ^ 5 * (‖klc p‖ + ‖klc (1 - p)‖) +
           2 * M ^ 4 * (1 / Y * (1 / Y)) := by field_simp; ring
       _ ≤ (2 * M ^ 5 + 2 * M ^ 5) * (1 / Y) + 20 * M ^ 5 * (‖klc p‖ + ‖klc (1 - p)‖) +
-          2 * M ^ 5 * (1 / Y * 1) := by gcongr <;> linarith
+          2 * M ^ 5 * (1 / Y * 1) := by gcongr; linarith
       _ ≤ _ := by
           have : 0 ≤ M ^ 5 * (1 / Y) := by positivity
           nlinarith
@@ -269,7 +269,7 @@ theorem exists_klG_remainder {α β : ℝ} (hα : 0 < α) (hαβ : α ≤ β) : 
       _ = (4 * M ^ 4 + 3 * M ^ 3 + 3 * M ^ 5 * (‖klc p‖ + ‖klc (1 - p)‖) + 4 * M ^ 4 * (1 / Y)) * d := by
           field_simp; ring
       _ ≤ (4 * M ^ 5 + 3 * M ^ 5 + 20 * M ^ 5 * (‖klc p‖ + ‖klc (1 - p)‖) + 4 * M ^ 5 * 1) * d := by
-          gcongr <;> linarith
+          gcongr; linarith
       _ ≤ _ := by
           gcongr
           nlinarith

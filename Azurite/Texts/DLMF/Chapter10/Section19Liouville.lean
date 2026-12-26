@@ -73,7 +73,7 @@ theorem hasDerivAt_debyeG {s : ℝ} (hQ : HasDerivAt Q ((Q s ^ 2 - 1) / Q s) s) 
   have hsq : √(Q s) ^ 2 = Q s := sq_sqrt hq.le
   convert h1 using 1
   · rfl
-  simp only [debyePsi, Pi.pow_apply, Pi.div_apply, Pi.sub_apply]
+  simp only [debyePsi, Pi.pow_apply, Pi.div_apply]
   push_cast
   generalize √(Q s) = r at hr hsq ⊢
   rw [← hsq]

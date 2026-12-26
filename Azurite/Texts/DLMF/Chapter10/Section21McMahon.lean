@@ -45,14 +45,14 @@ theorem besselPhiCoeff_three (ν : ℝ) :
   have hb1 : b 1 = (3 - μ) / 8 := by
     simp [b, besselPhiA, besselN2CoeffR, besselM2CoeffR, μ]; ring
   have hb2 : b 2 = (-μ ^ 2 + 46 * μ - 45) / 128 := by
-    simp [b, besselPhiA, besselN2CoeffR, besselM2CoeffR, Finset.prod_range_succ, μ]; ring
+    simp [b, besselPhiA, besselN2CoeffR, besselM2CoeffR, μ]; ring
   have hb3 : b 3 = (-μ ^ 3 + 185 * μ ^ 2 - 1759 * μ + 1575) / 1024 := by
     simp [b, besselPhiA, besselN2CoeffR, besselM2CoeffR, Finset.prod_range_succ, μ]; ring
   have hb4 : b 4 = (-5 * μ ^ 4 + 2380 * μ ^ 3 - 78470 * μ ^ 2 + 572220 * μ - 496125) / 32768 := by
     simp [b, besselPhiA, besselN2CoeffR, besselM2CoeffR, Finset.prod_range_succ, μ]; ring
   have conv : ∀ s, 0 < s → ∑ k ∈ Finset.range (s + 1), b k * r (s - k) = 0 := fun s hs => by
     have := recipCoeffR_conv hb0 s
-    rwa [if_neg (by omega)] at this
+    rwa [ite_eq_right (by omega)] at this
   have e1 := conv 1 one_pos
   have e2 := conv 2 two_pos
   have e3 := conv 3 (by norm_num)

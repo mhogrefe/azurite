@@ -28,7 +28,7 @@ open scoped Real
 namespace Azurite.DLMF
 
 /-- Splitting `∑_{k<2n} (−1)^k c_k/(ζw)^k` with `w² = −1` into even and odd parts. -/
-theorem sum_split (c : ℕ → ℝ) {ζ w : ℂ} (hζ : ζ ≠ 0) (hw : w ^ 2 = -1) (n : ℕ) :
+theorem sum_split (c : ℕ → ℝ) {ζ w : ℂ} (_hζ : ζ ≠ 0) (hw : w ^ 2 = -1) (n : ℕ) :
     ∑ k ∈ Finset.range (2 * n), (-1) ^ k * (c k : ℂ) / (ζ * w) ^ k =
       ∑ j ∈ Finset.range n, (-1) ^ j * (c (2 * j) : ℂ) / ζ ^ (2 * j) +
         w * ∑ j ∈ Finset.range n, (-1) ^ j * (c (2 * j + 1) : ℂ) / ζ ^ (2 * j + 1) := by

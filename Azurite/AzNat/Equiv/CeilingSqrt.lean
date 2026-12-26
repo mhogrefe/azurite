@@ -68,7 +68,7 @@ theorem checkedSqrt_eq_some_iff (n r : AzNat) :
     · intro hr
       apply toNat_injective
       rw [toNat_sqrtRem_fst, ← hr, sq, Nat.sqrt_eq]
-  · simp only [reduceCtorEq, false_iff]
+  · simp only [false_iff]
     intro hr
     apply h
     rw [← hr, ← sq, Nat.sqrt_eq', sq]

@@ -76,30 +76,30 @@ theorem AzInt.shiftRightRoundWithOrdering_eq (z : AzInt) (sh : ℕ) (mode : Roun
       split_ifs with hsg
       · rfl
       · have : z.abs.limbs.size = 0 := by
-          by_contra hne; rw [if_neg hne] at hs; exact hsg hs
+          by_contra hne; rw [ite_eq_right hne] at hs; exact hsg hs
         rw [hz0.mp this]; simp
     have hng : ¬(z.abs.toNat = 0 ∧ o = .gt) := by
       rintro ⟨h0, rfl⟩
-      rw [if_pos (hz0.mpr h0)] at hs; simp at hs
+      rw [ite_eq_left (hz0.mpr h0)] at hs; simp at hs
     have hW : shrOrdArgInt z.toInt o = (shrOrdArg z.abs.toNat o : ℤ) := by
       rw [hzt, shrOrdArgInt_natCast _ _ hng]
-    rw [if_pos hs, hW, AzNat.shiftRightRoundWithOrdering_eq _ _ _ _ hng]
+    rw [ite_eq_left hs, hW, AzNat.shiftRightRoundWithOrdering_eq _ _ _ _ hng]
     simp [ofInt]
   · -- the exact value is negative
     have hzt : z.toInt = -(z.abs.toNat : ℤ) := by
       unfold toInt
       split_ifs with hsg
       · have : z.abs.limbs.size = 0 := by
-          by_contra hne; rw [if_neg hne] at hs; exact hs hsg
+          by_contra hne; rw [ite_eq_right hne] at hs; exact hs hsg
         rw [hz0.mp this]; simp
       · rfl
     have hng : ¬(z.abs.toNat = 0 ∧ o.swap = .gt) := by
       rintro ⟨h0, ho⟩
-      rw [if_pos (hz0.mpr h0)] at hs
+      rw [ite_eq_left (hz0.mpr h0)] at hs
       cases o <;> simp_all [Ordering.swap]
     have hnz : z.abs.toNat = 0 → o = .gt := by
       intro h0
-      rw [if_pos (hz0.mpr h0)] at hs
+      rw [ite_eq_left (hz0.mpr h0)] at hs
       cases o <;> simp_all
     have hpos : 0 < shrOrdArg z.abs.toNat o.swap := by
       cases o with
@@ -117,7 +117,7 @@ theorem AzInt.shiftRightRoundWithOrdering_eq (z : AzInt) (sh : ℕ) (mode : Roun
     have hW : shrOrdArgInt z.toInt o = -(shrOrdArg z.abs.toNat o.swap : ℤ) := by
       refine hzt ▸ shrOrdArgInt_neg_natCast _ _ ?_
       rintro ⟨h0, rfl⟩; exact absurd (hnz h0) (by simp)
-    rw [if_neg hs, hW, AzNat.shiftRightRoundWithOrdering_eq _ _ _ _ hng]
+    rw [ite_eq_right hs, hW, AzNat.shiftRightRoundWithOrdering_eq _ _ _ _ hng]
     have hd : decide (0 ≤ -(shrOrdArg z.abs.toNat o.swap : ℤ)) = false := by
       simp only [decide_eq_false_iff_not, not_le, Left.neg_neg_iff, Nat.cast_pos]; exact hpos
     have hne : shrOrdArg z.abs.toNat o.swap ≠ 0 := by omega
@@ -167,8 +167,8 @@ theorem AzInt.shiftRightExactWithOrdering?_eq_some (z : AzInt) (sh : ℕ) (o : O
       · have hzs : z.sign = m.sign := by
           unfold toInt at hm
           have hp : (0 : ℤ) < 2 ^ sh := by positivity
-          split_ifs at hm with h1 h2 h2 <;> first | rw [h1, h2] | skip
-          all_goals first | rfl | (exfalso; nlinarith) | simp_all
+          split_ifs at hm with h1 h2 h2 <;> try rw [h1, h2]
+          all_goals first | (exfalso; nlinarith) | simp_all
         rw [hzs]
         cases m with
         | mk s a hz =>

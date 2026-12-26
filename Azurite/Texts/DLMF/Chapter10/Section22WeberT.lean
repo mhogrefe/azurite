@@ -695,7 +695,7 @@ theorem web_inversion {a ν : ℝ} (ha : 0 < a) (hν : 0 ≤ ν) {f : ℝ → �
     refine integral_congr_ae (Eventually.of_forall fun y => ?_)
     simp only [hd]; push_cast; ring
 
-theorem webPhi_neg {a ν y t : ℝ} (hy : 0 < y) (ha : 0 < a) (ht : 0 < t) :
+theorem webPhi_neg {a ν y t : ℝ} (_hy : 0 < y) (_ha : 0 < a) (_ht : 0 < t) :
     webPhi a (-ν) y t = webPhi a ν y t := by
   have h1 : ∀ z : ℂ, hankelH1 ((-ν : ℝ) : ℂ) z = cexp (((ν * π : ℝ) : ℂ) * I) * hankelH1 ν z :=
     fun z => by rw [ofReal_neg, dlmf_10_4_6_H1]; push_cast; rfl
@@ -752,7 +752,6 @@ theorem dlmf_10_22_78 {a : ℝ} (ha : 0 < a) (ν : ℝ) {f : ℝ → ℂ} (hf : 
       rw [webPhi_neg hx ha ht.1]
       congr 1
       refine setIntegral_congr_fun measurableSet_Ioi fun y hy => ?_
-      beta_reduce
       rw [webPhi_neg (ha.trans hy) ha ht.1]
   refine h.congr' ?_
   filter_upwards [eventually_ge_atTop 0] with R hR
@@ -772,7 +771,6 @@ theorem dlmf_10_22_78 {a : ℝ} (ha : 0 < a) (ν : ℝ) {f : ℝ → ℂ} (hf : 
         besselY ν (y * t) * besselJ ν (a * t)) * f y := by
     rw [← integral_const_mul]
     refine setIntegral_congr_fun measurableSet_Ioi fun y hy => ?_
-    beta_reduce
     rw [webPhi_eq (ha.trans hy) ha ht.1]; ring
   rw [e3, webPhi_eq hx ha ht.1, ← hn2]
   field_simp
@@ -792,7 +790,6 @@ theorem dlmf_10_22_77_counterexample (ν : ℝ) :
   refine ⟨((integrable_zero ℝ ℂ volume).congr h0.symm).integrableOn, ?_, by simp⟩
   have h1 : ∀ x : ℝ, hankelTransform ν (({1} : Set ℝ).indicator fun _ => (1 : ℂ)) x = 0 := fun x => by
     refine (integral_congr_ae ((ae_restrict_of_ae h0).mono fun y hy => ?_)).trans (integral_zero _ _)
-    beta_reduce
     rw [hy]; simp
   simp only [h1, zero_mul, intervalIntegral.integral_zero]
   exact tendsto_const_nhds

@@ -171,14 +171,14 @@ theorem sosTable_spec (n : ℕ) : ∀ k : ℕ, (sosTable n k).size = n + 1 ∧
     ∀ m, m ≤ n → ((sosTable n k)[m]?.getD 0).toNat = sqCount k m
   | 0 => by
     refine ⟨by simp [sosTable], fun m hm => ?_⟩
-    rw [sosTable, Array.getElem?_ofFn, dif_pos (by omega), Option.getD_some, sqCount_zero]
+    rw [sosTable, Array.getElem?_ofFn, dite_eq_left (by omega), Option.getD_some, sqCount_zero]
     by_cases h : m = 0
     · subst h; simp [toNat_one]
     · simp [h, toNat_zero]
   | k + 1 => by
     obtain ⟨hsize, hval⟩ := sosTable_spec n k
     refine ⟨by simp [sosTable, sosStep], fun m hm => ?_⟩
-    rw [sosTable, sosStep, Array.getElem?_ofFn, dif_pos (by omega), Option.getD_some]
+    rw [sosTable, sosStep, Array.getElem?_ofFn, dite_eq_left (by omega), Option.getD_some]
     simp only
     rw [toNat_add, toNat_add, toNat_sumRange, hval m hm, sqCount_succ_nat]
     have : ∀ i ∈ range (Nat.sqrt m),

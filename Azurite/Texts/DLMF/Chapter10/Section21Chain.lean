@@ -152,7 +152,7 @@ theorem dlmf_10_21_3 (hν : 0 ≤ ν) : ν ≤ besselJdZero ν 1 ∧ ∀ m : ℕ
       rw [(besselSigma_spec hadm).2] at c1
       refine (hθ.lt_iff_lt (mem_Ioi.2 c0) (mem_Ioi.2 y0)).1 ?_
       rw [y1]; linarith
-    · rw [besselJdZero, besselSigma, dif_neg hadm]; exact y0
+    · rw [besselJdZero, besselSigma, dite_eq_right hadm]; exact y0
   · rw [y1]; linarith
   · rw [j1]; linarith
   · rw [j1]; push_cast; linarith

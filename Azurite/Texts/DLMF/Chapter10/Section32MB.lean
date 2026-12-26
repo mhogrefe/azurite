@@ -591,7 +591,7 @@ theorem besselKL_mb {ν : ℂ} (hν : ∀ n : ℤ, ν ≠ n + 1 / 2) {c : ℝ} {
   have hUo : IsOpen U := isOpen_lt continuous_im.abs continuous_const
   have hUc : IsPreconnected U := by
     have : U = {w : ℂ | -(3 * π / 2) < w.im} ∩ {w | w.im < 3 * π / 2} := by
-      ext w; simp only [hU, mem_setOf_eq, mem_inter_iff, abs_lt]
+      ext w; simp only [hU, mem_ofPred_eq, mem_inter_iff, abs_lt]
     rw [this]
     exact ((convex_halfSpace_im_gt _).inter (convex_halfSpace_im_lt _)).isPreconnected
   have hS : DifferentiableOn ℂ (mbKSum ν c M) U := by

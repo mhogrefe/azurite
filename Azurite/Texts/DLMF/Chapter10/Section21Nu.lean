@@ -249,7 +249,7 @@ theorem crossInt_18 (ν x : ℝ) : crossInt (x ^ 2) (-ν ^ 2) 0 (2 * ν) x =
     ∫ t in Ioi (0 : ℝ), (x ^ 2 * Real.cosh (2 * t) - ν ^ 2) * besselKr 0 (2 * x * Real.sinh t) *
       Real.exp (-(2 * ν * t)) := by
   rw [crossInt]; refine integral_congr_ae (Eventually.of_forall fun t => ?_)
-  simp only [neg_mul, ← sub_eq_add_neg]
+  simp only [← sub_eq_add_neg]
 
 /-- **DLMF 10.21.17**: `dc/dν = 2c∫₀^∞ K₀(2c sinh t)e^{−2νt} dt` for a positive zero `c = c(ν)` of
 `𝒞_ν`, continuous in `ν`; every real `ν`. -/

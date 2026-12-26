@@ -462,12 +462,12 @@ theorem hankelLoop21_conj (ν z : ℂ) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1)
       simp only [map_add, map_mul, conj_ofReal, conj_I]; push_cast; ring
     simp only [loopG, loopG', map_mul, ← Complex.exp_conj, conj_cpow_slit hs, map_add, map_sub, map_one,
       map_ofNat, conj_conj, conj_I, conj_half]
-    simp only [← map_add, ← e]
+    simp only [← e]
     simp only [map_add, map_mul, conj_ofReal, conj_I, neg_mul, mul_neg]
   have hR : ∀ s ∈ Ioi δ, conj (loopRay (conj ν) (conj z) s) = -loopRay' ν z s := fun s hs => by
     have hsl : (2 + s * I : ℂ) ∈ slitPlane := by rw [mem_slitPlane_iff]; left; simp
     simp only [loopRay, loopRay', map_mul, ← Complex.exp_conj, conj_cpow_slit hsl, map_add, map_sub,
-      map_one, map_ofNat, conj_conj, conj_I, conj_half, conj_ofReal, map_div₀]
+      map_one, map_ofNat, conj_conj, conj_I, conj_ofReal, map_div₀]
     ring_nf
   rw [hankelLoop21, hankelLoop21', map_add, ← intervalIntegral_conj, ← integral_conj,
     setIntegral_congr_fun measurableSet_Ioi hR, integral_neg]

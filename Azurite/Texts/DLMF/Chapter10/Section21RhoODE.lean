@@ -55,7 +55,7 @@ theorem hasDerivAt_rhoG {x : ℝ} (hx : 0 < x) : HasDerivAt (rhoG ν) (rhoG1 ν 
   have h := ((hasDerivAt_id' x).const_mul (π ^ 2 / 2)).mul
     (((hasDerivAt_besselJr (ν := ν) hx).pow 2).add ((hasDerivAt_besselYr (ν := ν) hx).pow 2))
   refine h.congr_deriv ?_
-  simp only [rhoG1, Pi.add_apply, Pi.pow_apply, Pi.mul_apply]; push_cast; ring
+  simp only [rhoG1, Pi.add_apply, Pi.pow_apply]; push_cast; ring
 
 theorem hasDerivAt_rhoG1 {x : ℝ} (hx : 0 < x) : HasDerivAt (rhoG1 ν) (rhoG2 ν x) x := by
   have hJ := hasDerivAt_besselJr (ν := ν) hx
@@ -66,7 +66,7 @@ theorem hasDerivAt_rhoG1 {x : ℝ} (hx : 0 < x) : HasDerivAt (rhoG1 ν) (rhoG2 �
     ((((hJ.const_mul 2).mul hJD)).add ((hY.const_mul 2).mul hYD)))
   have h2 := h.const_mul (π ^ 2 / 2)
   refine h2.congr_deriv ?_
-  simp only [rhoG2, Pi.add_apply, Pi.pow_apply, Pi.mul_apply]; push_cast; ring
+  simp only [rhoG2, Pi.add_apply, Pi.mul_apply]; push_cast; ring
 
 theorem rhoG_pos {x : ℝ} (hx : 0 < x) : 0 < rhoG ν x := by
   have hM := besselM_pos ν hx

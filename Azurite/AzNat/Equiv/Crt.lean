@@ -80,17 +80,17 @@ theorem crt_eq_some_iff (r1 m1 r2 m2 x : AzNat) :
     exact ⟨fun h => by rw [h, toNat_one], fun h => toNat_injective (by rw [h, toNat_one])⟩
   unfold crt
   by_cases h0 : m1.limbs.size = 0 ∨ m2.limbs.size = 0
-  · rw [if_pos h0]
+  · rw [ite_eq_left h0]
     simp only [reduceCtorEq, false_iff]
     rintro ⟨h1, h2, -⟩
     rcases h0 with h | h
     · exact (hz m1).mp h h1
     · exact (hz m2).mp h h2
-  rw [if_neg h0]
+  rw [ite_eq_right h0]
   have h1 : 0 < m1.toNat := by by_contra h; exact h0 (Or.inl ((hz m1).mpr h))
   have h2 : 0 < m2.toNat := by by_contra h; exact h0 (Or.inr ((hz m2).mpr h))
   by_cases hc : gcd m1 m2 = 1
-  · rw [if_pos hc]
+  · rw [ite_eq_left hc]
     have hcop := hg.mp hc
     obtain ⟨v1, v2, v3⟩ := crt_value_spec r1 m1 r2 m2 h1 h2 hcop
     simp only [Option.some.injEq]
@@ -103,7 +103,7 @@ theorem crt_eq_some_iff (r1 m1 r2 m2 x : AzNat) :
       have := (Nat.modEq_and_modEq_iff_modEq_mul hcop).mp ⟨e1, e2⟩
       rw [Nat.ModEq, Nat.mod_eq_of_lt v1, Nat.mod_eq_of_lt x1] at this
       exact this
-  · rw [if_neg hc]
+  · rw [ite_eq_right hc]
     simp only [reduceCtorEq, false_iff]
     rintro ⟨-, -, hcop, -⟩
     exact hc (hg.mpr hcop)

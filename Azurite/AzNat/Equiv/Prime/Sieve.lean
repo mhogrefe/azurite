@@ -82,7 +82,7 @@ theorem count_eq_of_no_primes {lo p : Nat} (hle : lo ≤ p)
   | zero => rfl
   | succ d ih =>
     rw [← add_assoc, Nat.count_succ, ih (by omega) (fun q h1 h2 => h q h1 (by omega)),
-      if_neg (h (lo + d) (by omega) (by omega)), add_zero]
+      ite_eq_right (h (lo + d) (by omega) (by omega)), add_zero]
 
 /-- One step of the stream: the output is the least prime `≥ lo`. -/
 theorem next_spec {lo : Nat} {s : PrimeStream} (h : StreamInv lo s) :
@@ -164,7 +164,7 @@ theorem take_spec : ∀ (k lo : Nat) (s : PrimeStream), StreamInv lo s →
     · rw [add_zero, ← hcount, Nat.nth_count hp]
     · refine List.map_congr_left fun i _ => ?_
       simp only [Function.comp_apply]
-      rw [Nat.count_succ, if_pos hp, hcount]
+      rw [Nat.count_succ, ite_eq_left hp, hcount]
       congr 1; omega
 
 /-- **The stream of primes**: its first `k` outputs are the first `k` primes. -/
@@ -217,9 +217,9 @@ theorem length_firstOddPrimes_go (k : Nat) : ∀ (fuel B : Nat), 2 ≤ B →
     unfold firstOddPrimes.go
     simp only
     by_cases hk : k ≤ (oddPrimesBelow B).length
-    · rw [if_pos hk]
+    · rw [ite_eq_left hk]
       exact ⟨by rw [List.length_take]; omega, B, rfl⟩
-    · rw [if_neg hk]
+    · rw [ite_eq_right hk]
       obtain ⟨h1, h2⟩ := length_firstOddPrimes_go k fuel (2 * B) (by omega)
       have := length_oddPrimesBelow_two_mul hB
       exact ⟨by omega, h2⟩

@@ -331,7 +331,7 @@ theorem exists_sH_asymp (ν : ℝ) : ∃ C r : ℝ, 0 ≤ C ∧ 1 ≤ r ∧ ∀ 
   have e1 := h1 z hS ((le_max_left _ _).trans ((le_max_right _ _).trans hr))
   have e2 := h2 z hS ((le_max_right _ _).trans ((le_max_right _ _).trans hr))
   simp only [Finset.sum_range_one, pow_zero, Nat.cast_zero, neg_zero, zpow_zero, mul_one,
-    Nat.cast_one, norm_zpow, zpow_neg_one] at e1 e2
+    Nat.cast_one, zpow_neg_one] at e1 e2
   rw [show hankelA (ν : ℂ) 0 = 1 by simp [hankelA], one_mul] at e1 e2
   have hsq : ((√(2 / π) : ℝ) : ℂ) * ((√(π / 2) : ℝ) : ℂ) = 1 := by
     rw [mul_comm]; exact sqrt_pi_half_mul_sqrt_two_div_pi

@@ -222,7 +222,7 @@ theorem sonineRay_mul_mem {x ε s : ℝ} (hx : 0 < x) (hs : 0 < s) :
   rw [mem_slitPlane_iff]; left; rw [re_mul_ofReal, sonineRay_re]; positivity
 
 theorem continuousOn_hankelH1_slitPlane (μ : ℂ) : ContinuousOn (hankelH1 μ) slitPlane :=
-  fun z hz => ((funext fun z => cylinderC_hankelH1 μ z : hankelH1 μ = cylinderC 1 I μ) ▸
+  fun _z hz => ((funext fun z => cylinderC_hankelH1 μ z : hankelH1 μ = cylinderC 1 I μ) ▸
     hasDerivAt_cylinderC 1 I μ hz).continuousAt.continuousWithinAt
 
 /-- `‖H^{(1)}_μ(x(1 + iε)s)‖ ≤ Cs^{−1/2}` for `s ≥ 1`, uniformly for `0 ≤ ε ≤ 1`. -/
@@ -379,7 +379,7 @@ theorem continuousOn_hankelH1_ray (μ : ℂ) {x : ℝ} (hx : 0 < x) (ε : ℝ) :
 
 theorem continuousOn_sonineTail (μ ν : ℂ) {x : ℝ} (hx : 0 < x) (ε : ℝ) :
     ContinuousOn (sonineTail μ ν (sonineRay x ε)) (Ioi 1) :=
-  ((show ContinuousOn (fun s : ℝ => (s : ℂ) ^ (μ + 1)) (Ioi 1) from fun s hs =>
+  ((show ContinuousOn (fun s : ℝ => (s : ℂ) ^ (μ + 1)) (Ioi 1) from fun _s hs =>
     (hasDerivAt_cpow_ofReal (μ + 1) (one_pos.trans hs)).continuousAt.continuousWithinAt).mul
       ((continuousOn_hankelH1_ray (μ + 1) hx ε).mono (Ioi_subset_Ioi zero_le_one))).mul
         (continuousOn_sonineWD μ ν)

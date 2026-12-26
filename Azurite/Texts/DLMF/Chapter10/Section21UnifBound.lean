@@ -94,7 +94,7 @@ theorem deriv_unifBc_bound (k : ℕ) : ∃ C : ℝ, ∀ ζ ≤ 0, |deriv (unifBc
 
 theorem unifZeta_of_one_lt {z : ℝ} (hz : 1 < z) :
     unifZeta z = -(3 / 2 * unifPhiN z) ^ (2 / 3 : ℝ) := by
-  rw [unifZeta, if_neg (not_le.2 hz)]
+  rw [unifZeta, ite_eq_right (not_le.2 hz)]
 
 /-- `(−ζ)³ ≤ (9/4)(z² − 1)` for `ζ < 0`, `z = z(ζ)`. -/
 theorem neg_cube_le {ζ : ℝ} (hζ : ζ < 0) : (-ζ) ^ 3 ≤ 9 / 4 * (unifZOf ζ ^ 2 - 1) := by

@@ -83,7 +83,7 @@ theorem tendsto_integral_mul_of_bounded (hC : 0 ≤ C) (hm : ∀ n, AEStronglyMe
     rw [← integral_add (hfi f hf n) (hfi g hg n)]
     exact integral_congr_ae (Eventually.of_forall fun t => by simp only [Pi.add_apply]; ring)
   · refine isClosed_of_closure_subset fun f hf => ?_
-    rw [mem_setOf_eq, Metric.tendsto_atTop]
+    rw [mem_ofPred_eq, Metric.tendsto_atTop]
     intro ε hε
     obtain ⟨g, hg, hfg⟩ := Metric.mem_closure_iff.1 hf (ε / (2 * (C + 1))) (by positivity)
     obtain ⟨N, hN⟩ := Metric.tendsto_atTop.1 hg (ε / 2) (by positivity)

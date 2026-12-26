@@ -43,7 +43,6 @@ theorem fbCoeff_term {ν x j : ℝ} (hx : 0 < x) (hj : 0 < j) (f : ℝ → ℂ) 
   rw [fbCoeff, intervalIntegral.integral_of_le zero_le_one, integral_Ioc_eq_integral_Ioo,
     integral_Ioc_eq_integral_Ioo, mul_right_comm, ← mul_assoc, ← integral_const_mul]
   refine setIntegral_congr_fun measurableSet_Ioo fun t ht => ?_
-  beta_reduce
   rw [fbExt, indicator_of_mem ht, fbRho]
   have hjc : (j : ℂ) ≠ 0 := ofReal_ne_zero.2 hj.ne'
   have h1 : ((√j : ℝ) : ℂ) * ((√j : ℝ) : ℂ) = j := by rw [← ofReal_mul, Real.mul_self_sqrt hj.le]
@@ -85,10 +84,10 @@ theorem integrable_fbRho {ν x j : ℝ} (hν : -(1 / 2) ≤ ν) (hj : 0 < j) {F 
 theorem boundedVariationOn_ofReal_mono {g : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
     (hg : MonotoneOn g (Icc a b)) : BoundedVariationOn (fun t => (g t : ℂ)) (Icc a b) := by
   have h1 : BoundedVariationOn g (Icc a b) := by
-    have h2 := hg.eVariationOn_le (left_mem_Icc.2 hab) (right_mem_Icc.2 hab)
+    have h2 := hg.eVariationOn_eq (left_mem_Icc.2 hab) (right_mem_Icc.2 hab)
     rw [inter_self] at h2
-    exact ne_top_of_le_ne_top ENNReal.ofReal_ne_top h2
-  exact Complex.isometry_ofReal.lipschitz.comp_boundedVariationOn h1
+    exact h2.trans_ne ENNReal.ofReal_ne_top
+  exact Complex.isometry_ofReal.lipschitzWith.comp_boundedVariationOn h1
 
 /-- **DLMF 10.23.20** (Fourier–Bessel series), `ν ≥ −½`: if `∫₀¹ t^{1/2}|f(t)|dt < ∞` (**10.23.18**) and `f`
 has bounded variation near `x`, `0 < x < 1`, then
@@ -182,7 +181,7 @@ theorem dlmf_10_23_20 {ν : ℝ} (hν : -(1 / 2) ≤ ν) {j : ℕ → ℝ} (hj :
       rw [← Finset.mul_sum, ← ofReal_sum, h1, ofReal_add, mul_add]; rfl
     have hout : ∫ y in Ioi (0 : ℝ), F y * (htK ν R x y : ℂ) =
         ∫ y in Ioc (0 : ℝ) 1, F y * (htK ν R x y : ℂ) := by
-      refine (setIntegral_eq_of_subset_of_forall_diff_eq_zero measurableSet_Ioi
+      refine (setIntegral_eq_of_subset_of_forall_sdiff_eq_zero measurableSet_Ioi
         Ioc_subset_Ioi_self fun y hy => ?_)
       have : y ∉ Ioo (0 : ℝ) 1 := fun h => hy.2 ⟨h.1, h.2.le⟩
       rw [hFdef, fbExt, indicator_of_notMem this, zero_mul]

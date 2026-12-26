@@ -208,7 +208,7 @@ theorem besselKr_lt_of {f : ℝ → ℝ} {ν x : ℝ} (hx : 0 < x) (hc : Continu
   obtain ⟨i1, k1⟩ := besselKr_integral ν hx
   have hcs : Continuous fun t : ℝ => Real.exp (-(x * Real.cosh t)) * Real.cosh (ν * t) := by
     have := Real.continuous_cosh; fun_prop
-  have h := integral_pos_of_integrable_nonneg_nonzero (μ := volume) (x := t₀) (hc.sub hcs) (hf.sub i1)
+  have h := integral_pos_of_integrable_nonneg_ne_zero (μ := volume) (x := t₀) (hc.sub hcs) (hf.sub i1)
     (fun t => sub_nonneg.2 (hle t)) (sub_pos.2 hlt).ne'
   simp only [Pi.sub_apply] at h
   rw [integral_sub hf i1] at h
@@ -221,7 +221,7 @@ theorem besselKr_pos (ν : ℝ) {x : ℝ} (hx : 0 < x) : 0 < besselKr ν x := by
     have := Real.continuous_cosh; fun_prop
   have hp : ∀ t : ℝ, 0 < Real.exp (-(x * Real.cosh t)) * Real.cosh (ν * t) := fun t =>
     mul_pos (Real.exp_pos _) (Real.cosh_pos _)
-  have := integral_pos_of_integrable_nonneg_nonzero (μ := volume) (x := 0) hcs i1 (fun t => (hp t).le) (hp 0).ne'
+  have := integral_pos_of_integrable_nonneg_ne_zero (μ := volume) (x := 0) hcs i1 (fun t => (hp t).le) (hp 0).ne'
   rw [k1]; positivity
 
 /-- `K_ν(x)` increases with `ν ≥ 0`. -/
@@ -275,8 +275,8 @@ theorem exp_mul_besselKr_strictAntiOn (ν : ℝ) :
   have h := besselKr_lt_of (ν := ν) (t₀ := 1) (f := fun t => 1 / 2 * (Real.exp (-(x * Real.cosh t)) *
       Real.cosh ((ν - 1) * t) + Real.exp (-(x * Real.cosh t)) * Real.cosh ((ν + 1) * t))) hx
     (by have := Real.continuous_cosh; fun_prop) ((i1.add i2).const_mul _)
-    (fun t => by beta_reduce; rw [hsum]; exact le_mul_of_one_le_right (hp t).le (Real.one_le_cosh t))
-    (by beta_reduce; rw [hsum]; exact lt_mul_of_one_lt_right (hp 1) (Real.one_lt_cosh.2 one_ne_zero))
+    (fun t => by rw [hsum]; exact le_mul_of_one_le_right (hp t).le (Real.one_le_cosh t))
+    (by rw [hsum]; exact lt_mul_of_one_lt_right (hp 1) (Real.one_lt_cosh.2 one_ne_zero))
   rw [integral_const_mul, integral_add i1 i2] at h
   have h2 : besselKr ν x < 1 / 2 * (besselKr (ν - 1) x + besselKr (ν + 1) x) := by rw [k1, k2]; linarith
   have := Real.exp_pos x

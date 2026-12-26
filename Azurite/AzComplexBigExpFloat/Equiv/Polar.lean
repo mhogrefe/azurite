@@ -146,7 +146,7 @@ theorem den_eq_zero_iff (κ : AngleUnit) : κ.den = 0 ↔ κ = some 0 := by
 
 /-- The angle `± m 2^E / (d u)` in the unit `κ`, `u` the number of units in a turn. -/
 theorem trigFn_unit (κ : AngleUnit) (sn : Bool) (a : ℝ) :
-    trigFn κ.isSome sn (a / κ.den.toNat) = 
+    trigFn κ.isSome sn (a / κ.den.toNat) =
       if sn then Real.sin (CSpec.toRadians κ a) else Real.cos (CSpec.toRadians κ a) := by
   cases κ with
   | none => simp [trigFn, AngleUnit.den, CSpec.toRadians]

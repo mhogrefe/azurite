@@ -100,7 +100,7 @@ theorem wsValue_eq_of_not_int {a b : ℝ} (ha : 0 < a) (hab : a < b) {l μ ν : 
   have hSo : IsOpen S := isOpen_lt continuous_const (by fun_prop)
   have hSc : IsPreconnected S := by
     have : S = {μ : ℂ | l.re - ν.re - 1 < μ.re} := by
-      ext μ; simp only [hS, mem_setOf_eq, re1]; constructor <;> intro h <;> linarith
+      ext μ; simp only [hS, mem_ofPred_eq, re1]; constructor <;> intro h <;> linarith
     rw [this]; exact (convex_halfSpace_re_gt _).isPreconnected
   have hr : DifferentiableOn ℂ (fun μ => wsRhs a b l μ ν) S :=
     differentiableOn_wsRhs ha hab (differentiable_const l) differentiable_id (differentiable_const ν)

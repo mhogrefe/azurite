@@ -439,7 +439,7 @@ theorem isPreconnected_macS (ζ : ℂ) : IsPreconnected (macS ζ) ∧
   have hconv : Convex ℝ {z : ℂ | |(z + ζ).im| < (z + ζ).re} := by
     have : {z : ℂ | |(z + ζ).im| < (z + ζ).re} =
         {z : ℂ | ζ.im - ζ.re < z.re - z.im} ∩ {z : ℂ | -ζ.im - ζ.re < z.re + z.im} := by
-      ext z; simp only [mem_setOf_eq, mem_inter_iff, abs_lt, add_im, add_re]
+      ext z; simp only [mem_ofPred_eq, mem_inter_iff, abs_lt, add_im, add_re]
       constructor <;> rintro ⟨a, b⟩ <;> constructor <;> linarith
     rw [this]
     exact (convex_halfSpace_gt (f := fun z : ℂ => z.re - z.im) (reLm - imLm).isLinear _).inter
@@ -483,7 +483,7 @@ theorem abs_arg_add_arg_lt {z ζ : ℂ} (hz : z ∈ slitPlane) (hζ : ζ ∈ sli
   have h1 := arg_add_arg_lt hz hζ h
   have hc : ∀ w : ℂ, w ∈ slitPlane → conj w ∈ slitPlane ∧ arg (conj w) = -arg w := fun w hw => by
     have := (mem_slitPlane_iff_arg.1 hw).1
-    refine ⟨?_, by rw [arg_conj, if_neg this]⟩
+    refine ⟨?_, by rw [arg_conj, ite_eq_right this]⟩
     rw [mem_slitPlane_iff] at hw ⊢
     simpa using hw
   obtain ⟨c1, c2⟩ := hc z hz
@@ -499,7 +499,7 @@ noncomputable def macF (ν ζ z : ℂ) (t : ℝ) : ℂ :=
 theorem macF_symm (ν ζ z : ℂ) (t : ℝ) : macF ν ζ z t = macF ν z ζ t := by
   rw [macF, macF, add_comm (z ^ 2), add_comm (log z)]
 
-theorem exp_mul_abs_log_le {p : ℝ} (hp : 0 ≤ p) {t : ℝ} (ht : 0 < t) :
+theorem exp_mul_abs_log_le {p : ℝ} (_hp : 0 ≤ p) {t : ℝ} (ht : 0 < t) :
     Real.exp (p * |Real.log t|) ≤ t ^ p + t ^ (-p) := by
   have h1 : 0 < t ^ p := Real.rpow_pos_of_pos ht _
   have h2 : 0 < t ^ (-p) := Real.rpow_pos_of_pos ht _
@@ -654,7 +654,7 @@ theorem dlmf_10_32_18 (ν : ℂ) {z ζ : ℂ} (hz : z ∈ slitPlane) (hζ : ζ �
   have hP0 : 0 < P := by positivity
   have hPz : ∀ y : ℝ, P < y → |z.im| < y + z.re := fun y hy => by
     rw [hP] at hy; linarith [neg_abs_le z.re]
-  have hζS : ζ ∈ macS z := ⟨hζ, by rw [mem_setOf_eq, add_comm]; exact hQ⟩
+  have hζS : ζ ∈ macS z := ⟨hζ, by rw [mem_ofPred_eq, add_comm]; exact hQ⟩
   have key : besselK ν ζ * besselK ν z = 1 / 2 * ∫ t in Ioi (0 : ℝ), macF ν z ζ t := by
     refine AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq
       ((((besselK_analytic ν).differentiableOn.mono (macS_subset _)).mul_const _).analyticOnNhd
@@ -663,7 +663,7 @@ theorem dlmf_10_32_18 (ν : ℂ) {z ζ : ℂ} (hz : z ∈ slitPlane) (hζ : ζ �
       (frequently_real_near _ fun y hy => ?_) hζS
     have hy0 : 0 < y := by linarith
     have hzy : z ∈ macS y := ⟨hz, by
-      rw [mem_setOf_eq, add_im, add_re, ofReal_im, ofReal_re, add_zero, add_comm z.re]
+      rw [mem_ofPred_eq, add_im, add_re, ofReal_im, ofReal_re, add_zero, add_comm z.re]
       exact hPz y (by linarith)⟩
     rw [mul_comm, step1 y hy0 z hzy]
     simp only [macF_symm ν (y : ℂ) z]

@@ -381,7 +381,7 @@ theorem transH1L_band (a : ℂ) (n : ℕ) :
 `H⁽¹⁾_ν(ν + aν^{1/3}) = (2^{4/3}e^{−πi/3}/ν^{1/3}) Ai(e^{−πi/3}2^{1/3}a) ∑_{k<n} P_k(a)/ν^{2k/3}
   + (2^{5/3}e^{πi/3}/ν) Ai′(e^{−πi/3}2^{1/3}a) ∑_{k<n} Q_k(a)/ν^{2k/3} + O(|ν|^{−(2n+1)/3})`,
 uniformly in the sector. -/
-theorem dlmf_10_19_9_H1 {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ π / 2) (a : ℂ) (n : ℕ) :
+theorem dlmf_10_19_9_H1 {δ : ℝ} (hδ0 : 0 < δ) (_hδ : δ ≤ π / 2) (a : ℂ) (n : ℕ) :
     ∃ C R : ℝ, ∀ L : ℂ, -(π / 2) + δ ≤ L.im → L.im ≤ 3 * π / 2 - δ → R ≤ ‖cexp L‖ →
       ‖hankelH1L (cexp L) (transW L a) -
           (((2 : ℝ) ^ (4 / 3 : ℝ) : ℝ) * cexp (-(π * I / 3)) / cexp (L / 3) *

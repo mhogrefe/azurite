@@ -149,7 +149,7 @@ theorem integral_exp_conj_pair (l : ℂ) {A : ℂ} (hA : 0 < A.re) :
   have harg := abs_lt.1 (abs_arg_lt_pi_div_two_iff.2 (Or.inl hA))
   have hπ := Real.pi_pos
   have hcA : arg (conj A) = -arg A := by
-    rw [arg_conj, if_neg (by intro h; rw [h] at harg; linarith [harg.2])]
+    rw [arg_conj, ite_eq_right (by intro h; rw [h] at harg; linarith [harg.2])]
   have hcA0 : conj A ≠ 0 := (map_ne_zero _).2 hA0
   have ha : 0 < (2 * I * A).im := by
     rw [show 2 * I * A = ((2 : ℝ) : ℂ) * (I * A) by push_cast; ring, im_ofReal_mul, I_mul_im]; positivity
@@ -220,7 +220,7 @@ theorem integral_conv_theta (μ ν : ℂ) {x θ : ℝ} (hx : 0 < x) (h1 : 0 < Re
     have hk : cexp (θ * I) * ((Real.cosh (t + b) : ℝ) : ℂ) + cexp (-(θ * I)) * ((Real.cosh (t - b) : ℝ) : ℂ) =
         Complex.cosh (t + θ * I) * Real.exp b + Complex.cosh (t - θ * I) * Real.exp (-b) := by
       push_cast
-      simp only [Complex.cosh, neg_add, neg_sub, sub_eq_add_neg, Complex.exp_add, neg_neg]
+      simp only [Complex.cosh, neg_add, sub_eq_add_neg, Complex.exp_add, neg_neg]
       ring
     rw [hcA, hA, show 2 * t - (t + b) = t - b by ring]
     push_cast at hk ⊢

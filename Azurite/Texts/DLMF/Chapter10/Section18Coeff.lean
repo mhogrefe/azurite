@@ -34,6 +34,7 @@ variable {μ : ℂ} {α β : ℕ → ℂ}
   (hβ : ∀ k : ℕ, 8 * ((k : ℂ) + 1) * β (k + 1) = -I * (μ - (2 * k + 1) ^ 2) * β k)
 include hα hβ
 
+omit hβ in
 /-- Shifting the first index: `∑_{j+l=p+1} j F(j−1, l) α_jβ_l = ∑_{j+l=p} (iP(j)/8) F(j,l) α_jβ_l`. -/
 theorem sum_shift_fst (F : ℕ → ℕ → ℂ) (p : ℕ) :
     8 * ∑ x ∈ antidiagonal (p + 1), (x.1 : ℂ) * F (x.1 - 1) x.2 * α x.1 * β x.2 =
@@ -45,6 +46,7 @@ theorem sum_shift_fst (F : ℕ → ℕ → ℂ) (p : ℕ) :
   push_cast
   linear_combination F x.1 x.2 * β x.2 * this
 
+omit hα in
 /-- Shifting the second index. -/
 theorem sum_shift_snd (F : ℕ → ℕ → ℂ) (p : ℕ) :
     8 * ∑ x ∈ antidiagonal (p + 1), (x.2 : ℂ) * F x.1 (x.2 - 1) * α x.1 * β x.2 =
@@ -73,8 +75,8 @@ theorem natCast_mul_natCast_sub_one (n : ℕ) : (n : ℂ) * ((n - 1 : ℕ) : ℂ
 
 theorem convA (q : ℕ) :
     8 * ((q : ℂ) + 1) * convC α β (q + 1) = -4 * I * ((q : ℂ) + 1) * convV α β q := by
-  have e1 := sum_shift_fst hα hβ (fun _ _ => 1) q
-  have e2 := sum_shift_snd hα hβ (fun _ _ => 1) q
+  have e1 := sum_shift_fst (β := β) hα (fun _ _ => 1) q
+  have e2 := sum_shift_snd (α := α) hβ (fun _ _ => 1) q
   have h1 : 8 * ((q : ℂ) + 1) * convC α β (q + 1) =
       8 * ∑ x ∈ antidiagonal (q + 1), (x.1 : ℂ) * 1 * α x.1 * β x.2 +
         8 * ∑ x ∈ antidiagonal (q + 1), (x.2 : ℂ) * 1 * α x.1 * β x.2 := by
@@ -92,8 +94,8 @@ theorem convA (q : ℕ) :
 theorem convB (q : ℕ) :
     8 * convV α β (q + 1) =
       I * (2 * μ - 2 * ((q : ℂ) + 1) ^ 2) * convC α β q - 2 * I * convW α β q := by
-  have e1 := sum_shift_fst hα hβ (fun _ _ => 1) q
-  have e2 := sum_shift_snd hα hβ (fun _ _ => 1) q
+  have e1 := sum_shift_fst (β := β) hα (fun _ _ => 1) q
+  have e2 := sum_shift_snd (α := α) hβ (fun _ _ => 1) q
   have h1 : 8 * convV α β (q + 1) =
       8 * ∑ x ∈ antidiagonal (q + 1), (x.1 : ℂ) * 1 * α x.1 * β x.2 -
         8 * ∑ x ∈ antidiagonal (q + 1), (x.2 : ℂ) * 1 * α x.1 * β x.2 := by
@@ -109,8 +111,8 @@ theorem convB (q : ℕ) :
 
 theorem convCW (q : ℕ) :
     8 * (q : ℂ) * convV α β (q + 1) = -4 * I * ((q : ℂ) + 1) * convW α β q := by
-  have e1 := sum_shift_fst hα hβ (fun a b => (a : ℂ) - b) q
-  have e2 := sum_shift_snd hα hβ (fun a b => (a : ℂ) - b) q
+  have e1 := sum_shift_fst (β := β) hα (fun a b => (a : ℂ) - b) q
+  have e2 := sum_shift_snd (α := α) hβ (fun a b => (a : ℂ) - b) q
   have h1 : 8 * (q : ℂ) * convV α β (q + 1) =
       8 * ∑ x ∈ antidiagonal (q + 1),
           (x.1 : ℂ) * (((x.1 - 1 : ℕ) : ℂ) - x.2) * α x.1 * β x.2 +

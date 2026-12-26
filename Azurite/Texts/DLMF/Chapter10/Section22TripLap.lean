@@ -160,7 +160,7 @@ theorem continuous_tripL {b c : ℝ} (hb : 0 < b) (hc : 0 < c) {μ ν : ℂ} (h1
     exact ((continuous_tripKer hμ ht).mul continuous_const).continuousAt
 
 /-- `∫₀^∞ e^{−sx}x^{μ/2}J_μ(√x·t)dx = 2t^μ(2s)^{−μ−1}e^{−t²/(4s)}`. -/
-theorem laplace_tripKer {μ : ℂ} (hμ : 0 < μ.re) {s : ℂ} (hs : 0 < s.re) {t : ℝ} (ht : 0 < t) :
+theorem laplace_tripKer {μ : ℂ} (hμ : 0 < μ.re) {s : ℂ} (hs : 0 < s.re) {t : ℝ} (_ht : 0 < t) :
     ∫ x in Ioi (0 : ℝ), cexp (-(s * x)) * tripKer μ x t =
       2 * (t : ℂ) ^ μ / (2 * s) ^ (μ + 1) * cexp (-((t : ℂ) ^ 2 / (4 * s))) := by
   have hs0 : s ≠ 0 := by intro e; rw [e, zero_re] at hs; exact lt_irrefl _ hs

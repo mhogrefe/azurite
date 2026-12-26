@@ -1,0 +1,48 @@
+/-
+Copyright © 2026 Mikhail Hogrefe
+
+Uses code adopted from the OpenAI mathematics repository (<https://github.com/openai/math>), as
+trimmed, changed and ported to Lean 4.36 in OpenAIproofs
+(<https://github.com/b-mehta/OpenAIproofs>, commit 3a83dd7,
+`OAI/NumberTheory/Transcendence/Deep/Et/Map.lean`),
+licensed under the Apache License, Version 2.0.
+
+     Copyright © 2026 OpenAI
+     Copyright © 2026 the OpenAIproofs contributors
+
+This file is part of Azurite.
+
+Azurite is free software: you can redistribute it and/or modify it under the terms of the Apache
+License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
+-/
+
+module
+
+public import Azurite.Theory.Schanuel.Geo.Topos.OverMap
+public import Azurite.Theory.Schanuel.Deep.Et.Site
+
+set_option linter.all false -- as in the upstream build
+
+/-!
+# Induced morphism of small étale sites
+
+We write `EtSite.map f` for the geometric morphism
+`etSites.map f`, induced by a scheme morphism `f`.
+See `OverMap` for API.
+-/
+
+@[expose] public section
+open CategoryTheory AlgebraicGeometry
+noncomputable section
+
+namespace OAI.NumberTheory.Transcendence
+
+variable {X Y Z : Scheme.{0}}
+
+namespace EtSite
+
+abbrev map (f : X ⟶ Y) : Geom (EtSite X) (EtSite Y) := OverSite.map _ _ f
+
+end EtSite
+
+end OAI.NumberTheory.Transcendence

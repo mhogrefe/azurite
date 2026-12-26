@@ -157,7 +157,6 @@ theorem tendsto_tripY {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (h1 :
       (integrableOn_tripHf_Ioc ha hb hc hν R)
       hi, ← integral_div]
   refine setIntegral_congr_fun measurableSet_Ioc fun t ht => ?_
-  beta_reduce
   rw [conj_tripHf ha hb hc ν ht.1, tripHf, dlmf_10_4_3_H1, dlmf_10_4_3_H2]
   have := I_ne_zero
   field_simp; ring
@@ -177,7 +176,7 @@ theorem conj_tripMv {a b c X1 X2 : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (
   have g1 : conj (Gamma (2 * conj ν + 1)) = Gamma (2 * ν + 1) := by
     rw [← Complex.Gamma_conj]; simp only [map_add, map_mul, map_ofNat, map_one, conj_conj]
   have g2 : conj (Gamma (conj ν + 1)) = Gamma (ν + 1) := by
-    rw [← Complex.Gamma_conj]; simp only [map_add, map_mul, map_ofNat, map_one, conj_conj]
+    rw [← Complex.Gamma_conj]; simp only [map_add, map_one, conj_conj]
   rw [tripMv, tripMv, tripD, tripD]
   simp only [map_mul, map_div₀, e1 h1, e1 h2, g1, g2, conj_ofReal_cpow ha,
     conj_ofReal_cpow two_pos, conj_ofReal_cpow (mul_pos hb hc)]

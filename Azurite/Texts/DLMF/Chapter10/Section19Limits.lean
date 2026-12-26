@@ -100,7 +100,7 @@ theorem log_I_mul_ofReal {x : ℝ} (hx : 0 < x) :
   rw [mul_comm, log_ofReal_mul hx I_ne_zero, Complex.log_I]; push_cast; ring
 
 /-- The exponential bookkeeping on `ph z = π/2`. -/
-theorem cexp_debye_phase (ν x : ℝ) (hx : 0 < x) (s : ℂ) :
+theorem cexp_debye_phase (ν x : ℝ) (_hx : 0 < x) (s : ℂ) :
     cexp (-(ν * π / 2 * I)) * cexp (-(((Real.log x : ℂ) + ((π / 2 : ℝ) : ℂ) * I) / 2)) *
       cexp (s * I * hankelOmega ν (I * x)) * (Real.exp (-x) : ℂ) =
       (Real.exp (-(Real.log x / 2)) : ℂ) *
@@ -150,7 +150,7 @@ theorem tendsto_besselJ_imag (ν : ℝ) :
     rw [← hlogw, hankelH2L_log _ hIx] at e2
     rw [hlogw, hexpw] at e1 e2
     simp only [Finset.sum_range_one, pow_zero, hankelA_zero, Nat.cast_zero, neg_zero, zero_mul,
-      Complex.exp_zero, mul_one, one_mul] at e1 e2
+      Complex.exp_zero, mul_one] at e1 e2
     have hJ : besselJ (ν : ℂ) (I * x) = (hankelH1 ν (I * x) + hankelH2 ν (I * x)) / 2 := by
       simp only [hankelH1, hankelH2]; ring
     have hρ1' : ‖ρ1‖ ≤ |C1| / x := by
@@ -308,7 +308,7 @@ theorem tendsto_debyePhi_I_atTop {ν : ℝ} (hν : 0 < ν) :
       atTop (𝓝 0) := by simpa using (hB.const_mul ν).add (hC.const_mul ν)
   have hmain := hFs.mul (((hA.sqrt).mul ((Real.continuous_exp.tendsto 0).comp hBC)).div_const
     (√(2 * π * ν)))
-  simp only [mul_zero, add_zero, Real.exp_zero, Real.sqrt_one, mul_one] at hmain
+  simp only [Real.exp_zero, Real.sqrt_one, mul_one] at hmain
   rw [debyeLinf, show (1 : ℝ) * (1 / √(2 * π * ν)) = 1 / √(2 * π * ν) by ring] at *
   refine hmain.congr' ?_
   filter_upwards [eventually_gt_atTop 0] with s hs

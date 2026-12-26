@@ -401,9 +401,7 @@ theorem dlmf_10_23_4 {n : ℕ} (hn : 1 ≤ n) (z : ℂ) :
       rw [← zpow_add₀ hm, show -1 + -(k : ℤ) + (k + 1) = 0 by ring, zpow_zero]
     have e2' : (-1 : ℂ) ^ (-((k : ℤ) + 1)) * (-1) ^ ((k : ℤ) + 1) = 1 := by
       rw [← zpow_add₀ hm, neg_add_cancel, zpow_zero]
-    first
-      | linear_combination (-(besselJ ((k : ℂ) + 1) z * besselJ (2 * n + (k + 1)) z)) * (e1 + e2')
-      | linear_combination (-(besselJ ((k : ℂ) + 1) z * besselJ (2 * n + (k + 1)) z)) * (e1 + e2)
+    linear_combination (-(besselJ ((k : ℂ) + 1) z * besselJ (2 * n + (k + 1)) z)) * (e1 + e2')
   · congr 1
     refine Finset.sum_congr rfl fun k _ => ?_
     have h2 := besselJ_int_neg (k : ℤ) z

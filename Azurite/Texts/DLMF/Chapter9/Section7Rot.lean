@@ -48,7 +48,7 @@ theorem mem_sector_rot {z : ℂ} (hz : z ≠ 0) {θ δ : ℝ} (hδ : 0 < δ) (h�
     z * cexp (θ * I) ∈ closedSectorDLMF 0 (π - δ) := by
   obtain ⟨h1, h2⟩ := abs_le.1 hθ
   have hr := airy_arg_rot hz (θ := θ) (by linarith) (by linarith)
-  simp only [closedSectorDLMF, mem_setOf_eq, ofReal_zero, zero_mul, neg_zero, Complex.exp_zero,
+  simp only [closedSectorDLMF, mem_ofPred_eq, ofReal_zero, zero_mul, neg_zero, Complex.exp_zero,
     mul_one]
   exact ⟨mul_ne_zero hz (Complex.exp_ne_zero _), by rw [hr]; exact hθ⟩
 

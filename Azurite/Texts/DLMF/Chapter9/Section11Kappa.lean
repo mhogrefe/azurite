@@ -60,7 +60,7 @@ theorem hasDerivAt_airyKap (u : ℝ) :
   simp only [Pi.pow_apply]
   rw [e]; have := airyKap_pos u; field_simp; norm_num; ring
 
-theorem airyKap_ge (u : ℝ) (hu : 0 ≤ u) : 1 + 2 / 3 * u ≤ airyKap u := by
+theorem airyKap_ge (u : ℝ) (_hu : 0 ≤ u) : 1 + 2 / 3 * u ≤ airyKap u := by
   have h1 : Real.exp (2 / 3 * u) ≤ airyKap u := by
     refine le_of_pow_le_pow_left₀ (n := 3) (by norm_num) (airyKap_pos u).le ?_
     rw [airyKap_cube, ← Real.exp_nat_mul]
@@ -244,7 +244,7 @@ theorem airyKapQ_hasDerivAt (x u : ℝ) :
   refine h2.congr_deriv ?_
   have h3 := airyKap_cube u
   have h4 := Real.cosh_sq u
-  simp only [Pi.mul_apply, Pi.inv_apply, Function.comp, airyKapP0, airyKapP1, airyKapP3, zpow_zero, zpow_neg, zpow_one,
+  simp only [Pi.mul_apply, Pi.inv_apply, Function.comp, airyKapP0, airyKapP1, airyKapP3, zpow_neg,
     zpow_ofNat]
   generalize Airy.Ai (airyKap u * x) = A
   generalize Airy.AiD (airyKap u * x) = B

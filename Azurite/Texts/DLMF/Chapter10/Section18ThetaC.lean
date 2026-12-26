@@ -51,7 +51,7 @@ theorem norm_hankelA_le {ν V : ℝ} (hν : |ν| ≤ V) (k : ℕ) : ‖hankelA �
   rw [abs_le]; constructor <;> nlinarith [sq_nonneg ν, sq_nonneg ((2 : ℝ) * j + 1)]
 
 /-- **Uniform Hankel remainder**: `|N₁(x) − 1 − i a_1(ν)/x| ≤ D/x²` for `0 ≤ ν ≤ V`, `x ≥ 1`. -/
-theorem hankNorm1_uniform {V : ℝ} (hV : 0 ≤ V) : ∃ D : ℝ, 0 ≤ D ∧ ∀ ν : ℝ, 0 ≤ ν → ν ≤ V →
+theorem hankNorm1_uniform {V : ℝ} (_hV : 0 ≤ V) : ∃ D : ℝ, 0 ≤ D ∧ ∀ ν : ℝ, 0 ≤ ν → ν ≤ V →
     ∀ x : ℝ, 1 ≤ x → ‖hankNorm1 ν x - 1 - I * hankelA ν 1 / x‖ ≤ D / x ^ 2 := by
   set m := ⌈V⌉₊
   set D := hankelABd V (m + 2) + ∑ k ∈ Finset.range m, hankelABd V (k + 2)
@@ -344,10 +344,10 @@ theorem besselThetaC_eq {ν : ℝ} (hν : 0 ≤ ν) : besselThetaC ν = -((ν / 
     have hc : c ∈ uIcc (f ν) (f (1 / 2)) := by
       rw [hk, hhalf, mem_uIcc]
       by_cases h : 0 < k
-      · simp only [c, h, if_true]
+      · simp only [c, h, ite_true]
         have : (1 : ℝ) ≤ k := by exact_mod_cast h
         right; exact ⟨by norm_num, by linarith⟩
-      · simp only [c, h, if_false]
+      · simp only [c, h, ite_false]
         left
         have : k ≤ -1 := by omega
         have : (k : ℝ) ≤ -1 := by exact_mod_cast this
@@ -356,11 +356,11 @@ theorem besselThetaC_eq {ν : ℝ} (hν : 0 ≤ ν) : besselThetaC ν = -((ν / 
     obtain ⟨j, hj⟩ := hint t (hsub ht)
     rw [hj] at hft
     by_cases h : 0 < k
-    · simp only [c, h, if_true] at hft
+    · simp only [c, h, ite_true] at hft
       have h1 : (j : ℝ) * 2 = 1 := by linarith
       have : (j * 2 : ℤ) = 1 := by exact_mod_cast h1
       omega
-    · simp only [c, h, if_false] at hft
+    · simp only [c, h, ite_false] at hft
       have h1 : (j : ℝ) * 2 = -1 := by linarith
       have : (j * 2 : ℤ) = -1 := by exact_mod_cast h1
       omega
@@ -416,7 +416,7 @@ theorem dlmf_10_18_18_coeffs (ν : ℝ) :
     rw [ha]; simp [besselM2CoeffR, Finset.prod_range_succ, μ]; ring
   have conv : ∀ s, 0 < s → ∑ k ∈ Finset.range (s + 1), a k * r (s - k) = 0 := fun s hs => by
     have := recipCoeffR_conv ha0 s
-    rwa [if_neg (by omega)] at this
+    rwa [ite_eq_right (by omega)] at this
   have e1 := conv 1 one_pos
   have e2 := conv 2 two_pos
   have e3 := conv 3 (by norm_num)

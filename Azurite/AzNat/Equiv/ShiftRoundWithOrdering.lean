@@ -126,7 +126,7 @@ theorem AzNat.shiftRightRound_qr (n : AzNat) (mode : RoundingMode) (sh : ℕ) :
       omega
     have hodd : (n.shiftRight sh).isOdd = true ↔ n.toNat / 2 ^ sh % 2 = 1 := by
       rw [isOdd_iff, hq, Nat.odd_iff]
-    simp only [isMultipleOfPow2_eq_decide, decide_eq_true_eq, hsh0, if_false]
+    simp only [isMultipleOfPow2_eq_decide, decide_eq_true_eq, hsh0, ite_false]
     by_cases hb : n.testBit (sh - 1) = true
     · have hge := hbit.mp hb
       have hr0 : n.toNat % 2 ^ sh ≠ 0 := by omega
@@ -187,22 +187,22 @@ theorem AzNat.shiftRightRoundWithOrdering_qr (n : AzNat) (sh : ℕ) (mode : Roun
       (s := 4 * r) (by omega) (by simp only [shrOrdArg]; rw [hn]; ring) (by omega)
     simp only [hd, hm]
     rw [hbase]
-    cases mode <;> simp only [natRoundQR] <;> split_ifs <;> first | rfl | omega | simp_all
+    cases mode <;> simp only [natRoundQR] <;> split_ifs <;> first | rfl | omega
   | lt =>
     obtain ⟨hd, hm⟩ := div_mod_of_eq (N := shrOrdArg n.toNat .lt) (D := 4 * P) (q := q)
       (s := 4 * r + 1) (by omega) (by simp only [shrOrdArg]; rw [hn]; ring) (by omega)
     simp only [hd, hm]
     by_cases hr0 : r = 0
     · simp only [hr0, decide_true, ite_true]
-      cases mode <;> simp [natRoundQR, hq, toNat_addUInt64, h1] <;> omega
+      cases mode <;> simp [natRoundQR, hq, toNat_addUInt64, h1]; omega
     · simp only [hr0, decide_false, Bool.false_eq_true, ite_false]
       by_cases hh : mode = .Nearest ∧ sh ≠ 0 ∧ n.testBit (sh - 1) = true ∧
           n.isMultipleOfPow2 (sh - 1) = true
       · have h2 := hhalf.mp hh.2
-        rw [if_pos hh, hh.1]
+        rw [ite_eq_left hh, hh.1]
         simp only [natRoundQR, reduceCtorEq, ite_false, hq, toNat_addUInt64, h1]
         split_ifs <;> first | rfl | omega
-      · rw [if_neg hh, hbase]
+      · rw [ite_eq_right hh, hbase]
         have hnh : mode = .Nearest → 2 * r ≠ P := fun hm h2 => hh ⟨hm, hhalf.mpr h2⟩
         cases mode <;> simp only [natRoundQR] <;> split_ifs <;>
           first | rfl | omega | (exfalso; exact hnh rfl (by omega)) | simp_all
@@ -243,13 +243,13 @@ theorem AzNat.shiftRightRoundWithOrdering_qr (n : AzNat) (sh : ℕ) (mode : Roun
       by_cases hh : mode = .Nearest ∧ sh ≠ 0 ∧ n.testBit (sh - 1) = true ∧
           n.isMultipleOfPow2 (sh - 1) = true
       · have h2 := hhalf.mp hh.2
-        rw [if_pos hh, hh.1]
+        rw [ite_eq_left hh, hh.1]
         simp only [natRoundQR, ite_true, hq]
         split_ifs <;> first | rfl | omega
-      · rw [if_neg hh, hbase]
+      · rw [ite_eq_right hh, hbase]
         have hnh : mode = .Nearest → 2 * r ≠ P := fun hm h2 => hh ⟨hm, hhalf.mpr h2⟩
         cases mode <;> simp only [natRoundQR] <;> split_ifs <;>
-          first | rfl | omega | (exfalso; exact hnh rfl (by omega)) | simp_all
+          first | rfl | omega | (exfalso; exact hnh rfl (by omega))
 
 /-- **Malachite's naive form.** Away from the impossible case, `shiftRightRoundWithOrdering`
 is the rounded shift of `4n - o` by `sh + 2`. -/
@@ -308,17 +308,17 @@ theorem AzNat.shiftRightExactWithOrdering?_eq_some (n : AzNat) (sh : ℕ) (o : O
   rw [isMultipleOfPow2_eq]
   by_cases ho : o = .eq
   · by_cases hd : 2 ^ sh ∣ n.toNat
-    · rw [if_pos ⟨ho, by simpa using hd⟩, Option.some.injEq]
+    · rw [ite_eq_left ⟨ho, by simpa using hd⟩, Option.some.injEq]
       constructor
       · rintro rfl
         exact ⟨ho, by rw [toNat_shiftRight]; exact Nat.div_mul_cancel hd⟩
       · rintro ⟨-, hm⟩
         apply toNat_injective
         rw [toNat_shiftRight, ← hm, Nat.mul_div_cancel _ (by positivity)]
-    · rw [if_neg (fun hc => hd (by simpa using hc.2))]
+    · rw [ite_eq_right (fun hc => hd (by simpa using hc.2))]
       simp only [reduceCtorEq, false_iff, not_and]
       exact fun _ hm => hd ⟨m.toNat, by rw [← hm, mul_comm]⟩
-  · rw [if_neg (by tauto)]
+  · rw [ite_eq_right (by tauto)]
     simp [ho]
 
 /-! ### Shifts by signed counts -/
@@ -335,7 +335,7 @@ theorem AzNat.toNat_shiftLeftRound (n : AzNat) (i : ℤ) (mode : RoundingMode) :
       (round natBotSet mode ((n.toNat : ℝ) * 2 ^ i)).val := by
   unfold shiftLeftRound
   by_cases hi : 0 ≤ i
-  · rw [if_pos hi]
+  · rw [ite_eq_left hi]
     obtain ⟨k, rfl⟩ := Int.eq_ofNat_of_zero_le hi
     have h := toNat_shiftRightRound (n.shiftLeft k) mode 0
     have h0 := congrArg Prod.fst (shiftRightRound_zero (n.shiftLeft k) mode)
@@ -344,7 +344,7 @@ theorem AzNat.toNat_shiftLeftRound (n : AzNat) (i : ℤ) (mode : RoundingMode) :
     simp only [Int.toNat_natCast, zpow_natCast]
     rw [toNat_shiftLeft]
     exact_mod_cast h
-  · rw [if_neg hi]
+  · rw [ite_eq_right hi]
     obtain ⟨k, hk⟩ := Int.exists_eq_neg_ofNat (le_of_lt (not_le.mp hi))
     subst hk
     simp only [neg_neg, Int.toNat_natCast, zpow_neg, zpow_natCast]
@@ -357,11 +357,11 @@ theorem AzNat.snd_shiftLeftRound (n : AzNat) (i : ℤ) (mode : RoundingMode) :
       Ord.compare ((n.shiftLeftRound i mode).1.toNat : ℝ) ((n.toNat : ℝ) * 2 ^ i) := by
   unfold shiftLeftRound
   by_cases hi : 0 ≤ i
-  · rw [if_pos hi]
+  · rw [ite_eq_left hi]
     obtain ⟨k, rfl⟩ := Int.eq_ofNat_of_zero_le hi
     simp only [Int.toNat_natCast, zpow_natCast, toNat_shiftLeft]
     symm; apply compare_eq_iff_eq.mpr; push_cast; ring
-  · rw [if_neg hi]
+  · rw [ite_eq_right hi]
     obtain ⟨k, hk⟩ := Int.exists_eq_neg_ofNat (le_of_lt (not_le.mp hi))
     subst hk
     simp only [neg_neg, Int.toNat_natCast, zpow_neg, zpow_natCast]
@@ -384,12 +384,12 @@ theorem AzNat.toNat_shiftLeftInt (n : AzNat) (i : ℤ) :
     (n.shiftLeftInt i).toNat = ⌊(n.toNat : ℝ) * 2 ^ i⌋₊ := by
   unfold shiftLeftInt
   by_cases hi : 0 ≤ i
-  · rw [if_pos hi]
+  · rw [ite_eq_left hi]
     obtain ⟨k, rfl⟩ := Int.eq_ofNat_of_zero_le hi
     simp only [Int.toNat_natCast, zpow_natCast, toNat_shiftLeft]
     rw [show (n.toNat : ℝ) * 2 ^ k = ((n.toNat * 2 ^ k : ℕ) : ℝ) by push_cast; ring,
       Nat.floor_natCast]
-  · rw [if_neg hi]
+  · rw [ite_eq_right hi]
     obtain ⟨k, hk⟩ := Int.exists_eq_neg_ofNat (le_of_lt (not_le.mp hi))
     subst hk
     simp only [neg_neg, Int.toNat_natCast, zpow_neg, zpow_natCast, toNat_shiftRight]

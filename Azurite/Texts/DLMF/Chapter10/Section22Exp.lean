@@ -300,7 +300,7 @@ theorem expR_boundary_gt {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
   rw [div_mul_eq_mul_div, div_eq_div_iff (mul_ne_zero (neg_ne_zero.2 I_ne_zero) h0) h0]
   linear_combination (a : ℂ) * ((b + √(b ^ 2 - a ^ 2) : ℝ) : ℂ) * I_sq
 
-theorem continuousAt_expS (a b : ℝ) (hb : 0 < a + b) : ContinuousAt (expWS a) (-I * b) := by
+theorem continuousAt_expS (a b : ℝ) (_hb : 0 < a + b) : ContinuousAt (expWS a) (-I * b) := by
   have hhalf : 0 < (1 / 2 : ℂ).re := by norm_num
   have key : ∀ z : ℂ, z.re = 0 → ContinuousAt (fun z : ℂ => z ^ (1 / 2 : ℂ)) z := fun z hz =>
     continuousAt_cpow_const_of_re_pos (Or.inl hz.ge) hhalf

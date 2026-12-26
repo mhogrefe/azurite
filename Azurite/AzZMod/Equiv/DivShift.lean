@@ -105,7 +105,7 @@ theorem shl_eq_mul [NeZero m.toNat] (a : AzZMod m) {s : ℤ} (hs : 0 ≤ s) :
     shl a s = a * 2 ^ s.toNat := by
   apply toZMod_injective
   unfold shl
-  rw [if_pos hs, toZMod_shlMod]
+  rw [ite_eq_left hs, toZMod_shlMod]
   have h := map_mul (ringEquivZMod (m := m)) a (2 ^ s.toNat)
   rw [map_pow, map_ofNat] at h
   simp only [ringEquivZMod_apply] at h
@@ -119,7 +119,7 @@ theorem val_toNat_shr [NeZero m.toNat] (a : AzZMod m) (s : ℤ) :
   by_cases h0 : s = 0
   · subst h0; simp [Nat.mod_eq_of_lt a.isLt]
   by_cases hs : 0 ≤ s
-  · rw [if_neg (by omega), if_pos hs, neg_neg]
-  · rw [if_pos (by omega), if_neg hs]
+  · rw [ite_eq_right (by omega), ite_eq_left hs, neg_neg]
+  · rw [ite_eq_left (by omega), ite_eq_right hs]
 
 end Azurite.AzZMod

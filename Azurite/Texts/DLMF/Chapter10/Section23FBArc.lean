@@ -32,7 +32,7 @@ namespace Azurite.DLMF
 theorem integrableOn_of_norm_le {α : Type*} [MeasurableSpace α] {μ : Measure α} {s : Set α}
     {f : α → ℂ} {M : ℝ} (hs : μ s ≠ ⊤) (hf : AEStronglyMeasurable f (μ.restrict s))
     (h : ∀ᵐ x ∂(μ.restrict s), ‖f x‖ ≤ M) : IntegrableOn f s μ := by
-  haveI : IsFiniteMeasure (μ.restrict s) := ⟨by
+  have : IsFiniteMeasure (μ.restrict s) := ⟨by
     rw [Measure.restrict_apply_univ]; exact lt_top_iff_ne_top.2 hs⟩
   exact (integrable_const M).mono' hf h
 
@@ -281,7 +281,6 @@ theorem fbK_fubini {ν x : ℝ} (hν : -(1 / 2) ≤ ν) (hx : 0 < x) (hx1 : x < 
       rw [integral_integral_swap hVi, intervalIntegral.integral_of_le (by positivity)]
       refine setIntegral_congr_fun measurableSet_Ioc fun θ hθ => ?_
       have hm := arcPt_mem hR0 (Ioc_subset_Icc_self hθ)
-      beta_reduce
       rw [← integral_rpow_mul_sJ hν hm hb.1, intervalIntegral.integral_of_le hb.1.le]
       have e3 : ∀ p : ℂ, fbW ν x (arcPt R θ) p = (I * arcPt R θ * (sJ ν (x * arcPt R θ) *
           sH ν (arcPt R θ) / sJ ν (arcPt R θ))) * p := fun p => by rw [fbW]; ring
@@ -334,7 +333,7 @@ theorem tendsto_fbK {ν x : ℝ} (hν : -(1 / 2) ≤ ν) (hx : 0 < x) (hx1 : x <
   have hwi : IntegrableOn (fun t : ℝ => t ^ μ) (Ioc 0 1) :=
     (intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one).1
       (intervalIntegral.intervalIntegrable_rpow' (by linarith))
-  haveI : IsFiniteMeasure m := isFiniteMeasure_withDensity_ofReal hwi.2
+  have : IsFiniteMeasure m := isFiniteMeasure_withDensity_ofReal hwi.2
   have hac : m ≪ volume.restrict (Ioc 0 1) := withDensity_absolutelyContinuous _ _
   have hconv : ∀ g : ℝ → ℂ, ∫ t, g t ∂m = ∫ t in Ioc (0 : ℝ) 1, ((t ^ μ : ℝ) : ℂ) * g t := fun g => by
     rw [hm, integral_withDensity_eq_integral_toReal_smul hwm (Eventually.of_forall fun t => ENNReal.ofReal_lt_top)]

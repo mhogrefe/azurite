@@ -31,7 +31,7 @@ namespace Azurite.DLMF
 
 /-! ### The double series -/
 
-theorem graf_core {a : ℤ → ℂ} {x y v : ℂ} (hxy : x * y = -(1 / 4 * v ^ 2)) {r B : ℝ} (hr : 0 < r)
+theorem graf_core {a : ℤ → ℂ} {x y v : ℂ} (_hxy : x * y = -(1 / 4 * v ^ 2)) {r B : ℝ} (hr : 0 < r)
     (hB : 0 ≤ B) (ha : ∀ p : ℤ, ‖a p‖ ≤ B * (p.natAbs ! : ℝ) * r ^ p.natAbs) (hx : ‖x‖ * r < 1)
     (hy : ‖y‖ * r < 1) :
     Summable (fun q : ℕ × ℕ => x ^ q.1 / (q.1 ! : ℂ) * (y ^ q.2 / (q.2 ! : ℂ)) * a ((q.1 : ℤ) - q.2)) := by

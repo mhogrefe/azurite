@@ -354,7 +354,7 @@ theorem geg_finite_alt {ν : ℂ} (hν : NonPole ν) (n : ℕ) :
 
 /-! ### The value at `x = 0` -/
 
-theorem geg_zero_core {ν : ℂ} (hν : NonPole ν) (v : ℂ) {r : ℕ → ℂ} {M θ : ℝ} (hM : 0 ≤ M) (h0 : 0 ≤ θ)
+theorem geg_zero_core {ν : ℂ} (hν : NonPole ν) (v : ℂ) {r : ℕ → ℂ} {M θ : ℝ} (_hM : 0 ≤ M) (h0 : 0 ≤ θ)
     (h1 : θ < 1) (hr : ∀ m, ‖(1 / 4 * v ^ 2) ^ m * r m‖ ≤ M * ((2 * m)! : ℝ) * θ ^ (2 * m)) :
     ∃ T : ℂ, HasSum (fun m : ℕ => (ν + 2 * m) * Gamma (ν + m) / (m ! : ℂ) *
         ((-(1 / 4 * v ^ 2)) ^ m * r m) * besselE (ν + 2 * m) v) T ∧
@@ -483,7 +483,7 @@ theorem geg_master {ν : ℂ} (hν : NonPole ν) (v : ℂ) {q : ℕ → ℂ} {θ
   have hUo : IsOpen U := isOpen_lt (by fun_prop) continuous_const
   have hUc : IsPreconnected U := by
     have : U = {z : ℂ | -H < z.im} ∩ {z : ℂ | z.im < H} := by
-      ext z; simp only [hU, mem_setOf_eq, mem_inter_iff, abs_lt]
+      ext z; simp only [hU, mem_ofPred_eq, mem_inter_iff, abs_lt]
     rw [this]
     exact ((convex_halfSpace_im_gt _).inter (convex_halfSpace_im_lt _)).isPreconnected
   have hgd : ∀ k, Differentiable ℂ fun α => gegT ν v q (cos α) k := fun k => by

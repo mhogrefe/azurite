@@ -207,7 +207,7 @@ theorem strictMono_debyeXiGlue {s₁ : ℝ} (hs₁ : s₁ < 0) : StrictMono (deb
       rw [max_eq_left hb.le]; exact max_lt hab hb
     rw [heq]; linarith
 
-theorem tendsto_debyeXiGlue_atBot {s₁ : ℝ} (hs₁ : s₁ < 0) : Tendsto (debyeXiGlue s₁) atBot atBot := by
+theorem tendsto_debyeXiGlue_atBot {s₁ : ℝ} (_hs₁ : s₁ < 0) : Tendsto (debyeXiGlue s₁) atBot atBot := by
   refine tendsto_atBot_mono' atBot ?_ (tendsto_atBot_add_const_left atBot 1 tendsto_id)
   filter_upwards [eventually_le_atBot s₁] with s hs
   rw [debyeXiGlue_of_le hs]

@@ -201,7 +201,7 @@ theorem norm_besselJ_le_of_large {μ : ℝ} (hμ : 0 ≤ μ) (z : ℂ) :
   rw [besselJ_eq_besselG μ hμ, norm_div, norm_mul, norm_cpow_real,
     show Gamma ((μ : ℂ) + 1) = (Real.Gamma (μ + 1) : ℂ) by rw [← Complex.Gamma_ofReal]; push_cast; rfl,
     Complex.norm_real, Real.norm_of_nonneg (Real.Gamma_pos_of_pos (by linarith)).le]
-  simp [norm_mul]
+  simp
   ring_nf
 
 /-- `J_μ(z) → 0` as `μ → ∞`. -/

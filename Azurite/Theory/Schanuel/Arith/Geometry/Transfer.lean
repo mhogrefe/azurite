@@ -1,0 +1,73 @@
+/-
+Copyright © 2026 Mikhail Hogrefe
+
+Uses code adopted from the OpenAI mathematics repository (<https://github.com/openai/math>), as
+trimmed, changed and ported to Lean 4.36 in OpenAIproofs
+(<https://github.com/b-mehta/OpenAIproofs>, commit 3a83dd7,
+`OAI/NumberTheory/Transcendence/Arith/Geometry/Transfer.lean`),
+licensed under the Apache License, Version 2.0.
+
+     Copyright © 2026 OpenAI
+     Copyright © 2026 the OpenAIproofs contributors
+
+This file is part of Azurite.
+
+Azurite is free software: you can redistribute it and/or modify it under the terms of the Apache
+License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
+-/
+
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+
+set_option linter.all false -- as in the upstream build
+
+/-! # Transference interface for dual approximation arguments
+
+Classical geometry of numbers: inhomogeneous approximation in terms of dual
+obstructions. Polynomial losses suffice here. We use this to transport
+information through algebraic approximations in the tensor arguments.
+-/
+
+@[expose] public section
+noncomputable section
+
+namespace OAI.NumberTheory.Transcendence.Arith
+
+open Module Matrix
+open scoped InnerProductSpace
+
+/-- The subring of Gaussian integers in the complex numbers. -/
+def gaussian : Subring ℂ := GaussianInt.toComplex.range
+
+theorem mem_gaussian {z : ℂ} :
+    z ∈ gaussian ↔ ∃ a b : ℤ, z = a + b * Complex.I := by
+  constructor
+  · rintro ⟨w,rfl⟩
+    exact ⟨_, _, GaussianInt.toComplex_def w⟩
+  · rintro ⟨a,b,rfl⟩
+    exact ⟨⟨a,b⟩, GaussianInt.toComplex_def' ..⟩
+
+theorem I_mem_gaussian : Complex.I ∈ gaussian :=
+  mem_gaussian.mpr ⟨0, 1, by simp⟩
+
+/-- Transference principles (assembly node). -/
+class TransferLaws : Prop where
+  /-- Coordinate formulation (sup norm). -/
+  real {ι : Type} [Fintype ι]
+      (Γ : Submodule ℤ (ι → ℝ)) (x : ι → ℝ) (H : ℝ) (hH : 0 < H)
+      (hx : ∀ y : ι → ℝ, (∀ i, |y i| ≤ H) →
+        (∀ z ∈ Γ, ∃ n : ℤ, y ⬝ᵥ z = n) → ∃ n : ℤ, |y ⬝ᵥ x - n| ≤ 1/8) :
+      ∃ z ∈ Γ, ‖z - x‖ ≤ (Fintype.card ι : ℝ)^2 / H
+  /-- Complex torus approximation by a dictionary (dual obstruction only). -/
+  torus {ι κ : Type} [Fintype ι] [Fintype κ]
+      (X : Matrix ι κ ℂ) (y : ι → ℂ) (B ε : ℝ) (hB : 0 < B) (hε : 0 < ε)
+      (hy : ∀ p : ι → ℂ, (∀ i, p i ∈ gaussian) →
+        (∀ i, ε * ‖p i‖ ≤ 100 * ((Fintype.card ι : ℝ)+1)^3) →
+        (∀ j, B * ‖(p ᵥ* X) j‖ ≤ 100 * ((Fintype.card ι : ℝ)+1)^3) →
+        p ⬝ᵥ y = 0) :
+      ∃ z : κ → ℂ, (∀ j, ‖z j‖ ≤ B) ∧
+        ∀ i, ∃ g ∈ gaussian, ‖y i - (X *ᵥ z) i - g‖ ≤ ε
+
+end OAI.NumberTheory.Transcendence.Arith

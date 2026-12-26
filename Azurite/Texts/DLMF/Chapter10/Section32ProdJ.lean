@@ -318,7 +318,7 @@ theorem norm_macPsi_mul_ray {x : ℝ} (hx : 0 < x) (μ ν : ℂ) {t b θ : ℝ} 
     rw [abs_le]; constructor <;> linarith
   nlinarith
 
-theorem integrableOn_macRay {x : ℝ} (hx : 0 < x) {μ ν : ℂ} (hκ : |ν.re| < μ.re) {B : ℝ} (hB : 0 ≤ B)
+theorem integrableOn_macRay {x : ℝ} (hx : 0 < x) {μ ν : ℂ} (hκ : |ν.re| < μ.re) {B : ℝ} (_hB : 0 ≤ B)
     {θ : ℝ} (hθ : |θ| = π) :
     Integrable (Function.uncurry fun b t : ℝ => macPsi x μ (t + θ * I) * macK x ν (t + θ * I - 2 * b))
       ((volume.restrict (Ioc 0 B)).prod (volume.restrict (Ioi B))) := by
@@ -747,7 +747,7 @@ theorem integral_macJ_rec {x : ℝ} (hx : 0 < x) {μ ν : ℂ} (h1 : -1 < (μ + 
       have := congrArg Complex.re h; rw [r1, zero_re] at this; linarith
     simp [macJ, besselJ, zero_cpow this]
   have hcont : ContinuousWithinAt (macJ x (μ + 1) ν) (Ici 0) 0 := by
-    rw [← Ioi_insert, continuousWithinAt_insert_self, ContinuousWithinAt, hz]
+    rw [← insert_Ioi, continuousWithinAt_insert_self, ContinuousWithinAt, hz]
     have hin : Tendsto (fun t : ℝ => 2 * x * Real.sinh t) (𝓝[>] 0) (𝓝 0) := by
       have : Tendsto (fun t : ℝ => 2 * x * Real.sinh t) (𝓝 0) (𝓝 (2 * x * Real.sinh 0)) :=
         (Real.continuous_sinh.const_mul (2 * x)).tendsto 0

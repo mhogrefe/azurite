@@ -28,7 +28,7 @@ open scoped Real Nat
 
 namespace Azurite.DLMF
 
-theorem bessel_regroup {g : ℕ → ℕ → ℂ} {J P c : ℕ → ℂ} {B X Y : ℝ} (hB : 0 ≤ B) (hX : 0 ≤ X)
+theorem bessel_regroup {g : ℕ → ℕ → ℂ} {J P c : ℕ → ℂ} {B X Y : ℝ} (_hB : 0 ≤ B) (hX : 0 ≤ X)
     (hY : 0 ≤ Y) (hP : ∀ m, HasSum (fun k => g m k * J (m + 2 * k)) (P m))
     (hb : ∀ m k, ‖g m k * J (m + 2 * k)‖ ≤ B * X ^ m * (Y ^ k / (k ! : ℝ)))
     (hc : Summable fun m => ‖c m‖ * X ^ m) :
@@ -276,7 +276,6 @@ theorem neumannCoeff_eq {f : ℂ → ℂ} {c c' : ℝ} (hf : DifferentiableOn �
     simp only [circleIntegral.integral_const_mul] at h3
     rw [← circleIntegral.integral_const_mul, ← h3]
     refine circleIntegral.integral_congr h0.le fun t _ => ?_
-    beta_reduce
     rw [show (if n = 0 then (1 : ℂ) else 2) * (f t * neumannO n t) =
       f t * ((if n = 0 then 1 else 2) * neumannO n t) by ring, neumannO_eq, Finset.mul_sum]
     exact Finset.sum_congr rfl fun k _ => by ring

@@ -95,6 +95,7 @@ theorem searchAux_complete (t : Std.HashMap M ℕ) (giant : M) (s : ℕ) (h : M)
         rw [← hc, hnone] at h3
         cases h3
 
+omit [DecidableEq M] [Hashable M] in
 /-- `γ^(x) = γ^(x mod q)` when `γ^q = 1`. -/
 theorem pow_mod_of_pow_eq_one {γ : M} {q : ℕ} (hγ : γ ^ q = 1) (x : ℕ) : γ ^ x = γ ^ (x % q) := by
   conv_lhs => rw [← Nat.mod_add_div x q, pow_add, pow_mul, hγ, one_pow, mul_one]
@@ -150,6 +151,7 @@ theorem lt_steps_sq (q : AzNat) : q.toNat < steps q * steps q := by
 
 /-! ### Pohlig–Hellman digits -/
 
+omit [DecidableEq M] [Hashable M] in
 /-- `orderOf (x^(N/d)) = d` when `orderOf x = N` and `d ∣ N`. -/
 theorem orderOf_pow_div {x : M} {N d : ℕ} (hN : orderOf x = N) (hN0 : 0 < N) (hd : d ∣ N) :
     orderOf (x ^ (N / d)) = d := by
@@ -158,9 +160,11 @@ theorem orderOf_pow_div {x : M} {N d : ℕ} (hN : orderOf x = N) (hN0 : 0 < N) (
   rw [orderOf_pow' x hk, hN, Nat.gcd_eq_right (Nat.div_dvd_of_dvd hd),
     Nat.div_div_self hd hN0.ne']
 
+omit [DecidableEq M] [Hashable M] in
 theorem isOfFinOrder_of_pow_eq_one {x : M} {n : ℕ} (hn : 0 < n) (h : x ^ n = 1) :
     IsOfFinOrder x := isOfFinOrder_iff_pow_eq_one.mpr ⟨n, hn, h⟩
 
+omit [DecidableEq M] [Hashable M] in
 /-- With `orderOf x = N > 0`: `x^a = x^b ↔ a ≡ b (mod N)`. -/
 theorem pow_eq_pow_iff_of_orderOf {x : M} {N : ℕ} (hN : orderOf x = N) (hN0 : 0 < N) (a b : ℕ) :
     x ^ a = x ^ b ↔ a ≡ b [MOD N] := by
@@ -305,6 +309,7 @@ theorem IsFact.pow_dvd {L : List (AzNat × ℕ)} {n : ℕ} (h : IsFact L n) {pe 
 
 /-! ### The order -/
 
+omit [Hashable M] in
 /-- **The order certificate**: `a^n = 1` and `a^(n/q) ≠ 1` for the primes `q` of a factorization
 of `n` give `orderOf a = n`. -/
 theorem orderCheck_spec (hpw : ∀ x n, pw x n = x ^ n.toNat) {a : M} {n : AzNat}
@@ -319,6 +324,7 @@ theorem orderCheck_spec (hpw : ∀ x n, pw x n = x ^ n.toNat) {a : M} {n : AzNat
   rw [decide_eq_true_eq, hpw, AzNat.toNat_div] at this
   exact this
 
+omit [Hashable M] in
 theorem bruteOrderAux_spec {a : M} (hO : 0 < orderOf a) :
     ∀ k d (p : M), p = a ^ d → 1 ≤ d → d ≤ orderOf a → orderOf a < d + k →
       bruteOrderAux a k d p = orderOf a
@@ -326,9 +332,9 @@ theorem bruteOrderAux_spec {a : M} (hO : 0 < orderOf a) :
   | k + 1, d, p, hp, hd, h1, h2 => by
     unfold bruteOrderAux
     by_cases hp1 : p = 1
-    · rw [if_pos hp1]
+    · rw [ite_eq_left hp1]
       exact le_antisymm h1 (orderOf_le_of_pow_eq_one (by omega) (hp ▸ hp1))
-    · rw [if_neg hp1]
+    · rw [ite_eq_right hp1]
       have hlt : d < orderOf a := by
         rcases Nat.lt_or_ge d (orderOf a) with h | h
         · exact h
@@ -336,6 +342,7 @@ theorem bruteOrderAux_spec {a : M} (hO : 0 < orderOf a) :
       exact bruteOrderAux_spec hO k (d + 1) (p * a) (by rw [hp, pow_succ]) (by omega) hlt
         (by omega)
 
+omit [Hashable M] in
 theorem mem_orderFactors {a : M} {N : AzNat} {fN : List (AzNat × ℕ)} {pe : AzNat × ℕ}
     (h : pe ∈ orderFactors pw a N fN) : (∃ pe' ∈ fN, pe'.1 = pe.1) ∧ 0 < pe.2 := by
   obtain ⟨pe', hpe', hf⟩ := List.mem_filterMap.mp h
@@ -344,6 +351,7 @@ theorem mem_orderFactors {a : M} {N : AzNat} {fN : List (AzNat × ℕ)} {pe : Az
   cases hf
   exact ⟨⟨pe', hpe', rfl⟩, Nat.pos_of_ne_zero h0⟩
 
+omit [Hashable M] in
 theorem orderFactors_keys_sublist (a : M) (N : AzNat) :
     ∀ fN : List (AzNat × ℕ), ((orderFactors pw a N fN).map (·.1)).Sublist (fN.map (·.1))
   | [] => by simp [orderFactors]
@@ -354,8 +362,9 @@ theorem orderFactors_keys_sublist (a : M) (N : AzNat) :
     simp only
     split_ifs
     · exact ih.cons _
-    · rw [List.map_cons, List.map_cons]; exact ih.cons₂ _
+    · rw [List.map_cons, List.map_cons]; exact ih.cons_cons _
 
+omit [Hashable M] in
 theorem isFact_orderFactors {a : M} {N : AzNat} {fN : List (AzNat × ℕ)} (hfN : IsFact fN N.toNat) :
     IsFact (orderFactors pw a N fN) (primePowProd (orderFactors pw a N fN)).toNat := by
   refine ⟨fun pe hpe => ?_, ?_, (toNat_primePowProd _).symm⟩
@@ -365,6 +374,7 @@ theorem isFact_orderFactors {a : M} {N : AzNat} {fN : List (AzNat × ℕ)} (hfN 
     rw [List.map_map, List.map_map] at h
     exact h.nodup hfN.2.1
 
+omit [Hashable M] in
 /-- **`order` is correct**: with `a^N = 1` (`N > 0`) and `fN` a factorization of `N`, it returns the
 order of `a` and a factorization of it. -/
 theorem order_spec (hpw : ∀ x n, pw x n = x ^ n.toNat) {a : M} {N : AzNat}
@@ -468,7 +478,7 @@ theorem invLog_complete (hpw : ∀ x n, pw x n = x ^ n.toNat) {a b : M} {n : AzN
   unfold invLog
   rw [hxs]
   simp only
-  rw [if_pos hpow]
+  rw [ite_eq_left hpow]
   rfl
 
 /-- **`invLog` gives the least logarithm**: with `n` the order of `a` and `L` a factorization of

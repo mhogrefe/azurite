@@ -127,7 +127,7 @@ theorem lg_wronskian_nonpos (hIo : IsOpen I) (hIc : I.OrdConnected) (hu : 0 < u)
   have htend : Tendsto (fun ξ => ω / (8 * u) * exp (-(2 * u * ξ))) atBot atTop :=
     (tendsto_exp_atTop.comp (tendsto_neg_atBot_atTop.comp
       (tendsto_id.const_mul_atBot (by positivity : 0 < 2 * u)) |>.congr fun x => by
-        simp [Function.comp_def])).const_mul_atTop (by positivity)
+        simp)).const_mul_atTop (by positivity)
   obtain ⟨b, hb⟩ := (htend.eventually (eventually_gt_atTop (2 * B - G a))).exists_forall_of_atBot
   obtain ⟨ξ, hξI, hξb⟩ := hunb (min (min b ξ₀) a)
   have h1 := hGanti hξI ha (by linarith [min_le_right (min b ξ₀) a])

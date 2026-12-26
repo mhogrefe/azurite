@@ -398,7 +398,7 @@ theorem dlmf_10_32_10 (ν : ℂ) {z : ℂ} (hz : z ≠ 0) (h : |arg z| < π / 4)
   have hUo : IsOpen U := isOpen_lt continuous_im.abs continuous_re
   have hUc : Convex ℝ U := by
     have : U = {z : ℂ | 0 < (z.re - z.im)} ∩ {z | 0 < z.re + z.im} := by
-      ext z; simp only [hU, mem_setOf_eq, mem_inter_iff, abs_lt]
+      ext z; simp only [hU, mem_ofPred_eq, mem_inter_iff, abs_lt]
       constructor <;> rintro ⟨a, b⟩ <;> constructor <;> linarith
     rw [this]
     refine Convex.inter ?_ ?_

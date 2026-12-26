@@ -161,9 +161,9 @@ theorem besselTheta_eq_primitive {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) {ν
     intro t ht
     have ht0 : 0 < t := lt_of_lt_of_le hδ (hsub t ht)
     have h := hasDerivAt_besselTheta hν ht0
-    rwa [besselM_eq_norm ν ht0, show besselThetaDδ δ ν t =
+    rw [besselM_eq_norm ν ht0, show besselThetaDδ δ ν t =
       2 / (π * t * ‖hankelH1 (ν : ℂ) (t : ℂ)‖ ^ 2) by
-        rw [besselThetaDδ, max_eq_left (hsub t ht)]] at *
+        rw [besselThetaDδ, max_eq_left (hsub t ht)]] at *; assumption
   have hi : IntervalIntegrable (besselThetaDδ δ ν) volume 1 x :=
     ((continuous_besselThetaDδ hδ).comp (continuous_const.prodMk continuous_id)).intervalIntegrable _ _
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd hi]

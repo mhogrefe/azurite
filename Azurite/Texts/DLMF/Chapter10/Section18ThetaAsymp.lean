@@ -74,7 +74,7 @@ theorem recip_asymp {f : ℝ → ℝ} {a : ℕ → ℝ} (ha : a 0 = 1) (K : ℕ)
       have : ∀ i ∈ Finset.range K, (∑ k ∈ Finset.range (i + 1 + 1),
           (a k : ℂ) * (r (i + 1 - k) : ℂ)) / ((x ^ 2 : ℝ) : ℂ) ^ (i + 1) = 0 := fun i _ => by
         have h := recipCoeffR_conv ha (i + 1)
-        rw [if_neg (by omega)] at h
+        rw [ite_eq_right (by omega)] at h
         have h' : (∑ k ∈ Finset.range (i + 1 + 1), (a k : ℂ) * (r (i + 1 - k) : ℂ)) = 0 := by
           exact_mod_cast h
         rw [h', zero_div]
@@ -114,7 +114,7 @@ theorem recip_asymp {f : ℝ → ℝ} {a : ℕ → ℝ} (ha : a 0 = 1) (K : ℕ)
     rwa [Real.sq_sqrt (by positivity)] at this
   have hf1 : 1 / 2 ≤ f x := by
     have h1 : |C| / x ^ (2 * K + 2) ≤ |C| / x ^ 2 := by
-      gcongr <;> first | exact hx1 | omega
+      gcongr; omega
     have h2 : (|C| + A) / x ^ 2 ≤ 1 / 2 := by
       rw [div_le_iff₀ (by positivity)]; linarith
     have := abs_sub_le (f x) S 1
@@ -258,7 +258,7 @@ theorem besselTheta_expansion {ν : ℝ} (hν : 0 ≤ ν) (K : ℕ) : ∃ C R : 
     · funext y; simp only [hf, Pi.sub_apply, id, Pi.add_apply]
     have hr0 : r 0 = 1 := recipCoeffR_zero (besselThetaA_zero ν)
     rw [Finset.sum_range_succ', hr0]
-    simp only [besselThetaD, id, mul_zero, pow_zero, div_one]
+    simp only [besselThetaD, mul_zero, pow_zero, div_one]
     have hT : ∑ i ∈ Finset.range K, r (i + 1) / (2 * (i : ℝ) + 1) *
         (-(((2 * i + 1 : ℕ) : ℝ) * t ^ (2 * i + 1 - 1)) / (t ^ (2 * i + 1)) ^ 2) =
         -∑ k ∈ Finset.range K, r (k + 1) / t ^ (2 * (k + 1)) := by
@@ -336,7 +336,7 @@ theorem besselThetaC_mod {ν : ℝ} (hν : 0 ≤ ν) :
     have hn : Tendsto (fun x : ℝ => ‖hankNorm1 ν x‖) atTop (𝓝 1) := by
       simpa [Function.comp_def] using hn0
     have hdiv := hN.div (Complex.continuous_ofReal.tendsto _ |>.comp hn) (by simp)
-    simp only [Function.comp_def, norm_one, Complex.ofReal_one, div_one] at hdiv
+    simp only [Function.comp_def, Complex.ofReal_one, div_one] at hdiv
     refine hdiv.congr' ?_
     filter_upwards [eventually_gt_atTop 0, hn.eventually (lt_mem_nhds (show (0 : ℝ) < 1 by norm_num)
       |>.mono fun _ h => h)] with x hx hpos

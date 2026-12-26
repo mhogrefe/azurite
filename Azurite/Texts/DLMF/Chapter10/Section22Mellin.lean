@@ -40,7 +40,7 @@ theorem continuousOn_cpow_mul_besselJ (μ ν : ℂ) :
 /-- A function continuous on `(0, ∞)` that is `O(t^{−1/2})` at `∞` has `t^μf(t)` integrable on
 `(x, ∞)` when `ℜμ < −½`. -/
 theorem integrableOn_Ioi_cpow_mul_of_decay {f : ℝ → ℂ} (hf : ContinuousOn f (Ioi 0)) {K : ℝ}
-    (hK0 : 0 ≤ K) (hK : ∀ t : ℝ, 1 ≤ t → ‖f t‖ ≤ K * t ^ (-(1 / 2) : ℝ)) {μ : ℂ}
+    (_hK0 : 0 ≤ K) (hK : ∀ t : ℝ, 1 ≤ t → ‖f t‖ ≤ K * t ^ (-(1 / 2) : ℝ)) {μ : ℂ}
     (hμ : μ.re < -(1 / 2)) {x : ℝ} (hx : 0 < x) :
     IntegrableOn (fun t : ℝ => (t : ℂ) ^ μ * f t) (Ioi x) := by
   have hc : ContinuousOn (fun t : ℝ => (t : ℂ) ^ μ * f t) (Ioi 0) := fun t ht =>

@@ -331,7 +331,7 @@ theorem besselKL_entire_nu (w : ℂ) : Differentiable ℂ fun ν => besselKL ν 
   have hd : Differentiable ℂ fun μ => besselIL (-μ) w - besselIL μ w :=
     ((besselIL_entire_nu w).comp differentiable_neg).sub (besselIL_entire_nu w)
   refine entire_div_sin (G := fun μ => π / 2 * (besselIL (-μ) w - besselIL μ w)) (hd.const_mul _)
-    (fun n => by beta_reduce; rw [besselIL_neg_int, sub_self, mul_zero])
+    (fun n => by rw [besselIL_neg_int, sub_self, mul_zero])
     (fun ν hν => besselKL_of_not_int hν w) fun n => ?_
   have hπ : (π : ℂ) ≠ 0 := ofReal_ne_zero.2 Real.pi_ne_zero
   rw [besselKL_int, deriv_const_mul _ (hd _)]

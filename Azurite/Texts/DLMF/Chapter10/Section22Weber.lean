@@ -157,7 +157,7 @@ theorem integrableOn_gaussJJ {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {ν q : ℂ} 
         gcongr; nlinarith [sq_nonneg (t ^ ν.re - 1)]
     _ = _ := by ring
 
-theorem integral_gauss_term {a : ℝ} (ha : 0 < a) {ν q : ℂ} (hν : -1 < ν.re) (hq : 0 < q.re)
+theorem integral_gauss_term {a : ℝ} (_ha : 0 < a) {ν q : ℂ} (hν : -1 < ν.re) (hq : 0 < q.re)
     (k : ℕ) :
     ∫ t in Ioi (0 : ℝ), besselJ ν (a * t) * cexp (-(q * (t : ℂ) ^ 2)) *
         (t : ℂ) ^ ((ν + 2 * k + 2) - 1) =

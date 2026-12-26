@@ -393,7 +393,7 @@ theorem bassetS_eq {ν : ℂ} (hν : -1 / 2 < ν.re) {x : ℝ} (hx : 0 < x) {z :
       rw [re_ofReal_mul]; positivity
   refine AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq
     (((differentiableOn_bassetS hν x).const_mul _).analyticOnNhd hUo) (hR.analyticOnNhd hUo)
-    (convex_halfSpace_re_gt 0).isPreconnected (z₀ := 1) (by simp [hU]) ?_ hz
+    (convex_halfSpace_re_gt 0).isPreconnected (z₀ := 1) (by simp) ?_ hz
   exact frequently_real_near_one fun y hy => bassetS_real hν hx hy
 
 /-! ### 10.32.11 -/

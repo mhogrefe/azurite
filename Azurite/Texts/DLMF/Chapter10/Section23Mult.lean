@@ -61,7 +61,6 @@ theorem cylL_rec (A B ν w : ℂ) :
     (G := fun w => 2 * ν * cylL A B ν w)
     (Complex.differentiable_exp.mul ((differentiable_cylL A B _).add (differentiable_cylL A B _)))
     ((differentiable_const _).mul (differentiable_cylL A B _)) (fun v h1 h2 => ?_) w
-  beta_reduce
   rw [cylL_strip A B _ h1 h2.le, cylL_strip A B _ h1 h2.le, cylL_strip A B _ h1 h2.le,
     cylinderC_rec A B ν (Complex.exp_ne_zero v)]
   have := Complex.exp_ne_zero v

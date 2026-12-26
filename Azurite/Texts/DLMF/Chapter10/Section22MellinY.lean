@@ -394,7 +394,7 @@ theorem integrableOn_Ioc_cpow_mul_besselY {μ ν : ℂ} (h1 : -1 < (μ + ν).re)
     refine ((intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one).1 i).congr_fun
       (fun t _ => ?_) measurableSet_Ioc
     rw [besselY_eq_of_not_int hν]
-    simp only [Pi.add_apply]; ring
+    ring
 
 /-- **DLMF 10.22.44**: `∫₀^∞ t^μY_ν(t)dt = π^{−1}2^μΓ(½μ + ½ν + ½)Γ(½μ − ½ν + ½) sin((½μ − ½ν)π)`
 for `ℜ(μ ± ν) > −1`, `ℜμ < ½` (the limit of `∫₀^R`). -/

@@ -422,7 +422,6 @@ theorem dlmf_9_6_2_L (w : ℂ) :
   have hb : airyAi (cexp w) = 1 / 3 * cexp (w / 2) * (besselIL (-(1 / 3)) (airyLogZeta w) - besselIL
       (1 / 3) (airyLogZeta w)) := by
     rw [airyAi, p1, p2]
-    try simp only [one_div_sqrt3]
     ring
   have s := ofReal_sqrt3_sq
   have i := I_sq
@@ -440,7 +439,7 @@ theorem dlmf_9_6_2_L (w : ℂ) :
         (airyLogZeta w))) * ((√3 : ℝ) : ℂ) ^ 2 / 9) * hπ - (cexp (w / 2) * (besselIL (-(1 / 3))
         (airyLogZeta w) - besselIL (1 / 3) (airyLogZeta w))) / 9 * s
   all_goals
-    simp only [u1, u2, u3, u4, v1, v2, v3, v4, t1, t2, t3, t4, a1, a2, b1, b2, c1, c2, d1, d2, one_div_sqrt3]
+    simp only [u1, u3, v2, v4, t1, t2, t3, t4, b1, b2, c1, c2, one_div_sqrt3]
     generalize besselIL (1 / 3) (airyLogZeta w) = A
     generalize besselIL (-(1 / 3)) (airyLogZeta w) = B
     generalize cexp (w / 2) = q
@@ -470,7 +469,6 @@ theorem dlmf_9_6_3_L (w : ℂ) :
   have hb : airyAiD (cexp w) = cexp w / 3 * (besselIL (2 / 3) (airyLogZeta w) - besselIL (-(2 / 3))
       (airyLogZeta w)) := by
     rw [airyAiD, p3, p4]
-    try simp only [one_div_sqrt3]
     ring
   have s := ofReal_sqrt3_sq
   have i := I_sq
@@ -488,7 +486,7 @@ theorem dlmf_9_6_3_L (w : ℂ) :
         (airyLogZeta w))) * ((√3 : ℝ) : ℂ) ^ 2 / 9) * hπ + (cexp w * (besselIL (-(2 / 3)) (airyLogZeta w) -
         besselIL (2 / 3) (airyLogZeta w))) / 9 * s
   all_goals
-    simp only [u1, u2, u3, u4, v1, v2, v3, v4, t1, t2, t3, t4, a1, a2, b1, b2, c1, c2, d1, d2, one_div_sqrt3]
+    simp only [u1, u3, v2, v4, t1, t2, t3, t4, a1, a2, d1, d2, one_div_sqrt3]
     generalize besselIL (2 / 3) (airyLogZeta w) = A
     generalize besselIL (-(2 / 3)) (airyLogZeta w) = B
     generalize cexp w = q
@@ -513,13 +511,13 @@ theorem dlmf_9_6_4_L (w : ℂ) :
   have hb : airyBi (cexp w) = (cexp (w / 2) / ((√3 : ℝ) : ℂ)) * (besselIL (1 / 3) (airyLogZeta w) +
       besselIL (-(1 / 3)) (airyLogZeta w)) := by
     rw [airyBi, p1, p2]
-    try simp only [one_div_sqrt3]
+    simp only [one_div_sqrt3]
     ring
   have s := ofReal_sqrt3_sq
   have i := I_sq
   refine ⟨hb, hb.trans ?_, hb.trans ?_⟩
   all_goals
-    simp only [u1, u2, u3, u4, v1, v2, v3, v4, t1, t2, t3, t4, a1, a2, b1, b2, c1, c2, d1, d2, one_div_sqrt3]
+    simp only [u2, u4, v1, v3, t1, t2, t3, t4, a1, a2, one_div_sqrt3]
     generalize besselIL (1 / 3) (airyLogZeta w) = A
     generalize besselIL (-(1 / 3)) (airyLogZeta w) = B
     generalize cexp (w / 2) = q
@@ -544,13 +542,13 @@ theorem dlmf_9_6_5_L (w : ℂ) :
   have hb : airyBiD (cexp w) = (cexp w / ((√3 : ℝ) : ℂ)) * (besselIL (2 / 3) (airyLogZeta w) + besselIL
       (-(2 / 3)) (airyLogZeta w)) := by
     rw [airyBiD, p3, p4]
-    try simp only [one_div_sqrt3]
+    simp only [one_div_sqrt3]
     ring
   have s := ofReal_sqrt3_sq
   have i := I_sq
   refine ⟨hb, hb.trans ?_, hb.trans ?_⟩
   all_goals
-    simp only [u1, u2, u3, u4, v1, v2, v3, v4, t1, t2, t3, t4, a1, a2, b1, b2, c1, c2, d1, d2, one_div_sqrt3]
+    simp only [u2, u4, v1, v3, t1, t2, t3, t4, b1, b2, one_div_sqrt3]
     generalize besselIL (2 / 3) (airyLogZeta w) = A
     generalize besselIL (-(2 / 3)) (airyLogZeta w) = B
     generalize cexp w = q
@@ -572,13 +570,12 @@ theorem dlmf_9_6_6_L (w : ℂ) :
   have hb : airyAi (-cexp w) = cexp (w / 2) / 3 * (besselJL (1 / 3) (airyLogZeta w) + besselJL (-(1 / 3))
       (airyLogZeta w)) := by
     rw [airyAi, p1, p2]
-    try simp only [one_div_sqrt3]
     ring
   have s := ofReal_sqrt3_sq
   have i := I_sq
   refine ⟨hb, hb.trans ?_, hb.trans ?_⟩
   all_goals
-    simp only [u1, u2, u3, u4, a1, a2, b1, b2, c1, c2, d1, d2, one_div_sqrt3]
+    simp only [u1, u2, u3, u4, a1, a2, one_div_sqrt3]
     generalize besselJL (1 / 3) (airyLogZeta w) = A
     generalize besselJL (-(1 / 3)) (airyLogZeta w) = B
     generalize cexp (w / 2) = q
@@ -600,13 +597,12 @@ theorem dlmf_9_6_7_L (w : ℂ) :
   have hb : airyAiD (-cexp w) = cexp w / 3 * (besselJL (2 / 3) (airyLogZeta w) - besselJL (-(2 / 3))
       (airyLogZeta w)) := by
     rw [airyAiD, p3, p4]
-    try simp only [one_div_sqrt3]
     ring
   have s := ofReal_sqrt3_sq
   have i := I_sq
   refine ⟨hb, hb.trans ?_, hb.trans ?_⟩
   all_goals
-    simp only [u1, u2, u3, u4, a1, a2, b1, b2, c1, c2, d1, d2, one_div_sqrt3]
+    simp only [u1, u2, u3, u4, a1, a2, d1, d2, one_div_sqrt3]
     generalize besselJL (2 / 3) (airyLogZeta w) = A
     generalize besselJL (-(2 / 3)) (airyLogZeta w) = B
     generalize cexp w = q
@@ -628,13 +624,13 @@ theorem dlmf_9_6_8_L (w : ℂ) :
   have hb : airyBi (-cexp w) = (cexp (w / 2) / ((√3 : ℝ) : ℂ)) * (besselJL (-(1 / 3)) (airyLogZeta w) -
       besselJL (1 / 3) (airyLogZeta w)) := by
     rw [airyBi, p1, p2]
-    try simp only [one_div_sqrt3]
+    simp only [one_div_sqrt3]
     ring
   have s := ofReal_sqrt3_sq
   have i := I_sq
   refine ⟨hb, hb.trans ?_, hb.trans ?_⟩
   all_goals
-    simp only [u1, u2, u3, u4, a1, a2, b1, b2, c1, c2, d1, d2, one_div_sqrt3]
+    simp only [u1, u2, u3, u4, b1, b2, c1, c2, one_div_sqrt3]
     generalize besselJL (1 / 3) (airyLogZeta w) = A
     generalize besselJL (-(1 / 3)) (airyLogZeta w) = B
     generalize cexp (w / 2) = q
@@ -656,13 +652,13 @@ theorem dlmf_9_6_9_L (w : ℂ) :
   have hb : airyBiD (-cexp w) = (cexp w / ((√3 : ℝ) : ℂ)) * (besselJL (-(2 / 3)) (airyLogZeta w) +
       besselJL (2 / 3) (airyLogZeta w)) := by
     rw [airyBiD, p3, p4]
-    try simp only [one_div_sqrt3]
+    simp only [one_div_sqrt3]
     ring
   have s := ofReal_sqrt3_sq
   have i := I_sq
   refine ⟨hb, hb.trans ?_, hb.trans ?_⟩
   all_goals
-    simp only [u1, u2, u3, u4, a1, a2, b1, b2, c1, c2, d1, d2, one_div_sqrt3]
+    simp only [u1, u2, u3, u4, b1, b2, one_div_sqrt3]
     generalize besselJL (2 / 3) (airyLogZeta w) = A
     generalize besselJL (-(2 / 3)) (airyLogZeta w) = B
     generalize cexp w = q
@@ -809,7 +805,7 @@ theorem dlmf_9_6_17_L (w : ℂ) :
   have s := ofReal_sqrt3_sq
   have i := I_sq
   constructor <;>
-  · simp only [u1, u2, u3, u4, a1, a2, b1, b2, c1, c2, h1, h2, one_div_sqrt3]
+  · simp only [u1, u3, a2, b2, h1, h2, one_div_sqrt3]
     generalize besselJL (1 / 3) (airyLogZeta w) = A
     generalize besselJL (-(1 / 3)) (airyLogZeta w) = B
     generalize cexp (-(w / 2)) = p at *
@@ -831,7 +827,7 @@ theorem dlmf_9_6_18_L (w : ℂ) :
   have s := ofReal_sqrt3_sq
   have i := I_sq
   constructor <;>
-  · simp only [u1, u2, u3, u4, a1, a2, b1, b2, c1, c2, h1, h2, one_div_sqrt3]
+  · simp only [u1, u3, a1, c2, h1, h2, one_div_sqrt3]
     generalize besselJL (2 / 3) (airyLogZeta w) = A
     generalize besselJL (-(2 / 3)) (airyLogZeta w) = B
     generalize cexp (-w) = p at *
@@ -853,7 +849,7 @@ theorem dlmf_9_6_19_L (w : ℂ) :
   have s := ofReal_sqrt3_sq
   have i := I_sq
   constructor <;>
-  · simp only [u1, u2, u3, u4, a1, a2, b1, b2, c1, c2, h1, h2, one_div_sqrt3]
+  · simp only [u2, u4, a1, b1, h1, h2, one_div_sqrt3]
     generalize besselJL (1 / 3) (airyLogZeta w) = A
     generalize besselJL (-(1 / 3)) (airyLogZeta w) = B
     generalize cexp (-(w / 2)) = p at *
@@ -875,7 +871,7 @@ theorem dlmf_9_6_20_L (w : ℂ) :
   have s := ofReal_sqrt3_sq
   have i := I_sq
   constructor <;>
-  · simp only [u1, u2, u3, u4, a1, a2, b1, b2, c1, c2, h1, h2, one_div_sqrt3]
+  · simp only [u2, u4, a2, c1, h1, h2, one_div_sqrt3]
     generalize besselJL (2 / 3) (airyLogZeta w) = A
     generalize besselJL (-(2 / 3)) (airyLogZeta w) = B
     generalize cexp (-w) = p at *

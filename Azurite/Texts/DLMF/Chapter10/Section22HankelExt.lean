@@ -82,7 +82,6 @@ theorem inversion_of_perturb {ν : ℝ} (hν : -1 < ν) {l x δ : ℝ} (hl : 0 �
       (Eventually.of_forall fun y => by simp only [Pi.sub_apply]; push_cast; ring)
   rw [← integral_sub hE (hPi R hR)]
   refine setIntegral_congr_fun measurableSet_Ioi fun y hy => ?_
-  beta_reduce
   rw [hP R hR y hy]; push_cast; ring
 
 /-! ### The denominator -/
@@ -549,7 +548,6 @@ theorem dlmf_10_22_79 {c ν : ℝ} (hc : 0 < c) (h0 : 0 < ν) (h1 : ν < 1) {f :
         (c * besselJ ν (y * t) + ((t ^ (2 * ν) : ℝ) : ℂ) * besselJ (-ν) (y * t)) * f y := by
     rw [← integral_const_mul]
     refine setIntegral_congr_fun measurableSet_Ioi fun y hy => ?_
-    beta_reduce
     rw [e y hy]; ring
   rw [e3, e x hx, ← extDen, ← hs2]
   field_simp

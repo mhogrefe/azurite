@@ -732,7 +732,7 @@ theorem debye_abs_mul_exp_le {b E Z : ℝ} (hE : 0 < E) (h1 : 1 / 2 ≤ Z) (h2 :
     _ = |b| * (3 / 2) * E := by ring
 
 theorem debye_b_bound {Φ a b E X Z P : ℝ} (hE : 0 < E) (hX1 : 1 / 2 ≤ X) (hX2 : X ≤ 3 / 2)
-    (hZ1 : 1 / 2 ≤ Z) (hZ2 : Z ≤ 3 / 2) (ha : |a| ≤ 6) (hΦ : |Φ| ≤ P)
+    (hZ1 : 1 / 2 ≤ Z) (_hZ2 : Z ≤ 3 / 2) (ha : |a| ≤ 6) (hΦ : |Φ| ≤ P)
     (he : Φ = a * X + b * (E * Z)) : |b| * E ≤ 2 * (P + 9) := by
   have h1 : |a * X| ≤ 9 := by
     rw [abs_mul, abs_of_pos (show (0 : ℝ) < X by linarith)]

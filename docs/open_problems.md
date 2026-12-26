@@ -68,8 +68,14 @@ conjecture for abelian varieties (called "Mumford–Tate" there).  Lean declarat
 for their Comparator checker (Lean v4.34.1, library `OAI`), except for the abelian-variety result,
 which the scope note (`lean/docs/382.md`) excludes.  The manuscripts are AI-generated and not
 independently reviewed; the same release claims the Riemann hypothesis and abc.  Nothing here is
-used in Azurite yet: **vendoring is deferred** (decision 2026-12-12) to give the proofs time to be
-checked, shortened and their corollaries worked out.  Read only: the listing, the scope notes and
+used in Azurite yet, except Schanuel's conjecture: vendoring was deferred (decision 2026-12-12) to
+give the proofs time to be checked, shortened and their corollaries worked out, and on **2026-12-25
+the proof of Schanuel's conjecture was vendored** (`Azurite/Theory/Schanuel/`, `Azurite.schanuel`),
+from the trimmed port to Lean 4.36 in <https://github.com/b-mehta/OpenAIproofs> (commit 3a83dd7,
+1052 files; the Lean proof was reported independently checked).  The other results are still not
+vendored; the port leaves out the independence of logarithms, a corollary of Schanuel.  Derived in
+Azurite so far (`Theory/Transcendental/SchanuelCorollaries`): `ln π` is transcendental (1.3, not yet
+used in `lnGamma`), and the parts of `z^w` for complex powers.  Read only: the listing, the scope notes and
 the Comparator statements, not the papers or proofs.
 
 What would follow, if the claims hold:

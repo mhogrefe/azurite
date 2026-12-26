@@ -175,7 +175,7 @@ theorem fbG_imag (ν : ℝ) {x t : ℝ} (hx : 0 < x) (ht : 0 < t) {s : ℝ} (hs 
       ((√x : ℂ) * √t * s * j1 * j2 * k / j3 * I) * I_sq
   rw [this, re_ofReal_mul, I_re, mul_zero]
 
-theorem fbG_differentiableAt (ν : ℝ) {x t : ℝ} (hx : 0 < x) (ht : 0 < t) {z : ℂ} (hz : z ∈ slitPlane)
+theorem fbG_differentiableAt (ν : ℝ) {x t : ℝ} (_hx : 0 < x) (_ht : 0 < t) {z : ℂ} (hz : z ∈ slitPlane)
     (hx' : (x : ℂ) * z ∈ slitPlane) (ht' : (t : ℂ) * z ∈ slitPlane) (h0 : sJ ν z ≠ 0) :
     DifferentiableAt ℂ (fbG ν x t) z := by
   have h1 : ∀ c : ℝ, (c : ℂ) * z ∈ slitPlane → DifferentiableAt ℂ (fun z : ℂ => sJ ν (c * z)) z :=
@@ -552,7 +552,6 @@ theorem fb_contour {ν : ℝ} (hν : -1 < ν) {x t R : ℝ} (hx : 0 < x) (ht : 0
       have h2 := congrArg norm e
       rw [norm_arcPt hR.le, hnr j (hZ j hj).1] at h2
       exact (hZR j hj).ne h2
-    beta_reduce
     rw [g1 _ h1, fbF, mul_sub, Finset.mul_sum]
     have : ∀ j ∈ Z, I * arcPt R θ * (-I * (fbRho ν x t j / π : ℝ) * fbQ j (arcPt R θ)) =
         (-I * (fbRho ν x t j / π : ℝ)) *

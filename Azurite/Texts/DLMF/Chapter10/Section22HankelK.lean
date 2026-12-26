@@ -223,7 +223,7 @@ theorem hankel_kernel_near {ν : ℝ} (hν : -1 < ν) : ∃ C r : ℝ, 0 ≤ C �
           rw [norm_mul, norm_mul]
           gcongr
       _ = (C * (1 + C) / m + C / M) * (Real.exp (m * y) * Real.exp (-(M * y))) := by
-          field_simp; try ring
+          field_simp
       _ ≤ _ := by
           rw [hex]
           refine mul_le_mul_of_nonneg_right ?_ (Real.exp_pos _).le

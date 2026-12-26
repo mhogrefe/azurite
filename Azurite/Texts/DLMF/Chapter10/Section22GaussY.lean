@@ -118,7 +118,7 @@ theorem norm_cexp_neg_mul_ofReal_sq (q : ℂ) (t : ℝ) :
     ‖cexp (-(q * (t : ℂ) ^ 2))‖ = Real.exp (-q.re * t ^ 2) := by
   rw [norm_exp, ← ofReal_pow, neg_re, re_mul_ofReal]; ring_nf
 
-theorem continuousOn_besselJ_mul_ofReal (l : ℂ) {b : ℂ} (hb : b ≠ 0) :
+theorem continuousOn_besselJ_mul_ofReal (l : ℂ) {b : ℂ} (_hb : b ≠ 0) :
     ContinuousOn (fun t : ℝ => besselJ l (b * t)) (Ioi 0) := by
   have e : EqOn (fun t : ℝ => (t : ℂ) ^ l * ((1 / 2 * b) ^ l * besselE l (b * t)))
       (fun t : ℝ => besselJ l (b * t)) (Ioi 0) := fun t ht => by
