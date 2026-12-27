@@ -11,6 +11,7 @@ import Azurite.Oracle.AzBigExponentFloat
 import Azurite.Oracle.AzGaussianRat
 import Azurite.AzComplexBigExpFloat.SinhCosh
 import Azurite.AzComplexFloat.Arith
+import Azurite.AzComplexFloat.Compound
 import Azurite.AzComplexFloat.Exp
 import Azurite.AzComplexFloat.GaussianRat
 import Azurite.AzComplexFloat.GaussianRatPow
@@ -21,6 +22,7 @@ import Azurite.AzComplexFloat.PowFloatGaussianRat
 import Azurite.AzComplexFloat.PowGaussianRat
 import Azurite.AzComplexFloat.RecipHyp
 import Azurite.AzComplexFloat.RecipTrig
+import Azurite.AzComplexFloat.Root
 import Azurite.AzComplexFloat.SinCos
 import Azurite.AzComplexFloat.SinhCosh
 import Azurite.AzComplexFloat.Sqrt
@@ -583,6 +585,16 @@ def complexFloatTable : List (ComplexOp complexFloatKind) := [
     | [.gaussianRational z, .gaussianRational w] =>
       some (AzComplexFloat.gaussianRatPowGaussianRatPrecRound z w)
     | _ => none,
+  unaryOp ["cbrt"] AzComplexFloat.cbrtPrecRound,
+  ratOp ["cbrt_gaussian_rational"] AzComplexFloat.cbrtGaussianRatPrecRound,
+  complexOp ["root_u", "root_s", "root"] [.complex, .integer] fun
+    | [.complex z, .integer n] => some (AzComplexFloat.rootPrecRound z n) | _ => none,
+  complexOp ["root_u_gaussian_rational", "root_s_gaussian_rational"] [.gaussianRational, .integer] fun
+    | [.gaussianRational w, .integer n] => some (AzComplexFloat.rootGaussianRatPrecRound w n) | _ => none,
+  complexOp ["compound"] [.complex, .integer] fun
+    | [.complex z, .integer n] => some (AzComplexFloat.compoundPrecRound z n) | _ => none,
+  complexOp ["compound_gaussian_rational"] [.gaussianRational, .integer] fun
+    | [.gaussianRational w, .integer n] => some (AzComplexFloat.compoundGaussianRatPrecRound w n) | _ => none,
   unaryOp ["sin"] AzComplexFloat.sinPrecRound,
   unaryOp ["cos"] AzComplexFloat.cosPrecRound,
   unaryOp ["tan"] AzComplexFloat.tanPrecRound,
@@ -720,6 +732,16 @@ def complexBigExponentFloatTable : List (ComplexOp complexBigExponentFloatKind) 
     | [.gaussianRational z, .gaussianRational w] =>
       some (AzComplexBigExpFloat.gaussianRatPowGaussianRatPrecRound z w)
     | _ => none,
+  unaryOp ["cbrt"] AzComplexBigExpFloat.cbrtPrecRound,
+  ratOp ["cbrt_gaussian_rational"] AzComplexBigExpFloat.cbrtGaussianRatPrecRound,
+  complexOp ["root_u", "root_s", "root"] [.complex, .integer] fun
+    | [.complex z, .integer n] => some (AzComplexBigExpFloat.rootPrecRound z n) | _ => none,
+  complexOp ["root_u_gaussian_rational", "root_s_gaussian_rational"] [.gaussianRational, .integer] fun
+    | [.gaussianRational w, .integer n] => some (AzComplexBigExpFloat.rootGaussianRatPrecRound w n) | _ => none,
+  complexOp ["compound"] [.complex, .integer] fun
+    | [.complex z, .integer n] => some (AzComplexBigExpFloat.compoundPrecRound z n) | _ => none,
+  complexOp ["compound_gaussian_rational"] [.gaussianRational, .integer] fun
+    | [.gaussianRational w, .integer n] => some (AzComplexBigExpFloat.compoundGaussianRatPrecRound w n) | _ => none,
   unaryOp ["sin"] AzComplexBigExpFloat.sinPrecRound,
   unaryOp ["cos"] AzComplexBigExpFloat.cosPrecRound,
   unaryOp ["tan"] AzComplexBigExpFloat.tanPrecRound,
