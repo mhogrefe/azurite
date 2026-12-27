@@ -713,6 +713,7 @@ import Azurite.AzComplexBigExpFloat.Equiv.Ln
 import Azurite.AzComplexBigExpFloat.Equiv.LnSeries
 import Azurite.AzComplexBigExpFloat.Equiv.Polar
 import Azurite.AzComplexBigExpFloat.Equiv.Pow
+import Azurite.AzComplexBigExpFloat.Equiv.PowFloatGaussianRat
 import Azurite.AzComplexBigExpFloat.Equiv.PowGaussianRat
 import Azurite.AzComplexBigExpFloat.Equiv.PowInt
 import Azurite.AzComplexBigExpFloat.Equiv.PowRule
@@ -732,6 +733,9 @@ import Azurite.AzComplexBigExpFloat.PowAxis
 import Azurite.AzComplexBigExpFloat.PowAxisGen
 import Azurite.AzComplexBigExpFloat.PowAxisSeries
 import Azurite.AzComplexBigExpFloat.PowComplex
+import Azurite.AzComplexBigExpFloat.PowFloatGaussianRat
+import Azurite.AzComplexBigExpFloat.PowFloatRat
+import Azurite.AzComplexBigExpFloat.PowFloatRatAxis
 import Azurite.AzComplexBigExpFloat.PowGaussianRat
 import Azurite.AzComplexBigExpFloat.PowInt
 import Azurite.AzComplexBigExpFloat.PowIntPart
@@ -755,6 +759,7 @@ import Azurite.AzComplexFloat.Equiv.GaussianRatPow
 import Azurite.AzComplexFloat.Equiv.Ln
 import Azurite.AzComplexFloat.Equiv.Polar
 import Azurite.AzComplexFloat.Equiv.Pow
+import Azurite.AzComplexFloat.Equiv.PowFloatGaussianRat
 import Azurite.AzComplexFloat.Equiv.PowGaussianRat
 import Azurite.AzComplexFloat.Equiv.Sqrt
 import Azurite.AzComplexFloat.Exp
@@ -763,6 +768,7 @@ import Azurite.AzComplexFloat.GaussianRatPow
 import Azurite.AzComplexFloat.Ln
 import Azurite.AzComplexFloat.Polar
 import Azurite.AzComplexFloat.Pow
+import Azurite.AzComplexFloat.PowFloatGaussianRat
 import Azurite.AzComplexFloat.PowGaussianRat
 import Azurite.AzComplexFloat.Sqrt
 import Azurite.AzComplexFloat.ToString
@@ -820,6 +826,7 @@ import Azurite.AzGaussianInt.Equiv.Conversion
 import Azurite.AzGaussianInt.Equiv.Div
 import Azurite.AzGaussianInt.Equiv.Parse
 import Azurite.AzGaussianInt.Equiv.Pow
+import Azurite.AzGaussianInt.Equiv.PowContent
 import Azurite.AzGaussianInt.Equiv.Root
 import Azurite.AzGaussianInt.Equiv.Sqrt
 import Azurite.AzGaussianInt.Equiv.Unary
@@ -842,11 +849,15 @@ import Azurite.AzGaussianRat.Equiv.Conversion
 import Azurite.AzGaussianRat.Equiv.Parse
 import Azurite.AzGaussianRat.Equiv.Parts
 import Azurite.AzGaussianRat.Equiv.Pow
+import Azurite.AzGaussianRat.Equiv.Root
+import Azurite.AzGaussianRat.Equiv.Sqrt
 import Azurite.AzGaussianRat.Equiv.Unary
 import Azurite.AzGaussianRat.Instances
 import Azurite.AzGaussianRat.Parse
 import Azurite.AzGaussianRat.Parts
 import Azurite.AzGaussianRat.Pow
+import Azurite.AzGaussianRat.Root
+import Azurite.AzGaussianRat.Sqrt
 import Azurite.AzGaussianRat.ToString
 import Azurite.AzGaussianRat.Unary
 import Azurite.AzInt.Add
@@ -5475,6 +5486,7 @@ import Azurite.Theory.Transcendental.Exp
 import Azurite.Theory.Transcendental.ExpGaussian
 import Azurite.Theory.Transcendental.GammaAGM
 import Azurite.Theory.Transcendental.GammaNearZero
+import Azurite.Theory.Transcendental.GaussianGap
 import Azurite.Theory.Transcendental.GaussianRatPow
 import Azurite.Theory.Transcendental.GelfondSchneider
 import Azurite.Theory.Transcendental.GlaisherKinkelin

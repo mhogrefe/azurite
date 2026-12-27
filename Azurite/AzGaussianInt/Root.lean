@@ -76,8 +76,8 @@ def mulOnePlusIPow (w : AzGaussianInt) (e : ℕ) : AzGaussianInt :=
   let u := mulIPow ⟨w.re <<< h, w.im <<< h⟩ h
   if e % 2 = 1 then ⟨u.re - u.im, u.re + u.im⟩ else u
 
-/-- The `k`-th root of `z ≠ 0` for an odd `k`, if there is one. -/
-def oddRoot (z : AzGaussianInt) (k : ℕ) : Option AzGaussianInt :=
+/-- A `k`-th root of `z ≠ 0` up to a unit, for an odd `k`, if `z` is a `k`-th power. -/
+def oddRootCandidate (z : AzGaussianInt) (k : ℕ) : Option AzGaussianInt :=
   let xe := removeOnePlusI z
   if xe.2 % k ≠ 0 then none
   else
@@ -85,13 +85,17 @@ def oddRoot (z : AzGaussianInt) (k : ℕ) : Option AzGaussianInt :=
     match AzNat.kthRoot? cq.1 k, AzNat.kthRoot? (absSquared cq.2) k with
     | some wc, some pn =>
       let p := gcd cq.2 ⟨pn.toAzInt, 0⟩
-      let w := mulOnePlusIPow ⟨p.re * wc.toAzInt, p.im * wc.toAzInt⟩ (xe.2 / k)
-      let wp := w.pow k
-      -- `z = (i^j w)^k = i^(jk) w^k`, and `k` is its own inverse modulo `4`
-      match (List.range 4).find? fun j => mulIPow wp j == z with
-      | some j => some (mulIPow w (j * k))
-      | none => none
+      some (mulOnePlusIPow ⟨p.re * wc.toAzInt, p.im * wc.toAzInt⟩ (xe.2 / k))
     | _, _ => none
+
+/-- The associate of `w` whose `k`-th power is `z`, for an odd `k`: `z = (i^j w)^k = i^(jk) w^k`, and `k` is its own inverse
+modulo `4`. -/
+def fixUnit (w z : AzGaussianInt) (k : ℕ) : Option AzGaussianInt :=
+  ((List.range 4).find? fun j => mulIPow (w.pow k) j == z).map fun j => mulIPow w (j * k)
+
+/-- The `k`-th root of `z ≠ 0` for an odd `k`, if there is one. -/
+def oddRoot (z : AzGaussianInt) (k : ℕ) : Option AzGaussianInt :=
+  (oddRootCandidate z k).bind fun w => fixUnit w z k
 
 /-- All square roots of the numbers in a list. -/
 def sqrtStep (l : List AzGaussianInt) : List AzGaussianInt :=
@@ -114,10 +118,10 @@ def checkedRoot (z : AzGaussianInt) (n : ℕ) : Option AzGaussianInt :=
         (if AzInt.compare c.re 0 = .gt || (AzInt.compare c.re 0 = .eq && AzInt.compare c.im 0 = .gt) then c else -c)
       else canonicalizeUnit c
 
-/-- Insert into a list that is sorted by `lexLe`. -/
+/-- Insert into a list that is strictly increasing in the order of `lexCompare`, unless the number is in the list. -/
 def lexInsert (w : AzGaussianInt) : List AzGaussianInt → List AzGaussianInt
   | [] => [w]
-  | x :: l => if lexLe w x then w :: x :: l else x :: lexInsert w l
+  | x :: l => if w = x then x :: l else if lexLe w x then w :: x :: l else x :: lexInsert w l
 
 /-- All `n`-th roots of `z`, in the order of `lexCompare`. -/
 def checkedRoots (z : AzGaussianInt) (n : ℕ) : List AzGaussianInt :=
