@@ -21,7 +21,8 @@ Let `z = i^k (s + ti)` as in `PowAxis.lean`, with `x = ti/s` small, and `w = u +
   `z ^ w = P e^A (1 + x)^w`,
 
 where either `P = e^(uc)` is a Gaussian rational whose parts are short floats and `A = ivc` (`exactAxisPow?`: for example
-`P = 1 + i` for `z = −4 + ei`, `u = 1/4`), or `P = 1` and `A = wc`.  The terms of `Q = P (1 + x)^w` up to some degree are exact
+`P = 1 + i` for `z = −4 + ei`, `u = 1/4`), or the inverse of such a number for `u < 0`, kept as floats over a float divisor
+(`exactAxisPowDiv?`: `P = 3/9` for `z = 9 + ei`, `u = −1/2`), or `P = 1` and `A = wc`.  The terms of `Q = P (1 + x)^w` up to some degree are exact
 floats over a common divisor (`axisMonoW`), and
 
   `z ^ w = Q + Q (e^A − 1)`,
@@ -467,6 +468,65 @@ theorem axisRot_cases (a b : AzBigExpFloat) : (axisRot a b).1 = 0 ∨ (axisRot a
   unfold axisRot
   split_ifs <;> simp
 
+/-- `e^(u (ln s + i kπ/2))` as `(P₁ + P₂ i) / Δ` with floats `P₁`, `P₂`, `Δ > 0`, if there are such with `B` bits: the power
+itself, or for `u < 0` the inverse `conj Q / |Q|²` of a `Q` whose parts are floats, as `9^(−1/2) = 1/3`. -/
+def exactAxisPowDiv? (k : ℤ) (s u : AzBigExpFloat) (B : ℕ) [NeZero B] :
+    Option ((AzBigExpFloat × AzBigExpFloat) × AzBigExpFloat) :=
+  match exactAxisPow? k s u B with
+  | some P => some (P, one)
+  | none =>
+    if u.isNegative then
+      (exactAxisPow? k s (-u) B).map fun Q => ((Q.1, -Q.2), exactAdd (exactMul Q.1 Q.1) (exactMul Q.2 Q.2))
+    else none
+
+theorem exactAxisPowDiv?_spec {k : ℤ} (hk : k = 0 ∨ k = 1 ∨ k = -1 ∨ k = 2 ∨ k = -2) {s u : AzBigExpFloat}
+    (hs : s.isFinite = true) (hs0 : 0 < fval s) (hu : u.isFinite = true) {B : ℕ} [NeZero B]
+    {R : (AzBigExpFloat × AzBigExpFloat) × AzBigExpFloat} (h : exactAxisPowDiv? k s u B = some R) :
+    R.1.1.isFinite = true ∧ R.1.2.isFinite = true ∧ ∃ δ : ℝ, R.2.toVal = some (δ : EReal) ∧ 0 < δ ∧
+      cval R.1.1 R.1.2 / (δ : ℂ) = Complex.exp ((fval u : ℂ) * ((Real.log (fval s) : ℂ)
+        + ((k * (Real.pi / 2) : ℝ) : ℂ) * Complex.I)) := by
+  unfold exactAxisPowDiv? at h
+  cases hP : exactAxisPow? k s u B with
+  | some P =>
+    rw [hP] at h
+    simp only [Option.some.injEq] at h
+    subst h
+    obtain ⟨p1, p2, p3⟩ := exactAxisPow?_spec hk hs hs0 hP
+    exact ⟨p1, p2, 1, toVal_one', one_pos, by rw [Complex.ofReal_one, div_one]; exact p3⟩
+  | none =>
+    rw [hP] at h
+    dsimp only at h
+    by_cases hn : u.isNegative = true
+    swap
+    · rw [ite_eq_right hn] at h; exact absurd h (by simp)
+    rw [ite_eq_left hn] at h
+    obtain ⟨Q, hQ, rfl⟩ := Option.map_eq_some_iff.mp h
+    obtain ⟨q1, q2, q3⟩ := exactAxisPow?_spec hk hs hs0 hQ
+    rw [fval_neg hu] at q3
+    have hq0 : cval Q.1 Q.2 ≠ 0 := by rw [q3]; exact Complex.exp_ne_zero _
+    have h11 := toVal_exactMul_coe (toVal_of_isFinite q1) (toVal_of_isFinite q1)
+    have h22 := toVal_exactMul_coe (toVal_of_isFinite q2) (toVal_of_isFinite q2)
+    have hd := toVal_exactAdd (isFinite_of_toVal_coe h11) (isFinite_of_toVal_coe h22)
+    rw [fval_of_toVal_coe h11, fval_of_toVal_coe h22] at hd
+    have hns : fval Q.1 * fval Q.1 + fval Q.2 * fval Q.2 = Complex.normSq (cval Q.1 Q.2) := by
+      rw [Complex.normSq_apply, cval_re, cval_im]
+    have hnq := toVal_neg_of_coe (toVal_of_isFinite q2)
+    refine ⟨q1, isFinite_of_toVal_coe hnq, _, hd, by rw [hns]; exact Complex.normSq_pos.mpr hq0, ?_⟩
+    have hc : cval Q.1 (-Q.2) = (starRingEnd ℂ) (cval Q.1 Q.2) := by
+      apply Complex.ext
+      · rw [cval_re, Complex.conj_re, cval_re]
+      · rw [cval_im, Complex.conj_im, cval_im, fval_of_toVal_coe hnq]
+    rw [hc, hns, div_eq_mul_inv, ← Complex.ofReal_inv, ← Complex.inv_def, q3, ← Complex.exp_neg]
+    congr 1
+    push_cast
+    ring
+
+theorem AtLeast.div {x y : AzBigExpFloat} {t δ : ℝ} (hx : AtLeast x t) (hy : y.toVal = some (δ : EReal))
+    (hδ : 0 < δ) : AtLeast (upDiv x y) (t / δ) := by
+  obtain ⟨a, ha, h1, h2⟩ := hx
+  obtain ⟨r, hr, hr1, -⟩ := divCeiling_abs ha hy hδ.ne' 64
+  exact ⟨r, hr, div_nonneg h1 hδ.le, (div_le_div_of_nonneg_right h2 hδ.le).trans hr1⟩
+
 /-- The bracket of a part of `(a + bi) ^ (u + vi)` next to an axis from the terms of `Q` up to degree `N + 1`, at the
 working precision `W`. -/
 def axisGen? (sn : Bool) (p : ℕ) [NeZero p] (a b u v : AzBigExpFloat) (N W : ℕ) : Option (Roundable × Roundable) :=
@@ -475,13 +535,14 @@ def axisGen? (sn : Bool) (p : ℕ) [NeZero p] (a b u v : AzBigExpFloat) (N W : �
   let t := k.2.2
   let c := axisBoundsW u v s t
   if s.isPositive ∧ le c.1 (powerOf2 (AzInt.ofInt (-1))) then
-    let Pe := exactAxisPow? k.1 s u (axisPrec p s)
-    let P := Pe.getD (one, zero)
+    let Pe := exactAxisPowDiv? k.1 s u (axisPrec (p + t.precision?.getD 1) s)
+    let P := (Pe.getD ((one, zero), one)).1
+    let Δ := (Pe.getD ((one, zero), one)).2
     let u' := if Pe.isSome then zero else u
     let mono := mulMono [(0, P.1), (1, P.2)] (axisMonoW u v s t (N + 1) (N + 2))
-    let T := upMul (upAdd P.1.abs P.2.abs) (upMul c.2 (upPow c.1 N))
+    let T := upDiv (upMul (upAdd P.1.abs P.2.abs) (upMul c.2 (upPow c.1 N))) Δ
     let rest := exactAdd T (powerOf2 (expOf T))
-    let D := exactMul (ofAzNat (AzNat.factorial (N + 1))) (s.exactPowBin (N + 1))
+    let D := exactMul Δ (exactMul (ofAzNat (AzNat.factorial (N + 1))) (s.exactPowBin (N + 1)))
     let d : SeriesData := ⟨partMono sn mono, rest, D⟩
     if (u'.isZero && v.isZero) || (decide (k.1 = 0) && eqIEEE s one) then some (d.approx (zero, zero))
     else
@@ -529,19 +590,22 @@ theorem axisGen?_spec (sn : Bool) (p : ℕ) [NeZero p] {a b u v : AzBigExpFloat}
   set s := (axisRot a b).2.1
   set t := (axisRot a b).2.2
   -- the exact factor
-  obtain ⟨P, hP⟩ : ∃ P, P = (exactAxisPow? k s u (axisPrec p s)).getD (one, zero) := ⟨_, rfl⟩
-  obtain ⟨u', hu'⟩ : ∃ u', u' = if (exactAxisPow? k s u (axisPrec p s)).isSome then zero else u := ⟨_, rfl⟩
+  obtain ⟨⟨P, Δ⟩, hP⟩ : ∃ R, R = (exactAxisPowDiv? k s u (axisPrec (p + t.precision?.getD 1) s)).getD
+      ((one, zero), one) := ⟨_, rfl⟩
+  obtain ⟨u', hu'⟩ : ∃ u', u' = if (exactAxisPowDiv? k s u (axisPrec (p + t.precision?.getD 1) s)).isSome then zero
+      else u := ⟨_, rfl⟩
   rw [← hP, ← hu'] at hq
+  dsimp only at hq
   set ck : ℂ := (Real.log (fval s) : ℂ) + ((k * (Real.pi / 2) : ℝ) : ℂ) * Complex.I with hck
-  have hPs : P.1.isFinite = true ∧ P.2.isFinite = true ∧ u'.isFinite = true ∧
-      cval P.1 P.2 * Complex.exp (cval u' v * ck) = Complex.exp (cval u v * ck) := by
-    cases hPe : exactAxisPow? k s u (axisPrec p s) with
-    | some P₀ =>
-      obtain ⟨p1, p2, p3⟩ := exactAxisPow?_spec hkc hsf hs hPe
+  have hPs : P.1.isFinite = true ∧ P.2.isFinite = true ∧ u'.isFinite = true ∧ ∃ δ : ℝ, Δ.toVal = some (δ : EReal) ∧
+      0 < δ ∧ cval P.1 P.2 / (δ : ℂ) * Complex.exp (cval u' v * ck) = Complex.exp (cval u v * ck) := by
+    cases hPe : exactAxisPowDiv? k s u (axisPrec (p + t.precision?.getD 1) s) with
+    | some R₀ =>
+      obtain ⟨p1, p2, δ, d1, d2, p3⟩ := exactAxisPowDiv?_spec hkc hsf hs hu hPe
       rw [hPe] at hP hu'
       simp only [Option.getD_some, Option.isSome_some, ↓reduceIte] at hP hu'
       subst hP hu'
-      refine ⟨p1, p2, rfl, ?_⟩
+      refine ⟨p1, p2, rfl, δ, d1, d2, ?_⟩
       rw [p3, ← hck, ← Complex.exp_add]
       congr 1
       unfold cval
@@ -549,14 +613,16 @@ theorem axisGen?_spec (sn : Bool) (p : ℕ) [NeZero p] {a b u v : AzBigExpFloat}
       push_cast; ring
     | none =>
       rw [hPe] at hP hu'
-      simp only [Option.getD_none, Option.isSome_none, Bool.false_eq_true, ↓reduceIte] at hP hu'
-      subst hP hu'
-      refine ⟨isFinite_of_toVal_coe toVal_one', rfl, hu, ?_⟩
+      simp only [Option.getD_none, Option.isSome_none, Bool.false_eq_true, ↓reduceIte, Prod.mk.injEq] at hP hu'
+      obtain ⟨rfl, rfl⟩ := hP
+      subst hu'
+      refine ⟨isFinite_of_toVal_coe toVal_one', rfl, hu, 1, toVal_one', one_pos, ?_⟩
       have : cval one zero = 1 := by
         unfold cval; rw [fval_of_toVal_coe toVal_one', show fval zero = 0 from rfl]; simp
-      rw [this, one_mul]
-  obtain ⟨hP1, hP2, hu'f, hPv⟩ := hPs
-  set G : ℂ := cval P.1 P.2 with hG
+      rw [this, Complex.ofReal_one, div_one, one_mul]
+  obtain ⟨hP1, hP2, hu'f, δ, hΔ, hδ, hPv⟩ := hPs
+  have hδc : (δ : ℂ) ≠ 0 := by exact_mod_cast hδ.ne'
+  set G : ℂ := cval P.1 P.2 / (δ : ℂ) with hG
   set x : ℂ := ((fval t / fval s : ℝ) : ℂ) * Complex.I with hxd
   set w : ℂ := cval u v with hw
   have h1x : (1 + x) ≠ 0 := fun h => by have := congrArg Complex.re h; simp [hxd] at this
@@ -572,9 +638,9 @@ theorem axisGen?_spec (sn : Bool) (p : ℕ) [NeZero p] {a b u v : AzBigExpFloat}
   set Q : ℂ := G * (1 + x) ^ w with hQ
   -- the bounds
   obtain ⟨Wb, hWb, hwW, b1, b2⟩ := axisBoundsW_spec hu hv hsf htf hs
-  have hGn : AtLeast (upAdd P.1.abs P.2.abs) ‖G‖ :=
+  have hGn : AtLeast (upAdd P.1.abs P.2.abs) ‖cval P.1 P.2‖ :=
     ((atLeast_abs hP1).add (atLeast_abs hP2)).mono (norm_nonneg _) (norm_cval_le P.1 P.2)
-  have hT := hGn.mul (b2.mul (b1.pow N))
+  have hT := (hGn.mul (b2.mul (b1.pow N))).div hΔ hδ
   obtain ⟨cc, hcc, -, hc1⟩ := b1
   have hc2 : cc ≤ 1 / 2 := by
     have := (le_eq_true_iff hcc (toVal_powerOf2 (AzInt.ofInt (-1)))).mp h4
@@ -588,24 +654,28 @@ theorem axisGen?_spec (sn : Bool) (p : ℕ) [NeZero p] {a b u v : AzBigExpFloat}
     rcases List.mem_cons.mp hm with rfl | hm
     · exact hP1
     · rw [List.mem_singleton.mp hm]; exact hP2
-  have hGv : monoSum [((0 : ℕ), P.1), ((1 : ℕ), P.2)] = G := by
+  have hGv : monoSum [((0 : ℕ), P.1), ((1 : ℕ), P.2)] = cval P.1 P.2 := by
     rw [monoSum_cons, monoSum_cons]
     simp only [monoVal, pow_zero, pow_one, monoSum, List.map_nil, List.sum_nil, add_zero, mul_one]
     rfl
   obtain ⟨m3, m4⟩ := mulMono_spec hGm m1
-  have hDv := toVal_exactMul_coe (toVal_ofAzNat (AzNat.factorial (N + 1))) (exactPowBin_spec hsf (N + 1))
+  have hDv := toVal_exactMul_coe hΔ
+    (toVal_exactMul_coe (toVal_ofAzNat (AzNat.factorial (N + 1))) (exactPowBin_spec hsf (N + 1)))
   rw [AzNat.toNat_factorial] at hDv
-  have hD0 : (0 : ℝ) < (N + 1).factorial * fval s ^ (N + 1) :=
+  have hF0 : (0 : ℝ) < (N + 1).factorial * fval s ^ (N + 1) :=
     mul_pos (by exact_mod_cast (N + 1).factorial_pos) (pow_pos hs _)
+  have hD0 : (0 : ℝ) < δ * ((N + 1).factorial * fval s ^ (N + 1)) := mul_pos hδ hF0
   obtain ⟨T, hT1, -, hT2⟩ := hT
+  rw [show ∀ X : ℝ, ‖cval P.1 P.2‖ * X / δ = ‖G‖ * X from fun X => by
+    rw [hG, norm_div, Complex.norm_real, Real.norm_of_nonneg hδ.le]; ring] at hT2
   set mono := mulMono [((0 : ℕ), P.1), ((1 : ℕ), P.2)] (axisMonoW u v s t (N + 1) (N + 2)) with hmono
-  set Tf := upMul (upAdd P.1.abs P.2.abs)
-    (upMul (axisBoundsW u v s t).2 (upPow (axisBoundsW u v s t).1 N)) with hTf
+  set Tf := upDiv (upMul (upAdd P.1.abs P.2.abs)
+    (upMul (axisBoundsW u v s t).2 (upPow (axisBoundsW u v s t).1 N))) Δ with hTf
   have hPw := toVal_powerOf2 (expOf Tf)
   set A := ∑ n ∈ range (N + 2), fallC w n / n.factorial * x ^ n with hA
   -- the data for both parts
   have isFor : ∀ sn' : Bool, SeriesData.IsFor ⟨partMono sn' mono, exactAdd Tf (powerOf2 (expOf Tf)),
-      exactMul (ofAzNat (AzNat.factorial (N + 1))) (s.exactPowBin (N + 1))⟩ (partOf sn' Q) := by
+      exactMul Δ (exactMul (ofAzNat (AzNat.factorial (N + 1))) (s.exactPowBin (N + 1)))⟩ (partOf sn' Q) := by
     intro sn'
     obtain ⟨m5, m6⟩ := partMono_spec sn' m3
     refine ⟨m5, _, _, toVal_exactAdd (isFinite_of_toVal_coe hT1) (isFinite_of_toVal_coe hPw), hDv, hD0, ?_⟩
@@ -614,10 +684,11 @@ theorem axisGen?_spec (sn : Bool) (p : ℕ) [NeZero p] {a b u v : AzBigExpFloat}
     refine le_trans ?_ hT2
     dsimp only
     rw [m6, m4, hGv, m2]
-    have hp : ∀ y : ℂ, partOf sn' (G * (((N + 1).factorial * fval s ^ (N + 1) : ℝ) * y))
-        / ((N + 1).factorial * fval s ^ (N + 1)) = partOf sn' (G * y) := fun y => by
-      rw [show G * ((((N + 1).factorial * fval s ^ (N + 1) : ℝ) : ℂ) * y)
-        = (((N + 1).factorial * fval s ^ (N + 1) : ℝ) : ℂ) * (G * y) by ring]
+    have hp : ∀ y : ℂ, partOf sn' (cval P.1 P.2 * (((N + 1).factorial * fval s ^ (N + 1) : ℝ) * y))
+        / (δ * ((N + 1).factorial * fval s ^ (N + 1))) = partOf sn' (G * y) := fun y => by
+      rw [show cval P.1 P.2 * ((((N + 1).factorial * fval s ^ (N + 1) : ℝ) : ℂ) * y)
+        = ((δ * ((N + 1).factorial * fval s ^ (N + 1)) : ℝ) : ℂ) * (G * y) by
+          rw [hG]; push_cast; field_simp]
       unfold partOf
       rw [Complex.re_ofReal_mul, Complex.im_ofReal_mul]
       cases sn'
@@ -689,17 +760,17 @@ theorem axisGen?_spec (sn : Bool) (p : ℕ) [NeZero p] {a b u v : AzBigExpFloat}
     have e1 := enclMulAny_spec ((isFor sn).encl_spec hW0) (isEncl_of_eCv hC hW) hW0
     have e2 := enclMulAny_spec ((isFor (!sn)).encl_spec hW0) (isEncl_of_eCv hS hW) hW0
     have e3 : IsEncl (if sn then enclMulAny W (SeriesData.encl ⟨partMono (!sn) mono, exactAdd Tf (powerOf2 (expOf Tf)),
-          exactMul (ofAzNat (AzNat.factorial (N + 1))) (s.exactPowBin (N + 1))⟩ W) (expImEncl
+          exactMul Δ (exactMul (ofAzNat (AzNat.factorial (N + 1))) (s.exactPowBin (N + 1)))⟩ W) (expImEncl
           (linEncl u' (-(exactMul (ofAzInt (AzInt.ofInt k)) v)) one (lnAbsRel p s zero)
             (fun w => Encl.half (piBracket w)), linEncl v (exactMul (ofAzInt (AzInt.ofInt k)) u') one
             (lnAbsRel p s zero) (fun w => Encl.half (piBracket w))) W)
         else (-(enclMulAny W (SeriesData.encl ⟨partMono (!sn) mono, exactAdd Tf (powerOf2 (expOf Tf)),
-          exactMul (ofAzNat (AzNat.factorial (N + 1))) (s.exactPowBin (N + 1))⟩ W) (expImEncl
+          exactMul Δ (exactMul (ofAzNat (AzNat.factorial (N + 1))) (s.exactPowBin (N + 1)))⟩ W) (expImEncl
           (linEncl u' (-(exactMul (ofAzInt (AzInt.ofInt k)) v)) one (lnAbsRel p s zero)
             (fun w => Encl.half (piBracket w)), linEncl v (exactMul (ofAzInt (AzInt.ofInt k)) u') one
             (lnAbsRel p s zero) (fun w => Encl.half (piBracket w))) W)).2,
           -(enclMulAny W (SeriesData.encl ⟨partMono (!sn) mono, exactAdd Tf (powerOf2 (expOf Tf)),
-          exactMul (ofAzNat (AzNat.factorial (N + 1))) (s.exactPowBin (N + 1))⟩ W) (expImEncl
+          exactMul Δ (exactMul (ofAzNat (AzNat.factorial (N + 1))) (s.exactPowBin (N + 1)))⟩ W) (expImEncl
           (linEncl u' (-(exactMul (ofAzInt (AzInt.ofInt k)) v)) one (lnAbsRel p s zero)
             (fun w => Encl.half (piBracket w)), linEncl v (exactMul (ofAzInt (AzInt.ofInt k)) u') one
             (lnAbsRel p s zero) (fun w => Encl.half (piBracket w))) W)).1))

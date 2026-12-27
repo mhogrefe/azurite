@@ -717,7 +717,9 @@ import Azurite.AzComplexBigExpFloat.Equiv.PowFloatGaussianRat
 import Azurite.AzComplexBigExpFloat.Equiv.PowGaussianRat
 import Azurite.AzComplexBigExpFloat.Equiv.PowInt
 import Azurite.AzComplexBigExpFloat.Equiv.PowRule
+import Azurite.AzComplexBigExpFloat.Equiv.SinCos
 import Azurite.AzComplexBigExpFloat.Equiv.Sqrt
+import Azurite.AzComplexBigExpFloat.Equiv.Tan
 import Azurite.AzComplexBigExpFloat.Exp
 import Azurite.AzComplexBigExpFloat.ExpGaussianRat
 import Azurite.AzComplexBigExpFloat.ExpParts
@@ -749,8 +751,13 @@ import Azurite.AzComplexBigExpFloat.PowRatRoot
 import Azurite.AzComplexBigExpFloat.PowReal
 import Azurite.AzComplexBigExpFloat.PowRoot
 import Azurite.AzComplexBigExpFloat.PowSeries
+import Azurite.AzComplexBigExpFloat.SinCos
+import Azurite.AzComplexBigExpFloat.SinCosParts
 import Azurite.AzComplexBigExpFloat.Sqrt
+import Azurite.AzComplexBigExpFloat.Tan
+import Azurite.AzComplexBigExpFloat.TanhParts
 import Azurite.AzComplexBigExpFloat.ToString
+import Azurite.AzComplexBigExpFloat.TrigSeries
 import Azurite.AzComplexFloat.Arith
 import Azurite.AzComplexFloat.Basic
 import Azurite.AzComplexFloat.Equiv.Arith
@@ -761,7 +768,9 @@ import Azurite.AzComplexFloat.Equiv.Polar
 import Azurite.AzComplexFloat.Equiv.Pow
 import Azurite.AzComplexFloat.Equiv.PowFloatGaussianRat
 import Azurite.AzComplexFloat.Equiv.PowGaussianRat
+import Azurite.AzComplexFloat.Equiv.SinCos
 import Azurite.AzComplexFloat.Equiv.Sqrt
+import Azurite.AzComplexFloat.Equiv.Tan
 import Azurite.AzComplexFloat.Exp
 import Azurite.AzComplexFloat.GaussianRat
 import Azurite.AzComplexFloat.GaussianRatPow
@@ -770,7 +779,9 @@ import Azurite.AzComplexFloat.Polar
 import Azurite.AzComplexFloat.Pow
 import Azurite.AzComplexFloat.PowFloatGaussianRat
 import Azurite.AzComplexFloat.PowGaussianRat
+import Azurite.AzComplexFloat.SinCos
 import Azurite.AzComplexFloat.Sqrt
+import Azurite.AzComplexFloat.Tan
 import Azurite.AzComplexFloat.ToString
 import Azurite.AzFermat.Basic
 import Azurite.AzFermat.Equiv.Basic
@@ -5492,6 +5503,7 @@ import Azurite.Theory.Transcendental.GelfondSchneider
 import Azurite.Theory.Transcendental.GlaisherKinkelin
 import Azurite.Theory.Transcendental.Gudermannian
 import Azurite.Theory.Transcendental.LambertW
+import Azurite.Theory.Transcendental.LindemannWeierstrass
 import Azurite.Theory.Transcendental.LogGammaStirling
 import Azurite.Theory.Transcendental.Niven
 import Azurite.Theory.Transcendental.NivenSin
@@ -5506,7 +5518,9 @@ import Azurite.Theory.Transcendental.Schanuel
 import Azurite.Theory.Transcendental.SchanuelCorollaries
 import Azurite.Theory.Transcendental.Sinh
 import Azurite.Theory.Transcendental.StirlingTermBound
+import Azurite.Theory.Transcendental.Tanh
 import Azurite.Theory.Transcendental.TinyPower
+import Azurite.Theory.Transcendental.TrigHyp
 import Azurite.Theory.Transcendental.TwoPowRoot
 import Azurite.Theory.Transcendental.WrightOmega
 import Azurite.UInt64.AddWithCarry
