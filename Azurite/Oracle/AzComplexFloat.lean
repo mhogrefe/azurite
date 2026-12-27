@@ -1,0 +1,642 @@
+/-
+Copyright © 2026 Mikhail Hogrefe
+
+This file is part of Azurite.
+
+Azurite is free software: you can redistribute it and/or modify it under the terms of the Apache
+License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
+-/
+
+import Azurite.Oracle.AzBigExponentFloat
+import Azurite.Oracle.AzGaussianRat
+import Azurite.AzComplexFloat.Arith
+import Azurite.AzComplexFloat.Exp
+import Azurite.AzComplexFloat.GaussianRat
+import Azurite.AzComplexFloat.GaussianRatPow
+import Azurite.AzComplexFloat.Ln
+import Azurite.AzComplexFloat.Polar
+import Azurite.AzComplexFloat.Pow
+import Azurite.AzComplexFloat.PowFloatGaussianRat
+import Azurite.AzComplexFloat.PowGaussianRat
+import Azurite.AzComplexFloat.SinCos
+import Azurite.AzComplexFloat.Sqrt
+import Azurite.AzComplexFloat.Tan
+
+/-!
+# Checks for Malachite's `ComplexFloat` and `ComplexBigExponentFloat`
+
+The demos of the two complex types print lines of a few shapes, for hundreds of operations and
+their variants. So there is one reader for the shapes, and a table for each type that gives, for
+each operation, the types of its arguments, the shape of its result, and Azurite's function.
+
+A line is read in these steps:
+
+* An in-place line is rewritten as the out-of-place line it stands for (`assignmentAsCall`, and
+  `pairAssignmentAsCall` for the functions that write a second result through a `&mut` argument),
+  and the suffixes that name an ownership variant are dropped.
+* `x op y`, `-(x)`, `(x).f(…)`, and `Type::f(…)` all become a name and a list of arguments. The
+  receiver is the first argument.
+* The suffix `_prec_round`, `_prec`, or `_round` says which of the precisions and rounding modes
+  follow the operation's own arguments. Without a suffix the rounding is to the nearest value.
+* The operation is the first one in the table with that name whose arguments can be read.
+
+A `ComplexFloat` prints the precisions of its parts, and a plain or `_round` line has the precision
+that Malachite documents: the largest one of the arguments, or, for sums and differences, the
+largest one of the corresponding parts. A plain operation of a `ComplexBigExponentFloat` is exact:
+it is checked by rounding Azurite's result to the precision of Malachite's, which must be exact.
+
+Every part of every result is compared, with its `Ordering`, including the sign of a zero.
+-/
+
+namespace Azurite.Oracle
+
+open Azurite
+
+/-- One of the two complex types: its parts, and how they are printed. -/
+structure ComplexKind where
+  /-- The type of a part. -/
+  F : Type
+  /-- The complex type. -/
+  C : Type
+  typeName : String
+  mk : F → F → C
+  re : C → F
+  im : C → F
+  zero : F
+  parse : String → Option F
+  render : F → String
+  same : F → F → Bool
+  isZero : F → Bool
+  precision : F → Option Nat
+  /-- Whether the operators and the other plain forms of the arithmetic operations are exact. -/
+  exactPlain : Bool
+
+/-- The parts of a printed complex number, as strings: `a`, `bi`, or `a+bi`, where the `i` follows
+a `*` if `b` is `NaN` or infinite. A part that is a positive zero is omitted, unless both are. -/
+def splitComplex (s : String) : Option (Option String × Option String) := do
+  let s := trim s
+  if !s.endsWith "i" then return (some s, none)
+  let body := dropRightChars s 1
+  let body := if body.endsWith "*" then dropRightChars body 1 else body
+  let cs := body.toList.toArray
+  -- the last sign that is neither at the start nor in an exponent
+  let mut cut := 0
+  for i in [1:cs.size] do
+    if (cs[i]! == '+' || cs[i]! == '-') && cs[i - 1]! != 'E' then cut := i
+  if cut == 0 then return (none, some body)
+  let a := String.ofList (cs.extract 0 cut).toList
+  let b := String.ofList (cs.extract cut cs.size).toList
+  return (some a, some (if b.startsWith "+" then dropChars b 1 else b))
+
+/-- A printed complex number. A written `0x0.0` next to another part is rejected, since Malachite
+omits it. -/
+def ComplexKind.parseC (K : ComplexKind) (s : String) : Option K.C := do
+  let part (s : String) : Option K.F := do
+    guard (s != "0x0.0")
+    K.parse s
+  match ← splitComplex s with
+  | (some a, none) => pure (K.mk (← K.parse a) K.zero)
+  | (none, some b) => pure (K.mk K.zero (← part b))
+  | (some a, some b) => pure (K.mk (← part a) (← part b))
+  | (none, none) => none
+
+/-- The types of an operation's own arguments. -/
+inductive ArgType where
+  /-- the complex type -/
+  | complex
+  | gaussianRational
+  /-- the real type of the parts -/
+  | float
+  | rational
+  | integer
+  /-- a `u64` period -/
+  | period
+
+/-- An argument that has been read. -/
+inductive Arg (K : ComplexKind) where
+  | complex (z : K.C)
+  | gaussianRational (q : AzGaussianRat)
+  | float (x : K.F)
+  | rational (q : AzRat)
+  | integer (n : AzInt)
+  | period (u : UInt64)
+
+def ComplexKind.parseArg (K : ComplexKind) (s : String) : ArgType → Option (Arg K)
+  | .complex => .complex <$> K.parseC s
+  | .gaussianRational => .gaussianRational <$> parseAzGaussianRat s
+  | .float => .float <$> K.parse s
+  | .rational => .rational <$> parseAzRat s
+  | .integer => .integer <$> parseAzInt s
+  | .period => do
+    let n ← parseNat s
+    guard (n < 2 ^ 64)
+    pure (.period (UInt64.ofNat n))
+
+/-- The shape of a result: `z`, a real `x`, the real pair of a polar form `(r, t)`, or a pair of
+complex numbers. With orderings, these are `(z, o, o)`, `(x, o)`, `(r, t, o, o)`, and
+`(z, w, (o, o), (o, o))`. -/
+inductive ResultShape where
+  | complex
+  | real
+  | polar
+  | complexPair
+deriving BEq
+
+/-- Azurite's results: each real number with its ordering, in the order of printing. -/
+abbrev Parts (K : ComplexKind) : Type := List (K.F × Ordering)
+
+/-- A function of two precisions and two rounding modes; if the result is real, the second ones are
+ignored. -/
+abbrev Evaluator (K : ComplexKind) : Type :=
+  Nat → Nat → RoundingMode → RoundingMode → Parts K
+
+structure ComplexOp (K : ComplexKind) where
+  names : List String
+  args : List ArgType
+  shape : ResultShape := .complex
+  /-- Whether each part of a plain or `_round` result has the largest precision of the arguments'
+  corresponding parts, rather than of all their parts. -/
+  partwise : Bool := false
+  /-- `none` if the arguments don't have the types in `args`. -/
+  eval : List (Arg K) → Option (Evaluator K)
+
+/-- `x := X; x.f_assign(&mut w, a, …) = o; x = Z, w = W`, or the same without orderings, as
+`(X).f(a, …) = (Z, W, o)` or `(X).f(a, …) = (Z, W)`. -/
+def pairAssignmentAsCall (line : String) : Option String := do
+  let [a, b, c] := (line.splitOn "; ").map trim | none
+  guard (a.startsWith "x := " && b.startsWith "x." && c.startsWith "x = ")
+  let [name, rest] := b.splitOn "(&mut " | none
+  let (call, o) := match splitEquals b with
+    | some (_, o) => ((splitEquals rest).map (·.1) |>.getD rest, some o)
+    | none => (rest, none)
+  guard (call.endsWith ")")
+  let w :: args := splitArgs (dropRightChars call 1) | none
+  let [z, w'] := (dropChars c 4).splitOn s!", {w} = " | none
+  let o := match o with
+    | some o => s!", {dropRightChars (dropChars (trim o) 1) 1}"
+    | none => ""
+  pure s!"({dropChars a 5}).{dropChars name 2}({", ".intercalate args}) = ({z}, {w'}{o})"
+
+/-- A line as the name of an operation, its arguments, and the printed result. -/
+def readCall (typeName line : String) : Option (String × List String × String) := do
+  let line := (pairAssignmentAsCall line <|> assignmentAsCall line).getD line
+  let line := stripCalledOwnershipSuffixes line
+  let (lhs, res) ← splitEquals line
+  let lhs := trim lhs
+  if lhs.startsWith s!"{typeName}::" then
+    let call := dropChars lhs (typeName.length + 2)
+    let name := (call.splitOn "(").headD ""
+    guard (call.endsWith ")")
+    return (name, splitArgs (dropRightChars (dropChars call (name.length + 1)) 1), res)
+  if lhs.startsWith "-(" && isWrapped (dropChars lhs 1) '(' ')' then
+    return ("neg", [stripRef (dropChars lhs 1)], res)
+  for (op, name) in [(" + ", "add"), (" - ", "sub"), (" * ", "mul"), (" / ", "div")] do
+    if let [x, y] := lhs.splitOn op then return (name, [stripRef x, stripRef y], res)
+  -- `(x).f(a, …)`, where x may be `&x`
+  let some k := (lhs.splitOn ").").head? | none
+  let recv := k ++ ")"
+  let call := dropChars lhs (recv.length + 1)
+  let name := (call.splitOn "(").headD ""
+  guard (!name.isEmpty && name.toList.all isIdentChar && call.endsWith ")")
+  return (name, stripRef recv :: splitArgs (dropRightChars (dropChars call (name.length + 1)) 1), res)
+
+/-- Which precisions and rounding modes a name's suffix announces. -/
+inductive Suffix where
+  | precRound
+  | prec
+  | round
+  | plain
+
+def splitSuffix (name : String) : List (String × Suffix) :=
+  [("_prec_round", Suffix.precRound), ("_prec", .prec), ("_round", .round)].filterMap
+    (fun (s, k) => if name.endsWith s then some (dropRightChars name s.length, k) else none)
+    |>.head?.toList ++ [(name, .plain)]
+
+/-- The printed parts of a result, and its orderings unless the line is plain. -/
+def ComplexKind.parseResult (K : ComplexKind) (shape : ResultShape) (plain : Bool) (s : String) :
+    Except Failure (List K.F × Option (List Ordering)) := do
+  let complex (s : String) : Except Failure (List K.F) := do
+    let z ← expect "a complex result" (K.parseC s)
+    pure [K.re z, K.im z]
+  let real (s : String) : Except Failure K.F := expect "a real result" (K.parse s)
+  let ord (s : String) : Except Failure Ordering := expect "an ordering" (parseOrdering s)
+  let items ← if plain && (shape == .complex || shape == .real) then pure [s] else do
+    if !isWrapped (trim s) '(' ')' then fail "the result is not a tuple"
+    pure ((splitTopLevel (dropRightChars (dropChars (trim s) 1) 1) ',').map trim)
+  match shape, plain, items with
+  | .complex, true, [z] => return (← complex z, none)
+  | .complex, false, [z, o, o'] => return (← complex z, some [← ord o, ← ord o'])
+  | .real, true, [x] => return ([← real x], none)
+  | .real, false, [x, o] => return ([← real x], some [← ord o])
+  | .polar, true, [r, t] => return ([← real r, ← real t], none)
+  | .polar, false, [r, t, o, o'] => return ([← real r, ← real t], some [← ord o, ← ord o'])
+  | .complexPair, true, [z, w] => return ((← complex z) ++ (← complex w), none)
+  | .complexPair, false, [z, w, os, os'] =>
+    let (a, b) ← expect "orderings" (parseTuple2 os)
+    let (c, d) ← expect "orderings" (parseTuple2 os')
+    return ((← complex z) ++ (← complex w), some [← ord a, ← ord b, ← ord c, ← ord d])
+  | _, _, _ => fail "the result does not have the expected number of parts"
+
+/-- The precisions of a plain or `_round` result. -/
+def ComplexKind.plainPrecisions (K : ComplexKind) (partwise : Bool) (args : List (Arg K)) :
+    Nat × Nat :=
+  let largest (ps : List (Option Nat)) : Nat := max 1 ((ps.filterMap id).foldl max 0)
+  let res := args.filterMap fun | .complex z => some (K.precision (K.re z)) | .float x => some (K.precision x) | _ => none
+  let ims := args.filterMap fun | .complex z => some (K.precision (K.im z)) | _ => none
+  if partwise then (largest res, largest ims)
+  else let p := largest (res ++ ims); (p, p)
+
+/-- Checks a line of any operation in the table. -/
+def ComplexKind.check (K : ComplexKind) (table : List (ComplexOp K)) (line : String) : Verdict := do
+  let (fullName, args, res) ← expect "a complex-float line" (readCall K.typeName line)
+  -- the first reading of the name and arguments that the table has
+  let readings := (splitSuffix fullName).flatMap fun (name, suffix) =>
+    (table.filter (·.names.contains name)).filterMap fun op => do
+      let n := op.args.length
+      guard (args.length ≥ n)
+      let own ← ((args.take n).zip op.args).mapM fun (s, t) => K.parseArg s t
+      let f ← op.eval own
+      pure (name, suffix, op, own, f, args.drop n)
+  let some (name, suffix, op, own, f, rest) := readings.head?
+    | fail s!"no operation `{fullName}` takes these arguments"
+  let isReal := op.shape == .real
+  let nat (s : String) : Except Failure Nat := do
+    let p ← expect "a precision" (parseNat s)
+    if p == 0 then fail "a zero precision"
+    pure p
+  let mode (s : String) : Except Failure Rounding := expect "a rounding mode" (parseRounding s)
+  let nearest := Rounding.mode .Nearest
+  let isPlain := suffix matches .plain
+  let (printed, orderings) ← K.parseResult op.shape isPlain res
+  let (p, q) := K.plainPrecisions op.partwise own
+  let (p, q, m, n) ← match suffix, isReal, rest with
+    | .precRound, false, [p, q, m, n] => pure (← nat p, ← nat q, ← mode m, ← mode n)
+    | .precRound, true, [p, m] => pure (← nat p, 1, ← mode m, nearest)
+    | .prec, false, [p, q] => pure (← nat p, ← nat q, nearest, nearest)
+    | .prec, true, [p] => pure (← nat p, 1, nearest, nearest)
+    | .round, false, [m, n] => pure (p, q, ← mode m, ← mode n)
+    | .round, true, [m] => pure (p, 1, ← mode m, nearest)
+    | .plain, _, [] => pure (p, q, nearest, nearest)
+    | _, _, _ => fail "unexpected precisions or rounding modes"
+  let isExact := isPlain && K.exactPlain
+  -- An exact result is exact when rounded to its own precision.
+  let own (i : Nat) := ((printed[i]?.bind K.precision).getD 1)
+  let (p, q) := if isExact then (own 0, own 1) else (p, q)
+  let computed := f p q (roundingModeOf m) (roundingModeOf n)
+  if computed.length != printed.length then fail "Azurite's result has another number of parts"
+  for ((x, o), i) in computed.zipIdx do
+    let z ← expect "a part" printed[i]?
+    let what := s!"{name}, part {i}"
+    let rm := if i % 2 == 0 then m else n
+    if (rm matches .exact) || isExact then
+      if o != .eq then disagree s!"{what}: Malachite printed an exact result that rounds"
+    if !K.same x z then
+      disagree s!"{what}: Azurite computed {K.render x}, Malachite printed {K.render z}"
+    if let some os := orderings then
+      let o' ← expect "an ordering" os[i]?
+      if o != o' then
+        disagree s!"{what}: Azurite's ordering is {orderingName o}, Malachite's {orderingName o'}"
+
+/-! ### The tables -/
+
+section
+
+variable {K : ComplexKind}
+
+/-- A rounded complex number as a list of parts. -/
+def cparts (r : K.C × Ordering × Ordering) : Parts K :=
+  [(K.re r.1, r.2.1), (K.im r.1, r.2.2)]
+
+def unaryOp (names : List String) (f : K.C → Nat → Nat → RoundingMode → RoundingMode →
+    K.C × Ordering × Ordering) (partwise : Bool := false) : ComplexOp K :=
+  { names, args := [.complex], partwise,
+    eval := fun | [.complex z] => some fun p q m n => cparts (f z p q m n) | _ => none }
+
+def binaryOpC (names : List String) (f : K.C → K.C → Nat → Nat → RoundingMode → RoundingMode →
+    K.C × Ordering × Ordering) (partwise : Bool := false) : ComplexOp K :=
+  { names, args := [.complex, .complex], partwise,
+    eval := fun | [.complex z, .complex w] => some fun p q m n => cparts (f z w p q m n) | _ => none }
+
+def complexRatOp (names : List String) (f : K.C → AzGaussianRat → Nat → Nat → RoundingMode →
+    RoundingMode → K.C × Ordering × Ordering) (partwise : Bool := false) : ComplexOp K :=
+  { names, args := [.complex, .gaussianRational], partwise,
+    eval := fun
+      | [.complex z, .gaussianRational w] => some fun p q m n => cparts (f z w p q m n)
+      | _ => none }
+
+def ratComplexOp (names : List String) (f : AzGaussianRat → K.C → Nat → Nat → RoundingMode →
+    RoundingMode → K.C × Ordering × Ordering) (partwise : Bool := false) : ComplexOp K :=
+  { names, args := [.gaussianRational, .complex], partwise,
+    eval := fun
+      | [.gaussianRational w, .complex z] => some fun p q m n => cparts (f w z p q m n)
+      | _ => none }
+
+def ratOp (names : List String) (f : AzGaussianRat → Nat → Nat → RoundingMode → RoundingMode →
+    K.C × Ordering × Ordering) : ComplexOp K :=
+  { names, args := [.gaussianRational],
+    eval := fun
+      | [.gaussianRational w] => some fun p q m n => cparts (f w p q m n)
+      | _ => none }
+
+def fusedRatOp (names : List String) (f : K.C → K.C → AzGaussianRat → Nat → Nat → RoundingMode →
+    RoundingMode → K.C × Ordering × Ordering) : ComplexOp K :=
+  { names, args := [.complex, .complex, .gaussianRational],
+    eval := fun
+      | [.complex x, .complex z, .gaussianRational w] =>
+        some fun p q m n => cparts (f x z w p q m n)
+      | _ => none }
+
+/-- An operation with a real result. -/
+def realOp (names : List String) (args : List ArgType)
+    (f : List (Arg K) → Option (Nat → RoundingMode → K.F × Ordering)) : ComplexOp K :=
+  { names, args, shape := .real, eval := fun as => (f as).map fun g p _ m _ => [g p m] }
+
+/-- An operation with the shape of a polar form. -/
+def polarOp (names : List String) (args : List ArgType)
+    (f : List (Arg K) → Option (Nat → Nat → RoundingMode → RoundingMode →
+      K.F × K.F × Ordering × Ordering)) : ComplexOp K :=
+  { names, args, shape := .polar,
+    eval := fun as => (f as).map fun g p q m n =>
+      let (r, t, o, o') := g p q m n
+      [(r, o), (t, o')] }
+
+/-- An operation with a complex result and other arguments than the ones above. -/
+def complexOp (names : List String) (args : List ArgType)
+    (f : List (Arg K) → Option (Nat → Nat → RoundingMode → RoundingMode →
+      K.C × Ordering × Ordering)) : ComplexOp K :=
+  { names, args, eval := fun as => (f as).map fun g p q m n => cparts (g p q m n) }
+
+/-- A pair of functions computed together. -/
+def pairOp (names : List String) (f : K.C → Nat → Nat → RoundingMode → RoundingMode →
+    (K.C × Ordering × Ordering) × (K.C × Ordering × Ordering)) : ComplexOp K :=
+  { names, args := [.complex], shape := .complexPair,
+    eval := fun
+      | [.complex z] => some fun p q m n => let (r, s) := f z p q m n; cparts r ++ cparts s
+      | _ => none }
+
+/-- The function that exchanges the parts of a rounded number. -/
+def swapParts (r : K.C × Ordering × Ordering) : K.C × Ordering × Ordering :=
+  (K.mk (K.im r.1) (K.re r.1), r.2.2, r.2.1)
+
+/-- sinh(a + bi) from the sine: sin(b + ai) = sin(b) cosh(a) + cos(b) sinh(a) i. -/
+def sinhOf (sin : K.C → Nat → Nat → RoundingMode → RoundingMode → K.C × Ordering × Ordering)
+    (z : K.C) (p q : Nat) (m n : RoundingMode) : K.C × Ordering × Ordering :=
+  swapParts (sin (K.mk (K.im z) (K.re z)) q p n m)
+
+/-- cosh(a + bi) from the cosine: cos(b - ai) = cosh(a + bi). -/
+def coshOf (neg : K.F → K.F)
+    (cos : K.C → Nat → Nat → RoundingMode → RoundingMode → K.C × Ordering × Ordering)
+    (z : K.C) (p q : Nat) (m n : RoundingMode) : K.C × Ordering × Ordering :=
+  cos (K.mk (K.im z) (neg (K.re z))) p q m n
+
+end
+
+/-- `ComplexFloat`, whose parts are `AzFloat`s: with precisions, signed zeros, and a limited range
+of exponents. -/
+@[reducible] def complexFloatKind : ComplexKind where
+  F := AzFloat
+  C := AzComplexFloat
+  typeName := "ComplexFloat"
+  mk := fun a b => ⟨a, b⟩
+  re := (·.re)
+  im := (·.im)
+  zero := .posZero
+  parse := parseFloatHex
+  render := azFloatHexString
+  same := (· == ·)
+  isZero := (·.isZero)
+  precision := (·.precision?)
+  exactPlain := false
+
+/-- `ComplexBigExponentFloat`, whose parts are `AzBigExpFloat`s: compared by value. -/
+@[reducible] def complexBigExponentFloatKind : ComplexKind where
+  F := AzBigExpFloat
+  C := AzComplexBigExpFloat
+  typeName := "ComplexBigExponentFloat"
+  mk := fun a b => ⟨a, b⟩
+  re := (·.re)
+  im := (·.im)
+  zero := .zero
+  parse := parseBigExponentFloatHex
+  render := AzBigExpFloat.toHexString
+  same := sameFloatValue
+  isZero := (·.isZero)
+  precision := (·.precision?)
+  exactPlain := true
+
+def complexFloatTable : List (ComplexOp complexFloatKind) := [
+  complexOp ["neg"] [.complex] fun
+    | [.complex z] => some fun _ _ _ _ => (AzComplexFloat.neg z, .eq, .eq) | _ => none,
+  complexOp ["conjugate"] [.complex] fun
+    | [.complex z] => some fun _ _ _ _ => (AzComplexFloat.conj z, .eq, .eq) | _ => none,
+  complexOp ["mul_i"] [.complex] fun
+    | [.complex z] => some fun _ _ _ _ => (⟨-z.im, z.re⟩, .eq, .eq) | _ => none,
+  complexOp ["div_i"] [.complex] fun
+    | [.complex z] => some fun _ _ _ _ => (⟨z.im, -z.re⟩, .eq, .eq) | _ => none,
+  binaryOpC ["add"] AzComplexFloat.addPrecRound (partwise := true),
+  binaryOpC ["sub"] AzComplexFloat.subPrecRound (partwise := true),
+  binaryOpC ["mul"] AzComplexFloat.mulPrecRound,
+  binaryOpC ["div"] AzComplexFloat.divPrecRound,
+  complexRatOp ["add_gaussian_rational", "add"] AzComplexFloat.addGaussianRatPrecRound (partwise := true),
+  complexRatOp ["sub_gaussian_rational", "sub"] AzComplexFloat.subGaussianRatPrecRound (partwise := true),
+  complexRatOp ["mul_gaussian_rational", "mul"] AzComplexFloat.mulGaussianRatPrecRound,
+  complexRatOp ["div_gaussian_rational", "div"] AzComplexFloat.divGaussianRatPrecRound,
+  ratComplexOp ["gaussian_rational_div", "div"] AzComplexFloat.gaussianRatDivPrecRound,
+  ratComplexOp ["add"] (fun w z => AzComplexFloat.addGaussianRatPrecRound z w) (partwise := true),
+  ratComplexOp ["mul"] (fun w z => AzComplexFloat.mulGaussianRatPrecRound z w),
+  fusedRatOp ["add_mul_gaussian_rational", "add_mul"] AzComplexFloat.addMulGaussianRatPrecRound,
+  fusedRatOp ["sub_mul_gaussian_rational", "sub_mul"] AzComplexFloat.subMulGaussianRatPrecRound,
+  unaryOp ["square"] AzComplexFloat.sqrPrecRound,
+  unaryOp ["reciprocal"] (AzComplexFloat.gaussianRatDivPrecRound 1),
+  unaryOp ["sqrt"] AzComplexFloat.sqrtPrecRound,
+  ratOp ["sqrt_gaussian_rational"] AzComplexFloat.sqrtGaussianRatPrecRound,
+  ratOp ["from_gaussian_rational"] AzComplexFloat.ofAzGaussianRatRound,
+  complexOp ["from_gaussian_integer"] [.gaussianRational] fun
+    | [.gaussianRational w] =>
+      if w.den == 1 then some (AzComplexFloat.ofAzGaussianIntRound w.num) else none
+    | _ => none,
+  realOp ["abs"] [.complex] fun | [.complex z] => some (AzComplexFloat.absPrecRound z) | _ => none,
+  realOp ["abs_squared"] [.complex] fun
+    | [.complex z] => some (AzComplexFloat.absSquaredPrecRound z) | _ => none,
+  realOp ["abs_gaussian_rational"] [.gaussianRational] fun
+    | [.gaussianRational w] => some (AzComplexFloat.absGaussianRatPrecRound w) | _ => none,
+  realOp ["arg"] [.complex] fun | [.complex z] => some (AzComplexFloat.argPrecRound z) | _ => none,
+  realOp ["arg_pi"] [.complex] fun | [.complex z] => some (AzComplexFloat.argPiPrecRound z) | _ => none,
+  realOp ["arg_with_period"] [.complex, .period] fun
+    | [.complex z, .period u] => some (AzComplexFloat.argWithPeriodPrecRound z u) | _ => none,
+  realOp ["arg_gaussian_rational"] [.gaussianRational] fun
+    | [.gaussianRational w] => some (AzComplexFloat.argGaussianRatPrecRound w) | _ => none,
+  realOp ["arg_pi_gaussian_rational"] [.gaussianRational] fun
+    | [.gaussianRational w] => some (AzComplexFloat.argPiGaussianRatPrecRound w) | _ => none,
+  realOp ["arg_with_period_gaussian_rational"] [.gaussianRational, .period] fun
+    | [.gaussianRational w, .period u] => some (AzComplexFloat.argWithPeriodGaussianRatPrecRound w u)
+    | _ => none,
+  polarOp ["polar_form"] [.complex] fun
+    | [.complex z] => some (AzComplexFloat.polarFormPrecRound z) | _ => none,
+  polarOp ["polar_form_pi"] [.complex] fun
+    | [.complex z] => some (AzComplexFloat.polarFormPiPrecRound z) | _ => none,
+  polarOp ["polar_form_with_period"] [.complex, .period] fun
+    | [.complex z, .period u] => some (AzComplexFloat.polarFormWithPeriodPrecRound z u) | _ => none,
+  polarOp ["polar_form_gaussian_rational"] [.gaussianRational] fun
+    | [.gaussianRational w] => some (AzComplexFloat.polarFormGaussianRatPrecRound w) | _ => none,
+  polarOp ["polar_form_pi_gaussian_rational"] [.gaussianRational] fun
+    | [.gaussianRational w] => some (AzComplexFloat.polarFormPiGaussianRatPrecRound w) | _ => none,
+  polarOp ["polar_form_with_period_gaussian_rational"] [.gaussianRational, .period] fun
+    | [.gaussianRational w, .period u] =>
+      some (AzComplexFloat.polarFormWithPeriodGaussianRatPrecRound w u)
+    | _ => none,
+  complexOp ["from_polar_form"] [.float, .float] fun
+    | [.float r, .float t] => some (AzComplexFloat.fromPolarFormPrecRound r t) | _ => none,
+  complexOp ["from_polar_form_pi"] [.float, .float] fun
+    | [.float r, .float t] => some (AzComplexFloat.fromPolarFormPiPrecRound r t) | _ => none,
+  complexOp ["from_polar_form_with_period"] [.float, .float, .period] fun
+    | [.float r, .float t, .period u] => some (AzComplexFloat.fromPolarFormWithPeriodPrecRound r t u)
+    | _ => none,
+  complexOp ["from_polar_form_rational"] [.rational, .rational] fun
+    | [.rational r, .rational t] => some (AzComplexFloat.fromPolarFormRatPrecRound r t) | _ => none,
+  complexOp ["from_polar_form_pi_rational"] [.rational, .rational] fun
+    | [.rational r, .rational t] => some (AzComplexFloat.fromPolarFormPiRatPrecRound r t) | _ => none,
+  complexOp ["from_polar_form_with_period_rational"] [.rational, .rational, .period] fun
+    | [.rational r, .rational t, .period u] =>
+      some (AzComplexFloat.fromPolarFormWithPeriodRatPrecRound r t u)
+    | _ => none,
+  unaryOp ["exp"] AzComplexFloat.expPrecRound,
+  unaryOp ["exp_x_minus_1"] AzComplexFloat.expM1PrecRound,
+  ratOp ["exp_gaussian_rational"] AzComplexFloat.expGaussianRatPrecRound,
+  ratOp ["exp_x_minus_1_gaussian_rational"] AzComplexFloat.expM1GaussianRatPrecRound,
+  unaryOp ["ln"] AzComplexFloat.lnPrecRound,
+  unaryOp ["ln_1_plus_x"] AzComplexFloat.lnP1PrecRound,
+  ratOp ["ln_gaussian_rational"] AzComplexFloat.lnGaussianRatPrecRound,
+  ratOp ["ln_1_plus_x_gaussian_rational"] AzComplexFloat.lnP1GaussianRatPrecRound,
+  binaryOpC ["pow"] AzComplexFloat.powPrecRound,
+  complexOp ["pow_u", "pow_s", "pow_integer", "pow"] [.complex, .integer] fun
+    | [.complex z, .integer n] => some (AzComplexFloat.powGaussianIntPrecRound z ⟨n, 0⟩) | _ => none,
+  complexRatOp ["pow_gaussian_rational", "pow"] AzComplexFloat.powGaussianRatPrecRound,
+  ratComplexOp ["gaussian_rational_pow"] AzComplexFloat.gaussianRatPowPrecRound,
+  complexOp ["gaussian_rational_pow_gaussian_rational"] [.gaussianRational, .gaussianRational] fun
+    | [.gaussianRational z, .gaussianRational w] =>
+      some (AzComplexFloat.gaussianRatPowGaussianRatPrecRound z w)
+    | _ => none,
+  unaryOp ["sin"] AzComplexFloat.sinPrecRound,
+  unaryOp ["cos"] AzComplexFloat.cosPrecRound,
+  unaryOp ["tan"] AzComplexFloat.tanPrecRound,
+  unaryOp ["tanh"] AzComplexFloat.tanhPrecRound,
+  unaryOp ["sinh"] (sinhOf (K := complexFloatKind) AzComplexFloat.sinPrecRound),
+  unaryOp ["cosh"] (coshOf (K := complexFloatKind) (- ·) AzComplexFloat.cosPrecRound),
+  pairOp ["sin_cos"] AzComplexFloat.sinCosPrecRound,
+  pairOp ["sinh_cosh"] fun z p q m n =>
+    (sinhOf (K := complexFloatKind) AzComplexFloat.sinPrecRound z p q m n,
+      coshOf (K := complexFloatKind) (- ·) AzComplexFloat.cosPrecRound z p q m n)]
+
+def complexBigExponentFloatTable : List (ComplexOp complexBigExponentFloatKind) := [
+  complexOp ["neg"] [.complex] fun
+    | [.complex z] => some fun _ _ _ _ => (AzComplexBigExpFloat.neg z, .eq, .eq) | _ => none,
+  complexOp ["conjugate"] [.complex] fun
+    | [.complex z] => some fun _ _ _ _ => (AzComplexBigExpFloat.conj z, .eq, .eq) | _ => none,
+  complexOp ["mul_i"] [.complex] fun
+    | [.complex z] => some fun _ _ _ _ => (⟨-z.im, z.re⟩, .eq, .eq) | _ => none,
+  complexOp ["div_i"] [.complex] fun
+    | [.complex z] => some fun _ _ _ _ => (⟨z.im, -z.re⟩, .eq, .eq) | _ => none,
+  binaryOpC ["add"] AzComplexBigExpFloat.addPrecRound (partwise := true),
+  binaryOpC ["sub"] AzComplexBigExpFloat.subPrecRound (partwise := true),
+  binaryOpC ["mul"] AzComplexBigExpFloat.mulPrecRound,
+  binaryOpC ["div"] AzComplexBigExpFloat.divPrecRound,
+  complexRatOp ["add_gaussian_rational", "add"] AzComplexBigExpFloat.addGaussianRatPrecRound (partwise := true),
+  complexRatOp ["sub_gaussian_rational", "sub"] AzComplexBigExpFloat.subGaussianRatPrecRound (partwise := true),
+  complexRatOp ["mul_gaussian_rational", "mul"] AzComplexBigExpFloat.mulGaussianRatPrecRound,
+  complexRatOp ["div_gaussian_rational", "div"] AzComplexBigExpFloat.divGaussianRatPrecRound,
+  ratComplexOp ["gaussian_rational_div", "div"] AzComplexBigExpFloat.gaussianRatDivPrecRound,
+  ratComplexOp ["add"] (fun w z => AzComplexBigExpFloat.addGaussianRatPrecRound z w) (partwise := true),
+  ratComplexOp ["mul"] (fun w z => AzComplexBigExpFloat.mulGaussianRatPrecRound z w),
+  fusedRatOp ["add_mul_gaussian_rational", "add_mul"] AzComplexBigExpFloat.addMulGaussianRatPrecRound,
+  fusedRatOp ["sub_mul_gaussian_rational", "sub_mul"] AzComplexBigExpFloat.subMulGaussianRatPrecRound,
+  unaryOp ["square"] AzComplexBigExpFloat.sqrPrecRound,
+  unaryOp ["reciprocal"] (AzComplexBigExpFloat.gaussianRatDivPrecRound 1),
+  unaryOp ["sqrt"] AzComplexBigExpFloat.sqrtPrecRound,
+  ratOp ["sqrt_gaussian_rational"] AzComplexBigExpFloat.sqrtGaussianRatPrecRound,
+  ratOp ["from_gaussian_rational"] AzComplexBigExpFloat.ofAzGaussianRatRound,
+  complexOp ["from_gaussian_integer"] [.gaussianRational] fun
+    | [.gaussianRational w] =>
+      if w.den == 1 then some (AzComplexBigExpFloat.ofAzGaussianIntRound w.num) else none
+    | _ => none,
+  realOp ["abs"] [.complex] fun | [.complex z] => some (AzComplexBigExpFloat.absPrecRound z) | _ => none,
+  realOp ["abs_squared"] [.complex] fun
+    | [.complex z] => some (AzComplexBigExpFloat.absSquaredPrecRound z) | _ => none,
+  realOp ["abs_gaussian_rational"] [.gaussianRational] fun
+    | [.gaussianRational w] => some (AzComplexBigExpFloat.absGaussianRatPrecRound w) | _ => none,
+  realOp ["arg"] [.complex] fun | [.complex z] => some (AzComplexBigExpFloat.argPrecRound z) | _ => none,
+  realOp ["arg_pi"] [.complex] fun | [.complex z] => some (AzComplexBigExpFloat.argPiPrecRound z) | _ => none,
+  realOp ["arg_with_period"] [.complex, .period] fun
+    | [.complex z, .period u] => some (AzComplexBigExpFloat.argWithPeriodPrecRound z u) | _ => none,
+  realOp ["arg_gaussian_rational"] [.gaussianRational] fun
+    | [.gaussianRational w] => some (AzComplexBigExpFloat.argGaussianRatPrecRound w) | _ => none,
+  realOp ["arg_pi_gaussian_rational"] [.gaussianRational] fun
+    | [.gaussianRational w] => some (AzComplexBigExpFloat.argPiGaussianRatPrecRound w) | _ => none,
+  realOp ["arg_with_period_gaussian_rational"] [.gaussianRational, .period] fun
+    | [.gaussianRational w, .period u] => some (AzComplexBigExpFloat.argWithPeriodGaussianRatPrecRound w u)
+    | _ => none,
+  polarOp ["polar_form"] [.complex] fun
+    | [.complex z] => some (AzComplexBigExpFloat.polarFormPrecRound z) | _ => none,
+  polarOp ["polar_form_pi"] [.complex] fun
+    | [.complex z] => some (AzComplexBigExpFloat.polarFormPiPrecRound z) | _ => none,
+  polarOp ["polar_form_with_period"] [.complex, .period] fun
+    | [.complex z, .period u] => some (AzComplexBigExpFloat.polarFormWithPeriodPrecRound z u) | _ => none,
+  polarOp ["polar_form_gaussian_rational"] [.gaussianRational] fun
+    | [.gaussianRational w] => some (AzComplexBigExpFloat.polarFormGaussianRatPrecRound w) | _ => none,
+  polarOp ["polar_form_pi_gaussian_rational"] [.gaussianRational] fun
+    | [.gaussianRational w] => some (AzComplexBigExpFloat.polarFormPiGaussianRatPrecRound w) | _ => none,
+  polarOp ["polar_form_with_period_gaussian_rational"] [.gaussianRational, .period] fun
+    | [.gaussianRational w, .period u] =>
+      some (AzComplexBigExpFloat.polarFormWithPeriodGaussianRatPrecRound w u)
+    | _ => none,
+  complexOp ["from_polar_form"] [.float, .float] fun
+    | [.float r, .float t] => some (AzComplexBigExpFloat.fromPolarFormPrecRound r t) | _ => none,
+  complexOp ["from_polar_form_pi"] [.float, .float] fun
+    | [.float r, .float t] => some (AzComplexBigExpFloat.fromPolarFormPiPrecRound r t) | _ => none,
+  complexOp ["from_polar_form_with_period"] [.float, .float, .period] fun
+    | [.float r, .float t, .period u] => some (AzComplexBigExpFloat.fromPolarFormWithPeriodPrecRound r t u)
+    | _ => none,
+  complexOp ["from_polar_form_rational"] [.rational, .rational] fun
+    | [.rational r, .rational t] => some (AzComplexBigExpFloat.fromPolarFormRatPrecRound r t) | _ => none,
+  complexOp ["from_polar_form_pi_rational"] [.rational, .rational] fun
+    | [.rational r, .rational t] => some (AzComplexBigExpFloat.fromPolarFormPiRatPrecRound r t) | _ => none,
+  complexOp ["from_polar_form_with_period_rational"] [.rational, .rational, .period] fun
+    | [.rational r, .rational t, .period u] =>
+      some (AzComplexBigExpFloat.fromPolarFormWithPeriodRatPrecRound r t u)
+    | _ => none,
+  unaryOp ["exp"] AzComplexBigExpFloat.expPrecRound,
+  unaryOp ["exp_x_minus_1"] AzComplexBigExpFloat.expM1PrecRound,
+  ratOp ["exp_gaussian_rational"] AzComplexBigExpFloat.expGaussianRatPrecRound,
+  ratOp ["exp_x_minus_1_gaussian_rational"] AzComplexBigExpFloat.expM1GaussianRatPrecRound,
+  unaryOp ["ln"] AzComplexBigExpFloat.lnPrecRound,
+  unaryOp ["ln_1_plus_x"] AzComplexBigExpFloat.lnP1PrecRound,
+  ratOp ["ln_gaussian_rational"] AzComplexBigExpFloat.lnGaussianRatPrecRound,
+  ratOp ["ln_1_plus_x_gaussian_rational"] AzComplexBigExpFloat.lnP1GaussianRatPrecRound,
+  binaryOpC ["pow"] AzComplexBigExpFloat.powPrecRound,
+  complexOp ["pow_u", "pow_s", "pow_integer", "pow"] [.complex, .integer] fun
+    | [.complex z, .integer n] => some (AzComplexBigExpFloat.powGaussianIntPrecRound z ⟨n, 0⟩) | _ => none,
+  complexRatOp ["pow_gaussian_rational", "pow"] AzComplexBigExpFloat.powGaussianRatPrecRound,
+  ratComplexOp ["gaussian_rational_pow"] AzComplexBigExpFloat.gaussianRatPowPrecRound,
+  complexOp ["gaussian_rational_pow_gaussian_rational"] [.gaussianRational, .gaussianRational] fun
+    | [.gaussianRational z, .gaussianRational w] =>
+      some (AzComplexBigExpFloat.gaussianRatPowGaussianRatPrecRound z w)
+    | _ => none,
+  unaryOp ["sin"] AzComplexBigExpFloat.sinPrecRound,
+  unaryOp ["cos"] AzComplexBigExpFloat.cosPrecRound,
+  unaryOp ["tan"] AzComplexBigExpFloat.tanPrecRound,
+  unaryOp ["tanh"] AzComplexBigExpFloat.tanhPrecRound,
+  unaryOp ["sinh"] (sinhOf (K := complexBigExponentFloatKind) AzComplexBigExpFloat.sinPrecRound),
+  unaryOp ["cosh"] (coshOf (K := complexBigExponentFloatKind) (- ·) AzComplexBigExpFloat.cosPrecRound),
+  pairOp ["sin_cos"] AzComplexBigExpFloat.sinCosPrecRound,
+  pairOp ["sinh_cosh"] fun z p q m n =>
+    (sinhOf (K := complexBigExponentFloatKind) AzComplexBigExpFloat.sinPrecRound z p q m n,
+      coshOf (K := complexBigExponentFloatKind) (- ·) AzComplexBigExpFloat.cosPrecRound z p q m n)]
+
+/-- Any line of a `ComplexFloat` demo whose operation is in the table. -/
+def checkComplexFloat : String → Verdict := complexFloatKind.check complexFloatTable
+
+/-- Any line of a `ComplexBigExponentFloat` demo whose operation is in the table. -/
+def checkComplexBigExponentFloat : String → Verdict :=
+  complexBigExponentFloatKind.check complexBigExponentFloatTable
+
+end Azurite.Oracle
