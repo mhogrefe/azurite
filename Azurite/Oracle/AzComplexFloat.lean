@@ -19,6 +19,7 @@ import Azurite.AzComplexFloat.Pow
 import Azurite.AzComplexFloat.PowFloatGaussianRat
 import Azurite.AzComplexFloat.PowGaussianRat
 import Azurite.AzComplexFloat.SinCos
+import Azurite.AzComplexFloat.SinhCosh
 import Azurite.AzComplexFloat.Sqrt
 import Azurite.AzComplexFloat.Tan
 
@@ -59,7 +60,7 @@ structure ComplexKind where
   /-- The complex type. -/
   C : Type
   typeName : String
-  mk : F → F → C
+  make : F → F → C
   re : C → F
   im : C → F
   zero : F
@@ -95,9 +96,9 @@ def ComplexKind.parseC (K : ComplexKind) (s : String) : Option K.C := do
     guard (s != "0x0.0")
     K.parse s
   match ← splitComplex s with
-  | (some a, none) => pure (K.mk (← K.parse a) K.zero)
-  | (none, some b) => pure (K.mk K.zero (← part b))
-  | (some a, some b) => pure (K.mk (← part a) (← part b))
+  | (some a, none) => pure (K.make (← K.parse a) K.zero)
+  | (none, some b) => pure (K.make K.zero (← part b))
+  | (some a, some b) => pure (K.make (← part a) (← part b))
   | (none, none) => none
 
 /-- The types of an operation's own arguments. -/
@@ -167,7 +168,7 @@ def pairAssignmentAsCall (line : String) : Option String := do
   guard (a.startsWith "x := " && b.startsWith "x." && c.startsWith "x = ")
   let [name, rest] := b.splitOn "(&mut " | none
   let (call, o) := match splitEquals b with
-    | some (_, o) => ((splitEquals rest).map (·.1) |>.getD rest, some o)
+    | some (_, o) => (((splitEquals rest).map Prod.fst).getD rest, some o)
     | none => (rest, none)
   guard (call.endsWith ")")
   let w :: args := splitArgs (dropRightChars call 1) | none
@@ -208,9 +209,10 @@ inductive Suffix where
   | plain
 
 def splitSuffix (name : String) : List (String × Suffix) :=
-  [("_prec_round", Suffix.precRound), ("_prec", .prec), ("_round", .round)].filterMap
-    (fun (s, k) => if name.endsWith s then some (dropRightChars name s.length, k) else none)
-    |>.head?.toList ++ [(name, .plain)]
+  let suffixes := [("_prec_round", Suffix.precRound), ("_prec", .prec), ("_round", .round)]
+  let split := suffixes.filterMap fun (s, k) =>
+    if name.endsWith s then some (dropRightChars name s.length, k) else none
+  split.take 1 ++ [(name, .plain)]
 
 /-- The printed parts of a result, and its orderings unless the line is plain. -/
 def ComplexKind.parseResult (K : ComplexKind) (shape : ResultShape) (plain : Bool) (s : String) :
@@ -374,21 +376,6 @@ def pairOp (names : List String) (f : K.C → Nat → Nat → RoundingMode → R
       | [.complex z] => some fun p q m n => let (r, s) := f z p q m n; cparts r ++ cparts s
       | _ => none }
 
-/-- The function that exchanges the parts of a rounded number. -/
-def swapParts (r : K.C × Ordering × Ordering) : K.C × Ordering × Ordering :=
-  (K.mk (K.im r.1) (K.re r.1), r.2.2, r.2.1)
-
-/-- sinh(a + bi) from the sine: sin(b + ai) = sin(b) cosh(a) + cos(b) sinh(a) i. -/
-def sinhOf (sin : K.C → Nat → Nat → RoundingMode → RoundingMode → K.C × Ordering × Ordering)
-    (z : K.C) (p q : Nat) (m n : RoundingMode) : K.C × Ordering × Ordering :=
-  swapParts (sin (K.mk (K.im z) (K.re z)) q p n m)
-
-/-- cosh(a + bi) from the cosine: cos(b - ai) = cosh(a + bi). -/
-def coshOf (neg : K.F → K.F)
-    (cos : K.C → Nat → Nat → RoundingMode → RoundingMode → K.C × Ordering × Ordering)
-    (z : K.C) (p q : Nat) (m n : RoundingMode) : K.C × Ordering × Ordering :=
-  cos (K.mk (K.im z) (neg (K.re z))) p q m n
-
 end
 
 /-- `ComplexFloat`, whose parts are `AzFloat`s: with precisions, signed zeros, and a limited range
@@ -397,7 +384,7 @@ of exponents. -/
   F := AzFloat
   C := AzComplexFloat
   typeName := "ComplexFloat"
-  mk := fun a b => ⟨a, b⟩
+  make := fun a b => ⟨a, b⟩
   re := (·.re)
   im := (·.im)
   zero := .posZero
@@ -413,7 +400,7 @@ of exponents. -/
   F := AzBigExpFloat
   C := AzComplexBigExpFloat
   typeName := "ComplexBigExponentFloat"
-  mk := fun a b => ⟨a, b⟩
+  make := fun a b => ⟨a, b⟩
   re := (·.re)
   im := (·.im)
   zero := .zero
@@ -521,12 +508,10 @@ def complexFloatTable : List (ComplexOp complexFloatKind) := [
   unaryOp ["cos"] AzComplexFloat.cosPrecRound,
   unaryOp ["tan"] AzComplexFloat.tanPrecRound,
   unaryOp ["tanh"] AzComplexFloat.tanhPrecRound,
-  unaryOp ["sinh"] (sinhOf (K := complexFloatKind) AzComplexFloat.sinPrecRound),
-  unaryOp ["cosh"] (coshOf (K := complexFloatKind) (- ·) AzComplexFloat.cosPrecRound),
+  unaryOp ["sinh"] AzComplexFloat.sinhPrecRound,
+  unaryOp ["cosh"] AzComplexFloat.coshPrecRound,
   pairOp ["sin_cos"] AzComplexFloat.sinCosPrecRound,
-  pairOp ["sinh_cosh"] fun z p q m n =>
-    (sinhOf (K := complexFloatKind) AzComplexFloat.sinPrecRound z p q m n,
-      coshOf (K := complexFloatKind) (- ·) AzComplexFloat.cosPrecRound z p q m n)]
+  pairOp ["sinh_cosh"] AzComplexFloat.sinhCoshPrecRound]
 
 def complexBigExponentFloatTable : List (ComplexOp complexBigExponentFloatKind) := [
   complexOp ["neg"] [.complex] fun
@@ -625,12 +610,10 @@ def complexBigExponentFloatTable : List (ComplexOp complexBigExponentFloatKind) 
   unaryOp ["cos"] AzComplexBigExpFloat.cosPrecRound,
   unaryOp ["tan"] AzComplexBigExpFloat.tanPrecRound,
   unaryOp ["tanh"] AzComplexBigExpFloat.tanhPrecRound,
-  unaryOp ["sinh"] (sinhOf (K := complexBigExponentFloatKind) AzComplexBigExpFloat.sinPrecRound),
-  unaryOp ["cosh"] (coshOf (K := complexBigExponentFloatKind) (- ·) AzComplexBigExpFloat.cosPrecRound),
+  unaryOp ["sinh"] AzComplexBigExpFloat.sinhPrecRound,
+  unaryOp ["cosh"] AzComplexBigExpFloat.coshPrecRound,
   pairOp ["sin_cos"] AzComplexBigExpFloat.sinCosPrecRound,
-  pairOp ["sinh_cosh"] fun z p q m n =>
-    (sinhOf (K := complexBigExponentFloatKind) AzComplexBigExpFloat.sinPrecRound z p q m n,
-      coshOf (K := complexBigExponentFloatKind) (- ·) AzComplexBigExpFloat.cosPrecRound z p q m n)]
+  pairOp ["sinh_cosh"] AzComplexBigExpFloat.sinhCoshPrecRound]
 
 /-- Any line of a `ComplexFloat` demo whose operation is in the table. -/
 def checkComplexFloat : String → Verdict := complexFloatKind.check complexFloatTable

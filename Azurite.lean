@@ -739,6 +739,7 @@ import Azurite.AzComplexBigExpFloat.PowComplex
 import Azurite.AzComplexBigExpFloat.PowFloatGaussianRat
 import Azurite.AzComplexBigExpFloat.PowFloatRat
 import Azurite.AzComplexBigExpFloat.PowFloatRatAxis
+import Azurite.AzComplexBigExpFloat.PowFloatRatSeries
 import Azurite.AzComplexBigExpFloat.PowGaussianRat
 import Azurite.AzComplexBigExpFloat.PowInt
 import Azurite.AzComplexBigExpFloat.PowIntPart

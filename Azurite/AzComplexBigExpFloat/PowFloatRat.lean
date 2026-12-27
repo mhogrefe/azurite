@@ -17,7 +17,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 module
 
-public import Azurite.AzComplexBigExpFloat.PowFloatRatAxis
+public import Azurite.AzComplexBigExpFloat.PowFloatRatSeries
 public import Azurite.AzComplexBigExpFloat.Equiv.PowRule
 public import Azurite.Theory.Transcendental.GaussianGap
 
@@ -397,7 +397,7 @@ def floatRatReal (sn : Bool) (a b : AzBigExpFloat) (ha : a.isFinite = true) (hb 
     (h0 : fval a ≠ 0 ∨ fval b ≠ 0) (w : AzGaussianRat) (hv : w.im = 0) (p : ℕ) [NeZero p] (mode : RoundingMode) :
     AzBigExpFloat × Ordering :=
   if hg : isUnbalanced (oddDen w.re) a b = true then
-    floatRatLoop sn a b ha hb h0 w (axisRatBracket sn p a b w) (by
+    floatRatLoop sn a b ha hb h0 w (axisRatBest sn p mode a b w) (by
       rw [toComplex_of_im_zero hv]
       exact irrational_of_unbalanced sn (oddDen_spec w.re).1 hg (AzRat.den_toNat_pos w.re).ne' (oddDen_spec w.re).2
         (coprime_re w)) p mode
@@ -410,7 +410,7 @@ theorem floatRatReal_eq (sn : Bool) (ha : a.isFinite = true) (hb : b.isFinite = 
   unfold floatRatReal
   by_cases hg : isUnbalanced (oddDen w.re) a b = true
   · rw [dite_eq_left hg]
-    exact floatRatLoop_eq sn ha hb h0 w (axisRatBracket_spec sn p ha hb w) _ p mode
+    exact floatRatLoop_eq sn ha hb h0 w (axisRatBest_spec sn p mode ha hb w) _ p mode
   · rw [dite_eq_right hg, powRatPart_eq, toComplex_gaussOf ha hb]
 
 /-- A part for a real `w = m/n`: that of `z 2^(−qn)`, times `2^(qm)`. -/
@@ -454,8 +454,8 @@ def largerExp (a b : AzBigExpFloat) : AzInt :=
   if a.isNormal && (!b.isNormal || decide (AzInt.compare (expOf b) (expOf a) ≠ .gt)) then expOf a else expOf b
 
 /-- The bracket next to `±1` and `±i`. -/
-def unitBracket (sn : Bool) (p : ℕ) (a b : AzBigExpFloat) (w : AzGaussianRat) (W : ℕ) : Option (Roundable × Roundable) :=
-  if eqIEEE (axisRot a b).2.1 one then axisRatBracket sn p a b w W else none
+def unitBracket (sn : Bool) (p : ℕ) (mode : RoundingMode) (a b : AzBigExpFloat) (w : AzGaussianRat) (W : ℕ) : Option (Roundable × Roundable) :=
+  if eqIEEE (axisRot a b).2.1 one then axisRatBest sn p mode a b w W else none
 
 /-- A part of `(a + bi) ^ w` for finite floats with `a + bi ≠ 0` and a Gaussian rational `w`, rounded to precision `p`
 with `mode`, and the comparison with the exact value. -/
@@ -467,7 +467,7 @@ def floatPowRatPart (sn : Bool) (a b : AzBigExpFloat) (ha : a.isFinite = true) (
   else if hv : w.im = 0 then
     floatRatScaled sn a b ha hb h0 w hv (largerExp a b / w.re.den.toAzInt) p mode
   else if hU : isUnitFloat a b = true then powRatPart sn (gaussOf a b) w (gaussOf_ne_zero ha hb h0) p mode
-  else floatRatLoop sn a b ha hb h0 w (unitBracket sn p a b w) (irrational_of_nonreal sn ha hb h0 hU hv) p mode
+  else floatRatLoop sn a b ha hb h0 w (unitBracket sn p mode a b w) (irrational_of_nonreal sn ha hb h0 hU hv) p mode
 
 /-- **A part of `(a + bi) ^ w` is correctly rounded** for finite floats and a Gaussian rational `w`. -/
 theorem floatPowRatPart_eq (sn : Bool) (ha : a.isFinite = true) (hb : b.isFinite = true) (h0 : fval a ≠ 0 ∨ fval b ≠ 0)
@@ -501,6 +501,6 @@ theorem floatPowRatPart_eq (sn : Bool) (ha : a.isFinite = true) (hb : b.isFinite
       refine floatRatLoop_eq sn ha hb h0 w (fun W hW q hq => ?_) _ p mode
       unfold unitBracket at hq
       split_ifs at hq
-      exact axisRatBracket_spec sn p ha hb w W hW q hq
+      exact axisRatBest_spec sn p mode ha hb w W hW q hq
 
 end Azurite

@@ -21,6 +21,7 @@ import Azurite.Oracle.AzNatFormat
 import Azurite.Oracle.AzNatFloat
 import Azurite.Oracle.AzGaussianInt
 import Azurite.Oracle.AzGaussianRat
+import Azurite.Oracle.AzComplexFloat
 
 /-!
 # The Malachite oracle
@@ -990,6 +991,8 @@ def modes : List (String × Mode) := [
   ("az_big_exponent_float_from_integer", mode checkBigExponentFloatFromInteger),
   ("az_big_exponent_float_from_unsigned", mode checkBigExponentFloatFromUnsigned),
   ("az_big_exponent_float_from_rational", mode checkBigExponentFloatFromRational),
+  ("az_complex_float", mode checkComplexFloat),
+  ("az_complex_big_exponent_float", mode checkComplexBigExponentFloat),
   ("az_gauss_int_from_integer", mode checkGaussIntFromInteger),
   ("az_gauss_int_from_natural", mode checkGaussIntFromNatural),
   ("az_gauss_int_imaginary_from", mode checkGaussIntImaginaryFrom),

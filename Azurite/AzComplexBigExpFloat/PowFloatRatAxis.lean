@@ -98,6 +98,41 @@ theorem axisPoint_gauss_ne_zero {k : ℤ} (hk : k = 0 ∨ k = 1 ∨ k = -1 ∨ k
   rw [axisPoint_gauss hk h.2 (fval_pos_of_isPositive h.1 h.2)]
   exact Complex.exp_ne_zero _
 
+/-- A part of `e^(wc)` is that of the power of a Gaussian rational, up to the sign. -/
+theorem partOf_exp_axis {k : ℤ} (hk : k = 0 ∨ k = 1 ∨ k = -1 ∨ k = 2 ∨ k = -2)
+    (h : s.isPositive = true ∧ s.isFinite = true) (w : AzGaussianRat) (sn : Bool) :
+    partOf sn (Complex.exp (((Real.log (fval s) : ℂ) + ((k * (Real.pi / 2) : ℝ) : ℂ) * Complex.I) * w.toComplex))
+      = (if decide (k = -2) && sn then -1 else 1) * partOf sn ((gaussOf (axisPoint k s).1 (axisPoint k s).2).toComplex
+        ^ (if decide (k = -2) then w.conj else w).toComplex) := by
+  have hs := fval_pos_of_isPositive h.1 h.2
+  have hz0 := axisPoint_gauss hk h.2 hs
+  have h0 := axisPoint_gauss_ne_zero hk h
+  set z0 := gaussOf (axisPoint k s).1 (axisPoint k s).2
+  have hlog0 : Complex.log z0.toComplex = (Real.log (fval s) : ℂ)
+      + (((if k = -2 then 2 else k : ℤ) * (Real.pi / 2) : ℝ) : ℂ) * Complex.I := by
+    rw [hz0]
+    apply Complex.log_exp
+    · simp only [Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re, Complex.I_re, Complex.I_im,
+        mul_zero, mul_one, zero_add, add_zero]
+      rcases hk with h' | h' | h' | h' | h' <;> rw [h'] <;> norm_num <;> linarith [Real.pi_pos]
+    · simp only [Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re, Complex.I_re, Complex.I_im,
+        mul_zero, mul_one, zero_add, add_zero]
+      rcases hk with h' | h' | h' | h' | h' <;> rw [h'] <;> norm_num <;> linarith [Real.pi_pos]
+  rw [Complex.cpow_def_of_ne_zero h0, hlog0]
+  by_cases hk2 : k = -2
+  · rw [decide_eq_true hk2, ite_eq_left rfl, toComplex_conj, hk2, ite_eq_left rfl]
+    have e3 : ((Real.log (fval s) : ℂ) + ((((-2 : ℤ) : ℝ) * (Real.pi / 2) : ℝ) : ℂ) * Complex.I) * w.toComplex
+        = (starRingEnd ℂ) (((Real.log (fval s) : ℂ) + ((((2 : ℤ) : ℝ) * (Real.pi / 2) : ℝ) : ℂ) * Complex.I)
+          * (starRingEnd ℂ) w.toComplex) := by
+      rw [map_mul, Complex.conj_conj, map_add, Complex.conj_ofReal, map_mul, Complex.conj_ofReal, Complex.conj_I]
+      push_cast
+      ring
+    rw [e3, Complex.exp_conj]
+    unfold partOf
+    cases sn <;> simp
+  · rw [decide_eq_false hk2, ite_eq_right Bool.false_ne_true, ite_eq_right hk2]
+    simp
+
 /-- The exact part of `e^(wc)`, `c = ln s + i kπ/2`, next to which the power of `z = i^k (s + ti)` is, if there is one, and the
 enclosures of the difference. -/
 def axisRatAltAt (sn : Bool) (p : ℕ) (k : ℤ) (s t : AzBigExpFloat) (hk : k = 0 ∨ k = 1 ∨ k = -1 ∨ k = 2 ∨ k = -2)
@@ -124,7 +159,6 @@ theorem axisRatAltAt_spec (sn : Bool) (p : ℕ) {k : ℤ} (hk : k = 0 ∨ k = 1 
   have hs := fval_pos_of_isPositive h.1 h.2
   have hsf := h.2
   have h0 := axisPoint_gauss_ne_zero hk h
-  have hz0 := axisPoint_gauss hk hsf hs
   set cj := decide (k = -2) with hcj
   set w' := if cj then w.conj else w with hw'
   set z0 := gaussOf (axisPoint k s).1 (axisPoint k s).2
@@ -158,34 +192,8 @@ theorem axisRatAltAt_spec (sn : Bool) (p : ℕ) {k : ℤ} (hk : k = 0 ∨ k = 1 
     rw [← e2]
     ring
   -- the factor `P`
-  have hQ : ∀ sn', partOf sn' P = (if cj && sn' then -1 else 1) * partOf sn' (z0.toComplex ^ w'.toComplex) := by
-    intro sn'
-    have hlog0 : Complex.log z0.toComplex = (Real.log (fval s) : ℂ)
-        + (((if k = -2 then 2 else k : ℤ) * (Real.pi / 2) : ℝ) : ℂ) * Complex.I := by
-      rw [hz0]
-      apply Complex.log_exp
-      · simp only [Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re, Complex.I_re, Complex.I_im,
-          mul_zero, mul_one, zero_add, add_zero]
-        rcases hk with h' | h' | h' | h' | h' <;> rw [h'] <;> norm_num <;> linarith [Real.pi_pos]
-      · simp only [Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re, Complex.I_re, Complex.I_im,
-          mul_zero, mul_one, zero_add, add_zero]
-        rcases hk with h' | h' | h' | h' | h' <;> rw [h'] <;> norm_num <;> linarith [Real.pi_pos]
-    rw [Complex.cpow_def_of_ne_zero h0, hlog0]
-    by_cases hk2 : k = -2
-    · have hcjt : cj = true := by rw [hcj]; exact decide_eq_true hk2
-      rw [hw', hcjt, ite_eq_left rfl, toComplex_conj, hP, hc, hk2, ite_eq_left rfl]
-      have e3 : ((Real.log (fval s) : ℂ) + ((((-2 : ℤ) : ℝ) * (Real.pi / 2) : ℝ) : ℂ) * Complex.I) * w.toComplex
-          = (starRingEnd ℂ) (((Real.log (fval s) : ℂ) + ((((2 : ℤ) : ℝ) * (Real.pi / 2) : ℝ) : ℂ) * Complex.I)
-            * (starRingEnd ℂ) w.toComplex) := by
-        rw [map_mul, Complex.conj_conj, map_add, Complex.conj_ofReal, map_mul, Complex.conj_ofReal, Complex.conj_I]
-        push_cast
-        ring
-      rw [e3, Complex.exp_conj]
-      unfold partOf
-      cases sn' <;> simp
-    · have hcjf : cj = false := by rw [hcj]; exact decide_eq_false hk2
-      rw [hw', hcjf, ite_eq_right Bool.false_ne_true, ite_eq_right hk2, hP, hc]
-      simp
+  have hQ : ∀ sn', partOf sn' P = (if cj && sn' then -1 else 1) * partOf sn' (z0.toComplex ^ w'.toComplex) :=
+    partOf_exp_axis hk h w
   -- the enclosures
   have hS : ECv (expImEncl (axisExpo p s t w)) (Real.exp X * Real.sin Y) := hX.exp.prod (Real.exp_pos X).le hY.sin
   have hC : ECv (expReM1Encl (axisExpo p s t w)) (Real.exp X * Real.cos Y - 1) := by
@@ -227,6 +235,20 @@ theorem axisRatAltAt_spec (sn : Bool) (p : ℕ) {k : ℤ} (hk : k = 0 ∨ k = 1 
       Complex.exp_im] at h1 h2 ⊢ <;>
     rw [h1, h2] <;> ring
 
+theorem axisRot_of_positive (ha : a.isFinite = true) (hb : b.isFinite = true)
+    (h : (axisRot a b).2.1.isPositive = true ∧ (axisRot a b).2.1.isFinite = true) : cval a b ≠ 0 ∧
+      (axisRot a b).2.2.isFinite = true ∧ Complex.log (cval a b)
+        = Complex.log (cval (axisRot a b).2.1 (axisRot a b).2.2) + (((axisRot a b).1 * (Real.pi / 2) : ℝ) : ℂ) * Complex.I := by
+  have hs := fval_pos_of_isPositive h.1 h.2
+  have hab : fval a ≠ 0 ∨ fval b ≠ 0 := by
+    by_contra hc
+    push Not at hc
+    unfold axisRot at hs
+    have fa := fval_of_toVal_coe (toVal_neg_of_coe (toVal_of_isFinite ha))
+    have fb := fval_of_toVal_coe (toVal_neg_of_coe (toVal_of_isFinite hb))
+    split_ifs at hs <;> simp only [fa, fb, hc.1, hc.2, neg_zero, lt_self_iff_false] at hs
+  exact ⟨cval_ne_zero hab, (axisRot_spec ha hb hs).2⟩
+
 /-- The exact part next to which the power is, if one part of `a + bi` is much smaller than the other. -/
 def axisRatAlt (sn : Bool) (p : ℕ) (a b : AzBigExpFloat) (w : AzGaussianRat) : Option (RatPow × (ℕ → Encl)) :=
   if h : ((axisRot a b).2.1.isPositive = true ∧ (axisRot a b).2.1.isFinite = true) ∧
@@ -243,19 +265,11 @@ theorem axisRatAlt_spec (sn : Bool) (p : ℕ) (ha : a.isFinite = true) (hb : b.i
   swap
   · rw [dite_eq_right h] at hr; exact absurd hr (by simp)
   rw [dite_eq_left h] at hr
-  have hs := fval_pos_of_isPositive h.1.1 h.1.2
-  have hab : fval a ≠ 0 ∨ fval b ≠ 0 := by
-    by_contra hc
-    push Not at hc
-    unfold axisRot at hs
-    have fa := fval_of_toVal_coe (toVal_neg_of_coe (toVal_of_isFinite ha))
-    have fb := fval_of_toVal_coe (toVal_neg_of_coe (toVal_of_isFinite hb))
-    split_ifs at hs <;> simp only [fa, fb, hc.1, hc.2, neg_zero, lt_self_iff_false] at hs
-  obtain ⟨-, htf, hlog⟩ := axisRot_spec ha hb hs
+  obtain ⟨hab, htf, hlog⟩ := axisRot_of_positive ha hb h.1
   have ec : (⟨fval a, fval b⟩ : ℂ) = cval a b := by
     unfold cval; apply Complex.ext <;> simp
   rw [ec]
-  exact axisRatAltAt_spec sn p (axisRot_cases a b) h.1 htf w (cval_ne_zero hab) hlog hr
+  exact axisRatAltAt_spec sn p (axisRot_cases a b) h.1 htf w hab hlog hr
 
 /-- The bracket next to an axis. -/
 def axisRatBracket (sn : Bool) (p : ℕ) (a b : AzBigExpFloat) (w : AzGaussianRat) (W : ℕ) : Option (Roundable × Roundable) :=
