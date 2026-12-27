@@ -19,6 +19,8 @@ import Azurite.AzComplexFloat.Polar
 import Azurite.AzComplexFloat.Pow
 import Azurite.AzComplexFloat.PowFloatGaussianRat
 import Azurite.AzComplexFloat.PowGaussianRat
+import Azurite.AzComplexFloat.RecipHyp
+import Azurite.AzComplexFloat.RecipTrig
 import Azurite.AzComplexFloat.SinCos
 import Azurite.AzComplexFloat.SinhCosh
 import Azurite.AzComplexFloat.Sqrt
@@ -585,6 +587,12 @@ def complexFloatTable : List (ComplexOp complexFloatKind) := [
   unaryOp ["cos"] AzComplexFloat.cosPrecRound,
   unaryOp ["tan"] AzComplexFloat.tanPrecRound,
   unaryOp ["tanh"] AzComplexFloat.tanhPrecRound,
+  unaryOp ["sec"] AzComplexFloat.secPrecRound,
+  unaryOp ["csc"] AzComplexFloat.cscPrecRound,
+  unaryOp ["cot"] AzComplexFloat.cotPrecRound,
+  unaryOp ["sech"] AzComplexFloat.sechPrecRound,
+  unaryOp ["csch"] AzComplexFloat.cschPrecRound,
+  unaryOp ["coth"] AzComplexFloat.cothPrecRound,
   unaryOp ["sinh"] AzComplexFloat.sinhPrecRound,
   unaryOp ["cosh"] AzComplexFloat.coshPrecRound,
   pairOp ["sin_cos"] AzComplexFloat.sinCosPrecRound,
@@ -595,6 +603,12 @@ def complexFloatTable : List (ComplexOp complexFloatKind) := [
   ratOp ["sinh_gaussian_rational"] AzComplexFloat.sinhGaussianRatPrecRound,
   ratOp ["cosh_gaussian_rational"] AzComplexFloat.coshGaussianRatPrecRound,
   ratOp ["tanh_gaussian_rational"] AzComplexFloat.tanhGaussianRatPrecRound,
+  ratOp ["sec_gaussian_rational"] AzComplexFloat.secGaussianRatPrecRound,
+  ratOp ["csc_gaussian_rational"] AzComplexFloat.cscGaussianRatPrecRound,
+  ratOp ["cot_gaussian_rational"] AzComplexFloat.cotGaussianRatPrecRound,
+  ratOp ["sech_gaussian_rational"] AzComplexFloat.sechGaussianRatPrecRound,
+  ratOp ["csch_gaussian_rational"] AzComplexFloat.cschGaussianRatPrecRound,
+  ratOp ["coth_gaussian_rational"] AzComplexFloat.cothGaussianRatPrecRound,
   pairRatOp ["sin_cos_gaussian_rational"] AzComplexFloat.sinCosGaussianRatPrecRound,
   pairRatOp ["sinh_cosh_gaussian_rational"] AzComplexFloat.sinhCoshGaussianRatPrecRound]
 
@@ -710,6 +724,12 @@ def complexBigExponentFloatTable : List (ComplexOp complexBigExponentFloatKind) 
   unaryOp ["cos"] AzComplexBigExpFloat.cosPrecRound,
   unaryOp ["tan"] AzComplexBigExpFloat.tanPrecRound,
   unaryOp ["tanh"] AzComplexBigExpFloat.tanhPrecRound,
+  unaryOp ["sec"] AzComplexBigExpFloat.secPrecRound,
+  unaryOp ["csc"] AzComplexBigExpFloat.cscPrecRound,
+  unaryOp ["cot"] AzComplexBigExpFloat.cotPrecRound,
+  unaryOp ["sech"] AzComplexBigExpFloat.sechPrecRound,
+  unaryOp ["csch"] AzComplexBigExpFloat.cschPrecRound,
+  unaryOp ["coth"] AzComplexBigExpFloat.cothPrecRound,
   unaryOp ["sinh"] AzComplexBigExpFloat.sinhPrecRound,
   unaryOp ["cosh"] AzComplexBigExpFloat.coshPrecRound,
   pairOp ["sin_cos"] AzComplexBigExpFloat.sinCosPrecRound,
@@ -720,6 +740,12 @@ def complexBigExponentFloatTable : List (ComplexOp complexBigExponentFloatKind) 
   ratOp ["sinh_gaussian_rational"] AzComplexBigExpFloat.sinhGaussianRatPrecRound,
   ratOp ["cosh_gaussian_rational"] AzComplexBigExpFloat.coshGaussianRatPrecRound,
   ratOp ["tanh_gaussian_rational"] AzComplexBigExpFloat.tanhGaussianRatPrecRound,
+  ratOp ["sec_gaussian_rational"] AzComplexBigExpFloat.secGaussianRatPrecRound,
+  ratOp ["csc_gaussian_rational"] AzComplexBigExpFloat.cscGaussianRatPrecRound,
+  ratOp ["cot_gaussian_rational"] AzComplexBigExpFloat.cotGaussianRatPrecRound,
+  ratOp ["sech_gaussian_rational"] AzComplexBigExpFloat.sechGaussianRatPrecRound,
+  ratOp ["csch_gaussian_rational"] AzComplexBigExpFloat.cschGaussianRatPrecRound,
+  ratOp ["coth_gaussian_rational"] AzComplexBigExpFloat.cothGaussianRatPrecRound,
   pairRatOp ["sin_cos_gaussian_rational"] AzComplexBigExpFloat.sinCosGaussianRatPrecRound,
   pairRatOp ["sinh_cosh_gaussian_rational"] AzComplexBigExpFloat.sinhCoshGaussianRatPrecRound]
 
