@@ -32,7 +32,7 @@ public import Azurite.AzBigExpFloat.Coth
 `secPrecRound`, `cscPrecRound` and `cotPrecRound` round the two parts independently, each once, with the comparisons with the
 exact values.  A part is a real function if `a = 0` or `b = 0`, and one of `RecipTrigParts.lean` for other finite numbers.
 
-Special values (`docs/complex-reciprocal-trig-spec.md`, without the signs of zeros), in this order:
+Special values, in this order (`AzComplexFloat/RecipTrig.lean` has a table, with the signs of zeros):
 
 1. `csc 0` and `cot 0` are `NaN` in both parts, as `1/0` is.
 2. For `b = ±∞`, `sec z = csc z = 0`, and `cot z = ∓i`, exactly, whatever `a` is.

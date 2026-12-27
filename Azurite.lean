@@ -719,6 +719,7 @@ import Azurite.AzComplexBigExpFloat.Equiv.PowFloatGaussianRat
 import Azurite.AzComplexBigExpFloat.Equiv.PowGaussianRat
 import Azurite.AzComplexBigExpFloat.Equiv.PowInt
 import Azurite.AzComplexBigExpFloat.Equiv.PowRule
+import Azurite.AzComplexBigExpFloat.Equiv.RecipHyp
 import Azurite.AzComplexBigExpFloat.Equiv.RecipTrig
 import Azurite.AzComplexBigExpFloat.Equiv.RecipTrigGaussianRat
 import Azurite.AzComplexBigExpFloat.Equiv.SinCos
@@ -758,6 +759,7 @@ import Azurite.AzComplexBigExpFloat.PowRatRoot
 import Azurite.AzComplexBigExpFloat.PowReal
 import Azurite.AzComplexBigExpFloat.PowRoot
 import Azurite.AzComplexBigExpFloat.PowSeries
+import Azurite.AzComplexBigExpFloat.RecipHyp
 import Azurite.AzComplexBigExpFloat.RecipTrig
 import Azurite.AzComplexBigExpFloat.RecipTrigGaussianRat
 import Azurite.AzComplexBigExpFloat.RecipTrigParts
@@ -783,6 +785,7 @@ import Azurite.AzComplexFloat.Equiv.Polar
 import Azurite.AzComplexFloat.Equiv.Pow
 import Azurite.AzComplexFloat.Equiv.PowFloatGaussianRat
 import Azurite.AzComplexFloat.Equiv.PowGaussianRat
+import Azurite.AzComplexFloat.Equiv.RecipHyp
 import Azurite.AzComplexFloat.Equiv.RecipTrig
 import Azurite.AzComplexFloat.Equiv.SinCos
 import Azurite.AzComplexFloat.Equiv.SinhCosh
@@ -797,6 +800,7 @@ import Azurite.AzComplexFloat.Polar
 import Azurite.AzComplexFloat.Pow
 import Azurite.AzComplexFloat.PowFloatGaussianRat
 import Azurite.AzComplexFloat.PowGaussianRat
+import Azurite.AzComplexFloat.RecipHyp
 import Azurite.AzComplexFloat.RecipTrig
 import Azurite.AzComplexFloat.SinCos
 import Azurite.AzComplexFloat.SinhCosh

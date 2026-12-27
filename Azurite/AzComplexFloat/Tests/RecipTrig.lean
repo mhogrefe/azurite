@@ -14,7 +14,7 @@ import Azurite.AzComplexFloat.ToString
 # Tests for `sec z`, `csc z` and `cot z` on `AzComplexFloat`
 
 All 49 combinations of `0`, `−0`, `1`, `−2`, `∞`, `−∞` and `NaN` for the three functions, with the special values, the signs of zeros and
-the comparisons, which all agreed with a separate model of `docs/complex-reciprocal-trig-spec.md` (2026-12-27); arguments with huge and
+the comparisons, which all agreed with a separate model of the table in `AzComplexFloat/RecipTrig.lean` (2026-12-27); arguments with huge and
 tiny parts; and Gaussian rationals.
 -/
 

@@ -18,13 +18,29 @@ public import Azurite.AzComplexBigExpFloat.RecipTrigGaussianRat
 /-!
 # `sec z`, `csc z` and `cot z` on `AzComplexFloat`
 
-The parts are those of `AzComplexBigExpFloat/RecipTrig.lean`, each rounded once and fitted into the exponent range; the special
-values, with the signs of zeros, are those of `docs/complex-reciprocal-trig-spec.md`.
+The parts are those of `AzComplexBigExpFloat/RecipTrig.lean`, each rounded once and fitted into the exponent range.
 
-**The pole.**  `csc (±0 ± 0i)` and `cot (±0 ± 0i)` are `±∞ + NaN i`, with the sign of the real part, as `1/(±0 ± 0i)` is.
+**Special values** for `z = a + bi`; "finite" means finite and not `0`, and for a zero part the table gives the number with its
+sign.
 
-**Signs of zeros.**  A zero part has the sign of its numerator, the product of the signs of the factors, where an undefined factor
-counts as positive, except that `sin (−∞)` counts as negative (`recipZeroSign`; `tanhImZeroSign` for `sin a cos a`).
+| `a` | `b` | `sec z` | `csc z` | `cot z` |
+|---|---|---|---|---|
+| `±0` | `±0` | `1 ± 0i`, `ab` | `±∞ + NaN i`, `a` | `±∞ + NaN i`, `a` |
+| `±0` | finite | `sech b ± 0i`, `ab` | `±0 − csch b i`, `a` | `±0 − coth b i`, `a` |
+| finite | `±0` | `sec a ± 0i`, `b sin a` | `csc a ± 0i`, `−b cos a` | `cot a ± 0i`, `−b` |
+| any | `±∞` | `±0 ± 0i`, `cos a` and `b sin a` | `±0 ± 0i`, `sin a` and `−b cos a` | `±0 ± i`, `sin a cos a` and `−b` |
+| `±0` | `NaN` | `NaN ± 0i`, `a` | `±0 + NaN i`, `a` | `±0 + NaN i`, `a` |
+| `±∞`, `NaN` | `±0` | `NaN ± 0i`, `b sin a` | `NaN ± 0i`, `−b` | `NaN ± 0i`, `−b` |
+| finite | `NaN` | `NaN + NaN i` | `NaN + NaN i` | `NaN + NaN i` |
+| `±∞`, `NaN` | finite, `NaN` | `NaN + NaN i` | `NaN + NaN i` | `NaN + NaN i` |
+
+* **The pole.**  `csc` and `cot` are infinite at `0` from every direction, but with different arguments, so they have the value of
+  `1/(±0 ± 0i)`.
+* **`b = ±∞`.**  `|sec z|` and `|csc z|` are at most `1/sinh |b|`, so the values do not depend on `a`, even if it is infinite or `NaN`.
+* **Known zeros are kept**, as for the sine and the cosine: a part whose numerator has a zero factor is `0`, even if the other number
+  is infinite or `NaN`.  (`1` divided by the special value of `cos (NaN + 0i)` would be `NaN + NaN i`.)
+* **Signs of zeros.**  A zero part has the sign of its numerator, the product of the signs of the factors, where an undefined factor
+  counts as positive, except that `sin (−∞)` counts as negative (`recipZeroSign`; `tanhImZeroSign` for `sin a cos a`).
 
 **Huge imaginary parts.**  The parts of `sec` and `csc`, and the real part of `cot`, are extremely small for a large `|b|`.  For
 `|b| > 2^41` they are first computed at `±2^41` (`fitDecay`).

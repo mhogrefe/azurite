@@ -30,6 +30,9 @@ minus signs are left out.  The parts are irrational, so the certified loops end.
 * for small `a` and `b`, the parts of `sec z` are next to `1` and `ab`, and those of `csc z` and `cot z` next to those of `1/z`,
   `a/(a² + b²)` and `b/(a² + b²)`, which can be short, as `1/(2ε)` for `a = b = ε`.  The difference is an exact quotient, formed from
   the series of `TrigSeries.lean`, and enclosed with a small relative error (`secSmallEncl`, `cscSmallEncl`, `cotSmallEncl`).
+  The first terms are
+  `sec z = 1 + z²/2 + 5z⁴/24 + 61z⁶/720 + …`, `csc z = 1/z + z/6 + …`, `cot z = 1/z − z/3 − …`; for `|a| = |b|` the real part of `z²`
+  and the imaginary part of `z⁴` are `0`, so that later terms decide: `sec (ε + εi) = 1 − 5ε⁴/6 + (ε² − 61ε⁶/90) i`, up to smaller terms.
   The sum `a² + b²` is never formed, since the exponents of `a` and `b` can be very different (`quotApprox`);
 * for large `|b|` the imaginary part of `cot z` is next to `±1` (`cotLargeEncl`, `cotFar?`), as the real part of `tanh`:
   `cotPart_eq_tanhPart`.
