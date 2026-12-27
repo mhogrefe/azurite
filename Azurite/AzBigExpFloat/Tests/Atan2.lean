@@ -151,3 +151,14 @@ private def huge : AzBigExpFloat := powerOf2 (AzInt.ofInt 1073741824)
 #guard D (A huge tiny 53) == ("1.5707963267948966", .lt)
 #guard D (A tiny (-huge) 53) == ("3.141592653589793", .lt)
 #guard D (A (-huge) (-tiny) 53) == ("-1.5707963267948966", .gt)
+
+-- A tiny quotient that is exact although `x` is not a power of two: `y = 15 · 2^(−4·10^10)`, `x = 3`, `y/x = 5 · 2^(−4·10^10)`.
+-- The result is just below the quotient, also where the quotient is halfway between two floats (the first line).
+private def mk (k e : Int) : AzBigExpFloat := ofAzInt (AzInt.ofInt k) <<< AzInt.ofInt e
+private def sh (r : AzBigExpFloat × Ordering) (e : Int) : String × Ordering :=
+  (toString (r.1 <<< AzInt.ofInt (-e)), r.2)
+#guard sh (A (mk 15 (-40000000000)) (mk 3 0) 2) (-40000000000) == ("4.0", .lt)
+#guard sh (A (mk 15 (-40000000000)) (mk 3 0) 3 .Floor) (-40000000000) == ("4.0", .lt)
+#guard sh (A (mk 15 (-40000000000)) (mk 3 0) 3 .Ceiling) (-40000000000) == ("5.0", .gt)
+#guard sh (A (mk 15 (-40000000000000000000000)) (mk 6 0) 3 .Down) (-40000000000000000000000) == ("2.0", .lt)
+#guard sh (A (mk (-15) (-40000000000000000000000)) (mk 6 0) 3 .Down) (-40000000000000000000000) == ("-2.0", .gt)

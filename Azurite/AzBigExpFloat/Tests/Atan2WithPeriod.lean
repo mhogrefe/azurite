@@ -138,3 +138,12 @@ private def huge : AzBigExpFloat := powerOf2 (AzInt.ofInt 1073741824)
 #guard Dd (D (-huge) (-tiny) 360 53) == ("-9.0e1", .gt)
 #guard Dd (D (-huge) tiny 360 53) == ("-9.0e1", .lt)
 #guard (D huge tiny 360 53 .Floor).2 == .lt
+
+-- A tiny quotient that is exact although `x` is not a power of two: `y = 15 · 2^(−4·10^10)`, `x = ±3`.  For `x = −3` the
+-- result is extremely close to half the period.
+private def mk (k e : Int) : AzBigExpFloat := ofAzInt (AzInt.ofInt k) <<< AzInt.ofInt e
+#guard Dd (D (mk 15 (-40000000000)) (mk (-3) 0) 360 53) == ("1.8e2", .gt)
+#guard Dd (D (mk 15 (-40000000000)) (mk (-3) 0) 360 53 .Ceiling) == ("1.8e2", .gt)
+#guard Dd (D (mk 3 0) (mk 15 (-40000000000)) 360 53) == ("9.0e1", .gt)
+#guard (toString ((D (mk 15 (-40000000000)) (mk 3 0) 360 53).1 <<< AzInt.ofInt 40000000000),
+  (D (mk 15 (-40000000000)) (mk 3 0) 360 53).2) == ("286.4788975654116", .gt)
