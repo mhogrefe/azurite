@@ -13,6 +13,8 @@ public import Azurite.AzComplexBigExpFloat.PowInt
 public import Azurite.AzComplexBigExpFloat.Equiv.Arith
 public import Azurite.AzComplexBigExpFloat.Equiv.ExpSeries
 public import Azurite.AzBigExpFloat.Equiv.SumQuot
+public import Azurite.AzBigExpFloat.Equiv.PowInt
+public import Azurite.AzNat.Equiv.Pow
 
 @[expose] public section
 
@@ -29,23 +31,46 @@ open AzBigExpFloat
 
 theorem AzBigExpFloat.exactPowBin_spec {x : AzBigExpFloat} (hx : x.isFinite = true) (k : ℕ) :
     (x.exactPowBin k).toVal = some ((fval x ^ k : ℝ) : EReal) := by
-  induction k using Nat.strong_induction_on with
-  | _ k ih =>
-    unfold exactPowBin
-    split_ifs with h0 h2
-    · rw [h0, pow_zero, toVal_one']
-    all_goals
-      have h := ih (k / 2) (by omega)
-      have hs := toVal_exactMul_coe h h
-      rw [← pow_add] at hs
-    · dsimp only
-      rw [hs]
-      congr 4
-      omega
-    · dsimp only
-      rw [toVal_exactMul_coe hs (toVal_of_isFinite hx), ← pow_succ]
-      congr 4
-      omega
+  unfold exactPowBin
+  split_ifs with h0
+  · rw [h0, pow_zero, toVal_one']
+  split
+  · next s e q m hv =>
+    have hm : m ≠ 0 := AzBigExpFloat.ne_zero_of_size_pos (by
+    rw [hv.size_eq]; exact lt_of_lt_of_le hv.pos (AzBigExpFloat.le_alignedBits q))
+    have h1 := toNat_eq_shiftRight_trailingZeros_mul m hm
+    dsimp only
+    generalize m.trailingZeros.getD 0 = c at h1 ⊢
+    generalize m.shiftRight c = o at h1 ⊢
+    have hr := toVal_shiftLeft_of_toVal (toVal_ofAzNat (o.pow k))
+      ((e - (AzNat.ofNat m.size).toAzInt + (AzNat.ofNat c).toAzInt) * (AzNat.ofNat k).toAzInt)
+    rw [AzNat.toNat_pow, AzInt.toInt_mul, AzInt.toInt_add, AzInt.toInt_sub, AzNat.toInt_toAzInt, AzNat.toInt_toAzInt,
+      AzNat.toInt_toAzInt, AzNat.toNat_ofNat, AzNat.toNat_ofNat, AzNat.toNat_ofNat] at hr
+    have hf : fval (finite s e q m hv)
+        = (if s then 1 else -1) * (o.toNat * (2 : ℝ) ^ (e.toInt - (m.size : ℤ) + (c : ℤ))) := by
+      show finiteVal s e m = _
+      unfold finiteVal
+      rw [zpow_add₀ two_ne_zero, zpow_natCast]
+      have h3 : (m.toNat : ℝ) = o.toNat * 2 ^ c := by exact_mod_cast h1
+      rw [h3]; ring
+    have hk : ((o.toNat ^ k : ℕ) : ℝ) * (2 : ℝ) ^ ((e.toInt - (m.size : ℤ) + (c : ℤ)) * (k : ℤ))
+        = (o.toNat * (2 : ℝ) ^ (e.toInt - (m.size : ℤ) + (c : ℤ))) ^ k := by
+      rw [mul_pow, zpow_mul, zpow_natCast]; push_cast; rfl
+    rw [hk] at hr
+    rw [hf, mul_pow]
+    split_ifs with h2 h3 h3
+    · rw [hr, one_pow, one_mul]
+    · have h4 : k % 2 = 0 := by simpa [h3] using h2
+      rw [hr, (Nat.even_iff.mpr h4).neg_one_pow, one_mul]
+    · simp [h3] at h2
+    · have h4 : k % 2 = 1 := by simp [h3] at h2; omega
+      rw [toVal_neg_of_coe hr, (Nat.odd_iff.mpr h4).neg_one_pow, neg_one_mul]
+  · next hx' =>
+    cases x with
+    | nan => simp [isFinite] at hx
+    | infinity s => simp [isFinite] at hx
+    | zero => rw [toVal_zero, show fval zero = 0 from rfl, zero_pow h0, EReal.coe_zero]
+    | finite s e q m hv => exact absurd rfl (hx' s e q m hv)
 
 namespace AzComplexBigExpFloat
 

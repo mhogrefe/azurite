@@ -10,6 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.AzComplexBigExpFloat.Arith
+public import Azurite.AzNat.Pow
 
 @[expose] public section
 
@@ -29,13 +30,17 @@ There is no Ziv loop.  The cost grows with `n`, as that of the exact power does.
 
 namespace Azurite
 
-/-- `x ^ k`, exactly, by binary powering. -/
+/-- `x ^ k`, exactly: the odd part of the significand is raised to the power as an integer.  (The precision of a product of floats is the sum
+of the precisions, so that of `1 ^ k` would grow with `k`.) -/
 def AzBigExpFloat.exactPowBin (x : AzBigExpFloat) (k : Nat) : AzBigExpFloat :=
   if k = 0 then .one
-  else
-    let h := exactPowBin x (k / 2)
-    let s := AzBigExpFloat.exactMul h h
-    if k % 2 = 0 then s else AzBigExpFloat.exactMul s x
+  else match x with
+    | .finite s e _ m _ =>
+      let c := m.trailingZeros.getD 0
+      let r := AzBigExpFloat.ofAzNat ((m.shiftRight c).pow k)
+        <<< ((e - (AzNat.ofNat m.size).toAzInt + (AzNat.ofNat c).toAzInt) * (AzNat.ofNat k).toAzInt)
+      if s || k % 2 = 0 then r else -r
+    | x => x
 
 namespace AzComplexBigExpFloat
 
