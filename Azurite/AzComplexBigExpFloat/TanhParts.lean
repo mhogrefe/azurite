@@ -555,19 +555,81 @@ theorem log_tanhPart_bound {x y : ℝ} {M : ℕ} (hM : 4 ≤ M) (h : (M : ℝ) �
       · linarith
     · linarith
 
-/-- The real part of `tanh (a + bi)` for a huge `|a|`: it is `±1`, nudged up or down by the sign of `e^(−2|a|) + cos 2b`.
-`none` if `|a|` is not large enough or if the sign is not clear from `64 + prec b` bits of `cos 2b`. -/
-def tanhFar? (a b : AzBigExpFloat) (p : ℕ) (mode : RoundingMode) : Option (AzBigExpFloat × Ordering) :=
-  let M := min (tanhFloatN a (expOf a)) 4611686018427387904
+/-- The real part of `tanh (x + yi)` for a huge `|x|`: it is `±1`, nudged up or down by the sign of `e^(−2|x|) + cos 2y`.
+`neg` is the sign of `x`, `N ≤ 2|x|`, and `c` encloses `cos 2y`.  `none` if `N` is not large enough or if `c` does not show
+the sign. -/
+def tanhFarAt? (neg : Bool) (N : ℕ) (c : Unit → Encl) (p : ℕ) (mode : RoundingMode) : Option (AzBigExpFloat × Ordering) :=
+  let M := min N 4611686018427387904
   if M < p + 4 then none
   else
-    let c := cosBracket (dbl b) (expOf (dbl b)) (64 + b.precision?.getD 0)
+    let q := c ()
     let E := AzInt.ofInt (3 - (M : Int))
     let go : Bool → Option (AzBigExpFloat × Ordering) := fun s =>
-      if a.isNegative then (expNearOne? s E p (-mode)).map fun r => (-r.1, r.2.swap) else expNearOne? s E p mode
-    if le zero c.1 then go false
-    else if lt c.2 (-powerOf2 (AzInt.ofInt (-(M : Int)))) then go true
+      if neg then (expNearOne? s E p (-mode)).map fun r => (-r.1, r.2.swap) else expNearOne? s E p mode
+    if le zero q.1 then go false
+    else if lt q.2 (-powerOf2 (AzInt.ofInt (-(M : Int)))) then go true
     else none
+
+theorem tanhFarAt?_eq {neg : Bool} {N : ℕ} {c : Unit → Encl} {x y : ℝ} (hx : if neg then x < 0 else 0 ≤ x)
+    (hN : (N : ℝ) ≤ 2 * |x|) (hc : IsEncl (c ()) (Real.cos (2 * y))) {p : ℕ} [NeZero p] {mode : RoundingMode}
+    {r : AzBigExpFloat × Ordering} (h : tanhFarAt? neg N c p mode = some r) :
+    r = roundVal p mode (some ((tanhPart false x y : ℝ) : EReal)) := by
+  obtain ⟨lo, hi, hlo, hhi, c1, c2⟩ := hc
+  unfold tanhFarAt? at h
+  dsimp only at h
+  set M := min N 4611686018427387904 with hM
+  have hMa : (M : ℝ) ≤ 2 * |x| := le_trans (by exact_mod_cast min_le_left _ _) hN
+  by_cases hMp : M < p + 4
+  · rw [ite_eq_left hMp] at h; exact absurd h (by simp)
+  rw [ite_eq_right hMp] at h
+  obtain ⟨t0, t1, t2, t3⟩ := log_tanhPart_bound (y := y) (show 4 ≤ M by omega) hMa
+  have hexp : Real.exp (-(2 * |x|)) ≤ (2 : ℝ) ^ (-(M : ℤ)) := by
+    have e1 : Real.exp (-(2 * |x|)) ≤ Real.exp (-(M : ℝ)) := Real.exp_le_exp.mpr (by linarith)
+    have e2 : Real.exp (-(M : ℝ)) ≤ (2 : ℝ) ^ (-(M : ℤ)) := by
+      rw [Real.exp_neg, zpow_neg, zpow_natCast]
+      refine inv_anti₀ (by positivity) ?_
+      have := pow_le_pow_left₀ (by norm_num) (show (2 : ℝ) ≤ Real.exp 1 by linarith [Real.exp_one_gt_d9]) M
+      rwa [← Real.exp_nat_mul, mul_one] at this
+    exact e1.trans e2
+  have hpos := Real.exp_pos (-(2 * |x|))
+  -- the rounding, for the right sign `s`
+  have key : ∀ s : Bool, (s = true ↔ Real.exp (-(2 * |x|)) + Real.cos (2 * y) < 0) →
+      Real.exp (-(2 * |x|)) + Real.cos (2 * y) ≠ 0 →
+      (if neg then (expNearOne? s (AzInt.ofInt (3 - (M : Int))) p (-mode)).map fun r => (-r.1, r.2.swap)
+        else expNearOne? s (AzInt.ofInt (3 - (M : Int))) p mode) = some r →
+      r = roundVal p mode (some ((tanhPart false x y : ℝ) : EReal)) := fun s hs hne hr => by
+    have hb' : |Real.log (tanhPart false |x| y)| < (2 : ℝ) ^ (AzInt.ofInt (3 - (M : Int))).toInt := by
+      rw [AzInt.toInt_ofInt]; exact t1
+    have hk : ∀ {m' : RoundingMode} {r' : AzBigExpFloat × Ordering},
+        expNearOne? s (AzInt.ofInt (3 - (M : Int))) p m' = some r' →
+        r' = roundVal p m' (some ((tanhPart false |x| y : ℝ) : EReal)) := fun h' => by
+      have := expNearOne?_eq hb' (t3 hne) (hs.trans t2.symm) h'
+      rwa [Real.exp_log t0] at this
+    cases neg
+    · rw [ite_eq_right Bool.false_ne_true] at hr hx
+      rw [hk hr, abs_of_nonneg hx]
+    · rw [ite_eq_left rfl] at hr hx
+      obtain ⟨r', hr', rfl⟩ := Option.map_eq_some_iff.mp hr
+      have e : tanhPart false x y = -tanhPart false |x| y := by rw [abs_of_neg hx, tanhPart_neg, neg_neg]
+      rw [hk hr', e, roundVal_neg]
+  have hz : zero.toVal = some ((0 : ℝ) : EReal) := by rw [toVal_zero, EReal.coe_zero]
+  by_cases h1 : le zero (c ()).1 = true
+  · rw [ite_eq_left h1] at h
+    have h2 := (le_eq_true_iff hz hlo).mp h1
+    exact key false (by constructor <;> intro h3; exacts [absurd h3 (by simp), by linarith]) (by linarith) h
+  · rw [ite_eq_right h1] at h
+    by_cases h3 : lt (c ()).2 (-powerOf2 (AzInt.ofInt (-(M : Int)))) = true
+    · rw [ite_eq_left h3] at h
+      have h4 := (lt_eq_true_iff hhi (toVal_neg_of_coe (toVal_powerOf2 _))).mp h3
+      rw [AzInt.toInt_ofInt] at h4
+      have h5 : Real.exp (-(2 * |x|)) + Real.cos (2 * y) < 0 := by linarith
+      exact key true (by simp [h5]) h5.ne h
+    · rw [ite_eq_right h3] at h; exact absurd h (by simp)
+
+/-- `tanhFarAt?` for floats, with `64 + prec b` bits of `cos 2b`. -/
+def tanhFar? (a b : AzBigExpFloat) (p : ℕ) (mode : RoundingMode) : Option (AzBigExpFloat × Ordering) :=
+  tanhFarAt? a.isNegative (tanhFloatN a (expOf a))
+    (fun _ => cosBracket (dbl b) (expOf (dbl b)) (64 + b.precision?.getD 0)) p mode
 
 theorem tanhFar?_eq (ha : a.isNormal = true) (hb : b.isNormal = true) {p : ℕ} [NeZero p] {mode : RoundingMode}
     {r : AzBigExpFloat × Ordering} (h : tanhFar? a b p mode = some r) :
@@ -577,60 +639,11 @@ theorem tanhFar?_eq (ha : a.isNormal = true) (hb : b.isNormal = true) {p : ℕ} 
     (toVal_of_isFinite ((isNormal_iff_isFinite_ne_zero _).mp b1).1) (abs_fval_bounds b1).2
     (w := 64 + b.precision?.getD 0) (by omega)
   rw [b2] at c1 c2
-  have hN := tanhFloatN_le (toVal_of_isFinite ((isNormal_iff_isFinite_ne_zero _).mp ha).1) (abs_fval_bounds ha).1
-  unfold tanhFar? at h
-  dsimp only at h
-  set M := min (tanhFloatN a (expOf a)) 4611686018427387904 with hM
-  have hMa : (M : ℝ) ≤ 2 * |fval a| := le_trans (by exact_mod_cast min_le_left _ _) hN
-  by_cases hMp : M < p + 4
-  · rw [ite_eq_left hMp] at h; exact absurd h (by simp)
-  rw [ite_eq_right hMp] at h
-  obtain ⟨t0, t1, t2, t3⟩ := log_tanhPart_bound (y := fval b) (show 4 ≤ M by omega) hMa
-  have hexp : Real.exp (-(2 * |fval a|)) ≤ (2 : ℝ) ^ (-(M : ℤ)) := by
-    have e1 : Real.exp (-(2 * |fval a|)) ≤ Real.exp (-(M : ℝ)) := Real.exp_le_exp.mpr (by linarith)
-    have e2 : Real.exp (-(M : ℝ)) ≤ (2 : ℝ) ^ (-(M : ℤ)) := by
-      rw [Real.exp_neg, zpow_neg, zpow_natCast]
-      refine inv_anti₀ (by positivity) ?_
-      have := pow_le_pow_left₀ (by norm_num) (show (2 : ℝ) ≤ Real.exp 1 by linarith [Real.exp_one_gt_d9]) M
-      rwa [← Real.exp_nat_mul, mul_one] at this
-    exact e1.trans e2
-  have hpos := Real.exp_pos (-(2 * |fval a|))
-  -- the rounding, for the right sign `s`
-  have key : ∀ s : Bool, (s = true ↔ Real.exp (-(2 * |fval a|)) + Real.cos (2 * fval b) < 0) →
-      Real.exp (-(2 * |fval a|)) + Real.cos (2 * fval b) ≠ 0 →
-      (if a.isNegative then (expNearOne? s (AzInt.ofInt (3 - (M : Int))) p (-mode)).map fun r => (-r.1, r.2.swap)
-        else expNearOne? s (AzInt.ofInt (3 - (M : Int))) p mode) = some r →
-      r = roundVal p mode (some ((tanhPart false (fval a) (fval b) : ℝ) : EReal)) := fun s hs hne hr => by
-    have hb' : |Real.log (tanhPart false |fval a| (fval b))| < (2 : ℝ) ^ (AzInt.ofInt (3 - (M : Int))).toInt := by
-      rw [AzInt.toInt_ofInt]; exact t1
-    have hk : ∀ {m' : RoundingMode} {r' : AzBigExpFloat × Ordering},
-        expNearOne? s (AzInt.ofInt (3 - (M : Int))) p m' = some r' →
-        r' = roundVal p m' (some ((tanhPart false |fval a| (fval b) : ℝ) : EReal)) := fun h' => by
-      have := expNearOne?_eq hb' (t3 hne) (hs.trans t2.symm) h'
-      rwa [Real.exp_log t0] at this
-    by_cases hn : a.isNegative = true
-    · rw [ite_eq_left hn] at hr
-      obtain ⟨r', hr', rfl⟩ := Option.map_eq_some_iff.mp hr
-      have e : tanhPart false (fval a) (fval b) = -tanhPart false |fval a| (fval b) := by
-        rw [abs_of_neg ((fval_neg_iff_isNegative ha).mp hn), tanhPart_neg, neg_neg]
-      rw [hk hr', e, roundVal_neg]
-    · rw [ite_eq_right hn] at hr
-      have h0 : 0 ≤ fval a := not_lt.mp fun h => hn ((fval_neg_iff_isNegative ha).mpr h)
-      rw [hk hr, abs_of_nonneg h0]
-  have hz : zero.toVal = some ((0 : ℝ) : EReal) := by rw [toVal_zero, EReal.coe_zero]
-  by_cases h1 : le zero (cosBracket (dbl b) (expOf (dbl b)) (64 + b.precision?.getD 0)).1 = true
-  · rw [ite_eq_left h1] at h
-    have h2 := (le_eq_true_iff hz hlo).mp h1
-    exact key false (by constructor <;> intro h3; exacts [absurd h3 (by simp), by linarith]) (by linarith) h
-  · rw [ite_eq_right h1] at h
-    by_cases h3 : lt (cosBracket (dbl b) (expOf (dbl b)) (64 + b.precision?.getD 0)).2
-        (-powerOf2 (AzInt.ofInt (-(M : Int)))) = true
-    · rw [ite_eq_left h3] at h
-      have h4 := (lt_eq_true_iff hhi (toVal_neg_of_coe (toVal_powerOf2 _))).mp h3
-      rw [AzInt.toInt_ofInt] at h4
-      have h5 : Real.exp (-(2 * |fval a|)) + Real.cos (2 * fval b) < 0 := by linarith
-      exact key true (by simp [h5]) h5.ne h
-    · rw [ite_eq_right h3] at h; exact absurd h (by simp)
+  refine tanhFarAt?_eq ?_ (tanhFloatN_le (toVal_of_isFinite ((isNormal_iff_isFinite_ne_zero _).mp ha).1)
+    (abs_fval_bounds ha).1) ⟨lo, hi, hlo, hhi, c1, c2⟩ h
+  split_ifs with hn
+  · exact (fval_neg_iff_isNegative ha).mp hn
+  · exact not_lt.mp fun h => hn ((fval_neg_iff_isNegative ha).mpr h)
 
 /-! ### The rounded part -/
 

@@ -34,14 +34,21 @@ section
 
 variable (p pRe pIm : ℕ) [NeZero p] [NeZero pRe] [NeZero pIm] (mRe mIm mode : RoundingMode)
 
-/-- **`fitDecay` is the fitted `f a`**, if `g ≠ 0` keeps its sign and its magnitude falls away from `0` on both sides. -/
+theorem one_le_fval_expClamp : 1 ≤ fval expClamp := by
+  have h : expClamp.toVal = some (((2 : ℝ) ^ (41 : ℤ) : ℝ) : EReal) := by
+    unfold expClamp
+    rw [toVal_powerOf2, AzInt.toInt_ofInt]
+  rw [fval_of_toVal_coe h]
+  norm_num
+
+/-- **`fitDecay` is the fitted `f a`**, if `g ≠ 0` keeps its sign and its magnitude falls away from `±1` on both sides. -/
 theorem fitDecay_eq {f : AzBigExpFloat → AzBigExpFloat × Ordering} {g : ℝ → ℝ}
     (hf : ∀ x, x.isNormal = true → f x = roundVal p mode (some ((g (fval x) : ℝ) : EReal)))
-    (hg : ∀ x y, (0 < x ∧ x ≤ y) ∨ (y ≤ x ∧ x < 0) → (0 < g y ∧ g y ≤ g x) ∨ (g y < 0 ∧ g x ≤ g y))
+    (hg : ∀ x y, (1 ≤ x ∧ x ≤ y) ∨ (y ≤ x ∧ x ≤ -1) → (0 < g y ∧ g y ≤ g x) ∨ (g y < 0 ∧ g x ≤ g y))
     {a : AzBigExpFloat} (ha : a.isNormal = true) :
     fitDecay f a p mode = AzFloat.fitRange (roundVal p mode (some ((g (fval a) : ℝ) : EReal))) p mode true := by
   have haf := ((isNormal_iff_isFinite_ne_zero a).mp ha).1
-  have hcp := fval_expClamp_pos
+  have hcp := one_le_fval_expClamp
   have hneg : fval (-expClamp) = -fval expClamp := fval_neg isFinite_expClamp
   unfold fitDecay
   split_ifs with c1 c2
@@ -79,6 +86,9 @@ theorem tanhPart_decays {y : ℝ} (hy : Real.sin y * Real.cos y ≠ 0) (x x' : �
     exact mul_le_mul_of_nonpos_left hle h1.le
   · exact Or.inl ⟨div_pos h1 hd', div_le_div_of_nonneg_left h1.le hd hle⟩
 
+theorem away_of_one {x y : ℝ} (h : (1 ≤ x ∧ x ≤ y) ∨ (y ≤ x ∧ x ≤ -1)) : (0 < x ∧ x ≤ y) ∨ (y ≤ x ∧ x < 0) :=
+  h.imp (fun h => ⟨by linarith [h.1], h.2⟩) (fun h => ⟨h.1, by linarith [h.2]⟩)
+
 /-- **The imaginary part of `tanh`** is the fitted correct rounding of the rule. -/
 theorem tanhImFit_eq (a b : AzFloat) : tanhImFit a b p mode
     = AzFloat.fitRange (roundVal p mode (CSpec.tanhIm a.big.toVal b.big.toVal)) p mode (tanhImZeroSign b) := by
@@ -94,7 +104,7 @@ theorem tanhImFit_eq (a b : AzFloat) : tanhImFit a b p mode
     have hsc : Real.sin (fval b.big) * Real.cos (fval b.big) ≠ 0 :=
       mul_ne_zero (sin_fval_ne_zero hb) (cos_fval_ne_zero hb)
     rw [fitDecay_eq p mode (g := fun x => tanhPart true x (fval b.big))
-        (fun x hx => by rw [tanhIm_eq, hval x hx]) (tanhPart_decays hsc) ha, hval _ ha]
+        (fun x hx => by rw [tanhIm_eq, hval x hx]) (fun x y h => tanhPart_decays hsc x y (away_of_one h)) ha, hval _ ha]
     refine (AzFloat.fitRange_roundVal_sign p mode ?_ _).symm
     exact (irrational_tanhPart_fval true ha hb).ne_zero
   · rw [ite_eq_right hc, tanhIm_eq]
