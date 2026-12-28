@@ -19,7 +19,8 @@ public import Azurite.Texts.DLMF.Chapter4.Section13Taylor
 
 `W₀(z) = z − z² + 3z³/2 − 8z⁴/3 + ⋯ = ∑ (−n)^(n−1)/n! zⁿ` (DLMF 4.13.5).  A part of this can be extremely close to a short number: for
 `z = 2^(−10^22) i` the real part is `2^(−2·10^22)` up to terms of order `2^(−4·10^22)`.  So the bracket `lamSeries?` is formed from the exact
-terms of the partial sum, which are not added before the final rounding, and a bound `3 (3|z|)^N` for the rest.
+terms of the partial sum, which are not added before the final rounding, and a bound `3 (3|z|)^N` for the rest.  The coefficients are real, so the rest of the
+imaginary part is at most `24 |b| (6|z|)^(N−1)` for `z = a + bi` (`abs_im_lambertW_sub_le`); this bound is small enough also if `b` is much smaller than `a`.
 -/
 
 namespace Azurite
@@ -57,6 +58,65 @@ theorem norm_lambertW_sub_le {z : ℂ} (hz : 3 * ‖z‖ ≤ 1 / 2) (N : ℕ) :
   refine h.trans ?_
   rw [div_le_iff₀ (by linarith), one_mul]
   have : 0 ≤ (3 * ‖z‖) ^ N := by positivity
+  nlinarith
+
+/-- `|Im zⁿ| ≤ n |Im z| |z|^(n−1)`. -/
+theorem abs_im_pow_le (z : ℂ) (n : ℕ) : |(z ^ (n + 1)).im| ≤ (n + 1) * |z.im| * ‖z‖ ^ n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [pow_succ, Complex.mul_im]
+    have h1 := Complex.abs_re_le_norm (z ^ (n + 1))
+    rw [norm_pow] at h1
+    have h2 := Complex.abs_re_le_norm z
+    calc |(z ^ (n + 1)).re * z.im + (z ^ (n + 1)).im * z.re|
+        ≤ |(z ^ (n + 1)).re| * |z.im| + |(z ^ (n + 1)).im| * |z.re| := by rw [← abs_mul, ← abs_mul]; exact abs_add_le _ _
+      _ ≤ ‖z‖ ^ (n + 1) * |z.im| + (n + 1) * |z.im| * ‖z‖ ^ n * ‖z‖ := by gcongr
+      _ = _ := by push_cast; ring
+
+/-- The rest of the series for the imaginary part, relative to the imaginary part of `z`. -/
+theorem abs_im_lambertW_sub_le {z : ℂ} (hz : 6 * ‖z‖ ≤ 1 / 2) (N : ℕ) :
+    |((∑ n ∈ range (N + 1), (n ! : ℂ)⁻¹ * z ^ n * dWc n) - lambertW 0 z).im| ≤ 12 * |z.im| * (6 * ‖z‖) ^ N := by
+  rcases eq_or_ne z 0 with rfl | h0
+  · have h1 : ∑ n ∈ range (N + 1), (n ! : ℂ)⁻¹ * 0 ^ n * dWc n = 0 := sum_eq_zero fun n _ => by
+      rcases n with _ | n <;> simp [dWc]
+    rw [h1, lambertW_zero_zero]
+    simp
+  have hn : 0 < ‖z‖ := norm_pos_iff.mpr h0
+  have he : ‖z‖ < Real.exp (-1) := by
+    have h2 : (1 : ℝ) / 3 < Real.exp (-1) := by
+      rw [Real.exp_neg, one_div]
+      exact inv_strictAnti₀ (Real.exp_pos 1) (by linarith [Real.exp_one_lt_d9])
+    linarith
+  have hs := Complex.hasSum_im (hasSum_W0 he)
+  have hb : ∀ n : ℕ, ‖((n ! : ℂ)⁻¹ * z ^ n * dWc n).im‖ ≤ |z.im| / ‖z‖ * (6 * ‖z‖) ^ n := fun n => by
+    rcases n with _ | n
+    · simp only [dWc, ↓reduceIte, mul_zero, Complex.zero_im, norm_zero]
+      positivity
+    have hd : dWc (n + 1) = (((-((n + 1 : ℕ) : ℝ)) ^ n : ℝ) : ℂ) := by
+      rw [dWc, ite_eq_right n.succ_ne_zero, Nat.add_sub_cancel]; push_cast; ring
+    have e : (((n + 1) ! : ℂ)⁻¹ * z ^ (n + 1) * dWc (n + 1)).im = ((n + 1) ! : ℝ)⁻¹ * (-((n + 1 : ℕ) : ℝ)) ^ n * (z ^ (n + 1)).im := by
+      rw [hd, show (((n + 1) ! : ℂ)⁻¹ * z ^ (n + 1) * (((-((n + 1 : ℕ) : ℝ)) ^ n : ℝ) : ℂ))
+        = ((((n + 1) ! : ℝ)⁻¹ * (-((n + 1 : ℕ) : ℝ)) ^ n : ℝ) : ℂ) * z ^ (n + 1) by push_cast; ring, Complex.im_ofReal_mul]
+    have hc : ((n + 1) ! : ℝ)⁻¹ * ((n + 1 : ℕ) : ℝ) ^ n * ((n + 1 : ℕ) : ℝ) ≤ 3 ^ (n + 1) := by
+      have := (Real.pow_div_factorial_le_exp (((n + 1 : ℕ) : ℝ)) (by positivity) (n + 1))
+      rw [show Real.exp ((n + 1 : ℕ) : ℝ) = Real.exp 1 ^ (n + 1) by rw [← Real.exp_nat_mul, mul_one]] at this
+      calc _ = ((n + 1 : ℕ) : ℝ) ^ (n + 1) / (n + 1) ! := by rw [pow_succ]; ring
+        _ ≤ _ := this.trans (pow_le_pow_left₀ (Real.exp_pos 1).le (by linarith [Real.exp_one_lt_d9]) _)
+    rw [e, Real.norm_eq_abs, abs_mul, abs_mul, abs_pow, abs_neg, abs_of_nonneg (by positivity : (0 : ℝ) ≤ ((n + 1) ! : ℝ)⁻¹),
+      abs_of_nonneg (by positivity : (0 : ℝ) ≤ ((n + 1 : ℕ) : ℝ))]
+    calc _ ≤ ((n + 1) ! : ℝ)⁻¹ * ((n + 1 : ℕ) : ℝ) ^ n * ((n + 1) * |z.im| * ‖z‖ ^ n) := by gcongr; exact abs_im_pow_le z n
+      _ = ((n + 1) ! : ℝ)⁻¹ * ((n + 1 : ℕ) : ℝ) ^ n * ((n + 1 : ℕ) : ℝ) * (|z.im| * ‖z‖ ^ n) := by push_cast; ring
+      _ ≤ 3 ^ (n + 1) * (|z.im| * ‖z‖ ^ n) := by gcongr
+      _ ≤ 6 ^ (n + 1) * (|z.im| * ‖z‖ ^ n) := by gcongr; norm_num
+      _ = _ := by rw [mul_pow, pow_succ ‖z‖]; field_simp
+  have h := norm_sub_le_of_geometric_bound_of_hasSum (r := 6 * ‖z‖) (C := |z.im| / ‖z‖) (by linarith) hb hs (N + 1)
+  rw [Complex.sub_im, Complex.im_sum, ← Real.norm_eq_abs]
+  refine h.trans ?_
+  rw [div_le_iff₀ (by linarith), pow_succ]
+  have e : |z.im| / ‖z‖ * ((6 * ‖z‖) ^ N * (6 * ‖z‖)) = 6 * |z.im| * (6 * ‖z‖) ^ N := by field_simp
+  rw [e]
+  have : 0 ≤ |z.im| * (6 * ‖z‖) ^ N := by positivity
   nlinarith
 
 namespace AzBigExpFloat
@@ -119,7 +179,8 @@ theorem lamRadius_spec (ha : a.isFinite = true) (hb : b.isFinite = true) : AtLea
 /-- The partial sum with the terms of degree below `N`, and a bound for the rest. -/
 def lamSeriesData (sn : Bool) (a b : AzBigExpFloat) (N : ℕ) : SeriesData where
   terms := partMono sn (lamMono a b N N)
-  rest := upMul (ofAzNat (AzNat.ofNat 3)) (upPow (lamRadius a b) N)
+  rest := if sn && b.isNormal then upMul (upMul (ofAzNat (AzNat.ofNat 24)) b.abs) (upPow (upMul (ofAzNat (AzNat.ofNat 2)) (lamRadius a b)) (N - 1))
+    else upMul (ofAzNat (AzNat.ofNat 3)) (upPow (lamRadius a b) N)
   divisor := ofAzNat (AzNat.factorial N)
 
 /-- The bracket at the working precision `W`, if `a + bi` is tiny enough for a few terms. -/
@@ -127,7 +188,7 @@ def lamSeries? (sn : Bool) (a b : AzBigExpFloat) (W : ℕ) : Option (Roundable �
   let r := lamRadius a b
   let k := tinyExtra (expOf r)
   let N := W / k + 7
-  if le r (powerOf2 (AzInt.ofInt (-1))) && decide (8 ≤ k) && decide (N ≤ 40) then
+  if le r (powerOf2 (AzInt.ofInt (-2))) && decide (8 ≤ k) && decide (N ≤ 40) then
     some ((lamSeriesData sn a b N).approx (zero, zero))
   else none
 
@@ -139,40 +200,57 @@ theorem lamSeries?_spec (sn : Bool) (ha : a.isFinite = true) (hb : b.isFinite = 
   simp only [Bool.and_eq_true] at hc
   obtain rfl := Option.some.inj hq
   have hr := lamRadius_spec ha hb
-  have hr2 : 3 * ‖cval a b‖ ≤ 1 / 2 := by
+  have hr2 : 3 * ‖cval a b‖ ≤ 1 / 4 := by
     obtain ⟨v, hv, -, h1⟩ := hr
     have := (le_eq_true_iff hv (toVal_powerOf2 _)).mp hc.1.1
     rw [AzInt.toInt_ofInt] at this
     norm_num at this
     linarith
-  generalize W / tinyExtra (expOf (lamRadius a b)) + 7 = N
+  have hN : 1 ≤ W / tinyExtra (expOf (lamRadius a b)) + 7 := le_add_left (by norm_num)
+  generalize W / tinyExtra (expOf (lamRadius a b)) + 7 = N at hN
   obtain ⟨h1, h2⟩ := lamMono_spec ha hb N N (by omega)
   obtain ⟨h3, h4⟩ := partMono_spec sn h1
-  have h5 : AtLeast (ofAzNat (AzNat.ofNat 3)) (3 : ℝ) := ⟨3, by simpa using toVal_ofAzNat_ofNat 3, by norm_num, le_rfl⟩
-  obtain ⟨T, hT, -, hT2⟩ := h5.mul (hr.pow N)
+  have hc3 : ∀ n : ℕ, AtLeast (ofAzNat (AzNat.ofNat n)) (n : ℝ) := fun n => ⟨n, toVal_ofAzNat_ofNat n, Nat.cast_nonneg n, le_rfl⟩
+  have e2 : ∀ u v : ℂ, partOf sn u - partOf sn v = -partOf sn (v - u) := fun u v => by
+    unfold partOf; cases sn <;> simp
+  obtain ⟨T, hT, hT2⟩ : ∃ T : ℝ, (lamSeriesData sn a b N).rest.toVal = some (T : EReal) ∧
+      |partOf sn ((∑ n ∈ range N, (n ! : ℂ)⁻¹ * cval a b ^ n * dWc n) - lambertW 0 (cval a b))| < T := by
+    unfold lamSeriesData
+    dsimp only
+    by_cases hs : (sn && b.isNormal) = true
+    · rw [ite_eq_left hs]
+      rw [Bool.and_eq_true] at hs
+      obtain ⟨T, hT, -, hT2⟩ := ((hc3 24).mul (atLeast_abs hb)).mul (((hc3 2).mul hr).pow (N - 1))
+      refine ⟨T, hT, lt_of_lt_of_le ?_ hT2⟩
+      have h := abs_im_lambertW_sub_le (z := cval a b) (by linarith) (N - 1)
+      rw [Nat.sub_add_cancel hN] at h
+      rw [show partOf sn = Complex.im by rw [hs.1]; rfl]
+      refine h.trans_lt ?_
+      have h1 : 0 < |fval b| := abs_pos.mpr (fval_normal_ne_zero hs.2)
+      have h2 : 0 < (6 * ‖cval a b‖) ^ (N - 1) := pow_pos (mul_pos (by norm_num) (norm_pos_iff.mpr hz)) _
+      rw [show (cval a b).im = fval b by simp [cval], show ((2 : ℕ) : ℝ) * (3 * ‖cval a b‖) = 6 * ‖cval a b‖ by push_cast; ring]
+      push_cast
+      nlinarith [mul_pos h1 h2]
+    · rw [ite_eq_right hs]
+      obtain ⟨T, hT, -, hT2⟩ := (hc3 3).mul (hr.pow N)
+      refine ⟨T, hT, ((abs_partOf_le sn _).trans (norm_lambertW_sub_le (by linarith) N)).trans_lt (lt_of_lt_of_le ?_ hT2)⟩
+      have : 0 < (3 * ‖cval a b‖) ^ N := pow_pos (mul_pos three_pos (norm_pos_iff.mpr hz)) N
+      push_cast
+      linarith
   have hD := toVal_ofAzNat (AzNat.factorial N)
   rw [AzNat.toNat_factorial] at hD
   have hD0 : (0 : ℝ) < N ! := by exact_mod_cast N.factorial_pos
   have hfor : (lamSeriesData sn a b N).IsFor (partOf sn (lambertW 0 (cval a b))) := by
-    have e0 : lamSeriesData sn a b N = ⟨partMono sn (lamMono a b N N),
-      upMul (ofAzNat (AzNat.ofNat 3)) (upPow (lamRadius a b) N), ofAzNat (AzNat.factorial N)⟩ := rfl
-    rw [e0]
-    unfold SeriesData.IsFor
-    dsimp only
     refine ⟨h3, T, N !, hT, hD, hD0, ?_⟩
+    rw [show (lamSeriesData sn a b N).terms = partMono sn (lamMono a b N N) from rfl]
     have e : realSum (partMono sn (lamMono a b N N)) / N ! = partOf sn (∑ n ∈ range N, (n ! : ℂ)⁻¹ * cval a b ^ n * dWc n) := by
       rw [h4, h2]
       unfold partOf
       cases sn <;> simp only [Bool.false_eq_true, ↓reduceIte]
       · rw [← Complex.ofReal_natCast, Complex.re_ofReal_mul, mul_div_cancel_left₀ _ hD0.ne']
       · rw [← Complex.ofReal_natCast, Complex.im_ofReal_mul, mul_div_cancel_left₀ _ hD0.ne']
-    rw [e]
-    have e2 : ∀ u v : ℂ, partOf sn u - partOf sn v = -partOf sn (v - u) := fun u v => by
-      unfold partOf; cases sn <;> simp
-    rw [e2, abs_neg]
-    refine ((abs_partOf_le sn _).trans (norm_lambertW_sub_le hr2 N)).trans_lt (lt_of_lt_of_le ?_ hT2)
-    have : 0 < (3 * ‖cval a b‖) ^ N := pow_pos (mul_pos three_pos (norm_pos_iff.mpr hz)) N
-    linarith
+    rw [e, e2, abs_neg]
+    exact hT2
   have := hfor.approx_spec (q := (zero, zero)) (y := 0) (δ := 0) ⟨0, 0, by simp, by simp, le_rfl, le_rfl, by simp⟩
   rwa [add_zero] at this
 

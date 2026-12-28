@@ -369,7 +369,8 @@ theorem sign_of_round {x : ℝ} {r : AzBigExpFloat × Ordering} (h : r = roundVa
 /-- The enclosures of a part of `z ^ w₀`, exact if it is rational, and whether it is negative. -/
 def baseEncl (sn : Bool) (z : AzGaussianRat) (h0 : z.toComplex ≠ 0) (w₀ : AzGaussianRat) : (ℕ → Encl) × Bool :=
   (match exactPart? sn z h0 w₀ with
-    | some e => ratPowEncl e
+    -- a huge rational number is not computed
+    | some e => if e.size ≤ 65536 then ratPowEncl e else powRatEncl sn z w₀
     | none => powRatEncl sn z w₀,
     (powRatPart sn z w₀ h0 2 .Nearest).1.isNegative)
 
@@ -382,7 +383,12 @@ theorem baseEncl_spec (sn : Bool) (h0 : z.toComplex ≠ 0) (w₀ : AzGaussianRat
   unfold baseEncl
   dsimp only
   cases hex : exactPart? sn z h0 w₀ with
-  | some e => rw [hex] at h; dsimp only at h ⊢; rw [h]; exact ratPowEncl_eCv e
+  | some e =>
+    rw [hex] at h
+    dsimp only at h ⊢
+    split_ifs
+    · rw [h]; exact ratPowEncl_eCv e
+    · exact powRatEncl_eCv sn h0 w₀
   | none => exact powRatEncl_eCv sn h0 w₀
 
 /-- The enclosures of a part of `z ^ w − z ^ w₀`, where `w₀` is `w` without its extremely small parts. -/
@@ -481,16 +487,18 @@ def ratFloatApprox (sn : Bool) (z : AzGaussianRat) (u v : AzBigExpFloat) (alt : 
   if (roundingPossible r.1 r.2 p mode).isSome then r
   else firstDeciding p mode r [fun _ => alt.map fun a => ratApprox a.1 a.2 w]
 
+theorem ratFloatNear_spec (sn : Bool) (h0 : z.toComplex ≠ 0) (hu : u.isFinite = true) (hv : v.isFinite = true) {w : ℕ} (hw : 64 ≤ w) :
+    IsBracket (listApprox [] (ratFloatEncl sn z u v) w) (partOf sn (z.toComplex ^ (⟨fval u, fval v⟩ : ℂ))) := by
+  obtain ⟨ε, -, hA⟩ := ratFloatEncl_eCv sn h0 hu hv
+  obtain ⟨lv, hv', h1, h2, h3, h4, -⟩ := listApprox_spec (l := []) (fun x hx => by simp at hx) (hA w hw) hw
+  rw [realSum_nil, zero_add] at h3 h4
+  exact ⟨lv, hv', h1, h2, h3, h4⟩
+
 theorem ratFloatApprox_spec (sn : Bool) (h0 : z.toComplex ≠ 0) (hu : u.isFinite = true) (hv : v.isFinite = true)
     (p : ℕ) (mode : RoundingMode) {w : ℕ} (hw : 64 ≤ w) :
     IsBracket (ratFloatApprox sn z u v (tinyAlt sn z h0 u v) p mode w)
       (partOf sn (z.toComplex ^ (⟨fval u, fval v⟩ : ℂ))) := by
-  have near : IsBracket (listApprox [] (ratFloatEncl sn z u v) w)
-      (partOf sn (z.toComplex ^ (⟨fval u, fval v⟩ : ℂ))) := by
-    obtain ⟨ε, -, hA⟩ := ratFloatEncl_eCv sn h0 hu hv
-    obtain ⟨lv, hv', h1, h2, h3, h4, -⟩ := listApprox_spec (l := []) (fun x hx => by simp at hx) (hA w hw) hw
-    rw [realSum_nil, zero_add] at h3 h4
-    exact ⟨lv, hv', h1, h2, h3, h4⟩
+  have near := ratFloatNear_spec sn h0 hu hv hw
   unfold ratFloatApprox
   dsimp only
   split_ifs
@@ -544,7 +552,10 @@ def ratPowFloatPart (sn : Bool) (z : AzGaussianRat) (h0 : z.toComplex ≠ 0) (u 
     match hex : exactTiny? sn z u v with
     | some e => e.round p mode
     | none =>
-      zivLoopCertified (ratFloatApprox sn z u v (tinyAlt sn z h0 u v) p mode) p mode (ratFloatStart u v p)
+      -- usually this decides, without the rational number `z ^ w₀`, which can be huge
+      match zivLoopOpt (listApprox [] (ratFloatEncl sn z u v)) p mode 1 (ratFloatStart u v p) with
+      | some r => r
+      | none => zivLoopCertified (ratFloatApprox sn z u v (tinyAlt sn z h0 u v) p mode) p mode (ratFloatStart u v p)
         (ratFloatApprox_isSome_exists sn h0 hu hv _ p mode
           (by have h := exactTiny?_spec sn h0 hu hv ht; rw [hex] at h; exact h) _
           (by unfold ratFloatStart zivGuardBits; dsimp only; omega))
@@ -565,6 +576,9 @@ theorem ratPowFloatPart_eq (sn : Bool) (h0 : z.toComplex ≠ 0) (hu : u.isFinite
     · next hex =>
       have h := exactTiny?_spec sn h0 hu hv ht
       rw [hex] at h
+      split
+      · next r hr =>
+        exact zivLoopOpt_some (fun w hw => ratFloatNear_spec sn h0 hu hv hw) _ _ (by unfold ratFloatStart zivGuardBits; dsimp only; omega) r hr
       exact zivLoopCertified_eq_threshold' p mode _ _ (not_mem_floatSet_of_irrational p h) _
         (by unfold ratFloatStart zivGuardBits; dsimp only; omega)
         (fun W hW => by

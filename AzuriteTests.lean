@@ -242,14 +242,17 @@ import Azurite.AzComplexBigExpFloat.Tests.InvRecip
 import Azurite.AzComplexBigExpFloat.Tests.InvTrig
 import Azurite.AzComplexBigExpFloat.Tests.LambertW
 import Azurite.AzComplexBigExpFloat.Tests.Ln
+import Azurite.AzComplexBigExpFloat.Tests.LogBase
 import Azurite.AzComplexBigExpFloat.Tests.Polar
 import Azurite.AzComplexBigExpFloat.Tests.Pow
 import Azurite.AzComplexBigExpFloat.Tests.PowAxis
+import Azurite.AzComplexBigExpFloat.Tests.PowBase
 import Azurite.AzComplexBigExpFloat.Tests.PowComplex
 import Azurite.AzComplexBigExpFloat.Tests.PowFloatGaussianRat
 import Azurite.AzComplexBigExpFloat.Tests.PowGaussianRat
 import Azurite.AzComplexBigExpFloat.Tests.PowInt
 import Azurite.AzComplexBigExpFloat.Tests.PowReal
+import Azurite.AzComplexBigExpFloat.Tests.Recip
 import Azurite.AzComplexBigExpFloat.Tests.RecipHyp
 import Azurite.AzComplexBigExpFloat.Tests.RecipTrig
 import Azurite.AzComplexBigExpFloat.Tests.Root
@@ -257,6 +260,7 @@ import Azurite.AzComplexBigExpFloat.Tests.SinCos
 import Azurite.AzComplexBigExpFloat.Tests.SinhCosh
 import Azurite.AzComplexBigExpFloat.Tests.Sqrt
 import Azurite.AzComplexBigExpFloat.Tests.Tan
+import Azurite.AzComplexBigExpFloat.Tests.TreeT
 import Azurite.AzComplexBigExpFloat.Tests.TrigGaussianRat
 import Azurite.AzComplexBigExpFloat.Tests.WrightOmega
 import Azurite.AzComplexFloat.Tests.Agm
@@ -273,10 +277,13 @@ import Azurite.AzComplexFloat.Tests.InvTrig
 import Azurite.AzComplexFloat.Tests.LambertW
 import Azurite.AzComplexFloat.Tests.Limits
 import Azurite.AzComplexFloat.Tests.Ln
+import Azurite.AzComplexFloat.Tests.LogBase
 import Azurite.AzComplexFloat.Tests.Polar
 import Azurite.AzComplexFloat.Tests.Pow
+import Azurite.AzComplexFloat.Tests.PowBase
 import Azurite.AzComplexFloat.Tests.PowFloatGaussianRat
 import Azurite.AzComplexFloat.Tests.PowGaussianRat
+import Azurite.AzComplexFloat.Tests.Recip
 import Azurite.AzComplexFloat.Tests.RecipHyp
 import Azurite.AzComplexFloat.Tests.RecipTrig
 import Azurite.AzComplexFloat.Tests.Root
@@ -285,6 +292,7 @@ import Azurite.AzComplexFloat.Tests.SinhCosh
 import Azurite.AzComplexFloat.Tests.Sqrt
 import Azurite.AzComplexFloat.Tests.Tan
 import Azurite.AzComplexFloat.Tests.ToString
+import Azurite.AzComplexFloat.Tests.TreeT
 import Azurite.AzComplexFloat.Tests.TrigGaussianRat
 import Azurite.AzComplexFloat.Tests.WrightOmega
 import Azurite.AzFloat.Tests.Compound
