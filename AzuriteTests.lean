@@ -227,6 +227,7 @@ import Azurite.AzBigExpFloat.Tests.ToString
 import Azurite.AzBigExpFloat.Tests.TreeT
 import Azurite.AzBigExpFloat.Tests.WrightOmega
 import Azurite.AzBigExpFloat.Tests.WrightOmegaRat
+import Azurite.AzComplexBigExpFloat.Tests.Agm
 import Azurite.AzComplexBigExpFloat.Tests.Arith
 import Azurite.AzComplexBigExpFloat.Tests.Cis
 import Azurite.AzComplexBigExpFloat.Tests.Compound
@@ -256,6 +257,7 @@ import Azurite.AzComplexBigExpFloat.Tests.Sqrt
 import Azurite.AzComplexBigExpFloat.Tests.Tan
 import Azurite.AzComplexBigExpFloat.Tests.TrigGaussianRat
 import Azurite.AzComplexBigExpFloat.Tests.WrightOmega
+import Azurite.AzComplexFloat.Tests.Agm
 import Azurite.AzComplexFloat.Tests.Arith
 import Azurite.AzComplexFloat.Tests.Cis
 import Azurite.AzComplexFloat.Tests.Compound
