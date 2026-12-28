@@ -51,8 +51,8 @@ open AzBigExpFloat
 /-! ### Floats -/
 
 theorem invArgs_float {a b : AzBigExpFloat} (ha : a.isFinite = true) (hb : b.isFinite = true) :
-    InvArgs a b AzBigExpFloat.one (fval a) (fval b) 1 :=
-  ⟨by rw [one_mul]; exact toVal_of_isFinite ha, by rw [one_mul]; exact toVal_of_isFinite hb, toVal_one', one_pos⟩
+    InvArgs a b [AzBigExpFloat.one] (fval a) (fval b) 1 :=
+  ⟨by rw [one_mul]; exact toVal_of_isFinite ha, by rw [one_mul]; exact toVal_of_isFinite hb, ListV.single toVal_one', one_pos⟩
 
 /-- `f`, or for `neg` its negative, rounded. -/
 def signedBy (neg : Bool) (f : RoundingMode → AzBigExpFloat × Ordering) (mode : RoundingMode) : AzBigExpFloat × Ordering :=
@@ -61,7 +61,7 @@ def signedBy (neg : Bool) (f : RoundingMode → AzBigExpFloat × Ordering) (mode
 /-- The real part of `asin (a + bi)`. -/
 def asinReRound (a b : AzBigExpFloat) (p : Nat) [NeZero p] (mode : RoundingMode) : AzBigExpFloat × Ordering :=
   if h : a.isNormal = true ∧ b.isNormal = true then
-    signedBy a.isNegative (fun m => invPartRound .asinRe a b AzBigExpFloat.one
+    signedBy a.isNegative (fun m => invPartRound .asinRe a b [AzBigExpFloat.one]
       ⟨_, _, _, invArgs_float ((isNormal_iff_isFinite_ne_zero a).mp h.1).1 ((isNormal_iff_isFinite_ne_zero b).mp h.2).1,
         fval_normal_ne_zero h.1, fval_normal_ne_zero h.2⟩ p m) mode
   else if a.isZero then (.zero, .eq)
@@ -72,7 +72,7 @@ def asinReRound (a b : AzBigExpFloat) (p : Nat) [NeZero p] (mode : RoundingMode)
 /-- The real part of `acos (a + bi)`. -/
 def acosReRound (a b : AzBigExpFloat) (p : Nat) [NeZero p] (mode : RoundingMode) : AzBigExpFloat × Ordering :=
   if h : a.isNormal = true ∧ b.isNormal = true then
-    invPartRound .acosRe a b AzBigExpFloat.one
+    invPartRound .acosRe a b [AzBigExpFloat.one]
       ⟨_, _, _, invArgs_float ((isNormal_iff_isFinite_ne_zero a).mp h.1).1 ((isNormal_iff_isFinite_ne_zero b).mp h.2).1,
         fval_normal_ne_zero h.1, fval_normal_ne_zero h.2⟩ p mode
   else if a.isZero then piDiv2PrecRound p mode
@@ -84,7 +84,7 @@ def acosReRound (a b : AzBigExpFloat) (p : Nat) [NeZero p] (mode : RoundingMode)
 /-- The imaginary part of `asin (a + bi)`, the negative of that of `acos (a + bi)`. -/
 def asinImRound (a b : AzBigExpFloat) (p : Nat) [NeZero p] (mode : RoundingMode) : AzBigExpFloat × Ordering :=
   if h : a.isFinite = true ∧ b.isNormal = true then
-    signedBy b.isNegative (fun m => invPartRound .asinIm a b AzBigExpFloat.one
+    signedBy b.isNegative (fun m => invPartRound .asinIm a b [AzBigExpFloat.one]
       ⟨_, _, _, invArgs_float h.1 ((isNormal_iff_isFinite_ne_zero b).mp h.2).1, fval_normal_ne_zero h.2⟩ p m) mode
   else if a.isInfinite || b.isInfinite then (.infinity (!b.isNegative), .eq)
   else if a.isFinite && b.isZero then
@@ -94,7 +94,7 @@ def asinImRound (a b : AzBigExpFloat) (p : Nat) [NeZero p] (mode : RoundingMode)
 /-- The real part of `atan (a + bi)`. -/
 def atanReRound (a b : AzBigExpFloat) (p : Nat) [NeZero p] (mode : RoundingMode) : AzBigExpFloat × Ordering :=
   if h : a.isNormal = true ∧ b.isFinite = true then
-    signedBy a.isNegative (fun m => invPartRound .atanRe a b AzBigExpFloat.one
+    signedBy a.isNegative (fun m => invPartRound .atanRe a b [AzBigExpFloat.one]
       ⟨_, _, _, invArgs_float ((isNormal_iff_isFinite_ne_zero a).mp h.1).1 h.2, fval_normal_ne_zero h.1⟩ p m) mode
   else if a.isInfinite || (!a.isNaN && b.isInfinite) then signedRound (!a.isNegative) piDiv2PrecRound p mode
   else if a.isZero && b.isFinite then
@@ -123,7 +123,7 @@ theorem invOk_atanIm {a b : AzBigExpFloat} (ha : a.isFinite = true) (hb : b.isNo
 /-- The imaginary part of `atan (a + bi)`. -/
 def atanImRound (a b : AzBigExpFloat) (p : Nat) [NeZero p] (mode : RoundingMode) : AzBigExpFloat × Ordering :=
   if h : a.isFinite = true ∧ b.isNormal = true ∧ (a.isZero && eqIEEE b.abs AzBigExpFloat.one) = false then
-    signedBy b.isNegative (fun m => invPartRound .atanIm a b AzBigExpFloat.one
+    signedBy b.isNegative (fun m => invPartRound .atanIm a b [AzBigExpFloat.one]
       ⟨_, _, _, invArgs_float h.1 ((isNormal_iff_isFinite_ne_zero b).mp h.2.1).1, invOk_atanIm h.1 h.2.1 h.2.2⟩ p m) mode
   else if a.isInfinite || b.isInfinite || b.isZero then (.zero, .eq)
   else if a.isFinite && b.isNormal then (.infinity (!b.isNegative), .eq)
@@ -157,9 +157,9 @@ def atanPrecRound (z : AzComplexBigExpFloat) (pRe pIm : Nat) (mRe mIm : Rounding
 
 /-- The numerators and the denominator of a Gaussian rational as floats. -/
 theorem invArgs_rat (w : AzGaussianRat) :
-    InvArgs (.ofAzInt w.num.re) (.ofAzInt w.num.im) (.ofAzNat w.den) w.toComplex.re w.toComplex.im w.den.toNat := by
+    InvArgs (.ofAzInt w.num.re) (.ofAzInt w.num.im) [.ofAzNat w.den] w.toComplex.re w.toComplex.im w.den.toNat := by
   have hd := den_pos w
-  refine ⟨?_, ?_, toVal_ofAzNat _, hd⟩
+  refine ⟨?_, ?_, ListV.single (toVal_ofAzNat _), hd⟩
   · rw [toVal_ofAzInt, toComplex_re_eq, mul_div_cancel₀ _ hd.ne']
   · rw [toVal_ofAzInt, toComplex_im_eq, mul_div_cancel₀ _ hd.ne']
 
@@ -174,7 +174,7 @@ theorem im_ne_zero_of_num {w : AzGaussianRat} (h : w.im.num ≠ 0) : w.toComplex
 /-- `invVal k w`, for a Gaussian rational. -/
 def invRatRound (k : InvKind) (w : AzGaussianRat) (h : InvOk k w.toComplex.re w.toComplex.im) (p : Nat) [NeZero p]
     (mode : RoundingMode) : AzBigExpFloat × Ordering :=
-  invPartRound k (.ofAzInt w.num.re) (.ofAzInt w.num.im) (.ofAzNat w.den) ⟨_, _, _, invArgs_rat w, h⟩ p mode
+  invPartRound k (.ofAzInt w.num.re) (.ofAzInt w.num.im) [.ofAzNat w.den] ⟨_, _, _, invArgs_rat w, h⟩ p mode
 
 /-- The real part of `asin w`. -/
 def asinRatReRound (w : AzGaussianRat) (p : Nat) [NeZero p] (mode : RoundingMode) : AzBigExpFloat × Ordering :=

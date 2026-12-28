@@ -11,10 +11,14 @@ import Azurite.Oracle.AzBigExponentFloat
 import Azurite.Oracle.AzGaussianRat
 import Azurite.AzComplexBigExpFloat.SinhCosh
 import Azurite.AzComplexFloat.Arith
+import Azurite.AzComplexFloat.Cis
 import Azurite.AzComplexFloat.Compound
 import Azurite.AzComplexFloat.Exp
 import Azurite.AzComplexFloat.GaussianRat
 import Azurite.AzComplexFloat.GaussianRatPow
+import Azurite.AzComplexFloat.InvHyp
+import Azurite.AzComplexFloat.InvRecip
+import Azurite.AzComplexFloat.InvTrig
 import Azurite.AzComplexFloat.Ln
 import Azurite.AzComplexFloat.Polar
 import Azurite.AzComplexFloat.Pow
@@ -605,6 +609,42 @@ def complexFloatTable : List (ComplexOp complexFloatKind) := [
   unaryOp ["sech"] AzComplexFloat.sechPrecRound,
   unaryOp ["csch"] AzComplexFloat.cschPrecRound,
   unaryOp ["coth"] AzComplexFloat.cothPrecRound,
+  unaryOp ["asin"] AzComplexFloat.asinPrecRound,
+  ratOp ["asin_gaussian_rational"] AzComplexFloat.asinGaussianRatPrecRound,
+  unaryOp ["acos"] AzComplexFloat.acosPrecRound,
+  ratOp ["acos_gaussian_rational"] AzComplexFloat.acosGaussianRatPrecRound,
+  unaryOp ["atan"] AzComplexFloat.atanPrecRound,
+  ratOp ["atan_gaussian_rational"] AzComplexFloat.atanGaussianRatPrecRound,
+  unaryOp ["asinh"] AzComplexFloat.asinhPrecRound,
+  ratOp ["asinh_gaussian_rational"] AzComplexFloat.asinhGaussianRatPrecRound,
+  unaryOp ["acosh"] AzComplexFloat.acoshPrecRound,
+  ratOp ["acosh_gaussian_rational"] AzComplexFloat.acoshGaussianRatPrecRound,
+  unaryOp ["atanh"] AzComplexFloat.atanhPrecRound,
+  ratOp ["atanh_gaussian_rational"] AzComplexFloat.atanhGaussianRatPrecRound,
+  unaryOp ["acsc"] AzComplexFloat.acscPrecRound,
+  ratOp ["acsc_gaussian_rational"] AzComplexFloat.acscGaussianRatPrecRound,
+  unaryOp ["asec"] AzComplexFloat.asecPrecRound,
+  ratOp ["asec_gaussian_rational"] AzComplexFloat.asecGaussianRatPrecRound,
+  unaryOp ["acot"] AzComplexFloat.acotPrecRound,
+  ratOp ["acot_gaussian_rational"] AzComplexFloat.acotGaussianRatPrecRound,
+  unaryOp ["acsch"] AzComplexFloat.acschPrecRound,
+  ratOp ["acsch_gaussian_rational"] AzComplexFloat.acschGaussianRatPrecRound,
+  unaryOp ["asech"] AzComplexFloat.asechPrecRound,
+  ratOp ["asech_gaussian_rational"] AzComplexFloat.asechGaussianRatPrecRound,
+  unaryOp ["acoth"] AzComplexFloat.acothPrecRound,
+  ratOp ["acoth_gaussian_rational"] AzComplexFloat.acothGaussianRatPrecRound,
+  complexOp ["cis"] [.float] fun
+    | [.float x] => some (AzComplexFloat.cisPrecRound x) | _ => none,
+  complexOp ["cis_rational"] [.rational] fun
+    | [.rational x] => some (AzComplexFloat.cisRatPrecRound x) | _ => none,
+  complexOp ["cis_pi"] [.float] fun
+    | [.float x] => some (AzComplexFloat.cisPiPrecRound x) | _ => none,
+  complexOp ["cis_pi_rational"] [.rational] fun
+    | [.rational x] => some (AzComplexFloat.cisPiRatPrecRound x) | _ => none,
+  complexOp ["cis_with_period"] [.float, .period] fun
+    | [.float x, .period u] => some (AzComplexFloat.cisWithPeriodPrecRound x u) | _ => none,
+  complexOp ["cis_with_period_rational"] [.rational, .period] fun
+    | [.rational x, .period u] => some (AzComplexFloat.cisRatWithPeriodPrecRound x u) | _ => none,
   unaryOp ["sinh"] AzComplexFloat.sinhPrecRound,
   unaryOp ["cosh"] AzComplexFloat.coshPrecRound,
   pairOp ["sin_cos"] AzComplexFloat.sinCosPrecRound,
@@ -752,6 +792,42 @@ def complexBigExponentFloatTable : List (ComplexOp complexBigExponentFloatKind) 
   unaryOp ["sech"] AzComplexBigExpFloat.sechPrecRound,
   unaryOp ["csch"] AzComplexBigExpFloat.cschPrecRound,
   unaryOp ["coth"] AzComplexBigExpFloat.cothPrecRound,
+  unaryOp ["asin"] AzComplexBigExpFloat.asinPrecRound,
+  ratOp ["asin_gaussian_rational"] AzComplexBigExpFloat.asinGaussianRatPrecRound,
+  unaryOp ["acos"] AzComplexBigExpFloat.acosPrecRound,
+  ratOp ["acos_gaussian_rational"] AzComplexBigExpFloat.acosGaussianRatPrecRound,
+  unaryOp ["atan"] AzComplexBigExpFloat.atanPrecRound,
+  ratOp ["atan_gaussian_rational"] AzComplexBigExpFloat.atanGaussianRatPrecRound,
+  unaryOp ["asinh"] AzComplexBigExpFloat.asinhPrecRound,
+  ratOp ["asinh_gaussian_rational"] AzComplexBigExpFloat.asinhGaussianRatPrecRound,
+  unaryOp ["acosh"] AzComplexBigExpFloat.acoshPrecRound,
+  ratOp ["acosh_gaussian_rational"] AzComplexBigExpFloat.acoshGaussianRatPrecRound,
+  unaryOp ["atanh"] AzComplexBigExpFloat.atanhPrecRound,
+  ratOp ["atanh_gaussian_rational"] AzComplexBigExpFloat.atanhGaussianRatPrecRound,
+  unaryOp ["acsc"] AzComplexBigExpFloat.acscPrecRound,
+  ratOp ["acsc_gaussian_rational"] AzComplexBigExpFloat.acscGaussianRatPrecRound,
+  unaryOp ["asec"] AzComplexBigExpFloat.asecPrecRound,
+  ratOp ["asec_gaussian_rational"] AzComplexBigExpFloat.asecGaussianRatPrecRound,
+  unaryOp ["acot"] AzComplexBigExpFloat.acotPrecRound,
+  ratOp ["acot_gaussian_rational"] AzComplexBigExpFloat.acotGaussianRatPrecRound,
+  unaryOp ["acsch"] AzComplexBigExpFloat.acschPrecRound,
+  ratOp ["acsch_gaussian_rational"] AzComplexBigExpFloat.acschGaussianRatPrecRound,
+  unaryOp ["asech"] AzComplexBigExpFloat.asechPrecRound,
+  ratOp ["asech_gaussian_rational"] AzComplexBigExpFloat.asechGaussianRatPrecRound,
+  unaryOp ["acoth"] AzComplexBigExpFloat.acothPrecRound,
+  ratOp ["acoth_gaussian_rational"] AzComplexBigExpFloat.acothGaussianRatPrecRound,
+  complexOp ["cis"] [.float] fun
+    | [.float x] => some (AzComplexBigExpFloat.cisPrecRound x) | _ => none,
+  complexOp ["cis_rational"] [.rational] fun
+    | [.rational x] => some (AzComplexBigExpFloat.cisRatPrecRound x) | _ => none,
+  complexOp ["cis_pi"] [.float] fun
+    | [.float x] => some (AzComplexBigExpFloat.cisPiPrecRound x) | _ => none,
+  complexOp ["cis_pi_rational"] [.rational] fun
+    | [.rational x] => some (AzComplexBigExpFloat.cisPiRatPrecRound x) | _ => none,
+  complexOp ["cis_with_period"] [.float, .period] fun
+    | [.float x, .period u] => some (AzComplexBigExpFloat.cisWithPeriodPrecRound x u) | _ => none,
+  complexOp ["cis_with_period_rational"] [.rational, .period] fun
+    | [.rational x, .period u] => some (AzComplexBigExpFloat.cisRatWithPeriodPrecRound x u) | _ => none,
   unaryOp ["sinh"] AzComplexBigExpFloat.sinhPrecRound,
   unaryOp ["cosh"] AzComplexBigExpFloat.coshPrecRound,
   pairOp ["sin_cos"] AzComplexBigExpFloat.sinCosPrecRound,

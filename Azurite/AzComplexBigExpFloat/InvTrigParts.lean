@@ -17,9 +17,9 @@ public import Azurite.Theory.Transcendental.InverseTrig
 /-!
 # The parts of `arcsin z`, `arccos z` and `arctan z` for finite `z = x + yi`
 
-Five real functions of `x = a/d` and `y = b/d`, for floats `a`, `b` and `d > 0`, so that Gaussian rationals `(a + bi)/d` are
-included: the real parts of the three functions (`asinRe`, `acosRe`, `atanRe`) and the imaginary parts of `arcsin` and
-`arctan` (`asinIm`, `atanIm`; that of `arccos` is the negative of that of `arcsin`).  `invPartRound k a b d` is the value `invVal k x y`,
+Five real functions of `x = a/d` and `y = b/d`, for floats `a`, `b` and the exact sum `d > 0` of a list of floats, so that Gaussian
+rationals `(a + bi)/d` and the numbers `z/|z|² = 1/conj z` are included, without forming a long `d = a² + b²`: the real parts of the three functions (`asinRe`, `acosRe`, `atanRe`) and the imaginary parts of `arcsin` and
+`arctan` (`asinIm`, `atanIm`; that of `arccos` is the negative of that of `arcsin`).  `invPartRound k a b ds` is the value `invVal k x y`,
 correctly rounded (`invPartRound_eq`), without fuel: the values are irrational (`Theory/Transcendental/InverseTrig.lean`).
 
 **Formulas.**  With `h = x² + y² − 1` and `R = |h| + √(h² + 4y²)`, the larger one of `δ` and `γ` is `√(R/2)` (`δ` for `h ≥ 0`), and the
@@ -240,23 +240,68 @@ theorem ListV.isNeg {l : List AzBigExpFloat} {v : ℝ} (hl : ListV l v) : sumIsN
   have : NeZero 2 := ⟨by norm_num⟩
   exact isNegative_sum h1 2
 
+/-- The terms `t x`. -/
+def scaleL (t : AzBigExpFloat) (l : List AzBigExpFloat) : List AzBigExpFloat := l.map (exactMul t)
+
+/-- The terms `−x`. -/
+def negL (l : List AzBigExpFloat) : List AzBigExpFloat := l.map (-·)
+
+/-- The products of the terms. -/
+def mulL : List AzBigExpFloat → List AzBigExpFloat → List AzBigExpFloat
+  | [], _ => []
+  | x :: l, m => scaleL x m ++ mulL l m
+
+theorem ListV.single {x : AzBigExpFloat} {u : ℝ} (hx : x.toVal = some (u : EReal)) : ListV [x] u :=
+  (ListV.cons hx ListV.nil).congr (add_zero u)
+
+theorem ListV.append {l m : List AzBigExpFloat} {u v : ℝ} (hl : ListV l u) (hm : ListV m v) : ListV (l ++ m) (u + v) :=
+  ⟨fun x hx => (List.mem_append.mp hx).elim (hl.1 x) (hm.1 x), by
+    rw [← hl.2, ← hm.2]; unfold realSum; rw [List.map_append, List.sum_append]⟩
+
+theorem ListV.scale {t : AzBigExpFloat} {l : List AzBigExpFloat} {τ v : ℝ} (ht : t.toVal = some (τ : EReal)) (hl : ListV l v) :
+    ListV (scaleL t l) (τ * v) := by
+  induction l generalizing v with
+  | nil => rw [← hl.2, realSum_nil, mul_zero]; exact ListV.nil
+  | cons x l ih =>
+    have hx := toVal_of_isFinite (hl.1 x List.mem_cons_self)
+    have h := ListV.cons (toVal_exactMul_coe ht hx) (ih ⟨fun y hy => hl.1 y (List.mem_cons_of_mem _ hy), rfl⟩)
+    refine h.congr ?_
+    rw [← hl.2, realSum_cons, mul_add]
+
+theorem ListV.neg {l : List AzBigExpFloat} {v : ℝ} (hl : ListV l v) : ListV (negL l) (-v) := by
+  induction l generalizing v with
+  | nil => rw [← hl.2, realSum_nil, neg_zero]; exact ListV.nil
+  | cons x l ih =>
+    have hx := toVal_of_isFinite (hl.1 x List.mem_cons_self)
+    have h := ListV.cons (toVal_neg_of_coe hx) (ih ⟨fun y hy => hl.1 y (List.mem_cons_of_mem _ hy), rfl⟩)
+    refine h.congr ?_
+    rw [← hl.2, realSum_cons, neg_add]
+
+theorem ListV.mul {l m : List AzBigExpFloat} {u v : ℝ} (hl : ListV l u) (hm : ListV m v) : ListV (mulL l m) (u * v) := by
+  induction l generalizing u with
+  | nil => rw [← hl.2, realSum_nil, zero_mul]; exact ListV.nil
+  | cons x l ih =>
+    have hx := toVal_of_isFinite (hl.1 x List.mem_cons_self)
+    refine ((ListV.scale hx hm).append (ih ⟨fun y hy => hl.1 y (List.mem_cons_of_mem _ hy), rfl⟩)).congr ?_
+    rw [← hl.2, realSum_cons, add_mul]
+
 /-! ### `|c| + √(c² + 4e²)` -/
 
-/-- `|c| + √(c² + 4e²)` for the sum `c` of a list and a float `e ≠ 0`. -/
-def invRoot (l : List AzBigExpFloat) (e : AzBigExpFloat) (w : ℕ) : Encl :=
+/-- `|c| + √(c² + 4e²)` for the sum `c` of a list and enclosures of `e > 0`. -/
+def invRoot (l : List AzBigExpFloat) (e : ℕ → Encl) (w : ℕ) : Encl :=
   let q := absSumEncl l w
-  let u := ptEncl (exactMul (exactMul two e) (exactMul two e))
+  let f := Encl.mul w (ptEncl two) (e w)
+  let u := Encl.mul w f f
   if q.1.isZero then Encl.sqrt w u else Encl.add w q (Encl.sqrt w (Encl.add w (Encl.mul w q q) u))
 
 theorem RCv.of_eq {A B : ℕ → Encl} {x : ℝ} (hB : RCv B x) (h : ∀ w, 64 ≤ w → A w = B w) : RCv A x := by
   obtain ⟨C, hC, h1⟩ := hB
   exact ⟨C, hC, fun w hw => by rw [h w hw]; exact h1 w hw⟩
 
-theorem invRoot_rcv {l : List AzBigExpFloat} {e : AzBigExpFloat} {c ev : ℝ} (hl : ListV l c) (he : e.toVal = some (ev : EReal))
-    (h0 : ev ≠ 0) : RCv (invRoot l e) (|c| + √(c ^ 2 + (2 * ev) ^ 2)) := by
+theorem invRoot_rcv {l : List AzBigExpFloat} {e : ℕ → Encl} {c ev : ℝ} (hl : ListV l c) (he : RCv e ev) : RCv (invRoot l e) (|c| + √(c ^ 2 + (2 * ev) ^ 2)) := by
   obtain ⟨hf, hs⟩ := hl
-  have h2e := toVal_exactMul_coe toVal_two' he
-  have hu := RCv.exact (toVal_exactMul_coe h2e h2e) (mul_self_pos.mpr (by positivity))
+  have h2e := (RCv.exact toVal_two' two_pos).mul he
+  have hu := h2e.mul h2e
   rcases eq_or_ne c 0 with hc | hc
   · refine RCv.of_eq (hu.sqrt.congr ?_) fun w hw => ?_
     · rw [hc, abs_zero, zero_add, ← sq]; congr 1; ring
@@ -284,37 +329,42 @@ theorem invRoot_rcv {l : List AzBigExpFloat} {e : AzBigExpFloat} {c ev : ℝ} (h
 
 /-! ### `δ`, `γ`, `α` and `β` -/
 
-/-- Terms with the sum `a² + b² − d² = d² (x² + y² − 1)`, for `x = a/d` and `y = b/d`. -/
-def invTerms (a b d : AzBigExpFloat) : List AzBigExpFloat := [exactMul a a, exactMul b b, -exactMul d d]
+/-- Terms with the sum `a² + b² − d² = d² (x² + y² − 1)`, for `x = a/d` and `y = b/d`, where `d` is the sum of `ds`. -/
+def invTerms (a b : AzBigExpFloat) (ds : List AzBigExpFloat) : List AzBigExpFloat :=
+  exactMul a a :: exactMul b b :: negL (mulL ds ds)
 
 /-- The larger one of `dδ` and `dγ`. -/
-def invBig (a b d : AzBigExpFloat) (w : ℕ) : Encl :=
-  Encl.sqrt w (Encl.half (invRoot (invTerms a b d) (exactMul b d) w))
+def invBig (a b : AzBigExpFloat) (ds : List AzBigExpFloat) (w : ℕ) : Encl :=
+  Encl.sqrt w (Encl.half (invRoot (invTerms a b ds) (sumEncl (scaleL b.abs ds)) w))
 
 /-- The smaller one, from `δγ = |y|`. -/
-def invSmall (a b d : AzBigExpFloat) (w : ℕ) : Encl := Encl.div w (ptEncl (exactMul b.abs d)) (invBig a b d w)
+def invSmall (a b : AzBigExpFloat) (ds : List AzBigExpFloat) (w : ℕ) : Encl :=
+  Encl.div w (sumEncl (scaleL b.abs ds) w) (invBig a b ds w)
 
 /-- `dδ`. -/
-def deltaEncl (a b d : AzBigExpFloat) : ℕ → Encl := if sumIsNeg (invTerms a b d) then invSmall a b d else invBig a b d
+def deltaEncl (a b : AzBigExpFloat) (ds : List AzBigExpFloat) : ℕ → Encl :=
+  if sumIsNeg (invTerms a b ds) then invSmall a b ds else invBig a b ds
 
 /-- `dγ`. -/
-def gammaEncl (a b d : AzBigExpFloat) : ℕ → Encl := if sumIsNeg (invTerms a b d) then invBig a b d else invSmall a b d
+def gammaEncl (a b : AzBigExpFloat) (ds : List AzBigExpFloat) : ℕ → Encl :=
+  if sumIsNeg (invTerms a b ds) then invBig a b ds else invSmall a b ds
 
 /-- `dα`. -/
-def alphaEncl (a b d : AzBigExpFloat) (w : ℕ) : Encl :=
-  let q := deltaEncl a b d w
-  Encl.sqrt w (Encl.add w (Encl.mul w q q) (ptEncl (exactMul d d)))
+def alphaEncl (a b : AzBigExpFloat) (ds : List AzBigExpFloat) (w : ℕ) : Encl :=
+  let q := deltaEncl a b ds w
+  Encl.sqrt w (Encl.add w (Encl.mul w q q) (sumEncl (mulL ds ds) w))
 
 /-- `d|β|`. -/
-def betaEncl (a b d : AzBigExpFloat) (w : ℕ) : Encl := Encl.div w (ptEncl (exactMul a.abs d)) (alphaEncl a b d w)
+def betaEncl (a b : AzBigExpFloat) (ds : List AzBigExpFloat) (w : ℕ) : Encl :=
+  Encl.div w (sumEncl (scaleL a.abs ds) w) (alphaEncl a b ds w)
 
-variable {a b d t : AzBigExpFloat} {A B D x y : ℝ}
+variable {a b t : AzBigExpFloat} {ds : List AzBigExpFloat} {A B D x y : ℝ}
 
-/-- `a`, `b` and `d > 0` have the values `dx`, `dy` and `d`. -/
-structure InvArgs (a b d : AzBigExpFloat) (x y D : ℝ) : Prop where
+/-- `a`, `b` and the sum `d > 0` of `ds` have the values `dx`, `dy` and `d`. -/
+structure InvArgs (a b : AzBigExpFloat) (ds : List AzBigExpFloat) (x y D : ℝ) : Prop where
   ha : a.toVal = some ((D * x : ℝ) : EReal)
   hb : b.toVal = some ((D * y : ℝ) : EReal)
-  hd : d.toVal = some (D : EReal)
+  hd : ListV ds D
   h0 : 0 < D
 
 theorem toVal_abs_coe {x : AzBigExpFloat} {v : ℝ} (h : x.toVal = some (v : EReal)) : x.abs.toVal = some ((|v| : ℝ) : EReal) := by
@@ -322,15 +372,15 @@ theorem toVal_abs_coe {x : AzBigExpFloat} {v : ℝ} (h : x.toVal = some (v : ERe
 
 namespace InvArgs
 
-variable (h : InvArgs a b d x y D)
+variable (h : InvArgs a b ds x y D)
 
 include h
 
-theorem absA : (exactMul a.abs d).toVal = some ((D ^ 2 * |x| : ℝ) : EReal) := by
-  rw [toVal_exactMul_coe (toVal_abs_coe h.ha) h.hd, abs_mul, abs_of_pos h.h0]; congr 2; ring
+theorem absA : ListV (scaleL a.abs ds) (D ^ 2 * |x|) :=
+  (ListV.scale (toVal_abs_coe h.ha) h.hd).congr (by rw [abs_mul, abs_of_pos h.h0]; ring)
 
-theorem absB : (exactMul b.abs d).toVal = some ((D ^ 2 * |y| : ℝ) : EReal) := by
-  rw [toVal_exactMul_coe (toVal_abs_coe h.hb) h.hd, abs_mul, abs_of_pos h.h0]; congr 2; ring
+theorem absB : ListV (scaleL b.abs ds) (D ^ 2 * |y|) :=
+  (ListV.scale (toVal_abs_coe h.hb) h.hd).congr (by rw [abs_mul, abs_of_pos h.h0]; ring)
 
 theorem aa : (exactMul a a).toVal = some ((D ^ 2 * x ^ 2 : ℝ) : EReal) := by
   rw [toVal_exactMul_coe h.ha h.ha]; congr 2; ring
@@ -338,13 +388,12 @@ theorem aa : (exactMul a a).toVal = some ((D ^ 2 * x ^ 2 : ℝ) : EReal) := by
 theorem bb : (exactMul b b).toVal = some ((D ^ 2 * y ^ 2 : ℝ) : EReal) := by
   rw [toVal_exactMul_coe h.hb h.hb]; congr 2; ring
 
-theorem dd : (exactMul d d).toVal = some ((D ^ 2 : ℝ) : EReal) := by
-  rw [toVal_exactMul_coe h.hd h.hd]; congr 2; ring
+theorem dd : ListV (mulL ds ds) (D ^ 2) := (h.hd.mul h.hd).congr (by ring)
 
-theorem terms : ListV (invTerms a b d) (D ^ 2 * (x ^ 2 + y ^ 2 - 1)) :=
-  (ListV.cons h.aa (ListV.cons h.bb (ListV.cons (toVal_neg_of_coe h.dd) ListV.nil))).congr (by ring)
+theorem terms : ListV (invTerms a b ds) (D ^ 2 * (x ^ 2 + y ^ 2 - 1)) :=
+  (ListV.cons h.aa (ListV.cons h.bb h.dd.neg)).congr (by ring)
 
-theorem isNeg : sumIsNeg (invTerms a b d) = true ↔ x ^ 2 + y ^ 2 - 1 < 0 := by
+theorem isNeg : sumIsNeg (invTerms a b ds) = true ↔ x ^ 2 + y ^ 2 - 1 < 0 := by
   rw [h.terms.isNeg, mul_neg_iff]
   have := pow_pos h.h0 2
   constructor
@@ -352,13 +401,12 @@ theorem isNeg : sumIsNeg (invTerms a b d) = true ↔ x ^ 2 + y ^ 2 - 1 < 0 := by
     exacts [h1.2, by linarith]
   · exact fun h1 => Or.inl ⟨this, h1⟩
 
-theorem big (hy : y ≠ 0) : RCv (invBig a b d) (D * if x ^ 2 + y ^ 2 - 1 < 0 then invGamma x y else invDelta x y) := by
+theorem big (hy : y ≠ 0) : RCv (invBig a b ds) (D * if x ^ 2 + y ^ 2 - 1 < 0 then invGamma x y else invDelta x y) := by
   have hD := h.h0
-  have e : (exactMul b d).toVal = some ((D ^ 2 * y : ℝ) : EReal) := by rw [toVal_exactMul_coe h.hb h.hd]; congr 2; ring
-  refine (invRoot_rcv h.terms e (by positivity)).half.sqrt.congr ?_
-  have e1 : √((D ^ 2 * (x ^ 2 + y ^ 2 - 1)) ^ 2 + (2 * (D ^ 2 * y)) ^ 2) = D ^ 2 * invD x y := by
-    rw [show (D ^ 2 * (x ^ 2 + y ^ 2 - 1)) ^ 2 + (2 * (D ^ 2 * y)) ^ 2
-      = (D ^ 2) ^ 2 * ((x ^ 2 + y ^ 2 - 1) ^ 2 + 4 * y ^ 2) by ring, Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)]
+  refine (invRoot_rcv h.terms (h.absB.rcv (by positivity))).half.sqrt.congr ?_
+  have e1 : √((D ^ 2 * (x ^ 2 + y ^ 2 - 1)) ^ 2 + (2 * (D ^ 2 * |y|)) ^ 2) = D ^ 2 * invD x y := by
+    rw [show (D ^ 2 * (x ^ 2 + y ^ 2 - 1)) ^ 2 + (2 * (D ^ 2 * |y|)) ^ 2
+      = (D ^ 2) ^ 2 * ((x ^ 2 + y ^ 2 - 1) ^ 2 + 4 * |y| ^ 2) by ring, sq_abs, Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)]
     rfl
   rw [e1, abs_mul, abs_of_pos (by positivity : 0 < D ^ 2)]
   have e2 : ∀ s : ℝ, √((D ^ 2 * s + D ^ 2 * invD x y) / 2) = D * √((invD x y + s) / 2) := fun s => by
@@ -369,15 +417,15 @@ theorem big (hy : y ≠ 0) : RCv (invBig a b d) (D * if x ^ 2 + y ^ 2 - 1 < 0 th
   · rw [abs_of_neg hc, ← sub_eq_add_neg]; rfl
   · rw [abs_of_nonneg (not_lt.mp hc)]; rfl
 
-theorem small (hy : y ≠ 0) : RCv (invSmall a b d) (D * if x ^ 2 + y ^ 2 - 1 < 0 then invDelta x y else invGamma x y) := by
+theorem small (hy : y ≠ 0) : RCv (invSmall a b ds) (D * if x ^ 2 + y ^ 2 - 1 < 0 then invDelta x y else invGamma x y) := by
   have hD := h.h0
-  refine ((RCv.exact h.absB (by positivity)).div (h.big hy)).congr ?_
+  refine ((h.absB.rcv (by positivity)).div (h.big hy)).congr ?_
   have := invDelta_mul_invGamma x y
   obtain ⟨g1, g2⟩ := invGamma_ne_zero hy x
   rw [← this]
   split_ifs <;> field_simp
 
-theorem delta (hy : y ≠ 0) : RCv (deltaEncl a b d) (D * invDelta x y) := by
+theorem delta (hy : y ≠ 0) : RCv (deltaEncl a b ds) (D * invDelta x y) := by
   have h1 := h.big hy
   have h2 := h.small hy
   unfold deltaEncl
@@ -385,7 +433,7 @@ theorem delta (hy : y ≠ 0) : RCv (deltaEncl a b d) (D * invDelta x y) := by
   · rw [ite_eq_left hc] at h1 h2; rwa [ite_eq_left (h.isNeg.mpr hc)]
   · rw [ite_eq_right hc] at h1 h2; rwa [ite_eq_right (fun h' => hc (h.isNeg.mp h'))]
 
-theorem gamma (hy : y ≠ 0) : RCv (gammaEncl a b d) (D * invGamma x y) := by
+theorem gamma (hy : y ≠ 0) : RCv (gammaEncl a b ds) (D * invGamma x y) := by
   have h1 := h.big hy
   have h2 := h.small hy
   unfold gammaEncl
@@ -393,17 +441,17 @@ theorem gamma (hy : y ≠ 0) : RCv (gammaEncl a b d) (D * invGamma x y) := by
   · rw [ite_eq_left hc] at h1 h2; rwa [ite_eq_left (h.isNeg.mpr hc)]
   · rw [ite_eq_right hc] at h1 h2; rwa [ite_eq_right (fun h' => hc (h.isNeg.mp h'))]
 
-theorem alpha (hy : y ≠ 0) : RCv (alphaEncl a b d) (D * invAlpha x y) := by
+theorem alpha (hy : y ≠ 0) : RCv (alphaEncl a b ds) (D * invAlpha x y) := by
   have hD := h.h0
   have h1 := h.delta hy
-  refine (((h1.mul h1).add (RCv.exact h.dd (by positivity))).sqrt).congr ?_
+  refine (((h1.mul h1).add (h.dd.rcv (by positivity))).sqrt).congr ?_
   rw [show D * invDelta x y * (D * invDelta x y) + D ^ 2 = D ^ 2 * (1 + invDelta x y ^ 2) by ring,
     Real.sqrt_mul (by positivity), Real.sqrt_sq hD.le]
   rfl
 
-theorem beta (hx : x ≠ 0) (hy : y ≠ 0) : RCv (betaEncl a b d) (D * |invBeta x y|) := by
+theorem beta (hx : x ≠ 0) (hy : y ≠ 0) : RCv (betaEncl a b ds) (D * |invBeta x y|) := by
   have hD := h.h0
-  refine ((RCv.exact h.absA (by positivity)).div (h.alpha hy)).congr ?_
+  refine ((h.absA.rcv (by positivity)).div (h.alpha hy)).congr ?_
   have := one_le_invAlpha x y
   unfold invBeta
   rw [abs_div, abs_of_pos (by linarith : 0 < invAlpha x y)]
@@ -443,24 +491,24 @@ def twoAtan (q : ℕ → Encl) : ℕ → Encl := linEncl two zero one (atanOfEnc
 def piSubAtan (e : AzBigExpFloat) (q : ℕ → Encl) : ℕ → Encl := linEncl one (-two) e piBracket (atanOfEncl q)
 
 /-- The denominators and numerators `d² + a² + b² ± 2|b|d` of the logarithm in the imaginary part of `arctan`. -/
-def atanImTerms (neg : Bool) (a b d : AzBigExpFloat) : List AzBigExpFloat :=
-  let m := exactMul two (exactMul b.abs d)
-  [exactMul d d, exactMul a a, exactMul b b, if neg then -m else m]
+def atanImTerms (neg : Bool) (a b : AzBigExpFloat) (ds : List AzBigExpFloat) : List AzBigExpFloat :=
+  let m := scaleL two (scaleL b.abs ds)
+  exactMul a a :: exactMul b b :: (mulL ds ds ++ if neg then negL m else m)
 
 /-- The enclosures of `invVal k`. -/
-def invEncl (k : InvKind) (a b d : AzBigExpFloat) : ℕ → Encl :=
+def invEncl (k : InvKind) (a b : AzBigExpFloat) (ds : List AzBigExpFloat) : ℕ → Encl :=
   match k with
-  | .asinRe => twoAtan fun w => Encl.div w (betaEncl a b d w) (Encl.add w (ptEncl d) (gammaEncl a b d w))
+  | .asinRe => twoAtan fun w => Encl.div w (betaEncl a b ds w) (Encl.add w (sumEncl ds w) (gammaEncl a b ds w))
   | .acosRe =>
-    let q := fun w => Encl.div w (gammaEncl a b d w) (Encl.add w (ptEncl d) (betaEncl a b d w))
+    let q := fun w => Encl.div w (gammaEncl a b ds w) (Encl.add w (sumEncl ds w) (betaEncl a b ds w))
     if a.isNegative then piSubAtan one q else twoAtan q
-  | .asinIm => fun w => lnOfEncl (Encl.div w (Encl.add w (deltaEncl a b d w) (alphaEncl a b d w)) (ptEncl d)) w
+  | .asinIm => fun w => lnOfEncl (Encl.div w (Encl.add w (deltaEncl a b ds w) (alphaEncl a b ds w)) (sumEncl ds w)) w
   | .atanRe =>
-    let e := exactMul a.abs d
-    let q := fun w => Encl.div w (ptEncl (exactMul two e)) (invRoot (invTerms a b d) e w)
-    if sumIsNeg (invTerms a b d) then atanOfEncl q else piSubAtan two q
+    let e := scaleL a.abs ds
+    let q := fun w => Encl.div w (sumEncl (scaleL two e) w) (invRoot (invTerms a b ds) (sumEncl e) w)
+    if sumIsNeg (invTerms a b ds) then atanOfEncl q else piSubAtan two q
   | .atanIm => fun w => Encl.half (Encl.half
-      (lnOfEncl (Encl.div w (sumEncl (atanImTerms false a b d) w) (sumEncl (atanImTerms true a b d) w)) w))
+      (lnOfEncl (Encl.div w (sumEncl (atanImTerms false a b ds) w) (sumEncl (atanImTerms true a b ds) w)) w))
 
 theorem RCv.twoAtan {q : ℕ → Encl} (hq : RCv q x) : ECv (twoAtan q) (2 * Real.arctan x) := by
   have hz : zero.toVal = some ((0 : ℝ) : EReal) := by rw [toVal_zero, EReal.coe_zero]
@@ -481,14 +529,14 @@ theorem atanIm_eq_abs (x y : ℝ) : atanIm x |y| = Real.log ((1 + x ^ 2 + y ^ 2 
   have := sq_abs y
   congr 3 <;> linear_combination this
 
-theorem atanImTerms_spec (h : InvArgs a b d x y D) (neg : Bool) : ListV (atanImTerms neg a b d)
+theorem atanImTerms_spec (h : InvArgs a b ds x y D) (neg : Bool) : ListV (atanImTerms neg a b ds)
     (D ^ 2 * if neg then 1 + x ^ 2 + y ^ 2 - 2 * |y| else 1 + x ^ 2 + y ^ 2 + 2 * |y|) := by
-  have hm := toVal_exactMul_coe toVal_two' h.absB
+  have hm := ListV.scale toVal_two' h.absB
   unfold atanImTerms
   cases neg
-  · exact (ListV.cons h.dd (ListV.cons h.aa (ListV.cons h.bb (ListV.cons hm ListV.nil)))).congr
+  · exact (ListV.cons h.aa (ListV.cons h.bb (h.dd.append hm))).congr
       (by simp only [Bool.false_eq_true, ↓reduceIte]; ring)
-  · exact (ListV.cons h.dd (ListV.cons h.aa (ListV.cons h.bb (ListV.cons (toVal_neg_of_coe hm) ListV.nil)))).congr
+  · exact (ListV.cons h.aa (ListV.cons h.bb (h.dd.append hm.neg))).congr
       (by simp only [↓reduceIte]; ring)
 
 theorem atanIm_pos {x y : ℝ} (h : x ≠ 0 ∨ y ^ 2 ≠ 1) : 0 < 1 + x ^ 2 + y ^ 2 - 2 * |y| := by
@@ -497,9 +545,9 @@ theorem atanIm_pos {x y : ℝ} (h : x ≠ 0 ∨ y ^ 2 ≠ 1) : 0 < 1 + x ^ 2 + y
   nlinarith
 
 /-- **The enclosures converge.** -/
-theorem invEncl_eCv (h : InvArgs a b d x y D) (k : InvKind) (hk : InvOk k x y) : ECv (invEncl k a b d) (invVal k x y) := by
+theorem invEncl_eCv (h : InvArgs a b ds x y D) (k : InvKind) (hk : InvOk k x y) : ECv (invEncl k a b ds) (invVal k x y) := by
   have hD := h.h0
-  have hdE := RCv.exact h.hd hD
+  have hdE := h.hd.rcv hD
   have hB1 := invBeta_sq x y
   rw [← sq_abs] at hB1
   have hG := invGamma_nonneg x y
@@ -543,7 +591,7 @@ theorem invEncl_eCv (h : InvArgs a b d x y D) (k : InvKind) (hk : InvOk k x y) :
     exact this
   | atanRe =>
     have hx0 : 0 < |x| := abs_pos.mpr hk
-    have hq := (RCv.exact (toVal_exactMul_coe toVal_two' h.absA) (by positivity)).div (invRoot_rcv h.terms h.absA (by positivity))
+    have hq := ((ListV.scale toVal_two' h.absA).rcv (by positivity)).div (invRoot_rcv h.terms (h.absA.rcv (by positivity)))
     have e1 : √((D ^ 2 * (x ^ 2 + y ^ 2 - 1)) ^ 2 + (2 * (D ^ 2 * |x|)) ^ 2)
         = D ^ 2 * √((1 - |x| ^ 2 - y ^ 2) ^ 2 + (2 * |x|) ^ 2) := by
       rw [sq_abs, show (D ^ 2 * (x ^ 2 + y ^ 2 - 1)) ^ 2 + (2 * (D ^ 2 * |x|)) ^ 2
@@ -681,59 +729,57 @@ theorem tinyAlt_spec (neg eight : Bool) {q : ℕ → Encl} {num : AzBigExpFloat 
   ring
 
 /-- The numerators of `q − t`, for `T = td`. -/
-def invNum (k : InvKind) (a b d t : AzBigExpFloat) : List AzBigExpFloat :=
-  let T := exactMul t d
-  let T2 := exactMul T T
-  let D2 := exactMul d d
+def invNum (k : InvKind) (a b : AzBigExpFloat) (ds : List AzBigExpFloat) (t : AzBigExpFloat) : List AzBigExpFloat :=
+  let D2 := mulL ds ds
+  let T2 := scaleL (exactMul t t) D2
   let A2 := exactMul a a
   let B2 := exactMul b b
   match k with
-  | .asinRe => [exactMul A2 D2, exactMul T2 T2, -exactMul D2 T2, -exactMul A2 T2, -exactMul B2 T2]
-  | .acosRe => [exactMul B2 D2, -exactMul T2 T2, -exactMul A2 T2, -exactMul B2 T2, exactMul D2 T2]
-  | .asinIm => [exactMul B2 D2, -exactMul T2 T2, exactMul A2 T2, exactMul B2 T2, -exactMul D2 T2]
-  | .atanRe => [exactMul a.abs d, -exactMul t D2, exactMul t A2, exactMul t B2]
-  | .atanIm => [exactMul b.abs d, -exactMul t D2, -exactMul t A2, -exactMul t B2]
+  | .asinRe => scaleL A2 D2 ++ (mulL T2 T2 ++ (negL (mulL D2 T2) ++ (negL (scaleL A2 T2) ++ negL (scaleL B2 T2))))
+  | .acosRe => scaleL B2 D2 ++ (negL (mulL T2 T2) ++ (negL (scaleL A2 T2) ++ (negL (scaleL B2 T2) ++ mulL D2 T2)))
+  | .asinIm => scaleL B2 D2 ++ (negL (mulL T2 T2) ++ (scaleL A2 T2 ++ (scaleL B2 T2 ++ negL (mulL D2 T2))))
+  | .atanRe => scaleL a.abs ds ++ (negL (scaleL t D2) ++ [exactMul t A2, exactMul t B2])
+  | .atanIm => scaleL b.abs ds ++ (negL (scaleL t D2) ++ [-exactMul t A2, -exactMul t B2])
 
 /-- The denominators of `q − t`. -/
-def invDen (k : InvKind) (a b d t : AzBigExpFloat) : ℕ → Encl :=
-  let T := exactMul t d
-  let T2 := exactMul T T
-  let go := fun (r : AzBigExpFloat → AzBigExpFloat → AzBigExpFloat → ℕ → Encl) s (l : ℕ → Encl) => fun w =>
-    Encl.mul w (ptEncl d) (Encl.mul w (Encl.add w (Encl.mul w (r a b d w) (r a b d w)) (l w)) (Encl.add w (s w) (ptEncl T)))
+def invDen (k : InvKind) (a b : AzBigExpFloat) (ds : List AzBigExpFloat) (t : AzBigExpFloat) : ℕ → Encl :=
+  let D2 := mulL ds ds
+  let T2 := scaleL (exactMul t t) D2
+  let go := fun (r : ℕ → Encl) s (l : ℕ → Encl) => fun w =>
+    let q := r w
+    Encl.mul w (sumEncl ds w) (Encl.mul w (Encl.add w (Encl.mul w q q) (l w)) (Encl.add w (s w) (sumEncl (scaleL t ds) w)))
   match k with
-  | .asinRe => go deltaEncl (betaEncl a b d) (sumEncl [exactMul d d, -T2])
-  | .acosRe => go deltaEncl (gammaEncl a b d) (fun _ => ptEncl T2)
-  | .asinIm => go gammaEncl (deltaEncl a b d) (fun _ => ptEncl T2)
-  | .atanRe => sumEncl [exactMul d d, -exactMul a a, -exactMul b b]
-  | .atanIm => sumEncl [exactMul d d, exactMul a a, exactMul b b]
+  | .asinRe => go (deltaEncl a b ds) (betaEncl a b ds) (sumEncl (D2 ++ negL T2))
+  | .acosRe => go (deltaEncl a b ds) (gammaEncl a b ds) (sumEncl T2)
+  | .asinIm => go (gammaEncl a b ds) (deltaEncl a b ds) (sumEncl T2)
+  | .atanRe => sumEncl (-exactMul a a :: -exactMul b b :: D2)
+  | .atanIm => sumEncl (exactMul a a :: exactMul b b :: D2)
 
 /-- The number `q` next to the value, when that is tiny. -/
-def invLead (k : InvKind) (a b d : AzBigExpFloat) (w : ℕ) : Encl :=
+def invLead (k : InvKind) (a b : AzBigExpFloat) (ds : List AzBigExpFloat) (w : ℕ) : Encl :=
   match k with
-  | .asinRe => Encl.div w (betaEncl a b d w) (ptEncl d)
-  | .acosRe => Encl.div w (gammaEncl a b d w) (ptEncl d)
-  | .asinIm => Encl.div w (deltaEncl a b d w) (ptEncl d)
-  | .atanRe => Encl.div w (ptEncl (exactMul a.abs d)) (sumEncl [exactMul d d, -exactMul a a, -exactMul b b] w)
-  | .atanIm => Encl.div w (ptEncl (exactMul b.abs d)) (sumEncl [exactMul d d, exactMul a a, exactMul b b] w)
+  | .asinRe => Encl.div w (betaEncl a b ds w) (sumEncl ds w)
+  | .acosRe => Encl.div w (gammaEncl a b ds w) (sumEncl ds w)
+  | .asinIm => Encl.div w (deltaEncl a b ds w) (sumEncl ds w)
+  | .atanRe => Encl.div w (sumEncl (scaleL a.abs ds) w) (sumEncl (-exactMul a a :: -exactMul b b :: mulL ds ds) w)
+  | .atanIm => Encl.div w (sumEncl (scaleL b.abs ds) w) (sumEncl (exactMul a a :: exactMul b b :: mulL ds ds) w)
 
 /-- The second bracket. -/
-def invAlt (k : InvKind) (a b d : AzBigExpFloat) (p W : ℕ) : Option (Roundable × Roundable) :=
-  if (match k with | .acosRe => a.isNegative | .atanRe => !sumIsNeg (invTerms a b d) | _ => false) then none
+def invAlt (k : InvKind) (a b : AzBigExpFloat) (ds : List AzBigExpFloat) (p W : ℕ) : Option (Roundable × Roundable) :=
+  if (match k with | .acosRe => a.isNegative | .atanRe => !sumIsNeg (invTerms a b ds) | _ => false) then none
   else tinyAlt (match k with | .asinIm => true | .atanRe => true | _ => false)
-    (match k with | .atanRe => true | .atanIm => true | _ => false) (invLead k a b d) (invNum k a b d) (invDen k a b d) p W
+    (match k with | .atanRe => true | .atanIm => true | _ => false) (invLead k a b ds) (invNum k a b ds) (invDen k a b ds) p W
 
-theorem invAlt_spec (h : InvArgs a b d x y D) (k : InvKind) (hk : InvOk k x y) (p : ℕ) [NeZero p] {W : ℕ} (hW : 64 ≤ W)
-    {r : Roundable × Roundable} (hr : invAlt k a b d p W = some r) : IsBracket r (invVal k x y) := by
+theorem invAlt_spec (h : InvArgs a b ds x y D) (k : InvKind) (hk : InvOk k x y) (p : ℕ) [NeZero p] {W : ℕ} (hW : 64 ≤ W)
+    {r : Roundable × Roundable} (hr : invAlt k a b ds p W = some r) : IsBracket r (invVal k x y) := by
   have hD := h.h0
-  have hdE := RCv.exact h.hd hD
+  have hdE := h.hd.rcv hD
   unfold invAlt at hr
   split_ifs at hr with hc
   -- products with `t`
-  have tT : ∀ {t : AzBigExpFloat} {τ : ℝ}, t.toVal = some (τ : EReal) → (exactMul t d).toVal = some ((D * τ : ℝ) : EReal) ∧
-      (exactMul (exactMul t d) (exactMul t d)).toVal = some ((D ^ 2 * τ ^ 2 : ℝ) : EReal) := fun {t τ} ht => by
-    have h1 := toVal_exactMul_coe ht h.hd
-    refine ⟨by rw [h1, mul_comm], ?_⟩
-    rw [toVal_exactMul_coe h1 h1]; congr 2; ring
+  have tT : ∀ {t : AzBigExpFloat} {τ : ℝ}, t.toVal = some (τ : EReal) → ListV (scaleL t ds) (D * τ) ∧
+      ListV (scaleL (exactMul t t) (mulL ds ds)) (D ^ 2 * τ ^ 2) := fun {t τ} ht =>
+    ⟨(ListV.scale ht h.hd).congr (by ring), (ListV.scale (toVal_exactMul_coe ht ht) h.dd).congr (by ring)⟩
   cases k with
   | asinRe =>
     have hβ := h.beta hk.1 hk.2
@@ -743,15 +789,12 @@ theorem invAlt_spec (h : InvArgs a b d x y D) (k : InvKind) (hk : InvOk k x y) (
     · have := abs_arcsin_sub_le (abs_nonneg (invBeta x y)) (by linarith)
       simpa [invVal] using this
     · obtain ⟨hT, hT2⟩ := tT ht
-      have m := fun {u v : AzBigExpFloat} {r s : ℝ} (hu : u.toVal = some (r : EReal)) (hv : v.toVal = some (s : EReal)) =>
-        toVal_exactMul_coe hu hv
-      have hN := ListV.cons (m h.aa h.dd) (ListV.cons (m hT2 hT2) (ListV.cons (toVal_neg_of_coe (m h.dd hT2))
-        (ListV.cons (toVal_neg_of_coe (m h.aa hT2)) (ListV.cons (toVal_neg_of_coe (m h.bb hT2)) ListV.nil))))
-      have hS : ListV [exactMul d d, -exactMul (exactMul t d) (exactMul t d)] (D ^ 2 * (1 - τ ^ 2)) :=
-        (ListV.cons h.dd (ListV.cons (toVal_neg_of_coe hT2) ListV.nil)).congr (by ring)
+      have hN := (ListV.scale h.aa h.dd).append ((hT2.mul hT2).append ((h.dd.mul hT2).neg.append
+        ((ListV.scale h.aa hT2).neg.append (ListV.scale h.bb hT2).neg)))
+      have hS := (h.dd.append hT2.neg).congr (show D ^ 2 + -(D ^ 2 * τ ^ 2) = D ^ 2 * (1 - τ ^ 2) by ring)
       have h1' : 0 < 1 - τ ^ 2 := by nlinarith
       have hdl := h.delta hk.2
-      have hM := hdE.mul (((hdl.mul hdl).add (hS.rcv (by positivity))).mul (hβ.add (RCv.exact hT (by positivity))))
+      have hM := hdE.mul (((hdl.mul hdl).add (hS.rcv (by positivity))).mul (hβ.add (hT.rcv (by positivity))))
       refine ⟨_, _, hN, hM, ?_⟩
       have hq := quartic_beta x y τ
       rw [← sq_abs (invBeta x y)] at hq
@@ -772,12 +815,10 @@ theorem invAlt_spec (h : InvArgs a b d x y D) (k : InvKind) (hk : InvOk k x y) (
     · have := abs_arcsin_sub_le hγ0.le (by linarith)
       simpa [invVal, hval] using this
     · obtain ⟨hT, hT2⟩ := tT ht
-      have m := fun {u v : AzBigExpFloat} {r s : ℝ} (hu : u.toVal = some (r : EReal)) (hv : v.toVal = some (s : EReal)) =>
-        toVal_exactMul_coe hu hv
-      have hN := ListV.cons (m h.bb h.dd) (ListV.cons (toVal_neg_of_coe (m hT2 hT2)) (ListV.cons (toVal_neg_of_coe (m h.aa hT2))
-        (ListV.cons (toVal_neg_of_coe (m h.bb hT2)) (ListV.cons (m h.dd hT2) ListV.nil))))
+      have hN := (ListV.scale h.bb h.dd).append ((hT2.mul hT2).neg.append ((ListV.scale h.aa hT2).neg.append
+        ((ListV.scale h.bb hT2).neg.append (h.dd.mul hT2))))
       have hdl := h.delta hk.2
-      have hM := hdE.mul (((hdl.mul hdl).add (RCv.exact hT2 (by positivity))).mul (hγ.add (RCv.exact hT (by positivity))))
+      have hM := hdE.mul (((hdl.mul hdl).add (hT2.rcv (by positivity))).mul (hγ.add (hT.rcv (by positivity))))
       refine ⟨_, _, hN, hM, ?_⟩
       have hq := quartic_gamma x y τ
       rw [div_eq_iff hM.pos.ne']
@@ -790,12 +831,10 @@ theorem invAlt_spec (h : InvArgs a b d x y D) (k : InvKind) (hk : InvOk k x y) (
     · have := abs_arsinh_sub_le hδ0.le (by linarith)
       simpa [invVal] using this
     · obtain ⟨hT, hT2⟩ := tT ht
-      have m := fun {u v : AzBigExpFloat} {r s : ℝ} (hu : u.toVal = some (r : EReal)) (hv : v.toVal = some (s : EReal)) =>
-        toVal_exactMul_coe hu hv
-      have hN := ListV.cons (m h.bb h.dd) (ListV.cons (toVal_neg_of_coe (m hT2 hT2)) (ListV.cons (m h.aa hT2)
-        (ListV.cons (m h.bb hT2) (ListV.cons (toVal_neg_of_coe (m h.dd hT2)) ListV.nil))))
+      have hN := (ListV.scale h.bb h.dd).append ((hT2.mul hT2).neg.append ((ListV.scale h.aa hT2).append
+        ((ListV.scale h.bb hT2).append (h.dd.mul hT2).neg)))
       have hgm := h.gamma hk
-      have hM := hdE.mul (((hgm.mul hgm).add (RCv.exact hT2 (by positivity))).mul (hδ.add (RCv.exact hT (by positivity))))
+      have hM := hdE.mul (((hgm.mul hgm).add (hT2.rcv (by positivity))).mul (hδ.add (hT.rcv (by positivity))))
       refine ⟨_, _, hN, hM, ?_⟩
       have hq := quartic_delta x y τ
       rw [div_eq_iff hM.pos.ne']
@@ -803,8 +842,8 @@ theorem invAlt_spec (h : InvArgs a b d x y D) (k : InvKind) (hk : InvOk k x y) (
   | atanRe =>
     have hx0 : 0 < |x| := abs_pos.mpr hk
     have hneg : x ^ 2 + y ^ 2 - 1 < 0 := h.isNeg.mp (by simpa using hc)
-    have hS : ListV [exactMul d d, -exactMul a a, -exactMul b b] (D ^ 2 * (1 - x ^ 2 - y ^ 2)) :=
-      (ListV.cons h.dd (ListV.cons (toVal_neg_of_coe h.aa) (ListV.cons (toVal_neg_of_coe h.bb) ListV.nil))).congr (by ring)
+    have hS : ListV (-exactMul a a :: -exactMul b b :: mulL ds ds) (D ^ 2 * (1 - x ^ 2 - y ^ 2)) :=
+      (ListV.cons (toVal_neg_of_coe h.aa) (ListV.cons (toVal_neg_of_coe h.bb) h.dd)).congr (by ring)
     have hs0 : 0 < 1 - x ^ 2 - y ^ 2 := by linarith
     have hSR := hS.rcv (by positivity)
     have hval : invVal .atanRe x y = Real.arctan (2 * (|x| / (1 - x ^ 2 - y ^ 2))) / 2 := by
@@ -824,25 +863,25 @@ theorem invAlt_spec (h : InvArgs a b d x y D) (k : InvKind) (hk : InvOk k x y) (
       have : 0 < √(1 + (2 * |x| / (1 - x ^ 2 - y ^ 2)) ^ 2) := Real.sqrt_pos.mpr (by positivity)
       field_simp
     refine tinyAlt_spec true true (v := |x| / (1 - x ^ 2 - y ^ 2))
-      (((RCv.exact h.absA (by positivity)).div hSR).congr (mul_div_mul_left _ _ (by positivity))) (fun hv => ?_)
+      (((h.absA.rcv (by positivity)).div hSR).congr (mul_div_mul_left _ _ (by positivity))) (fun hv => ?_)
       (fun t τ ht h0 h1 => ?_) p hW hr
     · have := abs_half_arctan_sub_le (q := |x| / (1 - x ^ 2 - y ^ 2)) (by positivity)
       rw [hval]
       simpa using this
     · have m := fun {v : AzBigExpFloat} {s : ℝ} (hv : v.toVal = some (s : EReal)) => toVal_exactMul_coe ht hv
-      have hN := ListV.cons h.absA (ListV.cons (toVal_neg_of_coe (m h.dd)) (ListV.cons (m h.aa) (ListV.cons (m h.bb) ListV.nil)))
+      have hN := h.absA.append ((ListV.scale ht h.dd).neg.append (ListV.cons (m h.aa) (ListV.cons (m h.bb) ListV.nil)))
       refine ⟨_, _, hN, hSR, ?_⟩
       field_simp
       ring
   | atanIm =>
     have hy0 : 0 < |y| := abs_pos.mpr hk.1
-    have hS : ListV [exactMul d d, exactMul a a, exactMul b b] (D ^ 2 * (1 + x ^ 2 + y ^ 2)) :=
-      (ListV.cons h.dd (ListV.cons h.aa (ListV.cons h.bb ListV.nil))).congr (by ring)
+    have hS : ListV (exactMul a a :: exactMul b b :: mulL ds ds) (D ^ 2 * (1 + x ^ 2 + y ^ 2)) :=
+      (ListV.cons h.aa (ListV.cons h.bb h.dd)).congr (by ring)
     have hs0 : 0 < 1 + x ^ 2 + y ^ 2 := by positivity
     have hSR := hS.rcv (by positivity)
     have hp := atanIm_pos hk.2
     refine tinyAlt_spec false true (v := |y| / (1 + x ^ 2 + y ^ 2))
-      (((RCv.exact h.absB (by positivity)).div hSR).congr (mul_div_mul_left _ _ (by positivity))) (fun hv => ?_)
+      (((h.absB.rcv (by positivity)).div hSR).congr (mul_div_mul_left _ _ (by positivity))) (fun hv => ?_)
       (fun t τ ht h0 h1 => ?_) p hW hr
     · have := abs_quarter_log_sub_le (q := |y| / (1 + x ^ 2 + y ^ 2)) (by positivity) hv
       have e : (1 + 2 * (|y| / (1 + x ^ 2 + y ^ 2))) / (1 - 2 * (|y| / (1 + x ^ 2 + y ^ 2)))
@@ -855,7 +894,7 @@ theorem invAlt_spec (h : InvArgs a b d x y D) (k : InvKind) (hk : InvOk k x y) (
       rw [atanIm_eq_abs]
       simpa using this
     · have m := fun {v : AzBigExpFloat} {s : ℝ} (hv : v.toVal = some (s : EReal)) => toVal_neg_of_coe (toVal_exactMul_coe ht hv)
-      have hN := ListV.cons h.absB (ListV.cons (m h.dd) (ListV.cons (m h.aa) (ListV.cons (m h.bb) ListV.nil)))
+      have hN := h.absB.append ((ListV.scale ht h.dd).neg.append (ListV.cons (m h.aa) (ListV.cons (m h.bb) ListV.nil)))
       refine ⟨_, _, hN, hSR, ?_⟩
       field_simp
       ring
@@ -887,34 +926,41 @@ theorem irrational_invVal (k : InvKind) {q r : ℚ} (hk : InvOk k q r) : Irratio
     rw [sq_abs]
     exact hk.2.imp (fun h => by exact_mod_cast h) (fun h => by exact_mod_cast h)
 
-theorem InvArgs.irrational (h : InvArgs a b d x y D) (k : InvKind) (hk : InvOk k x y) : Irrational (invVal k x y) := by
+theorem ListV.exists_rat {l : List AzBigExpFloat} {v : ℝ} (hl : ListV l v) : ∃ q : ℚ, v = q := by
+  induction l generalizing v with
+  | nil => exact ⟨0, by rw [← hl.2, realSum_nil, Rat.cast_zero]⟩
+  | cons x l ih =>
+    obtain ⟨q, hq⟩ := ih ⟨fun y hy => hl.1 y (List.mem_cons_of_mem _ hy), rfl⟩
+    obtain ⟨u, hu⟩ := exists_rat_fval (hl.1 x List.mem_cons_self)
+    exact ⟨u + q, by rw [← hl.2, realSum_cons, hq, hu, Rat.cast_add]⟩
+
+theorem InvArgs.irrational (h : InvArgs a b ds x y D) (k : InvKind) (hk : InvOk k x y) : Irrational (invVal k x y) := by
   obtain ⟨u, hu⟩ := exists_rat_fval (isFinite_of_toVal_coe h.ha)
   obtain ⟨v, hv⟩ := exists_rat_fval (isFinite_of_toVal_coe h.hb)
-  obtain ⟨s, hs⟩ := exists_rat_fval (isFinite_of_toVal_coe h.hd)
+  obtain ⟨s, hs⟩ := h.hd.exists_rat
   rw [fval_of_toVal_coe h.ha] at hu
   rw [fval_of_toVal_coe h.hb] at hv
-  rw [fval_of_toVal_coe h.hd] at hs
   have hD := h.h0
   have ex : x = ((u / s : ℚ) : ℝ) := by push_cast; rw [← hu, ← hs]; field_simp
   have ey : y = ((v / s : ℚ) : ℝ) := by push_cast; rw [← hv, ← hs]; field_simp
   rw [ex, ey] at hk ⊢
   exact irrational_invVal k hk
 
-theorem invLoop_exists (k : InvKind) (a b d : AzBigExpFloat) (h : ∃ x y D : ℝ, InvArgs a b d x y D ∧ InvOk k x y) (p : ℕ)
+theorem invLoop_exists (k : InvKind) (a b : AzBigExpFloat) (ds : List AzBigExpFloat) (h : ∃ x y D : ℝ, InvArgs a b ds x y D ∧ InvOk k x y) (p : ℕ)
     [NeZero p] (mode : RoundingMode) : ∃ f : ℕ,
-      (roundingPossible (altApprox (invEncl k a b d) (invAlt k a b d p) p mode ((p + zivGuardBits) * 2 ^ f)).1
-        (altApprox (invEncl k a b d) (invAlt k a b d p) p mode ((p + zivGuardBits) * 2 ^ f)).2 p mode).isSome = true := by
+      (roundingPossible (altApprox (invEncl k a b ds) (invAlt k a b ds p) p mode ((p + zivGuardBits) * 2 ^ f)).1
+        (altApprox (invEncl k a b ds) (invAlt k a b ds p) p mode ((p + zivGuardBits) * 2 ^ f)).2 p mode).isSome = true := by
   obtain ⟨x, y, D, h, hk⟩ := h
   exact altLoop_exists (invEncl_eCv h k hk) (h.irrational k hk) _ p mode
 
-/-- **`invVal k` at `a/d + (b/d) i`**, rounded to precision `p` with `mode`, and the comparison with the exact value. -/
-def invPartRound (k : InvKind) (a b d : AzBigExpFloat) (h : ∃ x y D : ℝ, InvArgs a b d x y D ∧ InvOk k x y) (p : ℕ) [NeZero p]
+/-- **`invVal k` at `a/d + (b/d) i`** for the sum `d` of `ds`, rounded to precision `p` with `mode`, and the comparison with the exact value. -/
+def invPartRound (k : InvKind) (a b : AzBigExpFloat) (ds : List AzBigExpFloat) (h : ∃ x y D : ℝ, InvArgs a b ds x y D ∧ InvOk k x y) (p : ℕ) [NeZero p]
     (mode : RoundingMode) : AzBigExpFloat × Ordering :=
-  altLoop (invEncl k a b d) (invAlt k a b d p) p mode (invLoop_exists k a b d h p mode)
+  altLoop (invEncl k a b ds) (invAlt k a b ds p) p mode (invLoop_exists k a b ds h p mode)
 
 /-- **The parts are correctly rounded.** -/
-theorem invPartRound_eq (k : InvKind) (h : InvArgs a b d x y D) (hk : InvOk k x y) (p : ℕ) [NeZero p] (mode : RoundingMode) :
-    invPartRound k a b d ⟨x, y, D, h, hk⟩ p mode = roundVal p mode (some ((invVal k x y : ℝ) : EReal)) :=
+theorem invPartRound_eq (k : InvKind) (h : InvArgs a b ds x y D) (hk : InvOk k x y) (p : ℕ) [NeZero p] (mode : RoundingMode) :
+    invPartRound k a b ds ⟨x, y, D, h, hk⟩ p mode = roundVal p mode (some ((invVal k x y : ℝ) : EReal)) :=
   altLoop_eq (invEncl_eCv h k hk) (h.irrational k hk) (fun _ hW _ hq => invAlt_spec h k hk p hW hq) p mode
 
 end AzBigExpFloat
