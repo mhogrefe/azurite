@@ -19,6 +19,7 @@ import Azurite.AzComplexFloat.GaussianRatPow
 import Azurite.AzComplexFloat.InvHyp
 import Azurite.AzComplexFloat.InvRecip
 import Azurite.AzComplexFloat.InvTrig
+import Azurite.AzComplexFloat.LambertW
 import Azurite.AzComplexFloat.Ln
 import Azurite.AzComplexFloat.Polar
 import Azurite.AzComplexFloat.Pow
@@ -595,6 +596,10 @@ def complexFloatTable : List (ComplexOp complexFloatKind) := [
     | [.complex z, .integer n] => some (AzComplexFloat.rootPrecRound z n) | _ => none,
   complexOp ["root_u_gaussian_rational", "root_s_gaussian_rational"] [.gaussianRational, .integer] fun
     | [.gaussianRational w, .integer n] => some (AzComplexFloat.rootGaussianRatPrecRound w n) | _ => none,
+  complexOp ["lambert_w"] [.complex, .integer] fun
+    | [.complex z, .integer k] => some (AzComplexFloat.lambertWPrecRound z k) | _ => none,
+  complexOp ["lambert_w_gaussian_rational"] [.gaussianRational, .integer] fun
+    | [.gaussianRational w, .integer k] => some (AzComplexFloat.lambertWGaussianRatPrecRound w k) | _ => none,
   complexOp ["compound"] [.complex, .integer] fun
     | [.complex z, .integer n] => some (AzComplexFloat.compoundPrecRound z n) | _ => none,
   complexOp ["compound_gaussian_rational"] [.gaussianRational, .integer] fun
@@ -778,6 +783,10 @@ def complexBigExponentFloatTable : List (ComplexOp complexBigExponentFloatKind) 
     | [.complex z, .integer n] => some (AzComplexBigExpFloat.rootPrecRound z n) | _ => none,
   complexOp ["root_u_gaussian_rational", "root_s_gaussian_rational"] [.gaussianRational, .integer] fun
     | [.gaussianRational w, .integer n] => some (AzComplexBigExpFloat.rootGaussianRatPrecRound w n) | _ => none,
+  complexOp ["lambert_w"] [.complex, .integer] fun
+    | [.complex z, .integer k] => some (AzComplexBigExpFloat.lambertWPrecRound z k) | _ => none,
+  complexOp ["lambert_w_gaussian_rational"] [.gaussianRational, .integer] fun
+    | [.gaussianRational w, .integer k] => some (AzComplexBigExpFloat.lambertWGaussianRatPrecRound w k) | _ => none,
   complexOp ["compound"] [.complex, .integer] fun
     | [.complex z, .integer n] => some (AzComplexBigExpFloat.compoundPrecRound z n) | _ => none,
   complexOp ["compound_gaussian_rational"] [.gaussianRational, .integer] fun
