@@ -719,6 +719,7 @@ import Azurite.AzComplexBigExpFloat.Equiv.Compound
 import Azurite.AzComplexBigExpFloat.Equiv.Exp
 import Azurite.AzComplexBigExpFloat.Equiv.ExpGaussianRat
 import Azurite.AzComplexBigExpFloat.Equiv.ExpSeries
+import Azurite.AzComplexBigExpFloat.Equiv.Fused
 import Azurite.AzComplexBigExpFloat.Equiv.GaussianRat
 import Azurite.AzComplexBigExpFloat.Equiv.GaussianRatPow
 import Azurite.AzComplexBigExpFloat.Equiv.Gudermannian
@@ -740,6 +741,7 @@ import Azurite.AzComplexBigExpFloat.Equiv.PowFloatGaussianRat
 import Azurite.AzComplexBigExpFloat.Equiv.PowGaussianRat
 import Azurite.AzComplexBigExpFloat.Equiv.PowInt
 import Azurite.AzComplexBigExpFloat.Equiv.PowRule
+import Azurite.AzComplexBigExpFloat.Equiv.Product
 import Azurite.AzComplexBigExpFloat.Equiv.Recip
 import Azurite.AzComplexBigExpFloat.Equiv.RecipHyp
 import Azurite.AzComplexBigExpFloat.Equiv.RecipTrig
@@ -757,6 +759,7 @@ import Azurite.AzComplexBigExpFloat.Exp
 import Azurite.AzComplexBigExpFloat.ExpGaussianRat
 import Azurite.AzComplexBigExpFloat.ExpParts
 import Azurite.AzComplexBigExpFloat.ExpSeries
+import Azurite.AzComplexBigExpFloat.Fused
 import Azurite.AzComplexBigExpFloat.GaussianRat
 import Azurite.AzComplexBigExpFloat.GaussianRatPow
 import Azurite.AzComplexBigExpFloat.Gudermannian
@@ -801,6 +804,8 @@ import Azurite.AzComplexBigExpFloat.PowRatRoot
 import Azurite.AzComplexBigExpFloat.PowReal
 import Azurite.AzComplexBigExpFloat.PowRoot
 import Azurite.AzComplexBigExpFloat.PowSeries
+import Azurite.AzComplexBigExpFloat.Product
+import Azurite.AzComplexBigExpFloat.ProductParts
 import Azurite.AzComplexBigExpFloat.Recip
 import Azurite.AzComplexBigExpFloat.RecipHyp
 import Azurite.AzComplexBigExpFloat.RecipTrig
@@ -833,6 +838,7 @@ import Azurite.AzComplexFloat.Equiv.Arith
 import Azurite.AzComplexFloat.Equiv.Cis
 import Azurite.AzComplexFloat.Equiv.Compound
 import Azurite.AzComplexFloat.Equiv.Exp
+import Azurite.AzComplexFloat.Equiv.Fused
 import Azurite.AzComplexFloat.Equiv.GaussianRatPow
 import Azurite.AzComplexFloat.Equiv.Gudermannian
 import Azurite.AzComplexFloat.Equiv.InvHyp
@@ -858,6 +864,7 @@ import Azurite.AzComplexFloat.Equiv.TreeT
 import Azurite.AzComplexFloat.Equiv.TrigGaussianRat
 import Azurite.AzComplexFloat.Equiv.WrightOmega
 import Azurite.AzComplexFloat.Exp
+import Azurite.AzComplexFloat.Fused
 import Azurite.AzComplexFloat.GaussianRat
 import Azurite.AzComplexFloat.GaussianRatPow
 import Azurite.AzComplexFloat.Gudermannian
@@ -872,6 +879,7 @@ import Azurite.AzComplexFloat.Pow
 import Azurite.AzComplexFloat.PowBase
 import Azurite.AzComplexFloat.PowFloatGaussianRat
 import Azurite.AzComplexFloat.PowGaussianRat
+import Azurite.AzComplexFloat.Product
 import Azurite.AzComplexFloat.Recip
 import Azurite.AzComplexFloat.RecipHyp
 import Azurite.AzComplexFloat.RecipTrig
