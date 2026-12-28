@@ -90,6 +90,7 @@ import Azurite.AzBigExpFloat.Tests.Csch
 import Azurite.AzBigExpFloat.Tests.CschRat
 import Azurite.AzBigExpFloat.Tests.Digamma
 import Azurite.AzBigExpFloat.Tests.DigammaRat
+import Azurite.AzBigExpFloat.Tests.DigitConstants
 import Azurite.AzBigExpFloat.Tests.Div
 import Azurite.AzBigExpFloat.Tests.DivRat
 import Azurite.AzBigExpFloat.Tests.Dottie

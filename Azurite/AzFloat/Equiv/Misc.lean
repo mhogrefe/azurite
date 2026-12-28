@@ -9,6 +9,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 module
 
+public import Azurite.AzBigExpFloat.Equiv.DigitConstants
 public import Azurite.AzFloat.Misc
 public import Azurite.AzFloat.Equiv.Trig
 public import Azurite.AzBigExpFloat.Equiv.AddMul
@@ -119,6 +120,26 @@ theorem cbrt2PrecRound_eq (p : ℕ) [NeZero p] (mode : RoundingMode) :
       = fitRange (liftVal₀ (some ((realCbrt 2 : ℝ) : EReal)) p mode) p mode true := by
   rw [cbrt2PrecRound, AzBigExpFloat.cbrt2PrecRound_eq_liftVal₀]
 
+theorem champernowneConstantPrecRound_eq (p : ℕ) [NeZero p] (mode : RoundingMode) :
+    champernowneConstantPrecRound p mode
+      = fitRange (roundVal p mode (some ((champernowneReal 10 : ℝ) : EReal))) p mode true := by
+  rw [champernowneConstantPrecRound, AzBigExpFloat.champernowneConstantPrecRound_eq]
+
+theorem champernowneConstantBasePrecRound_eq {b : UInt64} (hb : 2 ≤ b.toNat) (p : ℕ) [NeZero p]
+    (mode : RoundingMode) : champernowneConstantBasePrecRound b p mode
+      = fitRange (roundVal p mode (some ((champernowneReal b.toNat : ℝ) : EReal))) p mode true := by
+  rw [champernowneConstantBasePrecRound, AzBigExpFloat.champernowneConstantBasePrecRound_eq p mode hb]
+
+theorem copelandErdosConstantPrecRound_eq (p : ℕ) [NeZero p] (mode : RoundingMode) :
+    copelandErdosConstantPrecRound p mode
+      = fitRange (roundVal p mode (some ((copelandErdosReal 10 : ℝ) : EReal))) p mode true := by
+  rw [copelandErdosConstantPrecRound, AzBigExpFloat.copelandErdosConstantPrecRound_eq]
+
+theorem copelandErdosConstantBasePrecRound_eq {b : UInt64} (hb : 2 ≤ b.toNat) (p : ℕ) [NeZero p]
+    (mode : RoundingMode) : copelandErdosConstantBasePrecRound b p mode
+      = fitRange (roundVal p mode (some ((copelandErdosReal b.toNat : ℝ) : EReal))) p mode true := by
+  rw [copelandErdosConstantBasePrecRound, AzBigExpFloat.copelandErdosConstantBasePrecRound_eq p mode hb]
+
 theorem dottiePrecRound_eq (p : ℕ) [NeZero p] (mode : RoundingMode) :
     dottiePrecRound p mode
       = fitRange (liftVal₀ (some ((Azurite.dottieNumber : ℝ) : EReal)) p mode) p mode true := by
@@ -159,6 +180,16 @@ theorem lemniscateConstantPrecRound_eq (p : ℕ) [NeZero p] (mode : RoundingMode
     lemniscateConstantPrecRound p mode
       = fitRange (liftVal₀ (some ((BZ.lemniscate : ℝ) : EReal)) p mode) p mode true := by
   rw [lemniscateConstantPrecRound, AzBigExpFloat.lemniscateConstantPrecRound_eq_liftVal₀]
+
+theorem liouvilleConstantPrecRound_eq (p : ℕ) [NeZero p] (mode : RoundingMode) :
+    liouvilleConstantPrecRound p mode
+      = fitRange (roundVal p mode (some ((liouvilleReal 10 : ℝ) : EReal))) p mode true := by
+  rw [liouvilleConstantPrecRound, AzBigExpFloat.liouvilleConstantPrecRound_eq]
+
+theorem liouvilleConstantBasePrecRound_eq {b : UInt64} (hb : 2 ≤ b.toNat) (p : ℕ) [NeZero p]
+    (mode : RoundingMode) : liouvilleConstantBasePrecRound b p mode
+      = fitRange (roundVal p mode (some ((liouvilleReal b.toNat : ℝ) : EReal))) p mode true := by
+  rw [liouvilleConstantBasePrecRound, AzBigExpFloat.liouvilleConstantBasePrecRound_eq p mode hb]
 
 theorem ln10PrecRound_eq (p : ℕ) [NeZero p] (mode : RoundingMode) :
     ln10PrecRound p mode

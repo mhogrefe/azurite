@@ -153,6 +153,8 @@ import Azurite.AzBigExpFloat.CschRat
 import Azurite.AzBigExpFloat.Digamma
 import Azurite.AzBigExpFloat.DigammaBracket
 import Azurite.AzBigExpFloat.DigammaRat
+import Azurite.AzBigExpFloat.DigitConstants
+import Azurite.AzBigExpFloat.DigitConstantsBracket
 import Azurite.AzBigExpFloat.Div
 import Azurite.AzBigExpFloat.DivRat
 import Azurite.AzBigExpFloat.Dottie
@@ -276,6 +278,7 @@ import Azurite.AzBigExpFloat.Equiv.Digamma
 import Azurite.AzBigExpFloat.Equiv.DigammaBracket
 import Azurite.AzBigExpFloat.Equiv.DigammaRat
 import Azurite.AzBigExpFloat.Equiv.DigammaWidth
+import Azurite.AzBigExpFloat.Equiv.DigitConstants
 import Azurite.AzBigExpFloat.Equiv.DirectedRounding
 import Azurite.AzBigExpFloat.Equiv.Div
 import Azurite.AzBigExpFloat.Equiv.DivRat
@@ -4416,6 +4419,7 @@ import Azurite.Theory.Chudnovsky.Transfer
 import Azurite.Theory.Chudnovsky.Values
 import Azurite.Theory.Chudnovsky.Zeta
 import Azurite.Theory.ComplexAGM
+import Azurite.Theory.DigitConstants
 import Azurite.Theory.Feldman.Auxiliary
 import Azurite.Theory.Feldman.Dirichlet
 import Azurite.Theory.Feldman.ExpPoly

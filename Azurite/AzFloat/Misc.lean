@@ -9,6 +9,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 module
 
+public import Azurite.AzBigExpFloat.DigitConstants
 public import Azurite.AzFloat.Trig
 public import Azurite.AzBigExpFloat.AddMul
 public import Azurite.AzBigExpFloat.AddMulRat
@@ -141,6 +142,30 @@ def catalanConstantPrecRound (p : Nat) (mode : RoundingMode) : AzFloat × Orderi
 def cbrt2PrecRound (p : Nat) (mode : RoundingMode) : AzFloat × Ordering :=
   fitRange (AzBigExpFloat.cbrt2PrecRound p mode) p mode true
 
+/-- The constant `champernowneConstant`, correctly rounded to precision `p` with `mode`
+(`AzBigExpFloat.champernowneConstantPrecRound` in range; Malachite's
+`champernowne_constant_prec_round`). -/
+def champernowneConstantPrecRound (p : Nat) (mode : RoundingMode) : AzFloat × Ordering :=
+  fitRange (AzBigExpFloat.champernowneConstantPrecRound p mode) p mode true
+
+/-- The constant `champernowneConstantBase` for the base `b`, correctly rounded to precision `p`
+with `mode`; `NaN` for `b < 2` (`AzBigExpFloat.champernowneConstantBasePrecRound` in range;
+Malachite's `champernowne_constant_base_prec_round`). -/
+def champernowneConstantBasePrecRound (b : UInt64) (p : Nat) (mode : RoundingMode) : AzFloat × Ordering :=
+  fitRange (AzBigExpFloat.champernowneConstantBasePrecRound b p mode) p mode true
+
+/-- The constant `copelandErdosConstant`, correctly rounded to precision `p` with `mode`
+(`AzBigExpFloat.copelandErdosConstantPrecRound` in range; Malachite's
+`copeland_erdos_constant_prec_round`). -/
+def copelandErdosConstantPrecRound (p : Nat) (mode : RoundingMode) : AzFloat × Ordering :=
+  fitRange (AzBigExpFloat.copelandErdosConstantPrecRound p mode) p mode true
+
+/-- The constant `copelandErdosConstantBase` for the base `b`, correctly rounded to precision `p`
+with `mode`; `NaN` for `b < 2` (`AzBigExpFloat.copelandErdosConstantBasePrecRound` in range;
+Malachite's `copeland_erdos_constant_base_prec_round`). -/
+def copelandErdosConstantBasePrecRound (b : UInt64) (p : Nat) (mode : RoundingMode) : AzFloat × Ordering :=
+  fitRange (AzBigExpFloat.copelandErdosConstantBasePrecRound b p mode) p mode true
+
 /-- The constant `dottie`, correctly rounded to precision `p` with `mode`
 (`AzBigExpFloat.dottiePrecRound` in range; Malachite's `dottie_number_prec_round` where it has
 one). -/
@@ -187,6 +212,18 @@ def gelfondSchneiderPrecRound (p : Nat) (mode : RoundingMode) : AzFloat × Order
 where it has one). -/
 def lemniscateConstantPrecRound (p : Nat) (mode : RoundingMode) : AzFloat × Ordering :=
   fitRange (AzBigExpFloat.lemniscateConstantPrecRound p mode) p mode true
+
+/-- The constant `liouvilleConstant`, correctly rounded to precision `p` with `mode`
+(`AzBigExpFloat.liouvilleConstantPrecRound` in range; Malachite's `liouvilles_constant_prec_round`).
+-/
+def liouvilleConstantPrecRound (p : Nat) (mode : RoundingMode) : AzFloat × Ordering :=
+  fitRange (AzBigExpFloat.liouvilleConstantPrecRound p mode) p mode true
+
+/-- The constant `liouvilleConstantBase` for the base `b`, correctly rounded to precision `p` with
+`mode`; `NaN` for `b < 2` (`AzBigExpFloat.liouvilleConstantBasePrecRound` in range; Malachite's
+`liouvilles_constant_base_prec_round`). -/
+def liouvilleConstantBasePrecRound (b : UInt64) (p : Nat) (mode : RoundingMode) : AzFloat × Ordering :=
+  fitRange (AzBigExpFloat.liouvilleConstantBasePrecRound b p mode) p mode true
 
 /-- The constant `ln10`, correctly rounded to precision `p` with `mode`
 (`AzBigExpFloat.ln10PrecRound` in range; Malachite's `ln_10_prec_round` where it has one). -/
