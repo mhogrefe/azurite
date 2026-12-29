@@ -180,3 +180,10 @@ private def value (l : String) : Bool :=
 #guard value "r -7 1/3 20 20 N N = 0.000861037 0.0002978495 g l"
 #guard value "r -7 -22/7 20 20 N N = -9.22154 -0.00141829 l g"
 #guard value "r -7 10 20 20 N N = -9.49464 7.52884 l g"
+
+/-! ## Powers of two as imaginary parts
+
+These took seconds until 2026-12-28, for the sign of `|b| − π`. -/
+
+#guard value "f 0 1@400000 5 5 N N = -2.8e5 1.0e120412 l g"
+#guard value "f -inf 1@400000 5 5 N N = -Infinity 1.0e120412 e g"

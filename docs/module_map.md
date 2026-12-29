@@ -1220,6 +1220,8 @@ Theory of the distributions of Malachite's random generators (no computation).
 | `Texts/DLMF/Chapter1/Section17` | DLMF §1.17(i): the Dirac delta as a symbolic function (not a function), delta sequences and distributional convergence to `δ`, the Gaussian delta sequence, 1.17.1–1.17.7 incl. the piecewise continuous limit `½φ(a−) + ½φ(a+)`. |
 | `Texts/DLMF/Chapter1/Section17Integral` | DLMF §1.17(ii): integral representations of the Dirac delta made rigorous: Fourier inversion 1.17.8, divergence of the inner integral, the Gaussian Fourier integral 1.17.10–1.17.11, distributional 1.17.12, cosine/sine 1.17.12_1–1.17.12_2, spherical Bessel `ℓ = 0`. |
 | `Texts/DLMF/Chapter1/Section17Series` | DLMF §1.17(iii): Fourier series representation of the Dirac delta: 1.17.17, divergence of `∑ e^{ik(x−a)}`, the Dirichlet kernel 1.17.20, 1.17.19 under Dirichlet's conditions and its failure for continuous `φ` (Banach–Steinhaus), the Dirac comb 1.17.21. |
+| `Texts/DLMF/Chapter1/Section17Bessel` | §1.17(ii) (**1.17.13**, **1.17.14**): the Dirac delta by Bessel and spherical Bessel functions, from Hankel’s inversion theorem 10.22.77. |
+| `Texts/DLMF/Chapter1/Section17Airy` | §1.17(ii) (**1.17.16**): the Dirac delta by Airy functions; the Airy kernel, its asymptotic form and comparison with the Dirichlet kernel. |
 | `Texts/DLMF/Chapter1/Section18` | DLMF §1.18(i): Hilbert spaces in DLMF's conventions (inner product linear in the first slot), orthonormal sets, completeness, Bessel's inequality, complete orthonormal sets = Hilbert bases, DLMF separability = topological separability, expansions, `ℓ²`, `V ≃ ℓ²`, 1.18.1–1.18.10. |
 | `Texts/DLMF/Chapter1/Section18BoundState` | DLMF §1.18(viii) Example 1: the δ-well bound state `e^{−α\|x−a\|/2}` (distributional eigen-equation) and the variational core of Simon's theorem (Gaussian trial functions have negative energy when `∫q < 0`); the eigenvalue itself is in `Section18Simon`. |
 | `Texts/DLMF/Chapter1/Section18Continuous` | DLMF §1.18(vi) general results: continuous spectrum via a unitary eigenfunction transform onto `L²[0, ∞)`, weak orthonormality/completeness, Parseval, `T` as multiplication by `λ`, functional calculus, resolvent, Stieltjes inversion, 1.18.44–1.18.53. |
@@ -1253,6 +1255,7 @@ Theory of the distributions of Malachite's random generators (no computation).
 | `Texts/DLMF/Chapter1/Section18WeylMin` | DLMF §1.18(ix): the minimal operator `ℒ` on `C²_c(X) ⊂ L²(X)`, symmetry, and `𝒟(ℒ*)` as the distributional maximal domain. |
 | `Texts/DLMF/Chapter1/Section18WeylODE` | Complex linear second-order ODEs: Volterra iteration and global existence on open intervals with continuous coefficient. |
 | `Texts/DLMF/Chapter1/Section18WeylReg` | Regularity of the maximal domain: Fubini integration by parts, second-order du Bois-Reymond lemma, weak solutions are `C¹` with absolutely continuous derivative. |
+| `Texts/DLMF/Chapter1/Section18Bessel` | §1.18(vi) Example 1 (**1.18.55–1.18.58**): the Bessel–Hankel transform under the conditions 1.18.58. |
 | `Texts/DLMF/Chapter1/Section16Several` | DLMF §1.16(vi): partial derivatives on `ℝⁿ` (Schwarz symmetry, multi-indices), `𝒟ₙ` (= Mathlib `𝓓`), corrected convergence (DLMF's literal one is trivial), distributions and their derivatives, `Λ_f`, `Dᵏf`, `𝒯ₙ` = Mathlib's `𝓢(ℝⁿ, ℂ)`, `𝒯*ₙ`. |
 | `Texts/DLMF/Chapter1/Section15FourierIntegrals` | DLMF §1.15(v): continuity of translation in `L¹` and an `L¹` approximate-identity theorem; half-plane Poisson kernel and Poisson means, `Φ` with `ℜΦ = h` and `ℑΦ → −ℋf` (sign corrected), Fejér's kernel and Fejér means of Fourier integrals. |
 | `Texts/DLMF/Chapter1/Section15Fractional` | DLMF §1.15(vi): Riemann–Liouville fractional integrals with any lower limit, the shifted Beta integral, the semigroup property `I^α I^β = I^{α+β}`, repeated integrals, power series, upper-limit and Weyl variants. |
@@ -2149,6 +2152,19 @@ Theory of the distributions of Malachite's random generators (no computation).
 | `Texts/DLMF/Chapter10/Section47Rec` | Recurrences, `z𝗃_0 = sin z`, bounds `\|𝗃_n(z)\| ≤ \|z\|ⁿe^{\|z\|²/4}/n!` for `𝗃_n`, `𝗂⁽¹⁾_n`; `SphSmall`/`SphGeom` calculus and `hasSum_of_telescope` for series of spherical Bessel functions. |
 | `Texts/DLMF/Chapter10/Section48` | §10.48 (Figures 10.48.1–7): real spherical Bessel functions `sphJr`, `sphYr`, `sphI1r`, `sphI2r`, `sphKr`; zeros, decreasing extrema (Sonin), moduli `sphM`, `sphN`, monotonicity and limits. |
 | `Texts/DLMF/Chapter10/Section49` | §10.49 (**10.49.1–10.49.20**): explicit formulas for the spherical Bessel functions through `sphT n x = ∑a_k(n + ½)xᵏ`, Bessel polynomials, Rayleigh’s formulas, `𝗃_n² + 𝗒_n²`. |
+| `Texts/DLMF/Chapter10/Section50` | §10.50 (**10.50.1–10.50.4**): Wronskians and cross-products of the spherical Bessel functions, also the unprinted results for `𝗂⁽¹⁾_n`, `𝗂⁽²⁾_n`. |
+| `Texts/DLMF/Chapter10/Section51` | §10.51 (**10.51.1–10.51.6**): recurrence relations and derivatives of the spherical Bessel functions, through the common form `IsSphRec ε f`. |
+| `Texts/DLMF/Chapter10/Section52` | §10.52 (**10.52.1–10.52.6**): limiting forms of the spherical Bessel functions as `z → 0` and `z → ∞`. |
+| `Texts/DLMF/Chapter10/Section53` | §10.53 (**10.53.1–10.53.4**): power series of the spherical Bessel functions, with convergence. |
+| `Texts/DLMF/Chapter10/Section54Legendre` | Legendre functions of integer degree for §10.54: `P_n` for complex argument, the primitive of `e^{wt}P_n(t)`, `Q_n` off `[−1, 1]` with 14.3.7. |
+| `Texts/DLMF/Chapter10/Section54` | §10.54 (**10.54.1–10.54.5**): integral representations of the spherical Bessel functions, with loops from `i∞` around `±1`. |
+| `Texts/DLMF/Chapter10/Section56` | §10.56 (**10.56.1–10.56.5**): generating functions of the spherical Bessel functions, with the branch of the square root. |
+| `Texts/DLMF/Chapter10/Section57` | §10.57 (**10.57.1**): uniform asymptotic expansions of the spherical Bessel functions for large order, from §10.20 and §10.41. |
+| `Texts/DLMF/Chapter10/Section58` | §10.58 (**10.58.1–10.58.2**): zeros of the spherical Bessel functions and their derivatives; `nthPosZero`, the `m`-th positive zero of a real function. |
+| `Texts/DLMF/Chapter10/Section59` | §10.59 (**10.59.1**): the Fourier transform of `𝗃_n`, as an improper integral for `b ≠ ±1` and as a principal value for all `b`. |
+| `Texts/DLMF/Chapter10/Section60` | §10.60(i), (iii) (**10.60.1–3**, **10.60.7–9**, **10.60.11–14**): addition theorems, plane waves and sums of squares for spherical Bessel functions; `C_n^{(½)} = P_n`. |
+| `Texts/DLMF/Chapter10/Section60Dup` | §10.60(ii) (**10.60.4–6**): duplication formulas, by induction through a differential equation. |
+| `Texts/DLMF/Chapter10/Section60J0` | **10.60.10**: `J_0(z sin α)` in spherical Bessel functions; the mean of `P_n(sin α cos φ)` over `φ`. |
 | `Texts/DLMF/Chapter10/Section43KLExp` | Expansion of `K_p(ξ)/Γ(p)` for large `\|ℑp\|`; bound for `Γ(1−p)/Γ(1+p)`. |
 | `Texts/DLMF/Chapter10/Section43KLKernel` | Christoffel–Darboux formula in the order for `K_ν(x)K_ν(ξ)`; the truncated Kontorovich–Lebedev kernel. |
 | `Texts/DLMF/Chapter10/Section43Legendre` | **DLMF 10.43.22**: the Laplace transform of `t^{μ−1}K_ν(t)` by Ferrers and associated Legendre functions (`assocLegendreP` = 14.3.6); Euler's transformation 15.8.1. |

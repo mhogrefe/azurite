@@ -701,7 +701,10 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | 1.17.12 | `dlmf_1_17_12` (distributional limit of 1.17.11), `dlmf_1_17_12_tempered` (= 1.16.43) | — |
 | 1.17.12_1–1.17.12_2 | `dlmf_1_17_12_1`, `dlmf_1_17_12_2` (cosine/sine inversion 1.14.11, 1.14.12) | — |
 | 1.17.14 (`ℓ = 0`) | `mul_sinc`, `dlmf_1_17_14_zero_integrand`, `dlmf_1_17_14_zero` (`𝗃₀ = sinc`, reduces to 1.17.12_2) | `Real.sinc` |
-| 1.17.13–1.17.16 | **Deferred**: Hankel (Bessel `J_ν`), spherical Bessel `ℓ ≥ 1`, Coulomb, Airy completeness | — |
+| 1.17.13 | **`dlmf_1_17_13`** (`Section17Bessel.lean`, 2026-12-28), real `ν > −1` (DLMF: `ℜν > −1`; 10.22.77 is for real `ν`) | — (10.22.77) |
+| 1.17.14 (every `ℓ`) | **`dlmf_1_17_14`** (`Section17Bessel.lean`, 2026-12-28) | — (10.22.77, 10.47.3) |
+| 1.17.15 | **Deferred**: Coulomb functions (Ch. 33) | — |
+| 1.17.16 | **`dlmf_1_17_16`**, `dlmf_1_17_16_limits` (`Section17Airy.lean`, 2026-12-28): `φ` integrable, of bounded variation near `a`; kernel `airyCD/(x − a)`, compared with `sin(√S(x − a))/(π(x − a))` (`airyCD_near`, `airyCD_far`, `tendsto_airyCD`), then 1.14.3 | — (9.7.9, 9.7.10) |
 | 1.17.17 | `dlmf_1_17_17` (Fourier summation formula, `Section17Series.lean`) | — (§1.8 `dlmf_1_8_3`) |
 | 1.17.18 | `dlmf_1_17_18_not_summable`, `dlmf_1_17_18_not_tendsto` (series and symmetric partial sums diverge) | `Summable.tendsto_cofinite_zero` |
 | 1.17.19–1.17.20 | `dirichletDelta`, `sum_Icc_cexp_eq_halfDirichlet`, `dirichletDelta_eq`, `dlmf_1_17_20`, `integral_dirichletDelta_mul` (= Fourier partial sum), `dlmf_1_17_19_dirichlet` (1.8.11 conditions), `dlmf_1_17_19` (differentiable at `a`). **Discrepancy:** false for merely continuous periodic `φ`: `dlmf_1_17_19_counterexample` (`dirichletFunctional`, `le_norm_dirichletFunctional` ≥ `Lₙ/2 − 1`, `tendsto_lebesgueConst_atTop`, Banach–Steinhaus) | `banach_steinhaus`, `ContinuousLinearMap.le_opNorm` |
@@ -735,7 +738,7 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | 1.18.49–1.18.52 | `InDomT`, `opT`, `dlmf_1_18_49`, `opT_symmetric`, `opT_no_eigenvalue`; `truncMul`, `multOp`, `coeFn_multOp`, `spectralOp` (`F(T)`), `dlmf_1_18_50`, `dlmf_1_18_51`; `resDist`, `resolvent`, `dlmf_1_18_52`, `resolvent_sub_opT`, `inDomT_resolvent` | `MemLp.of_le_mul`, `Lp.norm_le_mul_norm_of_ae_le_mul` |
 | 1.18.53 | `sub_resolventFun`, `dlmf_1_18_53` (Stieltjes inversion a.e., Poisson integral of `|f̂|²`) | — (§1.14 `ae_tendsto_poissonKernel`) |
 | 1.18.54 | `tendsto_tail_pK`, `tendsto_poissonInt_of_continuousAt`, `one_div_sokhotski`, `dlmf_1_18_54` (Sokhotski–Plemelj, integrable `f`, continuous at `x`, `ℋf(x)` exists) (`Section18Plemelj.lean`). **Discrepancy:** `f ∈ C(X)` insufficient: `dlmf_1_18_54_counterexample` (`f = 1` on `[0,∞)`) | `tendsto_integral_peak_smul_of_integrable_of_tendsto`, `not_integrableOn_Ioi_inv`; §1.14 `dlmf_1_14_42` |
-| 1.18.55–1.18.58, §1.18(vi) Example 1 | **Deferred**: Bessel–Hankel transform (Bessel functions `J_ν`, Ch. 10), like 1.17.13 | — |
+| 1.18.55–1.18.58, §1.18(vi) Example 1 | **`dlmf_1_18_55`** (`λ > 0`), **`dlmf_1_18_56`**, **`dlmf_1_18_57`** under the conditions 1.18.58, which are weaker than those of 10.22.77 (`exists_htK_le`: the kernel is `O(1/y)`, uniformly in `R`) (`Section18Bessel.lean`, 2026-12-28); real `ν > −1`; `f` of bounded variation near `x` instead of piecewise `C¹` | — (10.13.1, 10.22.77) |
 | 1.18.59, Example 2 | `cosMoment`, `sinMoment`, `dlmfFourier_eq_moments`, `dlmf_1_18_59_partial` (= symmetric Fourier inversion), `dlmf_1_18_59` (BV, via 1.14.3), `dlmf_1_18_59_smooth` (C¹, via 1.14.4), `dlmf_1_18_59_even`/`_odd` (cosine/sine pairs) (`Section18SinCos.lean`) | `integral_neg_eq_self`, `integral_comp_neg_Ioi` |
 | §1.18(vii) | **Descriptive (references only)**: band spectra for periodic `q`, Anderson localization, the almost Mathieu equation; no equations. Not formalized | — |
 | 1.18.60–1.18.65, §1.18(viii) | `hatC`, `hatP`, `pointFun`, `contSuper`, `dlmfInner_U`, `dlmfInner_withLp`, `dlmfInner_lp`, `hatP_eq`, `dlmf_1_18_60` (weak), `dlmf_1_18_61`, `dlmf_1_18_62` (weak), `dlmf_1_18_63` (weak), `dlmf_1_18_64`, `dlmf_1_18_65` (`Section18Mixed.lean`; `U : V ≃ₗᵢ WithLp 2 (L²σ_c × ℓ²(ι))`) | `WithLp.prod_inner_apply`, `WithLp.prod_norm_sq_eq_of_L2`, `lp.inner_single_left`, `lp.hasSum_single`, `prodContinuousLinearEquiv` |
@@ -6044,4 +6047,123 @@ Source: dlmf.nist.gov/10.49 (V1.2.9), fetched 2026-12-25. No errata. Every formu
 | 10.49.18, 10.49.20 | **`dlmf_10_49_18`**, **`dlmf_10_49_20`**, `sphT_mul_neg` | product of the finite expansions, `hankelConv_closed` (10.18.17) |
 | 10.49.19 | **`dlmf_10_49_19`** | |
 
-Next: §10.50.
+### §10.50 Wronskians and Cross-Products (`Azurite/Texts/DLMF/Chapter10/Section50.lean`) — COMPLETE 2026-12-28 (gate310)
+
+Source: dlmf.nist.gov/10.50 (V1.2.9), fetched 2026-12-28. No errata. Every formula is proved for all `z ≠ 0`.
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| 10.50.1, 10.50.2 | **`dlmf_10_50_1`**, **`dlmf_10_50_2`** | from the cross-products (DLMF: constants from limiting forms) |
+| 10.50.3 | **`dlmf_10_50_3`** | induction with the recurrence relation |
+| 10.50.4 | **`dlmf_10_50_4`** | from 10.49.2–10.49.5; second sum empty for `n = 0` |
+| Results for `𝗂⁽¹⁾_n`, `𝗂⁽²⁾_n` (not printed) | `dlmf_10_50_3_modified`, `dlmf_10_50_4_modified_even`, `dlmf_10_50_4_modified_odd` | by 10.47.12 |
+
+### §10.51 Recurrence Relations and Derivatives (`Azurite/Texts/DLMF/Chapter10/Section51.lean`) — COMPLETE 2026-12-28 (gate311)
+
+Source: dlmf.nist.gov/10.51 (V1.2.9), fetched 2026-12-28. No errata. Every formula is proved for all `z ≠ 0`.
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| Common form | `IsSphRec ε f`, `isSphRec_unmodified` (`ε = −1`), `isSphRec_modified` (`ε = 1`) | reusable for any family with these relations |
+| 10.51.1–10.51.3 | **`dlmf_10_51_1`**, **`dlmf_10_51_2`**, **`dlmf_10_51_3`** | `f ∈ [𝗃, 𝗒, 𝗁⁽¹⁾, 𝗁⁽²⁾]` |
+| 10.51.4–10.51.6 | **`dlmf_10_51_4`**, **`dlmf_10_51_5`**, **`dlmf_10_51_6`** | `g ∈ [𝗂⁽¹⁾, 𝗂⁽²⁾, (−1)ⁿ𝗄_n]` |
+
+### §10.52 Limiting Forms (`Azurite/Texts/DLMF/Chapter10/Section52.lean`) — COMPLETE 2026-12-28 (gate312)
+
+Source: dlmf.nist.gov/10.52 (V1.2.9), fetched 2026-12-28. No errata.
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| 10.52.1, 10.52.2 | **`dlmf_10_52_1`**, **`dlmf_10_52_2`** | `z → 0` from every direction; `cGamma_nat_add_half` |
+| 10.52.3 | **`dlmf_10_52_3`**, `dlmf_10_52_3_bound` | any phase; one constant for all `\|z\| ≥ 1` |
+| 10.52.4, 10.52.6 | **`dlmf_10_52_4`**, **`dlmf_10_52_6`** | `z → ∞` in any manner |
+| 10.52.5 | **`dlmf_10_52_5`**, `dlmf_10_52_5_re` | sector; also as `ℜz → +∞` |
+
+### §10.53 Power Series (`Azurite/Texts/DLMF/Chapter10/Section53.lean`) — COMPLETE 2026-12-28 (gate312)
+
+Source: dlmf.nist.gov/10.53 (V1.2.9), fetched 2026-12-28. No errata.
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| 10.53.1, 10.53.3 | **`dlmf_10_53_1`**, **`dlmf_10_53_3`** | with convergence, every `z` |
+| 10.53.2, 10.53.4 | **`dlmf_10_53_2`**, **`dlmf_10_53_4`** | infinite sums with `k = n + 1 + j` |
+
+### §10.54 Integral Representations (`Azurite/Texts/DLMF/Chapter10/Section54.lean`, `Section54Legendre.lean`) — COMPLETE 2026-12-28 (gate313)
+
+Source: dlmf.nist.gov/10.54 (V1.2.9), fetched 2026-12-28. No errata.
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| 10.54.1, 10.54.2 | **`dlmf_10_54_1`**, **`dlmf_10_54_2`** | every `z`; from 10.9.4, and from the primitive `legendreS` of `e^{wt}P_n(t)` |
+| 10.54.3 | **`dlmf_10_54_3`** | `ℜz > 0`, with absolute convergence |
+| 10.54.4 | **`dlmf_10_54_4`**, `integrableOn_legendreQ_ray` | `loopI`: from `i∞` around the circle `\|t\| = R`, any `R > 1`, and back |
+| 10.54.5 | **`dlmf_10_54_5`**, `loopI_log` | loops of any radius `δ < 2` around `±1`; `Q_n` principal at the start and continued along the loop (`legendreQOne`, `legendreQNegOne`, `continuous_legendreQ_loops`) |
+| `Q_n` (14.3.7, §14.21(i); `μ = 0`, `ν = n`) | `legendreQ`, `legendreQ_eq_hypRegSeries`, `legendreQ_eq_assocLegendreQ`, `differentiableAt_legendreQ` | closed form with the logarithm; to be reused in Ch. 14 |
+| "Additional integral representations" (from §§10.9, 10.32) | — | only a pointer, no formulas |
+
+### §10.55 Continued Fractions — nothing to formalize
+
+Only a reference to Cuyt et al. (2008), without formulas (V1.2.9, fetched 2026-12-28).
+
+### §10.56 Generating Functions (`Azurite/Texts/DLMF/Chapter10/Section56.lean`) — COMPLETE 2026-12-28 (gate314)
+
+Source: dlmf.nist.gov/10.56 (V1.2.9), fetched 2026-12-28. Errata: imprecision (branch of the square root in 10.56.2, .4, .5).
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| 10.56.1, 10.56.3 | **`dlmf_10_56_1`**, **`dlmf_10_56_3`** | principal value; true for either root |
+| 10.56.2, 10.56.4, 10.56.5 | **`dlmf_10_56_2`**, **`dlmf_10_56_4`**, **`dlmf_10_56_5`** | root `sphRoot c z t = z(1 + 2ct/z)^{1/2}` |
+| — as printed, principal value | `dlmf_10_56_2_sqrt`, `_4_sqrt`, `_5_sqrt` (`\|ph z\| ≤ ¼π`); `dlmf_10_56_2_false`, `_4_false`, `_5_false` | |
+| Method | `hasSum_sphGen`, `iteratedDeriv_comp_sphRoot` | Taylor series at `t = 0` from 10.51.2, one proof for all five |
+
+### §10.57 Uniform Asymptotic Expansions for Large Order (`Azurite/Texts/DLMF/Chapter10/Section57.lean`) — COMPLETE 2026-12-28 (gate315)
+
+Source: dlmf.nist.gov/10.57 (V1.2.9), fetched 2026-12-28. No errata.
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| Expansions of `𝗃_n`, `𝗒_n`, `𝗁⁽¹⁾_n`, `𝗁⁽²⁾_n` at `(n + ½)z` (prose) | `sphJ_uniform`, `sphY_uniform`, `sphH1_uniform`, `sphH2_uniform` | 10.20.4–10.20.6, `\|ph z\| ≤ π − δ`; `sphPre_order` |
+| — of `𝗂⁽¹⁾_n`, `𝗄_n`, `𝗂⁽²⁾_n` (prose) | `sphI1_uniform`, `sphK_uniform`, `sphI2_uniform` | 10.41.3, 10.41.4, 10.47.11, `\|ph z\| ≤ ½π − δ` |
+| 10.57.1 | **`dlmf_10_57_1`**, `dlmf_10_57_1_others` (the other six functions) | `z ∉ (−∞, 0]` |
+| Expansion of `𝗃_n′` | `sphJ_deriv_uniform` | 10.57.1 with 10.20.7 and 10.20.4; the other derivatives in the same way (not written out) |
+
+### §10.58 Zeros (`Azurite/Texts/DLMF/Chapter10/Section58.lean`) — COMPLETE 2026-12-28 (gate316)
+
+Source: dlmf.nist.gov/10.58 (V1.2.9), fetched 2026-12-28. No errata.
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| `a_{n,m}`, `b_{n,m}`, `a′_{n,m}`, `b′_{n,m}` (`a′_{0,1} = 0`) | `sphAZero`, `sphBZero`, `sphADZero`, `sphBDZero`; **`dlmf_10_58_zeros`**, **`dlmf_10_58_zeros_deriv`** | `nthPosZero` (least zero after the previous one), `nthPosZero_spec` |
+| 10.58.1 | **`dlmf_10_58_1`** | |
+| 10.58.2 | **`dlmf_10_58_2`** | |
+| Properties from §10.21 (pointer) | `sphAZero_interlace` | the other results of §10.21 apply through 10.58.1 |
+| Zeros of the derivatives | `sphADZero_zero` (`n = 0`: `a′_{0,m+1} = a_{1,m}`, `b′_{0,m} = b_{1,m}`) | asymptotic expansions: pointer to Olver (1960), not formalized |
+
+### §10.59 Integrals (`Azurite/Texts/DLMF/Chapter10/Section59.lean`) — COMPLETE 2026-12-28 (gate318)
+
+Source: dlmf.nist.gov/10.59 (V1.2.9), fetched 2026-12-28. Errata: imprecision (principal value for `b = ±1`).
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| 10.59.1, `b ≠ ±1` | **`dlmf_10_59_1`** | improper integral, independent limits; right side `sphFourier n b` |
+| 10.59.1, every `b` | **`dlmf_10_59_1_pv`** | principal value; from 10.54.2 and the inversion formula 1.14.3 for `P_n` on `[−1, 1]` |
+| 10.59.1, `b = ±1` | `dlmf_10_59_1_diverges` | the integral over `(0, ∞)` diverges |
+| Remaining prose | — | pointers (§1.17(ii), §§10.22, 10.43, papers). the integral representation of the Dirac delta is 1.17.14, `dlmf_1_17_14` |
+
+### §10.60 Sums (`Azurite/Texts/DLMF/Chapter10/Section60.lean`, `Section60Dup.lean`, `Section60J0.lean`) — COMPLETE 2026-12-28 (gate322)
+
+Source: dlmf.nist.gov/10.60 (V1.2.9), fetched 2026-12-28. No errata; all fourteen formulas also checked with mpmath.
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| 10.60.1, 10.60.3 | **`dlmf_10_60_1`**, **`dlmf_10_60_3`** | `\|ve^{±iα}\| < \|u\|`, `w = grafW u v α`; 10.23.8 with `ν = ½`, `gegC_half`; no phase condition (`grafW_neg`) |
+| 10.60.2 | **`dlmf_10_60_2`**, `hasSum_sphJ_add` | all `u`, `v`, `α`, either root `w` |
+| 10.60.4–10.60.6 | **`dlmf_10_60_4`**, **`dlmf_10_60_5`**, **`dlmf_10_60_6`** | `z ≠ 0`; own proof: induction on `n`, both sides satisfy `(zS_n′)′ = z(4S_n + (2n+1)(2n+2)S_{n+1})` |
+| 10.60.7–10.60.9 | **`dlmf_10_60_7`**, **`dlmf_10_60_8`**, **`dlmf_10_60_9`** | from 10.23.9 |
+| 10.60.10 | **`dlmf_10_60_10`** | `mean_legendre`: mean of `P_n(sin α cos φ)` = `P_n(0)P_n(cos α)` |
+| 10.60.11 | **`dlmf_10_60_11`** | telescoping derivative of `z∑𝗃_n²` |
+| 10.60.12, 10.60.13 | **`dlmf_10_60_12`**, **`dlmf_10_60_13`** | 10.60.2 at `u = v = z` |
+| 10.60.14 | **`dlmf_10_60_14`** | `∂²/∂u∂v` of 10.60.2 |
+| §10.60(iv) | — | references only |
+
+Next: §10.61.

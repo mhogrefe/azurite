@@ -33,10 +33,22 @@ open scoped Real ComplexConjugate
 
 /-! ### `b − π` -/
 
+theorem subPiFar_spec {b d : AzBigExpFloat} {β D : ℝ} (hb : b.toVal = some ((D * β : ℝ) : EReal)) (hd : d.toVal = some (D : EReal))
+    {W : ℕ} (hW : 64 ≤ W) {r : Roundable × Roundable} (hr : subPiFar b d W = some r) : IsBracket r (β - π) := by
+  unfold subPiFar omImFar at hr
+  split_ifs at hr with h1
+  obtain rfl := Option.some.inj hr
+  have hD : D = 1 := by
+    obtain ⟨v, v1, v2⟩ := (eqIEEE_iff _ _).mp h1
+    rw [hd] at v1; rw [toVal_one', ← v1, Option.some.injEq, EReal.coe_eq_coe_iff] at v2; exact v2.symm
+  refine isBracket_listApprox_encl (isFinite_of_toVal_coe hb) ?_ hW
+  rw [fval_of_toVal_coe hb, hD, one_mul, sub_sub_cancel_left]
+  exact isEncl_neg (isEncl_of_eCv piBracket_eCv hW)
+
 theorem subPiRound_eq {b d : AzBigExpFloat} {q : ℚ} {D : ℝ} (hb : b.toVal = some ((D * q : ℝ) : EReal)) (hd : d.toVal = some (D : EReal))
     (hD : 0 < D) (h : SubPiArgs b d) (p : ℕ) [NeZero p] (mode : RoundingMode) :
     subPiRound b d h p mode = roundVal p mode (some ((q - π : ℝ) : EReal)) :=
-  altLoop_eq (subPi_eCv hb hd hD) (irrational_sub_pi q) (fun _ _ q hq => by simp at hq) p mode
+  altLoop_eq (subPi_eCv hb hd hD) (irrational_sub_pi q) (fun _ hW _ hr => subPiFar_spec hb hd hW hr) p mode
 
 theorem belowPi_iff {b : AzBigExpFloat} (hb : b.isFinite = true) : belowPi b hb = true ↔ |fval b| < π := by
   obtain ⟨q, hq⟩ := exists_rat_fval hb

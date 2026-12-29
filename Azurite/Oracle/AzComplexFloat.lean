@@ -17,6 +17,7 @@ import Azurite.AzComplexFloat.Compound
 import Azurite.AzComplexFloat.Exp
 import Azurite.AzComplexFloat.GaussianRat
 import Azurite.AzComplexFloat.GaussianRatPow
+import Azurite.AzComplexFloat.Gudermannian
 import Azurite.AzComplexFloat.InvHyp
 import Azurite.AzComplexFloat.InvRecip
 import Azurite.AzComplexFloat.InvTrig
@@ -33,7 +34,9 @@ import Azurite.AzComplexFloat.SinCos
 import Azurite.AzComplexFloat.SinhCosh
 import Azurite.AzComplexFloat.Sqrt
 import Azurite.AzComplexFloat.Tan
+import Azurite.AzComplexFloat.TreeT
 import Azurite.AzComplexFloat.TrigGaussianRat
+import Azurite.AzComplexFloat.WrightOmega
 
 /-!
 # Checks for Malachite's `ComplexFloat` and `ComplexBigExponentFloat`
@@ -604,6 +607,16 @@ def complexFloatTable : List (ComplexOp complexFloatKind) := [
     | [.complex z, .integer k] => some (AzComplexFloat.lambertWPrecRound z k) | _ => none,
   complexOp ["lambert_w_gaussian_rational"] [.gaussianRational, .integer] fun
     | [.gaussianRational w, .integer k] => some (AzComplexFloat.lambertWGaussianRatPrecRound w k) | _ => none,
+  complexOp ["tree_t"] [.complex, .integer] fun
+    | [.complex z, .integer k] => some (AzComplexFloat.treeTPrecRound z k) | _ => none,
+  complexOp ["tree_t_gaussian_rational"] [.gaussianRational, .integer] fun
+    | [.gaussianRational w, .integer k] => some (AzComplexFloat.treeTGaussianRatPrecRound w k) | _ => none,
+  unaryOp ["wright_omega"] AzComplexFloat.wrightOmegaPrecRound,
+  ratOp ["wright_omega_gaussian_rational"] AzComplexFloat.wrightOmegaGaussianRatPrecRound,
+  unaryOp ["gudermannian"] AzComplexFloat.gdPrecRound,
+  ratOp ["gudermannian_gaussian_rational"] AzComplexFloat.gdGaussianRatPrecRound,
+  unaryOp ["inverse_gudermannian"] AzComplexFloat.gdInvPrecRound,
+  ratOp ["inverse_gudermannian_gaussian_rational"] AzComplexFloat.gdInvGaussianRatPrecRound,
   complexOp ["compound"] [.complex, .integer] fun
     | [.complex z, .integer n] => some (AzComplexFloat.compoundPrecRound z n) | _ => none,
   complexOp ["compound_gaussian_rational"] [.gaussianRational, .integer] fun
@@ -794,6 +807,16 @@ def complexBigExponentFloatTable : List (ComplexOp complexBigExponentFloatKind) 
     | [.complex z, .integer k] => some (AzComplexBigExpFloat.lambertWPrecRound z k) | _ => none,
   complexOp ["lambert_w_gaussian_rational"] [.gaussianRational, .integer] fun
     | [.gaussianRational w, .integer k] => some (AzComplexBigExpFloat.lambertWGaussianRatPrecRound w k) | _ => none,
+  complexOp ["tree_t"] [.complex, .integer] fun
+    | [.complex z, .integer k] => some (AzComplexBigExpFloat.treeTPrecRound z k) | _ => none,
+  complexOp ["tree_t_gaussian_rational"] [.gaussianRational, .integer] fun
+    | [.gaussianRational w, .integer k] => some (AzComplexBigExpFloat.treeTGaussianRatPrecRound w k) | _ => none,
+  unaryOp ["wright_omega"] AzComplexBigExpFloat.wrightOmegaPrecRound,
+  ratOp ["wright_omega_gaussian_rational"] AzComplexBigExpFloat.wrightOmegaGaussianRatPrecRound,
+  unaryOp ["gudermannian"] AzComplexBigExpFloat.gdPrecRound,
+  ratOp ["gudermannian_gaussian_rational"] AzComplexBigExpFloat.gdGaussianRatPrecRound,
+  unaryOp ["inverse_gudermannian"] AzComplexBigExpFloat.gdInvPrecRound,
+  ratOp ["inverse_gudermannian_gaussian_rational"] AzComplexBigExpFloat.gdInvGaussianRatPrecRound,
   complexOp ["compound"] [.complex, .integer] fun
     | [.complex z, .integer n] => some (AzComplexBigExpFloat.compoundPrecRound z n) | _ => none,
   complexOp ["compound_gaussian_rational"] [.gaussianRational, .integer] fun

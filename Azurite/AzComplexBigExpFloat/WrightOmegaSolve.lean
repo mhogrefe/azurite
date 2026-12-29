@@ -24,8 +24,9 @@ public import Azurite.AzBigExpFloat.Exp
 * The start (`omStart`), for `z = A + βi`: for `β < π` and `A < 3/2`, where `ω(z) = W₀(e^z)`, that of the Lambert `W` function
   (`lamStart`); for `π < β < 5` and `A < 0`, next to the line where `ω` jumps, that of the branch `W₁` close to the branch point, and otherwise
   `l − ln (−l)` with `l = z − πi`; for all other `z` the number `z − ln z + (ln z)/z`.
+* Next to the line `β = π` with `A > −0.6`, where `ω` is not almost real, the start is always `z − ln z + (ln z)/z`.
 * Newton's iteration for the unknown, with `H′ = |1 + w|²/Im w`, first with a fixed precision inside bounds, then with increasing precisions.
-* The precision accounts for the condition of the equation, by the exponents of the numbers that occur.
+* The precision accounts for the condition of the equation, by the exponents of the numbers that occur, and for a `β` next to `π`.
 -/
 
 namespace Azurite.AzBigExpFloat
@@ -45,8 +46,10 @@ def omStart (A β : AzBigExpFloat) (ez : AzComplexBigExpFloat) (P : ℕ) : AzCom
     let r := (expPrecRound A P .Nearest).1
     ⟨nMul P r (cosPrecRound β P .Nearest).1, nMul P r (sinPrecRound β P .Nearest).1⟩
   let half := powerOf2 (AzInt.ofInt (-1))
-  if lt β π && lt A (powerOf2 0 + half) then lamStart (z ()) ez 0 P
-  else if lt π β && lt β (lamNat 5) && A.isNegative then
+  -- next to the line `β = π`, to the right of the branch point, the first two starts can be almost real, unlike `ω`
+  let nearLine := le ez.re (-half) && lt ez.im.abs half
+  if lt β π && lt A (powerOf2 0 + half) && !nearLine then lamStart (z ()) ez 0 P
+  else if lt π β && lt β (lamNat 5) && A.isNegative && !nearLine then
     if lt ez.re.abs half && lt ez.im.abs half then lamStart (z ()) ez 1 P
     else
       let l : AzComplexBigExpFloat := ⟨A, nSub P β π⟩
@@ -141,7 +144,9 @@ def omPropose (a b d : AzBigExpFloat) (w : ℕ) : Option (OmKind × Encl × ℕ)
   let Q := 64 + a.precision?.getD 1 + b.precision?.getD 1 + d.precision?.getD 1
   let ez := omBranchDist (nDiv Q a d) (nDiv Q b d) Q
   let near := min (downBits ez.re) (downBits ez.im)
-  let P := 64 + sizes + 2 * near
+  -- the bits lost in `β − π`, and so in the sine, for `β` next to `π`
+  let nearPi := downBits (nSub Q (nDiv Q b d) (piPrecRound Q .Nearest).1)
+  let P := 64 + sizes + 2 * near + nearPi
   let β := nDiv P b d
   let w₀ := omStart (nDiv (P + Q) a d) (nDiv (P + Q) b d) ez P
   let α := (atan2PrecRound w₀.im w₀.re P .Nearest).1

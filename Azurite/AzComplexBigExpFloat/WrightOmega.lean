@@ -64,9 +64,13 @@ def SubPiArgs (b d : AzBigExpFloat) : Prop := ∃ (q : ℚ) (D : ℝ), b.toVal =
 
 theorem irrational_sub_pi (q : ℚ) : Irrational ((q : ℝ) - Real.pi) := irrational_pi.ratCast_sub q
 
+/-- The bracket of `b − π` with the exact term `b`, for `d = 1`: for a huge `b` next to a short float, such as a power of two, the other bracket
+would need `π` to as many bits as `b` has integer bits. -/
+def subPiFar (b d : AzBigExpFloat) (W : ℕ) : Option (Roundable × Roundable) := omImFar b d (piBracket W) W
+
 /-- `b/d − π`. -/
 def subPiRound (b d : AzBigExpFloat) (h : SubPiArgs b d) (p : ℕ) [NeZero p] (mode : RoundingMode) : AzBigExpFloat × Ordering :=
-  altLoop (linEncl b (-d) d (fun _ => (AzBigExpFloat.one, AzBigExpFloat.one)) piBracket) (fun _ => none) p mode
+  altLoop (linEncl b (-d) d (fun _ => (AzBigExpFloat.one, AzBigExpFloat.one)) piBracket) (subPiFar b d) p mode
     (h.elim fun q h => h.elim fun _ h => altLoop_exists (subPi_eCv h.1 h.2.1 h.2.2) (irrational_sub_pi q) _ p mode)
 
 theorem subPiArgs_float {b : AzBigExpFloat} (hb : b.isFinite = true) : SubPiArgs b AzBigExpFloat.one := by
