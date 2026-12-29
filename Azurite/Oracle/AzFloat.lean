@@ -2736,6 +2736,16 @@ def checkFloatUnsignedPowRational : String → Verdict :=
 def checkFloatUnsignedPowUnsigned : String → Verdict :=
   checkFloatUnsignedPowWith "unsigned_pow_unsigned" parseAzRat malachitePowBaseRat
 
+/-- `Float::unsigned_pow_x_minus_1_prec[_round](u, x, p[, rm])`, against
+`AzFloat.powBaseM1PrecRound` (through `malachitePowBaseM1`). -/
+def checkFloatUnsignedPowXMinus1 : String → Verdict :=
+  checkFloatUnsignedPowWith "unsigned_pow_x_minus_1" parseFloat malachitePowBaseM1
+
+/-- `Float::unsigned_pow_x_minus_1_rational_prec[_round](u, q, p[, rm])`, against
+`AzFloat.powBaseM1RatPrecRound` (through `malachitePowBaseM1Rat`). -/
+def checkFloatUnsignedPowXMinus1Rational : String → Verdict :=
+  checkFloatUnsignedPowWith "unsigned_pow_x_minus_1_rational" parseAzRat malachitePowBaseM1Rat
+
 /-- `Float::power_of_10_of_float[_prec][_round][_ref](x, …)`, `Float::power_of_10(x) = r`, and the
 assignments, against `AzFloat.pow10PrecRound` (through `powSubstituted`). -/
 def checkFloatPowerOf10OfFloat (line : String) : Verdict :=

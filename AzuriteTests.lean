@@ -259,6 +259,7 @@ import Azurite.AzComplexBigExpFloat.Tests.Product
 import Azurite.AzComplexBigExpFloat.Tests.Recip
 import Azurite.AzComplexBigExpFloat.Tests.RecipHyp
 import Azurite.AzComplexBigExpFloat.Tests.RecipTrig
+import Azurite.AzComplexBigExpFloat.Tests.ReciprocalGamma
 import Azurite.AzComplexBigExpFloat.Tests.Root
 import Azurite.AzComplexBigExpFloat.Tests.SinCos
 import Azurite.AzComplexBigExpFloat.Tests.SinhCosh
@@ -293,6 +294,7 @@ import Azurite.AzComplexFloat.Tests.Product
 import Azurite.AzComplexFloat.Tests.Recip
 import Azurite.AzComplexFloat.Tests.RecipHyp
 import Azurite.AzComplexFloat.Tests.RecipTrig
+import Azurite.AzComplexFloat.Tests.ReciprocalGamma
 import Azurite.AzComplexFloat.Tests.Root
 import Azurite.AzComplexFloat.Tests.SinCos
 import Azurite.AzComplexFloat.Tests.SinhCosh

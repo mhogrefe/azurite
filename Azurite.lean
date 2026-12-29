@@ -751,6 +751,8 @@ import Azurite.AzComplexBigExpFloat.Equiv.Recip
 import Azurite.AzComplexBigExpFloat.Equiv.RecipHyp
 import Azurite.AzComplexBigExpFloat.Equiv.RecipTrig
 import Azurite.AzComplexBigExpFloat.Equiv.RecipTrigGaussianRat
+import Azurite.AzComplexBigExpFloat.Equiv.ReciprocalGamma
+import Azurite.AzComplexBigExpFloat.Equiv.ReciprocalGammaGaussianRat
 import Azurite.AzComplexBigExpFloat.Equiv.Root
 import Azurite.AzComplexBigExpFloat.Equiv.SinCos
 import Azurite.AzComplexBigExpFloat.Equiv.SinhCosh
@@ -822,6 +824,10 @@ import Azurite.AzComplexBigExpFloat.RecipHyp
 import Azurite.AzComplexBigExpFloat.RecipTrig
 import Azurite.AzComplexBigExpFloat.RecipTrigGaussianRat
 import Azurite.AzComplexBigExpFloat.RecipTrigParts
+import Azurite.AzComplexBigExpFloat.ReciprocalGamma
+import Azurite.AzComplexBigExpFloat.ReciprocalGammaBracket
+import Azurite.AzComplexBigExpFloat.ReciprocalGammaGaussianRat
+import Azurite.AzComplexBigExpFloat.ReciprocalGammaNear
 import Azurite.AzComplexBigExpFloat.RelEncl
 import Azurite.AzComplexBigExpFloat.Root
 import Azurite.AzComplexBigExpFloat.SinCos
@@ -867,6 +873,7 @@ import Azurite.AzComplexFloat.Equiv.PowGaussianRat
 import Azurite.AzComplexFloat.Equiv.Recip
 import Azurite.AzComplexFloat.Equiv.RecipHyp
 import Azurite.AzComplexFloat.Equiv.RecipTrig
+import Azurite.AzComplexFloat.Equiv.ReciprocalGamma
 import Azurite.AzComplexFloat.Equiv.Root
 import Azurite.AzComplexFloat.Equiv.SinCos
 import Azurite.AzComplexFloat.Equiv.SinhCosh
@@ -896,6 +903,7 @@ import Azurite.AzComplexFloat.Product
 import Azurite.AzComplexFloat.Recip
 import Azurite.AzComplexFloat.RecipHyp
 import Azurite.AzComplexFloat.RecipTrig
+import Azurite.AzComplexFloat.ReciprocalGamma
 import Azurite.AzComplexFloat.Root
 import Azurite.AzComplexFloat.SinCos
 import Azurite.AzComplexFloat.SinhCosh
@@ -5665,6 +5673,7 @@ import Azurite.Theory.Transcendental.QGamma
 import Azurite.Theory.Transcendental.Ramanujan
 import Azurite.Theory.Transcendental.RationalPower
 import Azurite.Theory.Transcendental.RecipTrig
+import Azurite.Theory.Transcendental.ReciprocalGammaNear
 import Azurite.Theory.Transcendental.Schanuel
 import Azurite.Theory.Transcendental.SchanuelCorollaries
 import Azurite.Theory.Transcendental.Sinh

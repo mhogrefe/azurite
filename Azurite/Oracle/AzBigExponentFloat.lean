@@ -393,6 +393,25 @@ def checkBigExponentFloatUnsignedPowUnsigned : String → Verdict :=
   withBigExponentFloatNames <| checkFloatUnsignedPowWith "unsigned_pow_unsigned" parseAzRat
     AzBigExpFloat.powBaseRatPrecRound
 
+/-- `BigExponentFloat::unsigned_pow_x_minus_1_prec[_round](u, x, p[, rm])`, against
+`AzBigExpFloat.powBaseM1PrecRound`, except that `0^x - 1` is `NaN` for a negative odd integer `x`,
+as `AzBigExpFloat.powBasePrecRound` is; `powBaseM1PrecRound` gives `∞`. -/
+def checkBigExponentFloatUnsignedPowXMinus1 : String → Verdict :=
+  withBigExponentFloatNames <| checkFloatUnsignedPowWith "unsigned_pow_x_minus_1" parseFloat
+    fun u x p m =>
+      if u.toNat = 0 && (AzBigExpFloat.powBasePrecRound u x 1 .Nearest).1.isNaN then (.nan, .eq)
+      else AzBigExpFloat.powBaseM1PrecRound u x p m
+
+/-- `BigExponentFloat::unsigned_pow_x_minus_1_rational_prec[_round](u, q, p[, rm])`, against
+`AzBigExpFloat.powBaseM1RatPrecRound`, with the exception of
+`checkBigExponentFloatUnsignedPowXMinus1`. -/
+def checkBigExponentFloatUnsignedPowXMinus1Rational : String → Verdict :=
+  withBigExponentFloatNames <| checkFloatUnsignedPowWith "unsigned_pow_x_minus_1_rational"
+    parseAzRat fun u q p m =>
+      if u.toNat = 0 && (AzBigExpFloat.powBaseRatPrecRound u q 1 .Nearest).1.isNaN then
+        (.nan, .eq)
+      else AzBigExpFloat.powBaseM1RatPrecRound u q p m
+
 def checkBigExponentFloatPowerOf10OfFloat : String → Verdict :=
   withBigExponentFloatNames fun line =>
     checkFloatUnaryArgsWith "power_of_10_of_float" 0 (fun _ => some ())
