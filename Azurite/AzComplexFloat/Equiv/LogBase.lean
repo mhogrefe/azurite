@@ -38,7 +38,7 @@ variable (pRe pIm : ℕ) [NeZero pRe] [NeZero pIm] (mRe mIm : RoundingMode) {B :
 /-- **All operands.** -/
 theorem logIn_eq (hB : B.ok = true) (plus : Bool) (z : AzComplexFloat) : logIn B plus z pRe pIm mRe mIm
     = pair (AzFloat.fitRange (roundVal pRe mRe (CSpec.logIn (Real.log B.val) plus z.toBig.toCVal).1) pRe mRe
-        ((!(plus && z.isZero) || z.re.signBit) != B.below))
+        (logZeroRe B plus z))
       (AzFloat.fitRange (roundVal pIm mIm (if !z.im.signBit then (CSpec.logIn (Real.log B.val) plus (logUpper plus z).toCVal).2.map fun v => -v
         else (CSpec.logIn (Real.log B.val) plus (logUpper plus z).toCVal).2)) pIm mIm (z.im.signBit != B.below)) := by
   unfold logIn
@@ -81,7 +81,7 @@ variable {z : AzComplexFloat}
 
 theorem logIn_aux (hB : B.ok = true) (plus : Bool) (hz : z.toBig.isFinite = true) (h0 : (if plus then 1 + z.toBig.toComplex else z.toBig.toComplex) ≠ 0)
     (hn : z.im.isNegZero = false) : logIn B plus z pRe pIm mRe mIm
-      = fitC (AzComplexBigExpFloat.logIn B plus z.toBig pRe pIm mRe mIm) pRe pIm mRe mIm ((!(plus && z.isZero) || z.re.signBit) != B.below)
+      = fitC (AzComplexBigExpFloat.logIn B plus z.toBig pRe pIm mRe mIm) pRe pIm mRe mIm (logZeroRe B plus z)
         (z.im.signBit != B.below) := by
   obtain ⟨h1, h2⟩ := (isFinite_iff z.toBig).mp hz
   have h1' : z.re.big.isFinite = true := h1
@@ -141,16 +141,15 @@ theorem logIn_aux (hB : B.ok = true) (plus : Bool) (hz : z.toBig.isFinite = true
 
 /-- **`log_β z` is correctly rounded** for a finite `z ≠ 0` with an imaginary part that is not `−0`. -/
 theorem logIn_eq_roundC (hB : B.ok = true) (hz : z.toBig.isFinite = true) (h0 : z.toBig.toComplex ≠ 0) (hn : z.im.isNegZero = false) :
-    logIn B false z pRe pIm mRe mIm = fitC (roundC pRe pIm mRe mIm (Complex.log z.toBig.toComplex / Real.log B.val)) pRe pIm mRe mIm (!B.below)
+    logIn B false z pRe pIm mRe mIm = fitC (roundC pRe pIm mRe mIm (Complex.log z.toBig.toComplex / Real.log B.val)) pRe pIm mRe mIm (logZeroRe B false z)
       (z.im.signBit != B.below) := by
   rw [logIn_aux pRe pIm mRe mIm hB false hz h0 hn, AzComplexBigExpFloat.logIn_eq_roundC pRe pIm mRe mIm hB hz h0]
-  simp
 
 /-- **`log_β (1 + z)` is correctly rounded** for a finite `z ≠ −1` with an imaginary part that is not `−0`. -/
 theorem logInP1_eq_roundC (hB : B.ok = true) (hz : z.toBig.isFinite = true) (h0 : 1 + z.toBig.toComplex ≠ 0) (hn : z.im.isNegZero = false) :
     logIn B true z pRe pIm mRe mIm = fitC (roundC pRe pIm mRe mIm (Complex.log (1 + z.toBig.toComplex) / Real.log B.val)) pRe pIm mRe mIm
-      ((!z.isZero || z.re.signBit) != B.below) (z.im.signBit != B.below) := by
-  rw [logIn_aux pRe pIm mRe mIm hB true hz h0 hn, AzComplexBigExpFloat.logInP1_eq_roundC pRe pIm mRe mIm hB hz h0, Bool.true_and]
+      (logZeroRe B true z) (z.im.signBit != B.below) := by
+  rw [logIn_aux pRe pIm mRe mIm hB true hz h0 hn, AzComplexBigExpFloat.logInP1_eq_roundC pRe pIm mRe mIm hB hz h0]
 
 /-- **`log_β w` is correctly rounded** for a Gaussian rational `w ≠ 0`. -/
 theorem logInRat_fit_eq (hB : B.ok = true) {w : AzGaussianRat} (hw : w ≠ 0) : fitC (logInRat B w pRe pIm mRe mIm) pRe pIm mRe mIm true true

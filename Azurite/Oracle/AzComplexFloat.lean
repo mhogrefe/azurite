@@ -15,6 +15,7 @@ import Azurite.AzComplexFloat.Arith
 import Azurite.AzComplexFloat.Cis
 import Azurite.AzComplexFloat.Compound
 import Azurite.AzComplexFloat.Exp
+import Azurite.AzComplexFloat.Fused
 import Azurite.AzComplexFloat.GaussianRat
 import Azurite.AzComplexFloat.GaussianRatPow
 import Azurite.AzComplexFloat.Gudermannian
@@ -23,10 +24,14 @@ import Azurite.AzComplexFloat.InvRecip
 import Azurite.AzComplexFloat.InvTrig
 import Azurite.AzComplexFloat.LambertW
 import Azurite.AzComplexFloat.Ln
+import Azurite.AzComplexFloat.LogBase
 import Azurite.AzComplexFloat.Polar
 import Azurite.AzComplexFloat.Pow
+import Azurite.AzComplexFloat.PowBase
 import Azurite.AzComplexFloat.PowFloatGaussianRat
 import Azurite.AzComplexFloat.PowGaussianRat
+import Azurite.AzComplexFloat.Product
+import Azurite.AzComplexFloat.Recip
 import Azurite.AzComplexFloat.RecipHyp
 import Azurite.AzComplexFloat.RecipTrig
 import Azurite.AzComplexFloat.Root
@@ -124,8 +129,10 @@ inductive ArgType where
   | float
   | rational
   | integer
-  /-- a `u64` period -/
+  /-- a `u64`: a period, or the base of a logarithm -/
   | period
+  /-- a list of numbers of the complex type, possibly as an iterator -/
+  | complexList
 
 /-- An argument that has been read. -/
 inductive Arg (K : ComplexKind) where
@@ -135,6 +142,7 @@ inductive Arg (K : ComplexKind) where
   | rational (q : AzRat)
   | integer (n : AzInt)
   | period (u : UInt64)
+  | complexList (zs : List K.C)
 
 def ComplexKind.parseArg (K : ComplexKind) (s : String) : ArgType → Option (Arg K)
   | .complex => .complex <$> K.parseC s
@@ -146,6 +154,12 @@ def ComplexKind.parseArg (K : ComplexKind) (s : String) : ArgType → Option (Ar
     let n ← parseNat s
     guard (n < 2 ^ 64)
     pure (.period (UInt64.ofNat n))
+  | .complexList => do
+    let s := trim (stripRef s)
+    let s := [".into_iter()", ".iter()"].foldl (init := s) fun s e =>
+      if s.endsWith e then dropRightChars s e.length else s
+    let l ← parseList s
+    .complexList <$> l.mapM K.parseC
 
 /-- The shape of a result: `z`, a real `x`, the real pair of a polar form `(r, t)`, or a pair of
 complex numbers. With orderings, these are `(z, o, o)`, `(x, o)`, `(r, t, o, o)`, and
@@ -167,11 +181,13 @@ abbrev Evaluator (K : ComplexKind) : Type :=
 
 /-- The precision of each part of a plain or `_round` result: the largest one of all the arguments'
 parts; the largest one of their corresponding parts; or that of the corresponding part of the only
-complex argument, where a part without a precision uses that of the other. -/
+complex argument, where a part without a precision uses that of the other; or the largest one of the
+complex arguments' parts, for a function whose real argument is a base. -/
 inductive PrecisionRule where
   | largest
   | partwise
   | borrowed
+  | complexOnly
 
 structure ComplexOp (K : ComplexKind) where
   names : List String
@@ -270,10 +286,20 @@ def ComplexKind.parseResult (K : ComplexKind) (shape : ResultShape) (plain : Boo
 def ComplexKind.plainPrecisions (K : ComplexKind) (rule : PrecisionRule) (args : List (Arg K)) :
     Nat × Nat :=
   let largest (ps : List (Option Nat)) : Nat := max 1 ((ps.filterMap id).foldl max 0)
-  let res := args.filterMap fun | .complex z => some (K.precision (K.re z)) | .float x => some (K.precision x) | _ => none
-  let ims := args.filterMap fun | .complex z => some (K.precision (K.im z)) | _ => none
+  let res := args.flatMap fun
+    | .complex z => [K.precision (K.re z)]
+    | .complexList zs => zs.map fun z => K.precision (K.re z)
+    | .float x => [K.precision x]
+    | _ => []
+  let ims := args.flatMap fun
+    | .complex z => [K.precision (K.im z)]
+    | .complexList zs => zs.map fun z => K.precision (K.im z)
+    | _ => []
   match rule with
   | .largest => let p := largest (res ++ ims); (p, p)
+  | .complexOnly =>
+    let p := largest (ims ++ args.flatMap fun | .complex z => [K.precision (K.re z)] | _ => [])
+    (p, p)
   | .partwise => (largest res, largest ims)
   | .borrowed =>
     let (a, b) := (largest res, largest ims)
@@ -577,6 +603,92 @@ def complexFloatTable : List (ComplexOp complexFloatKind) := [
     | [.rational r, .rational t, .period u] =>
       some (AzComplexFloat.fromPolarFormWithPeriodRatPrecRound r t u)
     | _ => none,
+  complexOp ["add_mul"] [.complex, .complex, .complex] fun
+    | [.complex x, .complex y, .complex z] => some (AzComplexFloat.addMulPrecRound x y z) | _ => none,
+  complexOp ["sub_mul"] [.complex, .complex, .complex] fun
+    | [.complex x, .complex y, .complex z] => some (AzComplexFloat.subMulPrecRound x y z) | _ => none,
+  complexOp ["mul_add_mul"] [.complex, .complex, .complex, .complex] fun
+    | [.complex x, .complex y, .complex z, .complex w] => some (AzComplexFloat.mulAddMulPrecRound x y z w) | _ => none,
+  complexOp ["mul_add_mul_gaussian_rational", "mul_add_mul"] [.complex, .complex, .complex, .gaussianRational] fun
+    | [.complex x, .complex y, .complex z, .gaussianRational w] => some (AzComplexFloat.mulAddMulGaussianRatPrecRound x y z w) | _ => none,
+  complexOp ["mul_sub_mul"] [.complex, .complex, .complex, .complex] fun
+    | [.complex x, .complex y, .complex z, .complex w] => some (AzComplexFloat.mulSubMulPrecRound x y z w) | _ => none,
+  complexOp ["mul_sub_mul_gaussian_rational", "mul_sub_mul"] [.complex, .complex, .complex, .gaussianRational] fun
+    | [.complex x, .complex y, .complex z, .gaussianRational w] => some (AzComplexFloat.mulSubMulGaussianRatPrecRound x y z w) | _ => none,
+  { complexOp ["sum"] [.complexList] fun
+    | [.complexList xs] => some (AzComplexFloat.sumPrecRound xs) | _ => none with precisions := .partwise },
+  complexOp ["product"] [.complexList] fun
+    | [.complexList xs] => some (AzComplexFloat.productPrecRound xs) | _ => none,
+  complexOp ["dot"] [.complexList, .complexList] fun
+    | [.complexList xs, .complexList ys] => some (AzComplexFloat.dotPrecRound xs ys) | _ => none,
+  unaryOp ["reciprocal_sqrt"] AzComplexFloat.rsqrtPrecRound,
+  ratOp ["reciprocal_sqrt_gaussian_rational"] AzComplexFloat.rsqrtGaussianRatPrecRound]
+
+/-- The rest of the operations of `complexFloatTable`, starting with the logarithms: a single list would be too long
+to elaborate. -/
+def complexFloatExponentialTable : List (ComplexOp complexFloatKind) := [
+  unaryOp ["log_base_2"] AzComplexFloat.log2PrecRound,
+  ratOp ["log_base_2_gaussian_rational"] AzComplexFloat.log2GaussianRatPrecRound,
+  unaryOp ["log_base_10"] AzComplexFloat.log10PrecRound,
+  ratOp ["log_base_10_gaussian_rational"] AzComplexFloat.log10GaussianRatPrecRound,
+  complexOp ["log_base"] [.complex, .period] fun
+    | [.complex z, .period u] => some (AzComplexFloat.logBasePrecRound z u) | _ => none,
+  complexOp ["log_base_gaussian_rational"] [.gaussianRational, .period] fun
+    | [.gaussianRational w, .period u] => some (AzComplexFloat.logBaseGaussianRatPrecRound w u) | _ => none,
+  complexOp ["log_base_power_of_2"] [.complex, .integer] fun
+    | [.complex z, .integer k] => some (AzComplexFloat.logBasePow2PrecRound z k) | _ => none,
+  complexOp ["log_base_power_of_2_gaussian_rational"] [.gaussianRational, .integer] fun
+    | [.gaussianRational w, .integer k] => some (AzComplexFloat.logBasePow2GaussianRatPrecRound w k) | _ => none,
+  complexOp ["log_base", "log_base_rational_base"] [.complex, .rational] fun
+    | [.complex z, .rational b] => some (AzComplexFloat.logBaseRatBasePrecRound z b) | _ => none,
+  complexOp ["log_base_gaussian_rational_rational_base"] [.gaussianRational, .rational] fun
+    | [.gaussianRational w, .rational b] => some (AzComplexFloat.logBaseRatBaseGaussianRatPrecRound w b)
+    | _ => none,
+  { complexOp ["log_base", "log_base_float_base"] [.complex, .float] fun
+    | [.complex z, .float b] => some (AzComplexFloat.logBaseFloatPrecRound z b)
+    | _ => none with precisions := .complexOnly },
+  complexOp ["log_base_gaussian_rational_float_base"] [.gaussianRational, .float] fun
+    | [.gaussianRational w, .float b] => some (AzComplexFloat.logBaseFloatGaussianRatPrecRound w b)
+    | _ => none,
+  complexOp ["log_base_1_plus_x", "log_base_rational_base_1_plus_x"] [.complex, .rational] fun
+    | [.complex z, .rational b] => some (AzComplexFloat.logBaseRatBaseP1PrecRound z b) | _ => none,
+  complexOp ["log_base_rational_base_1_plus_x_gaussian_rational"] [.gaussianRational, .rational] fun
+    | [.gaussianRational w, .rational b] => some (AzComplexFloat.logBaseRatBaseP1GaussianRatPrecRound w b)
+    | _ => none,
+  { complexOp ["log_base_1_plus_x", "log_base_float_base_1_plus_x"] [.complex, .float] fun
+    | [.complex z, .float b] => some (AzComplexFloat.logBaseFloatP1PrecRound z b)
+    | _ => none with precisions := .complexOnly },
+  complexOp ["log_base_float_base_1_plus_x_gaussian_rational"] [.gaussianRational, .float] fun
+    | [.gaussianRational w, .float b] => some (AzComplexFloat.logBaseFloatP1GaussianRatPrecRound w b)
+    | _ => none,
+  complexOp ["unsigned_pow"] [.period, .complex] fun
+    | [.period u, .complex z] => some (AzComplexFloat.powBasePrecRound u z) | _ => none,
+  complexOp ["unsigned_pow_gaussian_rational"] [.period, .gaussianRational] fun
+    | [.period u, .gaussianRational w] => some (AzComplexFloat.powBaseGaussianRatPrecRound u w) | _ => none,
+  complexOp ["unsigned_pow_x_minus_1"] [.period, .complex] fun
+    | [.period u, .complex z] => some (AzComplexFloat.powBaseM1PrecRound u z) | _ => none,
+  complexOp ["unsigned_pow_x_minus_1_gaussian_rational"] [.period, .gaussianRational] fun
+    | [.period u, .gaussianRational w] => some (AzComplexFloat.powBaseM1GaussianRatPrecRound u w) | _ => none,
+  unaryOp ["log_base_2_1_plus_x"] AzComplexFloat.log2P1PrecRound,
+  ratOp ["log_base_2_1_plus_x_gaussian_rational"] AzComplexFloat.log2P1GaussianRatPrecRound,
+  unaryOp ["log_base_10_1_plus_x"] AzComplexFloat.log10P1PrecRound,
+  ratOp ["log_base_10_1_plus_x_gaussian_rational"] AzComplexFloat.log10P1GaussianRatPrecRound,
+  complexOp ["log_base_1_plus_x"] [.complex, .period] fun
+    | [.complex z, .period u] => some (AzComplexFloat.logBaseP1PrecRound z u) | _ => none,
+  complexOp ["log_base_1_plus_x_gaussian_rational"] [.gaussianRational, .period] fun
+    | [.gaussianRational w, .period u] => some (AzComplexFloat.logBaseP1GaussianRatPrecRound w u) | _ => none,
+  complexOp ["log_base_power_of_2_1_plus_x"] [.complex, .integer] fun
+    | [.complex z, .integer k] => some (AzComplexFloat.logBasePow2P1PrecRound z k) | _ => none,
+  complexOp ["log_base_power_of_2_1_plus_x_gaussian_rational"] [.gaussianRational, .integer] fun
+    | [.gaussianRational w, .integer k] => some (AzComplexFloat.logBasePow2P1GaussianRatPrecRound w k) | _ => none,
+  unaryOp ["power_of_2_of_complex_float", "power_of_2"] AzComplexFloat.pow2PrecRound,
+  ratOp ["power_of_2_gaussian_rational"] AzComplexFloat.pow2GaussianRatPrecRound,
+  unaryOp ["power_of_2_x_minus_1"] AzComplexFloat.pow2M1PrecRound,
+  ratOp ["power_of_2_x_minus_1_gaussian_rational"] AzComplexFloat.pow2M1GaussianRatPrecRound,
+  unaryOp ["power_of_10_of_complex_float", "power_of_10"] AzComplexFloat.pow10PrecRound,
+  ratOp ["power_of_10_gaussian_rational"] AzComplexFloat.pow10GaussianRatPrecRound,
+  unaryOp ["power_of_10_x_minus_1"] AzComplexFloat.pow10M1PrecRound,
+  ratOp ["power_of_10_x_minus_1_gaussian_rational"] AzComplexFloat.pow10M1GaussianRatPrecRound,
   unaryOp ["exp"] AzComplexFloat.expPrecRound,
   unaryOp ["exp_x_minus_1"] AzComplexFloat.expM1PrecRound,
   ratOp ["exp_gaussian_rational"] AzComplexFloat.expGaussianRatPrecRound,
@@ -777,6 +889,92 @@ def complexBigExponentFloatTable : List (ComplexOp complexBigExponentFloatKind) 
     | [.rational r, .rational t, .period u] =>
       some (AzComplexBigExpFloat.fromPolarFormWithPeriodRatPrecRound r t u)
     | _ => none,
+  complexOp ["add_mul"] [.complex, .complex, .complex] fun
+    | [.complex x, .complex y, .complex z] => some (AzComplexBigExpFloat.addMulPrecRound x y z) | _ => none,
+  complexOp ["sub_mul"] [.complex, .complex, .complex] fun
+    | [.complex x, .complex y, .complex z] => some (AzComplexBigExpFloat.subMulPrecRound x y z) | _ => none,
+  complexOp ["mul_add_mul"] [.complex, .complex, .complex, .complex] fun
+    | [.complex x, .complex y, .complex z, .complex w] => some (AzComplexBigExpFloat.mulAddMulPrecRound x y z w) | _ => none,
+  complexOp ["mul_add_mul_gaussian_rational", "mul_add_mul"] [.complex, .complex, .complex, .gaussianRational] fun
+    | [.complex x, .complex y, .complex z, .gaussianRational w] => some (AzComplexBigExpFloat.mulAddMulGaussianRatPrecRound x y z w) | _ => none,
+  complexOp ["mul_sub_mul"] [.complex, .complex, .complex, .complex] fun
+    | [.complex x, .complex y, .complex z, .complex w] => some (AzComplexBigExpFloat.mulSubMulPrecRound x y z w) | _ => none,
+  complexOp ["mul_sub_mul_gaussian_rational", "mul_sub_mul"] [.complex, .complex, .complex, .gaussianRational] fun
+    | [.complex x, .complex y, .complex z, .gaussianRational w] => some (AzComplexBigExpFloat.mulSubMulGaussianRatPrecRound x y z w) | _ => none,
+  { complexOp ["sum"] [.complexList] fun
+    | [.complexList xs] => some (AzComplexBigExpFloat.sumPrecRound xs) | _ => none with precisions := .partwise },
+  complexOp ["product"] [.complexList] fun
+    | [.complexList xs] => some (AzComplexBigExpFloat.productPrecRound xs) | _ => none,
+  complexOp ["dot"] [.complexList, .complexList] fun
+    | [.complexList xs, .complexList ys] => some (AzComplexBigExpFloat.dotPrecRound xs ys) | _ => none,
+  unaryOp ["reciprocal_sqrt"] AzComplexBigExpFloat.rsqrtPrecRound,
+  ratOp ["reciprocal_sqrt_gaussian_rational"] AzComplexBigExpFloat.rsqrtGaussianRatPrecRound]
+
+/-- The rest of the operations of `complexBigExponentFloatTable`, starting with the logarithms: a single list would be too long
+to elaborate. -/
+def complexBigExponentFloatExponentialTable : List (ComplexOp complexBigExponentFloatKind) := [
+  unaryOp ["log_base_2"] AzComplexBigExpFloat.log2PrecRound,
+  ratOp ["log_base_2_gaussian_rational"] AzComplexBigExpFloat.log2GaussianRatPrecRound,
+  unaryOp ["log_base_10"] AzComplexBigExpFloat.log10PrecRound,
+  ratOp ["log_base_10_gaussian_rational"] AzComplexBigExpFloat.log10GaussianRatPrecRound,
+  complexOp ["log_base"] [.complex, .period] fun
+    | [.complex z, .period u] => some (AzComplexBigExpFloat.logBasePrecRound z u) | _ => none,
+  complexOp ["log_base_gaussian_rational"] [.gaussianRational, .period] fun
+    | [.gaussianRational w, .period u] => some (AzComplexBigExpFloat.logBaseGaussianRatPrecRound w u) | _ => none,
+  complexOp ["log_base_power_of_2"] [.complex, .integer] fun
+    | [.complex z, .integer k] => some (AzComplexBigExpFloat.logBasePow2PrecRound z k) | _ => none,
+  complexOp ["log_base_power_of_2_gaussian_rational"] [.gaussianRational, .integer] fun
+    | [.gaussianRational w, .integer k] => some (AzComplexBigExpFloat.logBasePow2GaussianRatPrecRound w k) | _ => none,
+  complexOp ["log_base", "log_base_rational_base"] [.complex, .rational] fun
+    | [.complex z, .rational b] => some (AzComplexBigExpFloat.logBaseRatBasePrecRound z b) | _ => none,
+  complexOp ["log_base_gaussian_rational_rational_base"] [.gaussianRational, .rational] fun
+    | [.gaussianRational w, .rational b] => some (AzComplexBigExpFloat.logBaseRatBaseGaussianRatPrecRound w b)
+    | _ => none,
+  { complexOp ["log_base", "log_base_big_exponent_float_base"] [.complex, .float] fun
+    | [.complex z, .float b] => some (AzComplexBigExpFloat.logBaseFloatPrecRound z b)
+    | _ => none with precisions := .complexOnly },
+  complexOp ["log_base_gaussian_rational_big_exponent_float_base"] [.gaussianRational, .float] fun
+    | [.gaussianRational w, .float b] => some (AzComplexBigExpFloat.logBaseFloatGaussianRatPrecRound w b)
+    | _ => none,
+  complexOp ["log_base_1_plus_x", "log_base_rational_base_1_plus_x"] [.complex, .rational] fun
+    | [.complex z, .rational b] => some (AzComplexBigExpFloat.logBaseRatBaseP1PrecRound z b) | _ => none,
+  complexOp ["log_base_rational_base_1_plus_x_gaussian_rational"] [.gaussianRational, .rational] fun
+    | [.gaussianRational w, .rational b] => some (AzComplexBigExpFloat.logBaseRatBaseP1GaussianRatPrecRound w b)
+    | _ => none,
+  { complexOp ["log_base_1_plus_x", "log_base_big_exponent_float_base_1_plus_x"] [.complex, .float] fun
+    | [.complex z, .float b] => some (AzComplexBigExpFloat.logBaseFloatP1PrecRound z b)
+    | _ => none with precisions := .complexOnly },
+  complexOp ["log_base_big_exponent_float_base_1_plus_x_gaussian_rational"] [.gaussianRational, .float] fun
+    | [.gaussianRational w, .float b] => some (AzComplexBigExpFloat.logBaseFloatP1GaussianRatPrecRound w b)
+    | _ => none,
+  complexOp ["unsigned_pow"] [.period, .complex] fun
+    | [.period u, .complex z] => some (AzComplexBigExpFloat.powBasePrecRound u z) | _ => none,
+  complexOp ["unsigned_pow_gaussian_rational"] [.period, .gaussianRational] fun
+    | [.period u, .gaussianRational w] => some (AzComplexBigExpFloat.powBaseGaussianRatPrecRound u w) | _ => none,
+  complexOp ["unsigned_pow_x_minus_1"] [.period, .complex] fun
+    | [.period u, .complex z] => some (AzComplexBigExpFloat.powBaseM1PrecRound u z) | _ => none,
+  complexOp ["unsigned_pow_x_minus_1_gaussian_rational"] [.period, .gaussianRational] fun
+    | [.period u, .gaussianRational w] => some (AzComplexBigExpFloat.powBaseM1GaussianRatPrecRound u w) | _ => none,
+  unaryOp ["log_base_2_1_plus_x"] AzComplexBigExpFloat.log2P1PrecRound,
+  ratOp ["log_base_2_1_plus_x_gaussian_rational"] AzComplexBigExpFloat.log2P1GaussianRatPrecRound,
+  unaryOp ["log_base_10_1_plus_x"] AzComplexBigExpFloat.log10P1PrecRound,
+  ratOp ["log_base_10_1_plus_x_gaussian_rational"] AzComplexBigExpFloat.log10P1GaussianRatPrecRound,
+  complexOp ["log_base_1_plus_x"] [.complex, .period] fun
+    | [.complex z, .period u] => some (AzComplexBigExpFloat.logBaseP1PrecRound z u) | _ => none,
+  complexOp ["log_base_1_plus_x_gaussian_rational"] [.gaussianRational, .period] fun
+    | [.gaussianRational w, .period u] => some (AzComplexBigExpFloat.logBaseP1GaussianRatPrecRound w u) | _ => none,
+  complexOp ["log_base_power_of_2_1_plus_x"] [.complex, .integer] fun
+    | [.complex z, .integer k] => some (AzComplexBigExpFloat.logBasePow2P1PrecRound z k) | _ => none,
+  complexOp ["log_base_power_of_2_1_plus_x_gaussian_rational"] [.gaussianRational, .integer] fun
+    | [.gaussianRational w, .integer k] => some (AzComplexBigExpFloat.logBasePow2P1GaussianRatPrecRound w k) | _ => none,
+  unaryOp ["power_of_2_of_complex_big_exponent_float", "power_of_2"] AzComplexBigExpFloat.pow2PrecRound,
+  ratOp ["power_of_2_gaussian_rational"] AzComplexBigExpFloat.pow2GaussianRatPrecRound,
+  unaryOp ["power_of_2_x_minus_1"] AzComplexBigExpFloat.pow2M1PrecRound,
+  ratOp ["power_of_2_x_minus_1_gaussian_rational"] AzComplexBigExpFloat.pow2M1GaussianRatPrecRound,
+  unaryOp ["power_of_10_of_complex_big_exponent_float", "power_of_10"] AzComplexBigExpFloat.pow10PrecRound,
+  ratOp ["power_of_10_gaussian_rational"] AzComplexBigExpFloat.pow10GaussianRatPrecRound,
+  unaryOp ["power_of_10_x_minus_1"] AzComplexBigExpFloat.pow10M1PrecRound,
+  ratOp ["power_of_10_x_minus_1_gaussian_rational"] AzComplexBigExpFloat.pow10M1GaussianRatPrecRound,
   unaryOp ["exp"] AzComplexBigExpFloat.expPrecRound,
   unaryOp ["exp_x_minus_1"] AzComplexBigExpFloat.expM1PrecRound,
   ratOp ["exp_gaussian_rational"] AzComplexBigExpFloat.expGaussianRatPrecRound,
@@ -939,10 +1137,11 @@ def checkComplexBigExponentFloatComparison : String → Verdict :=
     AzComplexBigExpFloat.eqAbsGaussianRat AzComplexBigExpFloat.partialCompareAbsGaussianRat
 
 /-- Any line of a `ComplexFloat` demo whose operation is in the table. -/
-def checkComplexFloat : String → Verdict := complexFloatKind.check complexFloatTable
+def checkComplexFloat : String → Verdict :=
+  complexFloatKind.check (complexFloatTable ++ complexFloatExponentialTable)
 
 /-- Any line of a `ComplexBigExponentFloat` demo whose operation is in the table. -/
 def checkComplexBigExponentFloat : String → Verdict :=
-  complexBigExponentFloatKind.check complexBigExponentFloatTable
+  complexBigExponentFloatKind.check (complexBigExponentFloatTable ++ complexBigExponentFloatExponentialTable)
 
 end Azurite.Oracle

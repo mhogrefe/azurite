@@ -20,8 +20,9 @@ public import Azurite.AzComplexBigExpFloat.Product
 `productPrecRound xs` is the exact product of `AzComplexBigExpFloat/Product.lean`, each part rounded once and fitted into the exponent range: only the result can overflow or
 underflow.  The empty product is `1 + 0i`.
 
-**Special values and signs of zeros** are those of multiplying the factors from left to right by `mulPrecRound` with exact intermediate products.  For an exact zero part of
-the result this needs the signs of the zero parts of all the intermediate products (`productZeroSigns`).
+**Special values and signs of zeros** are those of multiplying the factors from left to right by `mulPrecRound` with exact intermediate products, where only the last
+multiplication uses the rounding modes of the caller and the earlier ones round to nearest: the result is the exact product, rounded once.  For an exact zero part of the
+result this needs the signs of the zero parts of all the intermediate products (`productZeroSigns`).
 -/
 
 namespace Azurite.AzComplexFloat
@@ -37,8 +38,8 @@ def productSignsFrom (mRe mIm : RoundingMode) (z : AzComplexFloat) (done : List 
   | w :: l =>
     let done := done ++ [w.toBig]
     let v := (AzComplexBigExpFloat.productPrecRound done 2 2 .Nearest .Nearest).1
-    productSignsFrom mRe mIm ⟨signOnly v.re (termsZeroSign [term z.re w.re, negTerm z.im w.im] mRe),
-      signOnly v.im (termsZeroSign [term z.re w.im, term z.im w.re] mIm)⟩ done l
+    productSignsFrom mRe mIm ⟨signOnly v.re (termsZeroSign [term z.re w.re, negTerm z.im w.im] (if l.isEmpty then mRe else .Nearest)),
+      signOnly v.im (termsZeroSign [term z.re w.im, term z.im w.re] (if l.isEmpty then mIm else .Nearest))⟩ done l
 
 /-- The signs of the exact zeros of a product. -/
 def productZeroSigns (mRe mIm : RoundingMode) : List AzComplexFloat → Bool × Bool

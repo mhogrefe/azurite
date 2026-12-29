@@ -15,7 +15,8 @@ import Azurite.AzComplexFloat.ToString
 # Tests for the product of a list on `AzComplexFloat`
 
 Signs of zeros, results at the ends of the exponent range although the partial products are beyond them, infinities and `NaN`s.
-The special values and signs of zeros agreed with those of the operations done one by one in 131,220 cases (2026-12-28).
+The special values and signs of zeros agreed with those of the operations done one by one in 131,220 cases (2026-12-28); since 2026-12-29 only the last
+multiplication uses the rounding modes of the caller, and the earlier ones round to nearest.
 -/
 
 open Azurite
@@ -63,3 +64,11 @@ private def value (l : String) : Bool :=
 #guard value "f 5 5 N N inf 0 0 1 = NaN Infinity e e"
 #guard value "f 5 5 N N 1 -1 -inf inf 2 0 = NaN Infinity e e"
 #guard value "f 5 5 N N nan 1 1 1 = NaN NaN e e"
+
+/-! ## Only the last multiplication uses the rounding modes -/
+
+#guard value "f 5 5 F F 1 1 1 -1 1 0 = 2.0 0.0 e e"
+#guard value "f 5 5 F F 1 1 1 -1 1 0 3 0 = 6.0 0.0 e e"
+#guard value "f 5 5 F F 1 1 1 1 1 0 = -0.0 2.0 e e"
+#guard value "f 5 5 F F 1 0 1 1 1 -1 = 2.0 -0.0 e e"
+#guard value "f 5 5 C F 1 1 1 1 2 0 = 0.0 4.0 e e"

@@ -711,6 +711,7 @@ import Azurite.AzComplexBigExpFloat.AgmLoop
 import Azurite.AzComplexBigExpFloat.AgmRoot
 import Azurite.AzComplexBigExpFloat.Arith
 import Azurite.AzComplexBigExpFloat.Basic
+import Azurite.AzComplexBigExpFloat.CBox
 import Azurite.AzComplexBigExpFloat.Cis
 import Azurite.AzComplexBigExpFloat.Compound
 import Azurite.AzComplexBigExpFloat.CompoundParts
@@ -722,6 +723,8 @@ import Azurite.AzComplexBigExpFloat.Equiv.Exp
 import Azurite.AzComplexBigExpFloat.Equiv.ExpGaussianRat
 import Azurite.AzComplexBigExpFloat.Equiv.ExpSeries
 import Azurite.AzComplexBigExpFloat.Equiv.Fused
+import Azurite.AzComplexBigExpFloat.Equiv.Gamma
+import Azurite.AzComplexBigExpFloat.Equiv.GammaGaussianRat
 import Azurite.AzComplexBigExpFloat.Equiv.GaussianRat
 import Azurite.AzComplexBigExpFloat.Equiv.GaussianRatPow
 import Azurite.AzComplexBigExpFloat.Equiv.Gudermannian
@@ -762,6 +765,12 @@ import Azurite.AzComplexBigExpFloat.ExpGaussianRat
 import Azurite.AzComplexBigExpFloat.ExpParts
 import Azurite.AzComplexBigExpFloat.ExpSeries
 import Azurite.AzComplexBigExpFloat.Fused
+import Azurite.AzComplexBigExpFloat.Gamma
+import Azurite.AzComplexBigExpFloat.GammaBracket
+import Azurite.AzComplexBigExpFloat.GammaConv
+import Azurite.AzComplexBigExpFloat.GammaGaussianRat
+import Azurite.AzComplexBigExpFloat.GammaNear
+import Azurite.AzComplexBigExpFloat.GammaWidth
 import Azurite.AzComplexBigExpFloat.GaussianRat
 import Azurite.AzComplexBigExpFloat.GaussianRatPow
 import Azurite.AzComplexBigExpFloat.Gudermannian
@@ -841,6 +850,7 @@ import Azurite.AzComplexFloat.Equiv.Cis
 import Azurite.AzComplexFloat.Equiv.Compound
 import Azurite.AzComplexFloat.Equiv.Exp
 import Azurite.AzComplexFloat.Equiv.Fused
+import Azurite.AzComplexFloat.Equiv.Gamma
 import Azurite.AzComplexFloat.Equiv.GaussianRatPow
 import Azurite.AzComplexFloat.Equiv.Gudermannian
 import Azurite.AzComplexFloat.Equiv.InvHyp
@@ -867,6 +877,7 @@ import Azurite.AzComplexFloat.Equiv.TrigGaussianRat
 import Azurite.AzComplexFloat.Equiv.WrightOmega
 import Azurite.AzComplexFloat.Exp
 import Azurite.AzComplexFloat.Fused
+import Azurite.AzComplexFloat.Gamma
 import Azurite.AzComplexFloat.GaussianRat
 import Azurite.AzComplexFloat.GaussianRatPow
 import Azurite.AzComplexFloat.Gudermannian
@@ -5628,6 +5639,8 @@ import Azurite.Theory.Transcendental.EulerGamma
 import Azurite.Theory.Transcendental.Exp
 import Azurite.Theory.Transcendental.ExpGaussian
 import Azurite.Theory.Transcendental.GammaAGM
+import Azurite.Theory.Transcendental.GammaComplexNear
+import Azurite.Theory.Transcendental.GammaComplexStirling
 import Azurite.Theory.Transcendental.GammaNearZero
 import Azurite.Theory.Transcendental.GaussianGap
 import Azurite.Theory.Transcendental.GaussianRatPow
