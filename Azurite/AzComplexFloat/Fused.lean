@@ -18,13 +18,14 @@ public import Azurite.AzComplexBigExpFloat.Fused
 # Fused operations and sums on `AzComplexFloat`
 
 The operations of `AzComplexBigExpFloat/Fused.lean`, each part rounded once and fitted into the exponent range: `addMulPrecRound` (`x + y·z`), `subMulPrecRound`
-(`x − y·z`), `mulAddMulPrecRound` (`x·y + z·w`), `mulSubMulPrecRound` (`x·y − z·w`), the last two also for a Gaussian rational `w`, and `sumPrecRound` for lists.
+(`x − y·z`), `mulAddMulPrecRound` (`x·y + z·w`), `mulSubMulPrecRound` (`x·y − z·w`), the last two also for a Gaussian rational `w`, `sumPrecRound` for lists, and
+`dotPrecRound` for the dot product of two lists, without conjugation.
 
 **Special values.**  A part is `NaN` if one of its terms is, or if its terms have infinities of both signs; infinite products are not recovered as in Annex G of the C99
 standard, so both parts can be `NaN` although an operand is infinite.
 
 **Signs of zeros.**  An exact zero has the sign of a sum of its terms in IEEE arithmetic (`termsZeroSign`): zeros all of one sign keep it, and any other exact zero is `+0`,
-except `−0` in `Floor` mode.  A zero part of a Gaussian rational counts as `+0`.  The empty sum is `+0 + 0i`.
+except `−0` in `Floor` mode.  A zero part of a Gaussian rational counts as `+0`.  The empty sum and the empty dot product are `+0 + 0i`.
 -/
 
 namespace Azurite.AzComplexFloat
@@ -79,5 +80,10 @@ def mulSubMulGaussianRatPrecRound (x y z : AzComplexFloat) (w : AzGaussianRat) (
 def sumPrecRound (xs : List AzComplexFloat) (pRe pIm : Nat) (mRe mIm : RoundingMode) : Rounded :=
   fitC (AzComplexBigExpFloat.sumPrecRound (xs.map toBig) pRe pIm mRe mIm) pRe pIm mRe mIm
     (termsZeroSign (xs.map fun x => (x.re.isZero, x.re.signBit)) mRe) (termsZeroSign (xs.map fun x => (x.im.isZero, x.im.signBit)) mIm)
+
+/-- **The dot product** `∑ zₖ wₖ`, without conjugation, each part rounded once; additional elements of the longer list are ignored. -/
+def dotPrecRound (zs ws : List AzComplexFloat) (pRe pIm : Nat) (mRe mIm : RoundingMode) : Rounded :=
+  fitC (AzComplexBigExpFloat.dotPrecRound (zs.map toBig) (ws.map toBig) pRe pIm mRe mIm) pRe pIm mRe mIm
+    (termsZeroSign (List.zipWith (mulSignTerms false) zs ws).flatten mRe) (termsZeroSign (List.zipWith (mulSignTerms true) zs ws).flatten mIm)
 
 end Azurite.AzComplexFloat

@@ -84,6 +84,13 @@ theorem sumPrecRound_eq (xs : List AzComplexFloat) : sumPrecRound xs pRe pIm mRe
   rw [sumPrecRound, AzComplexBigExpFloat.sumPrecRound_eq_roundCVal, List.map_map]
   rfl
 
+/-- **The dot product.** -/
+theorem dotPrecRound_eq (zs ws : List AzComplexFloat) : dotPrecRound zs ws pRe pIm mRe mIm
+    = fitC (roundCVal pRe pIm mRe mIm (CSpec.dot (zs.map fun x => x.toCVal) (ws.map fun x => x.toCVal))) pRe pIm mRe mIm
+      (termsZeroSign (List.zipWith (mulSignTerms false) zs ws).flatten mRe) (termsZeroSign (List.zipWith (mulSignTerms true) zs ws).flatten mIm) := by
+  rw [dotPrecRound, AzComplexBigExpFloat.dotPrecRound_eq, List.map_map, List.map_map]
+  rfl
+
 omit [NeZero pRe] [NeZero pIm] in
 theorem fitC_congr_sign {r : AzComplexBigExpFloat.Rounded} {s t s' t' : Bool} (h1 : r.1.re.isZero = true → s = s') (h2 : r.1.im.isZero = true → t = t') :
     fitC r pRe pIm mRe mIm s t = fitC r pRe pIm mRe mIm s' t' := by

@@ -17,7 +17,7 @@ public import Azurite.AzComplexBigExpFloat.Equiv.GaussianRat
 /-!
 # Correct rounding of fused operations and sums
 
-For **all** operands the results are the correct roundings of `CSpec.addMul`, `CSpec.subMul`, `CSpec.mulAddMul`, `CSpec.mulSubMul` and `CSpec.sum`, which are sums and
+For **all** operands the results are the correct roundings of `CSpec.addMul`, `CSpec.subMul`, `CSpec.mulAddMul`, `CSpec.mulSubMul`, `CSpec.sum` and `CSpec.dot`, which are sums and
 differences part by part of the products `CSpec.mulRaw`; for finite operands these are the operations of `ℂ` (`…_eq_roundC`).
 -/
 
@@ -49,6 +49,9 @@ noncomputable def mulSubMul (u v w t : CVal) : CVal := sub (mulRaw u v) (mulRaw 
 /-- The sum of a list, part by part. -/
 noncomputable def sum (vs : List CVal) : CVal := vs.foldr add (CVal.ofComplex 0)
 
+/-- The dot product of two lists. -/
+noncomputable def dot (vs ws : List CVal) : CVal := sum (List.zipWith mulRaw vs ws)
+
 theorem mulRaw_ofComplex (a b : ℂ) : mulRaw (CVal.ofComplex a) (CVal.ofComplex b) = CVal.ofComplex (a * b) := by
   simp only [mulRaw, bind₄, CVal.ofComplex, Option.bind_some, mulSubMul_coe, mulAddMul_coe, Complex.mul_re, Complex.mul_im]
 
@@ -69,6 +72,11 @@ theorem sum_ofComplex (cs : List ℂ) : sum (cs.map CVal.ofComplex) = CVal.ofCom
     rw [List.map_cons, sum, List.foldr_cons, ← sum, ih, add_ofComplex, List.sum_cons]
 
 end CSpec
+
+theorem CSpec.dot_ofComplex (cs ds : List ℂ) : CSpec.dot (cs.map CVal.ofComplex) (ds.map CVal.ofComplex) = CVal.ofComplex (List.zipWith (· * ·) cs ds).sum := by
+  unfold CSpec.dot
+  rw [← CSpec.sum_ofComplex, List.zipWith_map, List.map_zipWith]
+  simp only [CSpec.mulRaw_ofComplex]
 
 /-! ### The terms -/
 
@@ -205,6 +213,25 @@ theorem sumPrecRound_eq_roundCVal (xs : List AzComplexBigExpFloat) : sumPrecRoun
   rw [AzBigExpFloat.sumPrecRound_eq, AzBigExpFloat.sumPrecRound_eq, ← spec_sum_map]
   rfl
 
+theorem spec_sum_dot (sn : Bool) (zs ws : List AzComplexBigExpFloat) :
+    Spec.sum (List.zipWith (mulTerms sn) zs ws).flatten = partV sn (CSpec.dot (zs.map toCVal) (ws.map toCVal)) := by
+  have h0 : Spec.sum [] = partV sn (CSpec.dot [] []) := by cases sn <;> simp [Spec.sum, partV, CSpec.dot, CSpec.sum, CVal.ofComplex]
+  induction zs generalizing ws with
+  | nil => exact h0
+  | cons z zs ih =>
+    cases ws with
+    | nil => exact h0
+    | cons w ws =>
+      rw [List.zipWith_cons_cons, List.flatten_cons, spec_sum_append, ih, spec_sum_mulTerms]
+      cases sn <;> rfl
+
+/-- **The dot product.** -/
+theorem dotPrecRound_eq (zs ws : List AzComplexBigExpFloat) : dotPrecRound zs ws pRe pIm mRe mIm
+    = roundCVal pRe pIm mRe mIm (CSpec.dot (zs.map toCVal) (ws.map toCVal)) := by
+  unfold dotPrecRound
+  rw [AzBigExpFloat.sumPrecRound_eq, AzBigExpFloat.sumPrecRound_eq, spec_sum_dot, spec_sum_dot]
+  rfl
+
 /-! ### Finite operands -/
 
 variable {x y z w}
@@ -246,6 +273,14 @@ theorem sumPrecRound_eq_roundC {xs : List AzComplexBigExpFloat} (h : ∀ x ∈ x
     sumPrecRound xs pRe pIm mRe mIm = roundC pRe pIm mRe mIm (xs.map toComplex).sum := by
   rw [sumPrecRound_eq_roundCVal, List.map_congr_left (g := CVal.ofComplex ∘ toComplex) (fun x hx => toCVal_of_isFinite (h x hx)), ← List.map_map,
     CSpec.sum_ofComplex, roundC]
+
+/-- **The dot product is correctly rounded.** -/
+theorem dotPrecRound_eq_roundC {zs ws : List AzComplexBigExpFloat} (hz : ∀ z ∈ zs, z.isFinite = true) (hw : ∀ w ∈ ws, w.isFinite = true) :
+    dotPrecRound zs ws pRe pIm mRe mIm = roundC pRe pIm mRe mIm (List.zipWith (fun z w => toComplex z * toComplex w) zs ws).sum := by
+  have key : ∀ {l : List AzComplexBigExpFloat}, (∀ z ∈ l, z.isFinite = true) → l.map toCVal = (l.map toComplex).map CVal.ofComplex := fun h => by
+    rw [List.map_map]
+    exact List.map_congr_left fun x hx => toCVal_of_isFinite (h x hx)
+  rw [dotPrecRound_eq, key hz, key hw, CSpec.dot_ofComplex, List.zipWith_map, roundC]
 
 end
 

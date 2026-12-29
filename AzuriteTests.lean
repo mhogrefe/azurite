@@ -93,6 +93,7 @@ import Azurite.AzBigExpFloat.Tests.DigammaRat
 import Azurite.AzBigExpFloat.Tests.DigitConstants
 import Azurite.AzBigExpFloat.Tests.Div
 import Azurite.AzBigExpFloat.Tests.DivRat
+import Azurite.AzBigExpFloat.Tests.Dot
 import Azurite.AzBigExpFloat.Tests.Dottie
 import Azurite.AzBigExpFloat.Tests.EulerGamma
 import Azurite.AzBigExpFloat.Tests.Exp
@@ -301,6 +302,7 @@ import Azurite.AzComplexFloat.Tests.TrigGaussianRat
 import Azurite.AzComplexFloat.Tests.WrightOmega
 import Azurite.AzFloat.Tests.Compound
 import Azurite.AzFloat.Tests.Core
+import Azurite.AzFloat.Tests.Dot
 import Azurite.AzFloat.Tests.Elementary
 import Azurite.AzFloat.Tests.Hyperbolic
 import Azurite.AzFloat.Tests.Hypot

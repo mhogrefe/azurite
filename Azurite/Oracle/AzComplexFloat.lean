@@ -10,6 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.Oracle.AzBigExponentFloat
 import Azurite.Oracle.AzGaussianRat
 import Azurite.AzComplexBigExpFloat.SinhCosh
+import Azurite.AzComplexFloat.Agm
 import Azurite.AzComplexFloat.Arith
 import Azurite.AzComplexFloat.Cis
 import Azurite.AzComplexFloat.Compound
@@ -590,6 +591,9 @@ def complexFloatTable : List (ComplexOp complexFloatKind) := [
     | [.gaussianRational z, .gaussianRational w] =>
       some (AzComplexFloat.gaussianRatPowGaussianRatPrecRound z w)
     | _ => none,
+  binaryOpC ["agm"] AzComplexFloat.agmPrecRound,
+  complexOp ["agm_gaussian_rational"] [.gaussianRational, .gaussianRational] fun
+    | [.gaussianRational z, .gaussianRational w] => some (AzComplexFloat.agmGaussianRatPrecRound z w) | _ => none,
   unaryOp ["cbrt"] AzComplexFloat.cbrtPrecRound,
   ratOp ["cbrt_gaussian_rational"] AzComplexFloat.cbrtGaussianRatPrecRound,
   complexOp ["root_u", "root_s", "root"] [.complex, .integer] fun
@@ -777,6 +781,9 @@ def complexBigExponentFloatTable : List (ComplexOp complexBigExponentFloatKind) 
     | [.gaussianRational z, .gaussianRational w] =>
       some (AzComplexBigExpFloat.gaussianRatPowGaussianRatPrecRound z w)
     | _ => none,
+  binaryOpC ["agm"] AzComplexBigExpFloat.agmPrecRound,
+  complexOp ["agm_gaussian_rational"] [.gaussianRational, .gaussianRational] fun
+    | [.gaussianRational z, .gaussianRational w] => some (AzComplexBigExpFloat.agmGaussianRatPrecRound z w) | _ => none,
   unaryOp ["cbrt"] AzComplexBigExpFloat.cbrtPrecRound,
   ratOp ["cbrt_gaussian_rational"] AzComplexBigExpFloat.cbrtGaussianRatPrecRound,
   complexOp ["root_u", "root_s", "root"] [.complex, .integer] fun

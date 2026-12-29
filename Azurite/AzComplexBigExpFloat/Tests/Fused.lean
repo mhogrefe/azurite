@@ -51,7 +51,8 @@ private def pairs {α : Type} : List α → List (α × α)
   | a :: b :: l => (a, b) :: pairs l
   | _ => []
 
-/-- `O T p p' m m' x y … = u v s t`: `O` is `addm` for `x + yz`, `subm` for `x − yz`, `mam` for `xy + zw`, `msm` for `xy − zw` and `sum` for a sum; each operand is given by its two
+/-- `O T p p' m m' x y … = u v s t`: `O` is `addm` for `x + yz`, `subm` for `x − yz`, `mam` for `xy + zw`, `msm` for `xy − zw` `sum` for a sum and `dot` for
+the dot product of the two halves of the list; each operand is given by its two
 parts; `p` and `p'` are the precisions and `m` and `m'` the modes; `u` and `v` are the parts and `s` and `t` the comparisons with the exact values (`e`, `l` or `g`).  If `T` is `q`
 instead of `b`, the last operand is a Gaussian rational. -/
 private def value (l : String) : Bool :=
@@ -65,6 +66,7 @@ private def value (l : String) : Bool :=
       let t := match O, z, u with
         | "addm", [x, y, z], _ => AzComplexBigExpFloat.addMulPrecRound x y z p.toNat! p'.toNat! (md m) (md m')
         | "subm", [x, y, z], _ => AzComplexBigExpFloat.subMulPrecRound x y z p.toNat! p'.toNat! (md m) (md m')
+        | "dot", zs, _ => AzComplexBigExpFloat.dotPrecRound (zs.take (zs.length / 2)) (zs.drop (zs.length / 2)) p.toNat! p'.toNat! (md m) (md m')
         | "mam", _, [x, y, z] => AzComplexBigExpFloat.mulAddMulGaussianRatPrecRound x y z (.ofParts (q (l.getD 6 "")) (q (l.getD 7 ""))) p.toNat! p'.toNat! (md m) (md m')
         | "msm", _, [x, y, z] => AzComplexBigExpFloat.mulSubMulGaussianRatPrecRound x y z (.ofParts (q (l.getD 6 "")) (q (l.getD 7 ""))) p.toNat! p'.toNat! (md m) (md m')
         | "mam", [x, y, z, w], _ => AzComplexBigExpFloat.mulAddMulPrecRound x y z w p.toNat! p'.toNat! (md m) (md m')
@@ -100,3 +102,9 @@ private def value (l : String) : Bool :=
 #guard value "sum b 53 53 N N 1 2 = 9223372036854775808@1:53 9223372036854775808@2:53 e e"
 #guard value "sum b 53 53 F C 1 1@10000000000000000000000 1@-10000000000000000000000 -1@10000000000000000000000 1@10000000000000000000000 1 -1@10000000000000000000000 0 = 9223372036854775808@1:53 9223372036854775808@1:53 l e"
 #guard value "sum b 5 5 N N inf 1 1 inf -inf 2 = NaN Infinity e e"
+#guard value "dot b 53 53 N N = 0 0 e e"
+#guard value "dot b 53 53 N N 1 2 3 4 5 6 7 8 = -10376293541461622784@5:53 9799832789158199296@7:53 e e"
+#guard value "dot b 53 53 F C 1 1@-10000000000000000000000 1 0 1 1@-10000000000000000000000 0 1 = 18446744073709549568@0:53 9223372036854777856@1:53 l g"
+#guard value "dot b 20 20 N N 3 4 3 4 5 6 -5 -6 = 0 0 e e"
+#guard value "dot b 5 5 N N inf 0 1 1 1 1 1 1 = Infinity Infinity e e"
+#guard value "dot b 5 5 N N 1 1 nan 1 1 1 1 1 = NaN NaN e e"

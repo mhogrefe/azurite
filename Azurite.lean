@@ -157,6 +157,7 @@ import Azurite.AzBigExpFloat.DigitConstants
 import Azurite.AzBigExpFloat.DigitConstantsBracket
 import Azurite.AzBigExpFloat.Div
 import Azurite.AzBigExpFloat.DivRat
+import Azurite.AzBigExpFloat.Dot
 import Azurite.AzBigExpFloat.Dottie
 import Azurite.AzBigExpFloat.DottieBracket
 import Azurite.AzBigExpFloat.Equiv.Acos
@@ -282,6 +283,7 @@ import Azurite.AzBigExpFloat.Equiv.DigitConstants
 import Azurite.AzBigExpFloat.Equiv.DirectedRounding
 import Azurite.AzBigExpFloat.Equiv.Div
 import Azurite.AzBigExpFloat.Equiv.DivRat
+import Azurite.AzBigExpFloat.Equiv.Dot
 import Azurite.AzBigExpFloat.Equiv.Dottie
 import Azurite.AzBigExpFloat.Equiv.DottieBracket
 import Azurite.AzBigExpFloat.Equiv.EnclConv
@@ -900,10 +902,12 @@ import Azurite.AzFloat.Arith
 import Azurite.AzFloat.Basic
 import Azurite.AzFloat.Compound
 import Azurite.AzFloat.Conversion
+import Azurite.AzFloat.Dot
 import Azurite.AzFloat.Elementary
 import Azurite.AzFloat.Equiv.Arith
 import Azurite.AzFloat.Equiv.Basic
 import Azurite.AzFloat.Equiv.Compound
+import Azurite.AzFloat.Equiv.Dot
 import Azurite.AzFloat.Equiv.Elementary
 import Azurite.AzFloat.Equiv.FitFar
 import Azurite.AzFloat.Equiv.Hyperbolic

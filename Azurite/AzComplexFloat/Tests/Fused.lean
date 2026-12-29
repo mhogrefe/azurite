@@ -45,7 +45,8 @@ private def pairs {α : Type} : List α → List (α × α)
   | a :: b :: l => (a, b) :: pairs l
   | _ => []
 
-/-- `O T p p' m m' x y … = u v s t`: `O` is `addm` for `x + yz`, `subm` for `x − yz`, `mam` for `xy + zw`, `msm` for `xy − zw` and `sum` for a sum; each operand is given by its two
+/-- `O T p p' m m' x y … = u v s t`: `O` is `addm` for `x + yz`, `subm` for `x − yz`, `mam` for `xy + zw`, `msm` for `xy − zw` `sum` for a sum and `dot` for
+the dot product of the two halves of the list; each operand is given by its two
 parts; `p` and `p'` are the precisions and `m` and `m'` the modes; `u` and `v` are the parts and `s` and `t` the comparisons with the exact values (`e`, `l` or `g`).  If `T` is `r`
 instead of `f`, the last operand is a Gaussian rational. -/
 private def value (l : String) : Bool :=
@@ -59,6 +60,7 @@ private def value (l : String) : Bool :=
       let t := match O, z, u with
         | "addm", [x, y, z], _ => AzComplexFloat.addMulPrecRound x y z p.toNat! p'.toNat! (md m) (md m')
         | "subm", [x, y, z], _ => AzComplexFloat.subMulPrecRound x y z p.toNat! p'.toNat! (md m) (md m')
+        | "dot", zs, _ => AzComplexFloat.dotPrecRound (zs.take (zs.length / 2)) (zs.drop (zs.length / 2)) p.toNat! p'.toNat! (md m) (md m')
         | "mam", _, [x, y, z] => AzComplexFloat.mulAddMulGaussianRatPrecRound x y z (.ofParts (q (l.getD 6 "")) (q (l.getD 7 ""))) p.toNat! p'.toNat! (md m) (md m')
         | "msm", _, [x, y, z] => AzComplexFloat.mulSubMulGaussianRatPrecRound x y z (.ofParts (q (l.getD 6 "")) (q (l.getD 7 ""))) p.toNat! p'.toNat! (md m) (md m')
         | "mam", [x, y, z, w], _ => AzComplexFloat.mulAddMulPrecRound x y z w p.toNat! p'.toNat! (md m) (md m')
@@ -94,3 +96,9 @@ private def value (l : String) : Bool :=
 #guard value "sum f 5 5 N N 1 -0 -1 0 = 0.0 0.0 e e"
 #guard value "sum f 5 5 N N inf 1 1 nan = Infinity NaN e e"
 #guard value "sum f 5 5 N N 1@1073741822 0 1@1073741822 0 -1@1073741822 0 = 1.05e323228496 0.0 e e"
+#guard value "dot f 5 5 F F = 0.0 0.0 e e"
+#guard value "dot f 5 5 N N -0 0 1 0 = -0.0 0.0 e e"
+#guard value "dot f 5 5 N N 1 1 1 1 1 1 -1 -1 = 0.0 0.0 e e"
+#guard value "dot f 5 5 F F 1 1 1 1 1 1 -1 -1 = -0.0 -0.0 e e"
+#guard value "dot f 5 5 N N 1@1000000000 0 1@1000000000 0 3 0 1@1000000000 0 -1@1000000000 0 1 0 = 3.0 0.0 e e"
+#guard value "dot f 53 53 N N 1 2 3 4 5 6 7 8 = -18.0 68.0 e e"

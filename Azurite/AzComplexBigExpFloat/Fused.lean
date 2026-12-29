@@ -22,7 +22,8 @@ Each part of each result is one correctly rounded sum of exact products (`sumPre
 * `addMulPrecRound x y z` is `x + y·z`, `subMulPrecRound x y z` is `x − y·z`;
 * `mulAddMulPrecRound x y z w` is `x·y + z·w`, `mulSubMulPrecRound x y z w` is `x·y − z·w`; with `GaussianRat` the last factor `w` is a Gaussian rational, which
   is not rounded (`addMulGaussianRatPrecRound` and `subMulGaussianRatPrecRound` are in `GaussianRat.lean`);
-* `sumPrecRound` is the sum of a list, part by part; the empty sum is `0`.
+* `sumPrecRound` is the sum of a list, part by part; the empty sum is `0`;
+* `dotPrecRound` is the dot product `∑ zₖ wₖ` of two lists, without conjugation; additional elements of the longer list are ignored.
 
 A part is `NaN` if one of its terms is, or if its terms have infinities of both signs.  Unlike in `mulPrecRound`, infinite products are not recovered as in Annex G of
 the C99 standard, so both parts can be `NaN` although an operand is infinite.
@@ -73,5 +74,10 @@ def mulSubMulGaussianRatPrecRound (x y z : AzComplexBigExpFloat) (w : AzGaussian
 /-- **The sum** of a list, the real part rounded to `(pRe, mRe)`, the imaginary part to `(pIm, mIm)`. -/
 def sumPrecRound (xs : List AzComplexBigExpFloat) (pRe pIm : Nat) (mRe mIm : RoundingMode) : Rounded :=
   pair (AzBigExpFloat.sumPrecRound (xs.map re) pRe mRe) (AzBigExpFloat.sumPrecRound (xs.map im) pIm mIm)
+
+/-- **The dot product** `∑ zₖ wₖ`, without conjugation, the real part rounded to `(pRe, mRe)`, the imaginary part to `(pIm, mIm)`. -/
+def dotPrecRound (zs ws : List AzComplexBigExpFloat) (pRe pIm : Nat) (mRe mIm : RoundingMode) : Rounded :=
+  pair (AzBigExpFloat.sumPrecRound (List.zipWith (mulTerms false) zs ws).flatten pRe mRe)
+    (AzBigExpFloat.sumPrecRound (List.zipWith (mulTerms true) zs ws).flatten pIm mIm)
 
 end Azurite.AzComplexBigExpFloat
