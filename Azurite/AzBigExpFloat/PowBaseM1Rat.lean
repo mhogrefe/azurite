@@ -11,6 +11,7 @@ module
 
 public import Azurite.AzBigExpFloat.Equiv.PowBaseBracket
 public import Azurite.AzBigExpFloat.Equiv.PowBracket
+public import Azurite.AzBigExpFloat.Pow
 public import Azurite.AzBigExpFloat.PowBaseM1
 
 @[expose] public section
@@ -24,15 +25,16 @@ correctly rounded to precision `p` in `mode`, with the comparison against the ex
 (`powBaseRatExact?`) gives the exact `r^n − 1` by one correctly rounded subtraction, or
 `(1 − r^|n|) / r^|n|` by one division for `n < 0`; otherwise the certified Ziv loop (no fuel)
 runs over `powBaseM1RatApprox`, total because `u^q − 1` is irrational.  Special values:
-`0^q − 1 = −1` for `q > 0`, `+∞` for `q < 0`, `0^0 − 1 = 0`; `1^q − 1 = 0`.  The specification
+`0^q − 1 = −1` for `q > 0`, `+∞` for `q < 0` except `NaN` for a negative odd integer `q`
+(`powBaseM1RatLimPrecRound` gives `+∞`), `0^0 − 1 = 0`; `1^q − 1 = 0`.  The specification
 `powBaseM1RatPrecRound_eq` is in `Equiv/PowBaseM1Rat.lean`.
 -/
 
 namespace Azurite.AzBigExpFloat
 
 /-- `u^q − 1` rounded to precision `p` with `mode`, and the comparison with the exact value
-(`(nan, .eq)` for `p = 0` unless the value is `0` or `+∞`). -/
-def powBaseM1RatPrecRound (u : UInt64) (q : AzRat) (p : Nat) (mode : RoundingMode) :
+(`(nan, .eq)` for `p = 0` unless the value is `0` or `+∞`), with `0^q − 1 = +∞` for every `q < 0`. -/
+def powBaseM1RatLimPrecRound (u : UInt64) (q : AzRat) (p : Nat) (mode : RoundingMode) :
     AzBigExpFloat × Ordering :=
   if h0 : u.toNat = 0 then
     if q.num = 0 then (zero, .eq) else if q.sign then negOneRound p mode else (infinity true, .eq)
@@ -69,6 +71,14 @@ def powBaseM1RatPrecRound (u : UInt64) (q : AzRat) (p : Nat) (mode : RoundingMod
               (by rw [AzNat.toNat_ofNat]; omega)
               (by rw [AzNat.toNat_ofNat]; exact u.toBitVec.isLt) hx)
           (powBaseM1RatStart q u p) (by unfold powBaseM1RatStart zivGuardBits; omega))
+
+/-- `u^q − 1` rounded to precision `p` with `mode`, and the comparison with the exact value:
+`0^q − 1 = NaN` for a negative odd integer `q`, as `0^q` is (`powBaseRatPrecRound`), and
+`powBaseM1RatLimPrecRound` otherwise. -/
+def powBaseM1RatPrecRound (u : UInt64) (q : AzRat) (p : Nat) (mode : RoundingMode) :
+    AzBigExpFloat × Ordering :=
+  if (u.toNat == 0 && isNegOddIntegerRat q) = true then (nan, .eq)
+  else powBaseM1RatLimPrecRound u q p mode
 
 /-- `u^q − 1` rounded to nearest at precision `p`. -/
 def powBaseM1Rat (u : UInt64) (q : AzRat) (p : Nat) : AzBigExpFloat :=

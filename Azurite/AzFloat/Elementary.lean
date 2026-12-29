@@ -235,12 +235,12 @@ def powBaseRatPrecRound (u : UInt64) (q : AzRat) (p : Nat) (mode : RoundingMode)
 /-- `uˣ − 1` for an integer base `u`; `f(±0) = ±0`. -/
 def powBaseM1PrecRound (u : UInt64) (x : AzFloat) (p : Nat) (mode : RoundingMode)
     : AzFloat × Ordering :=
-  fitRange (AzBigExpFloat.powBaseM1PrecRound u x.big p mode) p mode (!x.negZero)
+  fitRange (AzBigExpFloat.powBaseM1LimPrecRound u x.big p mode) p mode (!x.negZero)
 
 /-- `u^q − 1` for a rational `q`. -/
 def powBaseM1RatPrecRound (u : UInt64) (q : AzRat) (p : Nat) (mode : RoundingMode)
     : AzFloat × Ordering :=
-  fitRange (AzBigExpFloat.powBaseM1RatPrecRound u q p mode) p mode true
+  fitRange (AzBigExpFloat.powBaseM1RatLimPrecRound u q p mode) p mode true
 
 /-- `∛x` (Malachite's `cbrt_prec_round`); `∛(±0) = ±0`. -/
 def cbrtPrecRound (x : AzFloat) (p : Nat) (mode : RoundingMode) : AzFloat × Ordering :=

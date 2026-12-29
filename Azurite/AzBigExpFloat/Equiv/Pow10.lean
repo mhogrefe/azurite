@@ -49,7 +49,7 @@ theorem pow10RatPrecRound_eq (q : AzRat) (p : ℕ) [NeZero p] (mode : RoundingMo
 theorem pow10M1PrecRound_eq_liftVal (x : AzBigExpFloat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
     pow10M1PrecRound x p mode = liftVal (Spec.powBaseM1 10) x p mode := by
   unfold pow10M1PrecRound
-  rw [powBaseM1PrecRound_eq_liftVal 10 (by decide)]
+  rw [powBaseM1LimPrecRound_eq_liftVal 10 (by decide)]
   rfl
 
 /-- **`10^q − 1` is correctly rounded.** -/
@@ -57,7 +57,7 @@ theorem pow10M1RatPrecRound_eq (q : AzRat) (p : ℕ) [NeZero p] (mode : Rounding
     pow10M1RatPrecRound q p mode
       = roundVal p mode (Spec.powBaseM1 10 ((AzRat.toRat q : ℝ) : EReal)) := by
   unfold pow10M1RatPrecRound
-  rw [powBaseM1RatPrecRound_eq]
+  rw [powBaseM1RatLimPrecRound_eq]
   rfl
 
 end Azurite.AzBigExpFloat

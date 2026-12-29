@@ -19,10 +19,10 @@ public import Azurite.AzBigExpFloat.Equiv.PowBase
 
 * `Spec.powBaseM1 u`: `Spec.powBase u` followed by the subtraction of `1`; `Spec.powBaseM1Opt u`
   the same from `Spec.powBaseOpt u` (`1^NaN − 1 = 0`).
-* `powBaseM1PrecRound_eq :
-  powBaseM1PrecRound u x p mode = roundVal p mode (Spec.powBaseM1Opt u x)`: `u^x − 1` is correctly
+* `powBaseM1LimPrecRound_eq :
+  powBaseM1LimPrecRound u x p mode = roundVal p mode (Spec.powBaseM1Opt u x)`: `u^x − 1` is correctly
   rounded in every mode, with the exact comparison, and without fuel;
-  `powBaseM1PrecRound_eq_liftVal` (`= liftVal (Spec.powBaseM1 u) x p mode`) for `u ≠ 1`.
+  `powBaseM1LimPrecRound_eq_liftVal` (`= liftVal (Spec.powBaseM1 u) x p mode`) for `u ≠ 1`.
 -/
 
 namespace Azurite.AzBigExpFloat
@@ -88,21 +88,21 @@ theorem negOneRound_eq (p : ℕ) [NeZero p] (mode : RoundingMode) :
   rw [ite_eq_right (NeZero.ne p), setPrecRound_eq_roundVal h1]
 
 /-- **`u^x − 1` is correctly rounded** (with `1^x − 1 = 0` for every `x`, even `NaN`). -/
-theorem powBaseM1PrecRound_eq (u : UInt64) (x : AzBigExpFloat) (p : ℕ) [NeZero p]
+theorem powBaseM1LimPrecRound_eq (u : UInt64) (x : AzBigExpFloat) (p : ℕ) [NeZero p]
     (mode : RoundingMode) :
-    powBaseM1PrecRound u x p mode = roundVal p mode (Spec.powBaseM1Opt u.toNat x.toVal) := by
+    powBaseM1LimPrecRound u x p mode = roundVal p mode (Spec.powBaseM1Opt u.toNat x.toVal) := by
   cases x with
   | nan =>
-    by_cases h1 : u.toNat = 1 <;> simp [powBaseM1PrecRound, h1, roundVal_zero]
+    by_cases h1 : u.toNat = 1 <;> simp [powBaseM1LimPrecRound, h1, roundVal_zero]
   | infinity s =>
     cases s <;> by_cases h0 : u.toNat = 0 <;> by_cases h1 : u.toNat = 1 <;>
-      simp [powBaseM1PrecRound, negOneRound_eq, h0, h1, roundVal_zero]
+      simp [powBaseM1LimPrecRound, negOneRound_eq, h0, h1, roundVal_zero]
   | zero =>
-    simp only [powBaseM1PrecRound, toVal_zero, Spec.powBaseM1Opt_some]
+    simp only [powBaseM1LimPrecRound, toVal_zero, Spec.powBaseM1Opt_some]
     rw [← EReal.coe_zero, Spec.powBaseM1_coe, ite_eq_right (fun h => lt_irrefl _ h.2),
       Real.rpow_zero, sub_self, EReal.coe_zero, roundVal_zero]
   | finite s e q m hv =>
-    simp only [powBaseM1PrecRound, toVal_finite, Spec.powBaseM1Opt_some, Spec.powBaseM1_coe]
+    simp only [powBaseM1LimPrecRound, toVal_finite, Spec.powBaseM1Opt_some, Spec.powBaseM1_coe]
     by_cases h0 : u.toNat = 0
     · rw [dite_eq_left h0]
       cases s
@@ -180,10 +180,24 @@ theorem powBaseM1PrecRound_eq (u : UInt64) (x : AzBigExpFloat) (p : ℕ) [NeZero
 
 /-- **`u^x − 1` is correctly rounded**, as a lift of `Spec.powBaseM1 u` (`NaN` propagated), for
 `u ≠ 1`. -/
-theorem powBaseM1PrecRound_eq_liftVal (u : UInt64) (hu : u.toNat ≠ 1) (x : AzBigExpFloat) (p : ℕ)
+theorem powBaseM1LimPrecRound_eq_liftVal (u : UInt64) (hu : u.toNat ≠ 1) (x : AzBigExpFloat) (p : ℕ)
     [NeZero p] (mode : RoundingMode) :
-    powBaseM1PrecRound u x p mode = liftVal (Spec.powBaseM1 u.toNat) x p mode := by
-  rw [powBaseM1PrecRound_eq, Spec.powBaseM1Opt_eq_bind hu]
+    powBaseM1LimPrecRound u x p mode = liftVal (Spec.powBaseM1 u.toNat) x p mode := by
+  rw [powBaseM1LimPrecRound_eq, Spec.powBaseM1Opt_eq_bind hu]
   rfl
+
+/-- **`u^x − 1` with `0^x − 1 = NaN` for a negative odd integer `x`**, as `0^x` is. -/
+theorem powBaseM1PrecRound_eq (u : UInt64) (x : AzBigExpFloat) (p : ℕ) [NeZero p]
+    (mode : RoundingMode) :
+    powBaseM1PrecRound u x p mode
+      = roundVal p mode (Spec.nanIf (u.toNat = 0 ∧ ∃ b, x.toVal = some b ∧ Spec.IsNegOddInt b)
+          (Spec.powBaseM1Opt u.toNat x.toVal)) := by
+  rw [powBaseM1PrecRound, powBaseM1LimPrecRound_eq]
+  exact nanIf_roundVal (by rw [Bool.and_eq_true, isNegOddInteger_iff, beq_iff_eq]) p mode _
+
+/-- For a base `u ≠ 0` the two functions agree. -/
+theorem powBaseM1PrecRound_eq_lim {u : UInt64} (hu : u.toNat ≠ 0) (x : AzBigExpFloat) (p : ℕ)
+    (mode : RoundingMode) : powBaseM1PrecRound u x p mode = powBaseM1LimPrecRound u x p mode := by
+  rw [powBaseM1PrecRound, ite_eq_right (by simp [hu])]
 
 end Azurite.AzBigExpFloat

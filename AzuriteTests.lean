@@ -245,6 +245,7 @@ import Azurite.AzComplexBigExpFloat.Tests.InvRecip
 import Azurite.AzComplexBigExpFloat.Tests.InvTrig
 import Azurite.AzComplexBigExpFloat.Tests.LambertW
 import Azurite.AzComplexBigExpFloat.Tests.Ln
+import Azurite.AzComplexBigExpFloat.Tests.LnGamma
 import Azurite.AzComplexBigExpFloat.Tests.LogBase
 import Azurite.AzComplexBigExpFloat.Tests.Polar
 import Azurite.AzComplexBigExpFloat.Tests.Pow
@@ -284,6 +285,7 @@ import Azurite.AzComplexFloat.Tests.InvTrig
 import Azurite.AzComplexFloat.Tests.LambertW
 import Azurite.AzComplexFloat.Tests.Limits
 import Azurite.AzComplexFloat.Tests.Ln
+import Azurite.AzComplexFloat.Tests.LnGamma
 import Azurite.AzComplexFloat.Tests.LogBase
 import Azurite.AzComplexFloat.Tests.Polar
 import Azurite.AzComplexFloat.Tests.Pow

@@ -153,7 +153,7 @@ theorem powBaseM1PrecRound_eq {u : UInt64} (hu : u.toNat ≠ 0) (z : AzComplexFl
   · refine ⟨true, z.im.signBit, ?_⟩
     rw [fin ((AzComplexBigExpFloat.isFinite_iff _).mpr ⟨h2.2.1, isFinite_of_isZero h2.2.2⟩), fval_eq_zero_of_isZero h2.2.2, cpow_ofReal_base,
       fitExp_eq pRe mRe (g := fun x => (u.toNat : ℝ) ^ x * 1 - 1) (fun a ha => by
-        rw [AzBigExpFloat.powBaseM1PrecRound_eq, toVal_of_isFinite ha, Spec.powBaseM1Opt_some, Spec.powBaseM1_coe, ite_eq_right (fun h => by omega), mul_one])
+        rw [AzBigExpFloat.powBaseM1LimPrecRound_eq, toVal_of_isFinite ha, Spec.powBaseM1Opt_some, Spec.powBaseM1_coe, ite_eq_right (fun h => by omega), mul_one])
         (grows_rpow_mul_sub_one h2.1 1) (fun h => absurd h Bool.false_ne_true), mul_one, roundC_eq, Complex.sub_re, Complex.sub_im, Complex.one_re,
       Complex.one_im, sub_zero, Complex.ofReal_re, Complex.ofReal_im, EReal.coe_zero, roundVal_zero]
     rfl
@@ -202,7 +202,7 @@ theorem powBaseM1GaussianRatPrecRound_eq {u : UInt64} (hu : u.toNat ≠ 0) (w : 
   split_ifs with h1 hb
   · rw [toComplex_eq_mk, coe_toRat_eq_zero_of_num_eq_zero w.im hb, cpow_ofReal_base,
       fitExpRat_eq pRe mRe (g := fun x => (u.toNat : ℝ) ^ x * 1 - 1) (fun a => by
-        rw [AzBigExpFloat.powBaseM1RatPrecRound_eq, Spec.powBaseM1_coe, ite_eq_right (fun h => by omega), mul_one])
+        rw [AzBigExpFloat.powBaseM1RatLimPrecRound_eq, Spec.powBaseM1_coe, ite_eq_right (fun h => by omega), mul_one])
         (grows_rpow_mul_sub_one h1 1) (fun h => absurd h Bool.false_ne_true), mul_one, roundC_eq, Complex.sub_re, Complex.sub_im, Complex.one_re,
       Complex.one_im, sub_zero, Complex.ofReal_re, Complex.ofReal_im, EReal.coe_zero, roundVal_zero]
     rfl

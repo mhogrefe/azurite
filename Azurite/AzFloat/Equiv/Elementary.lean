@@ -267,13 +267,13 @@ theorem powBaseRatPrecRound_eq (u : UInt64) (q : AzRat) (p : ℕ) [NeZero p] (mo
 theorem powBaseM1PrecRound_eq (u : UInt64) (x : AzFloat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
     powBaseM1PrecRound u x p mode
       = fitRange (roundVal p mode (Spec.powBaseM1Opt u.toNat x.big.toVal)) p mode (!x.negZero) := by
-  rw [powBaseM1PrecRound, AzBigExpFloat.powBaseM1PrecRound_eq]
+  rw [powBaseM1PrecRound, AzBigExpFloat.powBaseM1LimPrecRound_eq]
 
 theorem powBaseM1RatPrecRound_eq (u : UInt64) (q : AzRat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
     powBaseM1RatPrecRound u q p mode
       = fitRange (roundVal p mode (Spec.powBaseM1 u.toNat ((AzRat.toRat q : ℝ) : EReal)))
           p mode true := by
-  rw [powBaseM1RatPrecRound, AzBigExpFloat.powBaseM1RatPrecRound_eq]
+  rw [powBaseM1RatPrecRound, AzBigExpFloat.powBaseM1RatLimPrecRound_eq]
 
 theorem cbrtPrecRound_eq (x : AzFloat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
     cbrtPrecRound x p mode

@@ -22,6 +22,8 @@ numbers `x > 0` and `b > 0`, whose widths are multiples of `2^(−V w)` (`CoreFa
 
 * `CoreFam.main`: the main term `(y − ½) Log y − y + ½ ln 2π` at `y = x + δ + ib` has an enclosure with a geometrically small width,
   by the calculus of `Equiv/EnclGeom.lean`, although `δ` grows with `w`;
+* `CoreFam.pre`: from some `w` on the hypotheses of the core hold, with a width of Stirling's exponent that tends to `0`; it is shared
+  with the logarithm of `Γ` (`LnGammaConv.lean`);
 * `CoreFam.core`: the tests of `cgamCore` succeed from some `w` on, and the relative widths of `E` and `P` tend to `0`;
 * `cgamBoxE_conv_direct`, `cgamBoxE_conv_refl`: the same for the enclosure of `Γ`, with absolute widths;
 * `cgamBox_conv`: for floats.
@@ -423,13 +425,22 @@ theorem tendsto_zero_congr {f g : ℕ → ℝ} {a : ℝ} (h : Tendsto f atTop (�
 /-! ### The core -/
 
 set_option maxHeartbeats 1600000 in
-/-- **The core converges**: from some `w` on the tests of `cgamCore` succeed, and the relative widths of `E` and of the rising product
-`P` tend to `0`. -/
-theorem CoreFam.core (F : CoreFam V X B x b) :
-    ∃ (E : ℕ → CEncl) (r : ℕ → ℝ), Tendsto r atTop (𝓝 0) ∧ (∀ w, 0 ≤ r w) ∧ ∀ᶠ w in atTop,
-      cgamCore (V w) w (X w) (B w) = some (E w, cgamRising (V w) (X w) (B w) (famShift V X B w)) ∧
-      RC (E w) (Complex.Gamma ⟨x, b⟩ * ∏ j ∈ range (famShift V X B w), ((⟨x, b⟩ : ℂ) + j)) (r w) ∧
-      RC (cgamRising (V w) (X w) (B w) (famShift V X B w)) (∏ j ∈ range (famShift V X B w), ((⟨x, b⟩ : ℂ) + j)) (r w) := by
+/-- **The hypotheses of the core hold from some `w` on**: the factors have geometrically small relative widths, the series satisfies
+`MuHyp`, the main term is enclosed, and the width `εe` of the sum of the two tends to `0`; `G` bounds the relative widths of the rising
+products. -/
+theorem CoreFam.pre (F : CoreFam V X B x b) :
+    ∃ (K : ℝ) (S : ℕ → CEncl) (εS εe ρb G : ℕ → ℝ), 0 ≤ K ∧ Tendsto εe atTop (𝓝 0) ∧ Tendsto G atTop (𝓝 0) ∧ ∀ᶠ w in atTop,
+      IsEncl (X w) x ∧ lt zero (X w).1 = true ∧
+      (∀ j : ℕ, RC (cgamY (V w) (X w) (B w) j) ((⟨x, b⟩ : ℂ) + j) (K * (1 / 2 : ℝ) ^ V w)) ∧
+      MuHyp (V w) w (cgamTermCount w (X w) (B w)) (cgamY (V w) (X w) (B w) (cgamShift (V w) (X w).1 (B w).1 (lnGammaShiftExp w)))
+        ((⟨x, b⟩ : ℂ) + (cgamShift (V w) (X w).1 (B w).1 (lnGammaShiftExp w) : ℕ)) (K * (1 / 2 : ℝ) ^ V w) (ρb w) ∧
+      cgamMain (V w) (cgamY (V w) (X w) (B w) (cgamShift (V w) (X w).1 (B w).1 (lnGammaShiftExp w))) = some (S w) ∧
+      CW (S w) (CGamma.stirlingMain ((⟨x, b⟩ : ℂ) + (cgamShift (V w) (X w).1 (B w).1 (lnGammaShiftExp w) : ℕ))) (εS w) ∧
+      εS w + muSigma (V w) (cgamTermCount w (X w) (B w)) (K * (1 / 2 : ℝ) ^ V w) (ρb w)
+        + 4 * (‖CGamma.stirlingMain ((⟨x, b⟩ : ℂ) + (cgamShift (V w) (X w).1 (B w).1 (lnGammaShiftExp w) : ℕ))‖ + 21 / 10 + εS w
+          + muSigma (V w) (cgamTermCount w (X w) (B w)) (K * (1 / 2 : ℝ) ^ V w) (ρb w)) * (1 / 2 : ℝ) ^ V w ≤ εe w ∧
+      K * (1 / 2 : ℝ) ^ V w ≤ 1 / 4 ∧
+      3 ^ cgamShift (V w) (X w).1 (B w).1 (lnGammaShiftExp w) * (K * (1 / 2 : ℝ) ^ V w + 64 * (1 / 2 : ℝ) ^ V w) ≤ G w := by
   have hV := F.hV
   have hx := F.hx
   have hb := F.hb
@@ -452,7 +463,6 @@ theorem CoreFam.core (F : CoreFam V X B x b) :
     ⟨_, rfl⟩
   obtain ⟨σb, hσb⟩ : ∃ σ : ℕ → ℝ, σ = fun w : ℕ => ((w : ℝ) + 6) * ηb w + 2 * ρb w + 4 * ((w : ℝ) + 8 + ρb w) * u w := ⟨_, rfl⟩
   obtain ⟨εe, hεe⟩ : ∃ ε : ℕ → ℝ, ε = fun w => εS w + σb w + 4 * (Nm w + 21 / 10 + εS w + σb w) * u w := ⟨_, rfl⟩
-  obtain ⟨rE, hrE⟩ : ∃ r : ℕ → ℝ, r = fun w => 2 * trigW (V w) (εe w) + 2 * expLam (V w) (εe w) + 12 * u w := ⟨_, rfl⟩
   -- the limits
   have gu : GS u := by rw [hu]; exact GS.half_pow hV
   have gG3 : GS G3 := by rw [hG3]; exact gs_pow_half hV (by norm_num) (by norm_num)
@@ -485,39 +495,17 @@ theorem CoreFam.core (F : CoreFam V X B x b) :
     refine tendsto_zero_congr (((gS.tendsto.add tσ).add (t1.add t2)).add (t3.add t4)) (by norm_num) fun w => ?_
     rw [hεe, hNm]
     ring
-  have tlam : Tendsto (fun w => expLam (V w) (εe w)) atTop (𝓝 0) := by
-    have t1 := (GS.pb_mul ((F.hVpb.add (PB.const 9)).const_mul 80) gu).tendsto
-    refine tendsto_zero_congr ((t1.add (tε.const_mul 24)).add (tu.div_const 4)) (by norm_num) fun w => ?_
-    rw [hu]
-    unfold expLam
-    ring
-  have ttrig : Tendsto (fun w => trigW (V w) (εe w)) atTop (𝓝 0) := by
-    have t1 : Tendsto (fun w => sinCosEpsW (V w + 12)) atTop (𝓝 0) :=
-      tendsto_sinCosEpsW.comp (tendsto_atTop_mono (fun w => (by have := hV w; omega : w ≤ V w + 12)) tendsto_id)
-    refine tendsto_zero_congr ((t1.add (tε.const_mul 4)).add (tu.const_mul 16)) (by norm_num) fun w => ?_
-    rw [hu]
-    unfold trigW
-    ring
-  have trE : Tendsto rE atTop (𝓝 0) := by
-    refine tendsto_zero_congr (((ttrig.const_mul 2).add (tlam.const_mul 2)).add (tu.const_mul 12)) (by norm_num) fun w => ?_
-    rw [hrE]
   -- the conditions that hold from some `w` on
   have hev1 := (gu.const_mul Cx).eventually_le (half_pos hx)
   have hev2 := (gu.const_mul (38 * K + 138)).eventually_le (by norm_num : (0 : ℝ) < 1 / 40)
   have hev3 := (gG3.const_mul c₃).eventually_le (by norm_num : (0 : ℝ) < 1 / 8)
   have hev4 := (GS.pb_mul (pw.add (PB.const 6)) gη).eventually_le one_pos
-  have hev5 := tε.eventually (ge_mem_nhds (by norm_num : (0 : ℝ) < 1 / 2))
-  have hev6 := tlam.eventually (ge_mem_nhds (by norm_num : (0 : ℝ) < 1 / 2))
-  have hev7 := ttrig.eventually (ge_mem_nhds (by norm_num : (0 : ℝ) < 1))
   have hev8 := (gu.const_mul K).eventually_le (by norm_num : (0 : ℝ) < 1 / 4)
-  have hev9 := (gG3.const_mul (K + 64)).eventually_le (by norm_num : (0 : ℝ) < 1 / 8)
   have hev10 := glam.eventually_le (by norm_num : (0 : ℝ) < 1 / 1000)
   obtain ⟨N, hN⟩ := exists_nat_gt (4 * (20 * b + 1))
-  refine ⟨fun w => ((cgamCore (V w) w (X w) (B w)).getD ((ptEncl zero, ptEncl zero), (ptEncl zero, ptEncl zero))).1,
-    fun w => |rE w| + |(K + 64) * G3 w|, ?_, fun w => by positivity, ?_⟩
-  · exact tendsto_zero_congr (trE.abs.add (gG3.const_mul (K + 64)).tendsto.abs) (by norm_num) fun w => rfl
-  filter_upwards [hX, hB, hS, hlam, F.shift, hev1, hev2, hev3, hev4, hev5, hev6, hev7, hev8, hev9, hev10, eventually_ge_atTop N,
-    eventually_ge_atTop 40] with w aX aB aS aL aSh e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 eN e40
+  refine ⟨K, S, εS, εe, ρb, fun w => (K + 64) * G3 w, hK0, tε, (gG3.const_mul (K + 64)).tendsto, ?_⟩
+  filter_upwards [hX, hB, hS, hlam, F.shift, hev1, hev2, hev3, hev4, hev8, hev10, eventually_ge_atTop N,
+    eventually_ge_atTop 40] with w aX aB aS aL aSh e1 e2 e3 e4 e8 e10 eN e40
   have hV64 : 64 ≤ V w := by have := hV w; omega
   have huw : u w = (1 / 2 : ℝ) ^ V w := by rw [hu]
   have hG3w : G3 w = (3 : ℝ) ^ (w / 2 + 6) * (1 / 2 : ℝ) ^ V w := by rw [hG3]
@@ -528,7 +516,6 @@ theorem CoreFam.core (F : CoreFam V X B x b) :
   have hσw : σb w = ((w : ℝ) + 6) * ηb w + 2 * ρb w + 4 * ((w : ℝ) + 8 + ρb w) * (1 / 2 : ℝ) ^ V w := by rw [hσb, hu]
   have hεw : εe w = εS w + σb w + 4 * (Nm w + 21 / 10 + εS w + σb w) * (1 / 2 : ℝ) ^ V w := by rw [hεe, hu]
   have hNw : Nm w = ‖CGamma.stirlingMain ((⟨x, b⟩ : ℂ) + (famShift V X B w : ℕ))‖ := by rw [hNm]
-  have hrEw : rE w = 2 * trigW (V w) (εe w) + 2 * expLam (V w) (εe w) + 12 * (1 / 2 : ℝ) ^ V w := by rw [hrE, hu]
   have hu0 : (0 : ℝ) ≤ (1 / 2 : ℝ) ^ V w := by positivity
   have hu1 : (1 / 2 : ℝ) ^ V w ≤ 1 / 4096 := half_pow_le_4096 hV64
   simp only [hu] at e1 e2 e8
@@ -642,20 +629,54 @@ theorem CoreFam.core (F : CoreFam V X B x b) :
     calc 3 ^ cgamShift (V w) (X w).1 (B w).1 (lnGammaShiftExp w) * (K * (1 / 2 : ℝ) ^ V w + 64 * (1 / 2 : ℝ) ^ V w)
         ≤ 3 ^ (w / 2 + 6) * (K * (1 / 2 : ℝ) ^ V w + 64 * (1 / 2 : ℝ) ^ V w) := mul_le_mul_of_nonneg_right h3δ (by positivity)
       _ = (K + 64) * (3 ^ (w / 2 + 6) * (1 / 2 : ℝ) ^ V w) := by ring
-  obtain ⟨E, R, hcore, hE, hR0, hR, hP⟩ := cgamCore_at (εe := εe w) aX.isEncl hxl hf Hμ aS.1 aS.2 hεle e5 e6 e7
-    ((le_abs_self _).trans e8) (hPb.trans ((le_abs_self _).trans e9))
-  have hRP : R ≤ (K + 64) * G3 w := by
+  exact ⟨aX.isEncl, hxl, hf, Hμ, aS.1, aS.2, hεle, (le_abs_self _).trans e8, hPb⟩
+
+/-- **The core converges**: from some `w` on the tests of `cgamCore` succeed, and the relative widths of `E` and of the rising product
+`P` tend to `0`. -/
+theorem CoreFam.core (F : CoreFam V X B x b) :
+    ∃ (E : ℕ → CEncl) (r : ℕ → ℝ), Tendsto r atTop (𝓝 0) ∧ (∀ w, 0 ≤ r w) ∧ ∀ᶠ w in atTop,
+      cgamCore (V w) w (X w) (B w) = some (E w, cgamRising (V w) (X w) (B w) (famShift V X B w)) ∧
+      RC (E w) (Complex.Gamma ⟨x, b⟩ * ∏ j ∈ range (famShift V X B w), ((⟨x, b⟩ : ℂ) + j)) (r w) ∧
+      RC (cgamRising (V w) (X w) (B w) (famShift V X B w)) (∏ j ∈ range (famShift V X B w), ((⟨x, b⟩ : ℂ) + j)) (r w) := by
+  have hV := F.hV
+  obtain ⟨K, S, εS, εe, ρb, G, hK0, tε, tG, hpre⟩ := F.pre
+  have gu := GS.half_pow hV
+  have tu := gu.tendsto
+  have tlam : Tendsto (fun w => expLam (V w) (εe w)) atTop (𝓝 0) := by
+    have t1 := (GS.pb_mul ((F.hVpb.add (PB.const 9)).const_mul 80) gu).tendsto
+    refine tendsto_zero_congr ((t1.add (tε.const_mul 24)).add (tu.div_const 4)) (by norm_num) fun w => ?_
+    unfold expLam
+    ring
+  have ttrig : Tendsto (fun w => trigW (V w) (εe w)) atTop (𝓝 0) := by
+    have t1 : Tendsto (fun w => sinCosEpsW (V w + 12)) atTop (𝓝 0) :=
+      tendsto_sinCosEpsW.comp (tendsto_atTop_mono (fun w => (by have := hV w; omega : w ≤ V w + 12)) tendsto_id)
+    refine tendsto_zero_congr ((t1.add (tε.const_mul 4)).add (tu.const_mul 16)) (by norm_num) fun w => ?_
+    unfold trigW
+    ring
+  have trE : Tendsto (fun w => 2 * trigW (V w) (εe w) + 2 * expLam (V w) (εe w) + 12 * (1 / 2 : ℝ) ^ V w) atTop (𝓝 0) :=
+    tendsto_zero_congr (((ttrig.const_mul 2).add (tlam.const_mul 2)).add (tu.const_mul 12)) (by norm_num) fun w => rfl
+  refine ⟨fun w => ((cgamCore (V w) w (X w) (B w)).getD ((ptEncl zero, ptEncl zero), (ptEncl zero, ptEncl zero))).1,
+    fun w => |2 * trigW (V w) (εe w) + 2 * expLam (V w) (εe w) + 12 * (1 / 2 : ℝ) ^ V w| + |G w|, ?_, fun w => by positivity, ?_⟩
+  · exact tendsto_zero_congr (trE.abs.add tG.abs) (by norm_num) fun w => rfl
+  filter_upwards [hpre, tε.eventually (ge_mem_nhds (by norm_num : (0 : ℝ) < 1 / 2)),
+    tlam.eventually (ge_mem_nhds (by norm_num : (0 : ℝ) < 1 / 2)), ttrig.eventually (ge_mem_nhds (by norm_num : (0 : ℝ) < 1)),
+    tG.eventually (ge_mem_nhds (by norm_num : (0 : ℝ) < 1 / 8))] with w hw e5 e6 e7 e9
+  obtain ⟨aX, hxl, hf, Hμ, hS, hSw, hεle, hK4, hPb⟩ := hw
+  obtain ⟨E, R, hcore, hE, hR0, hR, hP⟩ := cgamCore_at (εe := εe w) aX hxl hf Hμ hS hSw hεle e5 e6 e7 hK4 (hPb.trans e9)
+  have hRP : R ≤ G w := by
     have h1 : (1 : ℝ) ≤ 3 ^ cgamShift (V w) (X w).1 (B w).1 (lnGammaShiftExp w) := one_le_pow₀ (by norm_num)
     have h2 : 0 ≤ K * (1 / 2 : ℝ) ^ V w + 64 * (1 / 2 : ℝ) ^ V w := by positivity
     nlinarith
   have hEeq : ((cgamCore (V w) w (X w) (B w)).getD ((ptEncl zero, ptEncl zero), (ptEncl zero, ptEncl zero))).1 = E := by
     rw [hcore]; rfl
+  have n1 := le_abs_self (2 * trigW (V w) (εe w) + 2 * expLam (V w) (εe w) + 12 * (1 / 2 : ℝ) ^ V w)
+  have n2 := abs_nonneg (2 * trigW (V w) (εe w) + 2 * expLam (V w) (εe w) + 12 * (1 / 2 : ℝ) ^ V w)
+  have n3 := le_abs_self (G w)
+  have n4 := abs_nonneg (G w)
   refine ⟨by rw [hcore]; rfl, ?_, ?_⟩
   · rw [hEeq]
-    refine hE.mono ?_
-    rw [← hrEw]
-    linarith [le_abs_self (rE w), abs_nonneg ((K + 64) * G3 w)]
-  · exact hP.mono (by linarith [le_abs_self ((K + 64) * G3 w), abs_nonneg (rE w)])
+    exact hE.mono (by linarith)
+  · exact hP.mono (by linarith)
 
 /-! ### The enclosure of `Γ` -/
 

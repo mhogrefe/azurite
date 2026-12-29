@@ -180,7 +180,7 @@ theorem powBaseM1Re_eq (u : UInt64) (z : AzComplexBigExpFloat) (p : ℕ) [NeZero
   · rw [powM1Round_eq (powM1Float_valid h.1 h.2.1 h.2.2), fin h.1 h.2.1 ((isNormal_iff_isFinite_ne_zero _).mp h.2.2).1]
   · have hz : fval z.im = 0 := by rw [fval_isZero h2.2.2]; rfl
     have hf : z.im.isFinite = true := by rw [fval_isZero h2.2.2]; rfl
-    rw [fin h2.1 h2.2.1 hf, powBaseM1PrecRound_eq, toVal_of_isFinite h2.2.1, Spec.powBaseM1Opt_some, Spec.powBaseM1_coe,
+    rw [fin h2.1 h2.2.1 hf, powBaseM1LimPrecRound_eq, toVal_of_isFinite h2.2.1, Spec.powBaseM1Opt_some, Spec.powBaseM1_coe,
       ite_eq_right (fun h => by omega), hz, abs_zero, zero_mul, Real.cos_zero, mul_one]
   · refine exactM1_eq (powBase_re_exact ?_) p mode
     rintro ⟨h3, h4⟩
@@ -211,7 +211,7 @@ theorem powBaseM1RatRe_eq (u : UInt64) (w : AzGaussianRat) (p : ℕ) [NeZero p] 
     rfl
   unfold powBaseM1RatRe
   split_ifs with hu hb
-  · rw [fin hu, powBaseM1RatPrecRound_eq, Spec.powBaseM1_coe, ite_eq_right (fun h => by omega), coe_toRat_eq_zero_of_num_eq_zero w.im hb, abs_zero,
+  · rw [fin hu, powBaseM1RatLimPrecRound_eq, Spec.powBaseM1_coe, ite_eq_right (fun h => by omega), coe_toRat_eq_zero_of_num_eq_zero w.im hb, abs_zero,
       zero_mul, Real.cos_zero, mul_one]
   · rw [powM1Round_eq (powM1Rat_valid hu hb), fin hu]
   · refine exactM1_eq ?_ p mode

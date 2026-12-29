@@ -44,7 +44,7 @@ def pow10Rat (q : AzRat) (p : Nat) : AzBigExpFloat := powBaseRat 10 q p
 
 /-- `10^x − 1` rounded to precision `p` with `mode`, and the comparison with the exact value. -/
 def pow10M1PrecRound (x : AzBigExpFloat) (p : Nat) (mode : RoundingMode) : AzBigExpFloat × Ordering :=
-  powBaseM1PrecRound 10 x p mode
+  powBaseM1LimPrecRound 10 x p mode
 
 /-- `10^x − 1` rounded to nearest at the precision of `x`. -/
 def pow10M1 (x : AzBigExpFloat) : AzBigExpFloat := powBaseM1 10 x
@@ -52,7 +52,7 @@ def pow10M1 (x : AzBigExpFloat) : AzBigExpFloat := powBaseM1 10 x
 /-- `10^q − 1` rounded to precision `p` with `mode`, and the comparison with the exact
 value. -/
 def pow10M1RatPrecRound (q : AzRat) (p : Nat) (mode : RoundingMode) : AzBigExpFloat × Ordering :=
-  powBaseM1RatPrecRound 10 q p mode
+  powBaseM1RatLimPrecRound 10 q p mode
 
 /-- `10^q − 1` rounded to nearest at precision `p`. -/
 def pow10M1Rat (q : AzRat) (p : Nat) : AzBigExpFloat := powBaseM1Rat 10 q p

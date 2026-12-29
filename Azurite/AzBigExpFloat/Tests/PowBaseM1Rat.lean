@@ -46,6 +46,12 @@ private def D (r : AzBigExpFloat × Ordering) : String × Ordering := (toString 
 #guard D (E 0 "1/3" 0) == ("NaN", .eq)
 #guard D (E 0 "-1/3" 53) == ("Infinity", .eq)
 #guard D (E 0 "-1/3" 0) == ("Infinity", .eq)
+-- `0^q − 1 = NaN` for a negative odd integer `q`, as `0^q` is; `powBaseM1RatLimPrecRound` gives `+∞`
+#guard D (E 0 "-1" 53) == ("NaN", .eq)
+#guard D (E 0 "-3" 53) == ("NaN", .eq)
+#guard D (E 0 "-2" 53) == ("Infinity", .eq)
+#guard D (E 0 "1" 53) == ("-1.0", .eq)
+#guard D (powBaseM1RatLimPrecRound 0 (Q "-1") 53 .Nearest) == ("Infinity", .eq)
 #guard D (E 1 "1/3" 53) == ("0.0", .eq)
 #guard D (E 1 "-1000" 0) == ("0.0", .eq)
 #guard D (E 7 "0" 53) == ("0.0", .eq)

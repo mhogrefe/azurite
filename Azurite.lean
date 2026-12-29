@@ -737,6 +737,8 @@ import Azurite.AzComplexBigExpFloat.Equiv.InvTrigDLMF
 import Azurite.AzComplexBigExpFloat.Equiv.LambertW
 import Azurite.AzComplexBigExpFloat.Equiv.Lift
 import Azurite.AzComplexBigExpFloat.Equiv.Ln
+import Azurite.AzComplexBigExpFloat.Equiv.LnGamma
+import Azurite.AzComplexBigExpFloat.Equiv.LnGammaGaussianRat
 import Azurite.AzComplexBigExpFloat.Equiv.LnSeries
 import Azurite.AzComplexBigExpFloat.Equiv.LogBase
 import Azurite.AzComplexBigExpFloat.Equiv.Polar
@@ -787,6 +789,12 @@ import Azurite.AzComplexBigExpFloat.LambertWParts
 import Azurite.AzComplexBigExpFloat.LambertWSeries
 import Azurite.AzComplexBigExpFloat.LambertWSolve
 import Azurite.AzComplexBigExpFloat.Ln
+import Azurite.AzComplexBigExpFloat.LnGamma
+import Azurite.AzComplexBigExpFloat.LnGammaAxis
+import Azurite.AzComplexBigExpFloat.LnGammaBracket
+import Azurite.AzComplexBigExpFloat.LnGammaConv
+import Azurite.AzComplexBigExpFloat.LnGammaGaussianRat
+import Azurite.AzComplexBigExpFloat.LnGammaNear
 import Azurite.AzComplexBigExpFloat.LnParts
 import Azurite.AzComplexBigExpFloat.LnSeries
 import Azurite.AzComplexBigExpFloat.LogBase
@@ -864,6 +872,7 @@ import Azurite.AzComplexFloat.Equiv.InvRecip
 import Azurite.AzComplexFloat.Equiv.InvTrig
 import Azurite.AzComplexFloat.Equiv.LambertW
 import Azurite.AzComplexFloat.Equiv.Ln
+import Azurite.AzComplexFloat.Equiv.LnGamma
 import Azurite.AzComplexFloat.Equiv.LogBase
 import Azurite.AzComplexFloat.Equiv.Polar
 import Azurite.AzComplexFloat.Equiv.Pow
@@ -893,6 +902,7 @@ import Azurite.AzComplexFloat.InvRecip
 import Azurite.AzComplexFloat.InvTrig
 import Azurite.AzComplexFloat.LambertW
 import Azurite.AzComplexFloat.Ln
+import Azurite.AzComplexFloat.LnGamma
 import Azurite.AzComplexFloat.LogBase
 import Azurite.AzComplexFloat.Polar
 import Azurite.AzComplexFloat.Pow
@@ -5662,6 +5672,7 @@ import Azurite.Theory.Transcendental.InverseTrig
 import Azurite.Theory.Transcendental.LambertW
 import Azurite.Theory.Transcendental.LambertWComplex
 import Azurite.Theory.Transcendental.LindemannWeierstrass
+import Azurite.Theory.Transcendental.LogGammaComplex
 import Azurite.Theory.Transcendental.LogGammaStirling
 import Azurite.Theory.Transcendental.Niven
 import Azurite.Theory.Transcendental.NivenSin

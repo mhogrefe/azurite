@@ -12,6 +12,7 @@ module
 public import Azurite.AzBigExpFloat.Equiv.ExpM1Tiny
 public import Azurite.AzBigExpFloat.Equiv.PowBaseBracket
 public import Azurite.AzBigExpFloat.Equiv.PowBracket
+public import Azurite.AzBigExpFloat.Pow
 
 @[expose] public section
 
@@ -29,7 +30,8 @@ runs over `powBaseM1Approx` (the bracket of `x ln u` at the compensated precisio
 `−1` (`expM1NearNegOne?`), instead of a bracket at about `log₂ |x|` more bits.  Special
 values: `1^x − 1 = 0` for every `x`, even
 `NaN` and `±∞` (MPFR's `1^x = 1`); otherwise `NaN` for `NaN`; `0^x − 1 = −1` for `x > 0`, `+∞`
-for `x < 0`; `u^0 − 1 = 0`;
+for `x < 0` except `NaN` for a negative odd integer `x`, where `0^x` is `NaN` (`powBasePrecRound`;
+`powBaseM1LimPrecRound` gives `+∞`); `u^0 − 1 = 0`;
 `u^(+∞) − 1 = +∞`, `u^(−∞) − 1 = −1` for `u ≥ 2`, swapped for `u = 0`.  The specification
 `powBaseM1PrecRound_eq` is in `Equiv/PowBaseM1.lean`.
 -/
@@ -41,8 +43,8 @@ def negOneRound (p : Nat) (mode : RoundingMode) : AzBigExpFloat × Ordering :=
   if p = 0 then (nan, .eq) else setPrecRound (-one) p mode
 
 /-- `u^x − 1` rounded to precision `p` with `mode`, and the comparison with the exact value
-(`(nan, .eq)` for `p = 0` unless the value is `0` or `+∞`). -/
-def powBaseM1PrecRound (u : UInt64) (x : AzBigExpFloat) (p : Nat) (mode : RoundingMode) :
+(`(nan, .eq)` for `p = 0` unless the value is `0` or `+∞`), with `0^x − 1 = +∞` for every `x < 0`. -/
+def powBaseM1LimPrecRound (u : UInt64) (x : AzBigExpFloat) (p : Nat) (mode : RoundingMode) :
     AzBigExpFloat × Ordering :=
   match x with
   | nan => if u.toNat = 1 then (zero, .eq) else (nan, .eq)
@@ -87,6 +89,13 @@ def powBaseM1PrecRound (u : UInt64) (x : AzBigExpFloat) (p : Nat) (mode : Roundi
                 (by rw [AzNat.toNat_ofNat]; omega)
                 (by rw [AzNat.toNat_ofNat]; exact u.toBitVec.isLt) hx)
             (powBaseM1Start e u p) (by unfold powBaseM1Start zivGuardBits; omega))
+
+/-- `u^x − 1` rounded to precision `p` with `mode`, and the comparison with the exact value:
+`0^x − 1 = NaN` for a negative odd integer `x`, as `0^x` is (`powBasePrecRound`), and
+`powBaseM1LimPrecRound` otherwise. -/
+def powBaseM1PrecRound (u : UInt64) (x : AzBigExpFloat) (p : Nat) (mode : RoundingMode) :
+    AzBigExpFloat × Ordering :=
+  if (u.toNat == 0 && isNegOddInteger x) = true then (nan, .eq) else powBaseM1LimPrecRound u x p mode
 
 /-- `u^x − 1` rounded to nearest at the precision of `x`. -/
 def powBaseM1 (u : UInt64) (x : AzBigExpFloat) : AzBigExpFloat :=

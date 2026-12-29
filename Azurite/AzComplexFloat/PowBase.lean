@@ -86,7 +86,7 @@ def powBaseM1PrecRound (u : UInt64) (z : AzComplexFloat) (pRe pIm : Nat) (mRe mI
         (fitExp true (fun a ha => ratPowFloatPart true (baseRat u) (baseRat_ne_zero hz.1) a z.im.big ha hb pIm mIm) z.re.big hz.2.1 pIm mIm)
     else if hz : 2 ≤ u.toNat ∧ z.re.big.isFinite = true ∧ z.im.big.isZero = true then
       pair (if z.re.big.isZero then (.zero z.re.signBit, .eq)
-        else fitExp false (fun a _ => AzBigExpFloat.powBaseM1PrecRound u a pRe mRe) z.re.big hz.2.1 pRe mRe) (.zero z.im.signBit, .eq)
+        else fitExp false (fun a _ => AzBigExpFloat.powBaseM1LimPrecRound u a pRe mRe) z.re.big hz.2.1 pRe mRe) (.zero z.im.signBit, .eq)
     else
       let r := gaussianRatPowPrecRound (baseRat u) z 2 pIm .Nearest mIm
       pair (AzFloat.fitRange (if u.toNat = 0 then exactM1 r.1.re.big pRe mRe else powBaseM1Re u z.toBig pRe mRe) pRe mRe true) (r.1.im, r.2.2)
@@ -98,7 +98,7 @@ def powBaseM1GaussianRatPrecRound (u : UInt64) (w : AzGaussianRat) (pRe pIm : Na
     haveI : NeZero pRe := ⟨fun h' => h (Or.inl h')⟩
     haveI : NeZero pIm := ⟨fun h' => h (Or.inr h')⟩
     if hu : 2 ≤ u.toNat then
-      if hb : w.im.num = 0 then pair (fitExpRat false (fun a => AzBigExpFloat.powBaseM1RatPrecRound u a pRe mRe) w.re pRe mRe) (.posZero, .eq)
+      if hb : w.im.num = 0 then pair (fitExpRat false (fun a => AzBigExpFloat.powBaseM1RatLimPrecRound u a pRe mRe) w.re pRe mRe) (.posZero, .eq)
       else pair (fitExpRat false (fun a => powM1Round (powM1Rat u hu a w.im) ⟨_, _, powM1Rat_valid hu hb⟩ pRe mRe) w.re pRe mRe)
         (fitExpRat true (fun a => powRatPart true (baseRat u) (.ofParts a w.im) (baseRat_ne_zero hu) pIm mIm) w.re pIm mIm)
     else

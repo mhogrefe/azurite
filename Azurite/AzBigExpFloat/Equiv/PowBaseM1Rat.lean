@@ -11,13 +11,14 @@ module
 
 public import Azurite.AzBigExpFloat.PowBaseM1Rat
 public import Azurite.AzBigExpFloat.Equiv.PowBaseM1
+public import Azurite.AzBigExpFloat.Equiv.PowBaseRat
 
 @[expose] public section
 
 /-!
 # Equivalence: `u^q − 1` for a natural base and a rational exponent
 
-`powBaseM1RatPrecRound_eq : powBaseM1RatPrecRound u q p mode
+`powBaseM1RatLimPrecRound_eq : powBaseM1RatLimPrecRound u q p mode
   = roundVal p mode (Spec.powBaseM1 u q)` for `p ≠ 0`: `u^q − 1` is correctly rounded in every
 mode, with the exact comparison, and without fuel.
 -/
@@ -25,11 +26,11 @@ mode, with the exact comparison, and without fuel.
 namespace Azurite.AzBigExpFloat
 
 /-- **`u^q − 1` is correctly rounded.** -/
-theorem powBaseM1RatPrecRound_eq (u : UInt64) (q : AzRat) (p : ℕ) [NeZero p]
+theorem powBaseM1RatLimPrecRound_eq (u : UInt64) (q : AzRat) (p : ℕ) [NeZero p]
     (mode : RoundingMode) :
-    powBaseM1RatPrecRound u q p mode
+    powBaseM1RatLimPrecRound u q p mode
       = roundVal p mode (Spec.powBaseM1 u.toNat ((AzRat.toRat q : ℝ) : EReal)) := by
-  unfold powBaseM1RatPrecRound
+  unfold powBaseM1RatLimPrecRound
   rw [Spec.powBaseM1_coe]
   by_cases h0 : u.toNat = 0
   · rw [dite_eq_left h0]
@@ -119,5 +120,20 @@ theorem powBaseM1RatPrecRound_eq (u : UInt64) (q : AzRat) (p : ℕ) [NeZero p]
                   (by rw [AzNat.toNat_ofNat]; exact u.toBitVec.isLt) hx)
               (by unfold powBaseM1RatStart at hw; omega)
             exact ⟨lv, hv, hl, hh, hlo.le, hhi.le, fun h => absurd h hlo.ne⟩) _
+
+/-- **`u^q − 1` with `0^q − 1 = NaN` for a negative odd integer `q`**, as `0^q` is. -/
+theorem powBaseM1RatPrecRound_eq (u : UInt64) (q : AzRat) (p : ℕ) [NeZero p]
+    (mode : RoundingMode) :
+    powBaseM1RatPrecRound u q p mode
+      = roundVal p mode (Spec.nanIf
+          (u.toNat = 0 ∧ Spec.IsNegOddInt ((AzRat.toRat q : ℝ) : EReal))
+          (Spec.powBaseM1 u.toNat ((AzRat.toRat q : ℝ) : EReal))) := by
+  rw [powBaseM1RatPrecRound, powBaseM1RatLimPrecRound_eq]
+  exact nanIf_roundVal (by rw [Bool.and_eq_true, isNegOddIntegerRat_iff, beq_iff_eq]) p mode _
+
+/-- For a base `u ≠ 0` the two functions agree. -/
+theorem powBaseM1RatPrecRound_eq_lim {u : UInt64} (hu : u.toNat ≠ 0) (q : AzRat) (p : ℕ)
+    (mode : RoundingMode) : powBaseM1RatPrecRound u q p mode = powBaseM1RatLimPrecRound u q p mode := by
+  rw [powBaseM1RatPrecRound, ite_eq_right (by simp [hu])]
 
 end Azurite.AzBigExpFloat

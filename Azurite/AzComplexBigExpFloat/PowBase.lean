@@ -115,7 +115,7 @@ theorem isFinite_zero' : (AzBigExpFloat.zero).isFinite = true := rfl
 /-- The functions for floats `a` and `b`. -/
 def powM1Float (u : UInt64) (hu : 2 ≤ u.toNat) (a b : AzBigExpFloat) (ha : a.isFinite = true) (hb : b.isFinite = true) : PowM1Fns where
   re := atPrec fun p _ mode => ratPowFloatPart false (baseRat u) (baseRat_ne_zero hu) a b ha hb p mode
-  m1 := AzBigExpFloat.powBaseM1PrecRound u a
+  m1 := AzBigExpFloat.powBaseM1LimPrecRound u a
   pow := AzBigExpFloat.powBasePrecRound u a
   arg := linEncl b.abs .zero .one (rndEncl (LogBaseKind.nat u).ln) (fun _ => ptEncl .zero)
   low := fun K => le a (-.ofAzNat (AzNat.ofNat K))
@@ -130,8 +130,8 @@ theorem powM1Float_valid {u : UInt64} (hu : 2 ≤ u.toNat) {a b : AzBigExpFloat}
   refine ⟨by positivity, mul_nonneg (abs_nonneg _) (log_base_pos hu).le, fun p _ mode => ?_, fun p _ mode => ?_, fun p _ mode => ?_, ?_, fun K hK => ?_, ?_, ?_⟩
   · show atPrec _ p mode = _
     rw [atPrec_eq, ratPowFloatPart_eq, partOf_base hu, hc]; rfl
-  · show AzBigExpFloat.powBaseM1PrecRound u a p mode = _
-    rw [powBaseM1PrecRound_eq, hav, Spec.powBaseM1Opt_some, Spec.powBaseM1_coe, ite_eq_right (fun h => by omega)]
+  · show AzBigExpFloat.powBaseM1LimPrecRound u a p mode = _
+    rw [powBaseM1LimPrecRound_eq, hav, Spec.powBaseM1Opt_some, Spec.powBaseM1_coe, ite_eq_right (fun h => by omega)]
   · show AzBigExpFloat.powBasePrecRound u a p mode = _
     rw [powBasePrecRound_eq, hav]
     unfold Spec.nanIf
@@ -155,7 +155,7 @@ theorem powM1Float_valid {u : UInt64} (hu : 2 ≤ u.toNat) {a b : AzBigExpFloat}
 /-- The functions for rational numbers `a` and `b`. -/
 def powM1Rat (u : UInt64) (hu : 2 ≤ u.toNat) (a b : AzRat) : PowM1Fns where
   re := atPrec fun p _ mode => powRatPart false (baseRat u) (.ofParts a b) (baseRat_ne_zero hu) p mode
-  m1 := AzBigExpFloat.powBaseM1RatPrecRound u a
+  m1 := AzBigExpFloat.powBaseM1RatLimPrecRound u a
   pow := AzBigExpFloat.powBaseRatPrecRound u a
   arg := linEncl (.ofAzNat b.num) .zero (.ofAzNat b.den) (rndEncl (LogBaseKind.nat u).ln) (fun _ => ptEncl .zero)
   low := fun K => decide (a ≤ (-(AzNat.ofNat K).toAzInt).toAzRat)
@@ -175,8 +175,8 @@ theorem powM1Rat_valid {u : UInt64} (hu : 2 ≤ u.toNat) {a b : AzRat} (hb : b.n
     have := partOf_base hu false (AzRat.toRat a : ℝ) (AzRat.toRat b : ℝ)
     rw [hc]
     exact congrArg (fun x : ℝ => roundVal p mode (some (x : EReal))) this
-  · show AzBigExpFloat.powBaseM1RatPrecRound u a p mode = _
-    rw [powBaseM1RatPrecRound_eq, Spec.powBaseM1_coe, ite_eq_right (fun h => by omega)]
+  · show AzBigExpFloat.powBaseM1RatLimPrecRound u a p mode = _
+    rw [powBaseM1RatLimPrecRound_eq, Spec.powBaseM1_coe, ite_eq_right (fun h => by omega)]
   · show AzBigExpFloat.powBaseRatPrecRound u a p mode = _
     rw [powBaseRatPrecRound_eq]
     unfold Spec.nanIf
@@ -203,7 +203,7 @@ def exactM1 (x : AzBigExpFloat) (p : ℕ) (mode : RoundingMode) : AzBigExpFloat 
 def powBaseM1Re (u : UInt64) (z : AzComplexBigExpFloat) (p : ℕ) [NeZero p] (mode : RoundingMode) : AzBigExpFloat × Ordering :=
   if h : 2 ≤ u.toNat ∧ z.re.isFinite = true ∧ z.im.isNormal = true then
     powM1Round (powM1Float u h.1 z.re z.im h.2.1 ((isNormal_iff_isFinite_ne_zero _).mp h.2.2).1) ⟨_, _, powM1Float_valid h.1 h.2.1 h.2.2⟩ p mode
-  else if 2 ≤ u.toNat ∧ z.re.isFinite = true ∧ z.im.isZero = true then AzBigExpFloat.powBaseM1PrecRound u z.re p mode
+  else if 2 ≤ u.toNat ∧ z.re.isFinite = true ∧ z.im.isZero = true then AzBigExpFloat.powBaseM1LimPrecRound u z.re p mode
   -- the real part of `u^z` is `0`, `1`, infinite or `NaN`
   else exactM1 (powBasePrecRound u z 2 2 .Nearest .Nearest).1.re p mode
 
@@ -218,7 +218,7 @@ def powBaseM1PrecRound (u : UInt64) (z : AzComplexBigExpFloat) (pRe pIm : Nat) (
 /-- The real part of `u^w − 1` for a Gaussian rational `w`. -/
 def powBaseM1RatRe (u : UInt64) (w : AzGaussianRat) (p : ℕ) [NeZero p] (mode : RoundingMode) : AzBigExpFloat × Ordering :=
   if hu : 2 ≤ u.toNat then
-    if hb : w.im.num = 0 then AzBigExpFloat.powBaseM1RatPrecRound u w.re p mode
+    if hb : w.im.num = 0 then AzBigExpFloat.powBaseM1RatLimPrecRound u w.re p mode
     else powM1Round (powM1Rat u hu w.re w.im) ⟨_, _, powM1Rat_valid hu hb⟩ p mode
   else exactM1 (powBaseGaussianRatPrecRound u w 2 2 .Nearest .Nearest).1.re p mode
 
