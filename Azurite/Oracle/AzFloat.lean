@@ -47,6 +47,8 @@ import Azurite.AzBigExpFloat.RoundToInteger
 import Azurite.AzBigExpFloat.Rem
 import Azurite.AzBigExpFloat.SqrtRat
 import Azurite.AzBigExpFloat.Agm
+import Azurite.AzBigExpFloat.BetaFloatRat
+import Azurite.AzBigExpFloat.BetaRat
 import Azurite.AzBigExpFloat.Ln
 import Azurite.AzBigExpFloat.LambertW
 import Azurite.AzBigExpFloat.TreeT
@@ -279,6 +281,9 @@ class FloatDialect where
   addPrecRound (x y : F) (p : Nat) (mode : RoundingMode) : F × Ordering
   addRatPrecRound (x : F) (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
   agmFloatRatPrecRound (x : F) (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
+  betaFloatRatPrecRound (x : F) (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
+  betaPrecRound (x y : F) (p : Nat) (mode : RoundingMode) : F × Ordering
+  betaRatPrecRound (q₁ q₂ : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
   agmPrecRound (x y : F) (p : Nat) (mode : RoundingMode) : F × Ordering
   agmRatPrecRound (q₁ q₂ : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
   asecPiPrecRound (x : F) (p : Nat) (mode : RoundingMode) : F × Ordering
@@ -563,6 +568,9 @@ instance (priority := low) floatDialect : FloatDialect where
   addPrecRound := AzFloat.addPrecRound
   addRatPrecRound := AzFloat.addRatPrecRound
   agmFloatRatPrecRound := AzFloat.agmFloatRatPrecRound
+  betaFloatRatPrecRound := AzFloat.betaFloatRatPrecRound
+  betaPrecRound := AzFloat.betaPrecRound
+  betaRatPrecRound := AzFloat.betaRatPrecRound
   agmPrecRound := AzFloat.agmPrecRound
   agmRatPrecRound := AzFloat.agmRatPrecRound
   asecPiPrecRound := AzFloat.asecPiPrecRound
@@ -884,6 +892,9 @@ def exactPrecision (x y : AzBigExpFloat) : Nat :=
   addPrecRound := AzBigExpFloat.addPrecRound
   addRatPrecRound := AzBigExpFloat.addRatPrecRound
   agmFloatRatPrecRound := AzBigExpFloat.agmFloatRatPrecRound
+  betaFloatRatPrecRound := AzBigExpFloat.betaFloatRatPrecRound
+  betaPrecRound := AzBigExpFloat.betaPrecRound
+  betaRatPrecRound := AzBigExpFloat.betaRatPrecRound
   agmPrecRound := AzBigExpFloat.agmPrecRound
   agmRatPrecRound := AzBigExpFloat.agmRatPrecRound
   asecPiPrecRound := AzBigExpFloat.asecPiPrecRound
@@ -2179,6 +2190,21 @@ def checkFloatRationalPairWith (pre : String)
 `AzFloat.agmRatPrecRound`. -/
 def checkFloatAgmRational : String → Verdict :=
   checkFloatRationalPairWith "agm_rational_prec" FloatDialect.agmRatPrecRound
+
+/-- `Float`'s `beta` family, against `AzFloat.betaPrecRound`. -/
+def checkFloatBeta : String → Verdict :=
+  checkFloatAgmWith "beta" parseFloat maxPrec FloatDialect.betaPrecRound (plain := "beta")
+
+/-- `Float`'s `beta_float_rational` family and `beta` with a `Rational`, against
+`AzFloat.betaFloatRatPrecRound`; the default precision is `x`'s. -/
+def checkFloatBetaFloatRational : String → Verdict :=
+  checkFloatAgmWith "beta_float_rational" parseAzRat (fun x _ => precOf x)
+    FloatDialect.betaFloatRatPrecRound (plain := "beta")
+
+/-- `Float::beta_rational_prec[_round][_val_ref|_ref_val|_ref_ref](x, y, p[, rm]) = (r, o)`,
+against `AzFloat.betaRatPrecRound`. -/
+def checkFloatBetaRational : String → Verdict :=
+  checkFloatRationalPairWith "beta_rational_prec" FloatDialect.betaRatPrecRound
 
 /-! ### The hypotenuse -/
 

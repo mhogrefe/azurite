@@ -15,7 +15,7 @@ import Azurite.AzBigExpFloat.ToString
 
 `Γ(x₀), …, Γ(x₁₀)` at 53 bits (the fifteen digits of DLMF Table 5.4.1 are their leading
 digits; the signs alternate from `n = 1` on), directed modes, other precisions, 200-bit
-values, large indices, `p = 0`, the fuel as an argument, and the tight enclosure of a zero.
+values, large indices, `p = 0`, the fuel as an argument, and the points near the zeros.
 -/
 
 open Azurite Azurite.AzBigExpFloat
@@ -63,9 +63,7 @@ private def D (r : AzBigExpFloat × Ordering) : String × Ordering := (toString 
 #guard D (gammaExtremumPrecRoundFuel 0 2 53 .Nearest) == ("2.30240725833968", .lt)
 #guard gammaExtremumPrecRoundFuel (gammaFuel 53) 4 53 .Nearest == G 4 53
 
--- the tight enclosure of `x₀`: narrower than `2^(−80)`
-#guard (toString (psiZeroEnclAt 0 80).1, toString (psiZeroEnclAt 0 80).2)
-  == ("1.4616321449683623412626595420619696240897607",
-    "1.46163214496836234126265954248117143384190325")
-#guard psiZeroNarrow (psiZeroEnclAt 0 80) 160
-#guard (psiZeroTightAt 7 80 80).isSome
+-- the points near the zeros: within `2^(−80)` of `x₀` and `x₇`, confirmed at the first level
+#guard toString (psiZeroPoint 0 80) == "1.4616321449683623412626595422716"
+#guard toString (psiZeroPoint 7 80) == "-6.678418213073426742829855888602"
+#guard psiZeroPointAt 7 80 80 == some (psiZeroPoint 7 80)

@@ -9,8 +9,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 module
 
-public import Azurite.AzBigExpFloat.GammaBracket
-public import Azurite.AzBigExpFloat.LnGammaBracket
+public import Azurite.AzBigExpFloat.Gamma
 public import Azurite.AzBigExpFloat.Equiv.GammaExtremumCertificate
 
 @[expose] public section
@@ -27,23 +26,19 @@ the comparison against the exact value; `gammaExtremum n p` rounds to nearest.
   maximum (negative) for odd `n`, a local minimum (positive) for even `n`.
   `Γ(x₁) = −3.5446…`, `Γ(x₂) = 2.3024…`, `Γ(x₃) = −0.8881…`.
 
-**Method.**  `Γ` on an enclosure of `xₙ`:
+**Method.**  `Γ` at one float `c` near `xₙ`:
 
-* `psiZeroEnclAt n V` is an enclosure of `xₙ` of width at most `2^(−V)`: the enclosure
-  `psiZeroEncl` at the first of the Ziv levels `V, 2V, 4V, …` that is narrow enough.  The
-  search has a certificate (`searchCertified`, `psiZeroTightAt_exists`), no fuel: the
-  enclosures of the zeros converge.  The first level is the one in practice, with more than
-  ten bits to spare.
-* `gammaExtremumCore`: for `n = 0` the exponential of `lnGammaBracketEncl` on that enclosure;
-  for `n ≥ 1` the reflection formula (`gammaReflect`), with `ln Γ` on the enclosure of
-  `1 − xₙ ∈ (n, n + 1)` and the sine from the enclosure of `xₙ + n ∈ (0, 1)`
-  (`gammaSinOfFrac`).  These are the pieces of `Γ` at a rational (`AzBigExpFloat/GammaRatBracket`).
+* `psiZeroPoint n V` is a float `c` with `|ψ(c)| ≤ 2^(−V)` and `|c − xₙ| ≤ 2^(−V)`, from the
+  first of the Ziv levels `V, 2V, 4V, …` that confirms one.  The search has a certificate
+  (`searchCertified`, `psiZeroPointAt_exists`), no fuel.
+* The derivative of `ln |Γ|` is `ψ`, which is increasing and `0` at `xₙ`, so
+  `0 ≤ ln |Γ(c)| − ln |Γ(xₙ)| ≤ |ψ(c)| |c − xₙ| ≤ 2^(−2V)` (`gamma_near_psiZeroAt`,
+  `Theory/Transcendental/PsiZero.lean`).  So the zero is needed to half the working precision
+  only.
+* `gammaExtremumCore`: `Γ(c)` by `gammaPrecRound`, which is correctly rounded at every float,
+  and a relative margin of `2^(−w)` on both sides.
 * Ziv's loop with fuel on `gammaApproxOf`: nothing is known about the arithmetic nature of
   the extrema.
-
-The enclosure of `xₙ` is carried to the full working precision.  (At an extremum the value
-depends on the argument only to second order, so half the precision would do — but interval
-arithmetic does not see that, and a proof would need a bound on `Γ″`.)
 
 **Contract** (`Equiv/GammaExtremum.lean`): `gammaExtremumPrecRoundFuel_zivSpec` — sound at
 every fuel, complete in the limit of the fuel wherever the value is no rounding boundary.
@@ -51,34 +46,24 @@ every fuel, complete in the limit of the fuel wherever the value is no rounding 
 
 namespace Azurite.AzBigExpFloat
 
-/-- An enclosure of the `n`-th zero of `ψ` of width at most `2^(−V)`: `psiZeroEncl` at the
-first of the levels `max 64 V · 2^f` where it is that narrow. -/
-def psiZeroEnclAt (n V : Nat) : Encl :=
-  searchCertified (psiZeroTightAt n V) (max 64 V)
-    (psiZeroTightAt_exists n V _ (Nat.lt_of_lt_of_le (by norm_num) (le_max_left 64 V)))
+/-- A float `c` with `|ψ(c)| ≤ 2^(−V)` and `|c − xₙ| ≤ 2^(−V)`: the point of `psiZeroPointAt` at
+the first of the levels `max 40 V · 2^f` that gives one. -/
+def psiZeroPoint (n V : Nat) : AzBigExpFloat :=
+  searchCertified (psiZeroPointAt n V) (max 40 V)
+    (psiZeroPointAt_exists n V _ (Nat.lt_of_lt_of_le (by norm_num) (le_max_left 40 V)))
 
 /-- `(neg, b)`: the sign of `Γ(xₙ)` and a positive enclosure `b` of `|Γ(xₙ)|` at Ziv level
-`w`; `none` when the pieces do not give one at this level. -/
-def gammaExtremumCore (n w : Nat) : Option (Bool × Encl) :=
-  if n = 0 then
-    let e := AzInt.ofInt 1
-    let wL := w + gammaLnBits e
-    (gammaExpEncl false (lnGammaBracketEncl (psiZeroEnclAt n (wL + 32)) e wL) w).map
-      fun b => (false, b)
-  else
-    let e' := AzInt.ofInt ((n.log2 + 2 : Nat) : Int)
-    let wL := w + gammaLnBits e'
-    let Z := psiZeroEnclAt n (wL + 34)
-    let A := Encl.add (wL + 36) Z (Encl.nat n)
-    gammaReflect false
-      (gammaExpEncl false
-        (lnGammaBracketEncl (Encl.sub (wL + 36) (Encl.exact one) Z) e' wL) w)
-      (if lt zero A.1 then gammaSinOfFrac false (AzInt.ofInt (-(n : Int))) A (w + 16) w
-        else none) w
+`w`: `y (1 ± 2^(−w))` with `y` the rounding of `|Γ(c)|` at a float `c` within about `2^(−w/2)`
+of `xₙ`. -/
+def gammaExtremumCore (n w : Nat) : Bool × Encl :=
+  let y := (gammaPrecRound (psiZeroPoint n ((w + 3) / 2)) (w + 3) .Floor).1
+  let a := y.abs
+  let d := a <<< AzInt.ofInt (-(w : Int))
+  (lt y zero, ((subPrecRound a d (w + 4) .Floor).1, (addPrecRound a d (w + 4) .Ceiling).1))
 
 /-- The bracket of `Γ(xₙ)` as a pair of `Roundable`s. -/
 def gammaExtremumApprox (n w : Nat) : Roundable × Roundable :=
-  gammaApproxOf (gammaExtremumCore n w) w
+  gammaApproxOf (some (gammaExtremumCore n w)) w
 
 /-- `Γ(xₙ)` rounded to precision `p` with `mode`, and the comparison with the exact value
 (`(nan, .eq)` for `p = 0`, or if the fuel runs out), with the fuel of the Ziv loop

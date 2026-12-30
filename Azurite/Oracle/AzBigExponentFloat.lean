@@ -204,6 +204,14 @@ def checkBigExponentFloatAgmRational : String → Verdict :=
 def checkBigExponentFloatAgmFloatRational : String → Verdict :=
   withBigExponentFloatNames checkFloatAgmFloatRational
 
+def checkBigExponentFloatBeta : String → Verdict := withBigExponentFloatNames checkFloatBeta
+
+def checkBigExponentFloatBetaRational : String → Verdict :=
+  withBigExponentFloatNames checkFloatBetaRational
+
+def checkBigExponentFloatBetaFloatRational : String → Verdict :=
+  withBigExponentFloatNames checkFloatBetaFloatRational
+
 def checkBigExponentFloatHypot : String → Verdict := withBigExponentFloatNames checkFloatHypot
 
 def checkBigExponentFloatHypotFloatRational : String → Verdict :=

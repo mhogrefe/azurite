@@ -211,14 +211,18 @@ def psiZeroAround (n : Nat) (c : AzBigExpFloat) (D : Encl) (P : Nat) : Encl :=
   let r := if n = 0 then δ <<< AzInt.ofInt 2 else δ
   ((subPrecRound c r P .Floor).1, (addPrecRound c r P .Ceiling).1)
 
-/-- The fast enclosure of `xₙ` at Ziv level `w`, around the unverified candidate; `none` when
-the candidate is not inside the interval or `ψ` has no enclosure there at this level. -/
-def psiZeroFast (n w : Nat) : Option Encl :=
+/-- The unverified candidate for `xₙ` at Ziv level `w` and the enclosure of `ψ` there; `none`
+when the candidate is not inside the interval or `ψ` has no enclosure there at this level. -/
+def psiZeroFastPoint (n w : Nat) : Option (AzBigExpFloat × Encl) :=
   let c := psiZeroCandidate n (w + 4)
   if c.isFinite && psiZeroInside n c then
-    (digammaEncl c (expOf c) (decide (n = 0)) (w + 24)).map fun D =>
-      psiZeroAround n c D (n.log2 + w + 64)
+    (digammaEncl c (expOf c) (decide (n = 0)) (w + 24)).map fun D => (c, D)
   else none
+
+/-- The fast enclosure of `xₙ` at Ziv level `w`, around the unverified candidate
+(`psiZeroFastPoint`). -/
+def psiZeroFast (n w : Nat) : Option Encl :=
+  (psiZeroFastPoint n w).map fun r => psiZeroAround n r.1 r.2 (n.log2 + w + 64)
 
 /-! ### The verified fallback: bisection on the sign of `ψ` -/
 
@@ -245,13 +249,17 @@ def psiZeroBisect (n W : Nat) (e : AzInt) : Nat → Nat → AzInt → Option (Az
       else if lt zero D.1 then psiZeroBisect n W e k (j + 1) (a + a)
       else some (psiZeroMid j a, D)
 
+/-- The last middle of `w + 8` steps of bisection for `xₙ`, and the enclosure of `ψ` there. -/
+def psiZeroBisectPoint (n w : Nat) : Option (AzBigExpFloat × Encl) :=
+  psiZeroBisect n (w + 24) (AzInt.ofInt ((n.log2 + 1 : Nat) : Int)) (w + 8) 0
+    (AzInt.ofInt (psiZeroLo n))
+
 /-- **The verified enclosure of `xₙ`** at Ziv level `w`: `w + 8` steps of bisection on
 `(1, 2)` (`n = 0`) or `(−n, −n + 1)`, then the enclosure around the last middle.  Every step
 is one evaluation of `ψ`, so this is slow — and its width provably tends to `0`
 (`psiZeroFallback_conv`). -/
 def psiZeroFallback (n w : Nat) : Option Encl :=
-  (psiZeroBisect n (w + 24) (AzInt.ofInt ((n.log2 + 1 : Nat) : Int)) (w + 8) 0
-    (AzInt.ofInt (psiZeroLo n))).map fun r => psiZeroAround n r.1 r.2 (n.log2 + w + 64)
+  (psiZeroBisectPoint n w).map fun r => psiZeroAround n r.1 r.2 (n.log2 + w + 64)
 
 /-- Is the enclosure narrower than `2^(−⌊w/2⌋)`? -/
 def psiZeroNarrow (b : Encl) (w : Nat) : Bool :=

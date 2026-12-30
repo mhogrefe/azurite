@@ -15,12 +15,15 @@ public import Azurite.AzBigExpFloat.Equiv.PsiZero
 @[expose] public section
 
 /-!
-# The certificate of the tight enclosures of the zeros of `ψ`
+# The certificate of the points near the zeros of `ψ`
 
-`psiZeroTightAt_exists`: for every `V`, some level `w₀ 2^f` gives an enclosure of the `n`-th
-zero narrower than `2^(−V)` — because the enclosures converge (`psiZeroEncl_conv`, which
-rests on the verified bisection behind the fast enclosure).  `searchCertified_eq`: the
-certified search returns one of the answers.
+* `searchCertified_eq`: the certified search returns one of the answers.
+* `psiZeroNarrow_of_width`: an enclosure that is narrow enough passes the test `psiZeroNarrow`
+  (used by the complex roots, `AzComplexBigExpFloat/PowRatRoot.lean`).
+* `psiZeroPointAt_spec`: every point of `psiZeroPointAt n V w` lies in the interval of `xₙ`,
+  with `|ψ(c)| ≤ 2^(−V)` and `|xₙ − c| ≤ 2^(−V)`.
+* `psiZeroPointAt_exists`: for every `V`, some level `w₀ 2^f` gives such a point — because the
+  verified bisection converges (`psiZeroFallback_conv`).
 -/
 
 namespace Azurite.AzBigExpFloat
@@ -70,17 +73,110 @@ theorem psiZeroNarrow_of_width {b : Encl} {x : ℝ} {V : ℕ}
     Nat.mul_div_cancel_left V two_pos]
   nlinarith
 
-/-- **Some level gives an enclosure of the zero narrower than `2^(−V)`.** -/
-theorem psiZeroTightAt_exists (n V w₀ : ℕ) (hw₀ : 0 < w₀) :
-    ∃ f : ℕ, (psiZeroTightAt n V (w₀ * 2 ^ f)).isSome = true := by
+/-- What `psiZeroSmall` says about a point. -/
+theorem psiZeroSmall_spec {n V : ℕ} {c : AzBigExpFloat} {D : Encl} (hP : PsiZeroPoint n c D)
+    (h : psiZeroSmall n V D = true) :
+    ∃ cv : ℝ, c.toVal = some (cv : EReal) ∧ (n = 0 → 0 < cv ∧ cv ≤ 2) ∧
+      (n ≠ 0 → cv ∈ Set.Ioo (-(n : ℝ)) (-(n : ℝ) + 1)) ∧
+      |DLMF.psiR cv| ≤ (1 / 2 : ℝ) ^ V ∧ |psiZeroAt n - cv| ≤ (1 / 2 : ℝ) ^ V := by
+  obtain ⟨cv, hc, hin, d₁, d₂, hd₁, hd₂, h1, h2⟩ := hP
+  have hnD : (-D.1).toVal = some ((-d₁ : ℝ) : EReal) := by
+    rw [toVal_neg, hd₁, Option.map_some, EReal.coe_neg]
+  unfold psiZeroSmall at h
+  rw [le_eq_true_iff (toVal_maxOf hd₂ hnD) (toVal_powerOf2 _), AzInt.toInt_ofInt,
+    two_zpow_neg_nat] at h
+  have hψ : |DLMF.psiR cv| ≤ (1 / 2 : ℝ) ^ (if n = 0 then V + 2 else V) := by
+    rw [abs_le]
+    constructor
+    · linarith [le_max_right d₂ (-d₁)]
+    · linarith [le_max_left d₂ (-d₁)]
+  have hV : (0 : ℝ) < (1 / 2 : ℝ) ^ V := by positivity
+  by_cases hn : n = 0
+  · subst hn
+    rw [ite_eq_left rfl, pow_add] at hψ
+    obtain ⟨c0, c2⟩ := psiZeroInside_zero hc hin
+    have hd := abs_psiZeroAt_zero_sub_le c0 c2 hψ
+    refine ⟨cv, hc, fun _ => ⟨c0, c2⟩, fun h => absurd rfl h, ?_, ?_⟩
+    · norm_num at hψ ⊢
+      linarith
+    · norm_num at hd ⊢
+      linarith
+  · rw [ite_eq_right hn] at hψ
+    have hmem := psiZeroInside_pos (by omega) hc hin
+    exact ⟨cv, hc, fun h => absurd h hn, fun _ => hmem, hψ,
+      abs_psiZeroAt_sub_le (by omega) hmem hψ⟩
+
+/-- **Every answer of `psiZeroPointAt` is near the zero, with a small value of `ψ`**
+(`w ≥ 40`). -/
+theorem psiZeroPointAt_spec {n V w : ℕ} (hw : 40 ≤ w) {c : AzBigExpFloat}
+    (h : psiZeroPointAt n V w = some c) :
+    ∃ cv : ℝ, c.toVal = some (cv : EReal) ∧ (n = 0 → 0 < cv ∧ cv ≤ 2) ∧
+      (n ≠ 0 → cv ∈ Set.Ioo (-(n : ℝ)) (-(n : ℝ) + 1)) ∧
+      |DLMF.psiR cv| ≤ (1 / 2 : ℝ) ^ V ∧ |psiZeroAt n - cv| ≤ (1 / 2 : ℝ) ^ V := by
+  unfold psiZeroPointAt at h
+  split at h
+  · rename_i r hr
+    obtain ⟨hf, hs⟩ := Option.filter_eq_some_iff.mp hr
+    obtain rfl := Option.some.inj h
+    exact psiZeroSmall_spec (psiZeroFastPoint_spec n hw hf) hs
+  · obtain ⟨r, hr, rfl⟩ := Option.map_eq_some_iff.mp h
+    obtain ⟨hf, hs⟩ := Option.filter_eq_some_iff.mp hr
+    exact psiZeroSmall_spec (psiZeroBisectPoint_spec n hw hf) hs
+
+/-- A narrow enclosure around a point comes from a small enclosure of `ψ`. -/
+theorem psiZeroSmall_of_around {n V P : ℕ} [NeZero P] {c : AzBigExpFloat} {D : Encl}
+    (hP : PsiZeroPoint n c D)
+    (hA : AEncl (psiZeroAround n c D P) (psiZeroAt n) ((1 / 2 : ℝ) ^ (V + 2))) :
+    psiZeroSmall n V D = true := by
+  obtain ⟨cv, hc, -, d₁, d₂, hd₁, hd₂, h1, h2⟩ := hP
+  have hnD : (-D.1).toVal = some ((-d₁ : ℝ) : EReal) := by
+    rw [toVal_neg, hd₁, Option.map_some, EReal.coe_neg]
+  have hδ := toVal_maxOf hd₂ hnD
+  obtain ⟨δ, hδe⟩ : ∃ δ : ℝ, δ = max d₂ (-d₁) := ⟨_, rfl⟩
+  rw [← hδe] at hδ
+  have hδ0 : 0 ≤ δ := by
+    rw [hδe]
+    linarith [le_max_left d₂ (-d₁), le_max_right d₂ (-d₁)]
+  obtain ⟨rv, hrv, hle⟩ : ∃ rv : ℝ, (if n = 0 then maxOf D.2 (-D.1) <<< AzInt.ofInt 2
+      else maxOf D.2 (-D.1)).toVal = some (rv : EReal) ∧ δ ≤ rv := by
+    by_cases hn : n = 0
+    · rw [ite_eq_left hn]
+      refine ⟨_, toVal_shiftLeft_of_toVal hδ _, ?_⟩
+      rw [AzInt.toInt_ofInt]
+      norm_num
+      linarith
+    · rw [ite_eq_right hn]
+      exact ⟨_, hδ, le_rfl⟩
+  obtain ⟨l, u, hl, hu, -, -, hw⟩ := hA
+  obtain ⟨lo, hlo, hlo1, -⟩ := subFloor_abs hc hrv P
+  obtain ⟨hi, hhi, hhi1, -⟩ := addCeiling_abs hc hrv P
+  unfold psiZeroAround at hl hu
+  dsimp only at hl hu
+  rw [hlo, Option.some.injEq, EReal.coe_eq_coe_iff] at hl
+  rw [hhi, Option.some.injEq, EReal.coe_eq_coe_iff] at hu
+  unfold psiZeroSmall
+  rw [le_eq_true_iff (hδ) (toVal_powerOf2 _), AzInt.toInt_ofInt, two_zpow_neg_nat]
+  have hm : (1 / 2 : ℝ) ^ (V + 2) ≤ (1 / 2 : ℝ) ^ (if n = 0 then V + 2 else V) :=
+    pow_le_pow_of_le_one (by norm_num) (by norm_num) (by split_ifs <;> omega)
+  linarith
+
+/-- **Some level gives a point within `2^(−V)` of the zero.** -/
+theorem psiZeroPointAt_exists (n V w₀ : ℕ) (hw₀ : 0 < w₀) :
+    ∃ f : ℕ, (psiZeroPointAt n V (w₀ * 2 ^ f)).isSome = true := by
   obtain ⟨N, hN⟩ := eventually_atTop.mp
-    (psiZeroEncl_conv n (ε := (1 / 2 : ℝ) ^ (V + 1)) (by positivity))
+    ((psiZeroFallback_conv n (ε := (1 / 2 : ℝ) ^ (V + 2)) (by positivity)).and
+      (eventually_ge_atTop 40))
   have hle : N ≤ w₀ * 2 ^ N :=
     (Nat.lt_two_pow_self).le.trans (Nat.le_mul_of_pos_left _ hw₀)
-  obtain ⟨b, hb, hA⟩ := hN _ hle
+  obtain ⟨⟨b, hb, hA⟩, h40⟩ := hN _ hle
   refine ⟨N, ?_⟩
-  unfold psiZeroTightAt
-  rw [hb, Option.filter_some, psiZeroNarrow_of_width hA]
-  rfl
+  unfold psiZeroPointAt
+  split
+  · rfl
+  · unfold psiZeroFallback at hb
+    obtain ⟨⟨c, D⟩, hB, rfl⟩ := Option.map_eq_some_iff.mp hb
+    have : NeZero (n.log2 + w₀ * 2 ^ N + 64) := ⟨by omega⟩
+    have hs := psiZeroSmall_of_around (psiZeroBisectPoint_spec n h40 hB) hA
+    simp only [hB, Option.filter_some, hs, ↓reduceIte, Option.map_some, Option.isSome_some]
 
 end Azurite.AzBigExpFloat

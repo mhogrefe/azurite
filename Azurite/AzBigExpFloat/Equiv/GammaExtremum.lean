@@ -10,6 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.AzBigExpFloat.GammaExtremum
+public import Azurite.AzBigExpFloat.Equiv.Gamma
 public import Azurite.AzBigExpFloat.Equiv.GammaWidth
 public import Azurite.AzBigExpFloat.Equiv.BetaWidth
 public import Azurite.AzBigExpFloat.Equiv.PochhammerWidth
@@ -24,225 +25,170 @@ public import Azurite.AzBigExpFloat.Equiv.PochhammerWidth
 fuel runs out (`gammaExtremumPrecRound_eq_or`); `gammaExtremumPrecRoundFuel_zivSpec` adds
 that every large enough fuel gives the value wherever it is no rounding boundary.
 
-The steps: `psiZeroEnclAt_spec` (the certified search returns an enclosure of the zero of
-width `2^(−V)`), the relative widths of the three arguments (`gammaExtremum_lencl_zero`,
-`gammaExtremum_lencl_one_sub`, `gammaExtremum_aencl_frac`), `gammaExtremumCore_spec`, and
-the convergence `gammaExtremumCore_coreConv` from `coreConv_pos` and `coreConv_reflect`
-(`Equiv/GammaWidth.lean`), with the sine of the reflection formula from
-`gammaSinOfFrac_some'`.
+The steps: `psiZeroPoint_spec` (the certified search returns a float `c` with `|ψ(c)|` and
+`|xₙ − c|` at most `2^(−V)`); `gamma_near_psiZeroAt` (`Γ(c)` is then within a factor
+`1 − 2^(−2V)` of `Γ(xₙ)`); `gammaPrecRound_eq` (the computed `Γ(c)` is the correct rounding); and
+`gammaExtremumCore_bounds`, which puts them together with an explicit width, and gives both
+`gammaExtremumCore_spec` and the convergence `gammaExtremumCore_coreConv`.
 -/
 
 namespace Azurite.AzBigExpFloat
 
 open Filter Topology
 
-/-- **The tight enclosure of a zero of `ψ`**: it contains the zero and is at most `2^(−V)`
-wide. -/
-theorem psiZeroEnclAt_spec (n V : ℕ) :
-    AEncl (psiZeroEnclAt n V) (psiZeroAt n) ((1 / 2 : ℝ) ^ V) := by
-  obtain ⟨f, hf⟩ := searchCertified_eq (psiZeroTightAt n V) (max 64 V)
-    (psiZeroTightAt_exists n V _ (Nat.lt_of_lt_of_le (by norm_num) (le_max_left 64 V)))
-  unfold psiZeroTightAt at hf
-  obtain ⟨hb, hnar⟩ := Option.filter_eq_some_iff.mp hf
-  have hw : 40 ≤ max 64 V * 2 ^ f :=
-    le_trans (by norm_num : 40 ≤ 64) ((le_max_left 64 V).trans
-      (Nat.le_mul_of_pos_right _ (by positivity)))
-  have := psiZeroNarrow_spec (psiZeroEncl_spec n hw hb) hnar
-  rwa [Nat.mul_div_cancel_left V two_pos] at this
+/-- **The point near a zero of `ψ`.** -/
+theorem psiZeroPoint_spec (n V : ℕ) :
+    ∃ cv : ℝ, (psiZeroPoint n V).toVal = some (cv : EReal) ∧ (n = 0 → 0 < cv ∧ cv ≤ 2) ∧
+      (n ≠ 0 → cv ∈ Set.Ioo (-(n : ℝ)) (-(n : ℝ) + 1)) ∧
+      |DLMF.psiR cv| ≤ (1 / 2 : ℝ) ^ V ∧ |psiZeroAt n - cv| ≤ (1 / 2 : ℝ) ^ V := by
+  obtain ⟨f, hf⟩ := searchCertified_eq (psiZeroPointAt n V) (max 40 V)
+    (psiZeroPointAt_exists n V _ (Nat.lt_of_lt_of_le (by norm_num) (le_max_left 40 V)))
+  exact psiZeroPointAt_spec
+    ((le_max_left 40 V).trans (Nat.le_mul_of_pos_right _ (by positivity))) hf
 
-theorem psiZeroAt_zero_gt_one : 1 < psiZeroAt 0 := by
-  rw [psiZeroAt_zero]
-  exact psiZeroPos_spec.1
+/-- The arithmetic of the bracket: `h = |Γ(xₙ)|`, `g = |Γ(c)|`, `a` the computed `|Γ(c)|`,
+`t = 2^(−w)`. -/
+theorem gammaExtremum_margins {h g a t : ℝ} (ht0 : 0 < t) (ht : t ≤ 1 / 2) (hg : 0 < g)
+    (h1 : h ≤ g) (h2 : (1 - t / 4) * g ≤ h) (a1 : (1 - t / 4) * g ≤ a)
+    (a2 : a ≤ (1 + t / 4) * g) :
+    0 < a ∧ a - a * t ≤ h ∧ h ≤ a + a * t ∧ a ≤ 4 * h := by
+  have hgt : 0 < g * t := mul_pos hg ht0
+  have hgtt : 0 ≤ g * t * (1 - t) := mul_nonneg hgt.le (by linarith)
+  refine ⟨by nlinarith, ?_, ?_, by nlinarith⟩
+  · have := mul_le_mul_of_nonneg_right a2 (by linarith : (0 : ℝ) ≤ 1 - t)
+    nlinarith
+  · have := mul_le_mul_of_nonneg_right a1 (by linarith : (0 : ℝ) ≤ 1 + t)
+    nlinarith
 
-theorem psiZeroAt_mem {n : ℕ} (hn : n ≠ 0) :
-    -(n : ℝ) < psiZeroAt n ∧ psiZeroAt n < -(n : ℝ) + 1 := by
-  obtain ⟨h1, h2, -⟩ := psiZeroAt_facts n
-  have hL : (psiZeroLo n : ℝ) = -(n : ℝ) := by simp [psiZeroLo, hn]
-  rw [hL] at h1 h2
-  exact ⟨h1, h2⟩
+/-- The rounded ends of the bracket: the lower one is positive, and the width. -/
+theorem gammaExtremum_ends {h a t lo hi : ℝ} (ht0 : 0 < t) (ht : t ≤ 1 / 2) (ha : 0 < a)
+    (hah : a ≤ 4 * h) (h1 : a - a * t ≤ lo + 2 * (a - a * t) * (t / 16))
+    (h2 : hi ≤ a + a * t + 2 * (a + a * t) * (t / 16)) :
+    0 < lo ∧ hi - lo ≤ 12 * h * t := by
+  have hat : 0 < a * t := mul_pos ha ht0
+  have hatt : 0 < a * t * t := mul_pos hat ht0
+  have h3 : a * t ≤ a * (1 / 2) := mul_le_mul_of_nonneg_left ht ha.le
+  have h4 : a * t ≤ 4 * h * t := mul_le_mul_of_nonneg_right hah ht0.le
+  constructor <;> linarith
 
-theorem half_pow_add_two (W k : ℕ) :
-    (1 / 2 : ℝ) ^ (W + k + 2) = (1 / 2 : ℝ) ^ (W + k) / 4 := by
-  rw [pow_add]
-  norm_num
-  ring
-
-/-- The enclosure of `x₀` handed to `ln Γ`. -/
-theorem gammaExtremum_lencl_zero (W : ℕ) :
-    LEncl (psiZeroEnclAt 0 (W + 32)) (psiZeroAt 0) (6 * (1 / 2 : ℝ) ^ (W + 32)) := by
-  have hx := psiZeroAt_zero_gt_one
-  have hA := psiZeroEnclAt_spec 0 (W + 32)
-  have hu0 : (0 : ℝ) < (1 / 2 : ℝ) ^ (W + 32) := by positivity
-  have hu : (1 / 2 : ℝ) ^ (W + 32) ≤ 1 / 8 := half_pow_le_eighth (by omega)
-  refine (LEncl.ofA hA (by linarith) (by linarith)).mono ?_
-  rw [div_le_iff₀ (by linarith)]
-  nlinarith
-
-/-- The enclosure of `1 − xₙ` handed to `ln Γ`, `n ≥ 1`. -/
-theorem gammaExtremum_lencl_one_sub {n : ℕ} (hn : n ≠ 0) (W : ℕ) :
-    LEncl (Encl.sub (W + 36) (Encl.exact one) (psiZeroEnclAt n (W + 34)))
-      (-psiZeroAt n + 1) (6 * (1 / 2 : ℝ) ^ (W + 32)) := by
-  obtain ⟨h1, h2⟩ := psiZeroAt_mem hn
-  have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hn
-  have hA := psiZeroEnclAt_spec n (W + 34)
-  have hu0 : (0 : ℝ) < (1 / 2 : ℝ) ^ (W + 32) := by positivity
-  have hu : (1 / 2 : ℝ) ^ (W + 32) ≤ 1 / 8 := half_pow_le_eighth (by omega)
-  have e34 : (1 / 2 : ℝ) ^ (W + 34) = (1 / 2 : ℝ) ^ (W + 32) / 4 := half_pow_add_two W 32
-  have e36 : (1 / 2 : ℝ) ^ (W + 36) = (1 / 2 : ℝ) ^ (W + 32) / 16 := by
-    rw [show W + 36 = W + 34 + 2 by omega, half_pow_add_two W 34, e34]
-    ring
-  have : NeZero (W + 36) := ⟨by omega⟩
-  obtain ⟨x₁, hx₁⟩ : ∃ x₁ : ℝ, x₁ = -psiZeroAt n + 1 := ⟨_, rfl⟩
-  have hx₁1 : 1 ≤ x₁ := by rw [hx₁]; linarith
-  have hsub := (AEncl.exact toVal_one').sub (w := W + 36) hA (B := x₁ + 1) (by
-    rw [show (1 : ℝ) - psiZeroAt n = x₁ by rw [hx₁]; ring, abs_of_pos (by linarith), e34]
-    linarith)
-  rw [show (1 : ℝ) - psiZeroAt n = x₁ by rw [hx₁]; ring, e34, e36] at hsub
-  rw [← hx₁]
-  refine (LEncl.ofA hsub (by nlinarith) (by linarith)).mono ?_
-  rw [div_le_iff₀ (by linarith)]
-  nlinarith
-
-/-- The enclosure of `xₙ + n ∈ (0, 1)` handed to the sine, `n ≥ 1`. -/
-theorem gammaExtremum_aencl_frac {n : ℕ} (hn : n ≠ 0) (W : ℕ) :
-    AEncl (Encl.add (W + 36) (psiZeroEnclAt n (W + 34)) (Encl.nat n)) (psiZeroAt n + n)
-      ((1 / 2 : ℝ) ^ (W + 32)) := by
-  obtain ⟨h1, h2⟩ := psiZeroAt_mem hn
-  have hA := psiZeroEnclAt_spec n (W + 34)
-  have hu0 : (0 : ℝ) < (1 / 2 : ℝ) ^ (W + 32) := by positivity
-  have hu : (1 / 2 : ℝ) ^ (W + 32) ≤ 1 / 8 := half_pow_le_eighth (by omega)
-  have e34 : (1 / 2 : ℝ) ^ (W + 34) = (1 / 2 : ℝ) ^ (W + 32) / 4 := half_pow_add_two W 32
-  have e36 : (1 / 2 : ℝ) ^ (W + 36) = (1 / 2 : ℝ) ^ (W + 32) / 16 := by
-    rw [show W + 36 = W + 34 + 2 by omega, half_pow_add_two W 34, e34]
-    ring
-  have : NeZero (W + 36) := ⟨by omega⟩
-  have hadd := hA.add (w := W + 36) (AEncl.exact (toVal_ofAzNat_ofNat n)) (B := 2) (by
-    rw [abs_of_pos (by linarith), e34]
-    linarith)
-  rw [e34, e36] at hadd
-  exact hadd.mono (by linarith)
+/-- **`gammaExtremumCore` answers with the sign and a positive enclosure of `|Γ(xₙ)|`, of
+relative width `O(2^(−w))`.** -/
+theorem gammaExtremumCore_bounds (n : ℕ) {w : ℕ} (hw : 1 ≤ w) :
+    IsEnclPos (gammaExtremumCore n w).2
+        ((if (gammaExtremumCore n w).1 then -1 else 1) * Real.Gamma (psiZeroAt n)) ∧
+      AEncl (gammaExtremumCore n w).2
+        ((if (gammaExtremumCore n w).1 then -1 else 1) * Real.Gamma (psiZeroAt n))
+        (12 * |Real.Gamma (psiZeroAt n)| * (1 / 2 : ℝ) ^ w) := by
+  obtain ⟨cv, hc, h0, h1, hψ, hxc⟩ := psiZeroPoint_spec n ((w + 3) / 2)
+  obtain ⟨n1, n2, n3⟩ := gamma_near_psiZeroAt h0 h1 hψ hxc
+  -- the computed value
+  have hne : cv ≠ 0 ∧ ¬ (cv < 0 ∧ ∃ k : ℤ, cv = k) := by
+    by_cases hn : n = 0
+    · exact ⟨(h0 hn).1.ne', fun h => absurd h.1 (not_lt.mpr (h0 hn).1.le)⟩
+    · have hni := DLMF.not_int_of_mem_Ioo (h1 hn)
+      exact ⟨by simpa using hni 0, fun ⟨_, k, hk⟩ => hni k hk⟩
+  have : NeZero (w + 3) := ⟨by omega⟩
+  have : NeZero (w + 4) := ⟨by omega⟩
+  have hy := gammaPrecRound_eq (psiZeroPoint n ((w + 3) / 2)) (w + 3) .Floor
+  unfold liftVal at hy
+  rw [hc, Option.bind_some, Spec.gamma_coe hne.1 hne.2] at hy
+  obtain ⟨v, hv, hv1, hv2⟩ := roundVal_floor_abs (w + 3) (Real.Gamma cv)
+  rw [← hy] at hv
+  -- the quantities
+  obtain ⟨t, ht⟩ : ∃ t : ℝ, t = (1 / 2 : ℝ) ^ w := ⟨_, rfl⟩
+  have ht0 : 0 < t := by rw [ht]; positivity
+  have ht2 : t ≤ 1 / 2 := by
+    rw [ht]
+    exact (pow_le_pow_of_le_one (by norm_num) (by norm_num) hw).trans_eq (pow_one _)
+  have hr2 : ((1 / 2 : ℝ) ^ ((w + 3) / 2)) ^ 2 ≤ t / 4 := by
+    rw [← pow_mul, show t / 4 = (1 / 2 : ℝ) ^ (w + 2) by rw [ht, pow_add]; norm_num; ring]
+    exact pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
+  have e3 : (1 / 2 : ℝ) ^ (w + 3) = t / 8 := by rw [ht, pow_add]; norm_num; ring
+  have e4 : (1 / 2 : ℝ) ^ (w + 4) = t / 16 := by rw [ht, pow_add]; norm_num; ring
+  rw [e3] at hv2
+  obtain ⟨G, hG⟩ : ∃ G : ℝ, G = Real.Gamma cv := ⟨_, rfl⟩
+  obtain ⟨X, hX⟩ : ∃ X : ℝ, X = Real.Gamma (psiZeroAt n) := ⟨_, rfl⟩
+  rw [← hG] at n1 n2 n3 hv1 hv2
+  rw [← hX] at n1 n2 n3
+  have hG0 : G ≠ 0 := fun h => by rw [h, zero_mul] at n3; exact lt_irrefl _ n3
+  have hg : 0 < |G| := abs_pos.mpr hG0
+  have hdist : |v - G| ≤ |G| * (t / 4) := by
+    rw [abs_le]
+    constructor <;> nlinarith
+  have ha1 : (1 - t / 4) * |G| ≤ |v| := by
+    have := abs_sub_abs_le_abs_sub G v
+    rw [abs_sub_comm] at this
+    linarith
+  have ha2 : |v| ≤ (1 + t / 4) * |G| := by
+    have := abs_sub_abs_le_abs_sub v G
+    linarith
+  have hnear : (1 - t / 4) * |G| ≤ |X| :=
+    (mul_le_mul_of_nonneg_right (by linarith) hg.le).trans n2
+  obtain ⟨m0, m1, m2, m3⟩ := gammaExtremum_margins ht0 ht2 hg n1 hnear ha1 ha2
+  -- the sign
+  have hsign : (if lt (gammaPrecRound (psiZeroPoint n ((w + 3) / 2)) (w + 3) .Floor).1 zero
+      then (-1 : ℝ) else 1) * X = |X| := by
+    obtain ⟨d1, d2⟩ := abs_le.mp hdist
+    rcases lt_or_gt_of_ne hG0 with hneg | hpos
+    · have hXn : X < 0 := by
+        by_contra hle
+        push Not at hle
+        have := mul_nonpos_of_nonpos_of_nonneg hneg.le hle
+        linarith
+      rw [ite_eq_left ((lt_eq_true_iff hv toVal_zero').mpr (by linarith)), abs_of_neg hXn]
+      ring
+    · have hXp : 0 < X := by
+        by_contra hle
+        push Not at hle
+        have := mul_nonpos_of_nonneg_of_nonpos hpos.le hle
+        linarith
+      have hvp : 0 < v := by
+        rw [abs_of_pos hpos] at d1
+        nlinarith
+      rw [ite_eq_right (fun h => absurd ((lt_eq_true_iff hv toVal_zero').mp h)
+        (not_lt.mpr hvp.le)), abs_of_pos hXp, one_mul]
+  -- the ends
+  have ha : (gammaPrecRound (psiZeroPoint n ((w + 3) / 2)) (w + 3) .Floor).1.abs.toVal
+      = some ((|v| : ℝ) : EReal) := by
+    have hf := isFinite_of_toVal_coe hv
+    have he := toVal_of_isFinite hf
+    rw [hv, Option.some.injEq, EReal.coe_eq_coe_iff] at he
+    rw [toVal_abs_of_isFinite hf, ← he]
+  have hd := toVal_shiftLeft_of_toVal ha (AzInt.ofInt (-(w : ℤ)))
+  rw [AzInt.toInt_ofInt, two_zpow_neg_nat, ← ht] at hd
+  obtain ⟨lo, hlo, hlo1, hlo2⟩ := subFloor_abs ha hd (w + 4)
+  obtain ⟨hi, hhi, hhi1, hhi2⟩ := addCeiling_abs ha hd (w + 4)
+  have hsub : 0 < |v| - |v| * t := by nlinarith only [m0, ht2, ht0]
+  have hadd : 0 < |v| + |v| * t := by linarith only [m0, mul_pos m0 ht0]
+  rw [abs_of_pos hsub, e4] at hlo2
+  rw [abs_of_pos hadd, e4] at hhi2
+  obtain ⟨hlo0, hwid⟩ := gammaExtremum_ends ht0 ht2 m0 m3 hlo2 hhi2
+  rw [← hX, ← ht]
+  unfold gammaExtremumCore
+  dsimp only
+  rw [hsign]
+  exact ⟨⟨lo, hi, hlo, hhi, hlo0, hlo1.trans m1, m2.trans hhi1⟩,
+    ⟨lo, hi, hlo, hhi, hlo1.trans m1, m2.trans hhi1, hwid⟩⟩
 
 /-- **`gammaExtremumCore` answers with the sign and a positive enclosure of `|Γ(xₙ)|`.** -/
-theorem gammaExtremumCore_spec (n : ℕ) {w : ℕ} (hw : 64 ≤ w) {neg : Bool} {b : Encl}
-    (h : gammaExtremumCore n w = some (neg, b)) :
+theorem gammaExtremumCore_spec (n : ℕ) {w : ℕ} (hw : 1 ≤ w) {neg : Bool} {b : Encl}
+    (h : some (gammaExtremumCore n w) = some (neg, b)) :
     IsEnclPos b ((if neg then -1 else 1) * Real.Gamma (psiZeroAt n)) := by
-  unfold gammaExtremumCore at h
-  by_cases hn : n = 0
-  · subst hn
-    rw [ite_eq_left rfl] at h
-    dsimp only at h
-    obtain ⟨b', hb', hbeq⟩ := Option.map_eq_some_iff.mp h
-    rw [Prod.mk.injEq] at hbeq
-    obtain ⟨rfl, rfl⟩ := hbeq
-    have hx0 : 0 < psiZeroAt 0 := by linarith [psiZeroAt_zero_gt_one]
-    have hL := lnGammaBracketEncl_spec
-      (gammaExtremum_lencl_zero (w + gammaLnBits (AzInt.ofInt 1))).isEnclPos (AzInt.ofInt 1)
-      (w := w + gammaLnBits (AzInt.ofInt 1)) (by omega)
-    simpa [gammaVal] using gammaExpEncl_lnGamma (recip := false) hx0 hL hw hb'
-  · rw [ite_eq_right hn] at h
-    dsimp only at h
-    obtain ⟨h1, h2⟩ := psiZeroAt_mem hn
-    have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hn
-    obtain ⟨e', he'⟩ : ∃ e' : AzInt, e' = AzInt.ofInt ((n.log2 + 2 : ℕ) : ℤ) := ⟨_, rfl⟩
-    rw [← he'] at h
-    have := gammaReflect_spec (recip := false) (xv := psiZeroAt n) (by linarith) hw
-      (fun G' hG => ?_) (fun neg' S' hS => ?_) h
-    · simpa [gammaVal] using this
-    · have hL := lnGammaBracketEncl_spec
-        (gammaExtremum_lencl_one_sub hn (w + gammaLnBits e')).isEnclPos e'
-        (w := w + gammaLnBits e') (by omega)
-      have := gammaExpEncl_lnGamma (recip := false)
-        (by linarith : (0 : ℝ) < -psiZeroAt n + 1) hL hw hG
-      simpa [gammaVal] using this
-    · split_ifs at hS with hc
-      have hA := ((gammaExtremum_aencl_frac hn (w + gammaLnBits e')).isEncl).pos_of_lt hc
-      refine gammaSinOfFrac_spec (σ := false) (k := AzInt.ofInt (-(n : ℤ))) ?_
-        (by omega : 64 ≤ w + 16) hw hS
-      rw [AzInt.toInt_ofInt]
-      convert hA using 1
-      push_cast
-      simp
+  have := (gammaExtremumCore_bounds n hw).1
+  rwa [Option.some.inj h] at this
 
 /-- **The core of `Γ(xₙ)` converges.** -/
 theorem gammaExtremumCore_coreConv (n : ℕ) :
-    CoreConv (gammaExtremumCore n) (Real.Gamma (psiZeroAt n)) := by
-  by_cases hn : n = 0
-  · subst hn
-    have hx0 : 0 < psiZeroAt 0 := by linarith [psiZeroAt_zero_gt_one]
-    have := coreConv_pos false hx0 (AzInt.ofInt 1) (gammaLnBits (AzInt.ofInt 1))
-      (X := fun W => psiZeroEnclAt 0 (W + 32)) gammaExtremum_lencl_zero
-    exact this.congr fun w => by simp [gammaExtremumCore]
-  · obtain ⟨h1, h2⟩ := psiZeroAt_mem hn
-    have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hn
-    obtain ⟨e', he'⟩ : ∃ e' : AzInt, e' = AzInt.ofInt ((n.log2 + 2 : ℕ) : ℤ) := ⟨_, rfl⟩
-    obtain ⟨c, hc⟩ : ∃ c : ℕ, c = gammaLnBits e' := ⟨_, rfl⟩
-    obtain ⟨u, hu⟩ : ∃ u : ℝ, u = psiZeroAt n + n := ⟨_, rfl⟩
-    have hu0 : 0 < u := by rw [hu]; linarith
-    have hu1 : u < 1 := by rw [hu]; linarith
-    have hk1 : |psiZeroAt n - ((-(n : ℤ) : ℤ) : ℝ)| < 1 := by
-      rw [show psiZeroAt n - ((-(n : ℤ) : ℤ) : ℝ) = u by rw [hu]; push_cast; ring,
-        abs_of_pos hu0]
-      exact hu1
-    have hval := abs_sin_pi_mul (psiZeroAt n) (-(n : ℤ)) hk1
-    rw [show psiZeroAt n - ((-(n : ℤ) : ℤ) : ℝ) = u by rw [hu]; push_cast; ring,
-      abs_of_pos hu0] at hval
-    have hs0 : 0 < Real.sin (u * Real.pi) :=
-      Real.sin_pos_of_pos_of_lt_pi (mul_pos hu0 Real.pi_pos) (by nlinarith [Real.pi_pos])
-    have hpow : Tendsto (fun w : ℕ => (1 / 2 : ℝ) ^ w) atTop (𝓝 0) :=
-      tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
-    have hpow16 : Tendsto (fun w : ℕ => (1 / 2 : ℝ) ^ (w + 16)) atTop (𝓝 0) :=
-      hpow.comp (tendsto_add_atTop_nat 16)
-    have hlam : Tendsto (fun w : ℕ => 2 * (1 / 2 : ℝ) ^ w / u) atTop (𝓝 0) := by
-      have := (hpow.const_mul 2).div_const u
-      rwa [mul_zero, zero_div] at this
-    have hE : Tendsto (fun w : ℕ => sinEnv w + 32 * (2 * (1 / 2 : ℝ) ^ w / u)
-        + 304 * (1 / 2 : ℝ) ^ (w + 16)) atTop (𝓝 0) := by
-      have := (tendsto_sinEnv.add (hlam.const_mul 32)).add (hpow16.const_mul 304)
-      rwa [mul_zero, add_zero, mul_zero, add_zero] at this
-    have hSc : SinConv (fun w =>
-        if lt zero (Encl.add (w + c + 36) (psiZeroEnclAt n (w + c + 34)) (Encl.nat n)).1
-        then gammaSinOfFrac false (AzInt.ofInt (-(n : ℤ)))
-          (Encl.add (w + c + 36) (psiZeroEnclAt n (w + c + 34)) (Encl.nat n)) (w + 16) w
-        else none) (psiZeroAt n) := by
-      refine ⟨_, hE, ?_⟩
-      filter_upwards [eventually_ge_atTop 64,
-        tendsto_sinEnv.eventually (ge_mem_nhds (by norm_num : (0 : ℝ) < 1)),
-        hlam.eventually (ge_mem_nhds (by norm_num : (0 : ℝ) < 1 / 64)),
-        hpow.eventually (ge_mem_nhds (by linarith : (0 : ℝ) < u / 2)),
-        hE.eventually (gt_mem_nhds hs0)] with w hw henv hl64 hpu hsmall
-      have hpw : (1 / 2 : ℝ) ^ (w + c + 32) ≤ (1 / 2 : ℝ) ^ w :=
-        pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
-      have hA := (gammaExtremum_aencl_frac hn (w + c)).mono hpw
-      rw [← hu] at hA
-      have hL := LEncl.ofA hA (by linarith) hu0
-      have hpos : lt zero (Encl.add (w + c + 36) (psiZeroEnclAt n (w + c + 34))
-          (Encl.nat n)).1 = true := by
-        obtain ⟨l, h, hl, -, hl0, -⟩ := hL
-        exact (lt_eq_true_iff toVal_zero' hl).mpr hl0
-      obtain ⟨S, hS, hSw⟩ := gammaSinOfFrac_some' (σ := false)
-        (k := AzInt.ofInt (-(n : ℤ))) (by omega : 64 ≤ w + 16) hL (by positivity) hl64 hu1
-        hw henv hsmall
-      refine ⟨_, S, by rw [ite_eq_left hpos]; exact hS, ?_, ?_⟩
-      · refine gammaSinOfFrac_spec (σ := false) (k := AzInt.ofInt (-(n : ℤ))) ?_
-          (by omega : 64 ≤ w + 16) hw hS
-        rw [AzInt.toInt_ofInt]
-        convert hL.isEnclPos using 1
-        rw [hu]
-        push_cast
-        simp
-      · rw [hval]
-        exact hSw
-    have := coreConv_reflect false (by linarith : psiZeroAt n < 0) e' c
-      (X := fun W => Encl.sub (W + 36) (Encl.exact one) (psiZeroEnclAt n (W + 34)))
-      (gammaExtremum_lencl_one_sub hn) hSc
-    refine this.congr fun w => ?_
-    unfold gammaExtremumCore
-    rw [ite_eq_right hn]
-    dsimp only
-    rw [← he', ← hc]
+    CoreConv (fun w => some (gammaExtremumCore n w)) (Real.Gamma (psiZeroAt n)) := by
+  refine ⟨fun w => 12 * |Real.Gamma (psiZeroAt n)| * (1 / 2 : ℝ) ^ w, ?_, ?_⟩
+  · have := (tendsto_pow_atTop_nhds_zero_of_lt_one (r := (1 / 2 : ℝ)) (by norm_num)
+      (by norm_num)).const_mul (12 * |Real.Gamma (psiZeroAt n)|)
+    rwa [mul_zero] at this
+  · filter_upwards [eventually_ge_atTop 1] with w hw
+    exact ⟨_, _, rfl, gammaExtremumCore_bounds n hw⟩
 
 /-- The bracket of `Γ(xₙ)` is valid, or rejected. -/
-theorem gammaExtremumApprox_valid_or_none (n : ℕ) {w : ℕ} (hw : 64 ≤ w) (p : ℕ) [NeZero p]
+theorem gammaExtremumApprox_valid_or_none (n : ℕ) {w : ℕ} (hw : 1 ≤ w) (p : ℕ) [NeZero p]
     (mode : RoundingMode) :
     (∃ lv hv : ℝ, Rounds (gammaExtremumApprox n w).1 lv ∧
         Rounds (gammaExtremumApprox n w).2 hv ∧ lv ≤ Real.Gamma (psiZeroAt n) ∧
@@ -256,7 +202,7 @@ theorem gammaExtremumPrecRoundFuel_zivCases (n p : ℕ) [NeZero p] (mode : Round
     ZivCases (fun fuel => gammaExtremumPrecRoundFuel fuel n p mode)
       (some ((Real.Gamma (psiZeroAt n) : ℝ) : EReal)) p mode := by
   refine (ZivCases.of_core (gammaExtremumCore_coreConv n)
-    (fun w hw neg b hc => gammaExtremumCore_spec n hw hc) p mode).congr fun fuel => ?_
+    (fun w hw neg b hc => gammaExtremumCore_spec n (by omega) hc) p mode).congr fun fuel => ?_
   show gammaExtremumPrecRoundFuel fuel n p mode = _
   unfold gammaExtremumPrecRoundFuel
   rw [ite_eq_right (NeZero.ne p)]

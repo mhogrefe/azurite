@@ -94,18 +94,21 @@ theorem psiZeroAround_spec {n : ℕ} {c : AzBigExpFloat} {cv : ℝ} (hc : c.toVa
   obtain ⟨hi, hhi, hhi1, -⟩ := addCeiling_abs hc hr P
   exact ⟨lo, hi, hlo, hhi, by linarith, by linarith⟩
 
-/-- **Every answer of `psiZeroFast` encloses `xₙ`** (`w ≥ 40`). -/
-theorem psiZeroFast_spec (n : ℕ) {w : ℕ} (hw : 40 ≤ w) {b : Encl}
-    (h : psiZeroFast n w = some b) : IsEncl b (psiZeroAt n) := by
-  unfold psiZeroFast at h
+/-- A point `c` inside the interval of `xₙ`, with an enclosure of `ψ(c)`. -/
+def PsiZeroPoint (n : ℕ) (c : AzBigExpFloat) (D : Encl) : Prop :=
+  ∃ cv : ℝ, c.toVal = some (cv : EReal) ∧ psiZeroInside n c = true ∧ IsEncl D (DLMF.psiR cv)
+
+theorem psiZeroFastPoint_spec (n : ℕ) {w : ℕ} (hw : 40 ≤ w) {c : AzBigExpFloat} {D : Encl}
+    (h : psiZeroFastPoint n w = some (c, D)) : PsiZeroPoint n c D := by
+  unfold psiZeroFastPoint at h
   dsimp only at h
   split_ifs at h with hc
   rw [Bool.and_eq_true] at hc
   obtain ⟨hfin, hin⟩ := hc
-  obtain ⟨D, hD, rfl⟩ := Option.map_eq_some_iff.mp h
+  obtain ⟨D', hD, he⟩ := Option.map_eq_some_iff.mp h
+  obtain ⟨rfl, rfl⟩ := Prod.mk.inj he
   have hcv := toVal_of_isFinite hfin
-  have : NeZero (n.log2 + w + 64) := ⟨by omega⟩
-  refine psiZeroAround_spec hcv hin (digammaEncl_spec hcv ?_ ?_ _ (by omega : 64 ≤ w + 24) hD)
+  refine ⟨_, hcv, hin, digammaEncl_spec hcv ?_ ?_ _ (by omega : 64 ≤ w + 24) hD⟩
   · intro hpos
     have hn : n = 0 := by simpa using hpos
     subst hn
@@ -117,6 +120,15 @@ theorem psiZeroFast_spec (n : ℕ) {w : ℕ} (hw : 40 ≤ w) {b : Encl}
     have hmem := psiZeroInside_pos hn hcv hin
     have hn0 : (1 : ℝ) ≤ n := by exact_mod_cast hn
     exact ⟨by linarith [hmem.2], DLMF.not_int_of_mem_Ioo hmem⟩
+
+/-- **Every answer of `psiZeroFast` encloses `xₙ`** (`w ≥ 40`). -/
+theorem psiZeroFast_spec (n : ℕ) {w : ℕ} (hw : 40 ≤ w) {b : Encl}
+    (h : psiZeroFast n w = some b) : IsEncl b (psiZeroAt n) := by
+  unfold psiZeroFast at h
+  obtain ⟨⟨c, D⟩, hB, rfl⟩ := Option.map_eq_some_iff.mp h
+  obtain ⟨cv, hc, hin, hD⟩ := psiZeroFastPoint_spec n hw hB
+  have : NeZero (n.log2 + w + 64) := ⟨by omega⟩
+  exact psiZeroAround_spec hc hin hD
 
 /-! ### The verified fallback -/
 
@@ -373,19 +385,24 @@ theorem psiZeroAround_width {n : ℕ} {c : AzBigExpFloat} {cv : ℝ} (hc : c.toV
     ⟨lo, hi, hlo, hhi, by linarith, by linarith, by linarith⟩
   exact hA.of_isEncl hspec
 
+theorem psiZeroBisectPoint_spec (n : ℕ) {w : ℕ} (hw : 40 ≤ w) {c : AzBigExpFloat} {D : Encl}
+    (h : psiZeroBisectPoint n w = some (c, D)) : PsiZeroPoint n c D := by
+  obtain ⟨j', a', hI, rfl, hD⟩ := psiZeroBisect_sound n _ _ _ 0 _
+    (by rw [AzInt.toInt_ofInt]; exact PsiZeroIn.init n) h
+  obtain ⟨hm1, hm2⟩ := hI.mid
+  have hu0 : (0 : ℝ) < (1 / 2 : ℝ) ^ (j' + 1) := by positivity
+  have hc := toVal_psiZeroMid j' a'
+  obtain ⟨hin, hpos, hneg⟩ := psiZeroLo_inside hc (by linarith) (by linarith)
+  exact ⟨_, hc, hin, digammaEncl_spec hc hpos hneg _ (by omega) hD⟩
+
 /-- **Every answer of the fallback encloses `xₙ`** (`w ≥ 40`). -/
 theorem psiZeroFallback_spec (n : ℕ) {w : ℕ} (hw : 40 ≤ w) {b : Encl}
     (h : psiZeroFallback n w = some b) : IsEncl b (psiZeroAt n) := by
   unfold psiZeroFallback at h
   obtain ⟨⟨c, D⟩, hB, rfl⟩ := Option.map_eq_some_iff.mp h
-  obtain ⟨j', a', hI, rfl, hD⟩ := psiZeroBisect_sound n _ _ _ 0 _
-    (by rw [AzInt.toInt_ofInt]; exact PsiZeroIn.init n) hB
-  obtain ⟨hm1, hm2⟩ := hI.mid
-  have hu0 : (0 : ℝ) < (1 / 2 : ℝ) ^ (j' + 1) := by positivity
-  have hc := toVal_psiZeroMid j' a'
-  obtain ⟨hin, hpos, hneg⟩ := psiZeroLo_inside hc (by linarith) (by linarith)
+  obtain ⟨cv, hc, hin, hD⟩ := psiZeroBisectPoint_spec n hw hB
   have : NeZero (n.log2 + w + 64) := ⟨by omega⟩
-  exact psiZeroAround_spec hc hin (digammaEncl_spec hc hpos hneg _ (by omega) hD)
+  exact psiZeroAround_spec hc hin hD
 
 /-- A narrow enclosure has width at most `2^(−⌊w/2⌋)`. -/
 theorem psiZeroNarrow_spec {b : Encl} {x : ℝ} (hb : IsEncl b x) {w : ℕ}
@@ -624,7 +641,7 @@ theorem psiZeroFallback_conv (n : ℕ) {ε : ℝ} (hε : 0 < ε) :
   have : NeZero (n.log2 + w + 64) := ⟨by omega⟩
   have hA := psiZeroAround_width hc hin hcvb hl hh h1 h2 hδ (P := n.log2 + w + 64)
   refine ⟨_, ?_, hA.mono ?_⟩
-  · unfold psiZeroFallback
+  · unfold psiZeroFallback psiZeroBisectPoint
     rw [hB, Option.map_some]
   · have hle : (1 / 2 : ℝ) ^ (n.log2 + w + 64) ≤ (1 / 2 : ℝ) ^ w :=
       pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)

@@ -9757,6 +9757,11 @@ psi zeros".  `gammaExtremumPrecRound n p mode`, `gammaExtremum n p`
 the poles `−n` and `−n + 1` for `n ≥ 1` (DLMF Table 5.4.1; the test values agree with its
 fifteen digits for `n = 0, …, 10`).
 
+* **Replaced 2026-12-30**: the zero is found to half the working precision, as a float `c`, and
+  `Γ(c)` is one call of `gammaPrecRound` (`gamma_near_psiZeroAt`: `|Γ(xₙ)|` is between
+  `(1 − r²) |Γ(c)|` and `|Γ(c)|` when `|ψ(c)|` and `|c − xₙ|` are at most `r`); see
+  `AzBigExpFloat/GammaExtremum.lean`.  The next three points and the timings describe the
+  first version.
 * **The argument is an enclosure, not a float.**  The pieces of `Γ` at a rational already
   work on enclosures (`coreConv_pos`, `coreConv_reflect`), but they want an enclosure of
   relative width `6 · 2^(−w−32)` at *every* level, and the convergence of `psiZeroEncl` has

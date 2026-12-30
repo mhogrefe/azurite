@@ -14,15 +14,15 @@ public import Azurite.AzBigExpFloat.PsiZero
 @[expose] public section
 
 /-!
-## A search with a certificate, and the tight enclosures of the zeros of `ψ`
+## A search with a certificate, and points near the zeros of `ψ`
 
 `searchCertified c w₀ h` returns the first answer among `c (w₀)`, `c (2 w₀)`, `c (4 w₀)`, …;
 the certificate `h` says that there is one, so the search needs no fuel.
 
-`psiZeroTightAt n V w` is the enclosure of the `n`-th zero of `ψ` at Ziv level `w` when it is
-narrower than `2^(−V)`.  The search over the levels (`psiZeroEnclAt`,
-`AzBigExpFloat/GammaExtremum.lean`) is certified by `psiZeroTightAt_exists`
-(`Equiv/GammaExtremumCertificate.lean`): the enclosures converge.
+`psiZeroPointAt n V w` is a float `c` near the `n`-th zero `xₙ` of `ψ` found at Ziv level `w`,
+accepted when the enclosure of `ψ(c)` shows that `|ψ(c)|` and `|c − xₙ|` are both at most
+`2^(−V)`.  The search over the levels (`psiZeroPoint`, `AzBigExpFloat/GammaExtremum.lean`) is
+certified by `psiZeroPointAt_exists` (`Equiv/GammaExtremumCertificate.lean`).
 -/
 
 namespace Azurite.AzBigExpFloat
@@ -51,9 +51,18 @@ where
       · rw [heq, hr] at hspec; exact Bool.false_ne_true hspec
     omega
 
-/-- The enclosure of the `n`-th zero of `ψ` at Ziv level `w`, when it is narrower than
-`2^(−V)`. -/
-def psiZeroTightAt (n V w : Nat) : Option Encl :=
-  (psiZeroEncl n w).filter (psiZeroNarrow · (2 * V))
+/-- Does the enclosure `D` of `ψ(c)` show that `|ψ(c)|` and `|c − xₙ|` are at most `2^(−V)`?
+The distance is at most `max |D|` (`4 max |D|` for `n = 0`), as in `psiZeroAround`. -/
+def psiZeroSmall (n V : Nat) (D : Encl) : Bool :=
+  le (maxOf D.2 (-D.1))
+    (powerOf2 (AzInt.ofInt (-(((if n = 0 then V + 2 else V) : Nat) : Int))))
+
+/-- A float within `2^(−V)` of the `n`-th zero of `ψ`, where `|ψ|` is at most `2^(−V)`, from Ziv
+level `w`: the unverified candidate if the enclosure of `ψ` there confirms it, else the last
+middle of the bisection if that is confirmed. -/
+def psiZeroPointAt (n V w : Nat) : Option AzBigExpFloat :=
+  match (psiZeroFastPoint n w).filter (fun r => psiZeroSmall n V r.2) with
+  | some r => some r.1
+  | none => ((psiZeroBisectPoint n w).filter (fun r => psiZeroSmall n V r.2)).map (·.1)
 
 end Azurite.AzBigExpFloat

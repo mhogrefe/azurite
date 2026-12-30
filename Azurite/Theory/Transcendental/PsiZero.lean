@@ -33,6 +33,12 @@ derivative:
 So a point `x` with a small residual is near the zero: `|x₀ − x| ≤ 4 |ψ(x)|` for `0 < x ≤ 2`
 (`abs_psiZeroAt_zero_sub_le`) and `|xₙ − x| ≤ |ψ(x)|` for `x` in `(−n, −n + 1)`
 (`abs_psiZeroAt_sub_le`).
+
+At such a point `Γ` is much closer to its extremum than the point is to the zero
+(`gamma_near_extremum`, `gamma_near_psiZeroAt`): the derivative of `ln |Γ|` is `ψ`, which is
+increasing and `0` at `xₙ`, so between `x` and `xₙ` it is at most `|ψ(x)|` in absolute value, and
+`0 ≤ ln |Γ(x)| − ln |Γ(xₙ)| ≤ |ψ(x)| |x − xₙ| ≤ r²` when both factors are at most `r`.  No bound
+of `Γ″` is needed.
 -/
 
 open Finset Set Filter Topology
@@ -152,5 +158,108 @@ theorem abs_psiZeroAt_sub_le {n : ℕ} (hn : 1 ≤ n) {x δ : ℝ}
   · have hs := psiR_sub_ge_neg hn hmem hx h
     rw [hz] at hs
     constructor <;> linarith
+
+/-- **`Γ` near a zero `x` of an increasing `ψ`**: if `|ψ(c)| ≤ r` and `|x − c| ≤ r`, then
+`(1 − r²) |Γ(c)| ≤ |Γ(x)| ≤ |Γ(c)|`, and `Γ` has the same sign at `c` and `x`. -/
+theorem gamma_near_extremum {a b x c r : ℝ} (hmono : MonotoneOn psiR (Ioo a b))
+    (hnp : ∀ t ∈ Ioo a b, ∀ m : ℕ, t ≠ -m) (hc : c ∈ Ioo a b) (hx : x ∈ Ioo a b)
+    (hx0 : psiR x = 0) (hψ : |psiR c| ≤ r) (hxc : |x - c| ≤ r) :
+    |Real.Gamma x| ≤ |Real.Gamma c| ∧ (1 - r ^ 2) * |Real.Gamma c| ≤ |Real.Gamma x| ∧
+      0 < Real.Gamma c * Real.Gamma x := by
+  have hr : 0 ≤ r := (abs_nonneg _).trans hψ
+  have hG : ∀ t ∈ Ioo a b, Real.Gamma t ≠ 0 := fun t ht => Real.Gamma_ne_zero (hnp t ht)
+  have hdG : ∀ t ∈ Ioo a b, HasDerivAt Real.Gamma (Real.Gamma t * psiR t) t := fun t ht =>
+    hasDerivAt_Gamma_real (ofReal_not_mem_gammaPoles (hnp t ht))
+  have hd : ∀ t ∈ Ioo a b, HasDerivAt (fun t => Real.log (Real.Gamma t)) (psiR t) t :=
+    fun t ht => by
+      have h := (hdG t ht).log (hG t ht)
+      rwa [mul_div_cancel_left₀ _ (hG t ht)] at h
+  have key : 0 ≤ Real.log (Real.Gamma c) - Real.log (Real.Gamma x) ∧
+      Real.log (Real.Gamma c) - Real.log (Real.Gamma x) ≤ r ^ 2 := by
+    obtain ⟨p1, p2⟩ := abs_le.mp hψ
+    obtain ⟨q1, q2⟩ := abs_le.mp hxc
+    rcases lt_trichotomy c x with h | h | h
+    · have hsub : Icc c x ⊆ Ioo a b := fun t ht =>
+        ⟨lt_of_lt_of_le hc.1 ht.1, lt_of_le_of_lt ht.2 hx.2⟩
+      obtain ⟨ξ, hξ, e⟩ := exists_hasDerivAt_eq_slope (fun t => Real.log (Real.Gamma t)) psiR h
+        (fun t ht => (hd t (hsub ht)).continuousAt.continuousWithinAt)
+        (fun t ht => hd t (hsub (Ioo_subset_Icc_self ht)))
+      have hξm := hsub (Ioo_subset_Icc_self hξ)
+      have h1 := hmono hc hξm hξ.1.le
+      have h2 := hmono hξm hx hξ.2.le
+      rw [hx0] at h2
+      rw [eq_div_iff (by linarith)] at e
+      constructor <;> nlinarith
+    · subst h
+      simp only [sub_self]
+      exact ⟨le_rfl, by positivity⟩
+    · have hsub : Icc x c ⊆ Ioo a b := fun t ht =>
+        ⟨lt_of_lt_of_le hx.1 ht.1, lt_of_le_of_lt ht.2 hc.2⟩
+      obtain ⟨ξ, hξ, e⟩ := exists_hasDerivAt_eq_slope (fun t => Real.log (Real.Gamma t)) psiR h
+        (fun t ht => (hd t (hsub ht)).continuousAt.continuousWithinAt)
+        (fun t ht => hd t (hsub (Ioo_subset_Icc_self ht)))
+      have hξm := hsub (Ioo_subset_Icc_self hξ)
+      have h1 := hmono hx hξm hξ.1.le
+      have h2 := hmono hξm hc hξ.2.le
+      rw [hx0] at h1
+      rw [eq_div_iff (by linarith)] at e
+      constructor <;> nlinarith
+  obtain ⟨k1, k2⟩ := key
+  have hc0 : 0 < |Real.Gamma c| := abs_pos.mpr (hG c hc)
+  have hx1 : 0 < |Real.Gamma x| := abs_pos.mpr (hG x hx)
+  refine ⟨?_, ?_, ?_⟩
+  · rw [← Real.log_le_log_iff hx1 hc0, Real.log_abs, Real.log_abs]
+    linarith
+  · have h1 : Real.exp (-r ^ 2) * |Real.Gamma c| ≤ |Real.Gamma x| := by
+      rw [← Real.log_le_log_iff (by positivity) hx1, Real.log_mul (Real.exp_ne_zero _) hc0.ne',
+        Real.log_exp, Real.log_abs, Real.log_abs]
+      linarith
+    refine le_trans (mul_le_mul_of_nonneg_right ?_ hc0.le) h1
+    linarith [Real.add_one_le_exp (-r ^ 2)]
+  · -- a change of sign would give a zero of `Γ`
+    by_contra hneg
+    push Not at hneg
+    have hcont : ContinuousOn Real.Gamma (uIcc c x) := fun t ht =>
+      (hdG t (ordConnected_Ioo.uIcc_subset hc hx ht)).continuousAt.continuousWithinAt
+    have h0 : (0 : ℝ) ∈ uIcc (Real.Gamma c) (Real.Gamma x) := by
+      rw [Set.mem_uIcc]
+      rcases le_total (Real.Gamma c) 0 with h | h
+      · left
+        refine ⟨h, ?_⟩
+        by_contra hlt
+        push Not at hlt
+        have := mul_pos_of_neg_of_neg (lt_of_le_of_ne h (hG c hc)) hlt
+        linarith
+      · right
+        refine ⟨?_, h⟩
+        by_contra hlt
+        push Not at hlt
+        have := mul_pos (lt_of_le_of_ne h (hG c hc).symm) hlt
+        linarith
+    obtain ⟨t, ht, ht0⟩ := intermediate_value_uIcc hcont h0
+    exact hG t (ordConnected_Ioo.uIcc_subset hc hx ht) ht0
+
+/-- **`Γ` near its `n`-th extremum**: for `c` in the interval of `xₙ` with `|ψ(c)| ≤ r` and
+`|xₙ − c| ≤ r`, `(1 − r²) |Γ(c)| ≤ |Γ(xₙ)| ≤ |Γ(c)|`, with the same sign. -/
+theorem gamma_near_psiZeroAt {n : ℕ} {c r : ℝ} (h0 : n = 0 → 0 < c ∧ c ≤ 2)
+    (h1 : n ≠ 0 → c ∈ Ioo (-(n : ℝ)) (-(n : ℝ) + 1)) (hψ : |psiR c| ≤ r)
+    (hxc : |psiZeroAt n - c| ≤ r) :
+    |Real.Gamma (psiZeroAt n)| ≤ |Real.Gamma c| ∧
+      (1 - r ^ 2) * |Real.Gamma c| ≤ |Real.Gamma (psiZeroAt n)| ∧
+      0 < Real.Gamma c * Real.Gamma (psiZeroAt n) := by
+  by_cases hn : n = 0
+  · subst hn
+    obtain ⟨c0, c2⟩ := h0 rfl
+    rw [psiZeroAt_zero] at hxc ⊢
+    obtain ⟨z1, z2, hz⟩ := psiZeroPos_spec
+    refine gamma_near_extremum (a := 0) (b := 3) (psiR_mono.mono fun t ht => ht.1) (fun t ht m h => ?_)
+      ⟨c0, by linarith⟩ ⟨by linarith, by linarith⟩ hz hψ hxc
+    have : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+    linarith [ht.1]
+  · have hn1 : 1 ≤ n := by omega
+    rw [psiZeroAt_of_pos hn1] at hxc ⊢
+    obtain ⟨hmem, hz⟩ := psiZero_spec hn1
+    exact gamma_near_extremum (psiR_strictMonoOn hn1).monotoneOn
+      (fun t ht => not_neg_nat_of_mem_Ioo ht) (h1 hn) hmem hz hψ hxc
 
 end Azurite
