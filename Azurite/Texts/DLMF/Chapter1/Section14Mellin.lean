@@ -548,7 +548,7 @@ theorem dlmf_1_14_36_of_right {f g : ℝ → ℂ} {σ : ℝ} (hf : MellinConverg
     have : ∀ t : ℝ, F t x =
         ((x * y : ℝ) : ℂ) ^ (-((σ : ℂ) + t * I)) * mellin g (σ + t * I) * f x := fun t => by
       simp only [hF, hP, hQ, hR]
-      rw [ofReal_mul, mul_cpow_ofReal_nonneg hx.le hy.le, neg_add, cpow_add _ _ hx0]
+      rw [ofReal_mul, ofReal_mul_cpow hx.le, neg_add, cpow_add _ _ hx0]
       ring
     simp_rw [this]
     rw [integral_mul_const, mul_comm y x, ← hinv, mellinInv]

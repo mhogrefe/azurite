@@ -248,7 +248,7 @@ theorem minimax_exists (f : C(Icc a b, ℝ)) (n : ℕ) : ∃ p, IsMinimax f n p 
   have : FiniteDimensional ℝ S := Module.Finite.map _ L
   have : ProperSpace S := FiniteDimensional.proper_real S
   set g : S → ℝ := fun s => ‖f - (s : C(Icc a b, ℝ))‖
-  have hg : Continuous g := (continuous_const.sub continuous_subtype_val).norm
+  have hg : Continuous g := (continuous_const.sub continuous_subtypeVal).norm
   obtain ⟨s0, -, hmin⟩ := (isCompact_closedBall (0 : S) (2 * ‖f‖)).exists_isMinOn
     ⟨0, Metric.mem_closedBall_self (by positivity)⟩ hg.continuousOn
   have hglob : ∀ s : S, g s0 ≤ g s := by
@@ -309,7 +309,7 @@ theorem minimax_extremal {f : C(Icc a b, ℝ)} {n : ℕ} {p : ℝ[X]} (hab : a �
   have hqZ : ∀ x ∈ Z, q.eval (x : ℝ) = ε x := fun x hx =>
     Lagrange.eval_interpolate_at_node _ hinj ((Set.Finite.mem_toFinset hZfin).mpr hx)
   set h : Icc a b → ℝ := fun x => ε x - q.eval (x : ℝ)
-  have hh : Continuous h := hε.sub ((q.continuous).comp continuous_subtype_val)
+  have hh : Continuous h := hε.sub ((q.continuous).comp continuous_subtypeVal)
   -- the bound away from the extremal set
   set K := {x : Icc a b | E ≤ |h x|}
   have hKc : IsCompact K := (isClosed_le continuous_const hh.abs).isCompact
@@ -335,7 +335,7 @@ theorem minimax_extremal {f : C(Icc a b, ℝ)} {n : ℕ} {p : ℝ[X]} (hab : a �
   have hbetter : minimaxErr f (p + C lam * q) < E := by
     rw [minimaxErr, ContinuousMap.norm_lt_iff_of_nonempty]
     intro x
-    simp only [ContinuousMap.sub_apply, polyOn_apply, eval_add, eval_mul, eval_C,
+    simp only [sub_apply, polyOn_apply, eval_add, eval_mul, eval_C,
       Real.norm_eq_abs]
     rw [show f x - (p.eval (x : ℝ) + lam * q.eval (x : ℝ)) = ε x - lam * q.eval (x : ℝ) by
       simp only [ε]; ring]
@@ -389,7 +389,7 @@ theorem minimax_unique {f : C(Icc a b, ℝ)} {n : ℕ} {p q : ℝ[X]} (hab : a <
     have h1 := abs_err_le f p x
     have h2 := abs_err_le f q x
     rw [← hE] at h2
-    simp only [ContinuousMap.sub_apply, polyOn_apply, Real.norm_eq_abs, r, eval_mul, eval_C,
+    simp only [sub_apply, polyOn_apply, Real.norm_eq_abs, r, eval_mul, eval_C,
       eval_add]
     rw [show f x - 1 / 2 * (p.eval (x : ℝ) + q.eval (x : ℝ)) =
       ((f x - p.eval (x : ℝ)) + (f x - q.eval (x : ℝ))) / 2 by ring]

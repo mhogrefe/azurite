@@ -76,6 +76,8 @@ import Mathlib.Algebra.MvPolynomial.Funext
 import Mathlib.Topology.Algebra.MvPolynomial
 import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+import Mathlib.Topology.Baire.LocallyCompactRegular
+import Mathlib.Topology.Baire.CompleteMetrizable
 
 set_option linter.all false -- as in the upstream build
 

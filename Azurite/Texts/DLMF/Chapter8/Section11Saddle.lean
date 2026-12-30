@@ -386,7 +386,7 @@ theorem pow_mul_exp_div_factorial_le {x : ℝ} (hx : 0 ≤ x) (n : ℕ) :
     ((n : ℝ) * x) ^ n * Real.exp (-((n : ℝ) * x)) / n ! ≤ (x * Real.exp (1 - x)) ^ n := by
   have h := Real.pow_div_factorial_le_exp (n : ℝ) (Nat.cast_nonneg n) n
   have hf : (0 : ℝ) < n ! := by exact_mod_cast Nat.factorial_pos n
-  rw [mul_pow, mul_pow, ← Real.exp_nat_mul]
+  rw [mul_pow, mul_pow, ← Real.exp_natCast_mul]
   have he : Real.exp ((n : ℝ) * (1 - x)) = Real.exp (n : ℝ) * Real.exp (-((n : ℝ) * x)) := by
     rw [← Real.exp_add]; ring_nf
   rw [he]

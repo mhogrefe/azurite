@@ -152,8 +152,8 @@ lemma point {σ : Type} [Finite σ] (z : σ → ℂ) {P : MvPolynomial σ qbar} 
       aeval ψ P ≠ 0 := by
   by_contra! H
   apply hP
-  have := RingHom.ker_isPrime (aeval (R := qbar) z)
-  have : P ∈ vanishingIdeal qbar (zeroLocus qbar (RingHom.ker (aeval (R := qbar) z))) :=
+  have := RingHom.ker_isPrime (aeval (R := qbar) z).toRingHom
+  have : P ∈ vanishingIdeal qbar (zeroLocus qbar (RingHom.ker (aeval (R := qbar) z).toRingHom)) :=
     fun ψ hψ => H ψ fun Q hQ => hψ Q (RingHom.mem_ker.mpr hQ)
   rwa [IsPrime.vanishingIdeal_zeroLocus, RingHom.mem_ker] at this
 

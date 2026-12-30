@@ -413,7 +413,7 @@ theorem dlmf_4_20_14 {a : ℂ} (ha : a ≠ 0) {D : Set ℂ} (hD : IsOpen D) (hDc
     have hgz : g z = -exp (2 * I * θ) := by
       rw [hC z hz, hθ, mul_add, exp_add, hEc]; ring_nf
     have hE := exp_ne_zero (I * θ)
-    have hsq : exp (2 * I * θ) = exp (I * θ) ^ 2 := by rw [← exp_nat_mul]; ring_nf
+    have hsq : exp (2 * I * θ) = exp (I * θ) ^ 2 := by rw [← exp_natCast_mul]; ring_nf
     have hEn : exp (-I * θ) = (exp (I * θ))⁻¹ := by rw [neg_mul, exp_neg]
     have hcos : cos θ = (exp (I * θ) + (exp (I * θ))⁻¹) / 2 := by rw [dlmf_4_14_2, hEn]
     have hsin : sin θ = (exp (I * θ) - (exp (I * θ))⁻¹) / (2 * I) := by rw [dlmf_4_14_1, hEn]

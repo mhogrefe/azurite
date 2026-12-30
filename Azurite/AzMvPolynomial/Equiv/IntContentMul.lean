@@ -140,7 +140,7 @@ theorem redp_eq_zero_iff {p : ℕ} (Q : MvPolynomial (Fin n) ℤ) :
     redp p Q = 0 ↔ ∀ f, (p : ℤ) ∣ Q.coeff f := by
   rw [redp, MvPolynomial.ext_iff]
   refine forall_congr' (fun f => ?_)
-  rw [MvPolynomial.coeff_map, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+  rw [MvPolynomial.coeff_map, AddMonoidAlgebra.coeff_zero, zero_apply]
   exact ZMod.intCast_zmod_eq_zero_iff_dvd _ _
 
 /-- **The core bridge (content ↔ vanishing mod `p`).** -/

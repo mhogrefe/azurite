@@ -201,7 +201,7 @@ theorem natCast_add_cpow_div (β : ℂ) {n : ℕ} (hn : 1 ≤ n) (k s : ℕ) :
     push_cast
     ring
   have hyC : (((1 + k / n : ℝ)) : ℂ) ≠ 0 := ofReal_ne_zero.mpr hy0.ne'
-  rw [hcast, hy, mul_cpow_ofReal_nonneg hn0.le hy0.le, cpow_sub _ _ hyC, cpow_natCast, mul_pow,
+  rw [hcast, hy, ofReal_mul_cpow hn0.le, cpow_sub _ _ hyC, cpow_natCast, mul_pow,
     ofReal_natCast]
   have hys : (((1 + k / n : ℝ)) : ℂ) ^ s ≠ 0 := pow_ne_zero _ hyC
   rw [inv_pow]

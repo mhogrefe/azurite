@@ -20,6 +20,7 @@ module
 public import Azurite.Theory.OddZeta.Curves.Paths.GalExists
 public import Azurite.Theory.OddZeta.Deep.Lisse.EtGalois
 public import Azurite.Theory.OddZeta.Fields.Automorphism
+public import Mathlib.RingTheory.Finiteness.Nakayama
 
 set_option linter.all false -- as in the upstream build
 
@@ -99,7 +100,7 @@ private lemma saturated [Algebra.FiniteType k A] (e : ℂ ⊗[k] A) (he : IsIdem
     (IsNoetherian.noetherian _) h
   simp only [smul_eq_mul] at g
   have t (σ) : twist σ r ∈ satIdeal e := by
-    have : satIdeal e ≤ Ideal.comap (twist σ) (satIdeal e) := by
+    have : satIdeal e ≤ Ideal.comap (twist σ).toRingHom (satIdeal e) := by
       apply Ideal.span_le.mpr
       rintro _ ⟨τ, rfl⟩
       change twist σ (twist τ e) ∈ satIdeal e
@@ -283,6 +284,7 @@ lemma realize {I : Type} [Finite I] (r : Γ x →* Equiv.Perm I) (hc : IsLocally
   refine ⟨B, (e.trans (cmp x B)).symm, fun g u => ?_⟩
   change e.symm (g.trSol _) = r g (e.symm ((cmp x B).symm u))
   erw [Equiv.symm_apply_eq, ← h, Equiv.apply_symm_apply]
+  rfl
 
 end Et
 
@@ -412,6 +414,7 @@ lemma move_mul (g h : Pair x) (B) : (g.mul h).move B = g.move B * h.move B := by
       (Sol.conj g.σ g.fix (Sol.conj h.σ h.fix u)) =
     B.tr g.p (Sol.conj g.σ g.fix (B.tr h.p _))
   rw [B.tr_trans, (ProPath.galRel ..).tr_conj]
+  rfl
 
 end Pair
 

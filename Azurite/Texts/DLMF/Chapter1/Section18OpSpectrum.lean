@@ -158,7 +158,7 @@ theorem spectrumDLMF_bounded (A : V →L[ℂ] V) :
     IsClosed (spectrumDLMF ((A : V →ₗ[ℂ] V).toPMap ⊤)) ∧
       Bornology.IsBounded (spectrumDLMF ((A : V →ₗ[ℂ] V).toPMap ⊤)) := by
   rw [spectrumDLMF_toPMap]
-  exact ⟨(spectrum.isCompact A).isClosed, (spectrum.isCompact A).isBounded⟩
+  exact ⟨(spectrum.isCompact ℂ A).isClosed, (spectrum.isCompact ℂ A).isBounded⟩
 
 /-! ### Symmetric and self-adjoint operators -/
 

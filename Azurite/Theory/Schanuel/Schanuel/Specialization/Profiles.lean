@@ -227,7 +227,7 @@ lemma Punct.growth (hz : Punct S z) (n : ℕ) :
       rw [Real.exp_neg]
       exact inv_anti₀ (Real.exp_pos _) hi
     _ ≤ _ := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hi0)
 
 lemma inj_alongArc

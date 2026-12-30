@@ -105,7 +105,7 @@ theorem isSemialgebraicSet_predReal (P : Fin k → MvPolynomial (Fin (k + 1)) (R
           (∀ a, packR m u a ≠ 0) ∧
           (∀ a b, a ≠ b →
             ∃ j l : Fin (k + 1), packR m u a j * packR m u b l ≠ packR m u a l * packR m u b j) ∧
-          (∀ a (i' : Fin k), aeval u (bind₁ (jointSubstMap m i a) (homotopyJointPoly P d i')) = 0)}} := by
+          (∀ a (i' : Fin k), aeval u (aeval (jointSubstMap (R := R) m i a) (homotopyJointPoly P d i')) = 0)}} := by
   have hC := isSemialgebraicSetC_predC m P d i
   rw [IsSemialgebraicSetC] at hC
   exact IsSemialgebraicSet.comap (packReindex m) hC
@@ -120,7 +120,7 @@ theorem mem_predReal_iff (P : Fin k → MvPolynomial (Fin (k + 1)) (Ri R)) (d : 
           (∀ a, packR m u a ≠ 0) ∧
           (∀ a b, a ≠ b →
             ∃ j l : Fin (k + 1), packR m u a j * packR m u b l ≠ packR m u a l * packR m u b j) ∧
-          (∀ a (i' : Fin k), aeval u (bind₁ (jointSubstMap m i a) (homotopyJointPoly P d i')) = 0)}}
+          (∀ a (i' : Fin k), aeval u (aeval (jointSubstMap (R := R) m i a) (homotopyJointPoly P d i')) = 0)}}
       ↔ RepsValid m P d i (realEquiv.symm ζ) (repsFromY m y) := by
   classical
   simp only [Set.mem_ofPred_eq]
@@ -265,7 +265,7 @@ theorem isSemialgebraicSetRP_repsValidAt (P : Fin k → MvPolynomial (Fin (k + 1
               (∀ a, packR m u a ≠ 0) ∧
               (∀ a b, a ≠ b →
                 ∃ j l : Fin (k + 1), packR m u a j * packR m u b l ≠ packR m u a l * packR m u b j) ∧
-              (∀ a (i' : Fin k), aeval u (bind₁ (jointSubstMap m i a) (homotopyJointPoly P d i')) = 0)}}} := by
+              (∀ a (i' : Fin k), aeval u (aeval (jointSubstMap (R := R) m i a) (homotopyJointPoly P d i')) = 0)}}} := by
     ext v
     simp only [Set.mem_ofPred_eq]
     rw [repsValidAt_chartMap_iff,

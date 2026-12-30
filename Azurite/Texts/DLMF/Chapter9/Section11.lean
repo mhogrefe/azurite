@@ -108,7 +108,7 @@ theorem dlmf_9_11_1_examples (z : ℂ) :
     simpa only [mul_comm _ u] using this
   have pw : ∀ θ : ℂ, θ * 3 = 2 * π * I ∨ θ * 3 = -(2 * π * I) → cexp θ ^ 3 = 1 := by
     intro θ hθ
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     rcases hθ with h | h
     · rw [show ((3 : ℕ) : ℂ) * θ = θ * 3 by push_cast; ring, h, Complex.exp_two_pi_mul_I]
     · rw [show ((3 : ℕ) : ℂ) * θ = θ * 3 by push_cast; ring, h, Complex.exp_neg,

@@ -81,7 +81,7 @@ theorem errE_radArc_bound {n : ℕ} (hn : 1 ≤ n) : ∃ K₀ C₁ C₂ Cβ Cδ 
   set M := Real.exp (4 * ν * r₁ ^ 2)
   have hM1 : 1 ≤ M := Real.one_le_exp (by positivity)
   have hM8 : M ^ 2 ≤ Real.exp 8 := by
-    rw [← Real.exp_nat_mul]; exact Real.exp_le_exp.2 (by push_cast; nlinarith)
+    rw [← Real.exp_natCast_mul]; exact Real.exp_le_exp.2 (by push_cast; nlinarith)
   have hz2 : z 2 = (r₁ : ℂ) := radArc_of_two_le le_rfl
   have hPB' := hPB hνpos hn Λ (hasDerivAt_radArc r₀ r₁ θ₀) (continuous_deriv_radArc r₀ r₁ θ₀)
     (UpPt.radArc h0 h h1 hθ0 hθπ) (T := 2) (by norm_num)

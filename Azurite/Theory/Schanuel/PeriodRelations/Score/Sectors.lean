@@ -188,7 +188,7 @@ lemma Bid.bound (h : Bid v L T s r) {b} (hb : ∀ x, T x ≠ 0 → s x ≤ b) :
     r ≤ v.ρ L T * Real.exp b := by
   obtain ⟨hr,n,hn,hb'⟩ := h
   apply (pow_le_pow_iff_left₀ hr (mul_nonneg (v.nonneg ..) (Real.exp_pos _).le) hn.ne').mp
-  rw [mul_pow, ← v.pow, ← Real.exp_nat_mul]
+  rw [mul_pow, ← v.pow, ← Real.exp_natCast_mul]
   apply hb'.bound
   intro x hx
   simpa using (Finset.sum_le_sum fun i hi => hb _ (Finset.prod_ne_zero_iff.mp hx i hi))
@@ -606,7 +606,7 @@ theorem fee_le_iff_sector_map (hs : IsScore L s) (hT : T ≠ 0)
     exact iff_of_true (by positivity) (by simp)
   · have hp : 0 < v.ρ ((L.map f).pow n) (piece q T) :=
       zero_lt_one.trans_le (v.one_le _ h)
-    rw [imp_iff_right h, ← Real.exp_nat_mul, ← Real.log_le_log_iff (by positivity)
+    rw [imp_iff_right h, ← Real.exp_natCast_mul, ← Real.log_le_log_iff (by positivity)
       (Real.exp_pos _), Real.log_mul hp.ne' (Real.exp_pos _).ne', Real.log_exp, Real.log_exp]
 
 theorem fee_le_iff_sector (hs : IsScore A s) (hT : T ≠ 0) :

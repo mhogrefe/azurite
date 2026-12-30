@@ -36,7 +36,7 @@ theorem norm_lambert_coeff_le (n : ℕ) (z : ℂ) : ‖(n ! : ℂ)⁻¹ * z ^ n 
     exact pow_le_pow_right₀ (by exact_mod_cast hn) (by omega)
   have h2 : (n : ℝ) ^ n / n ! ≤ 3 ^ n := by
     refine (Real.pow_div_factorial_le_exp (n : ℝ) (by positivity) n).trans ?_
-    rw [show (n : ℝ) = n * 1 by ring, Real.exp_nat_mul]
+    rw [show (n : ℝ) = n * 1 by ring, Real.exp_natCast_mul]
     exact pow_le_pow_left₀ (Real.exp_pos 1).le (by linarith [Real.exp_one_lt_d9]) n
   have hf : (0 : ℝ) < n ! := by exact_mod_cast n.factorial_pos
   rw [norm_mul, norm_mul, norm_inv, Complex.norm_natCast, norm_pow, one_mul, mul_pow]
@@ -100,7 +100,7 @@ theorem abs_im_lambertW_sub_le {z : ℂ} (hz : 6 * ‖z‖ ≤ 1 / 2) (N : ℕ) 
         = ((((n + 1) ! : ℝ)⁻¹ * (-((n + 1 : ℕ) : ℝ)) ^ n : ℝ) : ℂ) * z ^ (n + 1) by push_cast; ring, Complex.im_ofReal_mul]
     have hc : ((n + 1) ! : ℝ)⁻¹ * ((n + 1 : ℕ) : ℝ) ^ n * ((n + 1 : ℕ) : ℝ) ≤ 3 ^ (n + 1) := by
       have := (Real.pow_div_factorial_le_exp (((n + 1 : ℕ) : ℝ)) (by positivity) (n + 1))
-      rw [show Real.exp ((n + 1 : ℕ) : ℝ) = Real.exp 1 ^ (n + 1) by rw [← Real.exp_nat_mul, mul_one]] at this
+      rw [show Real.exp ((n + 1 : ℕ) : ℝ) = Real.exp 1 ^ (n + 1) by rw [← Real.exp_natCast_mul, mul_one]] at this
       calc _ = ((n + 1 : ℕ) : ℝ) ^ (n + 1) / (n + 1) ! := by rw [pow_succ]; ring
         _ ≤ _ := this.trans (pow_le_pow_left₀ (Real.exp_pos 1).le (by linarith [Real.exp_one_lt_d9]) _)
     rw [e, Real.norm_eq_abs, abs_mul, abs_mul, abs_pow, abs_neg, abs_of_nonneg (by positivity : (0 : ℝ) ≤ ((n + 1) ! : ℝ)⁻¹),

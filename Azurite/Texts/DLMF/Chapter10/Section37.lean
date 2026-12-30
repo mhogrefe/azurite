@@ -210,7 +210,7 @@ theorem norm_besselK_lt_neg_I {ν μ : ℝ} (hν : 0 ≤ ν) (h : ν < μ) {x : 
   have hπ := Real.pi_pos
   have hz0 : -I * (x : ℂ) ≠ 0 := mul_ne_zero (neg_ne_zero.2 I_ne_zero) (ofReal_ne_zero.2 hx.ne')
   have ha : arg (-I * (x : ℂ)) ≤ π / 2 := by
-    rw [mul_comm, arg_real_mul _ hx, arg_neg_I]; linarith
+    rw [mul_comm, arg_ofReal_mul hx _, arg_neg_I]; linarith
   have e : I * (-I * (x : ℂ)) = x := by linear_combination (-(x : ℂ)) * I_sq
   rw [(norm_besselI_besselK ν hz0 ha).2, (norm_besselI_besselK μ hz0 ha).2, e]
   refine mul_lt_mul_of_pos_left ?_ (by positivity)
@@ -242,7 +242,7 @@ theorem dlmf_10_37_1 {ν μ : ℝ} (hν : 0 ≤ ν) (h : ν < μ) {z : ℂ} (hz0
   · have e : z = conj (-I * (z.im : ℂ)) := Complex.ext (by simp [← hre]) (by simp)
     have h0 : -I * (z.im : ℂ) ≠ 0 := mul_ne_zero (neg_ne_zero.2 I_ne_zero) (ofReal_ne_zero.2 hi.ne')
     have ha : arg (-I * (z.im : ℂ)) ≠ π := by
-      rw [mul_comm, arg_real_mul _ hi, arg_neg_I]; linarith
+      rw [mul_comm, arg_ofReal_mul hi _, arg_neg_I]; linarith
     rw [e, norm_besselK_conj ν ha h0, norm_besselK_conj μ ha h0]
     exact norm_besselK_lt_neg_I hν h hi
 

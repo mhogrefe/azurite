@@ -108,7 +108,7 @@ theorem mehta_scaled_integrand {L : ℕ} (hL : 0 < L) (c : ℂ) (s : Fin n → �
     unfold halfVec
     rw [vandermondeDelta_const_add, vandermondeDelta_smul, abs_mul, abs_pow, abs_inv,
       abs_of_pos hρ, inv_pow, Complex.ofReal_mul,
-      Complex.mul_cpow_ofReal_nonneg (inv_nonneg.mpr (by positivity)) (abs_nonneg _),
+      Complex.ofReal_mul_cpow (inv_nonneg.mpr (by positivity)),
       ofReal_inv_cpow (by positivity), ofReal_pow_cpow_real hρ, mul_neg]
   rw [selbergF, h2, h3, mehtaApprox]
   ring

@@ -97,12 +97,12 @@ theorem countFactor_factorization (p : UInt64) (hp : Nat.Prime p.toNat) (n : AzN
     rw [hval, Nat.factorization_mul (pow_ne_zero _ hp.ne_zero) hmN, hp.factorization_pow]
   have hmp : m.factorization p.toNat = 0 := Nat.factorization_eq_zero_of_not_dvd hndvd
   constructor
-  · rw [hfact, Finsupp.add_apply, Finsupp.single_eq_same, hmp, Nat.add_zero]
+  · rw [hfact, add_apply, Finsupp.single_eq_same, hmp, Nat.add_zero]
   · ext r
     by_cases hr : r = p.toNat
     · rw [hr, Finsupp.erase_same, hmp]
-    · rw [Finsupp.erase_ne hr, hfact, Finsupp.add_apply, Finsupp.single_apply,
-        ite_eq_right (Ne.symm hr), Nat.zero_add]
+    · rw [Finsupp.erase_ne hr, hfact, add_apply, Finsupp.single_apply,
+        ite_eq_right hr, Nat.zero_add]
 
 /-! ### The table -/
 
@@ -136,8 +136,9 @@ theorem factorization_tableProd (T : List (UInt64 × Nat))
       obtain ⟨y, hy, hy0⟩ := hx
       exact pow_ne_zero _ (ht y hy).1.ne_zero hy0
     rw [List.map_cons, List.prod_cons,
-      Nat.factorization_mul (pow_ne_zero _ hpm.1.ne_zero) hprod_ne, Finsupp.add_apply,
+      Nat.factorization_mul (pow_ne_zero _ hpm.1.ne_zero) hprod_ne, add_apply,
       hpm.1.factorization_pow, Finsupp.single_apply, ih ht, tableMult]
+    simp only [eq_comm]
 
 /-- `tableMult` vanishes off the table's primes. -/
 theorem tableMult_of_not_mem (T : List (UInt64 × Nat)) (r : ℕ)
@@ -264,7 +265,7 @@ theorem dvd_pow_iff (D B L : ℕ) (hD : D ≠ 0) (hB : B ≠ 0) :
     D ∣ B ^ L ↔ ∀ r, D.factorization r ≤ L * B.factorization r := by
   rw [← Nat.factorization_le_iff_dvd hD (pow_ne_zero _ hB), Nat.factorization_pow,
     Finsupp.le_def]
-  simp only [Finsupp.smul_apply, smul_eq_mul]
+  simp only [smul_apply, smul_eq_mul]
 
 /-- The core of both specifications: `lengthAfterPoint b q = some L` iff `L` is the least
 exponent with `q.den ∣ b^L`, and `= none` iff there is none. -/

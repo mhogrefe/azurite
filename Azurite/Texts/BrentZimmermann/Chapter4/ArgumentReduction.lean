@@ -100,7 +100,7 @@ theorem sin_add_pi_div_two' (x : ℝ) : sin (x + π / 2) = cos x := sin_add_pi_d
 
 /-- Multiplicative reduction by `2^k` for the exponential: `exp x = (exp (x / 2^k))^(2^k)`. -/
 theorem exp_eq_pow_two_pow (x : ℝ) (k : ℕ) : exp x = exp (x / 2 ^ k) ^ (2 ^ k) := by
-  rw [← exp_nat_mul]
+  rw [← exp_natCast_mul]
   congr 1
   push_cast
   field_simp

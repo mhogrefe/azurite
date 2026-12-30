@@ -11,6 +11,7 @@ module
 
 public import Azurite.Texts.DLMF.Chapter5.Section14Anderson
 public import Mathlib.LinearAlgebra.Vandermonde
+public import Mathlib.Data.Fin.Tuple.Sort
 
 @[expose] public section
 
@@ -203,8 +204,7 @@ theorem ofReal_prod_cpow {ι : Type*} (u : Finset ι) {f : ι → ℝ} (hf : ∀
   | empty => simp
   | insert a u ha ih =>
     rw [prod_insert ha, prod_insert ha, Complex.ofReal_mul,
-      Complex.mul_cpow_ofReal_nonneg (hf a (mem_insert_self a u))
-        (prod_nonneg fun i hi => hf i (mem_insert_of_mem hi)),
+      Complex.ofReal_mul_cpow (hf a (mem_insert_self a u)),
       ih fun i hi => hf i (mem_insert_of_mem hi)]
 
 /-- The Selberg integrand `∏ tᵢ^{a−1}(1 − tᵢ)^{b−1} |Δ(t)|^{2c}`. -/

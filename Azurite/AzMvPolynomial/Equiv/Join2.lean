@@ -15,12 +15,12 @@ public import Azurite.AzMvPolynomial.Equiv.Bind2
 @[expose] public section
 
 /-!
-# Equivalence: `AzMvPolynomial.join₂` ↔ `MvPolynomial.join₂`
+# Equivalence: `AzMvPolynomial.join₂` ↔ `MvPolynomial.eval X`
 
 Since `join₂ = bind₂ id`, the equivalence follows directly from `toMvPoly_bind₂ `.
 The key relationship is:
 
-  `toMvPoly (p.join₂) = bind₂ toMvPolyRingHom (toMvPoly p)`
+  `toMvPoly (p.join₂) = eval₂Hom toMvPolyRingHom X (toMvPoly p)`
 
 where `toMvPolyRingHom` is `toMvPoly` viewed as a ring homomorphism from
 `AzMvPolynomial n R ord` to `MvPolynomial (Fin n) R`.
@@ -41,11 +41,11 @@ noncomputable def toMvPolyRingHom :
   map_add' := toMvPoly_add
   map_mul' := toMvPoly_mul
 
-/-- Forward: `toMvPoly (join₂ p) = bind₂ toMvPolyRingHom (toMvPoly p)`. -/
+/-- Forward: `toMvPoly (join₂ p) = eval₂Hom toMvPolyRingHom X (toMvPoly p)`. -/
 @[simp] theorem toMvPoly_join₂
     (p : AzMvPolynomial n (AzMvPolynomial n R ord) ord) :
     toMvPoly (p.join₂) =
-    (MvPolynomial.bind₂ toMvPolyRingHom) (toMvPoly p) := by
+    (MvPolynomial.eval₂Hom toMvPolyRingHom MvPolynomial.X) (toMvPoly p) := by
   unfold AzMvPolynomial.join₂
   rw [show (id : AzMvPolynomial n R ord → AzMvPolynomial n R ord) =
     (fun r => ofMvPoly (toMvPolyRingHom r)) from by
@@ -56,7 +56,7 @@ noncomputable def toMvPolyRingHom :
     (p : MvPolynomial (Fin n) (AzMvPolynomial n R ord)) :
     (AzMvPolynomial.ofMvPoly p :
       AzMvPolynomial n (AzMvPolynomial n R ord) ord).join₂ =
-    AzMvPolynomial.ofMvPoly ((MvPolynomial.bind₂ toMvPolyRingHom) p) :=
+    AzMvPolynomial.ofMvPoly ((MvPolynomial.eval₂Hom toMvPolyRingHom MvPolynomial.X) p) :=
   toMvPoly_injective (by rw [toMvPoly_join₂ ]; simp only [toMvPoly_ofMvPoly])
 
 end Azurite

@@ -360,12 +360,12 @@ theorem besselK_mul_boundary {μ ν : ℂ} (h : |(μ - ν).re| < 1) {x : ℝ} (h
       have harg : arg (((x * Real.sinh t : ℝ) : ℂ) * I) = (if 0 < t then π / 2 else -(π / 2) : ℝ) := by
         split_ifs with h0
         · have : 0 < x * Real.sinh t := mul_pos hx (Real.sinh_pos_iff.2 h0)
-          rw [arg_real_mul I this, arg_I]
+          rw [arg_ofReal_mul this I, arg_I]
         · have ht1 : t < 0 := lt_of_le_of_ne (not_lt.1 h0) ht0
           have : 0 < -(x * Real.sinh t) := by
             have := Real.sinh_neg_iff.2 ht1; nlinarith
           rw [show ((x * Real.sinh t : ℝ) : ℂ) * I = ((-(x * Real.sinh t) : ℝ) : ℂ) * -I by push_cast; ring,
-            arg_real_mul _ this, arg_neg_I]
+            arg_ofReal_mul this _, arg_neg_I]
       have t1 : Tendsto (fun θ : ℝ => arg ((x : ℂ) * Complex.cosh (t + θ * I))) (𝓝[<] (π / 2))
           (𝓝 (if 0 < t then π / 2 else -(π / 2) : ℝ)) := by
         rw [← harg]
@@ -395,9 +395,9 @@ theorem besselK_I_mul_pair (μ ν : ℂ) {x : ℝ} (hx : 0 < x) :
   have hπ := Real.pi_pos
   have hxc : (x : ℂ) ≠ 0 := ofReal_ne_zero.2 hx.ne'
   have a1 : arg (-I * (x : ℂ)) ≤ π / 2 := by
-    rw [mul_comm, arg_real_mul _ hx, arg_neg_I]; linarith
+    rw [mul_comm, arg_ofReal_mul hx _, arg_neg_I]; linarith
   have a2 : -(π / 2) < arg (I * (x : ℂ)) := by
-    rw [mul_comm, arg_real_mul _ hx, arg_I]; linarith
+    rw [mul_comm, arg_ofReal_mul hx _, arg_I]; linarith
   rw [(dlmf_10_27_8 μ (mul_ne_zero I_ne_zero hxc)).2 a2, (dlmf_10_27_8 ν (neg_I_mul_ne hxc)).1 a1,
     show -I * (I * (x : ℂ)) = x by linear_combination (-(x : ℂ)) * I_sq,
     show I * (-I * (x : ℂ)) = x by linear_combination (-(x : ℂ)) * I_sq]

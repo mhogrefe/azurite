@@ -45,7 +45,9 @@ theorem legendreExp_eq (p : ℕ) : ∀ (fuel m : ℕ),
   | zero => intro m; simp [legendreExp]
   | succ fuel ih =>
     intro m
-    rw [legendreExp, Finset.sum_range_succ', ih]
+    rw [legendreExp, Finset.sum_range_succ']
+    dsimp only
+    rw [ih]
     have hdiv : ∀ i, m / p ^ (i + 1 + 1) = m / p / p ^ (i + 1) := fun i => by
       rw [Nat.div_div_eq_div_mul, ← pow_succ']
     rw [Finset.sum_congr rfl (fun i _ => hdiv i), zero_add, pow_one]
@@ -60,6 +62,7 @@ theorem legendreExp_le (p : ℕ) (hp : 2 ≤ p) : ∀ (fuel m : ℕ), legendreEx
   | succ fuel ih =>
     intro m
     rw [legendreExp]
+    dsimp only
     split_ifs with h
     · exact Nat.zero_le _
     · have h1 := ih (m / p)

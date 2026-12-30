@@ -159,7 +159,7 @@ theorem isBranch_sqrt_of_E1 {f : ℂ → ℂ} {D : Set ℂ} (hf : IsBranch E1MV 
   · exact ((((dlmf_6_2_3_entire.differentiableOn).sub hfd).sub_const _).div_const 2).cexp
   · obtain ⟨L, hL, hv⟩ := hval z hz
     show exp ((ein z - f z - γ) / 2) ^ 2 = z
-    rw [← exp_nat_mul, hv]
+    rw [← exp_natCast_mul, hv]
     push_cast
     rw [show 2 * ((ein z - (ein z - L - γ) - γ) / 2) = L by ring, hL]
 

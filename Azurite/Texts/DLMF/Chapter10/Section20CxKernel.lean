@@ -100,7 +100,7 @@ theorem exp_neg_re_airyZeta_scaled {ν : ℝ} (hν : 0 < ν) {z : ℂ} (h : UpPt
 theorem arg_scaled_zeta_nonpos {ν : ℝ} (hν : 0 < ν) {z : ℂ} (h : UpPt z) :
     arg (((ν ^ (2 / 3 : ℝ) : ℝ) : ℂ) * zetaCut z) ≤ 0 := by
   have hc : 0 < ν ^ (2 / 3 : ℝ) := Real.rpow_pos_of_pos hν _
-  rw [Complex.arg_real_mul _ hc]
+  rw [Complex.arg_ofReal_mul hc _]
   rcases h with h | ⟨h0, h1, h2⟩
   · exact (Complex.arg_neg_iff.2 (zetaCut_im_neg h)).le
   · have hz : z = (z.re : ℂ) := Complex.ext (by simp) (by simp [h0])

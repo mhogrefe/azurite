@@ -11,6 +11,7 @@ module
 
 public import Azurite.Texts.BasuPollackRoy.Chapter2.Section2_3.OrderedFieldFormula
 public import Azurite.Texts.BasuPollackRoy.Chapter1.Section1_1.FieldFormula
+public import Mathlib.RingTheory.MvPolynomial.Tower
 
 @[expose] public section
 

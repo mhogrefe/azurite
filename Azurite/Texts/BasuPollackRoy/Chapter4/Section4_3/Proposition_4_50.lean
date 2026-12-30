@@ -79,9 +79,10 @@ theorem trace_pow_eq_sum_roots_pow {n : ℕ} {K : Type*} [Field K] [IsAlgClosed 
   set f : Module.End K (Fin n → K) := Matrix.toLin' A with hf
   -- `trace (A ^ m) = trace (f ^ m)`.
   have htrace : Matrix.trace (A ^ m) = LinearMap.trace K (Fin n → K) (f ^ m) := by
-    rw [← Matrix.trace_toLin'_eq (A ^ m), Matrix.toLin'_pow]
+    rw [← Matrix.trace_mulVecLin_eq (A ^ m), Matrix.mulVecLin_pow, hf,
+      Matrix.toLin'_apply']
   -- The charpoly of `f` is the charpoly of `A`.
-  have hcp : f.charpoly = A.charpoly := Matrix.charpoly_toLin' A
+  have hcp : f.charpoly = A.charpoly := Matrix.charpoly_mulVecLin A
   rw [htrace]
   -- The maximal generalized eigenspaces of `f` are independent and span everything.
   have hindep : iSupIndep f.maxGenEigenspace := f.independent_maxGenEigenspace

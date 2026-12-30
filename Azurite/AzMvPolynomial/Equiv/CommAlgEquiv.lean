@@ -103,14 +103,26 @@ def AzMvPolynomial.commAlgEquiv :
   map_mul' p q := by
     unfold AzMvPolynomial.commEquivFun
     rw [map_mul, map_mul, map_mul]
-  commutes' r := by
-    unfold AzMvPolynomial.commEquivFun
-    rw [AlgEquiv.commutes]
-    show (AzMvPolynomial.sumAlgEquiv (R := R) (m := n) (n := m) (ord := ord))
-          ((AzMvPolynomial.renameHom (R := R) (ord := ord)
-              (AzMvPolynomial.finAddSwap m n))
-            (AzMvPolynomial.C r : AzMvPolynomial (m+n) R ord)) = _
-    rw [AzMvPolynomial.renameHom_C]
-    exact AlgEquiv.commutes _ _
+  map_smul' r p := by
+    have hc : AzMvPolynomial.commEquivFun
+        (algebraMap R (AzMvPolynomial m (AzMvPolynomial n R ord) ord) r) =
+          algebraMap R (AzMvPolynomial n (AzMvPolynomial m R ord) ord) r := by
+      unfold AzMvPolynomial.commEquivFun
+      have hs (a b : ℕ) : AzMvPolynomial.sumAlgEquiv (R := R) (m := a) (n := b) (ord := ord)
+          (AzMvPolynomial.C r) =
+            algebraMap R (AzMvPolynomial a (AzMvPolynomial b R ord) ord) r := commutes_aux r
+      rw [(AlgEquiv.symm_apply_eq _).mpr (hs m n).symm]
+      show (AzMvPolynomial.sumAlgEquiv (R := R) (m := n) (n := m) (ord := ord))
+            ((AzMvPolynomial.renameHom (R := R) (ord := ord)
+                (AzMvPolynomial.finAddSwap m n))
+              (AzMvPolynomial.C r : AzMvPolynomial (m+n) R ord)) = _
+      rw [AzMvPolynomial.renameHom_C]
+      exact hs n m
+    have hm (a b : AzMvPolynomial m (AzMvPolynomial n R ord) ord) :
+        AzMvPolynomial.commEquivFun (a * b) =
+          AzMvPolynomial.commEquivFun a * AzMvPolynomial.commEquivFun b := by
+      unfold AzMvPolynomial.commEquivFun
+      rw [map_mul, map_mul, map_mul]
+    rw [Algebra.smul_def, hm, hc, ← Algebra.smul_def]
 
 end Azurite

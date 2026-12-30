@@ -187,7 +187,7 @@ theorem hasSum_sinh_div_sinh {a t : ℝ} (ht : 0 < t) :
       Real.exp (-(((2 * n + 1) * π - a) * t)) - Real.exp (-(((2 * n + 1) * π + a) * t)) := by
     intro n
     simp only [q]
-    rw [← Real.exp_nat_mul, sub_mul, ← Real.exp_add, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, sub_mul, ← Real.exp_add, ← Real.exp_add]
     ring_nf
   convert h using 1
   · funext n; rw [hterm]

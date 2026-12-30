@@ -151,7 +151,9 @@ private theorem support_card_sub_monomial (c : MvPolynomial (Fin n) R) (s : Fin 
     (hs : s ∈ c.support) :
     (c - monomial s (c.coeff s)).support.card < c.support.card := by
   have h_not_mem : s ∉ (c - monomial s (c.coeff s)).support := by
-    rw [mem_support_iff, not_not, coeff_sub, coeff_monomial, ite_eq_left rfl]; ring
+    rw [mem_support_iff, not_not, AddMonoidAlgebra.coeff_sub, sub_apply, coeff_monomial,
+      ite_eq_left rfl]
+    ring
   have h_sub : (c - monomial s (c.coeff s)).support ⊆ c.support.erase s := by
     intro t ht
     rw [Finset.mem_erase]; exact ⟨fun h => by subst h; exact h_not_mem ht,

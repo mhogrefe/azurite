@@ -341,7 +341,7 @@ theorem dlmf_10_13_8 (A B lam : ℂ) {n : ℕ} (hn : n ≠ 0) (k : ℤ) {z : ℂ
   have hμ : (μ / 2) ^ (n + n) = lam ^ (n + n) := by
     simp only [μ]
     rw [show 2 * lam * cexp (k * π * I / n) / 2 = lam * cexp (k * π * I / n) by ring, mul_pow,
-      ← Complex.exp_nat_mul]
+      ← Complex.exp_natCast_mul]
     have : ((n + n : ℕ) : ℂ) * (k * π * I / n) = k * (2 * π * I) := by
       push_cast; field_simp; ring
     rw [this, Complex.exp_int_mul_two_pi_mul_I, mul_one]

@@ -163,7 +163,7 @@ lemma ofRoot_eq (q : Sol ι C) (hq : q.restrict A = y) (hx : q P.x = τ) :
     ofRoot P y τ h = q := by
   subst hq hx
   let := (q.restrict A).toRingHom.toAlgebra
-  let f₂ : C →ₐ[A] ℂ := ⟨q.toRingHom, fun _ => rfl⟩
+  let f₂ : C →ₐ[A] ℂ := { toRingHom := q.toRingHom, commutes' := fun _ => rfl }
   have e : ofRootHom P _ _ h = f₂ := P.hom_ext (by rw [← ofRoot_apply, ofRoot_x]; rfl)
   exact Sol.ext fun c => (ofRoot_apply c).trans (DFunLike.congr_fun e c)
 

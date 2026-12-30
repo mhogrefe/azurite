@@ -124,7 +124,7 @@ theorem laurentCoeff_fourier (f : ℂ → ℂ) {ρ : ℝ} (hρ : 0 < ρ) (n : �
   have hρ0 : (ρ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hρ.ne'
   have he : cexp (θ * I) ≠ 0 := Complex.exp_ne_zero _
   have hexp : cexp (-(n * θ * I)) = (cexp (θ * I) ^ n)⁻¹ := by
-    rw [← Complex.exp_int_mul, ← Complex.exp_neg]
+    rw [← Complex.exp_intCast_mul, ← Complex.exp_neg]
     ring_nf
   rw [hexp, mul_zpow, zpow_add₀ hρ0, zpow_add₀ he, zpow_one, zpow_one]
   have : (2 * π * I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, I_ne_zero]

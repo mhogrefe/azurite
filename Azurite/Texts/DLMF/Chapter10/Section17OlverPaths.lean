@@ -109,7 +109,7 @@ theorem olverVar_integrand_linPath (w c : ℂ) (hc : ∀ s : ℝ, 1 + s * c ∈ 
     (m : ℝ) * Real.exp (-(m * (w + log (1 + s * c)).re)) * ‖c / (1 + s * c)‖ =
       m * Real.exp (-(m * w.re)) * ‖c‖ / ‖1 + s * c‖ ^ (m + 1) := by
   have hn : 0 < ‖1 + (s : ℂ) * c‖ := norm_pos_iff.2 (slitPlane_ne_zero (hc s))
-  rw [re_linPath, mul_add, neg_add, Real.exp_add, Real.exp_neg (m * Real.log _), Real.exp_nat_mul,
+  rw [re_linPath, mul_add, neg_add, Real.exp_add, Real.exp_neg (m * Real.log _), Real.exp_natCast_mul,
     Real.exp_log hn, norm_div, pow_succ]
   field_simp
 
@@ -363,7 +363,7 @@ theorem olverVar_horizPath_le (w : ℂ) (hs : Real.sin w.im ≠ 0) {σ : ℝ} (h
     show ((2 : ℕ) : ℝ) * (-((m : ℝ) + 1) / 2) = -(((m + 1 : ℕ)) : ℝ) by push_cast; ring,
     Real.rpow_neg (norm_nonneg _), Real.rpow_natCast, mul_pow]
   have hE : Real.exp (-w.re) ^ (m + 1) = Real.exp (-(m * w.re)) * Real.exp (-w.re) := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]; push_cast; ring_nf
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]; push_cast; ring_nf
   rw [hE]
   have he := Real.exp_pos (-w.re)
   have he2 := Real.exp_pos (-(m * w.re))

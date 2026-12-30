@@ -100,7 +100,7 @@ theorem airArg_eq {ν : ℝ} (hν : 0 < ν) {w : ℂ} (hw : w ∈ airS) :
   obtain ⟨_, _, _, _, h5⟩ := sigma_facts hσ
   have hc : cN ν = cexp (2 / 3 * Real.log ν) := by
     rw [cN, Real.rpow_def_of_pos hν]; push_cast; congr 1; ring
-  rw [(airc_facts hw).1, h5, hc, airLx, sub_eq_add_neg, Complex.exp_add, Complex.exp_add, airc, ← Complex.exp_nat_mul]
+  rw [(airc_facts hw).1, h5, hc, airLx, sub_eq_add_neg, Complex.exp_add, Complex.exp_add, airc, ← Complex.exp_natCast_mul]
   push_cast; ring
 
 end Sigma
@@ -165,7 +165,7 @@ theorem airy_side {ν : ℝ} (hν : 0 < ν) {δ : ℝ} (hδ : 0 < δ) (hδπ : �
   have hX : airyZeta x = airX σ ν w := by
     rw [airyZeta, hpow, airLx, show (2 / 3 * (Real.log ν : ℂ) + 2 * airL w - σ * (π / 3 * I)) * (3 / 2) =
       Real.log ν + ((3 : ℕ) : ℂ) * airL w + -(σ * (π / 2 * I)) by push_cast; ring, Complex.exp_add, Complex.exp_add,
-      Complex.exp_nat_mul, e4, ← ofReal_exp, Real.exp_log hν, ← airc, airX_eq hσ hwS, w3]; ring
+      Complex.exp_natCast_mul, e4, ← ofReal_exp, Real.exp_log hν, ← airc, airX_eq hσ hwS, w3]; ring
   have hXn : ν * ‖cexp w‖ / 2 ≤ ‖airX σ ν w‖ := by
     rw [airX, norm_neg, norm_mul, norm_mul, norm_mul, sn, norm_I, norm_real, Real.norm_of_nonneg hν.le, norm_mul, one_mul, one_mul]
     have := (airG_mem (airS_good hwS)).2.1
@@ -241,7 +241,7 @@ theorem hankel_side {ν : ℝ} (hν : 0 < ν) {δ : ℝ} (hδ : 0 < δ) (hδ' : 
     (by rw [hre]; exact (le_max_left _ _).trans hwR)
   have hz0 : 0 < ‖cexp w‖ := norm_pos_iff.2 (Complex.exp_ne_zero w)
   have hn : Real.exp (-(L * w.re)) = 1 / ‖cexp w‖ ^ L := by
-    rw [norm_exp, ← Real.exp_nat_mul, Real.exp_neg, one_div]
+    rw [norm_exp, ← Real.exp_natCast_mul, Real.exp_neg, one_div]
   rw [hre, hn, mul_one_div] at h1
   refine ⟨ρ, h1, ?_⟩
   set t := cexp (-w) with ht

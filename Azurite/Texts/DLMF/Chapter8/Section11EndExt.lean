@@ -91,7 +91,7 @@ theorem endSum_add_two_pi_I {l : ℝ} (hl : 1 < l) (N : ℕ) (w : ℂ) :
   refine Finset.sum_congr rfl fun s _ => ?_
   rw [show -(((s + 1 : ℕ) : ℂ) * (w + 2 * π * I)) =
     -(((s + 1 : ℕ) : ℂ) * w) + -(((s + 1 : ℕ) : ℂ) * (2 * π * I)) by ring, Complex.exp_add,
-    Complex.exp_neg (((s + 1 : ℕ) : ℂ) * (2 * π * I)), Complex.exp_nat_mul,
+    Complex.exp_neg (((s + 1 : ℕ) : ℂ) * (2 * π * I)), Complex.exp_natCast_mul,
     Complex.exp_two_pi_mul_I, one_pow, inv_one, mul_one]
 
 theorem lamK_bound_shift {l : ℝ} (hl : 1 < l) {δ : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ π / 2) (N : ℕ) :
@@ -142,7 +142,7 @@ theorem lamK_bound_shift {l : ℝ} (hl : 1 < l) {δ : ℝ} (hδ : 0 < δ) (hδ' 
       rw [← Real.exp_zero]; exact Real.exp_le_exp.2 (by linarith)
     have he3 := exp_neg_mul_le_pow hc0 (N + 1) (Real.exp_pos w.re)
     have he4 : Real.exp w.re ^ (N + 1) = Real.exp (((N + 1 : ℕ) : ℝ) * w.re) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
     rw [he4] at he3
     calc Real.sqrt (2 * π) * Real.exp ((cexp w).re * c₀) * Real.exp (-(w.re / 2)) *
           ‖(scaledGamma (-cexp w))⁻¹‖
@@ -214,7 +214,7 @@ theorem dlmf_8_11_7_sector {l : ℝ} (hl : 1 < l) (n : ℕ) {δ : ℝ} (hδ : 0 
       (((temmeB k).eval l : ℝ) : ℂ) / ((l : ℂ) * cexp w - cexp w) ^ (2 * k + 1) := by
     rw [temme_sum ha0 (by linarith : l ≠ 1), endSum]
     refine Finset.sum_congr rfl fun k _ => ?_
-    rw [endCoeff_eq, Complex.exp_neg, ← Complex.exp_nat_mul, div_eq_mul_inv]
+    rw [endCoeff_eq, Complex.exp_neg, ← Complex.exp_natCast_mul, div_eq_mul_inv]
   have h1 : cexp (cexp w * (w + Real.log l)) * cexp (-(cexp w * (w + Real.log l))) = 1 := by
     rw [← Complex.exp_add, add_neg_cancel, Complex.exp_zero]
   have h2 : cexp (-(l * cexp w)) * cexp (l * cexp w) = 1 := by
@@ -227,7 +227,7 @@ theorem dlmf_8_11_7_sector {l : ℝ} (hl : 1 < l) (n : ℕ) {δ : ℝ} (hδ : 0 
       (cexp (-(l * cexp w)) * cexp (l * cexp w) * h1 + h2)
   rw [← hsum, key, norm_mul]
   have hna : ‖cexp w‖ ^ (n + 1) = Real.exp (((n + 1 : ℕ) : ℝ) * w.re) := by
-    rw [Complex.norm_exp, ← Real.exp_nat_mul]
+    rw [Complex.norm_exp, ← Real.exp_natCast_mul]
   rw [hna]
   calc ‖cexp (cexp w * (w + Real.log l)) * cexp (-(l * cexp w))‖ * ‖lamK l w - endSum hl n w‖ ≤
       ‖cexp (cexp w * (w + Real.log l)) * cexp (-(l * cexp w))‖ *

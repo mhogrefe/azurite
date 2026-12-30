@@ -60,10 +60,10 @@ theorem arg_ofReal_mul_I {y : ℝ} (hy : y ≠ 0) :
       y * Complex.arg ((y : ℂ) * Complex.I) = π * |y| / 2 := by
   rcases hy.lt_or_gt with h | h
   · have e : (y : ℂ) * Complex.I = ((-y : ℝ) : ℂ) * (-Complex.I) := by push_cast; ring
-    rw [e, Complex.arg_real_mul _ (neg_pos.mpr h), Complex.arg_neg_I, abs_of_neg h,
+    rw [e, Complex.arg_ofReal_mul (neg_pos.mpr h) _, Complex.arg_neg_I, abs_of_neg h,
       abs_neg, abs_of_pos (by positivity)]
     exact ⟨rfl, by ring⟩
-  · rw [Complex.arg_real_mul _ h, Complex.arg_I, abs_of_pos h, abs_of_pos (by positivity)]
+  · rw [Complex.arg_ofReal_mul h _, Complex.arg_I, abs_of_pos h, abs_of_pos (by positivity)]
     exact ⟨rfl, by ring⟩
 
 /-- The error term `Q = (x + iy − ½) ln(1 + x/(iy)) − x + J(x + iy)` of 5.11.9. -/

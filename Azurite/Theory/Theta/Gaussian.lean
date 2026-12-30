@@ -31,7 +31,7 @@ theorem summable_exp_neg_abs : Summable fun k : ℤ => exp (-|(k : ℝ)|) := by
   have hnat : Summable fun n : ℕ => exp (-(n : ℝ)) := by
     have : (fun n : ℕ => exp (-(n : ℝ))) = fun n : ℕ => exp (-1) ^ n := by
       funext n
-      rw [← exp_nat_mul]
+      rw [← exp_natCast_mul]
       ring_nf
     rw [this]
     exact summable_geometric_of_lt_one (exp_pos _).le (by

@@ -262,7 +262,7 @@ theorem gamma_mul_eiP_rotated {q : ℂ} (hq : 0 < q.re) {ρ θ : ℝ} (hρ : 0 <
       rw [hθ0, Real.cos_zero] at h2
       linarith
     simp only [g]
-    rw [Complex.ofReal_mul, mul_cpow_ofReal_nonneg hρ.le hu0.le, hz,
+    rw [Complex.ofReal_mul, ofReal_mul_cpow hρ.le, hz,
       show (ρ : ℂ) * cexp (θ * I) + (ρ : ℂ) * u = ρ * (cexp (θ * I) + u) by ring]
     field_simp
   have hsub : (∫ s in Ioi (0 : ℝ), g s) = (ρ : ℂ) ^ (q - 1) *

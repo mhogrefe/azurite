@@ -102,7 +102,7 @@ theorem fixed_reversedU_typed_data_40 : reversedRow 63 fixedChebyshevUData_40 = 
 
 theorem fixed_reversedU_typed_coeff_40 (n : ℕ) :
     fixedReversedUData_40.coeff n = fixedReversedUCoeff_40 n := by
-  simp only [fixedReversedUData_40, fixedReversedUCoeff_40, coeff_add, coeff_monomial_apply]
+  simp only [fixedReversedUData_40, fixedReversedUCoeff_40, coeff_add, coeff_monomial_apply, eq_comm]
 
 theorem fixed_reversedU_typed_tail_40 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedUCoeff_40 n = 0 := by
@@ -180,7 +180,7 @@ theorem fixed_reversedU_typed_data_41 : reversedRow 63 fixedChebyshevUData_41 = 
 
 theorem fixed_reversedU_typed_coeff_41 (n : ℕ) :
     fixedReversedUData_41.coeff n = fixedReversedUCoeff_41 n := by
-  simp only [fixedReversedUData_41, fixedReversedUCoeff_41, coeff_add, coeff_monomial_apply]
+  simp only [fixedReversedUData_41, fixedReversedUCoeff_41, coeff_add, coeff_monomial_apply, eq_comm]
 
 theorem fixed_reversedU_typed_tail_41 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedUCoeff_41 n = 0 := by
@@ -261,7 +261,7 @@ theorem fixed_reversedU_typed_data_42 : reversedRow 63 fixedChebyshevUData_42 = 
 
 theorem fixed_reversedU_typed_coeff_42 (n : ℕ) :
     fixedReversedUData_42.coeff n = fixedReversedUCoeff_42 n := by
-  simp only [fixedReversedUData_42, fixedReversedUCoeff_42, coeff_add, coeff_monomial_apply]
+  simp only [fixedReversedUData_42, fixedReversedUCoeff_42, coeff_add, coeff_monomial_apply, eq_comm]
 
 theorem fixed_reversedU_typed_tail_42 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedUCoeff_42 n = 0 := by
@@ -342,7 +342,7 @@ theorem fixed_reversedU_typed_data_43 : reversedRow 63 fixedChebyshevUData_43 = 
 
 theorem fixed_reversedU_typed_coeff_43 (n : ℕ) :
     fixedReversedUData_43.coeff n = fixedReversedUCoeff_43 n := by
-  simp only [fixedReversedUData_43, fixedReversedUCoeff_43, coeff_add, coeff_monomial_apply]
+  simp only [fixedReversedUData_43, fixedReversedUCoeff_43, coeff_add, coeff_monomial_apply, eq_comm]
 
 theorem fixed_reversedU_typed_tail_43 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedUCoeff_43 n = 0 := by

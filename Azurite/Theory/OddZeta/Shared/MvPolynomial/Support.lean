@@ -83,14 +83,14 @@ variable {M : Type*} [AddCommMonoid M]
 
 lemma mem_support_bind₁_eq
     (hx : ∀ i, ∀ e ∈ (x i).support, b e = a (Finsupp.single i 1))
-    (h : e ∈ (bind₁ x p).support) :
+    (h : e ∈ (aeval x p).support) :
     ∃ d ∈ p.support, b e = a d :=
   mem_support_bind₁_rel (fun d e => b e = a d) (by simp)
     (fun h h' => by rw [map_add, h, h', map_add]) hx h
 
 lemma mem_support_bind₁_le [Preorder M] [IsOrderedAddMonoid M]
     (hx : ∀ i, ∀ e ∈ (x i).support, b e ≤ a (Finsupp.single i 1))
-    (h : e ∈ (bind₁ x p).support) :
+    (h : e ∈ (aeval x p).support) :
     ∃ d ∈ p.support, b e ≤ a d :=
   mem_support_bind₁_rel (fun d e => b e ≤ a d) (by simp)
     (fun h h' => by rw [map_add, map_add]; exact add_le_add h h') hx h

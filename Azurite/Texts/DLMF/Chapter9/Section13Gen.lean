@@ -118,7 +118,7 @@ theorem cexp_genAiryLogZeta (n : ℕ) (w : ℂ) : cexp (genAiryLogZeta n w) = 2 
   rw [genAiryLogZeta, Complex.exp_add, ← ofReal_exp, Real.exp_log (by positivity)]; push_cast; ring
 
 theorem genAiryLogZeta_sq (n : ℕ) (w : ℂ) : cexp (genAiryLogZeta n w) ^ 2 / 4 = genAiryP n ^ 2 * cexp w ^ (n + 2) := by
-  rw [cexp_genAiryLogZeta, mul_pow, ← Complex.exp_nat_mul, ← Complex.exp_nat_mul,
+  rw [cexp_genAiryLogZeta, mul_pow, ← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul,
     show ((2 : ℕ) : ℂ) * ((n + 2) / 2 * w) = ((n + 2 : ℕ) : ℂ) * w by push_cast; ring]
   ring
 

@@ -189,7 +189,7 @@ theorem eventually_mem_sectorBr (h : LaplaceContour p q γ γ' B a ω T P Q lam 
   filter_upwards [harg.eventually (Metric.ball_mem_nhds 0 hα₀), hne, self_mem_nhdsWithin]
     with t ht hne' ht0
   have ht0 : (0 : ℝ) < t := ht0
-  rw [Complex.arg_real_mul _ (inv_pos.mpr ht0)] at ht
+  rw [Complex.arg_ofReal_mul (inv_pos.mpr ht0) _] at ht
   rw [mem_sectorBr_iff]
   refine ⟨fun h0 => hne' (by rw [h0, zero_mul, mul_zero]), ?_⟩
   simpa [Real.dist_eq] using ht
@@ -644,7 +644,7 @@ theorem watsonQ_expansion {ω' μ : ℝ} (hμ : 0 < μ) {lam : ℂ} {G : ℂ →
     rw [hps] at hKy
     have hyk : ∀ k : ℕ, y ^ k = ((v ^ ((k : ℝ) / μ) : ℝ) : ℂ) * cexp (k * ω' * I) := fun k => by
       rw [hy, mul_pow, ← ofReal_pow, ← Real.rpow_natCast, ← Real.rpow_mul hv0.le,
-        ← Complex.exp_nat_mul, show (1 / μ * (k : ℝ)) = (k : ℝ) / μ by ring,
+        ← Complex.exp_natCast_mul, show (1 / μ * (k : ℝ)) = (k : ℝ) / μ by ring,
         show ((k : ℂ) * (ω' * I)) = k * ω' * I by ring]
     have hmem : v ∈ Ioo 0 R := ⟨hv0, hv.1⟩
     have hexp : ∀ k : ℕ, (v : ℂ) ^ ((lam - μ) / μ) * ((v ^ ((k : ℝ) / μ) : ℝ) : ℂ) =

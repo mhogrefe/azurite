@@ -391,7 +391,7 @@ theorem regionII {y : ℝ} (hys : 2 * Real.log X / (π * X) ≤ y) (hyX : y ≤ 
     simp only [sub_re, neg_re, ofReal_re, mul_re, ofReal_im, I_re, mul_zero, I_im, mul_one,
       sub_zero]
     have h1 : Real.exp (-(2 * b)) = (Real.exp b)⁻¹ ^ 2 := by
-      rw [← Real.exp_neg, ← Real.exp_nat_mul]; congr 1; push_cast; ring
+      rw [← Real.exp_neg, ← Real.exp_natCast_mul]; congr 1; push_cast; ring
     rw [h1]
     have : (Real.exp b)⁻¹ ≤ 1 / X ^ 2 := by
       rw [inv_le_comm₀ (Real.exp_pos b) (by positivity)]; simpa using heb

@@ -269,7 +269,7 @@ theorem map (h : SameLine a b)
   obtain ⟨c, hc, hc', rfl⟩ := h
   refine ⟨τ c, ?_, (map_ne_zero τ).mpr hc', map_mul τ c b⟩
   rw [mem_algebraicClosure_iff] at hc ⊢
-  exact hc.algHom (⟨τ.toRingEquiv.toRingHom, RingHom.map_rat_algebraMap _⟩ : ℂ →ₐ[ℚ] ℂ)
+  exact hc.algHom ({ toRingHom := τ.toRingEquiv.toRingHom, commutes' := RingHom.map_rat_algebraMap _ } : ℂ →ₐ[ℚ] ℂ)
 
 theorem of_pow {n : ℕ} (hn : 0 < n) (h : SameLine (a ^ n) (b ^ n)) :
     SameLine a b := by

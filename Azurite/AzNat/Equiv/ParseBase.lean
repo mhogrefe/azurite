@@ -15,6 +15,7 @@ public import Azurite.AzNat.ParseBase
 import all Init.Data.Nat.ToString
 import all Init.Data.String.Search
 import all Init.Data.String.Slice
+import all Init.Data.String.Slice.Numeric
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux

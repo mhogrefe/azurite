@@ -619,7 +619,7 @@ theorem log_two_mul_mul {z u : ℂ} (hz : z ≠ 0) (hu : 0 < u.re)
     log (2 * z * u) = log (2 * z) + log u := by
   have hu0 : u ≠ 0 := fun h0 => by rw [h0, zero_re] at hu; exact lt_irrefl _ hu
   refine (log_mul_eq_add_log_iff (mul_ne_zero two_ne_zero hz) hu0).mpr ?_
-  rw [show (2 : ℂ) * z = ((2 : ℝ) : ℂ) * z by norm_num, arg_real_mul _ two_pos]
+  rw [show (2 : ℂ) * z = ((2 : ℝ) : ℂ) * z by norm_num, arg_ofReal_mul two_pos _]
   exact arg_add_arg_mem hu h
 
 theorem re_half_one_add_sqrt_pos (v : ℂ) : 0 < ((1 + v ^ (1 / 2 : ℂ)) / 2).re := by

@@ -48,7 +48,7 @@ theorem exists_besselK_nat_eq (n : ℕ) {z : ℂ} (hz : z ≠ 0) : ∃ c : ℂ, 
   have hl : ∀ {x : ℂ}, x ≠ 0 → log (1 / 2 * x) = Real.log (1 / 2) + log x := fun {x} hx => by
     rw [← log_ofReal_mul (by norm_num : (0 : ℝ) < 1 / 2) hx]; push_cast; rfl
   have hp : ∀ {c h : ℂ}, cexp h = c → cexp (n * h) = c ^ n := fun {c h} e => by
-    rw [Complex.exp_nat_mul, e]
+    rw [Complex.exp_natCast_mul, e]
   rcases le_or_gt (arg z) (π / 2) with ha | ha
   · have e0 := hp Complex.exp_pi_div_two_mul_I
     refine ⟨I, Or.inl rfl, ?_, ?_⟩

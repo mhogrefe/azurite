@@ -236,7 +236,7 @@ theorem genExp_stieltjes_scale (p : ℂ) {x : ℝ} (hx : 0 < x) :
     have : (0 : ℝ) < 1 + s := by linarith
     exact_mod_cast this.ne'
   push_cast
-  rw [mul_cpow_ofReal_nonneg hx.le hs0]
+  rw [ofReal_mul_cpow hx.le]
   field_simp
 
 theorem norm_one_add_ofReal_inv_le {s : ℝ} (hs : 0 < s) : ‖((1 : ℂ) + s)⁻¹‖ ≤ 1 := by

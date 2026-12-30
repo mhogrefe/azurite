@@ -549,7 +549,7 @@ theorem cpow_div_mul_besselJ (ν : ℂ) {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.
   have hhalf : (1 / 2 : ℂ) = ((1 / 2 : ℝ) : ℂ) := by push_cast; rfl
   rw [hw, besselJ_eq_G, zetaSer]
   have hsq : cexp (la / 2 + lb / 2) ^ 2 = a * b := by
-    rw [← Complex.exp_nat_mul, show ((2 : ℕ) : ℂ) * (la / 2 + lb / 2) = la + lb by push_cast; ring,
+    rw [← Complex.exp_natCast_mul, show ((2 : ℕ) : ℂ) * (la / 2 + lb / 2) = la + lb by push_cast; ring,
       Complex.exp_add, Complex.exp_log ha0, Complex.exp_log hb0]
   rw [hsq, ← mul_assoc]
   congr 1

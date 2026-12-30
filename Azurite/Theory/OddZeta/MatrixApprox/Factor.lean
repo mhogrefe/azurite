@@ -219,7 +219,8 @@ variable [Field K] [Fintype n] [Fintype p]
 theorem exists_factor_cols (g : p → n) (h : A.rank ≤ (A.submatrix id g).rank) :
     ∃ Y : Matrix p n K, A.submatrix id g * Y = A := by
   rw [← range_le_iff_exists_mul]
-  refine ge_of_eq (Submodule.eq_of_le_of_finrank_le ?_ h)
+  refine ge_of_eq (Submodule.eq_of_le_of_finrank_le ?_
+    (by rwa [finrank_range_mulVecLin, finrank_range_mulVecLin]))
   exact (range_le_iff_exists_mul ..).mpr ⟨_, mul_basisMap A g⟩
 
 section

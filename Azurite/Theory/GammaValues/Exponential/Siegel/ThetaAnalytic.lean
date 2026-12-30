@@ -19,6 +19,7 @@ module
 
 public import Azurite.Theory.GammaValues.Exponential.Siegel.ThetaBasic
 public import Azurite.Theory.GammaValues.Exponential.Siegel.NormalSeries
+public import Mathlib.Analysis.Analytic.Uniqueness
 
 set_option linter.all false -- as in the upstream build
 

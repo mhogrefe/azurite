@@ -20,6 +20,7 @@ module
 
 public import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Complex.RemovableSingularity
+import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 
 set_option linter.all false -- as in the upstream build
 

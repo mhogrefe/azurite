@@ -433,7 +433,7 @@ private lemma coeff_pair (f g : ℤ → ℤ) (d e B w : ℤ)
       by_contra hn
       exact hd (hf _ hn)
     simp [hfd, hfb]
-  · rw [ite_eq_right he]
+  · rw [ite_eq_right (Ne.symm he)]
     have hgw : g w = 0 := by
       by_contra hn
       exact he (hg _ hn)

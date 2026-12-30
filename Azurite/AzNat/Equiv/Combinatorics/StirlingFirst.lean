@@ -109,6 +109,7 @@ theorem toNat_stirlingFirstLoop_col (len : ℕ) :
   | 0, i, r, hr => by rw [stirlingFirstLoop, hr]; rfl
   | s + 1, i, r, hr => by
     rw [stirlingFirstLoop]
+    dsimp only
     rw [ite_eq_right_of_eq_false _ _ (eq_false Bool.false_ne_true),
       toNat_stirlingFirstLoop_col len s (i + 1), show i + 1 + s = i + (s + 1) by omega]
     rw [map_toNat_stirlingStep _ (fun x p => i * x + p)
@@ -122,6 +123,7 @@ theorem toNat_stirlingFirstLoop_diag (len : ℕ) :
   | 0, i, r, hr => by rw [stirlingFirstLoop, hr]; rfl
   | s + 1, i, r, hr => by
     rw [stirlingFirstLoop]
+    dsimp only
     rw [ite_eq_left_of_eq_true _ _ (eq_true rfl),
       toNat_stirlingFirstLoop_diag len s (i + 1), show i + 1 + s = i + (s + 1) by omega]
     rw [map_toNat_stirlingStep _ (fun x p => x + i * p)

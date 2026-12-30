@@ -35,7 +35,9 @@ theorem psiSumLoop_eq (V : ℕ) (T : Array AzNat) (inv2 : Encl) (tol : AzBigExpF
       = altSumLoop V (psiTermEncl V T) inv2 tol fuel k p acc
   | 0, k, p, acc => by rw [psiSumLoop, altSumLoop]
   | fuel + 1, k, p, acc => by
-    rw [psiSumLoop, altSumLoop, psiSumLoop_eq V T inv2 tol fuel]
+    rw [psiSumLoop, altSumLoop]
+    dsimp only
+    rw [psiSumLoop_eq V T inv2 tol fuel]
 
 theorem polyT_zero (k : ℕ) (y : ℝ) : polyT 0 k y = psiCoeffT k / y ^ (2 * k) := by
   simp [polyT]
@@ -319,7 +321,7 @@ theorem harmonicEncl_width {V : ℕ} [NeZero V] (hV : 8 ≤ V) {X : Encl} {xv la
   have hρ0 : 0 ≤ (1 + E) / (1 - E) := div_nonneg (by linarith) (by linarith)
   have hρi : ((1 + E) / (1 - E)) ^ i ≤ Real.exp (3 * E * i) := by
     calc ((1 + E) / (1 - E)) ^ i ≤ Real.exp (3 * E) ^ i := pow_le_pow_left₀ hρ0 hρ i
-      _ = Real.exp (3 * E * i) := by rw [← Real.exp_nat_mul]; ring_nf
+      _ = Real.exp (3 * E * i) := by rw [← Real.exp_natCast_mul]; ring_nf
   -- the factor
   obtain ⟨R, hR, hR1, hR2⟩ := divCeiling_abs hb ha ha0.ne' V
   have hba0 : 0 < b / a := div_pos hb0 ha0

@@ -60,7 +60,7 @@ lemma continuousAt_go_left (h : d.Sees w) : ContinuousAt d.go w :=
 
 lemma branch (d : Dot p) :
     BranchAt (x := p.equiv p.one) (fun d => p.equiv (pt d))
-      (fun e => e.path.map (Y := ↑(poleDomain p.punct)) p.equiv) d := by
+      (fun e => e.path.map (Y := ↑(poleDomain p.punct)) p.equiv.toContinuousMap) d := by
   intro U hU
   filter_upwards [pathComponentIn_mem_nhds
     ((p.equiv.continuous.comp projection.continuous).continuousAt hU)] with e he
@@ -71,7 +71,7 @@ lemma branch (d : Dot p) :
     rw [show δ = d.link e from proj_path _]
     simp [link]
   rw [eq]
-  exact πpath.map_trans d.path δ (Y := ↑(poleDomain p.punct)) p.equiv
+  exact πpath.map_trans d.path δ (Y := ↑(poleDomain p.punct)) p.equiv.toContinuousMap
 
 def H (d : Dot p) : Words ℂ n := (hol n d.path).val
 

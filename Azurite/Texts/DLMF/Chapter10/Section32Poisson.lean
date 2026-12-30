@@ -273,9 +273,9 @@ theorem tendsto_integral_hankel_ray {x : ℝ} (hx : 0 < x) {ν : ℂ} (hν : |ν
   have hII : I * (-I * (x : ℂ)) = x := by linear_combination (-(x : ℂ)) * I_sq
   have hII' : -I * (I * (x : ℂ)) = x := by linear_combination (-(x : ℂ)) * I_sq
   have a1 : arg (-I * (x : ℂ)) ≤ π / 2 := by
-    rw [mul_comm, arg_real_mul _ hx, arg_neg_I]; linarith
+    rw [mul_comm, arg_ofReal_mul hx _, arg_neg_I]; linarith
   have a2 : -(π / 2) < arg (I * (x : ℂ)) := by
-    rw [mul_comm, arg_real_mul _ hx, arg_I]; linarith
+    rw [mul_comm, arg_ofReal_mul hx _, arg_I]; linarith
   have e1 : -(ν + 1 / 2) + 1 = 1 / 2 - ν := by ring
   have e2 : -(ν + 1 / 2) + 1 / 2 = -ν := by ring
   constructor
@@ -540,7 +540,7 @@ theorem dlmf_10_9_5_aux {ν : ℂ} (hν : 1 / 2 < ν.re) {z : ℂ} (hz : 0 < z.r
     have h2 : (0 : ℝ) ≤ 1 + t := by linarith [ht.1]
     have e1 : ((1 - t ^ 2 : ℝ) : ℂ) ^ (ν - 1 / 2) =
         ((1 - t : ℝ) : ℂ) ^ (ν - 1 / 2) * ((1 + t : ℝ) : ℂ) ^ (ν - 1 / 2) := by
-      rw [← mul_cpow_ofReal_nonneg h1 h2]; congr 2; push_cast; ring
+      rw [← ofReal_mul_cpow h1]; congr 2; push_cast; ring
     simp only [poissonC]
     rw [e1, show I * z * t = z * t * I by ring, exp_mul_I]
     push_cast; ring

@@ -607,7 +607,7 @@ private theorem AzMvPolynomial.isUnit_map_coeffToRat_iff {n : ℕ}
       intro m hm
       have h0 : (MvPolynomial.map φ p).coeff m = 0 := by
         rw [MvPolynomial.totalDegree_eq_zero_iff_eq_C.mp htd, MvPolynomial.coeff_C,
-          ite_eq_right (Ne.symm hm)]
+          ite_eq_right hm]
       rw [MvPolynomial.coeff_map] at h0
       exact hφinj (by rw [h0, map_zero])
     refine ⟨?_, ?_⟩
@@ -618,7 +618,7 @@ private theorem AzMvPolynomial.isUnit_map_coeffToRat_iff {n : ℕ}
       rw [MvPolynomial.coeff_C]
       split_ifs with hm
       · rw [hm]
-      · exact hcoeff m (Ne.symm hm)
+      · exact hcoeff m hm
   · rintro ⟨hne, htd⟩
     rw [MvPolynomial.totalDegree_eq_zero_iff_eq_C.mp htd, MvPolynomial.map_C]
     have hc0 : p.coeff 0 ≠ 0 := by
@@ -876,7 +876,7 @@ theorem MvPolynomial.totalDegree_eq_zero_of_forall_pderiv_eq_zero
   by_contra hne
   have hpos : 0 < q.totalDegree := Nat.pos_of_ne_zero hne
   have hsupp : q.support.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]; intro he
+    rw [← Finset.ne_empty_iff_nonempty]; intro he
     rw [MvPolynomial.totalDegree, he, Finset.sup_empty] at hpos; exact absurd hpos (by simp)
   obtain ⟨m, hm, hmeq⟩ := q.support.exists_mem_eq_sup hsupp (fun s => s.sum fun _ e => e)
   have hmpos : 0 < m.sum fun _ e => e := by rw [← hmeq]; exact hpos
@@ -890,7 +890,7 @@ theorem MvPolynomial.totalDegree_eq_zero_of_forall_pderiv_eq_zero
     rw [hd, tsub_add_cancel_of_le]; rw [Finsupp.single_le_iff]; omega
   have hmiN : d i + 1 = m i := by rw [hd, Finsupp.tsub_apply, Finsupp.single_eq_same]; omega
   have hmi : (d i : K) + 1 = (m i : K) := by rw [← hmiN]; push_cast; ring
-  rw [hadd, hmi, h i, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at hcoeff
+  rw [hadd, hmi, h i, AddMonoidAlgebra.coeff_zero, zero_apply] at hcoeff
   have hcm : q.coeff m ≠ 0 := by rwa [← MvPolynomial.mem_support_iff]
   have hne0 : (m i : K) ≠ 0 := by exact_mod_cast (by omega : m i ≠ 0)
   exact (mul_ne_zero hcm hne0) hcoeff.symm
@@ -911,7 +911,7 @@ theorem MvPolynomial.totalDegree_pderiv_lt (q : MvPolynomial σ K) (i : σ)
         Finsupp.sum_single_index rfl]
     rw [hsum] at hle; omega
   have hne : (pderiv i q).support.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]; intro he
+    rw [← Finset.ne_empty_iff_nonempty]; intro he
     exact hq (by rwa [← MvPolynomial.support_eq_empty])
   have h0 : 0 < q.totalDegree := by
     obtain ⟨m, hm⟩ := hne; exact lt_of_le_of_lt (Nat.zero_le _) (key m hm)

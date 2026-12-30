@@ -19,6 +19,7 @@ module
 
 public import Azurite.Theory.GammaValues.MixedTate.AV.Lattice
 import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.LinearAlgebra.Countable
 
 set_option linter.all false -- as in the upstream build
 

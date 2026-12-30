@@ -431,8 +431,7 @@ theorem IsBC.isChange (h : IsBC σ f) : IsChange σ f := by
       induction y with
       | add => simp [mul_add, *]
       | tmul => simp [Algebra.smul_def, mul_mul_mul_comm]
-  let e : S ⊗[R] A ≃ₐ[S] B := AlgEquiv.ofLinearEquiv h.equiv
-    (show h.equiv (1 ⊗ₜ[R] 1) = 1 by simp) hm
+  let e : S ⊗[R] A ≃ₐ[S] B := AlgEquiv.ofLinearEquiv h.equiv hm
   exact .of_tensorEquiv e h.equiv_apply
 
 end OAI.NumberTheory.Transcendence

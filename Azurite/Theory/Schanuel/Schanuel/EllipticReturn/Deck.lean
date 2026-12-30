@@ -113,9 +113,9 @@ lemma isCompact_region :
   · rintro ⟨τ, h, rfl⟩; exact h
   · exact fun h => ⟨⟨z, lt_of_lt_of_le (by norm_num) h.2⟩, h, rfl⟩
 
-def regionI : CompactRegion := ⟨I, by norm_num, by norm_num⟩
+def regionI : CompactRegion := ⟨UpperHalfPlane.I, by norm_num, by norm_num⟩
 
-def regionTranslate : CompactRegion := ⟨M • I, by
+def regionTranslate : CompactRegion := ⟨M • UpperHalfPlane.I, by
   rw [coe_M_smul]
   exact le_trans (norm_add_le ..) (by norm_num), by
   change 3/4 ≤ Complex.im _

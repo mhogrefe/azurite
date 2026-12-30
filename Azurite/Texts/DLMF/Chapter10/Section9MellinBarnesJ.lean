@@ -165,7 +165,7 @@ theorem exists_pow_div_factorial_le_exp (ρ : ℝ) (hρ : 0 < ρ) :
       _ ≤ R ^ ((n : ℝ) + 1) := Real.rpow_le_rpow_of_exponent_le hR hn.le
       _ = R ^ (n + 1) := by rw [← Real.rpow_natCast]; push_cast; rfl
   have h2 : Real.exp u ≤ Real.exp 1 ^ (n + 1) := by
-    rw [← Real.exp_nat_mul]; exact Real.exp_le_exp.2 (by push_cast; linarith)
+    rw [← Real.exp_natCast_mul]; exact Real.exp_le_exp.2 (by push_cast; linarith)
   have h3 := Real.pow_div_factorial_le_exp (x := R * Real.exp 1) (by positivity) n
   calc ρ ^ (2 * u) / (n.factorial : ℝ) = ρ ^ (2 * u) * Real.exp u / n.factorial * Real.exp (-u) := by
         rw [Real.exp_neg]; field_simp

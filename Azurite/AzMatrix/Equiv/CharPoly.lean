@@ -121,8 +121,8 @@ namespace Matrix
 theorem trace_pow_eq_sum_roots_pow {ι : Type*} [Fintype ι] [DecidableEq ι]
     {K : Type*} [Field K] [IsAlgClosed K] (B : Matrix ι ι K) (k : ℕ) :
     (B ^ k).trace = (B.charpoly.roots.map (· ^ k)).sum := by
-  rw [← Matrix.trace_toLin'_eq, Matrix.toLin'_pow,
-    Module.End.trace_pow_eq_sum_roots_pow, Matrix.charpoly_toLin']
+  rw [← Matrix.trace_mulVecLin_eq, Matrix.mulVecLin_pow,
+    Module.End.trace_pow_eq_sum_roots_pow, Matrix.charpoly_mulVecLin]
 
 end Matrix
 

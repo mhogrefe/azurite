@@ -398,7 +398,7 @@ theorem reach (e : ZMod B.n ≃ Fin B.m × L)
     intro x w
     rw [norm_prod, cross, Finset.mul_sum, Real.exp_sum]
     refine Finset.prod_congr rfl fun i _ => ?_
-    rw [norm_pow, hb, ← Real.exp_nat_mul, mul_comm, mul_assoc]
+    rw [norm_pow, hb, ← Real.exp_natCast_mul, mul_comm, mul_assoc]
     rfl
 
 end Final

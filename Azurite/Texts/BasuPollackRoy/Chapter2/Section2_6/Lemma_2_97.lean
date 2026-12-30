@@ -90,7 +90,7 @@ theorem coeff_zero_sum_monomial {R : Type*} [CommRing R] {S : Finset ℕ} {j q :
   · simp
   · intro b hb hbj; rw [ite_eq_right]; intro he
     have hbj' : j < b := lt_of_le_of_ne (hj b hb) (Ne.symm hbj)
-    have h1 := Nat.div_mul_cancel (hd b hb); rw [he, zero_mul] at h1; omega
+    have h1 := Nat.div_mul_cancel (hd b hb); rw [← he, zero_mul] at h1; omega
   · intro h; exact absurd hjS h
 
 /-- **The degree of `φ`.** With `φ = ∑_{h ∈ S} c_h Y^{(h−j)/q}` (exponents `≥ j` and `≡ j
@@ -106,7 +106,7 @@ theorem natDegree_sum_monomial {R : Type*} [CommRing R] {S : Finset ℕ} {j k q 
     · intro b hb hbk; rw [ite_eq_right]; intro he; apply hbk
       have h1 := Nat.div_mul_cancel (hd b hb)
       have h2 := Nat.div_mul_cancel (hd k hkS)
-      rw [he] at h1; have := hj b hb; have := hj k hkS; omega
+      rw [← he] at h1; have := hj b hb; have := hj k hkS; omega
     · intro h; exact absurd hkS h
   refine le_antisymm ?_ (Polynomial.le_natDegree_of_ne_zero (by rw [hcoeff]; exact hck))
   apply Polynomial.natDegree_le_iff_coeff_eq_zero.mpr

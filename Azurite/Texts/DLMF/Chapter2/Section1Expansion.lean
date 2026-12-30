@@ -15,6 +15,7 @@ public import Mathlib.RingTheory.PowerSeries.Trunc
 public import Mathlib.RingTheory.PowerSeries.Inverse
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Topology.Algebra.Polynomial
+public import Mathlib.Analysis.Calculus.Deriv.Pow
 
 @[expose] public section
 

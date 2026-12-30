@@ -51,7 +51,7 @@ theorem scaledGamma_conj {w : ℂ} (hw : w.arg ≠ π) :
   simp [map_ofNat]
 
 theorem arg_ofReal_mul_I_of_pos {t : ℝ} (ht : 0 < t) : arg ((t : ℂ) * I) = π / 2 := by
-  rw [arg_real_mul I ht, arg_I]
+  rw [arg_ofReal_mul ht I, arg_I]
 
 theorem scaledGamma_mul_neg_I {t : ℝ} (ht : 0 < t) :
     scaledGamma ((t : ℂ) * -I) = conj (scaledGamma ((t : ℂ) * I)) := by

@@ -48,7 +48,7 @@ theorem dlmf_2_1_iv_sector {α β : ℝ} (hα : -Real.pi < α) (hβ : β ≤ Rea
       (r : ℂ) * exp (θ * I) ∈ X ∧ ‖(r : ℂ) * exp (θ * I)‖ = r := fun θ hθ r hr => by
     have hθ' : θ ∈ Ioc (-Real.pi) Real.pi := ⟨by linarith [hθ.1], by linarith [hθ.2]⟩
     refine ⟨⟨mul_ne_zero (ofReal_ne_zero.mpr hr.ne') (exp_ne_zero _), ?_⟩, ?_⟩
-    · rw [arg_real_mul _ hr, arg_exp_mul_I_of_mem hθ']; exact hθ
+    · rw [arg_ofReal_mul hr _, arg_exp_mul_I_of_mem hθ']; exact hθ
     · rw [norm_mul, norm_exp_ofReal_mul_I, mul_one, norm_real, Real.norm_of_nonneg hr.le]
   refine forall_congr' fun n => forall_congr' fun _ => ?_
   simp only [IsBigODLMF, IsBoundedUnder, IsBounded, eventually_map, div_zpow_neg_natCast]

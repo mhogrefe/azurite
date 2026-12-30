@@ -193,7 +193,7 @@ theorem poissonW_eq {y : ℝ} (hy : 0 < y) {j : ℕ} (hj : 1 ≤ j) :
         rw [Real.log_div hy.ne' hj0.ne', Real.log_div hj0.ne' hy.ne']
         field_simp
         ring,
-      Real.exp_add, Real.exp_add, Real.exp_nat_mul, Real.exp_nat_mul, Real.exp_log (by positivity)]
+      Real.exp_add, Real.exp_add, Real.exp_natCast_mul, Real.exp_natCast_mul, Real.exp_log (by positivity)]
   rw [hexp, div_pow, div_pow]
   have : (j ! : ℝ) ≠ 0 := by positivity
   have : (j : ℝ) ^ j ≠ 0 := by positivity
@@ -360,7 +360,7 @@ theorem window_term {j : ℕ} (hv : 4 ≤ v) (hj : j ∈ Finset.Icc (winP v) (wi
       D ^ 3 := by
     rw [show Real.exp (-(3 * (v ^ 5 * entPhi ((j : ℝ) / v ^ 5)))) =
       Real.exp (-(v ^ 5 * entPhi ((j : ℝ) / v ^ 5))) ^ 3 by
-        rw [← Real.exp_nat_mul]; push_cast; ring_nf, ← heq]
+        rw [← Real.exp_natCast_mul]; push_cast; ring_nf, ← heq]
     field_simp
   set X := v ^ 5 * entPhi ((j : ℝ) / v ^ 5)
   set G := 3 / (2 * v ^ 5) * ((j : ℝ) - v ^ 5) ^ 2
@@ -676,7 +676,7 @@ theorem tsum_cube_le {v : ℝ} (hv : 4 ≤ v) :
     · have ht := poissonW_tail hv hj
       have hsq : poissonW (v ^ 5) j ^ 2 ≤ Real.exp (-(v / 2)) := by
         calc poissonW (v ^ 5) j ^ 2 ≤ Real.exp (-(v / 4)) ^ 2 := pow_le_pow_left₀ h0 ht 2
-          _ = Real.exp (-(v / 2)) := by rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+          _ = Real.exp (-(v / 2)) := by rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
       calc poissonW (v ^ 5) j ^ 3 = poissonW (v ^ 5) j ^ 2 * poissonW (v ^ 5) j := by ring
         _ ≤ Real.exp (-(v / 2)) * poissonW (v ^ 5) j := by gcongr
         _ = 0 + Real.exp (-(v / 2)) * poissonW (v ^ 5) j := by ring
@@ -824,7 +824,7 @@ theorem hyp0F2_eq (v : ℝ) :
     hyp0F2 (v ^ 15) = Real.exp (3 * v ^ 5) * ∑' j, poissonW (v ^ 5) j ^ 3 := by
   rw [hyp0F2, ← tsum_mul_left]
   refine tsum_congr fun j => ?_
-  rw [poissonW, div_pow, mul_pow, ← Real.exp_nat_mul]
+  rw [poissonW, div_pow, mul_pow, ← Real.exp_natCast_mul]
   have : (j ! : ℝ) ≠ 0 := by positivity
   rw [show ((3 : ℕ) : ℝ) * -v ^ 5 = -(3 * v ^ 5) by push_cast; ring, Real.exp_neg]
   have : Real.exp (3 * v ^ 5) ≠ 0 := (Real.exp_pos _).ne'

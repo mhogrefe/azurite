@@ -254,7 +254,7 @@ theorem hankPsi_bound (ν : ℂ) {N : ℕ} (hN : 1 ≤ N) : ∃ C : ℝ, ∀ u :
   obtain ⟨hi1, hi2⟩ := im_hankWOf_mem hu
   have hR := hb _ hre hi1 hi2
   rw [re_hankWOf, show -((N : ℝ) * (2 * Real.log ‖u‖)) = ((2 * N : ℕ) : ℝ) * (-Real.log ‖u‖) by
-    push_cast; ring, Real.exp_nat_mul, Real.exp_neg, Real.exp_log hu0] at hR
+    push_cast; ring, Real.exp_natCast_mul, Real.exp_neg, Real.exp_log hu0] at hR
   rw [hankPsi, norm_mul, norm_mul, norm_pow, norm_pow]
   calc ‖u‖ * (‖u‖ ^ 2) ^ (N - 1) * ‖hankRem1 ν N (hankWOf u)‖
       ≤ ‖u‖ * (‖u‖ ^ 2) ^ (N - 1) * (C * (‖u‖⁻¹) ^ (2 * N)) := by gcongr
@@ -327,7 +327,7 @@ theorem exists_hankPsi_continuousOn (ν : ℂ) :
         refine Finset.sum_le_sum fun k hk => ?_
         have hk' := Finset.mem_range.1 hk
         rw [re_hankWOf, show -((k : ℝ) * (2 * Real.log ‖u‖)) = ((2 * k : ℕ) : ℝ) * (-Real.log ‖u‖)
-          by push_cast; ring, Real.exp_nat_mul, Real.exp_neg, Real.exp_log hn, inv_pow]
+          by push_cast; ring, Real.exp_natCast_mul, Real.exp_neg, Real.exp_log hn, inv_pow]
         have : ‖u‖ ^ (2 * N - 1) * (‖u‖ ^ (2 * k))⁻¹ ≤ ‖u‖ := by
           rw [show 2 * N - 1 = (2 * N - 1 - 2 * k) + 2 * k by omega, pow_add,
             mul_assoc, mul_inv_cancel₀ (by positivity), mul_one]
@@ -437,11 +437,11 @@ theorem hankRem1_boyd (ν : ℂ) : ∃ N0 : ℕ, 1 ≤ N0 ∧ ∀ N : ℕ, N0 �
     refine mul_pos (Real.exp_pos _) (Real.cos_pos_of_mem_Ioo ⟨?_, ?_⟩) <;> simp [a] <;> linarith
   have hwu : hankWOf u = w := by rw [hankWOf, log_exp ha1 ha2]; simp only [a]; ring
   have hu2 : u ^ 2 = -I * cexp w := by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     rw [show ((2 : ℕ) : ℂ) * a = w + -(π / 2 * I) by simp only [a]; push_cast; ring, Complex.exp_add,
       Complex.exp_neg, cexp_pi_div_two_mul_I, inv_I]; ring
   have hζ : u ^ 2 ∈ slitPlane := by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     refine mem_slitPlane_cexp ?_ ?_ <;> simp [a] <;> linarith [Real.pi_pos]
   have h := halfPlane_repr hc hd hC hure
   rw [integral_eq_integral_Ioi_add_neg (integrable_repr_integrand hc hC hure)] at h
@@ -754,7 +754,7 @@ theorem hankS'_ray (ν : ℂ) (m : ℕ) {y : ℝ} (hy : 0 < y) :
   refine Finset.sum_congr rfl fun k _ => ?_
   have hy0 : (y : ℂ) ≠ 0 := ofReal_ne_zero.2 hy.ne'
   rw [show -(k : ℂ) * (2 * Real.log y - π / 2 * I) = -((k : ℂ) * (2 * Real.log y - π / 2 * I)) by ring,
-    Complex.exp_neg, Complex.exp_nat_mul, cexp_two_log_sub hy, mul_pow, ← ofReal_pow]
+    Complex.exp_neg, Complex.exp_natCast_mul, cexp_two_log_sub hy, mul_pow, ← ofReal_pow]
   have hI : (-I) ^ k ≠ 0 := pow_ne_zero _ (neg_ne_zero.2 I_ne_zero)
   push_cast
   field_simp
@@ -863,7 +863,7 @@ theorem gamma_div_pow_le_of_near {N : ℕ} (hN : 1 ≤ N) {x A : ℝ} (hx : 1 �
       have h4 : 1 + A / x ≤ Real.exp (A / x) := by linarith [Real.add_one_le_exp (A / x)]
       calc ((N : ℝ) / x) ^ N ≤ Real.exp (A / x) ^ N := by
             exact pow_le_pow_left₀ (by positivity) (h3.trans h4) N
-        _ = Real.exp (A / x * N) := by rw [← Real.exp_nat_mul]; ring_nf
+        _ = Real.exp (A / x * N) := by rw [← Real.exp_natCast_mul]; ring_nf
         _ ≤ Real.exp (A + A ^ 2) := by
             apply Real.exp_le_exp.2
             rw [div_mul_eq_mul_div, div_le_iff₀ hx0]
@@ -988,7 +988,7 @@ theorem one_div_pow_neg_I_mul_exp (w : ℂ) (k : ℕ) :
     rw [show (-I * cexp w) * (I * cexp (-w)) = -(I * I) * (cexp w * cexp (-w)) by ring,
       ← Complex.exp_add, add_neg_cancel, Complex.exp_zero, I_mul_I]; ring
   rw [one_div, ← inv_pow, inv_eq_of_mul_eq_one_right h1, mul_pow,
-    show -(k : ℂ) * w = k * (-w) by ring, Complex.exp_nat_mul]
+    show -(k : ℂ) * w = k * (-w) by ring, Complex.exp_natCast_mul]
 
 /-- **The decomposition**: for `m` and `ℓ` large and `cos νπ ≠ 0`,
 `R⁺_{m,ℓ}(ν, z) = ((−1)^m 2cos(νπ)/π) ζ^{1−ℓ} ∫₀^∞ y^{2(ℓ−m)+1}e^{−2y²} Φ(y²)/(ζ + y²) dy`,
@@ -1122,7 +1122,7 @@ theorem exists_hankRemRe1_core_bound (ν : ℂ) (hc : cos (ν * π) ≠ 0) (m : 
     rw [h2ζ, hck, norm_mul, norm_mul, norm_mul, norm_pow, norm_I, one_pow, one_mul, Complex.norm_exp]
     have hre : (-(k : ℂ) * w).re = -(k * w.re) := by simp
     rw [hre, show Real.exp (-(k * w.re)) = (ρ ^ k)⁻¹ by
-      rw [hρdef, Complex.norm_exp, ← Real.exp_nat_mul, ← Real.exp_neg] ]
+      rw [hρdef, Complex.norm_exp, ← Real.exp_natCast_mul, ← Real.exp_neg] ]
     have hρk : (ρ ^ k)⁻¹ ≤ (ρ ^ m)⁻¹ := by
       gcongr
     have hE := Real.exp_pos (-(2 * ρ))

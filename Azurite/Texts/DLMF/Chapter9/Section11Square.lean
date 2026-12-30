@@ -83,7 +83,7 @@ theorem one_add_sq_mul_exp_le {u : ℝ} (hu : 0 ≤ u) :
     have h3 : (1 + u) ^ 2 ≤ 144 * (1 + u / 12) ^ 2 := by nlinarith
     have h4 : (1 + u / 12) ^ 2 ≤ Real.exp (u / 12) ^ 2 :=
       pow_le_pow_left₀ (by positivity) h1 2
-    rw [← Real.exp_nat_mul] at h4
+    rw [← Real.exp_natCast_mul] at h4
     rw [show ((2 : ℕ) : ℝ) * (u / 12) = u / 6 by push_cast; ring] at h4
     linarith
   calc (1 + u) ^ 2 * Real.exp (-(2 / 3) * u)

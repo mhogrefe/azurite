@@ -640,7 +640,7 @@ theorem isProbabilityMeasure (hZ : 2 ≤ F.zeroExp) (hα : 0 ≤ α) (hab : α �
     by_cases h2 : specialRangeSpecials F α β = ∅
     · rw [ite_eq_left h2]; exact hfin
     · rw [ite_eq_right h2]
-      exact WithSpecials.isProbabilityMeasure hq0 hq1 (Finset.nonempty_iff_ne_empty.mpr h2)
+      exact WithSpecials.isProbabilityMeasure hq0 hq1 (Finset.ne_empty_iff_nonempty.mp h2)
 
 end SpecialFloatInclusiveRange
 

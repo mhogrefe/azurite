@@ -191,7 +191,7 @@ lemma lift_bound : ∃ C : ℕ, ∀ {α : Type} [DecidableEq α] {J : ℕ}
   rw [lift, of_apply]
   split
   case isFalse => simpa using Real.exp_nonneg _
-  rw [← Int.norm_eq_abs, Real.exp_nat_mul]
+  rw [← Int.norm_eq_abs, Real.exp_natCast_mul]
   refine (MvPolynomial.norm_coeff_le _ _).trans ?_
   rw [row, Pi.smul_apply, smul_eq_mul]
   refine (norm_mul_le ..).trans ?_

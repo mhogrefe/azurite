@@ -21,6 +21,7 @@ public import Azurite.Theory.OddZeta.Deep.Lisse.Affine
 public import Azurite.Theory.OddZeta.Deep.Et.Map
 import Azurite.Theory.OddZeta.Deep.Et.EtO
 import Mathlib.RingTheory.Etale.StandardEtale
+public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 
 set_option linter.all false -- as in the upstream build
 

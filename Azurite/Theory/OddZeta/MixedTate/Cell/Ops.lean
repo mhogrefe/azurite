@@ -51,7 +51,7 @@ Tips:
 @[expose] public section
 noncomputable section
 open CategoryTheory
-open FreeAbelianGroup (of)
+open FreeAddCommGroup (of)
 
 namespace OAI.NumberTheory.ZetaValues.Cell
 open ZArrow

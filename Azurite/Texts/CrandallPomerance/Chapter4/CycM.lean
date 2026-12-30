@@ -89,7 +89,7 @@ theorem natCast_dvd_iff_dvd_contentM (n : ℕ) (α : CycM m) :
       push_cast
       ring
     rw [hsmul, map_smul]
-    simp only [Finsupp.smul_apply, smul_eq_mul, Int.natAbs_mul,
+    simp only [smul_apply, smul_eq_mul, Int.natAbs_mul,
       Int.natAbs_natCast]
     exact Dvd.intro _ rfl
   · intro h
@@ -126,9 +126,9 @@ theorem natCast_ne_zero_cycM (hm : 0 < m) {n : ℕ} (hn : n ≠ 0) :
     rfl
   intro h0
   have hrepr := congrArg (fun x => ((cycMBasis m).repr x) ⟨0, hpos⟩) h0
-  simp only [hcast, map_smul, Finsupp.smul_apply, Basis.repr_self,
+  simp only [hcast, map_smul, smul_apply, Basis.repr_self,
     Finsupp.single_eq_same, smul_eq_mul, mul_one, map_zero,
-    Finsupp.coe_zero, Pi.zero_apply] at hrepr
+    FunLike.coe_zero, Pi.zero_apply] at hrepr
   exact_mod_cast hn (by exact_mod_cast hrepr)
 
 /-- **The integers are faithful in the model**: divisibility of

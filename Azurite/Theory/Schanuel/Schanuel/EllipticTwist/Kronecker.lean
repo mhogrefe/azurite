@@ -464,7 +464,7 @@ lemma R_bound (hp : Guard τ h (arg τ (p+p))) :
       gcongr
       · exact e.upper _ Y _
       · exact e.lower _ Y _ _ hn hp
-    _ = _ := by rw [← Real.exp_nat_mul, ← Real.exp_sub]; congr 1; push_cast; ring
+    _ = _ := by rw [← Real.exp_natCast_mul, ← Real.exp_sub]; congr 1; push_cast; ring
 
 lemma res_bound (hp : Guard τ h (arg τ p)) :
     ‖res τ p‖ ≤ Real.exp (3 * (e.C * τ.im) + h + 2) := by

@@ -142,7 +142,7 @@ theorem norm_eiP_succ_le_ray (n : ℕ) {w e : ℂ}
   have h := norm_eiP_le_ray (p := n + 1) (by simp; positivity) hslit one_pos hcb he hdec harg
   have e1 : ‖cexp ((1 - (n + 1)) * w)‖ = (‖cexp w‖ ^ n)⁻¹ := by
     rw [show (1 - ((n : ℂ) + 1)) * w = -(n * w) by ring, Complex.exp_neg, norm_inv,
-      Complex.exp_nat_mul, norm_pow]
+      Complex.exp_natCast_mul, norm_pow]
   have e2 : ((n : ℂ) + 1).im = 0 := by simp
   rw [e1, e2, abs_zero, mul_zero, Real.exp_zero, Real.one_rpow, mul_one, mul_one] at h
   refine h.trans (le_of_eq ?_)
@@ -181,7 +181,7 @@ theorem dlmf_6_12_1_remainder_right (n : ℕ) {z : ℂ} (hz : z ≠ 0) (hre : 0 
     (fun σ hσ => (hre1 σ hσ).trans (re_le_norm _)) hes
     (by rw [hze, ofReal_re]; exact hn)
     (by
-      rw [log_im, he_def, arg_real_mul _ (inv_pos.2 hn), arg_conj,
+      rw [log_im, he_def, arg_ofReal_mul (inv_pos.2 hn) _, arg_conj,
         ite_eq_right_iff.2 fun h => absurd h (mem_slitPlane_iff_arg.1 hzs).1]
       simp [Real.pi_pos])
   rw [← E1Gen_log hzs, show e1Asymp n z = e1Asymp n (cexp (log z)) by rw [exp_log hz],
@@ -291,7 +291,7 @@ theorem dlmf_6_12_1_remainder_real (n : ℕ) {x : ℝ} (hx : 0 < x) :
     ring_nf
   have hpre : cexp ((1 - ((n : ℂ) + 1)) * log x) * 1 = (((x ^ n)⁻¹ : ℝ) : ℂ) := by
     rw [mul_one, show (1 - ((n : ℂ) + 1)) * log x = -(n * log x) by ring, Complex.exp_neg,
-      Complex.exp_nat_mul, exp_log hx0]
+      Complex.exp_natCast_mul, exp_log hx0]
     push_cast
     rfl
   rw [hint, hpre] at hray

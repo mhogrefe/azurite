@@ -135,7 +135,7 @@ end
 abbrev point (e : Dot p) : Meromorphic.Base p.line := ⟨e.z, mem_base e⟩
 
 abbrev route (d e : Dot p) : πpath (point d) (point e) :=
-  (d.link e).map (p.line.solEquiv (algebraMap ℚ ℂ) : C(p.C, Meromorphic.Base p.line))
+  (d.link e).map ((p.line.solEquiv (algebraMap ℚ ℂ)).toContinuousMap : C(p.C, Meromorphic.Base p.line))
 
 theorem direct_eq_route {w} (h : d.Sees w) :
     direct (point d) (point (d.go w)) = route d (d.go w) := by

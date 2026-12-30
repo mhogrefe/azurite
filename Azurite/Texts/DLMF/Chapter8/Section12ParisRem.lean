@@ -302,7 +302,7 @@ theorem paris_pointwise (m : ℕ) {ε : ℝ} (hε : ε = 1 ∨ ε = -1) {b z : �
       have h1 : (‖z‖ * |H|) ^ (m + 1) ≤ (‖z‖ * (τ ^ 3 * Real.exp (1 + τ))) ^ (m + 1) :=
         pow_le_pow_left₀ (by positivity) (by gcongr) _
       refine h1.trans (le_of_eq ?_)
-      rw [mul_pow, mul_pow, ← pow_mul, ← Real.exp_nat_mul]
+      rw [mul_pow, mul_pow, ← pow_mul, ← Real.exp_natCast_mul]
       have e1 : Real.exp (((m + 1 : ℕ) : ℝ) * (1 + τ)) =
           Real.exp (m + 1) * Real.exp ((m + 1) * τ) := by
         rw [← Real.exp_add]; push_cast; ring_nf

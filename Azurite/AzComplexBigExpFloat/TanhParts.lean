@@ -484,7 +484,7 @@ theorem log_tanhPart_bound {x y : ℝ} {M : ℕ} (hM : 4 ≤ M) (h : (M : ℝ) �
     have h1 : Real.exp (M : ℝ) ≤ X := Real.exp_le_exp.mpr h
     have h2 : (2 : ℝ) ^ M < Real.exp 1 ^ M :=
       pow_lt_pow_left₀ (by linarith [Real.exp_one_gt_d9]) (by norm_num) (by omega)
-    rw [← Real.exp_nat_mul, mul_one] at h2
+    rw [← Real.exp_natCast_mul, mul_one] at h2
     linarith
   have h16 : (16 : ℝ) ≤ (2 : ℝ) ^ M := by
     calc (16 : ℝ) = 2 ^ 4 := by norm_num
@@ -589,7 +589,7 @@ theorem tanhFarAt?_eq {neg : Bool} {N : ℕ} {c : Unit → Encl} {x y : ℝ} (hx
       rw [Real.exp_neg, zpow_neg, zpow_natCast]
       refine inv_anti₀ (by positivity) ?_
       have := pow_le_pow_left₀ (by norm_num) (show (2 : ℝ) ≤ Real.exp 1 by linarith [Real.exp_one_gt_d9]) M
-      rwa [← Real.exp_nat_mul, mul_one] at this
+      rwa [← Real.exp_natCast_mul, mul_one] at this
     exact e1.trans e2
   have hpos := Real.exp_pos (-(2 * |x|))
   -- the rounding, for the right sign `s`

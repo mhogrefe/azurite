@@ -392,7 +392,6 @@ theorem tlPP_zDelta_succ (N : ℕ) :
   rw [← tlP_zGam_last]
   have e : zGam (N + 1) = zGam N ++ [(zGam (N + 1)).getD N []] := by
     conv_lhs => rw [zGam]
-    congr 2
     simp [zGam, zGam_length]
   conv_lhs => rw [zDelta, e, tlPP_cons, tlPP_append, zGam_length]
   rw [zDelta, tlPP_cons]

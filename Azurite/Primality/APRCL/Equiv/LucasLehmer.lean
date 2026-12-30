@@ -236,7 +236,7 @@ theorem factorization_prodPow_of_mem {L : List (ℕ × ℕ)} (hp : ∀ pe ∈ L,
     have hp' := hp pe' (List.mem_cons_self ..)
     have hpL : ∀ x ∈ L, x.1.Prime := fun x hx => hp x (List.mem_cons_of_mem _ hx)
     have hpos : 0 < prodPow L := prodPow_pos fun x hx => (hpL x hx).pos
-    rw [prodPow_cons, Nat.factorization_mul (pow_pos hp'.pos _).ne' hpos.ne', Finsupp.add_apply,
+    rw [prodPow_cons, Nat.factorization_mul (pow_pos hp'.pos _).ne' hpos.ne', add_apply,
       hp'.factorization_pow, Finsupp.single_apply]
     rcases List.mem_cons.mp hmem with rfl | hmem'
     · rw [ite_eq_left rfl, factorization_prodPow_of_not_mem hpL hp' fun x hx hxe => hnd.1 ?_]
@@ -244,7 +244,7 @@ theorem factorization_prodPow_of_mem {L : List (ℕ × ℕ)} (hp : ∀ pe ∈ L,
       · rw [← hxe]
         exact List.mem_map_of_mem hx
     · rw [ih hpL hnd.2 hmem', ite_eq_right fun hxe => hnd.1 ?_, zero_add]
-      rw [hxe]
+      rw [← hxe]
       exact List.mem_map_of_mem hmem'
 
 /-! ### The core primality argument -/
@@ -349,12 +349,12 @@ theorem prime_of_ll {N : ℕ} (hN : 2 < N) (hodd : N % 2 = 1) {U A : ZMod N}
     · omega
     · exact hLn pe hpe hkN
   have hfact2 : F.factorization 2 = e2 := by
-    rw [hF, Nat.factorization_mul (pow_pos two_pos _).ne' hP0.ne', Finsupp.add_apply,
+    rw [hF, Nat.factorization_mul (pow_pos two_pos _).ne' hP0.ne', add_apply,
       Nat.prime_two.factorization_pow, Finsupp.single_eq_same,
       factorization_prodPow_of_not_mem hLp Nat.prime_two hL2, add_zero]
   have hfactp : ∀ pe ∈ L, F.factorization pe.1 = pe.2 := fun pe hpe => by
-    rw [hF, Nat.factorization_mul (pow_pos two_pos _).ne' hP0.ne', Finsupp.add_apply,
-      Nat.prime_two.factorization_pow, Finsupp.single_apply, ite_eq_right (hL2 pe hpe).symm, zero_add,
+    rw [hF, Nat.factorization_mul (pow_pos two_pos _).ne' hP0.ne', add_apply,
+      Nat.prime_two.factorization_pow, Finsupp.single_apply, ite_eq_right (hL2 pe hpe), zero_add,
       factorization_prodPow_of_mem hLp hnd hpe]
   -- the confinement of every prime factor of `N`
   have hconf : ∀ r, r ∣ N → ∃ i < 2, r ≡ N ^ i [MOD F * 1] := by

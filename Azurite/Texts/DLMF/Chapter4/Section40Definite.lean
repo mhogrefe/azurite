@@ -101,7 +101,7 @@ theorem hasSum_exp_neg_div_sinh {x : ℝ} (hx : 0 < x) :
   have hq1 : q < 1 := Real.exp_lt_one_iff.mpr (by linarith)
   have h := (hasSum_geometric_of_lt_one hq0 hq1).mul_left (2 * q)
   have hterm : ∀ k : ℕ, Real.exp (-((2 * ((k : ℝ) + 1)) * x)) = q * q ^ k := fun k => by
-    rw [hq, ← pow_succ', ← Real.exp_nat_mul]; push_cast; ring_nf
+    rw [hq, ← pow_succ', ← Real.exp_natCast_mul]; push_cast; ring_nf
   have hE := Real.exp_pos x
   have hs : Real.sinh x ≠ 0 := (Real.sinh_pos_iff.mpr hx).ne'
   have hval : 2 * q * (1 - q)⁻¹ = Real.exp (-x) / Real.sinh x := by
@@ -533,7 +533,7 @@ theorem injective_logistic : Function.Injective logistic := fun x y h => by
 theorem logistic_deriv_eq (x : ℝ) :
     Real.exp (-x) / (1 + Real.exp (-x)) ^ 2 = 1 / (4 * Real.cosh (1 / 2 * x) ^ 2) := by
   have h1 : Real.exp (-x) = Real.exp (-(1 / 2 * x)) ^ 2 := by
-    rw [← Real.exp_nat_mul]; push_cast; ring_nf
+    rw [← Real.exp_natCast_mul]; push_cast; ring_nf
   have h2 : Real.exp (1 / 2 * x) * Real.exp (-(1 / 2 * x)) = 1 := by
     rw [← Real.exp_add]; simp
   rw [Real.cosh_eq, h1]

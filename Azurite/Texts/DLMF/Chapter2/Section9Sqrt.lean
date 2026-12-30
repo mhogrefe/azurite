@@ -330,7 +330,7 @@ theorem sqrt_shift_term (κ α c : ℂ) {n : ℕ} (hn : 1 ≤ n) (k s : ℕ) :
     push_cast
     field_simp
   have hpow : ((n + k : ℕ) : ℂ) ^ α = (n : ℂ) ^ α * (((1 + k / n : ℝ)) : ℂ) ^ α := by
-    rw [← ofReal_natCast (n + k), hnk, ofReal_mul, mul_cpow_ofReal_nonneg hn0.le hy0.le,
+    rw [← ofReal_natCast (n + k), hnk, ofReal_mul, ofReal_mul_cpow hn0.le,
       ofReal_natCast]
   have hyC : (((1 + k / n : ℝ)) : ℂ) ≠ 0 := ofReal_ne_zero.mpr hy0.ne'
   have hsub : (((1 + k / n : ℝ)) : ℂ) ^ (α - s / 2) =

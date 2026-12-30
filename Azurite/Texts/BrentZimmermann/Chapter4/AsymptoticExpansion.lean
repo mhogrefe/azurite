@@ -313,7 +313,7 @@ theorem abs_asymptoticRemainder_self_le {k : ℕ} (hk : 1 ≤ k) :
   have hsk : 0 < Real.sqrt (k : ℝ) := Real.sqrt_pos.mpr hk0
   rw [div_le_div_iff₀ (by positivity) hsk]
   have hpow : ((k : ℝ) / exp 1) ^ k = (k : ℝ) ^ k * exp (-(k : ℝ)) := by
-    rw [div_pow, ← Real.exp_nat_mul, mul_one, exp_neg, div_eq_mul_inv]
+    rw [div_pow, ← Real.exp_natCast_mul, mul_one, exp_neg, div_eq_mul_inv]
   have hsq : Real.sqrt (k : ℝ) * Real.sqrt (k : ℝ) = k := Real.mul_self_sqrt hk0.le
   calc (k.factorial : ℝ) * Real.sqrt k ≤ exp 1 * Real.sqrt k * (k / exp 1) ^ k * Real.sqrt k :=
         mul_le_mul_of_nonneg_right hs hsk.le

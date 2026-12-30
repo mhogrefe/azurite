@@ -45,7 +45,7 @@ theorem isDebyeSol_of_mod {ν : ℝ} (hν : 0 < ν) {F : ℂ → ℂ} (hF : IsMo
   refine ⟨(h1.comp w hd).congr_deriv (by ring), HasDerivAt.congr_deriv
     (show HasDerivAt (fun w => (ν : ℂ) * cexp w * deriv F (ν * cexp w)) _ w from h4) ?_⟩
   rw [show (deriv F ∘ fun w => (ν : ℂ) * cexp w) w = deriv F (ν * cexp w) from rfl]
-  rw [(debyeQC_sq hw).1, show cexp (2 * w) = cexp w ^ 2 by rw [← Complex.exp_nat_mul]; norm_num]
+  rw [(debyeQC_sq hw).1, show cexp (2 * w) = cexp w ^ 2 by rw [← Complex.exp_natCast_mul]; norm_num]
   have he := Complex.exp_ne_zero w
   field_simp
   ring
@@ -535,7 +535,7 @@ theorem debye_at_log {z : ℂ} (hz : z ≠ 0) (ha : |arg z| < π / 2) :
     (debyeQC (log z))⁻¹ = (1 + z ^ 2) ^ (-1 / 2 : ℂ) ∧ debyeEtaC (log z) = besselEta z := by
   have hπ := Real.pi_pos
   have e : cexp (2 * log z) = z ^ 2 := by
-    rw [show (2 : ℂ) = ((2 : ℕ) : ℂ) by norm_num, Complex.exp_nat_mul, Complex.exp_log hz]
+    rw [show (2 : ℂ) = ((2 : ℕ) : ℂ) by norm_num, Complex.exp_natCast_mul, Complex.exp_log hz]
   have hw : |(log z).im| < π / 2 := by rwa [Complex.log_im]
   have q : debyeQC (log z) = (1 + z ^ 2) ^ (1 / 2 : ℂ) := by rw [debyeQC, e]
   refine ⟨q, by rw [debyeMC, e], by rw [q, ← cpow_neg]; norm_num, ?_⟩

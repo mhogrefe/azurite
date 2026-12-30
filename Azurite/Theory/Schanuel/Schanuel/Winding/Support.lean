@@ -577,7 +577,7 @@ lemma norm_twist_le_exp {z : ℂ} {u : ℝ} (hz : ‖z‖ = Real.exp u) (hu : 0 
   rw [twist, l2_opNorm_diagonal]
   apply (pi_norm_le_iff_of_nonneg (Real.exp_nonneg _)).mpr
   intro i
-  rw [norm_pow, hz, ← Real.exp_nat_mul]
+  rw [norm_pow, hz, ← Real.exp_natCast_mul]
   exact Real.exp_le_exp.mpr <| mul_le_mul_of_nonneg_right (by exact_mod_cast i.isLt.le) hu
 
 variable {P : ℕ} (p : Fin P) (m : ℕ)
@@ -598,7 +598,7 @@ lemma norm_curl_into {z : ℂ} {u : ℝ} (hz : ‖z‖ = Real.exp (-u)) (hu : 0 
   rw [l2_opNorm_diagonal]
   apply (pi_norm_le_iff_of_nonneg (Real.exp_nonneg _)).mpr
   intro i
-  rw [Function.comp_apply, norm_pow, hz, ← Real.exp_nat_mul, Real.exp_le_exp,
+  rw [Function.comp_apply, norm_pow, hz, ← Real.exp_natCast_mul, Real.exp_le_exp,
     Nat.cast_sub (port p m i).isLt.le, val_port]
   push_cast
   have h : (i.val:ℝ) ≤ m := by exact_mod_cast i.isLt.le

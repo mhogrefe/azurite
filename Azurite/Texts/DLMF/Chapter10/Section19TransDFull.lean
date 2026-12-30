@@ -199,11 +199,11 @@ theorem transD1L_upper {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ π / 2) (a : ℂ
   have hshift : ∀ s : ℂ, μ ^ s = cexp (L * s) * cexp (-(π * I * s)) := fun s => by
     rw [cpow_eq_cexp_mul hL1 hL2, ← Complex.exp_add]; congr 1; simp only [L']; ring
   have hpow : ∀ k : ℕ, μ ^ (2 * k / 3 : ℂ) = cexp (2 * k * L / 3) * ω ^ k := fun k => by
-    rw [hshift, ← Complex.exp_nat_mul]; congr 2 <;> ring
+    rw [hshift, ← Complex.exp_natCast_mul]; congr 2 <;> ring
   have hp2 : μ ^ (2 / 3 : ℂ) = cexp (2 * L / 3) * ω := by
     rw [hshift]; congr 2 <;> ring
   have hp4 : μ ^ (4 / 3 : ℂ) = cexp (4 * L / 3) * ω ^ 2 := by
-    rw [hshift, ← Complex.exp_nat_mul]; congr 2 <;> push_cast <;> ring
+    rw [hshift, ← Complex.exp_natCast_mul]; congr 2 <;> push_cast <;> ring
   have hSR : ∑ k ∈ Finset.range n, tlEval (transRq k) (ω * a) / μ ^ (2 * k / 3 : ℂ) =
       ∑ k ∈ Finset.range n, tlEval (transRq k) a / cexp (2 * k * L / 3) :=
     Finset.sum_congr rfl fun k _ => by rw [hpow, tlEval_transRq_rot hω3]; field_simp

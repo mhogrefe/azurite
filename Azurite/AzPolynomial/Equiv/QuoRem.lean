@@ -116,7 +116,7 @@ private theorem coeff_monomial_mul' (Q : AzPolynomial K) (d : ℕ) (c : K) (k : 
   rw [← Finset.add_sum_erase _ _ hmem]
   simp only [ite_true]
   suffices h : ∑ x ∈ (Finset.antidiagonal (d + k)).erase (d, k),
-      (if d = x.1 then c else 0) * (AzPolynomial.toPoly Q).coeff x.2 = 0 by
+      (if x.1 = d then c else 0) * (AzPolynomial.toPoly Q).coeff x.2 = 0 by
     rw [h, add_zero, coeff_toPoly_eq]
   apply Finset.sum_eq_zero
   intro ⟨a, b⟩ hab
@@ -124,7 +124,7 @@ private theorem coeff_monomial_mul' (Q : AzPolynomial K) (d : ℕ) (c : K) (k : 
   obtain ⟨hne, hab⟩ := hab
   by_cases ha : d = a
   · subst ha; exfalso; exact hne ⟨rfl, by omega⟩
-  · simp [ha]
+  · simp [Ne.symm ha]
 
 private theorem coeff_monomial_mul_eq_zero (Q : AzPolynomial K) (d : ℕ) (c : K) (k : ℕ)
     (hk : k > d + (Q.coeffs.size - 1)) :
@@ -148,7 +148,7 @@ private theorem coeff_monomial_mul_eq_zero (Q : AzPolynomial K) (d : ℕ) (c : K
       show Q.coeffs.size - 1 < b
       omega
     rw [this, mul_zero]
-  · simp [ha]
+  · simp [Ne.symm ha]
 
 /-! ### Step coefficient properties -/
 

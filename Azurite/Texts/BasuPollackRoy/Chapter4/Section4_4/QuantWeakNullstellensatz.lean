@@ -111,7 +111,7 @@ theorem quant_weak_nss [CharZero K] {C : Type*} [Field C] [IsAlgClosed C] [Algeb
         intro p hp
         exact h p (List.mem_toFinset.mp hp)
       rw [hempty] at huniv
-      exact absurd huniv.symm (by simp [Set.eq_empty_iff_forall_notMem])
+      exact absurd huniv.symm (by simp)
     obtain ⟨P₁, hP₁mem, hP₁0⟩ := hP₁exists
     -- Step 2: linear shear making `P₁` quasi-monic.
     obtain ⟨a, hlin, hqm⟩ := exists_linear_shear Ps.toFinset

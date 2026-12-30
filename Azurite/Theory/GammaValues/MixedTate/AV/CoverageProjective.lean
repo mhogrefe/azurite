@@ -23,6 +23,7 @@ public import Azurite.Theory.GammaValues.Geo.Point.AChart
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
+import Mathlib.RingTheory.RingHom.EssFiniteType
 
 set_option linter.all false -- as in the upstream build
 
@@ -168,8 +169,8 @@ lemma exists_central (W : Weft G F L σ ι) (s : (Sp k).pt R) :
   · exact includeLeft_injective (S := F) (algebraMap F L).injective
   · intro C _ a' l' h
     let := (a'.comp (W.base s)).toAlgebra
-    let p : Gauss σ R →ₐ[F] C := ⟨a', fun _ => rfl⟩
-    let q : L →ₐ[F] C := ⟨l', fun z => (RingHom.congr_fun h z).symm⟩
+    let p : Gauss σ R →ₐ[F] C := { toRingHom := a', commutes' := fun _ => rfl }
+    let q : L →ₐ[F] C := { toRingHom := l', commutes' := fun z => (RingHom.congr_fun h z).symm }
     let g := Algebra.TensorProduct.lift p q (fun _ _ => Commute.all ..)
     refine ⟨g.toRingHom, RingHom.ext fun z => ?_, RingHom.ext fun z => ?_⟩
     · change g (z ⊗ₜ[F] 1) = p z

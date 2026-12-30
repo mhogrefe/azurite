@@ -50,7 +50,7 @@ theorem exists_germPoly_rep (P : Polynomial (SemialgGerm R)) :
     intro j
     rw [hQdef, Polynomial.finsetSum_coeff]
     simp only [Polynomial.coeff_monomial_apply]
-    rw [Finset.sum_ite_eq' P.support j fun i => (Quotient.out (P.coeff i)).toFun]
+    rw [Finset.sum_ite_eq P.support j fun i => (Quotient.out (P.coeff i)).toFun]
   -- a positive lower bound for the (finitely many) representative bounds
   have hbound : ∃ t₀ : R, 0 < t₀ ∧ ∀ i ∈ P.support, t₀ ≤ (Quotient.out (P.coeff i)).bound := by
     by_cases hne : P.support.Nonempty
@@ -180,7 +180,7 @@ theorem germPoly_eval {P : Polynomial (SemialgGerm R)} {t₀ : R} (ht₀ : 0 < t
     rw [Polynomial.coeff_map, germHom_apply, ← hrep i]
     symm
     exact Quotient.sound ⟨t₁, ht₁, fun s _ _ =>
-      congrFun (Polynomial.coeff_toSubring' (p := Q) (T := semialgContSubring t₁) (hp := hp)
+      congrFun (Polynomial.coeff_toSubring (p := Q) (T := semialgContSubring t₁) (hp := hp)
         (n := i)) (constPt s)⟩
   -- the underlying function of `Q'.eval ⟨g.toFun⟩` is `Polynomial.eval g.toFun Q`
   have hval : ((Q'.eval ⟨g.toFun, hg'⟩ : semialgContSubring t₁) : (Fin 1 → R) → R)
@@ -323,7 +323,7 @@ theorem germPoly_coprime {P : Polynomial (SemialgGerm R)} {t₀ : R} (ht₀ : 0 
     ext i
     rw [Polynomial.coeff_map, germHom_apply, ← hrep i]
     exact Quotient.sound ⟨t₀, ht₀, fun s _ _ =>
-      congrFun (Polynomial.coeff_toSubring' (p := Q) (T := semialgContSubring t₀) (hp := hp)
+      congrFun (Polynomial.coeff_toSubring (p := Q) (T := semialgContSubring t₀) (hp := hp)
         (n := i)) (constPt s)⟩
   have hderivG : (Polynomial.derivative Ps).map (germHom t₀ ht₀) = Polynomial.derivative P := by
     rw [← Polynomial.derivative_map, hPmapG]

@@ -93,7 +93,8 @@ lemma ncard_conjugateRanges_le (H : Subgroup Gal(K/ℚ)) [H.FiniteIndex]
   have horb : conjugateRanges x = MulAction.orbit Gal(K/ℚ) (Set.range x) := by
     apply congrArg Set.range
     exact funext fun g ↦ Set.range_comp g x
-  rw [horb, ← MulAction.index_stabilizer]
+  rw [horb]
+  refine (MulAction.index_stabilizer Gal(K/ℚ) (Set.range x)).symm.le.trans ?_
   apply Subgroup.index_antitone
   intro g hg
   rw [MulAction.mem_stabilizer_iff]

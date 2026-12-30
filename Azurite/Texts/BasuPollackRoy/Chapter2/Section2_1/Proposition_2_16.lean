@@ -51,8 +51,8 @@ theorem proposition_2_16 {K C : Type*} [Field K] [Field C] [Algebra K C]
   --   aeval x Q = aeval x (aeval(esymm) R) = aeval(aeval x ∘ esymm) R
   rw [← hR]
   show (MvPolynomial.aeval x).comp
-    (MvPolynomial.bind₁ (fun i : Fin k => MvPolynomial.esymm (Fin k) K (↑i + 1))) R ∈ _
-  rw [MvPolynomial.aeval_comp_bind₁]
+    (MvPolynomial.aeval (fun i : Fin k => MvPolynomial.esymm (Fin k) K (↑i + 1))) R ∈ _
+  rw [MvPolynomial.comp_aeval]
   -- Step 3: Each eᵢ ∈ K by Vieta. Extract preimages:
   --   aeval x (esymm K (i+1)) = algebraMap K C (eᵢ) for some eᵢ : K
   suffices h : ∀ i : Fin k, ∃ e : K,

@@ -17,6 +17,7 @@ public import Mathlib.FieldTheory.AlgebraicClosure
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.RingTheory.Algebraic.Integral
+public import Mathlib.RingTheory.Localization.Integral
 
 @[expose] public section
 

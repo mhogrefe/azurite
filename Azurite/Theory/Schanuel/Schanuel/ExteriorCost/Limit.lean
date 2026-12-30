@@ -404,7 +404,7 @@ lemma q_pow_bound (hd : 0 < d) {μ : ℝ} (hμ : 0 < μ) :
     _ ≤ rexp (μ/d) ^ d :=
       pow_le_pow_left₀ (zero_le_one.trans (q_one d hμ))
         (by rw [q, add_comm]; exact add_one_le_exp _) _
-    _ = _ := by rw [← exp_nat_mul, mul_div_cancel₀ _ (by positivity)]
+    _ = _ := by rw [← exp_natCast_mul, mul_div_cancel₀ _ (by positivity)]
 
 lemma mass_pos (hd : 0 < d) (μ : ℝ) : 0 < mass d μ :=
   mul_pos (by positivity) (tail_pos _)
@@ -438,7 +438,7 @@ lemma summation (hd : 0 < d) {h μ : ℝ} (hh : 0 < h) (hμ : 0 < μ)
   intro k _
   rw [coeff, show (p k + (-h * strike d μ)*(k:ℕ))/h =
       p k/h + (k:ℕ)*(-strike d μ) by field_simp,
-    exp_add, exp_nat_mul, strike_exp hd hμ, div_pow]
+    exp_add, exp_natCast_mul, strike_exp hd hμ, div_pow]
   ring
 
 def bump (t x : ℝ) := t * (rexp (x/t) - 1)
@@ -482,7 +482,7 @@ lemma activation_eq (hd : 0 < d) {h μ : ℝ} (hh : 0 < h) (hμ : 0 < μ)
   have hq := zero_lt_one.trans_le (q_one d hμ)
   have hb : rexp (base d h μ / h) = q d μ ^ d := by
     rw [base, strike_exp hd hμ, ← q, mul_div_assoc, mul_div_cancel_left₀ _ hh.ne',
-      exp_nat_mul, exp_log hq]
+      exp_natCast_mul, exp_log hq]
   rw [activation, summation hd hh hμ, bump, gap,
     div_div_div_cancel_right₀ (mass_pos hd μ).ne', sub_div, exp_sub, hb,
     mass_eq hd hμ, show q d μ ^ d = q d μ ^ (d-1) * q d μ from by

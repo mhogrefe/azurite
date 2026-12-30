@@ -255,7 +255,7 @@ omit hq1 in
 theorem ofReal_pow_nat_cpow (n : ℕ) (s : ℂ) : ((q ^ n : ℝ) : ℂ) ^ s = ((q : ℂ) ^ s) ^ n := by
   have hq : (q : ℂ) ≠ 0 := ofReal_ne_zero.2 hq0.ne'
   have hqn : ((q ^ n : ℝ) : ℂ) ≠ 0 := ofReal_ne_zero.2 (pow_pos hq0 n).ne'
-  rw [cpow_def_of_ne_zero hqn, cpow_def_of_ne_zero hq, ← Complex.exp_nat_mul,
+  rw [cpow_def_of_ne_zero hqn, cpow_def_of_ne_zero hq, ← Complex.exp_natCast_mul,
     ← ofReal_log (pow_pos hq0 n).le, Real.log_pow, ← ofReal_log hq0.le]
   push_cast; ring_nf
 

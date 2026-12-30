@@ -49,7 +49,7 @@ theorem three_halves_mul_ne_zero {ζ : ℂ} (hζ : ζ ≠ 0) : 3 / 2 * ζ ≠ 0 
   mul_ne_zero (by norm_num) hζ
 
 theorem arg_three_halves_mul (ζ : ℂ) : arg (3 / 2 * ζ) = arg ζ := by
-  rw [show (3 / 2 : ℂ) = ((3 / 2 : ℝ) : ℂ) by push_cast; ring, arg_real_mul _ (by norm_num)]
+  rw [show (3 / 2 : ℂ) = ((3 / 2 : ℝ) : ℂ) by push_cast; ring, arg_ofReal_mul (by norm_num) _]
 
 theorem log_airyY {ζ : ℂ} (hζ : ζ ≠ 0) : log (airyY ζ) = 2 / 3 * log (3 / 2 * ζ) := by
   rw [airyY, cpow_def_of_ne_zero (three_halves_mul_ne_zero hζ), log_exp]

@@ -308,8 +308,8 @@ theorem dlmf_1_8_14 {f : ℝ → ℂ} (hf : ContDiff ℝ 2 f) (hfi : Integrable 
     congr 2
     push_cast
     ring
-  have hexp : ∀ n : ℤ, fourier n (x : UnitAddCircle) = Complex.exp (2 * π * Complex.I * n * x) :=
-    fun n => by rw [fourier_coe_apply]; push_cast; rw [div_one]
+  have hexp : ∀ n : ℤ, AddCircle.fourier n (x : UnitAddCircle) = Complex.exp (2 * π * Complex.I * n * x) :=
+    fun n => by rw [AddCircle.fourier_coe_apply]; push_cast; rw [div_one]
   refine ⟨?_, ?_, ?_⟩
   · exact Summable.of_norm_bounded (hT.comp_injective (add_right_injective ⌊x⌋)) fun n => by
       refine (hpt _).trans (le_of_eq ?_)

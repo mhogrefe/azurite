@@ -42,7 +42,7 @@ theorem etaTWc_sub {a : ℂ} (hG : Gamma (a + 1) ≠ 0) (w : ℂ) :
   set X := cexp (π * I * a) with hX
   have hX0 : X ≠ 0 := Complex.exp_ne_zero _
   have h1 : cexp (2 * π * I * (1 + a)) = X ^ 2 := by
-    rw [hX, ← Complex.exp_nat_mul, show 2 * (π : ℂ) * I * (1 + a) = 2 * π * I + ((2 : ℕ) : ℂ) *
+    rw [hX, ← Complex.exp_natCast_mul, show 2 * (π : ℂ) * I * (1 + a) = 2 * π * I + ((2 : ℕ) : ℂ) *
       (π * I * a) by push_cast; ring, Complex.exp_add, Complex.exp_two_pi_mul_I, one_mul]
   have h2 : cexp (π * I * (1 + a)) = -X := by
     rw [hX, show (π : ℂ) * I * (1 + a) = π * I + π * I * a by ring, Complex.exp_add,

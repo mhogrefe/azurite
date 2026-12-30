@@ -365,6 +365,7 @@ theorem sweeneyHornerLoop_rad {n V N : ℕ} (hV : 1 ≤ V) :
     have hrad' : s.Rad n V (k + (1 + len)) c := by
       rw [show k + (1 + len) = k + 1 + len by omega]; exact hrad
     rw [sweeneyHornerLoop]
+    dsimp only
     split_ifs with hf hk hk
     · exact (sweeneyHornerLoop_rad (N := N) hV k (1 + len) _ _ _ _ s c (by omega)
         (hr.ext_even hk) hs'
@@ -415,6 +416,7 @@ theorem sweeneyHornerLoop₂_rad {n V Lb N : ℕ} (hV : 1 ≤ V) :
     have hM' : M.Repr n (k + (1 + len)) len' := by
       rw [show k + (1 + len) = k + 1 + len by omega]; exact hM
     rw [sweeneyHornerLoop₂]
+    dsimp only
     split_ifs with hf hk hL
     · exact (sweeneyHornerLoop₂_rad (N := N) hV k (1 + len) len' _ _ _ _ M s c (by omega)
         (hr.ext_even hk) hM' hs' hrad').mono (by omega)

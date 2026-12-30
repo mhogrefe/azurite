@@ -363,7 +363,7 @@ theorem pow_div_factorial_le_exp_mul {n m : ℕ} (hm : 2 * n ≤ m) :
 theorem exp_nat_le_four_pow (n : ℕ) : Real.exp n ≤ (4 : ℝ) ^ n := by
   have h := Real.exp_one_lt_d9
   have : Real.exp (n : ℝ) = Real.exp 1 ^ n := by
-    rw [← Real.exp_nat_mul, mul_one]
+    rw [← Real.exp_natCast_mul, mul_one]
   rw [this]
   exact pow_le_pow_left₀ (Real.exp_pos 1).le (by norm_num at h ⊢; linarith) n
 

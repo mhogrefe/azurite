@@ -592,7 +592,7 @@ theorem roundVal_exp_mul_cos_sub_one_clamp (p : ℕ) [NeZero p] (mode : Rounding
       mul_le_of_le_one_right (Real.exp_pos _).le (Real.abs_cos_le_one _)
     have e2 : Real.exp x ≤ Real.exp (-((p : ℝ) + 2)) := Real.exp_le_exp.mpr (by linarith)
     have e3 : Real.exp (-((p : ℝ) + 2)) = Real.exp (-1) ^ (p + 2) := by
-      rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+      rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
     have e4 : Real.exp (-1) ≤ 1 / 2 := by
       rw [Real.exp_neg, inv_le_comm₀ (Real.exp_pos _) (by norm_num)]
       have := Real.add_one_le_exp (1 : ℝ)

@@ -478,7 +478,9 @@ theorem proposition_4_77 [CharZero K] {C : Type*} [Field C] [IsAlgClosed C] [Alg
           simpa using this
         -- Then `1 ∈ Ideal(Ps.image w) = (Ideal Ps).map w`, so `1 ∈ Ideal Ps`.
         rw [hPw] at h1Pw
-        rw [idealOfPolys, Finset.coe_image, ← Ideal.map_span, ← idealOfPolys] at h1Pw
+        rw [idealOfPolys, Finset.coe_image,
+          show (⇑w '' (Ps : Set _)) = ⇑w.toRingHom '' (Ps : Set _) from rfl, ← Ideal.map_span,
+          ← idealOfPolys] at h1Pw
         have := Ideal.mem_map_iff_of_surjective w.toRingHom w.surjective |>.mp h1Pw
         obtain ⟨y, hy, hwy⟩ := this
         have hy1 : y = 1 := by

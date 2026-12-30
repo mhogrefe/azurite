@@ -146,7 +146,7 @@ noncomputable def cxG (t : ℝ) : ℂ := psiC (z t) * cxE ν n Λ z t - remR ν 
 end PathRep
 
 theorem omegaA_cube : omegaA ^ 3 = 1 := by
-  rw [omegaA, ← Complex.exp_nat_mul]; push_cast
+  rw [omegaA, ← Complex.exp_natCast_mul]; push_cast
   rw [show (3 : ℂ) * (2 * π * I / 3) = 2 * π * I by ring, Complex.exp_two_pi_mul_I]
 
 theorem pW_ne_zero {ν : ℝ} (hν : 0 < ν) : cxW ν ≠ 0 := by

@@ -175,7 +175,7 @@ theorem etaW_eq_left {w : ℂ} (hw : w.re < 0) :
   have hsq : EqOn (etaW ^ 2) ((fun z => cexp (Complex.log (2 * phiW z) / 2)) ^ 2) S := by
     intro z hz
     simp only [Pi.pow_apply]
-    rw [etaW_sq (Or.inr hz), ← Complex.exp_nat_mul,
+    rw [etaW_sq (Or.inr hz), ← Complex.exp_natCast_mul,
       show ((2 : ℕ) : ℂ) * (Complex.log (2 * phiW z) / 2) = Complex.log (2 * phiW z) by
         push_cast; ring, Complex.exp_log (slitPlane_ne_zero (two_phiW_mem_slitPlane hz))]
   rcases hSc.eq_or_eq_neg_of_sq_eq hcf hcg hsq (fun {z} _ => Complex.exp_ne_zero _) with h | h
@@ -212,7 +212,7 @@ theorem re_etaW_mul_halfSqrt_left {a w : ℂ} (ha : a ≠ 0) (hw : w.re < 0)
       (Complex.log (2 * phiW w) + Complex.log a) / ((2 : ℝ) : ℂ) by push_cast; rfl,
       div_ofReal_im, add_im, log_im, log_im,
       show (2 : ℂ) * phiW w = ((2 : ℝ) : ℂ) * phiW w by push_cast; rfl,
-      Complex.arg_real_mul _ (by norm_num : (0 : ℝ) < 2)]
+      Complex.arg_ofReal_mul (by norm_num : (0 : ℝ) < 2) _]
   rw [him]
   have hc : 0 ≤ Real.cos ((arg (phiW w) + arg a) / 2) :=
     Real.cos_nonneg_of_mem_Icc ⟨by linarith [(abs_le.mp harg).1], by linarith [(abs_le.mp harg).2]⟩
@@ -235,7 +235,7 @@ theorem norm_epsW_le {w : ℂ} (hu : 4 < w.re) (hv : |w.im| < 2 * π) : ‖epsW 
       _ ≤ 1 + w.re + 2 * π := by rw [abs_of_pos (by linarith)]; linarith
   have he4 : (53 : ℝ) ≤ Real.exp 4 := by
     have h := Real.exp_one_gt_d9
-    have h4 : Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_nat_mul]; norm_num
+    have h4 : Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_natCast_mul]; norm_num
     rw [h4]
     have : (2.7 : ℝ) ^ 4 ≤ Real.exp 1 ^ 4 := by gcongr; linarith
     norm_num at this ⊢
@@ -304,7 +304,7 @@ theorem etaW_eq_right {w : ℂ} (hu : 4 < w.re) (hv : |w.im| < 2 * π) :
   have hsq : EqOn (etaW ^ 2) ((fun z => (Real.sqrt 2 : ℂ) * cexp (z / 2) * rightQ z) ^ 2) S := by
     intro z hz
     simp only [Pi.pow_apply]
-    rw [etaW_sq (Or.inl hz.2), mul_pow, mul_pow, rightQ_sq, ← Complex.exp_nat_mul,
+    rw [etaW_sq (Or.inl hz.2), mul_pow, mul_pow, rightQ_sq, ← Complex.exp_natCast_mul,
       show ((2 : ℕ) : ℂ) * (z / 2) = z by push_cast; ring, epsW, phiW]
     have h2 : (Real.sqrt 2 : ℂ) ^ 2 = 2 := by
       rw [← ofReal_pow, Real.sq_sqrt (by norm_num)]; norm_num

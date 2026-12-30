@@ -214,7 +214,7 @@ theorem lucasU_card_add_one
       intro h0
       have hc : gp.coeff p = 1 := by
         rw [hgp, coeff_sub, coeff_X_pow, ite_eq_left rfl, coeff_X]
-        rw [ite_eq_right (by omega : ¬(1 : ℕ) = p)]
+        rw [ite_eq_right (by omega : ¬p = 1)]
         ring
       rw [h0, coeff_zero] at hc
       exact one_ne_zero hc.symm

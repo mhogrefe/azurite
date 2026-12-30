@@ -65,7 +65,7 @@ theorem Polynomial.coeff_comp_C_mul_X {R : Type _} [CommRing R] (q : R[X]) (c : 
       coeff_C_mul_X_pow]
     by_cases h : n = e
     · subst h; rw [ite_eq_left rfl, ite_eq_left rfl]
-    · rw [ite_eq_right h, ite_eq_right (fun he : e = n => h he.symm), zero_mul]
+    · rw [ite_eq_right h, ite_eq_right h, zero_mul]
 
 namespace Azurite.AzPolynomial
 

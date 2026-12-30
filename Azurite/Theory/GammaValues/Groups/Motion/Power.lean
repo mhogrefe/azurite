@@ -105,12 +105,12 @@ private theorem cross_mem_sq {Z : Type} [Preaffine Z] {a a' : Z → X} {b b' : Z
     {z : Z} (he : a z = a' z) (hd : b z = b' z)
     (f : coords (X × Y)) :
     (ha.prodMk hb).pull f - (ha.prodMk hb').pull f -
-    ((ha'.prodMk hb).pull f - (ha'.prodMk hb').pull f) ∈ RingHom.ker (point z) ^ 2 := by
+    ((ha'.prodMk hb).pull f - (ha'.prodMk hb').pull f) ∈ RingHom.ker (point z).toRingHom ^ 2 := by
   induction f using coords_prod_induction with
   | mul u v =>
-    have hu : ha.pull u - ha'.pull u ∈ RingHom.ker (point z) :=
+    have hu : ha.pull u - ha'.pull u ∈ RingHom.ker (point z).toRingHom :=
       sub_eq_zero.mpr (congrArg u.val he)
-    have hv : hb.pull v - hb'.pull v ∈ RingHom.ker (point z) :=
+    have hv : hb.pull v - hb'.pull v ∈ RingHom.ker (point z).toRingHom :=
       sub_eq_zero.mpr (congrArg v.val hd)
     have h := Ideal.mul_mem_mul hu hv
     rw [sub_mul, mul_sub, mul_sub] at h
@@ -125,7 +125,7 @@ section
 variable [Group X] [RegularMul X]
 
 private theorem pow_sub_mem_sq (n : ℕ) (f : coords X) (hf : f.val 1 = 0) :
-    (regular_id'.pow n).pull f - n * f ∈ RingHom.ker (point (1 : X)) ^ 2 := by
+    (regular_id'.pow n).pull f - n * f ∈ RingHom.ker (point (1 : X)).toRingHom ^ 2 := by
   induction n with
   | zero =>
     rw [Nat.cast_zero, zero_mul, sub_zero,
@@ -135,7 +135,7 @@ private theorem pow_sub_mem_sq (n : ℕ) (f : coords X) (hf : f.val 1 = 0) :
   | succ n ih =>
     have hr : Regular (fun _ : X => (1 : X)) := regular_const
     have h : (regular_id'.pow (n + 1)).pull f - (regular_id'.pow n).pull f - f ∈
-        RingHom.ker (point (1 : X)) ^ 2 := by
+        RingHom.ker (point (1 : X)).toRingHom ^ 2 := by
       convert! cross_mem_sq (regular_id'.pow n) hr regular_id' hr (one_pow n) rfl
         (regular_mul.pull f) using 1
       apply Subtype.ext
@@ -153,7 +153,7 @@ theorem ZConnected.zClosure_range_pow (h : ZConnected (univ : Set X))
     {n : ℕ} (hn : n ≠ 0) : Groups.zClosure (range fun x : X => x ^ n) = univ := by
   have := zIrreducible_univ_iff_isDomain.mp h.zIrreducible_univ
   refine (regular_id'.pow n).injective_pull_iff.mp (injective_of_scalar
-    (RingHom.ker (point (1 : X))) (regular_id'.pow n).pull.toRingHom
+    (RingHom.ker (point (1 : X)).toRingHom) (regular_id'.pow n).pull.toRingHom
     (RingHom.ker_ne_top _) ?_ n ?_ (pow_sub_mem_sq n))
   · intro f
     exact sub_eq_zero.mpr (congrArg f.val (one_pow n))

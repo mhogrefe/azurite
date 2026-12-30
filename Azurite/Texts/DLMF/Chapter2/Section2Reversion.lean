@@ -288,9 +288,6 @@ theorem dlmf_2_2_8 {f : ℝ → ℝ} {a : ℝ} (hf : ContinuousOn f (Ici a))
               rw [eR, eS, key]
               congr 1
               rw [Polynomial.coeff_X, PowerSeries.coeff_X]
-              by_cases h : d + 1 = 1
-              · simp [h]
-              · simp
         simpa only [Polynomial.eval_sub] using this
       refine ((e2.add e3).add e4).congr' ?_ EventuallyEq.rfl
       filter_upwards [hid] with y hy

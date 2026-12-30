@@ -125,7 +125,7 @@ lemma cold_cost (hv : Global v) (hm : Match v L x f t) (hx : x ≠ 0)
     (Real.log_lt_iff_lt_exp hp).mp (by unfold ice; exact lt_add_of_pos_right _ hd)
   filter_upwards [span_loss hv.tight.good L hp lt] with n loss y hy hne
   apply (Real.log_le_iff_le_exp (ice_pos_exp _ _ hne)).mpr
-  rw [Real.exp_nat_mul]
+  rw [Real.exp_natCast_mul]
   refine loss _ symmetric_colors ?_ _ (among hy)
   rintro _ ⟨τ,hτ,rfl⟩
   rw [v.pow, hm.icy τ hτ]
@@ -169,7 +169,7 @@ lemma high (hv : Global v) (hx : x ≠ 0) (h : Major v L x f) (hf : Cyl f)
     (fun y hy => by
       by_cases nz : y = 0
       · rw [nz,v.zero]; positivity
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       exact (Real.log_le_iff_le_exp (ice_pos_exp _ _ nz)).mp (small y hy nz).le)
     _ span
   rw [v.pow] at le

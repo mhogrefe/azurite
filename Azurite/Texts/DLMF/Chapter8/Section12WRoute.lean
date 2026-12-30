@@ -66,7 +66,7 @@ theorem kap_le (δ₁ : ℝ) : kap δ₁ ≤ 1 / 8 := by
 theorem exp_neg_two_ge : (1 : ℝ) / 8 ≤ Real.exp (-2) := by
   rw [Real.exp_neg, le_inv_comm₀ (by norm_num) (Real.exp_pos 2)]
   have h := Real.exp_one_lt_d9
-  have h2 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+  have h2 : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
   rw [h2]
   have : Real.exp 1 ^ 2 ≤ 2.7182818286 ^ 2 := by gcongr
   norm_num at this ⊢

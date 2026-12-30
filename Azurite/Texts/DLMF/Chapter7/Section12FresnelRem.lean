@@ -286,7 +286,7 @@ theorem pi_half_sq_polar (z : ℂ) (r ψ : ℝ) :
       ((π / 2 * ‖z‖ ^ 2 * r ^ 2 : ℝ) : ℂ) * cexp ((2 * (arg z + ψ) : ℝ) * I) := by
   have h : cexp ((arg z : ℂ) * I) ^ 2 * cexp ((ψ : ℂ) * I) ^ 2 =
       cexp ((2 * (arg z + ψ) : ℝ) * I) := by
-    rw [← Complex.exp_nat_mul, ← Complex.exp_nat_mul, ← Complex.exp_add]
+    rw [← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul, ← Complex.exp_add]
     congr 1; push_cast; ring
   conv_lhs => rw [← norm_mul_exp_arg_mul_I z]
   rw [← h]
@@ -297,7 +297,7 @@ theorem pi_half_sq_polar (z : ℂ) (r ψ : ℝ) :
 theorem polar_pow_four_add_one (r ψ : ℝ) :
     ((r : ℂ) * cexp (ψ * I)) ^ 4 + 1 = (cexp ((2 * ψ : ℝ) * I) * ((r ^ 2 : ℝ) : ℂ)) ^ 2 + 1 := by
   have h : cexp ((ψ : ℂ) * I) ^ 4 = cexp ((2 * ψ : ℝ) * I) ^ 2 := by
-    rw [← Complex.exp_nat_mul, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul]; congr 1; push_cast; ring
   rw [mul_pow, h]
   push_cast
   ring
@@ -310,7 +310,7 @@ theorem norm_polar_pow_four_add_one_ge (r ψ : ℝ) :
   have h := norm_ray_sq_add_one_ge (ω := cexp ((2 * ψ : ℝ) * I))
     (norm_exp_ofReal_mul_I _) (r ^ 2)
   have hsq : cexp ((2 * ψ : ℝ) * I) ^ 2 = cexp ((4 * ψ : ℝ) * I) := by
-    rw [← Complex.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← Complex.exp_natCast_mul]; congr 1; push_cast; ring
   rw [hsq, exp_ofReal_mul_I_re, exp_ofReal_mul_I_im] at h
   rw [polar_pow_four_add_one]
   exact h

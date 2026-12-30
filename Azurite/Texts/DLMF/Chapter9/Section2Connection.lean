@@ -79,10 +79,10 @@ theorem cexp_eq_zeta12_pow :
       cexp (-(π * I / 3)) = zeta12 ^ 10 ∧ cexp (-(π * I / 6)) = zeta12 ^ 11 := by
   have hp : ∀ (k : ℕ) (x : ℂ), x + 2 * π * I = k * (π * I / 6) → cexp x = zeta12 ^ k := by
     intro k x h
-    rw [zeta12, ← Complex.exp_nat_mul, ← h, Complex.exp_add, Complex.exp_two_pi_mul_I, mul_one]
+    rw [zeta12, ← Complex.exp_natCast_mul, ← h, Complex.exp_add, Complex.exp_two_pi_mul_I, mul_one]
   have hq : ∀ (k : ℕ) (x : ℂ), x = k * (π * I / 6) → cexp x = zeta12 ^ k := by
     intro k x h
-    rw [zeta12, ← Complex.exp_nat_mul, ← h]
+    rw [zeta12, ← Complex.exp_natCast_mul, ← h]
   exact ⟨rfl, hq 2 _ (by push_cast; ring), hq 4 _ (by push_cast; ring),
     hp 8 _ (by push_cast; ring), hp 10 _ (by push_cast; ring), hp 11 _ (by push_cast; ring)⟩
 

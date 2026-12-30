@@ -305,7 +305,7 @@ theorem Calm.compress (hf : Calm f) {H : ℝ} (hH : 0 < H) (J : ℕ)
     unfold ord
     split
     · exact pow_zero _
-    · rw [← mul_neg, Real.exp_nat_mul, Complex.ofReal_pow]
+    · rw [← mul_neg, Real.exp_natCast_mul, Complex.ofReal_pow]
   simp only [er, y, mul_inv_cancel_left₀ hr0] at e
   rw [e', e]
 

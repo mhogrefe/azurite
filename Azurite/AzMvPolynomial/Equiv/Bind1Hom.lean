@@ -22,7 +22,7 @@ Provides `AzMvPolynomial.bind₁Hom`: given a substitution
 `f : Fin n → AzMvPolynomial n R ord`, the map `p ↦ p.bind₁ f` is an
 `R`-algebra homomorphism from `AzMvPolynomial n R ord` to itself.
 
-Fin-only counterpart of Mathlib's `MvPolynomial.bind₁`, which is already
+Fin-only counterpart of Mathlib's `MvPolynomial.aeval`, which is already
 bundled as `MvPolynomial σ R →ₐ[R] MvPolynomial σ R`.
 -/
 
@@ -54,7 +54,8 @@ def AzMvPolynomial.bind₁Hom (f : Fin n → AzMvPolynomial n R ord) :
   commutes' r := toMvPoly_injective (by
     show ((AzMvPolynomial.C r : AzMvPolynomial n R ord).bind₁ f).toMvPoly =
          (AzMvPolynomial.C r : AzMvPolynomial n R ord).toMvPoly
-    rw [toMvPoly_bind₁, toMvPoly_C, MvPolynomial.bind₁_C_right])
+    rw [toMvPoly_bind₁, toMvPoly_C, MvPolynomial.algHom_C]
+    rfl)
 
 @[simp] theorem AzMvPolynomial.bind₁Hom_C
     (f : Fin n → AzMvPolynomial n R ord) (r : R) :
@@ -69,6 +70,6 @@ def AzMvPolynomial.bind₁Hom (f : Fin n → AzMvPolynomial n R ord) :
   toMvPoly_injective (by
     show ((AzMvPolynomial.X i : AzMvPolynomial n R ord).bind₁ f).toMvPoly =
          (f i).toMvPoly
-    rw [toMvPoly_bind₁, toMvPoly_X, MvPolynomial.bind₁_X_right])
+    rw [toMvPoly_bind₁, toMvPoly_X, MvPolynomial.aeval_X])
 
 end Azurite

@@ -106,7 +106,7 @@ theorem mclass_mul_left (hx : x ≠ 0) (ha : x ∈ qbar) (y : ℂ) :
 @[simp] theorem mclass_pow (x : ℂ) (n : ℕ) : mclass (x ^ n) = n • mclass x := by
   by_cases hx : x = 0
   · cases n <;> simp [hx]
-  rw [← Complex.exp_log hx, ← Complex.exp_nat_mul, mclass_exp, mclass_exp,
+  rw [← Complex.exp_log hx, ← Complex.exp_natCast_mul, mclass_exp, mclass_exp,
     ← nsmul_eq_mul, map_nsmul]
 
 @[simp] theorem mclass_zpow (x : ℂ) (n : ℤ) : mclass (x ^ n) = n • mclass x := by

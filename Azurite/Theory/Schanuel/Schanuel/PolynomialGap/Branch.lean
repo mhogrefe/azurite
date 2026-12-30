@@ -23,6 +23,7 @@ public import Azurite.Theory.Schanuel.Schanuel.PolynomialGap.Sheets
 import Mathlib.Analysis.Analytic.Polynomial
 import Mathlib.Analysis.Complex.Schwarz
 import Mathlib.Analysis.Calculus.ImplicitContDiff
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 set_option linter.all false -- as in the upstream build
 

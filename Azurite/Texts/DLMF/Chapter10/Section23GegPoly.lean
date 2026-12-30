@@ -268,9 +268,9 @@ theorem gegP_pi_div_two (lam : ℂ) (n : ℕ) : gegP lam n (π / 2) = gegC lam n
     have hpn : p.1 + p.2 = n := Finset.mem_antidiagonal.1 hp
     have e1 : cexp (I * (((p.2 : ℂ) - p.1) * (π / 2))) = I ^ p.2 * (-I) ^ p.1 := by
       have c1 : I ^ p.2 = cexp (p.2 * (π / 2 * I)) := by
-        rw [Complex.exp_nat_mul, Complex.exp_pi_div_two_mul_I]
+        rw [Complex.exp_natCast_mul, Complex.exp_pi_div_two_mul_I]
       have c2 : (-I) ^ p.1 = cexp (p.1 * (-π / 2 * I)) := by
-        rw [Complex.exp_nat_mul, Complex.exp_neg_pi_div_two_mul_I]
+        rw [Complex.exp_natCast_mul, Complex.exp_neg_pi_div_two_mul_I]
       rw [c1, c2, ← Complex.exp_add]; congr 1; ring
     rw [e1, ← hpn, pow_add, mul_pow, mul_pow, gegA, gegA]; ring
   have h2 : ∀ z : ℂ, ‖z‖ < 1 → HasSum (fun n : ℕ => gegC lam n 0 * z ^ n)
@@ -322,7 +322,7 @@ theorem exists_gegC_bound (lam : ℂ) {κ : ℝ} (hκ : 1 < κ) : ∃ C : ℝ, 0
       cexp (I * (((p.2 : ℂ) - p.1) * α))‖ ≤ A * A * (√κ ^ k * R ^ k) := fun p hp => by
     have hpn : p.1 + p.2 = k := Finset.mem_antidiagonal.1 hp
     have e : cexp (I * (((p.2 : ℂ) - p.1) * α)) = cexp (-(I * α)) ^ p.1 * cexp (I * α) ^ p.2 := by
-      rw [← Complex.exp_nat_mul, ← Complex.exp_nat_mul, ← Complex.exp_add]; congr 1; ring
+      rw [← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul, ← Complex.exp_add]; congr 1; ring
     rw [e, norm_mul, norm_mul, norm_mul, norm_pow, norm_pow, ← hpn, pow_add, pow_add]
     calc _ ≤ A * √κ ^ p.1 * (A * √κ ^ p.2) * (R ^ p.1 * R ^ p.2) := by
           gcongr

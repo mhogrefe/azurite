@@ -122,7 +122,7 @@ theorem cosSin_int (sn : Bool) (n : ℤ) : cosSin sn (Real.pi / 2 * n) = 0 ∨ c
     unfold cosSin
     simp only [Bool.false_eq_true, ↓reduceIte]
     rw [← this, show ((Real.pi / 2 * n : ℝ) : ℂ) * Complex.I = (n : ℂ) * (Real.pi / 2 * Complex.I) by push_cast; ring,
-      Complex.exp_int_mul, Complex.exp_pi_div_two_mul_I]
+      Complex.exp_intCast_mul, Complex.exp_pi_div_two_mul_I]
   have hp : cosSin sn (Real.pi / 2 * n) = partOf sn (Complex.I ^ n) := by
     rw [← h]; cases sn <;> simp [partOf]
   rw [hp, ← Int.emod_add_mul_ediv n 4, zpow_add₀ Complex.I_ne_zero, zpow_mul,
@@ -194,7 +194,7 @@ theorem I_zpow_part (sn : Bool) (n : ℤ) : partOf sn (Complex.I ^ n) = cosSin s
     unfold cosSin
     simp only [Bool.false_eq_true, ↓reduceIte]
     rw [← this, show ((Real.pi / 2 * n : ℝ) : ℂ) * Complex.I = (n : ℂ) * (Real.pi / 2 * Complex.I) by push_cast; ring,
-      Complex.exp_int_mul, Complex.exp_pi_div_two_mul_I]
+      Complex.exp_intCast_mul, Complex.exp_pi_div_two_mul_I]
   rw [← h]; cases sn <;> simp [partOf]
 
 theorem diagCoeff_spec (sn : Bool) {ε : ℤ} (hε : ε = 1 ∨ ε = -1) (h : ℤ) {r : ℤ} (hr : r = 0 ∨ r = 1) :

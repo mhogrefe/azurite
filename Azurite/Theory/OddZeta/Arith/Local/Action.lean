@@ -447,8 +447,9 @@ theorem continuous_cyc : Continuous (cyc p) :=
 
 variable {p} in
 theorem cyc_spec (g : GQp p) {n : ℕ} {x : Qpbar p} (hx : x ^ p ^ n = 1) :
-    g x = x ^ (PadicInt.toZModPow n (cyc p g).val).val :=
-  cyclotomicCharacter.spec p (MulSemiringAction.toRingAut _ _ g) _ hx
+    g x = x ^ (PadicInt.toZModPow n (cyc p g).val).val := by
+  have h := cyclotomicCharacter.spec p (MulSemiringAction.toRingAut (GQp p) (Qpbar p) g) x hx
+  rwa [MulSemiringAction.toRingAut_apply, MulSemiringAction.toRingEquiv_apply, AlgEquiv.smul_def] at h
 
 variable {p} in
 theorem cyc_cp (g : GQp p) :

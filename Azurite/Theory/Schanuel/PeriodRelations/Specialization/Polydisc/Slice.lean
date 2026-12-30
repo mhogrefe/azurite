@@ -99,13 +99,14 @@ lemma degree_coeff_slice [Nontrivial R] (i : ℕ) :
   let L : ι → MvPolynomial (Option (Rest e)) R :=
     fun j => extend e (fun k => X (R := R) (some k)) j + C (v j : R) * X none
   have : slice e v =
-      (optionEquivLeft R (Rest e)).toRingEquiv.toRingHom.comp (bind₁ L).toRingHom := by
+      (optionEquivLeft R (Rest e)).toRingEquiv.toRingHom.comp (aeval L).toRingHom := by
     ext : 1
     · ext : 1; simp [slice, ray_C]
     · simp [slice, ray_X, L, extend]
-      split <;> simp
+      split <;> simp [aeval_X, optionEquivLeft_X_some, optionEquivLeft_X_none,
+        optionEquivLeft_C]
   rw [this, RingHom.comp_apply]
-  refine (totalDegree_coeff_optionEquivLeft_le R (Rest e) (bind₁ L p) i).trans ?_
+  refine (totalDegree_coeff_optionEquivLeft_le R (Rest e) (aeval L p) i).trans ?_
   nth_rw 1 [← Nat.mul_one p.totalDegree]
   refine totalDegree_bind₁_le (fun j => ?_) p
   dsimp [L]

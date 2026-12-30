@@ -85,6 +85,7 @@ module
 
 public import Azurite.Texts.CohenLenstra.Impl_5_1
 public import Azurite.Texts.CohenLenstra.Theorem_6_3
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux

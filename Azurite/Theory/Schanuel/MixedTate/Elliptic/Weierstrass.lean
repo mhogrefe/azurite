@@ -20,6 +20,7 @@ module
 
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+public import Mathlib.Analysis.Calculus.Deriv.Pow
 
 set_option linter.all false -- as in the upstream build
 

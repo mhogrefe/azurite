@@ -82,7 +82,7 @@ theorem MonicMonomial.toFinsupp_eq_single_exponent
     rw [MonicMonomial.vars_eq_toFinsupp_support] at hwv
     rw [Finsupp.notMem_support_iff] at hwv
     simp only [MonicMonomial.toFinsupp, Finsupp.onFinset_apply] at hwv
-    rw [hwv, ite_eq_right (Ne.symm hw)]
+    rw [hwv, ite_eq_right hw]
 
 /-! ### eval₂ of a single monomial at a variable -/
 
@@ -260,7 +260,7 @@ theorem toPoly_toAzPolynomialAt
           (Polynomial.monomial (m.monic.exponent i) m.coeff.val).coeff k)) =
         (p.terms.toList.map (fun m =>
           if m.monic.exponent i = k then m.coeff.val else 0)) from
-      List.map_congr_left (fun m _ => Polynomial.coeff_monomial_apply)]
+      List.map_congr_left (fun m _ => Polynomial.coeff_monomial_apply.trans (if_congr eq_comm rfl rfl))]
     have hpw := pairwise_exponent_ne_of_sorted i p.terms.toList p.sorted hvars
     rw [sum_ite_eq_find p.terms.toList
       (fun m => m.monic.exponent i) (fun m => (m.coeff : R)) hpw k]

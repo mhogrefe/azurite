@@ -71,7 +71,8 @@ theorem cp (hg : IsGeoFrob g q) (x : ℂ_[p]) (hx : ‖x‖ ≤ 1) :
     ⟨x, hx⟩ ?_ ?_
   · simp only [← dist_zero_right]
     change IsClosed ((fun y : integers ℂ_[p] => (g • (y : ℂ_[p])) ^ q - y) ⁻¹' Metric.ball 0 1)
-    exact (IsUltrametricDist.isClosed_ball ..).preimage (((continuous_subtype_val.const_smul g).pow q).sub continuous_subtype_val)
+    exact (IsUltrametricDist.isClosed_ball ..).preimage
+      (((continuous_subtypeVal (X := ℂ_[p])).const_smul g).pow q |>.sub continuous_subtypeVal)
   · intro y
     change ‖(g • ι y) ^ q - ι y‖ < _
     rw [← algebraMap_gqp_apply, ← map_pow, ← map_sub, norm_algebraMap']
@@ -80,11 +81,14 @@ theorem cp (hg : IsGeoFrob g q) (x : ℂ_[p]) (hx : ‖x‖ ≤ 1) :
 theorem cp_inv (hg : IsGeoFrob g q) (x : ℂ_[p]) (hx : ‖x‖ ≤ 1) :
     ‖g⁻¹ • x - x ^ q‖ < 1 := by
   rw [norm_sub_rev]
-  simpa using hg.cp (g⁻¹ • x) (by simpa)
+  have h := hg.cp (g⁻¹ • x) (by simpa)
+  rwa [show g • g⁻¹ • x = x from smul_inv_smul g x] at h
 
 theorem root_cp (hg : IsGeoFrob g q) {x : ℂ_[p]} {n : ℕ}
     (hn : ¬ p ∣ n) (hx : x ^ n = 1) : g⁻¹ • x = x ^ q :=
-  eq_of_pow_eq_one hn (by rw [← smul_pow', hx, smul_one])
+  eq_of_pow_eq_one hn (by
+    rw [show (g⁻¹ • x) ^ n = g⁻¹ • x ^ n from (smul_pow' g⁻¹ x n).symm, hx]
+    exact smul_one (N := ℂ_[p]) g⁻¹)
     (by rw [pow_right_comm, hx, one_pow])
     (hg.cp_inv x (norm_one_of_pow_one hx (fun h => hn (h.symm ▸ dvd_zero p))).le)
 

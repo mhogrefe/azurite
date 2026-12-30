@@ -760,7 +760,7 @@ theorem dawsonR_div_sqrt_strictAnti :
     have h2 : Real.exp (2 * x ^ 2) * Real.exp (-2 * x ^ 2) = 1 := by
       rw [← Real.exp_add, show 2 * x ^ 2 + -2 * x ^ 2 = 0 by ring, Real.exp_zero]
     have h3 : Real.exp (-x ^ 2) ^ 2 = Real.exp (-2 * x ^ 2) := by
-      rw [← Real.exp_nat_mul]; ring_nf
+      rw [← Real.exp_natCast_mul]; ring_nf
     have h1 : 1 - Real.exp (-2 * x ^ 2) = D x * Real.exp (-x ^ 2) ^ 2 := by
       simp only [hD]; rw [h3]; linear_combination -h2
     simp only

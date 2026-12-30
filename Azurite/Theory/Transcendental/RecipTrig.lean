@@ -59,7 +59,7 @@ theorem trig_exp (a b : ℚ) : (Complex.cos (a : ℂ) = (Complex.exp (a * Comple
 
 theorem exp_monomial (a b : ℚ) (m k : ℤ) : Complex.exp (m * b + k * a * Complex.I)
     = Complex.exp b ^ m * Complex.exp (a * Complex.I) ^ k := by
-  rw [Complex.exp_add, ← Complex.exp_int_mul, ← Complex.exp_int_mul, mul_assoc]
+  rw [Complex.exp_add, ← Complex.exp_intCast_mul, ← Complex.exp_intCast_mul, mul_assoc]
 
 /-- A part of `sec (x + yi)`, or of `csc (x + yi)` for `cs`: `cos x cosh y / (cos² x + sinh² y)`, `sin x sinh y / (…)`,
 `sin x cosh y / (sin² x + sinh² y)`, and the negative of the imaginary part `cos x sinh y / (…)`. -/

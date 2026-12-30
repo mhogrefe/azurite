@@ -1135,7 +1135,7 @@ theorem AzMatrix.bareissRank_map_algebraMap (M : AzMatrix D n n) :
 
 /-! #### `Matrix.rank` base change under `algebraMap D (FractionRing D)`
 
-    Strategy: use `Matrix.rank_eq_finrank_span_cols` to reduce to a
+    Strategy: use `Matrix.finrank_span_range_col` to reduce to a
     comparison of column-span finranks. Recognize the K-span as the
     `Submodule.localized'` of the D-span, then chain
     `IsLocalizedModule.lift_rank_eq` (which gives D-rank equality of the
@@ -1171,7 +1171,7 @@ theorem AzMatrix.rank_map_algebraMap (M : AzMatrix D n n) :
     show (M.map f).toFn i j = f (M.toFn i j)
     rw [AzMatrix.toFn_map]
   -- Convert ranks to column-span finranks.
-  rw [Matrix.rank_eq_finrank_span_cols, Matrix.rank_eq_finrank_span_cols]
+  rw [← Matrix.finrank_span_range_col, ← Matrix.finrank_span_range_col]
   -- Identify Set.range B.col = ψ '' Set.range A.col.
   have h_cols : Set.range B.col = ψ '' Set.range A.col := by
     ext c

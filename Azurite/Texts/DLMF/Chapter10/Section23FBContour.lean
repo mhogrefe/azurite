@@ -98,7 +98,7 @@ theorem quarter_log {R j : ℝ} (hj : 0 < j) (hjR : j < R) :
   refine ⟨hcont.continuousOn, ?_⟩
   set W : ℝ → ℂ := fun θ => -I * (arcPt R θ ^ 2 - (j : ℂ) ^ 2) with hW
   have hsq : ∀ θ, arcPt R θ ^ 2 = (R ^ 2 : ℝ) * cexp ((2 * θ : ℝ) * I) := fun θ => by
-    rw [arcPt, mul_pow, ← Complex.exp_nat_mul]; push_cast; congr 2; ring
+    rw [arcPt, mul_pow, ← Complex.exp_natCast_mul]; push_cast; congr 2; ring
   have hWs : ∀ θ ∈ Icc (0 : ℝ) (π / 2), W θ ∈ slitPlane := fun θ hθ => by
     have h1 : (W θ).re = R ^ 2 * Real.sin (2 * θ) := by
       have : (W θ).re = (arcPt R θ ^ 2).im := by
@@ -135,7 +135,7 @@ theorem quarter_log {R j : ℝ} (hj : 0 < j) (hjR : j < R) :
   have e2 : W 0 = ((R ^ 2 - j ^ 2 : ℝ) : ℂ) * (-I) := by
     simp only [hW]; rw [hsq, mul_zero, ofReal_zero, zero_mul, Complex.exp_zero]; push_cast; ring
   have hp : 0 < R ^ 2 - j ^ 2 := by nlinarith
-  rw [e1, e2, sub_im, log_im, log_im, arg_real_mul _ (by positivity), arg_real_mul _ hp, arg_I,
+  rw [e1, e2, sub_im, log_im, log_im, arg_ofReal_mul (by positivity) _, arg_ofReal_mul hp _, arg_I,
     arg_neg_I]
   ring
 

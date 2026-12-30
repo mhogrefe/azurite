@@ -42,20 +42,20 @@ variable {ι κ : Type}
   {R R' : Type} [CommRing R] [CommRing R']
 
 abbrev Laurent (ι R : Type) [CommRing R] :=
-  AddMonoidAlgebra R (FreeAbelianGroup ι)
+  AddMonoidAlgebra R (FreeAddCommGroup ι)
 
 abbrev incl (ι R : Type) [CommRing R] : R →+* Laurent ι R := singleZeroRingHom
 
 def letter (R : Type) [CommRing R] (i : ι) : (Laurent ι R)ˣ :=
-  (of R _).toHomUnits (.ofAdd (FreeAbelianGroup.of i))
+  (of R _).toHomUnits (.ofAdd (FreeAddCommGroup.of i))
 
 lemma exists_rotate (φ : R →+* R') (t : ι → Additive R'ˣ) :
     ∃ ψ : Laurent ι R →+* Laurent ι R',
       ψ.comp (incl _ _) = (incl _ _).comp φ ∧
       (∀ i : ι, ψ (letter R i) = (letter R' i : Laurent ι R') * incl ι R' (t i).toMul) ∧
       ∀ p, (ψ p).coeff 0 = φ (p.coeff 0) := by
-  let g := FreeAbelianGroup.lift t
-  let f : Multiplicative (FreeAbelianGroup ι) →* Laurent ι R' :=
+  let g := FreeAddCommGroup.lift t
+  let f : Multiplicative (FreeAddCommGroup ι) →* Laurent ι R' :=
     { toFun := fun m => single m.toAdd (g m.toAdd).toMul
       map_one' := by simp; rfl
       map_mul' := by intro a b; simp [single_mul_single] }

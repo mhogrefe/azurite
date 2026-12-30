@@ -246,11 +246,11 @@ theorem sum_range_two_mul_cos {n : ℕ} (hn : 0 < n) (a : ℤ) :
       exact_mod_cast this
     have hζn : ζ ^ (2 * n) = 1 := by
       have hn0' : (n : ℂ) ≠ 0 := by exact_mod_cast hn0
-      rw [← Complex.exp_nat_mul, show ((2 * n : ℕ) : ℂ) * (a * π / n * Complex.I) =
+      rw [← Complex.exp_natCast_mul, show ((2 * n : ℕ) : ℂ) * (a * π / n * Complex.I) =
         (a : ℂ) * (2 * π * Complex.I) by push_cast; field_simp]
       exact Complex.exp_int_mul_two_pi_mul_I a
     have hterm : ∀ k : ℕ, Real.cos (a * k * π / n) = (ζ ^ k).re := fun k => by
-      rw [← Complex.exp_nat_mul, ← Complex.exp_ofReal_mul_I_re]
+      rw [← Complex.exp_natCast_mul, ← Complex.exp_ofReal_mul_I_re]
       congr 2
       push_cast; ring
     rw [sum_congr rfl fun k _ => hterm k, ← Complex.re_sum, geom_sum_eq hζ, hζn]

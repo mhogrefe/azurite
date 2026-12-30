@@ -179,7 +179,7 @@ theorem norm_cexp_I_nat_mul (j : ℕ) (β : ℝ) : ‖cexp (I * j * β)‖ = 1 :
   rw [show I * (j : ℂ) * β = ((j * β : ℝ) : ℂ) * I by push_cast; ring, norm_exp_ofReal_mul_I]
 
 theorem cexp_I_mul_eq_pow (j : ℕ) (β : ℝ) : cexp (I * j * β) = cexp (I * β) ^ j := by
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   ring
 

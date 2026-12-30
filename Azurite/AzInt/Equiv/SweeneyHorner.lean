@@ -380,6 +380,7 @@ theorem sweeneyHornerLoop_encl {n V N : ℕ} (hV : 1 ≤ V) :
     have hs' : s.Encl (sweeneyPartial n (k + (1 + len)) (N - (k + (1 + len)))) := by
       rw [show k + (1 + len) = k + 1 + len by omega]; exact hs
     rw [sweeneyHornerLoop]
+    dsimp only
     split_ifs with hf hk hk
     · exact sweeneyHornerLoop_encl hV k (1 + len) _ _ _ _ s (by omega) (hr.ext_even hk) hs'
     · exact sweeneyHornerLoop_encl hV k (1 + len) _ _ _ _ s (by omega) (hr.ext_odd hk) hs'
@@ -420,6 +421,7 @@ theorem sweeneyHornerLoop₂_encl {n V Lb N : ℕ} (hV : 1 ≤ V) :
     have hM' : M.Repr n (k + (1 + len)) len' := by
       rw [show k + (1 + len) = k + 1 + len by omega]; exact hM
     rw [sweeneyHornerLoop₂]
+    dsimp only
     split_ifs
     all_goals first
       | exact sweeneyHornerLoop₂_encl hV k (1 + len) len' _ _ _ _ M s (by omega)

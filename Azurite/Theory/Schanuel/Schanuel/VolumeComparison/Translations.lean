@@ -396,7 +396,7 @@ lemma finite_mean_le {p : ℝ} (ha : MatrixHeight.MeanBound μ p r.g.mat)
       refine μ.fin_mono (.lmax _) (hB.fin.const_mul _) (fun w => Place.lmax_le _ hne ?_)
       intro i
       simp only [sectorTensor, Function.comp_apply, tpow_apply, vec, map_prod]
-      rw [Real.exp_nat_mul]
+      rw [Real.exp_natCast_mul]
       conv_rhs => rw [← Fintype.card_fin n, ← Finset.card_univ, ← Finset.prod_const]
       exact Finset.prod_le_prod₀ (fun _ _ => AbsoluteValue.nonneg ..)
         (fun _ _ => (hB' _).entry _ _)
@@ -445,7 +445,7 @@ lemma log_frobeniusNorm_le (A : Matrix I J ℂ) (hn : vec A ≠ 0) (σ : Places.
   have hop := (op_iff ..).mpr h
   rw [Real.log_le_iff_le_exp (eu_pos (conjugated_ne _ hn)), Real.exp_add,
     ← sq_le_sq₀ (eu_nonneg _) (by positivity), eu_sq, Fintype.sum_prod_type,
-    mul_pow, ← Real.exp_nat_mul, Nat.cast_ofNat,
+    mul_pow, ← Real.exp_natCast_mul, Nat.cast_ofNat,
     mul_div_cancel₀ _ (by norm_num), Real.exp_log (by positivity)]
   refine (Finset.sum_le_sum fun i _ => ?_).trans_eq
     (show ∑ _ : I, Real.exp B ^ 2 = _ from by simp)

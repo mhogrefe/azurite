@@ -447,12 +447,12 @@ lemma choose_le (v : Place) (n k : ℕ) :
   have c : (n.choose k : ℝ) ≤ (2:ℝ)^n := by exact_mod_cast Nat.choose_le_two_pow n k
   rw [exp_le_exp, mul_comm _ v.a]
   refine mul_le_mul_of_nonneg_left ((log_le_iff_le_exp (by positivity)).mpr ?_) v.a_nonneg
-  rw [← mul_one (n : ℝ), exp_nat_mul]
+  rw [← mul_one (n : ℝ), exp_natCast_mul]
   exact c.trans (pow_le_pow_left₀ (by norm_num) (by linarith [add_one_le_exp 1]) _)
 
 lemma power_le {x : ℂ} (hx : v.abv x ≤ exp h) (n : ℕ) :
     v.abv (x^n) ≤ exp (n*h) := by
-  rw [map_pow, exp_nat_mul]
+  rw [map_pow, exp_natCast_mul]
   exact pow_le_pow_left₀ (AbsoluteValue.nonneg ..) hx _
 
 lemma lift_t (P : Vertex A Z) (x : P.Sheets) :
@@ -674,7 +674,7 @@ lemma place_cauchy (hg : A.SplittingBudget g) (v : Place) {t : ℂ}
   rw [Place.norm_hom] at h
   set m := c+2*ht ((g : ℂ)⁻¹) v
   apply le_of_mul_le_mul_right _ (show 0 < exp (-m) ^ n by positivity)
-  rw [← exp_nat_mul, ← exp_add, show b+n*m+n*-m = b by ring, exp_nat_mul]
+  rw [← exp_natCast_mul, ← exp_add, show b+n*m+n*-m = b by ring, exp_natCast_mul]
   exact (mul_le_mul_of_nonneg_left
     (pow_le_pow_left₀ (exp_nonneg _) k _) (AbsoluteValue.nonneg ..)).trans h
 

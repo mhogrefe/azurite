@@ -267,7 +267,7 @@ theorem toPoly_toAzPolynomial
           (Polynomial.monomial m.monic.degree m.coeff.val).coeff i)) =
         (p.terms.toList.map (fun m =>
           if m.monic.degree = i then m.coeff.val else 0)) from
-      List.map_congr_left (fun m _ => Polynomial.coeff_monomial_apply)]
+      List.map_congr_left (fun m _ => Polynomial.coeff_monomial_apply.trans (if_congr eq_comm rfl rfl))]
     rw [sum_ite_eq_find p.terms.toList
       (fun m => m.monic.degree) (fun m => (m.coeff : R))
       (pairwise_degree_ne_of_sorted p.terms p.sorted) i]

@@ -20,6 +20,7 @@ module
 public import Azurite.Theory.GammaValues.Groups.Motion.Defs
 import Azurite.Theory.GammaValues.Groups.Group.Localization
 import Mathlib.LinearAlgebra.Matrix.MvPolynomial
+import Mathlib.RingTheory.MvPolynomial.Tower
 import Azurite.Theory.GammaValues.Shared.PadicSpread
 
 set_option linter.all false -- as in the upstream build

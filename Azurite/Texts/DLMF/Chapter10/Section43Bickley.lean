@@ -350,7 +350,7 @@ theorem dlmf_10_43_16 {α : ℂ} (hα : 0 < α.re) :
   rw [mul_div_cancel₀ α two_ne_zero] at hd
   have hp : (4 : ℂ) ^ (α / 2 - 1) = 2 ^ α / 4 := by
     rw [cpow_sub _ _ (by norm_num), cpow_one, show (4 : ℂ) = ((2 : ℝ) : ℂ) * ((2 : ℝ) : ℂ) by push_cast; norm_num,
-      mul_cpow_ofReal_nonneg two_pos.le two_pos.le, ← cpow_add _ _ (by norm_num), add_halves]
+      ofReal_mul_cpow two_pos.le, ← cpow_add _ _ (by norm_num), add_halves]
     norm_num
   have hq : (2 : ℂ) ^ (1 - α) = 2 / 2 ^ α := by rw [cpow_sub _ _ two_ne_zero, cpow_one]
   have h2 : (2 : ℂ) ^ α ≠ 0 := cpow_ne_zero_iff.2 (Or.inl two_ne_zero)

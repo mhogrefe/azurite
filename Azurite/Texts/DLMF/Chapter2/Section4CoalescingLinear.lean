@@ -80,7 +80,7 @@ theorem discExt_cfuL (x : ℂ × ℂ × discAlg r) {z : ℂ} (hz : z ∈ closedB
 
 theorem discExt_zero {z : ℂ} (hz : z ∈ closedBall (0 : ℂ) r) :
     discExt r ((0 : discAlg r) : C(closedBall (0 : ℂ) r, ℂ)) z = 0 := by
-  simp only [Subalgebra.coe_zero, discExt_apply r _ hz, ContinuousMap.zero_apply]
+  simp only [Subalgebra.coe_zero, discExt_apply r _ hz, zero_apply]
 
 variable {r}
 

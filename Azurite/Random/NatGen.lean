@@ -9,7 +9,6 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 module
 
-public import Batteries.Data.HashMap
 public import Azurite.Random.Nat
 public import Azurite.Random.Geometric
 public import Mathlib.Tactic.Have

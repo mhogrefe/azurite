@@ -103,13 +103,13 @@ private theorem changeBase {B : Type*} [CommRing B] [Algebra A B] [Algebra B S]
   let := g.toAlgebra
   have : IsScalarTower A B R := .of_algebraMap_eq fun a => (g.commutes a).symm
   let F : S →ₐ[B] ResidueField R :=
-    { f with
+    { toRingHom := f.toRingHom
       commutes' := by
         intro b
         rw [IsScalarTower.algebraMap_apply B R (ResidueField R)]
         exact (hw b).symm }
   obtain ⟨g', hg'⟩ := stdEtale_lift F
-  exact ⟨g'.restrictScalars A, hg'⟩
+  exact ⟨g'.restrictScalars A, fun s => hg' s⟩
 
 private theorem mv_surjective {ι : Type*} (f : MvPolynomial ι A →ₐ[A] ResidueField R) :
     ∃ g : MvPolynomial ι A →ₐ[A] R, ∀ p, residue R (g p) = f p := by

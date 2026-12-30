@@ -527,7 +527,7 @@ theorem singularity_trichotomy (f : ℂ → ℂ) (z₀ : ℂ) (R : ℝ) :
   · by_cases h0 : S = ∅
     · exact Or.inl (hrem.mpr h0)
     by_cases hfin : S.Finite
-    · obtain ⟨n, hn⟩ := Set.nonempty_iff_ne_empty.mpr h0
+    · obtain ⟨n, hn⟩ := Set.ne_empty_iff_nonempty.mp h0
       exact Or.inr (Or.inl (isPole_iff.mpr ⟨⟨n, hn.1, hn.2⟩, hfin⟩))
     · exact Or.inr (Or.inr hfin)
   · rintro ⟨h1, h2⟩

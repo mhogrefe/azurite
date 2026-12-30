@@ -131,7 +131,7 @@ lemma thermal_log_le_iff (P : Thermal t) (hs : IsScore A s) (hT : T ≠ 0) {b} :
   · rw [h, P.zero, zero_mul]
     exact iff_of_true (by positivity) (by simp)
   · rw [imp_iff_right h]
-    conv_rhs => rw [← Real.exp_le_exp, Real.exp_add, P.exp_log _ h, Real.exp_nat_mul]
+    conv_rhs => rw [← Real.exp_le_exp, Real.exp_add, P.exp_log _ h, Real.exp_natCast_mul]
 
 lemma thermal_mono (P : Thermal t) (hs : IsScore A s) {r} (hr : IsScore A r)
     {c : ℝ} (hT : T ≠ 0) (h : ∀ x, T x ≠ 0 → s x ≤ r x + c) :
@@ -210,7 +210,7 @@ lemma lmax_piece (w : Place) {q : Sector L n} (hq : piece q T ≠ 0) :
     w.lmax (piece q T) ≤ n * w.lmax T := by
   apply w.lmax_le hq
   intro x
-  rw [piece, Pi.mul_apply, mask, Real.exp_nat_mul]
+  rw [piece, Pi.mul_apply, mask, Real.exp_natCast_mul]
   split
   · rw [mul_one, tpow_apply, map_prod]
     simpa using Finset.prod_le_prod₀
@@ -230,7 +230,7 @@ lemma fee_le_of_sector (hs : IsScore L s) (hT : T ≠ 0) {b}
   · rw [hq, v.zero, zero_mul]
     positivity
   have hp := zero_lt_one.trans_le (v.one_le (A.pow n) hq)
-  rw [← Real.exp_log hp, ← Real.exp_add, ← Real.exp_nat_mul]
+  rw [← Real.exp_log hp, ← Real.exp_add, ← Real.exp_natCast_mul]
   exact Real.exp_le_exp.mpr (h n hn q hq)
 
 variable {μ : Law} (B : JointMean μ v t)

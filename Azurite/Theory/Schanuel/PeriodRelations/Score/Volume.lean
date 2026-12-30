@@ -21,6 +21,7 @@ module
 public import Azurite.Theory.Schanuel.PeriodRelations.Score.Bounds
 public import Azurite.Theory.Schanuel.Schanuel.Presentation.Volume
 public import Azurite.Theory.Schanuel.PeriodRelations.Score.TensorProduct
+public import Mathlib.LinearAlgebra.Matrix.Vec
 
 set_option linter.all false -- as in the upstream build
 

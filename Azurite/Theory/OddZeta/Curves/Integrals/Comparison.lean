@@ -21,6 +21,7 @@ public import Azurite.Theory.OddZeta.Curves.Integrals.Holonomy
 public import Azurite.Theory.OddZeta.Curves.Paths.Matrices
 public import Azurite.Theory.OddZeta.Curves.Paths.BasisSpec
 public import Azurite.Theory.OddZeta.Curves.PeriodSpec
+public import Mathlib.Topology.Homotopy.Path
 
 set_option linter.all false -- as in the upstream build
 
@@ -360,8 +361,8 @@ variable {C D : Type*} [TopologicalSpace C] [TopologicalSpace D]
   (b : PathBasis D α) (e : C ≃ₜ D)
 
 def viaHomeo (x y : C) : πpath x y ≃ πpath (e x) (e y) where
-  toFun γ := γ.map (e : C(C, D))
-  invFun γ := (γ.map (e.symm : C(D, C))).cast (by simp) (by simp)
+  toFun γ := γ.map e.toContinuousMap
+  invFun γ := (γ.map e.symm.toContinuousMap).cast (by simp) (by simp)
   left_inv γ := cast_map_map_symm e.symm γ
   right_inv := by
     rintro ⟨γ⟩
@@ -372,16 +373,21 @@ def viaHomeo (x y : C) : πpath x y ≃ πpath (e x) (e y) where
 def comapHomeo : PathBasis C α where
   equiv := (viaHomeo e _ _).trans b.equiv
   equiv_trans p q := by
-    change b.equiv ((p.trans q).map e) = b.equiv (q.map e) * b.equiv (p.map e)
-    simp
+    change b.equiv ((p.trans q).map e.toContinuousMap) =
+      b.equiv (q.map e.toContinuousMap) * b.equiv (p.map e.toContinuousMap)
+    rw [← b.equiv_trans]
+    congr 1
+    induction p using Path.Homotopic.Quotient.ind
+    induction q using Path.Homotopic.Quotient.ind
+    exact congrArg Path.Homotopic.Quotient.mk (Path.map_trans _ _ e.continuous)
 
 variable {x y : C}
 
 theorem comapHomeo_equiv (γ : πpath x y) :
-    (b.comapHomeo e).equiv γ = b.equiv (γ.map e) := rfl
+    (b.comapHomeo e).equiv γ = b.equiv (γ.map e.toContinuousMap) := rfl
 
 theorem map_comapHomeo_gen (x : C) (i) :
-    ((b.comapHomeo e).gen x i).map (e : C(C, D)) = b.gen (e x) i := by
+    ((b.comapHomeo e).gen x i).map e.toContinuousMap = b.gen (e x) i := by
   apply b.equiv.injective
   rw [← comapHomeo_equiv, equiv_gen]
   exact (b.equiv_gen _ _).symm
@@ -389,10 +395,10 @@ theorem map_comapHomeo_gen (x : C) (i) :
 variable (R : Type*) [CommRing R]
 
 theorem comapHomeo_betti (n : ℕ) (γ : πpath x y) :
-    (b.comapHomeo e).betti R n γ = b.betti R n (γ.map e) := rfl
+    (b.comapHomeo e).betti R n γ = b.betti R n (γ.map e.toContinuousMap) := rfl
 
 theorem comapHomeo_push [Finite α] (n : ℕ) (x y : C) :
-    (b.comapHomeo e).push R n b e x y = LinearMap.id :=
+    (b.comapHomeo e).push R n b e.toContinuousMap x y = LinearMap.id :=
   (b.comapHomeo e).betti_ext x y (fun _ => push_betti ..)
 
 end
@@ -408,7 +414,7 @@ theorem compGL_comapHomeo
     (b.comapHomeo e).compGL (fun i => omegaMapTo K f (ω i)) n x y =
       b.compGL ω n (e x) (e y) := by
   refine compGL_of_spec _ _ _ _ _ _ (fun γ => ?_)
-  refine (b.compGL_betti h n (γ.map e)).trans ?_
+  refine (b.compGL_betti h n (γ.map e.toContinuousMap)).trans ?_
   funext v
   rw [regularHolonomy_coeff, regularHolonomy_coeff,
     regularWord.mapTo _ f _ he, List.map_map]

@@ -154,7 +154,7 @@ theorem cexp_airyLogZeta (w : ℂ) : cexp (airyLogZeta w) = 2 / 3 * cexp (3 / 2 
   rw [airyLogZeta, Complex.exp_add, ← ofReal_exp, Real.exp_log (by norm_num)]; push_cast; ring
 
 theorem airyLogZeta_sq (w : ℂ) : cexp (airyLogZeta w) ^ 2 = 4 / 9 * cexp w ^ 3 := by
-  rw [cexp_airyLogZeta, mul_pow, ← Complex.exp_nat_mul, ← Complex.exp_nat_mul]
+  rw [cexp_airyLogZeta, mul_pow, ← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul]
   rw [show ((2 : ℕ) : ℂ) * (3 / 2 * w) = ((3 : ℕ) : ℂ) * w by push_cast; ring]; norm_num
 
 theorem cexp_order (a w : ℂ) :

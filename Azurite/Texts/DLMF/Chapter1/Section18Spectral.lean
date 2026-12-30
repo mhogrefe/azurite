@@ -136,11 +136,11 @@ noncomputable def multLp (w : ℕ → ℂ) (C : ℝ) (hw : ∀ n, ‖w n‖ ≤ 
     { toFun := fun c => ⟨fun n => w n * c n, memℓp_mul_of_bound hw c⟩
       map_add' := fun c d => by
         ext n
-        simp only [lp.coeFn_add, Pi.add_apply]
+        simp only [FunLike.coe_add, Pi.add_apply]
         exact mul_add _ _ _
       map_smul' := fun r c => by
         ext n
-        simp only [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
+        simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
         exact mul_left_comm _ _ _ }
     C (norm_mul_lp_le hw)
 

@@ -190,7 +190,7 @@ theorem binet_mom_even_tsum (k : ℕ) : binetWeight.mom (2 * k) =
       convert this using 1
       · funext m
         simp only [hF]
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         push_cast
         field_simp
       · rw [binetLog]; ring
@@ -447,8 +447,8 @@ theorem binet_mom_eq {j : ℕ} (hj : j ≤ 12) : binetWeight.mom j = binetMQ j :
   · rw [← two_mul, binet_mom_even, bernoulli_eq_bernoulli'_of_ne_one (by omega)]
     have hk : k ≤ 6 := by omega
     interval_cases k <;>
-      simp [binetMQ, bernoulli'_two, bernoulli'_four, bernoulli'_six, bernoulli'_eight,
-        bernoulli'_ten, bernoulli'_twelve, bernoulli'_fourteen] <;> norm_num
+      simp [binetMQ, bernoulli'_two, bernoulli'_four, bernoulli'_eight, bernoulli'_ten,
+        bernoulli'_twelve, bernoulli'_fourteen] <;> norm_num
   · rw [binet_mom_odd]
     have hk : k ≤ 5 := by omega
     interval_cases k <;> simp [binetMQ]

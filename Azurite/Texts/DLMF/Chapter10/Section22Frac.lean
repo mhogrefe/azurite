@@ -132,7 +132,7 @@ theorem integral_sub_cpow_mul_cpow {a b : ℂ} {x : ℝ} (hx : 0 < x) :
     refine integral_congr fun τ hτ => ?_
     rw [Set.uIcc_of_le zero_le_one] at hτ
     rw [show x - x * τ = x * (1 - τ) by ring, ofReal_mul, ofReal_mul,
-      mul_cpow_ofReal_nonneg hx.le (by linarith [hτ.2]), mul_cpow_ofReal_nonneg hx.le hτ.1]
+      ofReal_mul_cpow hx.le, ofReal_mul_cpow hx.le]
     push_cast
     ring
   rw [hcongr, intervalIntegral.integral_const_mul, betaIntegral]
@@ -160,7 +160,7 @@ theorem hasSum_integral_frac_besselJ {α ν : ℂ} (hα : 0 < α.re) (hν : 0 �
     have ht0 : (t : ℂ) ≠ 0 := by exact_mod_cast ht.1.ne'
     simp only [F, c]
     rw [show ((t / 2 : ℝ) : ℂ) = (t : ℂ) * ((1 / 2 : ℝ) : ℂ) by push_cast; ring,
-      mul_cpow_ofReal_nonneg ht.1.le (by norm_num), show ν + 2 * (n : ℂ) + 1 - 1 = ν + (2 * n : ℕ) by
+      ofReal_mul_cpow ht.1.le, show ν + 2 * (n : ℂ) + 1 - 1 = ν + (2 * n : ℕ) by
         push_cast; ring, cpow_add _ _ ht0, cpow_natCast, mul_pow, pow_mul]
     push_cast
     ring
@@ -394,10 +394,10 @@ theorem dlmf_10_22_36 {α ν : ℂ} (hα : 0 < α.re) (hν : 0 ≤ ν.re) {x : �
     have hsc : (2 : ℂ) ^ α * w ^ (ν + α) * u ^ n =
         (1 / 2 : ℂ) ^ ν * (1 / 4 : ℂ) ^ n * (x : ℂ) ^ (α + (ν + 2 * n + 1) - 1) := by
       have e1 : w = (x : ℂ) * ((1 / 2 : ℝ) : ℂ) := by simp only [w]; push_cast; ring
-      rw [e1, mul_cpow_ofReal_nonneg hx.le (by norm_num),
+      rw [e1, ofReal_mul_cpow hx.le,
         cpow_add _ _ (by norm_num : ((1 / 2 : ℝ) : ℂ) ≠ 0)]
       have e2 : (2 : ℂ) ^ α * ((1 / 2 : ℝ) : ℂ) ^ α = 1 := by
-        rw [show (2 : ℂ) = ((2 : ℝ) : ℂ) by norm_num, ← mul_cpow_ofReal_nonneg (by norm_num) (by norm_num)]
+        rw [show (2 : ℂ) = ((2 : ℝ) : ℂ) by norm_num, ← ofReal_mul_cpow (by norm_num)]
         norm_num
       have e3 : (x : ℂ) ^ (α + (ν + 2 * n + 1) - 1) = (x : ℂ) ^ (ν + α) * (x : ℂ) ^ (2 * n) := by
         rw [show α + (ν + 2 * n + 1) - 1 = (ν + α) + ((2 * n : ℕ) : ℂ) by push_cast; ring,

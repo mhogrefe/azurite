@@ -285,12 +285,12 @@ theorem dlmf_8_19_18_int {p : ℂ} (hp : ∀ n : ℤ, p ≠ n) (w : ℂ) (m : �
     rw [Complex.sin, he, ← Complex.exp_neg]; ring_nf
   have hA : cexp (2 * π * m * I * (1 - p)) = (e ^ 2)⁻¹ := by
     rw [show 2 * π * (m : ℂ) * I * (1 - p) = 2 * π * m * I + -(2 * (m * p * π * I)) by ring,
-      Complex.exp_add, hone, one_mul, Complex.exp_neg, he, ← Complex.exp_nat_mul]
+      Complex.exp_add, hone, one_mul, Complex.exp_neg, he, ← Complex.exp_natCast_mul]
     norm_num
   have hB : cexp ((p - 1) * (w + 2 * π * m * I)) = cexp ((p - 1) * w) * e ^ 2 := by
     rw [show (p - 1) * (w + 2 * π * (m : ℂ) * I) =
       (p - 1) * w + (2 * (m * p * π * I) + -(2 * π * m * I)) by ring, Complex.exp_add,
-      Complex.exp_add, Complex.exp_neg, hone, he, ← Complex.exp_nat_mul]
+      Complex.exp_add, Complex.exp_neg, hone, he, ← Complex.exp_natCast_mul]
     norm_num
   rw [genExpInt_eq_incGammaUpperW, incGammaUpperW_add_two_pi_int hb w m,
     genExpInt_eq_incGammaUpperW, hA, hB, hΓ1, hsm, ← he]

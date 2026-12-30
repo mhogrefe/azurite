@@ -51,12 +51,12 @@ theorem scorerHi_eq_ray (z : ℂ) :
     rw [scorerHi_zero, r0, dlmf_9_2_5_decimals.1, c1]
     push_cast
     field_simp
-    linear_combination ((Real.Gamma (1 / 3) : ℝ) : ℂ) * hs2
+    linear_combination hs2
   have h0' : scorerHiD 0 = -airyRayD (-1) 0 / π := by
     rw [scorerHiD_zero, r1, dlmf_9_2_6_decimals.1, c2]
     push_cast
     field_simp
-    linear_combination ((Real.Gamma (2 / 3) : ℝ) : ℂ) * hs2
+    linear_combination hs2
   have heq : ∀ z, scorerHi z = -airyRay (-1) z / π := fun z =>
     airy_inhom_eq (κ := 1 / π) hasDerivAt_scorerHi hasDerivAt_scorerHiD hv hv' h0 h0' z
   refine ⟨heq z, ?_⟩

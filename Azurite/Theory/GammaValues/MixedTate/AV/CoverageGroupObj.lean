@@ -20,6 +20,7 @@ module
 public import Azurite.Theory.GammaValues.MixedTate.AV.Forget
 public import Mathlib.AlgebraicGeometry.Group.Abelian
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
+public import Mathlib.Algebra.Group.Ext
 
 set_option linter.all false -- as in the upstream build
 

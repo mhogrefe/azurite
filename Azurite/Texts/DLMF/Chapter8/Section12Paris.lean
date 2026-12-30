@@ -178,7 +178,7 @@ theorem parisH_pow_sub_le (j N : ℕ) (t : ℝ) :
     rw [← hbig.tsum_eq, ← hbig.summable.sum_add_tsum_nat_add N]
     exact le_add_of_nonneg_left (sum_nonneg fun k _ => mul_nonneg (hc k) (pow_nonneg h1 k))
   refine hfull.trans ?_
-  rw [Real.exp_nat_mul]
+  rw [Real.exp_natCast_mul]
   exact pow_le_pow_left₀ (parisH_nonneg h1) (parisH_le_exp h1) j
 
 /-! ### The polynomials `p_k`, `q_k` -/

@@ -474,8 +474,8 @@ theorem prime_of_aprcl {N : ℕ} (hN : 2 < N) (hodd : N % 2 = 1)
     · omega
     · exact hLn pe hpe hkN
   have hfactp : ∀ pe ∈ L, S₁.factorization pe.1 = pe.2 + multiplicity pe.1 t' := fun pe hpe => by
-    rw [hS₁, Nat.factorization_mul (pow_pos two_pos _).ne' hP0.ne', Finsupp.add_apply,
-      Nat.prime_two.factorization_pow, Finsupp.single_apply, ite_eq_right (hL2 pe hpe).symm, zero_add]
+    rw [hS₁, Nat.factorization_mul (pow_pos two_pos _).ne' hP0.ne', add_apply,
+      Nat.prime_two.factorization_pow, Finsupp.single_apply, ite_eq_right (hL2 pe hpe), zero_add]
     exact factorization_prodPow_of_mem hL'p hL'nd (List.mem_map_of_mem hpe :
       (pe.1, pe.2 + multiplicity pe.1 t') ∈ L')
   have hpdvd : ∀ pe ∈ L, pe.1 ∣ N ^ 2 - 1 := fun pe hpe =>

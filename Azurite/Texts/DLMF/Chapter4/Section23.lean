@@ -246,7 +246,7 @@ theorem mem_arctanGen_iff {z w : ℂ} :
     set Φ := ∫ u in (0 : ℝ)..1, γ' u / (1 + γ u ^ 2)
     set E := exp (I * Φ)
     have hE0 : E ≠ 0 := exp_ne_zero _
-    have hE2 : exp (2 * I * Φ) = E ^ 2 := by rw [← exp_nat_mul]; ring_nf
+    have hE2 : exp (2 * I * Φ) = E ^ 2 := by rw [← exp_natCast_mul]; ring_nf
     rw [hE2] at hE
     have hEp : E ^ 2 + 1 ≠ 0 := fun h => by
       have : E ^ 2 = -1 := by linear_combination h
@@ -353,7 +353,7 @@ theorem no_continuous_sqrt_punctured (c : ℂ) {r : ℝ} (hr : 0 < r) {g : ℂ �
     intro θ
     have hd2 : d θ ^ 2 = ρ * exp (θ * I) := by
       rw [hddef]; simp only
-      rw [mul_pow, ← ofReal_pow, Real.sq_sqrt hρ.le, ← exp_nat_mul]; push_cast; ring_nf
+      rw [mul_pow, ← ofReal_pow, Real.sq_sqrt hρ.le, ← exp_natCast_mul]; push_cast; ring_nf
     rw [hhdef]; simp only
     rw [div_pow, hsq _ (hp θ), hd2, hpdef]; simp only [add_sub_cancel_left]
     exact div_self (mul_ne_zero (ofReal_ne_zero.mpr hρ.ne') (exp_ne_zero _))
@@ -617,7 +617,7 @@ theorem no_arccsc_branch_zero {r : ℝ} (hr : 0 < r) {f : ℂ → ℂ}
       (continuous_im.comp_continuousOn hσc) continuousOn_const ha' hb'
     exact hσim x hx hx'
   have hsqhalf : ∀ x : ℂ, exp (x / 2) ^ 2 = exp x := fun x => by
-    rw [← exp_nat_mul]; ring_nf
+    rw [← exp_natCast_mul]; ring_nf
   rcases hsign with hpos | hneg
   · refine no_continuous_sqrt_punctured 0 hr'
       (g := fun z => exp (-I * f z / 2) * (σ z + I) ^ (1 / 2 : ℂ))
@@ -982,7 +982,7 @@ theorem dlmf_4_23_23 {z : ℂ} (hz : z ∈ arcsinCut ∨ z = 1 ∨ z = -1) :
     have hψre : ψ.re = 2 * arg w := by simp [hψ, log_im]
     have hcos : cos ψ = z := by
       have h2log : exp (2 * log w) = w ^ 2 := by
-        rw [show (2 : ℂ) * log w = ((2 : ℕ) : ℂ) * log w by norm_num, exp_nat_mul, exp_log hw0]
+        rw [show (2 : ℂ) * log w = ((2 : ℕ) : ℂ) * log w by norm_num, exp_natCast_mul, exp_log hw0]
       rw [dlmf_4_14_2, show I * ψ = 2 * log w by rw [hψ]; ring_nf; rw [I_sq]; ring,
         show -I * ψ = -(2 * log w) by rw [hψ]; ring_nf; rw [I_sq]; ring, exp_neg, h2log,
         ← inv_pow, hinv]

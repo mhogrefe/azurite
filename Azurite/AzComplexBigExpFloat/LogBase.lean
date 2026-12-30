@@ -53,7 +53,7 @@ def argFn (plus : Bool) (z : AzComplexBigExpFloat) : Roundable := fun p mode =>
 theorem isAlgebraic_exp_quarter {θ : ℝ} {k : ℤ} (h : θ = k * (Real.pi / 4)) : IsAlgebraic ℚ (Complex.exp (θ * Complex.I)) := by
   refine IsAlgebraic.of_pow (n := 8) (by norm_num) ?_
   have e : Complex.exp (θ * Complex.I) ^ 8 = 1 := by
-    rw [← Complex.exp_nat_mul, Complex.exp_eq_one_iff]
+    rw [← Complex.exp_natCast_mul, Complex.exp_eq_one_iff]
     exact ⟨k, by rw [h]; push_cast; ring⟩
   rw [e]; exact isAlgebraic_one
 

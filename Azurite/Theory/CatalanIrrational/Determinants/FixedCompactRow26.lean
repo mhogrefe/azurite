@@ -88,7 +88,7 @@ def fixedRowPCoeff_26 (n : ℕ) : ℤ :=
 
 theorem fixed_rowP_typed_coeff_26 (n : ℕ) :
     fixedRowPData_26.coeff n = fixedRowPCoeff_26 n := by
-  simp only [fixedRowPData_26, fixedRowPCoeff_26, coeff_add, coeff_monomial_apply]
+  simp only [fixedRowPData_26, fixedRowPCoeff_26, coeff_add, coeff_monomial_apply, eq_comm]
 
 theorem fixed_rowP_typed_tail_26 (n : ℕ) (hn : 65 ≤ n) :
     fixedRowPCoeff_26 n = 0 := by
@@ -184,7 +184,7 @@ def fixedRowDCoeff_26 (n : ℕ) : ℤ :=
 
 theorem fixed_rowD_typed_coeff_26 (n : ℕ) :
     fixedRowDData_26.coeff n = fixedRowDCoeff_26 n := by
-  simp only [fixedRowDData_26, fixedRowDCoeff_26, coeff_add, coeff_monomial_apply]
+  simp only [fixedRowDData_26, fixedRowDCoeff_26, coeff_add, coeff_monomial_apply, eq_comm]
 
 theorem fixed_rowD_typed_tail_26 (n : ℕ) (hn : 65 ≤ n) :
     fixedRowDCoeff_26 n = 0 := by

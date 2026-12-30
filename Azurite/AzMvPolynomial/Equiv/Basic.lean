@@ -233,7 +233,7 @@ theorem coeff_toMvPoly
     (p.terms.toList.map Monomial.toMvPoly)
   simp only [MvPolynomial.coeffAddMonoidHom_apply] at h
   rw [h, List.map_map]; congr 1; ext m
-  simp [Monomial.toMvPoly, MvPolynomial.coeff_monomial]
+  simp [Monomial.toMvPoly, MvPolynomial.coeff_monomial, eq_comm (a := f)]
 
 theorem support_toMvPoly
     (p : AzMvPolynomial n R ord) :
@@ -342,7 +342,7 @@ theorem one_toFinsupp :
     (MonicMonomial.one : MonicMonomial n ord).toFinsupp = 0 := by
   ext v
   simp only [MonicMonomial.toFinsupp, MonicMonomial.one,
-    Finsupp.onFinset_apply, Finsupp.zero_apply]
+    Finsupp.onFinset_apply, zero_apply]
   exact Vector.getElem_replicate ..
 
 @[simp] theorem toMvPoly_one [DecidableEq R] :
@@ -381,6 +381,7 @@ theorem MonicMonomial.toFinsupp_ofVar (i : Fin n) :
   ext j
   simp only [MonicMonomial.toFinsupp, MonicMonomial.ofVar, Finsupp.onFinset_apply,
     Finsupp.single_apply, Vector.getElem_ofFn, Fin.getElem_fin]
+  exact if_congr eq_comm rfl rfl
 
 @[simp] theorem toMvPoly_X [DecidableEq R] (i : Fin n) :
     AzMvPolynomial.toMvPoly (AzMvPolynomial.X i : AzMvPolynomial n R ord) =

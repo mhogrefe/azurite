@@ -245,7 +245,7 @@ theorem dlmf_10_22_2 (A B ν : ℂ) (hν : ∀ n : ℕ, ν + 1 / 2 ≠ -n) {z : 
   have hc : (2 : ℂ) ^ (ν - 1) * (1 / 2 * z) ^ (ν - 1) = z ^ (ν - 1) := by
     rw [show (1 / 2 : ℂ) = ((1 / 2 : ℝ) : ℂ) by push_cast; ring, ofReal_pos_mul_cpow (by norm_num),
       ← mul_assoc, show (2 : ℂ) = ((2 : ℝ) : ℂ) by push_cast; ring,
-      ← mul_cpow_ofReal_nonneg (by norm_num) (by norm_num)]
+      ← ofReal_mul_cpow (by norm_num)]
     norm_num
   have hzν : z ^ ν = z ^ (ν - 1) * z := by rw [← cpow_add_one_eq hz0, sub_add_cancel]
   rw [hzν, ← hc]

@@ -73,7 +73,7 @@ forgetting the last one (`Fin.init`) and then the last `ℓ`. -/
 private theorem castAdd_succ_image {k ℓ : ℕ} {α : Type*} (W : Set (Fin (k + (ℓ + 1)) → α)) :
     (· ∘ Fin.castAdd (ℓ + 1)) '' W = (· ∘ Fin.castAdd ℓ) '' (Fin.init '' W) := by
   rw [Set.image_image]
-  exact Set.image_congr' fun z => rfl
+  exact Set.image_congr fun _ _ => rfl
 
 /-- The block projection `· ∘ Fin.castAdd ℓ` (forget the last `ℓ` coordinates) of a
 semialgebraic set is semialgebraic (iterate Proposition 2.88). -/

@@ -138,7 +138,7 @@ theorem norm_debyeP_real (x : ℝ) : ‖(debyeQC (x : ℂ))⁻¹‖ ≤ 1 ∧ �
     rw [← norm_pow, (debyeQC_sq hw).1, show (1 : ℂ) + cexp (2 * x) = ((1 + Real.exp (2 * x) : ℝ) : ℂ) by push_cast; rfl,
       norm_real, Real.norm_of_nonneg (by positivity)]
   have hp : 0 < ‖debyeQC (x : ℂ)‖ := norm_pos_iff.2 n1
-  have hE : Real.exp (2 * x) = Real.exp x ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+  have hE : Real.exp (2 * x) = Real.exp x ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
   constructor
   · rw [norm_inv]; refine inv_le_one_of_one_le₀ (le_of_sq_le_sq ?_ hp.le)
     rw [h]; nlinarith [Real.exp_pos (2 * x)]
@@ -200,7 +200,7 @@ theorem debyeK_real {ν : ℝ} (hν : 0 < ν) (N : ℕ) : ∃ C : ℝ, 0 ≤ C �
       rw [norm_one, norm_pow]; nlinarith [norm_nonneg p]
     have h3 : ‖p‖ ^ (N + 1) ≤ Real.exp (-n * s) * Real.exp (-n * t) := by
       refine (pow_le_pow_left₀ (norm_nonneg _) p2 _).trans (le_of_eq ?_)
-      rw [← Real.exp_nat_mul, ← Real.exp_add]; congr 1; rw [hn]; ring
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]; congr 1; rw [hn]; ring
     rw [norm_one, one_mul]
     calc 2 * (‖debyeUCD (N + 1) p‖ * ‖p * (1 - p ^ 2)‖) / ν ^ N ≤ 2 * (M * ‖p‖ ^ N * (‖p‖ * 2)) / ν ^ N := by
           have := (hM p p1).2; gcongr
@@ -358,7 +358,7 @@ theorem debye_transfer {s : ℂ} {ν : ℝ} {c : ℕ → ℂ} {d : ℕ → ℂ �
   refine ⟨(A₀ + 1) * |C₂| + C₁, R', fun w hw hwR => ?_⟩
   obtain ⟨b1, b3⟩ := h w hwR
   have b2 := (h2 w hw (hR.trans hwR)).trans (mul_le_mul_of_nonneg_right (le_abs_self C₂) (Real.exp_pos _).le)
-  have hn : ‖cexp (-w)‖ ^ n = Real.exp (-(n * w.re)) := by rw [norm_exp, neg_re, ← Real.exp_nat_mul]; congr 1; ring
+  have hn : ‖cexp (-w)‖ ^ n = Real.exp (-(n * w.re)) := by rw [norm_exp, neg_re, ← Real.exp_natCast_mul]; congr 1; ring
   rw [hn] at b1
   set t := cexp (-w)
   calc _ = ‖(1 + t ^ 2) ^ s * cexp (ν * debyeEt t) * (F w - ∑ k ∈ Finset.range n, c k / (ν : ℂ) ^ k * t ^ k) +
@@ -389,7 +389,7 @@ theorem debyeErr_bound {s : ℂ} {ν : ℝ} {c : ℕ → ℂ} {d : ℕ → ℂ �
   have b1 := h1 x (hR.trans hx)
   have b2 := (h2 x (hR.trans hx)).trans (mul_le_mul_of_nonneg_right (le_abs_self C₂) (Real.exp_pos _).le)
   have b3 := h3 (x : ℂ) (by simpa using hx)
-  have hn : Real.exp (-x) ^ n = Real.exp (-(n * x)) := by rw [← Real.exp_nat_mul]; congr 1; ring
+  have hn : Real.exp (-x) ^ n = Real.exp (-(n * x)) := by rw [← Real.exp_natCast_mul]; congr 1; ring
   rw [e, hn]
   set t := cexp (-(x : ℂ))
   calc ‖debyeErr s ν c d n t‖ = ‖((1 + t ^ 2) ^ s * cexp (ν * debyeEt t) * F x -
@@ -432,7 +432,7 @@ theorem debyeS_eq {w : ℂ} (hw : |w.im| < π / 2) (hr : 0 < w.re) :
   set t := cexp (-w) with ht
   have h0 : (1 + t ^ 2 : ℂ) ≠ 0 := fun h => by rw [h, zero_re] at hre; exact lt_irrefl _ hre
   have hb := abs_lt.1 (abs_arg_lt_pi_div_two_iff.2 (Or.inl hre))
-  have et : t ^ 2 = cexp (-(2 * w)) := by rw [ht, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
+  have et : t ^ 2 = cexp (-(2 * w)) := by rw [ht, ← Complex.exp_natCast_mul]; congr 1; push_cast; ring
   have him : (1 + t ^ 2).im = -(Real.exp (-(2 * w.re)) * Real.sin (2 * w.im)) := by
     rw [add_im, one_im, zero_add, et, exp_im]; simp
   have e2 : (2 * w).im = 2 * w.im := by simp
@@ -480,14 +480,14 @@ theorem exp_neg_add_log {ν : ℝ} (hν : 0 < ν) (c : ℕ → ℂ) (n : ℕ) (w
     ∑ k ∈ Finset.range n, c k * cexp (-(k : ℂ) * (w + Real.log ν)) =
       ∑ k ∈ Finset.range n, c k / (ν : ℂ) ^ k * cexp (-w) ^ k :=
   Finset.sum_congr rfl fun k _ => by
-    rw [show -(k : ℂ) * (w + Real.log ν) = k * -(w + Real.log ν) by ring, Complex.exp_nat_mul, Complex.exp_neg, exp_add_log hν,
+    rw [show -(k : ℂ) * (w + Real.log ν) = k * -(w + Real.log ν) by ring, Complex.exp_natCast_mul, Complex.exp_neg, exp_add_log hν,
       mul_inv, mul_pow, Complex.exp_neg, inv_pow (ν : ℂ)]
     ring
 
 theorem exp_re_add_log {ν : ℝ} (hν : 0 < ν) (n : ℕ) (w : ℂ) :
     Real.exp (-(n * (w + Real.log ν).re)) = (1 / ν) ^ n * Real.exp (-(n * w.re)) := by
   have e : (w + Real.log ν).re = w.re + Real.log ν := by simp
-  rw [e, show -((n : ℝ) * (w.re + Real.log ν)) = n * -Real.log ν + -(n * w.re) by ring, Real.exp_add, Real.exp_nat_mul,
+  rw [e, show -((n : ℝ) * (w.re + Real.log ν)) = n * -Real.log ν + -(n * w.re) by ring, Real.exp_add, Real.exp_natCast_mul,
     Real.exp_neg, Real.exp_log hν, one_div]
 
 theorem add_log_re_im (ν : ℝ) (w : ℂ) : (w + Real.log ν).re = w.re + Real.log ν ∧ (w + Real.log ν).im = w.im := by
@@ -558,7 +558,7 @@ theorem debyeErr_K {ν : ℝ} (hν : 0 < ν) (N : ℕ) :
               debyeYC ((1 : ℝ) : ℂ) (√(2 * ν / π) : ℝ) ν (fun w => besselK ν (ν * cexp w)) x) / ν := by
         have h4 : (1 + cexp (-(x : ℂ)) ^ 2) ^ (-1 / 4 : ℂ) =
             (debyeMC (x : ℂ) * cexp (-((x : ℂ) / 2)))⁻¹ := by rw [e1, ← cpow_neg]; norm_num
-        have h5 : cexp (-(x : ℂ)) = cexp (-((x : ℂ) / 2)) ^ 2 := by rw [← Complex.exp_nat_mul]; congr 1; push_cast; ring
+        have h5 : cexp (-(x : ℂ)) = cexp (-((x : ℂ) / 2)) ^ 2 := by rw [← Complex.exp_natCast_mul]; congr 1; push_cast; ring
         rw [(debyeYK_eq hν (hst x)).1, (debyeYK_eq hν (hst x)).2, h4, ← e2, h5]
         have hE := Complex.exp_ne_zero (-((x : ℂ) / 2))
         generalize cexp (ν * (debyeEtaC (x : ℂ) - cexp (x : ℂ))) = E
@@ -578,7 +578,7 @@ theorem debyeErr_K {ν : ℝ} (hν : 0 < ν) (N : ℕ) :
       have he0 : 0 < e := Real.exp_pos _
       have hpn : ‖p‖ ^ (N + 1) ≤ e := by
         refine (pow_le_pow_left₀ (norm_nonneg _) p2 _).trans (le_of_eq ?_)
-        rw [← Real.exp_nat_mul, he]; congr 1; ring
+        rw [← Real.exp_natCast_mul, he]; congr 1; ring
       have hpp : ‖1 / 2 * (p * (1 - p ^ 2))‖ ≤ ‖p‖ := by
         rw [norm_mul, norm_mul]
         have : ‖1 - p ^ 2‖ ≤ 2 := (norm_sub_le _ _).trans (by rw [norm_one, norm_pow]; nlinarith [norm_nonneg p])
@@ -808,7 +808,7 @@ theorem dlmf_10_41_12_deriv {ν : ℝ} (hν : 0 < ν) {δ : ℝ} (hδ : 0 < δ) 
   refine ⟨_, b, ?_⟩
   obtain ⟨hm, m2⟩ := (debyeSM_mul_exp (log z)).2 hr
   have hνz : (ν : ℂ) * z ∈ slitPlane := by
-    have harg : arg ((ν : ℂ) * z) = arg z := Complex.arg_real_mul z hν
+    have harg : arg ((ν : ℂ) * z) = arg z := Complex.arg_ofReal_mul hν z
     rw [mem_slitPlane_iff_arg, harg]
     exact ⟨fun e => by rw [e, abs_of_pos hπ] at ha'; linarith, mul_ne_zero (ofReal_ne_zero.2 hν.ne') hz0⟩
   have hl : log ((ν : ℂ) * z) = log z + Real.log ν := by

@@ -212,7 +212,7 @@ private theorem map_mem (f : A →+* D) {K : Kummer p A} {k : Kummer p D} (hf : 
 
 private theorem lc_sum {X : Type*} [TopologicalSpace X] (x : X)
     (a : ZMod p → LocallyConstant X (ZMod p)) : (∑ i, a i) x = ∑ i, (a i) x :=
-  map_sum (LocallyConstant.evalRingHom x) a Finset.univ
+  map_sum (FunLike.evalRingHom (F := LocallyConstant X (ZMod p)) x) a Finset.univ
 
 /-- To get decomposition it suffices to write any idempotent as deformed sum
 of kernel elements. -/

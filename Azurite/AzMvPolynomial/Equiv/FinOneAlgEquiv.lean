@@ -144,6 +144,7 @@ def AzMvPolynomial.finOneAlgEquiv :
   right_inv := toAzMvPolynomial_toAzPolynomial_roundtrip
   map_add' := toAzPolynomial_add
   map_mul' := toAzPolynomial_mul
-  commutes' := toAzPolynomial_algebraMap
+  map_smul' r p := by
+    rw [Algebra.smul_def, toAzPolynomial_mul, toAzPolynomial_algebraMap, ← Algebra.smul_def]
 
 end Azurite

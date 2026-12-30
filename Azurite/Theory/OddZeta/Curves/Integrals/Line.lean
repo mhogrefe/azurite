@@ -142,7 +142,7 @@ variable [CurveTopo]
 attribute [local instance] analyticCurve
 
 theorem poleHolonomy_map {x y : Sol ι (poleLine p).R} (γ : πpath x y) (b : Bound) :
-    poleHolonomy (poleMap p ι) b (γ.map (poleEquiv p ι)) =
+    poleHolonomy (poleMap p ι) b (γ.map (poleEquiv p ι).toContinuousMap) =
       regularHolonomy (poleDlog p) b γ := by
   rw [poleHolonomy, holonomy_map _ _ _ _ (hol_poleEquiv p ι)]
   unfold regularHolonomy
@@ -169,8 +169,8 @@ theorem poleLine_normal :
   rw [← h (poleEquiv p ι x)]
   replace this := congrArg (fun s => s [i]) this.symm
   have t : Bound.top.Allows [i].length := trivial
-  rw [regularHolonomy_apply _ _ t, poleHolonomy, holonomy_apply _ _ t] at this
-  exact this
+  rw [regularHolonomy_apply _ _ t] at this
+  exact this.trans (holonomy_apply _ _ t)
 
 omit [DecidableEq α] in
 include ι in

@@ -134,7 +134,7 @@ theorem topForm_ne_zero {P : MvPolynomial (Fin (n + 1)) K} (hP : P ≠ 0) : topF
       intro hcontra
       apply hne
       -- `tail α = tail α₀ = β` and both have degree `d` ⇒ `α 0 = α₀ 0`, hence `α = α₀`.
-      have htail : α.comapDomain Fin.succ (Fin.succ_injective n).injOn = β := hcontra
+      have htail : α.comapDomain Fin.succ (Fin.succ_injective n).injOn = β := hcontra.symm
       apply Finsupp.ext
       intro j
       refine Fin.cases ?_ ?_ j
@@ -158,7 +158,7 @@ theorem topForm_ne_zero {P : MvPolynomial (Fin (n + 1)) K} (hP : P ≠ 0) : topF
         rwa [Finsupp.comapDomain_apply, Finsupp.comapDomain_apply] at this
     · intro h
       exact absurd hα0H h
-  rw [← hco, hzero, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+  rw [← hco, hzero, AddMonoidAlgebra.coeff_zero, zero_apply]
 
 /-- If all the images `g j` have total degree at most `1`, then `aeval g` does not increase
 total degree. -/
@@ -294,7 +294,7 @@ theorem isQuasiMonic_finSuccEquiv_shearHom (a : Fin n → K)
     · rw [MvPolynomial.coeff_C, ite_eq_left rfl]
       rw [← hbeta, halpha, Polynomial.coeff_map]
       rw [MvPolynomial.eval_zero, MvPolynomial.constantCoeff_eq]
-    · rw [MvPolynomial.coeff_C, ite_eq_right (Ne.symm hm)]
+    · rw [MvPolynomial.coeff_C, ite_eq_right hm]
       rw [MvPolynomial.finSuccEquiv_coeff_coeff]
       by_contra hne
       have hmem : (Finsupp.cons d m) ∈ (shearHom a P).support := mem_support_iff.mpr hne
@@ -310,7 +310,7 @@ theorem isQuasiMonic_finSuccEquiv_shearHom (a : Fin n → K)
       apply hm
       apply Finsupp.ext
       intro j
-      simp only [Finsupp.coe_zero, Pi.zero_apply]
+      simp only [FunLike.coe_zero, Pi.zero_apply]
       by_contra hj
       have : 0 < (m.sum fun _ e => e) := by
         rw [Finsupp.sum_fintype _ _ (fun _ => rfl)]

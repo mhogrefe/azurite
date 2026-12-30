@@ -222,7 +222,7 @@ theorem e1Weight_mom_zero : e1Weight.mom 0 = 1 := by
 noncomputable def e1Zeta (z : ℂ) : ℂ := I * cexp (Complex.log z / 2)
 
 theorem e1Zeta_sq {z : ℂ} (hz : z ≠ 0) : e1Zeta z ^ 2 = -z := by
-  rw [e1Zeta, mul_pow, I_sq, ← exp_nat_mul]
+  rw [e1Zeta, mul_pow, I_sq, ← exp_natCast_mul]
   push_cast
   rw [show (2 : ℂ) * (Complex.log z / 2) = Complex.log z by ring, exp_log hz]
   ring

@@ -72,16 +72,12 @@ theorem integral_beta_shift {α β : ℂ} (hα : 0 < α.re) (hβ : 0 < β.re) {t
   set K : ℂ := (c : ℂ) ^ (α - 1) * (c : ℂ) ^ (β - 1)
   have key : ∀ s ∈ uIcc t x, ((x - s : ℝ) : ℂ) ^ (α - 1) * ((s - t : ℝ) : ℂ) ^ (β - 1) =
       K * ψ (s / c - t / c) := fun s hs => by
-    rw [uIcc_of_le htx.le] at hs
     have hu : s / c - t / c = (s - t) / c := by ring
-    have hu0 : 0 ≤ (s - t) / c := div_nonneg (by linarith [hs.1]) hc.le
-    have hu1 : 0 ≤ 1 - (s - t) / c := by
-      rw [sub_nonneg, div_le_one hc]; linarith [hs.2]
     have e1 : ((x - s : ℝ) : ℂ) = (c : ℂ) * ((1 - (s - t) / c : ℝ) : ℂ) := by
       rw [← ofReal_mul]; congr 1; field_simp; ring
     have e2 : ((s - t : ℝ) : ℂ) = (c : ℂ) * (((s - t) / c : ℝ) : ℂ) := by
       rw [← ofReal_mul]; congr 1; field_simp
-    rw [e1, e2, mul_cpow_ofReal_nonneg hc.le hu1, mul_cpow_ofReal_nonneg hc.le hu0, hu]
+    rw [e1, e2, ofReal_mul_cpow hc.le, ofReal_mul_cpow hc.le, hu]
     simp only [ψ, K]
     push_cast
     ring

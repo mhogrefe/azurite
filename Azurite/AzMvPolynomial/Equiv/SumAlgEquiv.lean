@@ -513,7 +513,12 @@ def AzMvPolynomial.sumAlgEquiv :
     AzMvPolynomial (m+n) R ord ≃ₐ[R]
       AzMvPolynomial m (AzMvPolynomial n R ord) ord where
   __ := AzMvPolynomial.sumRingEquiv (R := R) (m := m) (n := n) (ord := ord)
-  commutes' := commutes_aux
+  map_smul' r p := by
+    have hs : r • p = AzMvPolynomial.C r * p := instAzMvPolynomialAlgebra.smul_def' r p
+    have hc : AzMvPolynomial.sumEquiv (AzMvPolynomial.C r : AzMvPolynomial (m + n) R ord) =
+      algebraMap R (AzMvPolynomial m (AzMvPolynomial n R ord) ord) r := commutes_aux r
+    change AzMvPolynomial.sumEquiv (r • p) = r • AzMvPolynomial.sumEquiv p
+    rw [hs, map_mul_aux, hc, ← Algebra.smul_def]
 
 end Bundled
 

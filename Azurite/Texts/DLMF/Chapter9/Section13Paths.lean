@@ -136,7 +136,7 @@ theorem norm_cutPow_le (p t : ℂ) (n : ℕ) (hn : |p.re| ≤ n) (h : 1 ≤ ‖t
             rw [← neg_mul]; exact mul_le_mul_of_nonneg_right (neg_le_abs _) hl
           nlinarith
       _ = (1 + ‖t‖) ^ n := by
-          rw [Real.exp_nat_mul, Real.exp_log (by linarith [norm_nonneg t])]
+          rw [Real.exp_natCast_mul, Real.exp_log (by linarith [norm_nonneg t])]
   · rcases le_or_gt ‖t‖ 1 with ht | ht
     · have hl : Real.log ‖t‖ ≤ 0 := Real.log_nonpos (norm_nonneg t) ht
       calc Real.exp (-(p.re * Real.log ‖t‖)) ≤ Real.exp 0 :=
@@ -152,7 +152,7 @@ theorem norm_cutPow_le (p t : ℂ) (n : ℕ) (hn : |p.re| ≤ n) (h : 1 ≤ ‖t
               rw [← neg_mul]; exact mul_le_mul_of_nonneg_right (neg_le_abs _) hl
             nlinarith
         _ = (1 + ‖t‖) ^ n := by
-            rw [Real.exp_nat_mul, Real.exp_log (by linarith [norm_nonneg t])]
+            rw [Real.exp_natCast_mul, Real.exp_log (by linarith [norm_nonneg t])]
 
 /-- **Decay along shifted rays**: `|t^{−p} exp(zt − t³/3)| ≤ C e^{−R}` on `t = c + Rω`, `ω³ = 1`,
 uniformly for `|z| ≤ Z`, `|c| ≤ K` (where `|t| ≥ 1` or `ℜp ≤ 0`). -/
@@ -342,7 +342,7 @@ theorem mul_cutPow {t : ℂ} (ht : t ≠ 0) (p : ℂ) : t * cutPow p t = cutPow 
 theorem cutPow_intCast {t : ℂ} (ht : t ≠ 0) (p : ℤ) : cutPow p t = t ^ (-p) := by
   rw [cutPow, show -(p : ℂ) * ((Real.log ‖t‖ : ℂ) + (argTwoPi t : ℂ) * I) =
     ((-p : ℤ) : ℂ) * ((Real.log ‖t‖ : ℂ) + (argTwoPi t : ℂ) * I) by push_cast; ring,
-    Complex.exp_int_mul, exp_logTwoPi ht]
+    Complex.exp_intCast_mul, exp_logTwoPi ht]
 
 theorem cutPow_zero (t : ℂ) : cutPow 0 t = 1 := by simp [cutPow]
 

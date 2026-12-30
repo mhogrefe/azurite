@@ -504,20 +504,23 @@ theorem exists_extension_complex (R : Type) [CommRing R] [Algebra K R] :
     Algebra.TensorProduct.includeRight_injective (algebraMap K ℂ).injective⟩
 
 theorem DefinedOver.comap_map_rcoordsMap (hs : DefinedOver K s) (I : Ideal (rcoords K s)) :
-    Ideal.comap (rcoordsMap K s) (I.map (rcoordsMap K s)) = I := by
+    Ideal.comap (rcoordsMap K s).toRingHom (I.map (rcoordsMap K s).toRingHom) = I := by
   obtain ⟨A,_,_,_,_,j,hj⟩ := exists_extension_complex (K := K) (rcoords K s ⧸ I)
   let f := hs.lift (j.comp (Ideal.Quotient.mkₐ K I))
-  have hf (g : rcoords K s) : rcoordsMap K s g ∈ RingHom.ker f ↔ g ∈ I := by
-    rw [RingHom.mem_ker, hs.lift_rcoordsMap, AlgHom.comp_apply,
+  have hf (g : rcoords K s) : rcoordsMap K s g ∈ RingHom.ker f.toRingHom ↔ g ∈ I := by
+    rw [RingHom.mem_ker]
+    change f (rcoordsMap K s g) = 0 ↔ _
+    rw [hs.lift_rcoordsMap, AlgHom.comp_apply,
       map_eq_zero_iff j hj]
     exact Ideal.Quotient.eq_zero_iff_mem
-  have le : I.map (rcoordsMap K s) ≤ RingHom.ker f :=
+  have le : I.map (rcoordsMap K s).toRingHom ≤ RingHom.ker f.toRingHom :=
     Ideal.map_le_iff_le_comap.mpr fun g hg => (hf g).mpr hg
   exact le_antisymm (fun g hg => (hf g).mp (le hg)) Ideal.le_comap_map
 
 theorem DefinedOver.rcoordsMap_mem_map_iff (hs : DefinedOver K s)
     {I : Ideal (rcoords K s)} {f : rcoords K s} :
-    rcoordsMap K s f ∈ I.map (rcoordsMap K s) ↔ f ∈ I := by
-  rw [← Ideal.mem_comap, hs.comap_map_rcoordsMap]
+    rcoordsMap K s f ∈ I.map (rcoordsMap K s).toRingHom ↔ f ∈ I := by
+  change f ∈ Ideal.comap (rcoordsMap K s).toRingHom (I.map (rcoordsMap K s).toRingHom) ↔ f ∈ I
+  rw [hs.comap_map_rcoordsMap]
 
 end OAI.NumberTheory.ZetaValues.Groups

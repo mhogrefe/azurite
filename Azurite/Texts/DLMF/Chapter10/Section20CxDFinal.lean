@@ -125,7 +125,7 @@ theorem etaJD_closed (n : ℕ) {δ : ℝ} (hδ : 0 < δ) (hδπ : δ < π) : ∃
     filter_upwards [Ioo_mem_nhdsGT hpos] with θ hθ
     have harg : arg (f θ) = θ := by
       simp only [f]
-      rw [Complex.arg_real_mul _ hx, Complex.exp_mul_I,
+      rw [Complex.arg_ofReal_mul hx _, Complex.exp_mul_I,
         Complex.arg_cos_add_sin_mul_I ⟨by linarith [hθ.1, Real.pi_pos], by linarith [hθ.2]⟩]
     have him' : 0 < (f θ).im := by
       simp only [f, Complex.mul_im, ofReal_re, ofReal_im, zero_mul, add_zero,

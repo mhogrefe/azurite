@@ -142,7 +142,7 @@ theorem one_le_kapF_of_norm_eq_one {u : ℂ} (hu : ‖u‖ = 1) : 1 ≤ kapF u :
     rw [h2]; simp only [sub_re, one_re]; linarith
   have he := Real.quadratic_le_exp_of_nonneg (by positivity : 0 ≤ 2 * a)
   have h1 : ‖1 + cw u‖ ^ 2 ≤ Real.exp a ^ 2 := by
-    rw [hn, ← Real.exp_nat_mul]; push_cast; nlinarith
+    rw [hn, ← Real.exp_natCast_mul]; push_cast; nlinarith
   have hp : 0 < ‖1 + cw u‖ := norm_pos_iff.2 (one_add_cw_ne_zero u)
   rw [kapF_eq, hu, one_mul, le_div_iff₀ hp, one_mul]
   exact (pow_le_pow_iff_left₀ hp.le (Real.exp_pos a).le two_ne_zero).1 h1
@@ -173,7 +173,7 @@ theorem one_lt_kapF_of_norm_eq_one {u : ℂ} (hu : ‖u‖ = 1) (him : u.im ≠ 
     rw [h2]; simp only [sub_re, one_re]; linarith
   have he := Real.quadratic_le_exp_of_nonneg (by positivity : 0 ≤ 2 * a)
   have h1 : ‖1 + cw u‖ ^ 2 < Real.exp a ^ 2 := by
-    rw [hn, ← Real.exp_nat_mul]; push_cast; nlinarith
+    rw [hn, ← Real.exp_natCast_mul]; push_cast; nlinarith
   have hp : 0 < ‖1 + cw u‖ := norm_pos_iff.2 (one_add_cw_ne_zero u)
   rw [kapF_eq, hu, one_mul, lt_div_iff₀ hp, one_mul]
   exact (pow_lt_pow_iff_left₀ hp.le (Real.exp_pos a).le two_ne_zero).1 h1
@@ -320,7 +320,7 @@ theorem kapH_lo : kapH 1.199678 < 0 := by
   have h := Real.exp_bound (x := 0.399356) (by norm_num [abs_of_pos]) (n := 9) (by norm_num)
   norm_num [Finset.sum_range_succ, Nat.factorial, abs_of_pos] at h
   have h2 : Real.exp (2 * 1.199678) = Real.exp 1 ^ 2 * Real.exp 0.399356 := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
   have he1 := Real.exp_one_lt_d9
   have he0 := Real.exp_pos 1
   have hE := (abs_le.1 h).2
@@ -334,7 +334,7 @@ theorem kapH_hi : 0 < kapH 1.199679 := by
   have h := Real.exp_bound (x := 0.399358) (by norm_num [abs_of_pos]) (n := 9) (by norm_num)
   norm_num [Finset.sum_range_succ, Nat.factorial, abs_of_pos] at h
   have h2 : Real.exp (2 * 1.199679) = Real.exp 1 ^ 2 * Real.exp 0.399358 := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
   have he1 := Real.exp_one_gt_d9
   have hE := (abs_le.1 h).1
   rw [h2]

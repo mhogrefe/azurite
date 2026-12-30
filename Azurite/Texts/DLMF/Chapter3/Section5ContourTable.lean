@@ -127,7 +127,7 @@ theorem expEncl_sound (d m : ℕ) {n : ℕ} (hn : 0 < n) {x : ℚ} (hx : |x| ≤
   have hlo := (abs_le.mp hb).1
   have hhi := (abs_le.mp hb).2
   have hxe : Real.exp x = Real.exp y ^ 2 ^ m := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     simp only [y]; push_cast; field_simp
   rw [hxe]

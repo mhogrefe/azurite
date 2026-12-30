@@ -50,7 +50,8 @@ public import Azurite.Texts.CohenLenstra.Characters
 public import Azurite.Texts.CohenLenstra.Proposition_4_1
 public import Mathlib.Data.Nat.ChineseRemainder
 public import Mathlib.Data.Nat.GCD.BigOperators
-public import Mathlib.NumberTheory.Basic
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.RingTheory.Ideal.Span
 
 @[expose] public section
 

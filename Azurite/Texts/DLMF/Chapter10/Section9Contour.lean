@@ -251,7 +251,7 @@ theorem cexp_log_mul_cpow {δ : ℝ} (hδ : 0 < δ) (s : ℂ) :
     cexp (s * Real.log δ) = (δ : ℂ) ^ s := by
   rw [cpow_def_of_ne_zero (ofReal_ne_zero.2 hδ.ne'), ← ofReal_log hδ.le, mul_comm]
 
-theorem keyG_log_pm (ν z : ℂ) {δ : ℝ} (hδ : 0 < δ) (hδ2 : δ < 2) (σ : ℂ) (hσ : cexp (σ * I) = -1) :
+theorem keyG_log_pm (ν z : ℂ) {δ : ℝ} (hδ : 0 < δ) (σ : ℂ) (hσ : cexp (σ * I) = -1) :
     keyG ν z (Real.log δ + σ * I) =
       -(I * δ) * cexp ((ν - 1 / 2) * (σ * I)) * poissonH ν z (1 - δ) := by
   have he : cexp ((Real.log δ : ℂ) + σ * I) = -(δ : ℂ) := by
@@ -261,7 +261,7 @@ theorem keyG_log_pm (ν z : ℂ) {δ : ℝ} (hδ : 0 < δ) (hδ2 : δ < 2) (σ :
       rw [mul_add, Complex.exp_add], cexp_log_mul_cpow hδ,
     show (2 : ℂ) + -(δ : ℂ) = ((2 - δ : ℝ) : ℂ) by push_cast; ring,
     show ((1 - (1 - δ) ^ 2 : ℝ) : ℂ) = ((δ * (2 - δ) : ℝ) : ℂ) by push_cast; ring,
-    ofReal_mul, mul_cpow_ofReal_nonneg hδ.le (by linarith)]
+    ofReal_mul, ofReal_mul_cpow hδ.le]
   push_cast
   ring_nf
 
@@ -297,8 +297,8 @@ theorem hasDerivAt_hankelLoop20 (ν z : ℂ) {δ : ℝ} (hδ : 0 < δ) (hδ1 : �
   have h := ((hS.const_mul (cexp (-(π * I * (ν - 1 / 2))))).add hC).sub
     (hS.const_mul (cexp (π * I * (ν - 1 / 2))))
   refine h.congr_deriv ?_
-  have hp := keyG_log_pm ν z hδ (by linarith) π exp_pi_mul_I
-  have hm := keyG_log_pm ν z hδ (by linarith) (-π) (by
+  have hp := keyG_log_pm ν z hδ π exp_pi_mul_I
+  have hm := keyG_log_pm ν z hδ (-π) (by
     rw [neg_mul, Complex.exp_neg, exp_pi_mul_I]; norm_num)
   rw [show ((Real.log δ : ℂ) - π * I) = Real.log δ + ((-π : ℂ)) * I by ring, hm, hp]
   have hδ0 : (δ : ℂ) ≠ 0 := ofReal_ne_zero.2 hδ.ne'

@@ -68,7 +68,7 @@ theorem mellin_airyAi_scale {β : ℂ} (hβ : 0 < β.re) {l : ℝ} (hl : 0 < l) 
   have e : ∀ x ∈ Ioi (0 : ℝ), ((x / l : ℝ) : ℂ) ^ (β - 1) * (Airy.Ai x : ℂ) =
       ((l : ℂ) ^ (β - 1))⁻¹ * ((x : ℂ) ^ (β - 1) * (Airy.Ai x : ℂ)) := by
     intro x hx
-    rw [div_eq_mul_inv, ofReal_mul, mul_cpow_ofReal_nonneg (le_of_lt hx) (inv_nonneg.2 hl.le),
+    rw [div_eq_mul_inv, ofReal_mul, ofReal_mul_cpow (le_of_lt hx),
       ofReal_inv, inv_cpow _ _ (by rw [arg_ofReal_of_nonneg hl.le]; exact Real.pi_pos.ne)]
     ring
   rw [setIntegral_congr_fun measurableSet_Ioi e, integral_const_mul, Complex.real_smul]
@@ -192,14 +192,14 @@ theorem dlmf_9_11_15_const {α : ℂ} (hα : 0 < α.re) :
   have hw : ((4 : ℝ) : ℂ) ^ w = (c : ℂ) ^ 2 * ((c : ℂ) ^ (-β))⁻¹ := by
     rw [cpow_def_of_ne_zero (by norm_num), cpow_def_of_ne_zero hc0, ← ofReal_log (by norm_num),
       ← ofReal_log hc.le, h4, ← Complex.exp_neg, show (c : ℂ) = cexp L by
-        rw [← ofReal_exp, hcL], ← Complex.exp_nat_mul, ← Complex.exp_add]
+        rw [← ofReal_exp, hcL], ← Complex.exp_natCast_mul, ← Complex.exp_add]
     congr 1
     simp only [w, β]
     push_cast
     ring
   have h12 : (12 : ℂ) ^ w = ((4 : ℝ) : ℂ) ^ w * (3 : ℂ) ^ w := by
     rw [show (12 : ℂ) = ((4 : ℝ) : ℂ) * ((3 : ℝ) : ℂ) by push_cast; norm_num,
-      mul_cpow_ofReal_nonneg (by norm_num) (by norm_num)]
+      ofReal_mul_cpow (by norm_num)]
     push_cast
     ring
   have hG12 : Gamma (1 / 2) = ((Real.sqrt π : ℝ) : ℂ) := by
@@ -265,7 +265,7 @@ theorem dlmf_9_11_15 {α : ℂ} (hα : 0 < α.re) :
     rw [integral_const_mul, mellin_airyAi_scale hβ (by positivity : 0 < airySqC * (1 + r))]
     rw [show ((r ^ (-(1 / 2) : ℝ) : ℝ) : ℂ) = (r : ℂ) ^ ((1 / 2 : ℂ) - 1) by
         rw [ofReal_cpow hr.le]; norm_num,
-      ofReal_mul, mul_cpow_ofReal_nonneg hc.le (by positivity),
+      ofReal_mul, ofReal_mul_cpow hc.le,
       show ((1 + r : ℝ) : ℂ) = 1 + (r : ℂ) by push_cast; ring,
       show (1 / 2 : ℂ) + α = β by simp [β]; ring, cpow_neg, cpow_neg]
     ring

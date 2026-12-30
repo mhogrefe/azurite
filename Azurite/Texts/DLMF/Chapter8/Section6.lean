@@ -77,7 +77,7 @@ theorem integral_loop_eq {a : ℂ} (ha : ∀ n : ℕ, a ≠ -n) (z : ℂ) :
     rw [hexp (z * cexp (I * θ)), ← tsum_mul_left]
     refine tsum_congr fun k => ?_
     show _ = z ^ k / k ! * cexp ((a + k) * I * θ)
-    rw [mul_pow, ← Complex.exp_nat_mul,
+    rw [mul_pow, ← Complex.exp_natCast_mul,
       show (a + k) * I * θ = a * I * θ + k * (I * θ) by ring, Complex.exp_add]
     ring
   have hnorm : ∀ k : ℕ, ∀ θ : ℝ,

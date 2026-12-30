@@ -58,7 +58,7 @@ private theorem Tru_spec_exists
       Q.map (MvPolynomial.aeval y).toRingHom =
         q.map (MvPolynomial.aeval y).toRingHom := by
   set φ := (MvPolynomial.aeval (R := D) y).toRingHom
-  rw [Tru]; split_ifs with h0 hbase
+  rw [Tru]; dsimp only; split_ifs with h0 hbase
   · exact absurd h0 hQ
   · exact ⟨Q, Set.mem_singleton_iff.mpr rfl, rfl⟩
   · -- Recursive case: Tru(Q) = {Q} ∪ Tru(truncate ...)
@@ -238,7 +238,7 @@ theorem Tru_covers_degrees
     ∃ q ∈ Tru Q,
       (Q.map (MvPolynomial.aeval y).toRingHom).degree = ↑q.natDegree := by
   set φ := (MvPolynomial.aeval (R := D) y).toRingHom
-  rw [Tru]; split_ifs with h0 hbase
+  rw [Tru]; dsimp only; split_ifs with h0 hbase
   · exact absurd h0 hQ
   · -- Base case: lc constant or natDeg = 0 → lc doesn't vanish (by injectivity)
     refine ⟨Q, Set.mem_singleton_iff.mpr rfl, ?_⟩

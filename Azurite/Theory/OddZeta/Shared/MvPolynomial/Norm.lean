@@ -171,7 +171,7 @@ lemma eval_le_l1 {x : σ → R} {r : σ → ℝ≥0}
 
 lemma l1_bind₁_le {x : σ → MvPolynomial τ R} {r : σ → ℝ≥0} {r' : τ → ℝ≥0}
     (hx : ∀ i, l1 v r' (x i) ≤ r i) (p : MvPolynomial σ R) :
-    l1 v r' (bind₁ x p) ≤ l1 v r p :=
+    l1 v r' (aeval x p) ≤ l1 v r p :=
   eval₂Hom_le_l1 (φ := C) (fun _ => (l1_C ..).le) hx p
 
 lemma l1_le_of_coeff_le (r : σ → ℝ≥0) {p : MvPolynomial σ R} {q : MvPolynomial σ S}
@@ -269,12 +269,12 @@ lemma norm_eval_le_pow_zv {x : σ → R} (hB : 1 ≤ B) (hx : ∀ i, ‖x i‖ �
 
 lemma norm_bind₁_le {x : σ → MvPolynomial τ R}
     (hx : ∀ i, ‖x i‖ ≤ 1) (p : MvPolynomial σ R) :
-    ‖bind₁ x p‖ ≤ ‖p‖ :=
+    ‖aeval x p‖ ≤ ‖p‖ :=
   norm_eval₂Hom_le (φ := C) (fun _ => (norm_C_zv _).le) hx p
 
 lemma norm_bind₁_le_pow_zv {x : σ → MvPolynomial τ R}
     (hB : 1 ≤ B) (hx : ∀ i, ‖x i‖ ≤ B) (p : MvPolynomial σ R) :
-    ‖bind₁ x p‖ ≤ ‖p‖ * B ^ p.totalDegree :=
+    ‖aeval x p‖ ≤ ‖p‖ * B ^ p.totalDegree :=
   norm_eval₂Hom_le_pow_zv (φ := C) (fun _ => (norm_C_zv _).le) hB hx p
 
 end MvPolynomial

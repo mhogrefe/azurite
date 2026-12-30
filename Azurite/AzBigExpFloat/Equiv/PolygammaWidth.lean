@@ -237,7 +237,9 @@ theorem polySumLoop_eq (V : ℕ) (T : Array AzNat) (n : ℕ) (inv2 : Encl) (tol 
       = altSumLoop V (polyTermEncl V T n) inv2 tol fuel k p acc
   | 0, k, p, acc => by rw [polySumLoop, altSumLoop]
   | fuel + 1, k, p, acc => by
-    rw [polySumLoop, altSumLoop, polySumLoop_eq V T n inv2 tol fuel]
+    rw [polySumLoop, altSumLoop]
+    dsimp only
+    rw [polySumLoop_eq V T n inv2 tol fuel]
 
 /-! ### The asymptotic series -/
 
@@ -489,7 +491,7 @@ theorem polyShiftSum_width {V : ℕ} [NeZero V] (hV : 8 ≤ V) {n : ℕ} (h32 : 
   have hρ0 : 0 ≤ (1 + E) / (1 - E) := div_nonneg (by linarith) (by linarith)
   have hρi : ((1 + E) / (1 - E)) ^ i ≤ Real.exp (3 * E * i) := by
     calc ((1 + E) / (1 - E)) ^ i ≤ Real.exp (3 * E) ^ i := pow_le_pow_left₀ hρ0 hρ i
-      _ = Real.exp (3 * E * i) := by rw [← Real.exp_nat_mul]; ring_nf
+      _ = Real.exp (3 * E * i) := by rw [← Real.exp_natCast_mul]; ring_nf
   -- the factor
   obtain ⟨R, hR, hR1, hR2⟩ := divCeiling_abs hb ha ha0.ne' V
   have hba0 : 0 < b / a := div_pos hb0 ha0
@@ -509,10 +511,10 @@ theorem polyShiftSum_width {V : ℕ} [NeZero V] (hV : 8 ≤ V) {n : ℕ} (h32 : 
     rw [Real.exp_add]
     refine hPk2.trans (mul_le_mul ?_ ?_ (by positivity) (Real.exp_pos _).le)
     · calc R ^ k ≤ Real.exp (lam₀ + E) ^ k := pow_le_pow_left₀ hR0.le hRe k
-        _ = Real.exp (k * (lam₀ + E)) := by rw [← Real.exp_nat_mul]
+        _ = Real.exp (k * (lam₀ + E)) := by rw [← Real.exp_natCast_mul]
     · calc (1 + E) ^ (4 * k) ≤ Real.exp E ^ (4 * k) :=
             pow_le_pow_left₀ (by linarith) hexpE _
-        _ = Real.exp (4 * k * E) := by rw [← Real.exp_nat_mul]; push_cast; ring_nf
+        _ = Real.exp (4 * k * E) := by rw [← Real.exp_natCast_mul]; push_cast; ring_nf
   obtain ⟨cb, hcb⟩ : ∃ cb : ℕ, cb = (32 * k).log2 + 1 := ⟨_, rfl⟩
   have hpow : (powerOf2 (AzInt.ofInt ((cb : ℕ) : ℤ) - (AzNat.ofNat V).toAzInt)).toVal
       = some ((((2 : ℝ) ^ cb) * u : ℝ) : EReal) := by

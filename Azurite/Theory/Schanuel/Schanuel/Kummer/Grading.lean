@@ -85,7 +85,7 @@ lemma Turns.symm (h : Turns t p ℓ w) : Turns t p.symm (-ℓ) (-w) where
 
 lemma Turns.transfer {m : ℤ} (h : Turns t p (ℓ + (2*Real.pi*I)*m) 0) : Turns t p ℓ m where
   unit := h.unit
-  val := by rw [← h.val, exp_add, mul_comm _ (m : ℂ), exp_int_mul]; simp
+  val := by rw [← h.val, exp_add, mul_comm _ (m : ℂ), exp_intCast_mul]; simp
   move _ _ _ hr _ := by
     rw [h.move _ _ _ hr, code, code, map_zero, map_intCast, coe_tateChar_intCast]
     simp [add_div, exp_add]
@@ -142,13 +142,13 @@ lemma Turns.of_log (ht : IsUnit t) (γ : Path x y) (l : unitInterval → ℂ)
   val := by rw [hl, γ.target]
   move n B r hr u := by
     let cov := (B.proj_finCovering (algebraMap ℚ ℂ)).covering
-    let e := cov.liftPath γ (B.point u) (γ.source.trans (B.proj_point u).symm)
+    let e := cov.liftPath γ.toContinuousMap (B.point u) (γ.source.trans (B.proj_point u).symm)
     have base : e 0 r = u r := by simp [e, IsCoveringMap.liftPath_zero]
     have endpt : B.tr (.of (.mk γ)) u r = e 1 r := by
       rw [FinEt.tr, PathAction.proAct_of]; rfl
     have lift (s) : (e s r) ^ (2^n : ℕ) = γ s t := by
       rw [← map_pow, hr]
-      exact congrArg (fun a => a t) (congrFun (cov.liftPath_lifts γ _ _) s)
+      exact congrArg (fun a => a t) (congrFun (cov.liftPath_lifts γ.toContinuousMap _ _) s)
     have ne (s) : e s r ≠ 0 := by
       intro eq
       apply (ht.map (γ s)).ne_zero
@@ -164,7 +164,7 @@ lemma Turns.of_log (ht : IsUnit t) (γ : Path x y) (l : unitInterval → ℂ)
       funext s
       apply Subtype.ext
       dsimp [f,g]
-      rw [lift, mul_pow, lift, γ.source, ← exp_nat_mul]
+      rw [lift, mul_pow, lift, γ.source, ← exp_natCast_mul]
       push_cast
       rw [mul_div_cancel₀ _ (NeZero.ne (2^n : ℂ)), hl, mul_div_cancel₀ _ (ht.map x).ne_zero]
     rw [endpt]

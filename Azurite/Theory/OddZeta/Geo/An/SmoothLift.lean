@@ -79,7 +79,7 @@ theorem RingHom.Smooth.exists_lift_henselian {R S A k : Type*}
   have hc (r : R) : e (algebraMap R (ResidueField A) r) = x (f r) :=
     DFunLike.congr_fun he.symm r
   obtain ⟨g,hg⟩ := OAI.NumberTheory.ZetaValues.Hensel.smooth_lift (A := R)
-    (.mk (e.symm.toRingHom.comp x) (fun r => e.symm_apply_eq.mpr (hc r).symm))
+    { toRingHom := e.symm.toRingHom.comp x, commutes' := fun r => e.symm_apply_eq.mpr (hc r).symm }
   exact ⟨g.toRingHom, RingHom.ext fun s =>
     (e.eq_symm_apply.mp (hg s)), g.comp_algebraMap⟩
 

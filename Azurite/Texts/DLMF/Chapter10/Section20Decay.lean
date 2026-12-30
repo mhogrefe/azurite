@@ -280,7 +280,7 @@ theorem ptPos_two_bounds {ζ : ℝ} (hζ : 4 ≤ ζ) :
   · rw [hp, inv_le_comm₀ hq (by norm_num)]; linarith
   · rw [hp]
     have hE2 : E ^ 2 = Real.exp (-(4 / 3 * ζ ^ (3 / 2 : ℝ))) := by
-      rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+      rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
     rw [← hE2]
     -- `p − 1 ≤ (p² − 1) = z²/(1 − z²) ≤ (4/3)z²`
     have hp1 : 1 ≤ (√(1 - z ^ 2))⁻¹ := one_le_inv_iff₀.2 ⟨hq, hq1⟩

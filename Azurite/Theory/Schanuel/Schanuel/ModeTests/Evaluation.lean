@@ -623,7 +623,7 @@ lemma mark_ne_zero (r : ℝ) (k : ℕ) : mark r k ≠ 0 :=
   Complex.ofReal_ne_zero.mpr (Real.exp_ne_zero _)
 
 lemma mark_eq {r : ℝ} (hr : 0 < r) (k : ℕ) : mark r k = (r:ℂ)⁻¹ ^ k := by
-  simp [mark,Real.exp_neg,Real.exp_nat_mul,Real.exp_log hr, inv_pow]
+  simp [mark,Real.exp_neg,Real.exp_natCast_mul,Real.exp_log hr, inv_pow]
 
 private lemma mark_cancel {r : ℝ} (hr : 0 < r) {i j : ℕ} (h : j ≤ i) :
     mark r i * (r:ℂ) ^ (i-j) = mark r j := by

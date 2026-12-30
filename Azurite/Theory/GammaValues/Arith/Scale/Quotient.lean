@@ -132,6 +132,7 @@ private lemma exists_residue (s : ExpScale ℕ) :
         _ = 𝔠 := by rw [mk_arrow, lift_id, lift_id, mk_complex, mk_nat, continuum_power_aleph0]
     · rw [← mk_complex]
       exact mk_le_of_injective (q.comp s.mildConst).injective
+  let : SMul qbar K := Algebra.toSMul
   obtain ⟨e⟩ : Nonempty (K ≃ₐ[qbar] ℂ) :=
     Fields.equiv_trdeg (by rw [trdeg hc, trdeg mk_complex])
   exact ⟨e.toAlgHom.comp q, e.surjective.comp hq,

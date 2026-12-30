@@ -80,7 +80,7 @@ theorem log_sq_eq {v : ℂ} (hv : |arg v| < π / 2) : Complex.log (v ^ 2) = 2 * 
   · simp
   have e : v ^ 2 = cexp (2 * Complex.log v) := by
     rw [show (2 : ℂ) * Complex.log v = ((2 : ℕ) : ℂ) * Complex.log v by norm_num,
-      Complex.exp_nat_mul, exp_log hv0]
+      Complex.exp_natCast_mul, exp_log hv0]
   rw [e, log_exp] <;> simp [log_im] <;> rw [abs_lt] at hv <;> linarith
 
 /-- **The logarithmic identity**: if `erfc v = c > 0`, `|ph v| < π/2` and `1 + h ≠ 0` (where
@@ -125,7 +125,7 @@ theorem log_I_mul_one_add {ℓ : ℝ} (hℓ : 0 < ℓ) {w : ℂ} (hw : ‖w‖ �
   have h1 : (1 : ℂ) + w ≠ 0 := fun h => by rw [h, zero_re] at hre; exact lt_irrefl _ hre
   have h2 : ((2 * ℓ : ℝ) : ℂ) * I ≠ 0 := mul_ne_zero (ofReal_ne_zero.2 (by positivity)) I_ne_zero
   have ha : arg (((2 * ℓ : ℝ) : ℂ) * I) = π / 2 := by
-    rw [arg_real_mul _ (by positivity), arg_I]
+    rw [arg_ofReal_mul (by positivity) _, arg_I]
   have hlt : |arg (1 + w)| < π / 2 := abs_arg_lt_pi_div_two_iff.2 (Or.inl hre)
   rw [log_mul h2 h1 (by rw [ha]; rw [abs_lt] at hlt; constructor <;> linarith)]
   congr 1

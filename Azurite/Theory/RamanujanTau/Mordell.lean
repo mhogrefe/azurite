@@ -247,7 +247,7 @@ open scoped Real
 variable {p : ℕ} [NeZero p]
 
 theorem qParam_mulPt (z : ℍ) : Periodic.qParam 1 (mulPt p z) = Periodic.qParam 1 z ^ p := by
-  simp only [Periodic.qParam, coe_mulPt, Complex.ofReal_one, div_one, ← Complex.exp_nat_mul]
+  simp only [Periodic.qParam, coe_mulPt, Complex.ofReal_one, div_one, ← Complex.exp_natCast_mul]
   ring_nf
 
 /-- `∑_{j < p} q((z + j) / p) ^ m` is `p q(z) ^ (m / p)` for `p ∣ m` and `0` otherwise. -/
@@ -261,7 +261,7 @@ theorem sum_qParam_shPt_pow (z : ℍ) (m : ℕ) :
   have hq : ∀ j : ℕ, Periodic.qParam 1 (shPt p j z) ^ m = r ^ m * (ζ ^ m) ^ j := by
     intro j
     simp only [Periodic.qParam, coe_shPt, Complex.ofReal_one, div_one, r, ζ,
-      ← Complex.exp_nat_mul, ← Complex.exp_add]
+      ← Complex.exp_natCast_mul, ← Complex.exp_add]
     congr 1
     field_simp
   simp only [hq, ← Finset.mul_sum]
@@ -272,7 +272,7 @@ theorem sum_qParam_shPt_pow (z : ℍ) (m : ℕ) :
     simp only [one_pow, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
     rw [mul_comm]
     congr 1
-    simp only [Periodic.qParam, Complex.ofReal_one, div_one, r, ← Complex.exp_nat_mul]
+    simp only [Periodic.qParam, Complex.ofReal_one, div_one, r, ← Complex.exp_natCast_mul]
     congr 1
     push_cast
     field_simp

@@ -64,6 +64,7 @@ omit [IsDomain D] in
 theorem Tru_finite (Q : Polynomial (MvPolynomial (Fin k) D)) :
     (Tru Q).Finite := by
   rw [Tru]
+  dsimp only
   split_ifs
   · exact Set.finite_empty
   · exact Set.finite_singleton _

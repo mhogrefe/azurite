@@ -70,7 +70,7 @@ theorem root_transport [CurveTopo] {ι : k →+* ℂ} {x y : Sol ι (R k)}
   have L := single_pole_log _ () (γ.map (poleEquiv (puncture k) ι).continuous)
     (fun s => n * g s) (by fun_prop) (by
       intro s
-      rw [exp_sub, exp_nat_mul, exp_nat_mul, e, e, hf, hf]
+      rw [exp_sub, exp_natCast_mul, exp_natCast_mul, e, e, hf, hf]
       simp [poleEquiv_apply])
   have w : regularWord (.mk γ) [ω k] = n * g 1 - n * g 0 := by
     rw [regularWord_ω]

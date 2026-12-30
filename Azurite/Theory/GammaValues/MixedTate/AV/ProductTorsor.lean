@@ -113,7 +113,7 @@ lemma yoneda
     rw [eq, eq]
     have h : φ.comp (algebraMap k R) = algebraMap k S :=
       Sp.ptEquiv.symm.injective ((Sp.pt_map ..).symm.trans e)
-    exact hF ⟨φ,DFunLike.congr_fun h⟩ x
+    exact hF { toRingHom := φ, commutes' := DFunLike.congr_fun h } x
   obtain ⟨f,hf⟩ := SFT.exists_hom_of_localPt (fun x => p _ x) (fun x φ => nat φ rfl x)
   exact ⟨f, fun x => (hf x).trans (congrFun eq x)⟩
 
@@ -174,7 +174,7 @@ lemma as_alg {x : q X R} {y : q X S} (f : Sp S ⟶ Sp R) (h : f ≫ hom x = hom 
   have e : (Sp.pre f).comp (algebraMap k R) = algebraMap k S := by
     apply Function.LeftInverse.injective Sp.pre_map
     rw [Sp.map_comp,Sp.map_pre,← hom_pi x,← Category.assoc,h,hom_pi]
-  refine ⟨⟨Sp.pre f, DFunLike.congr_fun e⟩, hom_inj ?_, Sp.map_pre _⟩
+  refine ⟨{ toRingHom := Sp.pre f, commutes' := DFunLike.congr_fun e }, hom_inj ?_, Sp.map_pre _⟩
   rw [hom_move]
   exact (congrArg (· ≫ _) (Sp.map_pre f)).trans h
 
@@ -231,7 +231,7 @@ lemma Cover.exists (x₀ : q X k) :
   obtain ⟨χ,-,hc⟩ := as_alg (x := y) (y := move φ x) (pullback.lift _ _ w ≫ e.hom) (by
     rw [hy, hom_move, Category.assoc, e.hom_inv_id_assoc, pullback.lift_fst_assoc])
   refine ⟨χ, ?_, ?_⟩ <;>
-    apply AlgHom.coe_ringHom_injective <;> apply Function.LeftInverse.injective Sp.pre_map
+    apply AlgHom.toRingHom_injective <;> apply Function.LeftInverse.injective Sp.pre_map
   · change Sp.map (χ.toRingHom.comp l.toRingHom) = _
     rw [Sp.map_comp,hc,el,Category.assoc,e.hom_inv_id_assoc,pullback.lift_fst]
     rfl

@@ -104,7 +104,8 @@ private theorem section_of_smooth {A E : Type*} [CommRing A] [Field E] [Algebra 
   let π : TrivSqZeroExt E E →ₐ[A] E :=
     { (TrivSqZeroExt.fstHom E E E).toRingHom with commutes' := hq }
   have ep : Function.Surjective π := fun x => ⟨(x, 0), rfl⟩
-  have hn : IsNilpotent (RingHom.ker π) := ⟨2, TrivSqZeroExt.kerIdeal_sq E E⟩
+  have hn : IsNilpotent (RingHom.ker π.toRingHom) :=
+    ⟨2, TrivSqZeroExt.kerIdeal_sq E E⟩
   let f := Algebra.FormallySmooth.liftOfSurjective (AlgHom.id A E) π ep hn
   exact ⟨f.toRingHom, Algebra.FormallySmooth.liftOfSurjective_apply _ π ep hn, f.commutes⟩
 

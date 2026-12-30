@@ -106,7 +106,7 @@ theorem tendsto_mul_erfSector {X : Type*} {l : Filter X} {r : X → ℝ} {g : X 
     have hδ : 0 < (π / 4 - |arg α|) / 2 := by linarith
     filter_upwards [hrpos, hA.eventually (Metric.ball_mem_nhds _ hδ)] with x hx hb
     simp only [erfSector, mem_ofPred_eq]
-    rw [arg_real_mul _ hx]
+    rw [arg_ofReal_mul hx _]
     rw [Real.dist_eq, Function.comp_apply] at hb
     have := abs_sub_abs_le_abs_sub (arg (g x)) (arg α)
     linarith

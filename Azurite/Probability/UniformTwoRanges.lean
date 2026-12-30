@@ -134,7 +134,7 @@ theorem isMode_iff (hab : a ≤ b) (h : b < c) (k : ℤ) :
     have := hk a
     rw [measure_singleton h, measure_singleton h, ite_eq_left (Or.inl ⟨le_refl a, hab⟩),
       ite_eq_right hout] at this
-    exact hn (le_zero_iff.mp this)
+    exact hn (nonpos_iff_eq_zero.mp this)
   · intro hk y
     rw [measure_singleton h, measure_singleton h, ite_eq_left hk]
     split_ifs <;> simp

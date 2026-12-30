@@ -137,6 +137,7 @@ theorem stirlingSumLoop_spec {V : ℕ} [NeZero V] (hV : 2 ≤ V) {M : ℕ} {inv2
   | fuel + 1, k, p, acc, hk, hkM, hp, hacc => by
     have hτ := stirlingTermEncl_spec (V := V) hk (by omega : k ≤ M) hp
     rw [stirlingSumLoop]
+    dsimp only
     split_ifs with hstop hodd hodd
     · obtain ⟨r, hμ, hsign, habs⟩ := stirlingMu_eq_sum_add hk hy
       have := stirlingClose_spec (V := V) hacc hτ hμ hsign habs

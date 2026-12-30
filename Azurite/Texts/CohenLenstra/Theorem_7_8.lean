@@ -940,7 +940,7 @@ theorem theorem_7_19 {R : Type _} [CommRing R] [IsDomain R]
       (orderOf_dvd_of_pow_eq_one hMrp1)
     have h3 := Finsupp.le_def.mp hle p
     rw [Nat.factorization_mul hMr0 hp.pos.ne'] at h3
-    simp only [Finsupp.coe_add, Pi.add_apply,
+    simp only [FunLike.coe_add, Pi.add_apply,
       Nat.Prime.factorization_self hp] at h3
     omega
   -- (7.22): v_p(n^(i₀) − 1) ≤ v_p(r^(i₀) − 1)

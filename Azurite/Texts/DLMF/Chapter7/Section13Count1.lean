@@ -83,7 +83,7 @@ theorem re_erfDiv_ω8_pos {r : ℝ} (hr : 0 ≤ r) : 0 < (erfDiv (ω8 * r)).re :
 
 theorem arg_diag {X : ℝ} (hX : 0 < X) : arg ((X : ℂ) + X * I) = π / 4 := by
   rw [show (X : ℂ) + X * I = ((2 * X : ℝ) : ℂ) * ((1 / 2 : ℂ) + (1 / 2 : ℂ) * I) by push_cast; ring,
-    arg_real_mul _ (by positivity), arg_half_add_half_I]
+    arg_ofReal_mul (by positivity) _, arg_half_add_half_I]
 
 variable {X : ℝ} {N : ℕ}
 

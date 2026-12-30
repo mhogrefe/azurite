@@ -22,6 +22,8 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Baire.LocallyCompactRegular
+public import Mathlib.Topology.Baire.CompleteMetrizable
 
 set_option linter.all false -- as in the upstream build
 

@@ -97,7 +97,7 @@ theorem integral_exp_neg_pow (k : ℕ) :
       simp [Complex.I_ne_zero, hk]
     have e : ∀ t : ℝ, Complex.exp (-(t : ℂ) * Complex.I) ^ k =
         Complex.exp (-(k : ℂ) * Complex.I * t) := fun t => by
-      rw [← Complex.exp_nat_mul]; ring_nf
+      rw [← Complex.exp_natCast_mul]; ring_nf
     simp_rw [e]
     rw [integral_exp_mul_complex hc]
     have h2 : Complex.exp (-(k : ℂ) * Complex.I * (-Real.pi : ℝ)) =

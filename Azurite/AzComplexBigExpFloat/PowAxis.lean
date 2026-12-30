@@ -51,7 +51,7 @@ theorem log_rot {z ζ : ℂ} {k : ℤ} (h0 : ζ ≠ 0) (hz : z = Complex.I ^ k *
     rw [Complex.exp_add, Complex.exp_log h0, hz, mul_comm]
     congr 1
     rw [show ((k * (Real.pi / 2) : ℝ) : ℂ) * Complex.I = (k : ℂ) * (Real.pi / 2 * Complex.I) by push_cast; ring,
-      Complex.exp_int_mul, Complex.exp_pi_div_two_mul_I]
+      Complex.exp_intCast_mul, Complex.exp_pi_div_two_mul_I]
   have him : (Complex.log ζ + ((k * (Real.pi / 2) : ℝ) : ℂ) * Complex.I).im
       = Complex.arg ζ + k * (Real.pi / 2) := by
     rw [Complex.add_im, Complex.im_ofReal_mul, Complex.log_im, Complex.I_im, mul_one]

@@ -107,7 +107,7 @@ theorem exists_airy_sq_le : ∃ C : ℝ, 0 ≤ C ∧ ∀ u : ℝ, Airy.Ai u ^ 2 
     refine ⟨(mul_le_mul_of_nonneg_right c1 hs0).trans (b1.trans (by linarith [le_abs_self C₁])), c2.trans (b2.trans ?_)⟩
     exact mul_le_mul_of_nonneg_right (by linarith [le_abs_self C₂]) hs0
   · have e : 1 + |u| = 1 + u := by rw [abs_of_nonneg hu]
-    have hE : Real.exp (-u / 2) ^ 2 = Real.exp (-u) := by rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    have hE : Real.exp (-u / 2) ^ 2 = Real.exp (-u) := by rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
     have b1 : Airy.Ai u ^ 2 ≤ M₁ ^ 2 * Real.exp (-u) := by
       rw [← hE, ← mul_pow, ← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (h3 u (by simpa using hu)) 2
     have b2 : Airy.AiD u ^ 2 ≤ M₂ ^ 2 * Real.exp (-u) := by

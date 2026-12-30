@@ -97,7 +97,7 @@ theorem gauge_factor (G : M.C.Basis) (n : ℕ) :
     dsimp [flat, Coord.diagonal]
     congr 1
     funext i
-    rw [← Complex.exp_nat_mul, ← Complex.exp_nat_mul, Nat.cast_add, freq]
+    rw [← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul, Nat.cast_add, freq]
     congr 1
     ring
   unfold gauge Columns.gauge level radial

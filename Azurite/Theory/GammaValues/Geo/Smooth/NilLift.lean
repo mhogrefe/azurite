@@ -19,6 +19,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
 import Mathlib.AlgebraicGeometry.Morphisms.FlatMono
+public import Mathlib.RingTheory.Ideal.IdempotentFG
+public import Mathlib.RingTheory.Ideal.Quotient.PowTransition
 public import Azurite.Theory.GammaValues.Geo.Smooth.Affine
 
 set_option linter.all false -- as in the upstream build

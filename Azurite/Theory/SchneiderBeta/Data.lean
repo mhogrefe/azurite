@@ -360,7 +360,7 @@ theorem norm_F_le (n : ℕ) (c : (Fin (p + 1) → Fin (n + 1)) → 𝓞 K) {H : 
         rw [Finset.sum_const, hcard, nsmul_eq_mul]
         push_cast
         ring
-    _ = _ := by rw [hEx, ← Real.exp_nat_mul]
+    _ = _ := by rw [hEx, ← Real.exp_natCast_mul]
 
 end SatzData
 

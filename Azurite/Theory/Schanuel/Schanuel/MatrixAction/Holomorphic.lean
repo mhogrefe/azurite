@@ -130,14 +130,14 @@ lemma charge_bound (f : Q → ℂ → ℂ) (hf : ∀ q, Hol (f q))
       (div_neg_of_neg_of_pos (by norm_num) (by positivity))
     convert! (hasSum_geometric_of_lt_one (Real.exp_pos _).le hlt).mul_left (64 * C) using 1
     · ext n
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       ring_nf
     · unfold diskBound
       ring
   · intro n
     apply Entrywise.block_bill T hl hu hx (Nat.cast_nonneg n) h
     · intro a
-      rw [neg_mul, ← mul_neg, Real.exp_nat_mul, norm_pow]
+      rw [neg_mul, ← mul_neg, Real.exp_natCast_mul, norm_pow]
       exact pow_le_pow_left₀ (norm_nonneg _) (hδ a) n
     · intro q
       simpa using norm_tcoeff_le zero_lt_one (hf q)
@@ -241,7 +241,7 @@ lemma shrink {k : ℝ} (hk : 1 ≤ k) {z : ℂ}
     calc
       (20:ℝ) ≤ 2.7182818283 ^ 3 := by norm_num
       _ ≤ (Real.exp 1) ^ 3 := by gcongr; exact Real.exp_one_gt_d9.le
-      _ = _ := by rw [← Real.exp_nat_mul]; norm_num
+      _ = _ := by rw [← Real.exp_natCast_mul]; norm_num
   have h2 : k ≤ Real.exp (3*k - 3) := by linarith [Real.add_one_le_exp (3*k - 3)]
   refine le_trans (mul_le_mul (mul_le_mul h1 h2 h0 (by positivity)) hz
     (by positivity) (by positivity)) ?_

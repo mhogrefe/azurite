@@ -178,7 +178,7 @@ theorem one_add_eight_mul_pow_le (n : ℕ) {u : ℝ} (hu : 0 ≤ u) (hnu : 8 * n
     (1 + 8 * u) ^ n ≤ 1 + 16 * n * u := by
   have h1 : (1 + 8 * u) ^ n ≤ Real.exp (8 * u) ^ n :=
     pow_le_pow_left₀ (by linarith) (by linarith [Real.add_one_le_exp (8 * u)]) n
-  rw [← Real.exp_nat_mul] at h1
+  rw [← Real.exp_natCast_mul] at h1
   have h2 := Real.abs_exp_sub_one_sub_id_le (x := n * (8 * u))
     (by rw [abs_of_nonneg (by positivity)]; linarith)
   rw [abs_le] at h2
@@ -1855,7 +1855,7 @@ theorem expM1NearNegOne?_eq {neg : Bool} {N p : ℕ} [NeZero p] {mode : Rounding
     have ht : Real.exp v ≤ (1 / 2 : ℝ) ^ M := by
       have h1 : Real.exp v ≤ Real.exp (-(M : ℝ)) := Real.exp_le_exp.mpr (by linarith)
       have h2 : Real.exp (-(M : ℝ)) = Real.exp (-1) ^ M := by
-        rw [← Real.exp_nat_mul]; congr 1; ring
+        rw [← Real.exp_natCast_mul]; congr 1; ring
       have h3 : Real.exp (-1) ≤ 1 / 2 := by
         rw [Real.exp_neg, one_div]
         exact inv_anti₀ (by norm_num) (by linarith [Real.add_one_le_exp (1 : ℝ)])

@@ -87,7 +87,7 @@ theorem omegaPt_props {a b α : ℝ} (hα : α ∈ omegaDom b) (hG : omegaG b α
   have hs : 0 < Real.sin α := Real.sin_pos_of_pos_of_lt_pi h0 hπ
   have hρ : 0 < (b - α) / Real.sin α := div_pos (by linarith) hs
   have harg : arg (omegaPt b α) = α := by
-    rw [omegaPt, arg_real_mul _ hρ]
+    rw [omegaPt, arg_ofReal_mul hρ _]
     exact_mod_cast arg_cos_add_sin_mul_I ⟨by linarith [Real.pi_pos], hπ.le⟩
   have hnorm : ‖omegaPt b α‖ = (b - α) / Real.sin α := by
     rw [omegaPt, norm_mul, norm_real, Real.norm_eq_abs, abs_of_pos hρ]

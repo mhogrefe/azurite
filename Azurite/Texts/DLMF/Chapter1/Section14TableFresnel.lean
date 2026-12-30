@@ -283,7 +283,7 @@ theorem fresnelLim_add_neg {a : ℝ} (ha : 0 < a) (y : ℝ) :
   have hslit : (π : ℂ) / (-(I * a)) ∈ slitPlane := by
     rw [mem_slitPlane_iff]; right
     rw [show (π : ℂ) / (-(I * a)) = I * ((π / a : ℝ) : ℂ) by
-      push_cast; field_simp; ring_nf; rw [I_sq]; ring]
+      push_cast; field_simp; ring_nf; rw [I_sq]]
     simp; exact ha.ne'
   have hcont : ContinuousAt
       (fun b : ℂ => ((π : ℂ) / b) ^ (1 / 2 : ℂ) * cexp (-(y : ℂ) ^ 2 / (4 * b)))

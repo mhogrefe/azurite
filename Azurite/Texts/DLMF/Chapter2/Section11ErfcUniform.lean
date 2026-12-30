@@ -55,7 +55,7 @@ theorem gMom_eq_scaledGamma {ρ : ℝ} (hρ : 0 < ρ) :
   have he : cexp (-(ρ : ℂ)) ≠ 0 := Complex.exp_ne_zero _
   rw [show -(ρ : ℂ) - ρ = -(ρ : ℂ) + -(ρ : ℂ) by ring, Complex.exp_add] at h
   field_simp at h
-  rw [h, show ρ * 2 * π = 2 * π * ρ by ring]
+  rw [eq_div_iff hs, show 2 * π * ρ = ρ * 2 * π by ring, h]
   ring
 
 /-- `P μ_0 = e^{−πiq} E/√(2πρ) · φ · Γ*(ρ)`, `P = e^{−z} e^{(1−q)iθ}/(2π)`. -/

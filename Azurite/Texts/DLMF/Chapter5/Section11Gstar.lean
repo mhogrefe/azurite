@@ -317,8 +317,7 @@ theorem tendsto_scaledGamma {δ : ℝ} (hδ : 0 < δ) (hδπ : δ ≤ π) :
 theorem stirlingLogCoeff_four : BZ.stirlingLogCoeff 4 = 0 := by simp [BZ.stirlingLogCoeff]
 
 theorem stirlingLogCoeff_five : BZ.stirlingLogCoeff 5 = 1 / 1260 := by
-  simp [BZ.stirlingLogCoeff, bernoulli_eq_bernoulli'_of_ne_one (show 6 ≠ 1 by norm_num),
-    bernoulli'_six]
+  simp [BZ.stirlingLogCoeff, bernoulli_eq_bernoulli'_of_ne_one (show 6 ≠ 1 by norm_num)]
   norm_num
 
 theorem stirlingLogCoeff_six : BZ.stirlingLogCoeff 6 = 0 := by simp [BZ.stirlingLogCoeff]

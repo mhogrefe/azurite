@@ -476,7 +476,7 @@ theorem airyBetaT_phase (k : ℕ) :
       ((Real.log 2 / 2 : ℝ) : ℂ) := by
     rw [airyBetaT]; push_cast; linear_combination (-(Real.log 2 : ℂ) / 2) * I_sq
   have hpi : cexp (-(π * I)) = -1 := by rw [Complex.exp_neg, Complex.exp_pi_mul_I]; norm_num
-  rw [e, Complex.exp_add, Complex.exp_add, Complex.exp_nat_mul, hpi, ← ofReal_exp, exp_half_log_two]
+  rw [e, Complex.exp_add, Complex.exp_add, Complex.exp_natCast_mul, hpi, ← ofReal_exp, exp_half_log_two]
   have h1 : cexp (-(π * I / 4)) * cexp (π * I / 4) = 1 := by rw [← Complex.exp_add]; simp
   have h2 : ((Real.sqrt 2 : ℝ) : ℂ) * (Real.sqrt 2 : ℝ) = 2 := by
     rw [← ofReal_mul, Real.mul_self_sqrt (by norm_num)]; push_cast; ring

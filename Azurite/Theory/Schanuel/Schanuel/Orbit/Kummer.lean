@@ -76,7 +76,7 @@ private theorem primitive_move (hA : AlgebraicIndependent ℚ A)
   let ρ := σ.trans (τ.restrictScalars ℚ)
   have fix : ρ.toAlgHom.comp (K).val = (K).val :=
     adjoin_algHom_ext _ (by rintro _ ⟨i, rfl⟩; exact hτ i)
-  refine ⟨{ ρ.toRingEquiv with commutes' := DFunLike.congr_fun fix }, ?_⟩
+  refine ⟨.ofCommutes ρ.toRingEquiv (DFunLike.congr_fun fix), ?_⟩
   change τ (σ x) = y
   rw [eq]
   exact τ.commutes ⟨_, mem⟩
@@ -241,7 +241,7 @@ theorem cyclo (hA : AlgebraicIndependent ℚ A)
     have e := he x.val x.property
     rw [AlgEquiv.mul_apply] at e
     exact (σ ^ i.val).injective e.symm
-  let τ : Gal(ℂ/F) := { (σ ^ t).toRingEquiv with commutes' := fix }
+  let τ : Gal(ℂ/F) := .ofCommutes (σ ^ t).toRingEquiv fix
   have hτ : ExpChar n (5 ^ t) τ := fun ξ hξ => five.pow t ξ hξ
   have tpos : 0 < t := by omega
   have bound : t * 2 ^ b ≤ 2 ^ (d + b) := by

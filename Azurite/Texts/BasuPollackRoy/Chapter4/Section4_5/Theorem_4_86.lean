@@ -185,7 +185,7 @@ theorem nonempty_iff_nontrivial [CharZero K] (Ps : Finset (MvPolynomial (Fin k) 
     (zerOfFinset C Ps).Nonempty ↔ Nontrivial (quotPolys Ps) := by
   rw [Ideal.Quotient.nontrivial_iff, Ne, Ideal.eq_top_iff_one,
     mem_idealOfPolys_iff, ← theorem_4_72 (C := C) Ps,
-    Set.nonempty_iff_ne_empty, not_iff_not]
+    ← Set.ne_empty_iff_nonempty, not_iff_not]
 
 /-- **BPR Theorem 4.86.** For `K` of characteristic zero and `C` algebraically closed: `A` is a
 finite-dimensional `K`-vector space of positive dimension iff `𝒫` is zero-dimensional, and the

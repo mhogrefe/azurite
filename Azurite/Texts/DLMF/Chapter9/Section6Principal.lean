@@ -485,7 +485,7 @@ theorem dlmf_9_6_26_L (w : ℂ) : airyBiD (cexp w) =
     have := Gamma_ratCast_ne_zero (x := 1 / 3) (by norm_num); push_cast at this; exact this
   have g2 : Gamma (2 / 3) ≠ 0 := by
     have := Gamma_ratCast_ne_zero (x := 2 / 3) (by norm_num); push_cast at this; exact this
-  have hw : cexp (2 * w) = cexp w ^ 2 := by rw [← Complex.exp_nat_mul]; norm_num
+  have hw : cexp (2 * w) = cexp w ^ 2 := by rw [← Complex.exp_natCast_mul]; norm_num
   rw [airyBiD, k1, k2, c₁_cast, c₂_cast, cexp_mul_airyLogZeta, sqrt3_eq_cpow,
     three_pow_sixth (-4) (-(2 / 3)) (by push_cast; norm_num), three_pow_sixth (-2) (-(1 / 3))
         (by push_cast; norm_num),

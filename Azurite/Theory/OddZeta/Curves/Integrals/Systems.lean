@@ -104,10 +104,10 @@ private theorem vertex_eq [Perfect] [CurveTopo] [ProGalois]
     rfl
   · apply MonoidHom.ext; intro τ
     let τ' := Subgroup.inclusion (GK_antitone h) τ
-    have hp : G.b.push ZHat j F.b e G.xc G.yc = LinearMap.id := by
+    have hp : G.b.push ZHat j F.b e.toContinuousMap G.xc G.yc = LinearMap.id := by
       rw [hb, F.b.comapHomeo_push]
     have := G.b.gal_natural j G.x G.y F.b F.x F.y f.toRingHom
-      (f := (e : C(_, _))) he hx hy τ τ' rfl
+      (f := e.toContinuousMap) he hx hy τ τ' rfl
     rw [hp, toMatrix_id, one_mul, mul_one] at this
     exact Units.ext this.symm
 

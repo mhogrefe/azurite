@@ -216,11 +216,11 @@ noncomputable def dirichletFunctional (n : ℕ) : C(AddCircle (2 * π), ℂ) →
   LinearMap.mkContinuous
     { toFun := fun F => ∫ x in (-π)..π, dirichletDelta n x * F x
       map_add' := fun F G => by
-        simp only [ContinuousMap.add_apply, mul_add]
+        simp only [add_apply, mul_add]
         exact intervalIntegral.integral_add (intervalIntegrable_dirichletDelta_mul n F)
           (intervalIntegrable_dirichletDelta_mul n G)
       map_smul' := fun c F => by
-        simp only [ContinuousMap.smul_apply, smul_eq_mul, RingHom.id_apply]
+        simp only [smul_apply, smul_eq_mul, RingHom.id_apply]
         rw [← intervalIntegral.integral_const_mul]
         congr 1
         funext x

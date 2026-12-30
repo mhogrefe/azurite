@@ -246,7 +246,7 @@ theorem integral_cpow_mul_one_add_cpow {α β : ℂ} (hα : 0 < α.re) (hβ : 0 
     ring
   rw [show (1 : ℂ) - (v : ℂ) = ((1 - v : ℝ) : ℂ) by push_cast; ring]
   simp only [hu, h1u, abs_of_pos (by positivity : (0 : ℝ) < 1 / (1 - v) ^ 2), real_smul]
-  rw [ofReal_mul, mul_cpow_ofReal_nonneg hv0.le (inv_pos.mpr hw0).le, ofReal_inv,
+  rw [ofReal_mul, ofReal_mul_cpow hv0.le, ofReal_inv,
     inv_cpow _ _ harg, inv_cpow _ _ harg, cpow_neg, inv_inv, cpow_sub _ _ hwc, cpow_sub _ _ hwc,
     cpow_add _ _ hwc, cpow_one, ofReal_div, ofReal_one, ofReal_pow]
   have hα0 : ((1 - v : ℝ) : ℂ) ^ α ≠ 0 := fun h => hwc ((cpow_eq_zero_iff _ _).mp h).1
@@ -271,8 +271,8 @@ theorem dlmf_2_6_4 {α β : ℂ} (hα : 0 < α.re) (hβ : 0 < β.re) {x : ℝ} (
     have hu : (0 : ℝ) < u := hu
     have hxu : (x + x * u : ℝ) = x * (1 + u) := by ring
     simp only [hxu]
-    rw [ofReal_mul, ofReal_mul, mul_cpow_ofReal_nonneg hx.le hu.le,
-      mul_cpow_ofReal_nonneg hx.le (by linarith), cpow_sub _ _ hx0, cpow_sub _ _ hx0, cpow_one,
+    rw [ofReal_mul, ofReal_mul, ofReal_mul_cpow hx.le,
+      ofReal_mul_cpow hx.le, cpow_sub _ _ hx0, cpow_sub _ _ hx0, cpow_one,
       cpow_neg, cpow_neg, cpow_add _ _ hx0]
     have h1 : (x : ℂ) ^ α ≠ 0 := fun h => hx0 ((cpow_eq_zero_iff _ _).mp h).1
     have h2 : (x : ℂ) ^ β ≠ 0 := fun h => hx0 ((cpow_eq_zero_iff _ _).mp h).1

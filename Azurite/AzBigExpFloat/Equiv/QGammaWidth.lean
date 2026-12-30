@@ -444,8 +444,8 @@ theorem gs_pow_qgK (hA : QGammaArg A pv xv) : GS fun w => pv ^ qgK A w := by
     have : 7 * w ≤ 10 * qgm w := by unfold qgm; omega
     have h' : (7 : ℝ) * w ≤ 10 * ((qgm w : ℕ) : ℝ) := by exact_mod_cast this
     linarith
-  rw [one_mul, abs_of_pos (pow_pos hp0 _), ← Real.exp_nat_mul]
-  conv_lhs => rw [← Real.exp_log hp0, ← Real.exp_nat_mul]
+  rw [one_mul, abs_of_pos (pow_pos hp0 _), ← Real.exp_natCast_mul]
+  conv_lhs => rw [← Real.exp_log hp0, ← Real.exp_natCast_mul]
   exact Real.exp_le_exp.mpr (by linarith [hw.1])
 
 theorem qgM_aw (hA : QGammaArg A pv xv) : AW (qgM A) fun _ => -xv * -Real.log pv :=

@@ -303,7 +303,8 @@ theorem swPowAux_eq [Monoid M] [Square M] (a : M) (w : ℕ) (hw : 1 ≤ w) (tabl
 
 /-- The chosen window width is always at least `1`. -/
 theorem one_le_slidingWindowSize (n : ℕ) : 1 ≤ slidingWindowSize n := by
-  rw [slidingWindowSize]
+  unfold slidingWindowSize
+  dsimp only
   split_ifs <;> omega
 
 /-- **Correctness of sliding-window exponentiation:** `slidingWindowPow a n = a ^ n`. -/

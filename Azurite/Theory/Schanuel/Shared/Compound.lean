@@ -21,6 +21,7 @@ module
 public import Mathlib.Data.Set.PowersetCard
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 set_option linter.all false -- as in the upstream build
 

@@ -55,7 +55,7 @@ theorem norm_airyOscF_arc {x R φ : ℝ} (hR : 0 ≤ R) (hφ0 : 0 ≤ φ) (hφ :
   refine Real.exp_le_exp.2 ?_
   have e1 : (I * (((R : ℂ) * cexp (φ * I)) ^ 3 / 3 + (x : ℂ) * (R * cexp (φ * I)))).re =
       -(R ^ 3 * Real.sin (3 * φ) / 3) - x * R * Real.sin φ := by
-    rw [mul_pow, ← Complex.exp_nat_mul, show ((R : ℂ)) ^ 3 = ((R ^ 3 : ℝ) : ℂ) by push_cast; ring]
+    rw [mul_pow, ← Complex.exp_natCast_mul, show ((R : ℂ)) ^ 3 = ((R ^ 3 : ℝ) : ℂ) by push_cast; ring]
     simp only [mul_re, I_re, I_im, add_im, div_im, mul_im, ofReal_re, ofReal_im]
     rw [show ((3 : ℕ) : ℂ) * (φ * I) = ((3 * φ : ℝ) : ℂ) * I by push_cast; ring,
       Complex.exp_ofReal_mul_I_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im,

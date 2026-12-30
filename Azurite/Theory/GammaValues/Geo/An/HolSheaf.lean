@@ -86,7 +86,7 @@ theorem IsHom.commutes {φ : A →+* B} (h : IsHom φ) (c : ℂ) :
   simpa only [op_const] using h.map_op (fun _ => c) (fun _ : Unit => (0:A))
 
 def ofIsHom (φ : A →+* B) (h : IsHom φ) : Hom A B :=
-  ⟨⟨φ, h.commutes⟩, h.value_apply, h.map_op⟩
+  ⟨{ toRingHom := φ, commutes' := h.commutes }, h.value_apply, h.map_op⟩
 
 @[simp] theorem ofIsHom_apply (φ : A →+* B) (h : IsHom φ) (x : A) :
     ofIsHom φ h x = φ x := rfl

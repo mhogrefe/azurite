@@ -419,9 +419,9 @@ theorem scorerHi_neg_eq_thirdG {w : ℂ} (hw : |w.im| < π / 3) :
   have hc : ∀ w ∈ T, 4 / 9 * cexp w ^ 3 ∈ slitPlane := fun w hw => by
     have hw' := abs_lt.1 (show |w.im| < π / 3 from hw)
     have e : 4 / 9 * cexp w ^ 3 = ((4 / 9 : ℝ) : ℂ) * cexp (3 * w) := by
-      rw [← Complex.exp_nat_mul]; push_cast; ring
+      rw [← Complex.exp_natCast_mul]; push_cast; ring
     have h3 : (3 * w).im = 3 * w.im := by simp
-    rw [e, Complex.mem_slitPlane_iff_arg, arg_real_mul _ (by norm_num), ← log_im, Complex.log_exp
+    rw [e, Complex.mem_slitPlane_iff_arg, arg_ofReal_mul (by norm_num) _, ← log_im, Complex.log_exp
       (by rw [h3]; linarith) (by rw [h3]; linarith), h3]
     exact ⟨by linarith, mul_ne_zero (ofReal_ne_zero.2 (by norm_num)) (Complex.exp_ne_zero _)⟩
   have hdiff : Differentiable ℂ scorerHi := fun z => (hasDerivAt_scorerHi z).differentiableAt
@@ -540,7 +540,7 @@ theorem dlmf_9_12_23 {x : ℝ} (hx : 0 < x) : ∃ P : ℝ,
       simp only
       congr 1
       have e3 : cexp (((θ / 2 : ℝ) : ℂ) * I) ^ 3 = cexp ((3 / 2 * θ : ℝ) * I) := by
-        rw [← Complex.exp_nat_mul]; push_cast; ring_nf
+        rw [← Complex.exp_natCast_mul]; push_cast; ring_nf
       rw [airyStEta, hX32, hew, mul_pow, e3, airyXi_sq hx]; push_cast; ring
     have hwc : Continuous w := by simp only [hw]; fun_prop
     have hdiff : Differentiable ℂ scorerHi := fun z => (hasDerivAt_scorerHi z).differentiableAt
@@ -564,7 +564,7 @@ theorem dlmf_9_12_23 {x : ℝ} (hx : 0 < x) : ∃ P : ℝ,
         Complex.exp_pi_mul_I]
       ring
     have p3 : cexp (π * I / 3) * cexp (π * I / 3) ^ 2 = -1 := by
-      rw [← Complex.exp_nat_mul, ← Complex.exp_add, ← Complex.exp_pi_mul_I]; congr 1; push_cast; ring
+      rw [← Complex.exp_natCast_mul, ← Complex.exp_add, ← Complex.exp_pi_mul_I]; congr 1; push_cast; ring
     rw [← p2, hlim, p1, airyAi_ofReal] at hG
     have hG2 : scorerGi x = ((-(C * P) : ℝ) : ℂ) + ((C * (k * π) - Airy.Ai x : ℝ) : ℂ) * I := by
       rw [hG, hC]

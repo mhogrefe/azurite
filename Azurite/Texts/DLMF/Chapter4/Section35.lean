@@ -381,8 +381,8 @@ theorem dlmf_4_35_32 (z : ℂ) :
 theorem dlmf_4_35_33 (n : ℤ) (z : ℂ) :
     cosh (n * z) + sinh (n * z) = (cosh z + sinh z) ^ n ∧
       cosh (n * z) - sinh (n * z) = (cosh z - sinh z) ^ n := by
-  rw [cosh_add_sinh, cosh_add_sinh, cosh_sub_sinh, cosh_sub_sinh, exp_int_mul,
-    show -((n : ℂ) * z) = n * -z by ring, exp_int_mul]
+  rw [cosh_add_sinh, cosh_add_sinh, cosh_sub_sinh, cosh_sub_sinh, exp_intCast_mul,
+    show -((n : ℂ) * z) = n * -z by ring, exp_intCast_mul]
   exact ⟨rfl, rfl⟩
 
 /-! ### §4.35(iv) Real and Imaginary Parts; Moduli -/

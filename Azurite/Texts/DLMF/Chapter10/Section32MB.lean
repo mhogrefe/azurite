@@ -298,8 +298,8 @@ theorem besselK_laplace {ν : ℂ} (hν : -1 / 2 < ν.re) {x : ℝ} (hx : 0 < x)
     have h1 : ((1 + u / x : ℝ) : ℂ) ^ 2 - 1 = ((2 / x : ℝ) : ℂ) * ((u : ℂ) * ((1 + u / (2 * x) : ℝ) : ℂ)) := by
       push_cast; field_simp; ring
     have h2 : 0 ≤ u * (1 + u / (2 * x)) := by positivity
-    rw [h1, ← ofReal_mul u, mul_cpow_ofReal_nonneg (by positivity) h2, ofReal_mul,
-      mul_cpow_ofReal_nonneg hu'.le (by positivity), abs_of_pos (by positivity), real_smul,
+    rw [h1, ← ofReal_mul u, ofReal_mul_cpow (by positivity), ofReal_mul,
+      ofReal_mul_cpow hu'.le, abs_of_pos (by positivity), real_smul,
       show -((x : ℂ) * ((1 + u / x : ℝ) : ℂ)) = -x + -u by push_cast; field_simp; ring, Complex.exp_add]
     push_cast; ring
   rw [setIntegral_congr_fun measurableSet_Ioi e, integral_const_mul]

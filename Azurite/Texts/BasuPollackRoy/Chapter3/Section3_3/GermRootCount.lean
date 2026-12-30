@@ -108,7 +108,7 @@ theorem coeffPoly_coeff (n : ℕ) (y : Fin n → R) (j : ℕ) :
   · next h =>
     rw [Finset.sum_eq_single (⟨j, h⟩ : Fin n)]
     · simp
-    · intro b _ hb; rw [ite_eq_right]; exact fun hbj => hb (Fin.ext hbj)
+    · intro b _ hb; rw [ite_eq_right]; exact fun hbj => hb (Fin.ext hbj.symm)
     · intro hcon; exact absurd (Finset.mem_univ _) hcon
   · next h =>
     rw [Finset.sum_eq_zero]

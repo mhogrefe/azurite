@@ -226,7 +226,7 @@ theorem pow_eq_zpow_of_log_div_log {v B : ℝ} (hv : 0 < v) (hB : 0 < B) (hB1 : 
   have key : (r.den : ℝ) * Real.log v = r.num * Real.log B := by
     rw [← hrq, hr, div_mul_eq_mul_div, div_mul_cancel₀ _ hlogB, mul_comm]
   have h1 : v ^ r.den = Real.exp (r.den * Real.log v) := by
-    rw [Real.exp_nat_mul, Real.exp_log hv]
+    rw [Real.exp_natCast_mul, Real.exp_log hv]
   have h2 : B ^ r.num = Real.exp (r.num * Real.log B) := by
     rw [← Real.rpow_intCast, Real.rpow_def_of_pos hB, mul_comm]
   rw [h1, h2, key]

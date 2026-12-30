@@ -405,7 +405,7 @@ theorem legendreBranch_sq (α : ℝ) {z : ℂ} (hz : ‖z‖ < 1) :
     (cexp ((α / 2 : ℝ) * I) * hsq (eP α) z) ^ 2 * (eM α - z) = 1 := by
   have h := hsq_sq_mul (slitPlane_ne_zero (one_sub_mem_slitPlane_of_lt (norm_eP α) hz))
   have he : cexp ((α / 2 : ℝ) * I) ^ 2 = eP α := by
-    rw [← Complex.exp_nat_mul, eP]; push_cast; ring_nf
+    rw [← Complex.exp_natCast_mul, eP]; push_cast; ring_nf
   have hp := eP_mul_eM α
   rw [mul_pow, he]
   linear_combination h + hsq (eP α) z ^ 2 * hp
@@ -454,9 +454,9 @@ theorem dlmf_2_10_35 {α : ℝ} (hα : α ∈ Set.Ioo 0 π) {ρ : ℝ} (hρ : ρ
     laurentCoeff_hsq (norm_eM α) hρ]
   set θ : ℝ := n * α + α / 2 - π / 4
   have e1 : cexp (((α / 2 - π / 4 : ℝ) : ℂ) * I) * eP α ^ n = cexp (θ * I) := by
-    rw [eP, ← Complex.exp_nat_mul, ← Complex.exp_add]; congr 1; simp only [θ]; push_cast; ring
+    rw [eP, ← Complex.exp_natCast_mul, ← Complex.exp_add]; congr 1; simp only [θ]; push_cast; ring
   have e2 : cexp (-((α / 2 - π / 4 : ℝ) : ℂ) * I) * eM α ^ n = cexp (-θ * I) := by
-    rw [eM, ← Complex.exp_nat_mul, ← Complex.exp_add]; congr 1; simp only [θ]; push_cast; ring
+    rw [eM, ← Complex.exp_natCast_mul, ← Complex.exp_add]; congr 1; simp only [θ]; push_cast; ring
   have hcos : 2 * (Real.cos θ : ℂ) = cexp (θ * I) + cexp (-θ * I) := by
     rw [Complex.ofReal_cos, Complex.two_cos]
   have hk := sqrt_coeff_eq hs

@@ -41,10 +41,10 @@ theorem den_add_one_div_prime (a : ℚ) {p : ℕ} (hp : p.Prime) (hpa : ¬ p ∣
     rwa [hpden] at this
   have h2 : a.den ∣ (a + 1 / p).den * p := by
     have := Rat.add_den_dvd (a + 1 / p) (-(1 / p))
-    rwa [add_neg_cancel_right, Rat.den_neg_eq_den, hpden] at this
+    rwa [add_neg_cancel_right, Rat.neg_den, hpden] at this
   have h3 : p ∣ (a + 1 / p).den * a.den := by
     have := Rat.add_den_dvd (a + 1 / p) (-a)
-    rwa [show a + 1 / p + -a = 1 / p by ring, Rat.den_neg_eq_den, hpden] at this
+    rwa [show a + 1 / p + -a = 1 / p by ring, Rat.neg_den, hpden] at this
   have hpD : p ∣ (a + 1 / p).den := (hp.dvd_mul.mp h3).resolve_right hpa
   have hcop : Nat.Coprime a.den p :=
     Nat.coprime_comm.mp ((Nat.Prime.coprime_iff_not_dvd hp).mpr hpa)
@@ -76,7 +76,7 @@ theorem den_bernoulli_two_mul (k : ℕ) :
   obtain ⟨z, hz⟩ := Bernoulli.vonStaudt_clausen k
   set S := ∑ p ∈ (range (2 * k + 2)).filter (fun p => p.Prime ∧ (p - 1) ∣ 2 * k), (1 : ℚ) / p
   have hB : bernoulli (2 * k) = -S + z := by rw [hz]; ring
-  rw [hB, Rat.add_intCast_den, Rat.den_neg_eq_den]
+  rw [hB, Rat.add_intCast_den, Rat.neg_den]
   exact den_sum_one_div_primes _ (fun p hp => (mem_filter.mp hp).2.1)
 
 theorem bernoulliDenFactor_iff (n p : ℕ) :

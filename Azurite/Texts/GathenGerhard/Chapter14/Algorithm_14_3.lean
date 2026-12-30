@@ -223,7 +223,7 @@ theorem ddTail_early_abort {f : F[X]} {i : ℕ} (h1 : ddTail f i ≠ 1)
     (∀ j, i < j → j < (ddTail f i).natDegree → ddFactor f j = 1) := by
   -- the degree-`> i` factor set is a singleton `{p}`
   have hSne : ((primeFactors f).filter (fun g => i < g.natDegree)).Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro hemp
     apply h1
     rw [ddTail, hemp, Finset.prod_empty]

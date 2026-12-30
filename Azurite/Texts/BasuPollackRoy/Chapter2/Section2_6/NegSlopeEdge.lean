@@ -51,7 +51,7 @@ theorem exists_neg_slope_odd_edge {P₁ : Polynomial (PuiseuxSeries R)} {r : ℕ
   have hgcoeff : ∀ j, g.coeff j = if j < r + 1 then P₁.coeff j else 0 := by
     intro j
     rw [hgdef, finsetSum_coeff]
-    simp only [coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range]
+    simp only [coeff_monomial_apply, Finset.sum_ite_eq, Finset.mem_range]
   have hgcoeff_le : ∀ j, j ≤ r → g.coeff j = P₁.coeff j :=
     fun j hj => by rw [hgcoeff, ite_eq_left (by omega)]
   have hbr_ne : P₁.coeff r ≠ 0 := by

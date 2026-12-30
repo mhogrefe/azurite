@@ -229,8 +229,8 @@ theorem dlmf_4_19_6 {z : ℂ} (h0 : z ≠ 0) (h1 : ‖z‖ < π) :
 theorem bernoulli_values : bernoulli 2 = 1 / 6 ∧ bernoulli 4 = -1 / 30 ∧ bernoulli 6 = 1 / 42 ∧
     bernoulli 8 = -1 / 30 := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> rw [bernoulli_eq_bernoulli'_of_ne_one (by norm_num)]
-  · exact bernoulli'_two
-  · exact bernoulli'_four
+  · rw [bernoulli'_two]; norm_num
+  · rw [bernoulli'_four]; norm_num
   · exact bernoulli'_six
   · exact bernoulli'_eight
 

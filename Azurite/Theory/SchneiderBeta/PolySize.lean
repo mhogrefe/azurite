@@ -52,7 +52,7 @@ theorem pl1_add_le (p q : MvPolynomial σ R) : pl1 φ (p + q) ≤ pl1 φ p + pl1
     pl1_eq_sum_of_subset φ (Finset.subset_union_right (s₁ := p.support)),
     ← Finset.sum_add_distrib]
   refine Finset.sum_le_sum fun s _ => ?_
-  rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, map_add]
+  rw [AddMonoidAlgebra.coeff_add, add_apply, map_add]
   exact norm_add_le _ _
 
 theorem pl1_sum_le {ι : Type*} (s : Finset ι) (f : ι → MvPolynomial σ R) :

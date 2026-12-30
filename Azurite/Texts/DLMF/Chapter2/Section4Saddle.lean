@@ -52,7 +52,7 @@ namespace Azurite.DLMF
 /-! ### Integer powers have no branch -/
 
 theorem brPow_natCast {ω : ℝ} (n : ℕ) {z : ℂ} (hz : z ≠ 0) : brPow ω (n : ℂ) z = z ^ n := by
-  rw [brPow, Complex.exp_nat_mul, exp_logBr hz]
+  rw [brPow, Complex.exp_natCast_mul, exp_logBr hz]
 
 theorem brPow_zero (ω : ℝ) (z : ℂ) : brPow ω 0 z = 1 := by simp [brPow]
 

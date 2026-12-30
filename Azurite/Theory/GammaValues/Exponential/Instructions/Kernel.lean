@@ -21,6 +21,7 @@ public import Azurite.Theory.OddZeta.MatrixApprox.Basic
 import Azurite.Theory.GammaValues.MatrixApprox.Taylor
 public import Azurite.Theory.OddZeta.Shared.JetMat
 import Mathlib.Data.Nat.Choose.Vandermonde
+import Mathlib.Analysis.Calculus.Deriv.Pow
 
 set_option linter.all false -- as in the upstream build
 
@@ -96,7 +97,7 @@ theorem choose_le_exp (n k : ℕ) : (n.choose k : ℝ) ≤ exp n := by
     _ ≤ exp 1 ^ n := by
       gcongr
       exact (by norm_num : (2 : ℝ) ≤ 1 + 1).trans (Real.add_one_le_exp _)
-    _ = exp n := by rw [← Real.exp_nat_mul, mul_one]
+    _ = exp n := by rw [← Real.exp_natCast_mul, mul_one]
 
 theorem pascalInv_small (P : ℕ) :
     MatSmall (4 * P) ((pascalInv P).map (Int.castRingHom ℂ)) := by
@@ -171,7 +172,7 @@ theorem norm_entry (i j : ℕ) {d : ℤ} {a : ℝ} (hd : exp a ≤ |(d : ℝ)|) 
     · rw [Complex.norm_natCast, ← Nat.cast_add i j]
       exact choose_le_exp ..
     · rw [norm_pow, norm_inv, Complex.norm_intCast, ← Nat.cast_add i j,
-          ← Nat.cast_add_one, Real.exp_nat_mul, Real.exp_neg]
+          ← Nat.cast_add_one, Real.exp_natCast_mul, Real.exp_neg]
       gcongr
   · exact (norm_trunc ..).trans_eq (by rw [neg_mul, norm_neg])
 

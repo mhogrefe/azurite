@@ -52,8 +52,9 @@ theorem algebraTensorAlgEquiv_includeRight (P : MvPolynomial (Fin k) K) :
 /-- The extended ideal is the image of the base-changed ideal under `C ⊗_K K[X] ≅ C[X]`. -/
 theorem idealOfPolysExt_eq_map_tensor (Ps : Finset (MvPolynomial (Fin k) K)) :
     idealOfPolysExt C Ps
-      = Ideal.map (algebraTensorAlgEquiv K C)
-          (Ideal.map (Algebra.TensorProduct.includeRight) (idealOfPolys Ps)) := by
+      = Ideal.map (algebraTensorAlgEquiv (σ := Fin k) K C :
+          C ⊗[K] MvPolynomial (Fin k) K →+* MvPolynomial (Fin k) C)
+          (Ideal.map (Algebra.TensorProduct.includeRightRingHom (R := K) (A := C)) (idealOfPolys Ps)) := by
   rw [idealOfPolysExt, idealOfPolys, idealOfPolys, Ideal.map_span, Ideal.map_span,
     ← Set.image_comp, Finset.coe_image]
   congr 1
@@ -63,8 +64,19 @@ noncomputable def algEquivExt (Ps : Finset (MvPolynomial (Fin k) K)) :
     C ⊗[K] quotPolys Ps ≃ₐ[C] quotPolysExt C Ps :=
   (Algebra.TensorProduct.tensorQuotientEquiv (R := K) C (MvPolynomial (Fin k) K) C
       (idealOfPolys Ps)).trans
-    (Ideal.quotientEquivAlg (Ideal.map (Algebra.TensorProduct.includeRight) (idealOfPolys Ps))
+    (Ideal.quotientEquivAlg (Ideal.map (Algebra.TensorProduct.includeRightRingHom (R := K) (A := C)) (idealOfPolys Ps))
       (idealOfPolysExt C Ps) (algebraTensorAlgEquiv K C) (idealOfPolysExt_eq_map_tensor C Ps))
+
+/-- `algEquivExt` as a linear equivalence.  (Built from the fields: the instances of
+`C ⊗[K] quotPolys Ps` that `AlgEquiv` and `LinearEquiv` find agree only when unfolded.) -/
+noncomputable def algEquivExtLin (Ps : Finset (MvPolynomial (Fin k) K)) :
+    C ⊗[K] quotPolys Ps ≃ₗ[C] quotPolysExt C Ps where
+  toFun := (algEquivExt C Ps).toFun
+  invFun := (algEquivExt C Ps).invFun
+  left_inv := (algEquivExt C Ps).left_inv
+  right_inv := (algEquivExt C Ps).right_inv
+  map_add' := (algEquivExt C Ps).map_add'
+  map_smul' := (algEquivExt C Ps).map_smul'
 
 /-- **BPR Lemma 4.88.** `A = K[X]/Ideal(𝒫,K)` is finite-dimensional of dimension `m` over `K` if
 and only if `Ā = C[X]/Ideal(𝒫,C)` is finite-dimensional of dimension `m` over `C`: the dimensions
@@ -73,13 +85,13 @@ theorem lemma_4_88 (Ps : Finset (MvPolynomial (Fin k) K)) :
     Module.finrank K (quotPolys Ps) = Module.finrank C (quotPolysExt C Ps) ∧
       (FiniteDimensional K (quotPolys Ps) ↔ FiniteDimensional C (quotPolysExt C Ps)) := by
   have e : quotPolysExt C Ps ≃ₗ[C] C ⊗[K] quotPolys Ps :=
-    (algEquivExt C Ps).symm.toLinearEquiv
+    (algEquivExtLin C Ps).symm
   refine ⟨?_, ?_, ?_⟩
   · rw [e.finrank_eq, Module.finrank_baseChange]
   · intro hA
     have := hA
     have : Module.Finite C (C ⊗[K] quotPolys Ps) := inferInstance
-    exact Module.Finite.equiv (algEquivExt C Ps).toLinearEquiv
+    exact Module.Finite.equiv e.symm
   · intro hAbar
     have := hAbar
     have : Module.Finite C (C ⊗[K] quotPolys Ps) := Module.Finite.equiv e

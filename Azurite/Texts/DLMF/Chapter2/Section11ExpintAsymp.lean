@@ -73,7 +73,7 @@ theorem tendsto_arg_one_add {e : ℂ} (he : e ∈ slitPlane) :
   simp only [Function.comp_apply]
   have hσ' : (σ : ℂ) ≠ 0 := by exact_mod_cast hσ.ne'
   rw [show (1 : ℂ) + σ * e = (σ : ℝ) * ((σ⁻¹ : ℂ) + e) by
-    field_simp, Complex.arg_real_mul _ hσ]
+    field_simp, Complex.arg_ofReal_mul hσ _]
 
 theorem tendsto_norm_one_add {e : ℂ} (he : e ≠ 0) :
     Tendsto (fun σ : ℝ => ‖1 + σ * e‖) atTop atTop := by
@@ -345,7 +345,7 @@ theorem norm_eiP_le_sector {q : ℂ} (hq : 0 ≤ q.re) {δ : ℝ} (hδ : 0 < δ)
 theorem norm_cexp_mul_cexp (p : ℂ) (N : ℕ) (w : ℂ) :
     ‖cexp ((p - 1) * w)‖ * ‖cexp ((1 - (p + N)) * w)‖ = 1 / ‖cexp w‖ ^ N := by
   rw [← norm_mul, ← Complex.exp_add, show (p - 1) * w + (1 - (p + N)) * w = -(N * w) by ring,
-    Complex.exp_neg, Complex.exp_nat_mul, norm_inv, norm_pow, one_div]
+    Complex.exp_neg, Complex.exp_natCast_mul, norm_inv, norm_pow, one_div]
 
 /-- **DLMF 2.11.6**: `E_p(z) ∼ (e^{−z}/z) ∑_{s=0}^{∞} (−1)^s (p)_s/z^s` as `z → ∞` in any closed
 sector within `|ph z| < 3π/2`: after `n` terms the remainder is at most

@@ -51,12 +51,12 @@ theorem ell_prime_pow_mul {p M k : ℕ} (hp : p.Prime) (hM : M ≠ 0) (hpM : ¬ 
   rw [primeFactors_mul hpk hM, primeFactors_prime_pow hk hp, Finset.singleton_union,
     Finset.sum_insert hnot, hfac]
   congr 1
-  · rw [Finsupp.add_apply, Finsupp.single_eq_same, factorization_eq_zero_of_not_dvd hpM,
+  · rw [add_apply, Finsupp.single_eq_same, factorization_eq_zero_of_not_dvd hpM,
       add_zero]
   · apply Finset.sum_congr rfl
     intro q hq
     have hqp : q ≠ p := fun h => hnot (h ▸ hq)
-    rw [Finsupp.add_apply, Finsupp.single_eq_of_ne hqp, zero_add]
+    rw [add_apply, Finsupp.single_eq_of_ne hqp, zero_add]
 
 /-- Every prime factor of `M` is at most `ℓ(M)`. -/
 theorem le_ell_of_mem_primeFactors {M p : ℕ} (hp : p ∈ M.primeFactors) : p ≤ ell M := by

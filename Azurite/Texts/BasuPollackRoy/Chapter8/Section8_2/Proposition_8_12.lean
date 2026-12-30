@@ -85,7 +85,7 @@ theorem det_sq_le_prod_dotProduct_col (M : Matrix (Fin n) (Fin n) R) :
           = b.repr (w i - Mᵀ i) j + b.repr (Mᵀ i) j := by
         intro i j
         have hwi : w i - Mᵀ i + Mᵀ i = w i := by abel
-        rw [← Finsupp.add_apply, ← map_add, hwi]
+        rw [← add_apply, ← map_add, hwi]
       -- `wᵢ − vᵢ` has `b`-coordinates supported strictly below `i`.
       have hzero_above : ∀ i j : Fin n, ¬ (j < i) → b.repr (w i - Mᵀ i) j = 0 := by
         intro i j hj
@@ -106,7 +106,7 @@ theorem det_sq_le_prod_dotProduct_col (M : Matrix (Fin n) (Fin n) R) :
         rw [OrderDual.toDual_lt_toDual] at hij
         simp only [hC, Matrix.of_apply]
         rw [hrepr i j, hzero_above i j (not_lt.mpr hij.le), zero_add, ← hbi i,
-          Basis.repr_self, Finsupp.single_apply, ite_eq_right (ne_of_lt hij)]
+          Basis.repr_self, Finsupp.single_apply, ite_eq_right (ne_of_gt hij)]
       have hdetC : C.det = 1 := by
         rw [Matrix.det_of_isLowerTriangular C hCtri]
         exact Finset.prod_eq_one (fun i _ => hCdiag i)

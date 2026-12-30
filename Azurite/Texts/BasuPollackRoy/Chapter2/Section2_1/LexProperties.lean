@@ -37,7 +37,7 @@ theorem lex_bot {k : ℕ} {α : Fin k →₀ ℕ} (hα : α ≠ 0) :
   simp only [LexOrder, Pi.Lex, Pi.zero_apply]
   rw [Finsupp.ne_iff] at hα
   obtain ⟨i, hi⟩ := hα
-  have hi' : 0 < α i := by simp [Finsupp.coe_zero] at hi; omega
+  have hi' : 0 < α i := by simp at hi; omega
   classical
   let S := Finset.univ.filter (fun j : Fin k => 0 < α j)
   have hS : S.Nonempty := ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi'⟩⟩

@@ -86,5 +86,6 @@ lemma dotProduct_embeddings_traceDual [DecidableEq n] (b : Basis n ℚ E)
     (x y : E →+* ℂ) :
     (x ∘ b.traceDual) ⬝ᵥ (y ∘ b) = if y = x then 1 else 0 := by
   rw [← embBasis_repr, ← embBasis_apply b y, Basis.repr_self, Finsupp.single_apply]
+  simp only [eq_comm]
 
 end OAI.NumberTheory.Transcendence.Exponential

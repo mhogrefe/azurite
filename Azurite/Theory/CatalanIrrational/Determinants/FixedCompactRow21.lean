@@ -76,7 +76,7 @@ def fixedRowPCoeff_21 (n : ℕ) : ℤ :=
 
 theorem fixed_rowP_typed_coeff_21 (n : ℕ) :
     fixedRowPData_21.coeff n = fixedRowPCoeff_21 n := by
-  simp only [fixedRowPData_21, fixedRowPCoeff_21, coeff_add, coeff_monomial_apply]
+  simp only [fixedRowPData_21, fixedRowPCoeff_21, coeff_add, coeff_monomial_apply, eq_comm]
 
 theorem fixed_rowP_typed_tail_21 (n : ℕ) (hn : 65 ≤ n) :
     fixedRowPCoeff_21 n = 0 := by
@@ -164,7 +164,7 @@ def fixedRowDCoeff_21 (n : ℕ) : ℤ :=
 
 theorem fixed_rowD_typed_coeff_21 (n : ℕ) :
     fixedRowDData_21.coeff n = fixedRowDCoeff_21 n := by
-  simp only [fixedRowDData_21, fixedRowDCoeff_21, coeff_add, coeff_monomial_apply]
+  simp only [fixedRowDData_21, fixedRowDCoeff_21, coeff_add, coeff_monomial_apply, eq_comm]
 
 theorem fixed_rowD_typed_tail_21 (n : ℕ) (hn : 65 ≤ n) :
     fixedRowDCoeff_21 n = 0 := by

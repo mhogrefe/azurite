@@ -88,7 +88,7 @@ private lemma comm (p) (σ) (r) :
     have e := congrArg (fun z => (embBasis t.b).repr z y) h
     rw [← spectral_eval, repr_mulVec_spectral, map_smul, Finsupp.smul_apply, smul_eq_mul] at e
     by_contra ne
-    exact ‹x ≠ y› (t.separates (mul_right_cancel₀ ne e.symm))
+    exact ‹¬y = x› (t.separates (mul_right_cancel₀ ne e))
 
 /-- An integral p-adic eigenvector is fixed, if points with nearby
 integer eigenvalue are fixed. -/

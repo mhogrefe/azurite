@@ -155,7 +155,7 @@ theorem dlmf_4_8_4_open {z₁ z₂ : ℂ} (h₁ : z₁ ≠ 0) (h₂ : z₂ ≠ 0
 theorem dlmf_4_8_5 {z : ℂ} (hz : z ≠ 0) (n : ℤ) :
     (fun w => (n : ℂ) * w) '' genLogSet z ⊆ genLogSet (z ^ n) := by
   rintro _ ⟨w, hw, rfl⟩
-  rw [mem_genLogSet_iff (zpow_ne_zero n hz), Complex.exp_int_mul, (mem_genLogSet_iff hz w).mp hw]
+  rw [mem_genLogSet_iff (zpow_ne_zero n hz), Complex.exp_intCast_mul, (mem_genLogSet_iff hz w).mp hw]
 
 /-- **DLMF 4.8.5** for `n = ±1`: `Ln(z^{±1}) = ±Ln z` as sets. -/
 theorem dlmf_4_8_5_pm_one {z : ℂ} (hz : z ≠ 0) :
@@ -204,13 +204,13 @@ theorem dlmf_4_8_6 {z : ℂ} (hz : z ≠ 0) (n : ℤ) {θ : ℝ} (hθ : z = ‖z
   have hn : ‖z‖ ≠ 0 := norm_ne_zero_iff.mpr hz
   refine ⟨n * θ, hs₁, hs₂, ?_, ?_⟩
   · conv_lhs => rw [hθ]
-    rw [norm_zpow, mul_zpow, ← Complex.exp_int_mul]; push_cast; ring_nf
+    rw [norm_zpow, mul_zpow, ← Complex.exp_intCast_mul]; push_cast; ring_nf
   · rw [norm_zpow, Real.log_zpow]; push_cast; ring
 
 /-- **DLMF 4.8.6** for `Complex.log`: `−π < n ph z ≤ π`. -/
 theorem dlmf_4_8_6_open {z : ℂ} (hz : z ≠ 0) (n : ℤ) (hs₁ : -π < n * arg z)
     (hs₂ : n * arg z ≤ π) : log (z ^ n) = n * log z :=
-  log_eq_of_exp (by rw [Complex.exp_int_mul, exp_log hz])
+  log_eq_of_exp (by rw [Complex.exp_intCast_mul, exp_log hz])
     (by simpa [log_im] using hs₁) (by simpa [log_im] using hs₂)
 
 /-- **DLMF 4.8.7** (closed definition): `ln(1/z) = −ln z` for every phase `θ ∈ [−π, π]` of `z`
@@ -353,6 +353,6 @@ theorem dlmf_4_8_17_open {z₁ : ℂ} (h1 : -π < z₁.im) (h2 : z₁.im ≤ π)
 /-- **DLMF §4.8(ii)**: "The restriction on `z₁` can be removed when `z₂` is an integer". -/
 theorem dlmf_4_8_17_int (z₁ : ℂ) (n : ℤ) :
     ((Real.exp 1 : ℂ) ^ z₁) ^ (n : ℂ) = (Real.exp 1 : ℂ) ^ (z₁ * n) := by
-  rw [dlmf_4_2_32, dlmf_4_2_32, cpow_intCast, ← Complex.exp_int_mul, mul_comm]
+  rw [dlmf_4_2_32, dlmf_4_2_32, cpow_intCast, ← Complex.exp_intCast_mul, mul_comm]
 
 end Azurite.DLMF

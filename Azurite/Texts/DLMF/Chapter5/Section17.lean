@@ -68,7 +68,7 @@ theorem barnesFactor_eq_exp {z : ℂ} {k : ℕ} (h : 1 + z / ((k : ℂ) + 1) ≠
     barnesFactor z k = cexp (barnesLogTerm z k) := by
   have he : cexp (((k + 1 : ℕ) : ℂ) * Complex.log (1 + z / ((k : ℂ) + 1))) =
       (1 + z / ((k : ℂ) + 1)) ^ (k + 1) := by
-    rw [Complex.exp_nat_mul, exp_log h]
+    rw [Complex.exp_natCast_mul, exp_log h]
   push_cast at he
   rw [barnesFactor, barnesLogTerm, ← he, ← exp_add]
   congr 1

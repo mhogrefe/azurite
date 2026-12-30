@@ -296,11 +296,11 @@ theorem exists_strip_constants {α β κ : ℝ} (hκ0 : 0 ≤ κ) (hκ1 : κ < 1
     rw [Complex.exp_neg, Complex.exp_pi_mul_I]
     norm_num
   have e1 : cexp (-(π * I * a)) ^ 2 = -cexp (-(π * I * α)) := by
-    rw [← Complex.exp_nat_mul, show ((2 : ℕ) : ℂ) * (-(π * I * a)) = -(π * I * α) + -(π * I) by
+    rw [← Complex.exp_natCast_mul, show ((2 : ℕ) : ℂ) * (-(π * I * a)) = -(π * I * α) + -(π * I) by
       rw [ha]; push_cast; ring, Complex.exp_add, hm]
     ring
   have e2 : cexp (π * I * b) ^ 2 = -cexp (π * I * β) := by
-    rw [← Complex.exp_nat_mul, show ((2 : ℕ) : ℂ) * (π * I * b) = π * I * β + π * I by
+    rw [← Complex.exp_natCast_mul, show ((2 : ℕ) : ℂ) * (π * I * b) = π * I * β + π * I by
       rw [hb]; push_cast; ring, Complex.exp_add, Complex.exp_pi_mul_I]
     ring
   obtain ⟨p, hp⟩ : ∃ p : ℂ, p = cexp (π * I * a) := ⟨_, rfl⟩

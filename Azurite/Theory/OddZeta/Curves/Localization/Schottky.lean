@@ -28,6 +28,7 @@ import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Complex.Schwarz
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import Mathlib.Analysis.Calculus.Deriv.Pow
 
 set_option linter.all false -- as in the upstream build
 
@@ -378,7 +379,7 @@ public theorem schottky_small {R : ℝ} (hR : 100 ≤ R)
     gcongr
     exact le_trans (Real.exp_le_exp.mpr (by norm_num)) half
   have be : Real.exp 44 ≤ R^15 := calc
-    _ = Real.exp (1/2) ^ 88 := by rw [← Real.exp_nat_mul]; norm_num
+    _ = Real.exp (1/2) ^ 88 := by rw [← Real.exp_natCast_mul]; norm_num
     _ ≤ 2 ^ 88 := by gcongr
     _ ≤ 100 ^ 15 := by norm_num
     _ ≤ _ := by gcongr

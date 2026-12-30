@@ -276,7 +276,7 @@ theorem tauberPoint_mem (N : ℕ) : tauberPoint N ∈ Ioo (0 : ℝ) 1 :=
 theorem exp_neg_one_le_tauberPoint_pow_iff (N n : ℕ) :
     Real.exp (-1) ≤ tauberPoint N ^ n ↔ n ≤ N := by
   have hN : (0 : ℝ) < N + 1 / 2 := by positivity
-  rw [tauberPoint, ← Real.exp_nat_mul, Real.exp_le_exp, mul_div_assoc', mul_neg_one,
+  rw [tauberPoint, ← Real.exp_natCast_mul, Real.exp_le_exp, mul_div_assoc', mul_neg_one,
     le_div_iff₀ hN]
   constructor
   · intro h

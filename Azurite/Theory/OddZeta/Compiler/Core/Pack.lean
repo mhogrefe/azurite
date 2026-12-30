@@ -217,13 +217,13 @@ theorem Terminal.plan (h : s.Terminal E) : Nonempty (Plan s E) := by
     consistent := fun t i j ne => by
       have eq : a i = a j := Subtype.ext (E.respect t i j ne)
       exact ⟨congrArg group eq, congrArg pos eq⟩
-    poly := fun g t u v => bind₁ (affine (L g) (c g)) (E.ker t u v)
+    poly := fun g t u v => aeval (affine (L g) (c g)) (E.ker t u v)
     deg := fun _ t u v => (totalDegree_bind₁_affine_le ..).trans (hk t u v)
     center := fun i t u v => by
       have e : W i = fun j => eval (pos (a i)) (affine (L (group (a i))) (c (group (a i))) j) :=
         (spec (a i)).trans (funext fun j => (eval_affine ..).symm)
       rw [e]
-      exact eval₂Hom_bind₁ (.id ℂ) _ _ _
+      exact comp_aeval_apply _ (aeval (pos (a i))) _
   }⟩
 
 abbrev portsOf (s : Setup) (_E : Expansion W (Y' × M') (Y × M)) : Ports :=

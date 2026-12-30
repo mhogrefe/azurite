@@ -327,7 +327,7 @@ theorem theta3_nome_eq (s : ℝ) : (theta3 (nome s) : ℂ) = jacobiTheta₂ 0 (I
   rw [Complex.ofReal_tsum]
   refine tsum_congr fun n => ?_
   unfold jacobiTheta₂_term
-  rw [Complex.ofReal_pow, Complex.ofReal_exp, ← Complex.exp_nat_mul]
+  rw [Complex.ofReal_pow, Complex.ofReal_exp, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   rw [natAbs_cast_sq_complex]
@@ -343,12 +343,12 @@ theorem theta4_nome_eq (s : ℝ) : (theta4 (nome s) : ℂ) = jacobiTheta₂ (1 /
   unfold jacobiTheta₂_term
   rw [Complex.exp_add, Complex.ofReal_mul]
   congr 1
-  · rw [show 2 * ↑Real.pi * I * (n : ℂ) * (1 / 2) = n * (Real.pi * I) by ring, Complex.exp_int_mul,
+  · rw [show 2 * ↑Real.pi * I * (n : ℂ) * (1 / 2) = n * (Real.pi * I) by ring, Complex.exp_intCast_mul,
       Complex.exp_pi_mul_I, Complex.ofReal_pow, Complex.ofReal_neg, Complex.ofReal_one]
     rcases Int.even_or_odd n with h | h
     · rw [h.neg_one_zpow, (Int.natAbs_even.mpr h).neg_one_pow]
     · rw [h.neg_one_zpow, (Int.natAbs_odd.mpr h).neg_one_pow]
-  · rw [Complex.ofReal_pow, Complex.ofReal_exp, ← Complex.exp_nat_mul]
+  · rw [Complex.ofReal_pow, Complex.ofReal_exp, ← Complex.exp_natCast_mul]
     congr 1
     push_cast
     rw [natAbs_cast_sq_complex]

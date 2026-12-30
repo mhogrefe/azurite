@@ -101,7 +101,7 @@ private lemma fixed {d : ℕ} (hd : 2 ≤ d) (σ : Arch) (m : ℤ)
     σ Complex.I = Complex.I := by
   obtain ⟨e, rfl⟩ := Nat.exists_eq_add_of_le hd
   have raise (x : ℂ) : Complex.exp (x / 2^(2+e)) ^ (2^e : ℕ) = Complex.exp (x / 4) := by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     push_cast
     field_simp
@@ -111,7 +111,7 @@ private lemma fixed {d : ℕ} (hd : 2 ≤ d) (σ : Arch) (m : ℤ)
   have eq : Complex.exp (τ / 4) = Complex.I := by
     rw [show τ / 4 = (Real.pi:ℂ) / 2 * Complex.I by ring]
     exact Complex.exp_pi_div_two_mul_I
-  rw [add_div, Complex.exp_add, show τ * (4*m)/4 = m * τ by ring, Complex.exp_int_mul,
+  rw [add_div, Complex.exp_add, show τ * (4*m)/4 = m * τ by ring, Complex.exp_intCast_mul,
     Complex.exp_two_pi_mul_I, one_zpow, mul_one, eq] at H
   exact H
 

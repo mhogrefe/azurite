@@ -93,7 +93,7 @@ theorem lamB_eCv {a b d : AzBigExpFloat} {x y D : ℝ} (h : LamArgs a b d x y D)
     · simpa [hD.ne'] using hc.2
   have hA := argEncl_eCv (isFinite_of_toVal_coe h.ha) (isFinite_of_toVal_coe h.hb) h0
   have e : (⟨fval a, fval b⟩ : ℂ) = (D : ℂ) * ⟨x, y⟩ := by rw [ha, hb]; apply Complex.ext <;> simp
-  rw [e, Complex.arg_real_mul _ hD] at hA
+  rw [e, Complex.arg_ofReal_mul hD _] at hA
   have := ECv.lin toVal_one' (toVal_ofAzInt (k + k)) toVal_one' one_pos hA piBracket_eCv
   rw [show (1 * Complex.arg ⟨x, y⟩ + ((k + k).toInt : ℝ) * Real.pi) / 1 = Complex.arg ⟨x, y⟩ + 2 * Real.pi * k.toInt by
     rw [AzInt.toInt_add]; push_cast; ring] at this

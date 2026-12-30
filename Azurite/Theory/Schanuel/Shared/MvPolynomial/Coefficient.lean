@@ -43,12 +43,12 @@ public theorem coeff_add_apply (m : σ →₀ ℕ) (p q : MvPolynomial σ R) :
 
 public theorem coeff_X_apply [DecidableEq σ] (m : σ →₀ ℕ) (i : σ) :
     coeff m (X i : MvPolynomial σ R) = if Finsupp.single i 1 = m then 1 else 0 :=
-  coeff_X i m
+  (coeff_X i m).trans (by simp only [eq_comm])
 
 @[simp]
 public theorem coeff_monomial_apply [DecidableEq σ] (m n : σ →₀ ℕ) (a : R) :
     coeff m (monomial n a) = if n = m then a else 0 :=
-  coeff_monomial m n a
+  (coeff_monomial m n a).trans (by simp only [eq_comm])
 
 public theorem coeff_mul_apply [DecidableEq σ] (p q : MvPolynomial σ R) (m : σ →₀ ℕ) :
     coeff m (p * q) = ∑ ij ∈ Finset.antidiagonal m, coeff ij.1 p * coeff ij.2 q :=
@@ -57,11 +57,11 @@ public theorem coeff_mul_apply [DecidableEq σ] (p q : MvPolynomial σ R) (m : �
 public theorem coeff_smul_apply {S : Type*} [SMulZeroClass S R]
     (m : σ →₀ ℕ) (a : S) (p : MvPolynomial σ R) :
     coeff m (a • p) = a • coeff m p :=
-  coeff_smul m a p
+  rfl
 
 public theorem coeff_neg_apply {T : Type*} [CommRing T] (m : σ →₀ ℕ)
     (p : MvPolynomial σ T) : coeff m (-p) = -coeff m p :=
-  coeff_neg σ m p
+  rfl
 
 public theorem coeff_sub_apply {T : Type*} [CommRing T] (m : σ →₀ ℕ)
     (p q : MvPolynomial σ T) : coeff m (p - q) = coeff m p - coeff m q := by
@@ -69,7 +69,7 @@ public theorem coeff_sub_apply {T : Type*} [CommRing T] (m : σ →₀ ℕ)
 
 public theorem coeff_one_apply [DecidableEq σ] (m : σ →₀ ℕ) :
     coeff m (1 : MvPolynomial σ R) = if 0 = m then 1 else 0 :=
-  coeff_one m
+  (coeff_one m).trans (by simp only [eq_comm])
 
 public theorem coeff_map_apply {T : Type*} [CommSemiring T] (f : R →+* T)
     (p : MvPolynomial σ R) (m : σ →₀ ℕ) : coeff m (map f p) = f (coeff m p) :=
@@ -81,7 +81,7 @@ public theorem coeff_sum_apply {I : Type*} (s : Finset I) (f : I → MvPolynomia
 
 public theorem coeff_C_apply [DecidableEq σ] (m : σ →₀ ℕ) (a : R) :
   coeff m (C a : MvPolynomial σ R) = if 0 = m then a else 0 :=
-  coeff_C m a
+  (coeff_C m a).trans (by simp only [eq_comm])
 
 public theorem coeff_C_mul_apply (m : σ →₀ ℕ) (a : R) (p : MvPolynomial σ R) :
     coeff m (C a * p) = a * coeff m p :=

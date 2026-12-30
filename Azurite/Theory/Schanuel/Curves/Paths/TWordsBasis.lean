@@ -364,7 +364,7 @@ theorem alg_const (φ : Series R α b →ₐ[R] Series S β c) (r : R) :
 theorem alg_ext_aug {φ ψ : Series R α b →ₐ[R] Series S β c}
     (hX : ∀ i, φ (X i) = ψ (X i))
     (h : ∀ i, aug (φ (X i)) = 0) : φ = ψ :=
-  AlgHom.coe_ringHom_injective <|
+  AlgHom.toRingHom_injective <|
     ring_ext_aug (fun r => (alg_const φ r).trans (alg_const ψ r).symm) hX h
 
 theorem OrderGE.alg (φ : Series R α b →ₐ[R] Series S β c)

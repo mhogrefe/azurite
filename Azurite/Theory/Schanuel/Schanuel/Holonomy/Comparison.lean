@@ -457,14 +457,14 @@ variable (p : Pole)
 
 /-- dlog series on the punctured line. -/
 def series (n : ℕ) : PathSeries p.C ℂ Bool n :=
-  (holonomySeries n (poleForm p.punct)).pull p.equiv
+  (holonomySeries n (poleForm p.punct)).pull p.equiv.toContinuousMap
 
 lemma series_app (n : ℕ) {x y} (q : πpath x y) :
-    (p.series n).app q = holonomy (.fin n) (poleForm p.punct) (q.map p.equiv) := rfl
+    (p.series n).app q = holonomy (.fin n) (poleForm p.punct) (q.map p.equiv.toContinuousMap) := rfl
 
 lemma exists_basis :
     ∃ b : PathBasis p.C Bool, ∀ x i j,
-       iteratedIntegral ((b.gen x j).map p.equiv) [poleForm p.punct i] =
+       iteratedIntegral ((b.gen x j).map p.equiv.toContinuousMap) [poleForm p.punct i] =
          if i = j then tatePeriod else 0 := by
   have := Bipartite.assemblyStepFreeLine
   obtain ⟨b,h⟩ := exists_normal_pole_basis p.punct
@@ -476,7 +476,7 @@ lemma exists_basis :
 def basis := p.exists_basis.choose
 
 lemma basis_norm (x i j) :
-    iteratedIntegral ((p.basis.gen x j).map p.equiv) [poleForm p.punct i] =
+    iteratedIntegral ((p.basis.gen x j).map p.equiv.toContinuousMap) [poleForm p.punct i] =
       if i = j then tatePeriod else 0 :=
   p.exists_basis.choose_spec x i j
 

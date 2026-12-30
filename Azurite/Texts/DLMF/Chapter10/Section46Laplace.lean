@@ -154,14 +154,14 @@ theorem hankelF_eq_exp (z : ℂ) {r : ℝ} (hr : 0 < r) (ϑ : ℝ) :
 
 theorem hankelF_sub (β : ℂ) (σ : ℝ) (k : ℕ) {r : ℝ} (hr : 0 < r) (ϑ : ℝ) :
     hankelF (((-σ : ℝ) : ℂ) * k + β) r ϑ = hankelF β r ϑ * loopU σ r ϑ ^ k := by
-  rw [hankelF_eq_exp _ hr, hankelF_eq_exp _ hr, loopU, ← Complex.exp_nat_mul, mul_assoc]
+  rw [hankelF_eq_exp _ hr, hankelF_eq_exp _ hr, loopU, ← Complex.exp_natCast_mul, mul_assoc]
   congr 1
   rw [← Complex.exp_add]
   congr 1; push_cast; ring
 
 theorem hankelF_add (β : ℂ) (σ : ℝ) (k : ℕ) {r : ℝ} (hr : 0 < r) (ϑ : ℝ) :
     hankelF ((σ : ℂ) * k + (β + σ)) r ϑ = hankelF β r ϑ * (loopU σ r ϑ ^ (k + 1))⁻¹ := by
-  rw [hankelF_eq_exp _ hr, hankelF_eq_exp _ hr, loopU, ← Complex.exp_nat_mul, ← Complex.exp_neg, mul_assoc]
+  rw [hankelF_eq_exp _ hr, hankelF_eq_exp _ hr, loopU, ← Complex.exp_natCast_mul, ← Complex.exp_neg, mul_assoc]
   congr 1
   rw [← Complex.exp_add]
   congr 1; push_cast; ring

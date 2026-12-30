@@ -18,6 +18,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 public import Azurite.Theory.OddZeta.PadicLogarithms.Log.Approximation
 import Mathlib.Algebra.Category.Grp.Injective
+import Mathlib.GroupTheory.Divisible
 
 set_option linter.all false -- as in the upstream build
 
@@ -73,7 +74,7 @@ public theorem exists_log (p : ℕ) [hp : Fact p.Prime] [NormedAlgebra ℚ_[p] K
   let g : Additive (small K) →+ K := AddMonoidHom.mk'
     (fun x => localLog (x.toMul.val : K))
     (fun x y => localLog_mul p x.toMul.property y.toMul.property)
-  obtain ⟨h, hh⟩ := (Module.Baer.of_divisible K).extension_property_addMonoidHom
+  obtain ⟨h, hh⟩ := (Module.Baer.of_isDivisibleBy K).extension_property_addMonoidHom
     (M := Additive (small K)) (N := Additive (Kˣ ⧸ Subgroup.zpowers t))
     (MonoidHom.toAdditive (q.comp (small K).subtype))
     (by exact injective_small t (norm_p_lt_one p K)) g

@@ -63,11 +63,11 @@ theorem hasDerivAt_airyKap (u : ℝ) :
 theorem airyKap_ge (u : ℝ) (_hu : 0 ≤ u) : 1 + 2 / 3 * u ≤ airyKap u := by
   have h1 : Real.exp (2 / 3 * u) ≤ airyKap u := by
     refine le_of_pow_le_pow_left₀ (n := 3) (by norm_num) (airyKap_pos u).le ?_
-    rw [airyKap_cube, ← Real.exp_nat_mul]
+    rw [airyKap_cube, ← Real.exp_natCast_mul]
     have h2 : Real.exp u ≤ 2 * Real.cosh u := by
       rw [Real.cosh_eq]; linarith [Real.exp_pos (-u)]
     calc Real.exp (((3 : ℕ) : ℝ) * (2 / 3 * u)) = Real.exp u ^ 2 := by
-          rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+          rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
       _ ≤ (2 * Real.cosh u) ^ 2 := pow_le_pow_left₀ (Real.exp_pos _).le h2 2
       _ = _ := by ring
   linarith [Real.add_one_le_exp (2 / 3 * u)]

@@ -76,13 +76,13 @@ theorem dlmf_1_15_12 {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) (θ : ℝ) :
       mul_one]; exact h1
   have hA : HasSum (fun n : ℕ => (r : ℂ) ^ (n : ℤ).natAbs * cexp ((n : ℤ) * θ * I)) (1 - z)⁻¹ := by
     refine (hasSum_geometric_of_norm_lt_one hz).congr_fun fun n => ?_
-    simp only [z, Int.natAbs_natCast, mul_pow, ← Complex.exp_nat_mul]
+    simp only [z, Int.natAbs_natCast, mul_pow, ← Complex.exp_natCast_mul]
     push_cast; ring_nf
   have hB : HasSum (fun n : ℕ => (r : ℂ) ^ (-((n : ℤ) + 1)).natAbs *
       cexp ((-((n : ℤ) + 1) : ℤ) * θ * I)) (w * (1 - w)⁻¹) := by
     refine ((hasSum_geometric_of_norm_lt_one hw).mul_left w).congr_fun fun n => ?_
     have : (-((n : ℤ) + 1)).natAbs = n + 1 := by omega
-    simp only [w, this, mul_pow, ← Complex.exp_nat_mul]
+    simp only [w, this, mul_pow, ← Complex.exp_natCast_mul]
     rw [pow_succ, show cexp ((((-((n : ℤ) + 1)) : ℤ) : ℂ) * θ * I) =
       cexp (-(θ * I)) * cexp (n * -(θ * I)) by rw [← Complex.exp_add]; push_cast; ring_nf]
     ring
@@ -936,7 +936,7 @@ theorem abel_term_split (f : ℝ → ℂ) {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) 
 theorem abel_term_pos (f : ℝ → ℂ) (r θ : ℝ) (n : ℕ) :
     (r : ℂ) ^ ((n + 1 : ℕ) : ℤ).natAbs * fourierF f ((n + 1 : ℕ) : ℤ) *
       cexp (((n + 1 : ℕ) : ℤ) * θ * I) = fourierF f (n + 1) * (r * cexp (θ * I)) ^ (n + 1) := by
-  rw [Int.natAbs_natCast, mul_pow, ← Complex.exp_nat_mul]
+  rw [Int.natAbs_natCast, mul_pow, ← Complex.exp_natCast_mul]
   push_cast; ring_nf
 
 /-- **DLMF §1.15(iii)**: for real `f`, the Abel sum is the real part of `G`:

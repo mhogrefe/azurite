@@ -87,7 +87,7 @@ theorem sinh_pi_lt : Real.sinh π < 11.75 := by
   have he : Real.exp π < 23.5 := by
     have h1 : Real.exp π ≤ Real.exp 3.1416 := Real.exp_le_exp.2 pi_lt_d4.le
     have h2 : Real.exp 3.1416 = Real.exp 1 ^ 3 * Real.exp 0.1416 := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
     have h3 : Real.exp 0.1416 ≤ 1 / (1 - 0.1416) := by
       have := Real.exp_bound_div_one_sub_of_interval' (x := 0.1416) (by norm_num) (by norm_num)
       exact this.le
@@ -111,7 +111,7 @@ theorem re_cexp_mul_ray_cube (φ u : ℝ) :
     (cexp (φ * I) * ((u : ℂ) * cexp ((π / 3 - φ / 3 : ℝ) * I)) ^ 3 / 6).re = -(u ^ 3 / 6) := by
   have : cexp (φ * I) * ((u : ℂ) * cexp ((π / 3 - φ / 3 : ℝ) * I)) ^ 3 / 6 =
       ((-(u ^ 3 / 6) : ℝ) : ℂ) := by
-    rw [mul_pow, ← Complex.exp_nat_mul, show cexp (φ * I) * ((u : ℂ) ^ 3 *
+    rw [mul_pow, ← Complex.exp_natCast_mul, show cexp (φ * I) * ((u : ℂ) ^ 3 *
       cexp (((3 : ℕ) : ℂ) * ((π / 3 - φ / 3 : ℝ) * I))) / 6 =
       (u : ℂ) ^ 3 / 6 * cexp (φ * I + ((3 : ℕ) : ℂ) * ((π / 3 - φ / 3 : ℝ) * I)) by
         rw [Complex.exp_add]; ring]

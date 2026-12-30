@@ -131,7 +131,7 @@ theorem laplace_weberF_pos {ν : ℂ} (hν : -1 < ν.re) {a b : ℝ} (ha : 0 < a
           ofReal_mul_cpow_of_pos ht' (half_mul_ne_zero (ofReal_ne_zero.2 hc.ne'))]
         ring
     have ht2 : ((t ^ 2 : ℝ) : ℂ) ^ ν = (t : ℂ) ^ ν * (t : ℂ) ^ ν := by
-      rw [sq, ofReal_mul, mul_cpow_ofReal_nonneg ht'.le ht'.le]
+      rw [sq, ofReal_mul, ofReal_mul_cpow ht'.le]
     rw [show (2 : ℝ) - 1 = 1 by norm_num, Real.rpow_one, Real.rpow_two, weberF, hpow a ha, hpow b hb, ht2,
       real_smul]
     simp only [ofReal_pow, weberP_eq]
@@ -147,7 +147,7 @@ theorem laplace_weberF_pos {ν : ℂ} (hν : -1 < ν.re) {a b : ℝ} (ha : 0 < a
     rw [show (1 / 2 * (a * b / (2 * s)) : ℂ) = ((1 / 2 * a * (1 / 2 * b) : ℝ) : ℂ) * s⁻¹ by
       push_cast; field_simp, ofReal_mul_cpow_of_pos hab (inv_ne_zero hs0),
       inv_cpow _ _ (mem_slitPlane_iff_arg.1 hssl).1, ← cpow_neg, hA, ofReal_mul,
-      mul_cpow_ofReal_nonneg (by positivity) (by positivity)]
+      ofReal_mul_cpow (by positivity)]
     push_cast; ring
   rw [h, hI] at e2
   refine mul_left_cancel₀ hA0 (e2.trans ?_)

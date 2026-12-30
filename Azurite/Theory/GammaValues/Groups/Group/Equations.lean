@@ -217,10 +217,11 @@ end
 theorem isModelPoint_iff {A : Type*} [CommRing A] [Algebra ℚ A]
     {x : GL n A} :
     IsModelPoint s x ↔ ∀ p ∈ GLRelations ℚ s, aeval (glEntries x) p = 0 := by
-  change _ ↔ GLRelations ℚ s ≤ RingHom.ker (aeval (glEntries x))
+  change _ ↔ GLRelations ℚ s ≤ RingHom.ker (aeval (glEntries x)).toRingHom
   rw [← map_GLRelations_int, Ideal.map_le_iff_le_comap]
-  simp only [SetLike.le_def, Ideal.mem_comap, RingHom.mem_ker, aeval_map_algebraMap]
-  rfl
+  refine forall₂_congr fun p _ => ?_
+  change _ ↔ aeval (glEntries x) (MvPolynomial.map (algebraMap ℤ ℚ) p) = 0
+  rw [aeval_map_algebraMap]
 
 theorem mem_zClosureOver_rat_iff :
     x ∈ zClosureOver ℚ s ↔ IsModelPoint s x :=

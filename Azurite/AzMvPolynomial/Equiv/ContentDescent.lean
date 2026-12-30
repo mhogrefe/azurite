@@ -50,7 +50,7 @@ theorem mvClearDenom (h : MvPolynomial (Fin n) ℚ) :
   ext m
   rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_map, MvPolynomial.coeff_sum]
   simp only [MvPolynomial.coeff_monomial]
-  rw [Finset.sum_ite_eq' h.support m
+  rw [Finset.sum_ite_eq h.support m
     (fun m => if hm : m ∈ h.support then z m hm else 0)]
   by_cases hm : m ∈ h.support
   · rw [ite_eq_left hm, dite_eq_left hm]

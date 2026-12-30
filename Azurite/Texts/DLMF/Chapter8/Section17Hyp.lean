@@ -417,8 +417,7 @@ theorem dlmf_8_17_7 {a b : ℝ} (ha : 0 < a) {x : ℝ} (hx : x ∈ Ico (0 : ℝ)
     have hp := hpoch k
     simp only [hc]
     field_simp
-    linear_combination (-((x : ℂ) ^ (a : ℂ) * (x : ℂ) ^ k *
-      (ascPochhammer ℂ k).eval (1 - (b : ℂ)))) * hp
+    linear_combination (-((x : ℂ) ^ (a : ℂ) * (ascPochhammer ℂ k).eval (1 - (b : ℂ)))) * hp
   simp_rw [hterm] at hH
   have hx0 : (x : ℂ) ^ (a : ℂ) / a ≠ 0 := div_ne_zero
     ((cpow_ne_zero_iff_of_exponent_ne_zero ha0).2 (ofReal_ne_zero.2 h0.ne')) ha0

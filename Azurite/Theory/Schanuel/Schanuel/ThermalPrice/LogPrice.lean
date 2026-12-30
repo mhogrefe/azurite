@@ -395,7 +395,7 @@ lemma exists_price [NumberField K] (v : Profile) (c : LocalIndex K) (ht : 0 < t)
     exact Real.rpow_lt_rpow (P.nn _ _) ((P.exp_log L hx).symm.trans_lt (Real.exp_lt_exp.mpr ha))
       (inv_pos.mpr wp)
   filter_upwards [high _ h] with n hn
-  rw [← pe, planeTensor_pow, Real.exp_nat_mul, ← Profile.pow_rpow_comm (Real.exp_pos _).le]
+  rw [← pe, planeTensor_pow, Real.exp_natCast_mul, ← Profile.pow_rpow_comm (Real.exp_pos _).le]
   exact hn
 
 end OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice

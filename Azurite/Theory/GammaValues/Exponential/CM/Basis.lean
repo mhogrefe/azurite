@@ -85,6 +85,7 @@ lemma dotProduct_embeddings_traceDual [DecidableEq n] (b : Basis n ℚ E)
     (x y : E →+* ℂ) :
     (x ∘ b.traceDual) ⬝ᵥ (y ∘ b) = if y = x then 1 else 0 := by
   rw [← embBasis_repr, ← embBasis_apply b y, Basis.repr_self, Finsupp.single_apply]
+  simp only [eq_comm]
 
 lemma comp_basis_ne_zero (b : Basis n ℚ E) (x : E →+* ℂ) : x ∘ b ≠ 0 := by
   simpa using (embBasis b).ne_zero x

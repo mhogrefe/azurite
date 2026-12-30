@@ -100,7 +100,7 @@ theorem exp_neg_div_le_of_eulerGammaN_le {w n : ℕ} (h : eulerGammaN w ≤ n) :
     _ ≤ Real.exp (-((w + 5 : ℝ) * Real.log 2)) := Real.exp_le_exp.mpr (by linarith)
     _ = (1 / 2 : ℝ) ^ (w + 5) := by
         have h2 : Real.exp ((w + 5 : ℝ) * Real.log 2) = 2 ^ (w + 5) := by
-          rw [show ((w : ℝ) + 5) = ((w + 5 : ℕ) : ℝ) by push_cast; ring, Real.exp_nat_mul,
+          rw [show ((w : ℝ) + 5) = ((w + 5 : ℕ) : ℝ) by push_cast; ring, Real.exp_natCast_mul,
             Real.exp_log two_pos]
         rw [Real.exp_neg, h2, one_div_pow, one_div]
 

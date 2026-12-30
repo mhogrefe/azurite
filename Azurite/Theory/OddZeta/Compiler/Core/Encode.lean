@@ -227,7 +227,7 @@ theorem response (w x : s.XGrid) (y : s.YGrid) (z : s.ZGrid) (t : s.YGrid) :
         eval (Sum.elim (s.zNode z - u) (s.node t)) (s.ask x y) := by
   let f : s.B ⊕ s.H → MvPolynomial s.B ℂ :=
     Sum.elim (fun i => C (s.zNode z i) - X i) (fun i => C (s.node t i))
-  refine ⟨s.pin w * bind₁ f (s.ask x y), ?_, fun u => ?_⟩
+  refine ⟨s.pin w * aeval f (s.ask x y), ?_, fun u => ?_⟩
   · have hf (i) : (f i).totalDegree ≤ 1 := by
       cases i with
       | inl => exact (totalDegree_sub _ _).trans (by simp)
@@ -240,7 +240,7 @@ theorem response (w x : s.XGrid) (y : s.YGrid) (z : s.ZGrid) (t : s.YGrid) :
       funext i
       cases i <;> simp [f]
     rw [map_mul, e]
-    exact congrArg (_ * ·) (eval₂Hom_bind₁ (.id ℂ) u f _)
+    exact congrArg (_ * ·) (comp_aeval_apply f (aeval u) _)
 
 namespace Valid
 

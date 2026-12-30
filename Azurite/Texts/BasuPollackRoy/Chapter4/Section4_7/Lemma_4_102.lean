@@ -133,13 +133,13 @@ theorem support_eq_lineMonom {P : MvPolynomial LineVar (Ri R)} {d : Fin 1 → �
   obtain ⟨i, j⟩ := s
   have hi : i = 0 := Subsingleton.elim _ _
   subst hi
-  rw [lineMonom, Finsupp.add_apply, Finsupp.single_apply, Finsupp.single_apply]
+  rw [lineMonom, add_apply, Finsupp.single_apply, Finsupp.single_apply]
   fin_cases j
   · simp only [Sigma.mk.injEq, heq_eq_eq, true_and, Fin.zero_eta,
-      one_ne_zero, ite_false, ite_true, add_zero]
+      zero_ne_one, ite_false, ite_true, add_zero]
     omega
   · simp only [Sigma.mk.injEq, heq_eq_eq, true_and, Fin.mk_one,
-      zero_ne_one, ite_false, ite_true, zero_add]
+      one_ne_zero, ite_false, ite_true, zero_add]
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in
 /-- The `j`-th coefficient of the dehomogenization equals the coefficient of `P` at the unique
@@ -152,7 +152,7 @@ theorem dehomPoly_coeff {P : MvPolynomial LineVar (Ri R)} {d : Fin 1 → ℕ}
   by_cases hj : lineMonom (d 0) j ∈ P.support
   · rw [Finset.sum_eq_single (lineMonom (d 0) j)]
     · have : (lineMonom (d 0) j) ⟨0, 1⟩ = j := by
-        rw [lineMonom, Finsupp.add_apply, Finsupp.single_eq_of_ne (by decide),
+        rw [lineMonom, add_apply, Finsupp.single_eq_of_ne (by decide),
           Finsupp.single_eq_same, zero_add]
       rw [this, ite_eq_left rfl]
     · intro u hu hne

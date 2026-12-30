@@ -357,7 +357,7 @@ lemma isExponential (G : AGp S) (s : S.pt ℂ) : IsExponential (G.exp s) := by
   obtain ⟨n,h,hh⟩ := exists_joint (G.baseChange s.hom) (b := fun _ => q)
     (c := (0:ℂ)) regAt_const
   let p := (a.pt e).toAddMonoidHom.comp (h 0)
-  have hp : HolIsoAt p 0 := (a.holIsoAt_pt e _).comp (iso_of_joint hh)
+  have hp : HolIsoAt p 0 := (a.holIsoAt_pt e _).comp (iso_of_joint (f := fun t => ⇑(h t)) hh)
   obtain ⟨_,he,_⟩ := normalizes hp
   exact he
 
@@ -480,7 +480,7 @@ lemma deform (hb : HolAt b c)
   have hz (i : ι) : h c (vec i) = 0 :=
     (he _).mpr ⟨Pi.single i 1, funext fun j => by simp [Pi.single_apply]⟩
   choose g hg ha hker using fun i => continues hb hh (hz i)
-  let l (i : ι) := ContinuousLinearMap.smulRightL ℝ (Cn k) (Cn k)
+  let l (i : ι) := ContinuousLinearMap.smulRightL ℝ ℝ ℝ (Cn k) (Cn k)
     ((ContinuousLinearMap.proj i).comp e.symm.toContinuousLinearMap)
   let D (t : B) := ∑ i, l i (g i t)
   have De t x : D t (e x) = ∑ i, x i • g i t := by simp [D, l]

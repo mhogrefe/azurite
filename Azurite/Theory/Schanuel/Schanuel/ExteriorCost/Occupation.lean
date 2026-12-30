@@ -458,7 +458,7 @@ lemma series_one (d : ℕ) : ∑ k : Levels d, exp (-(k.val:ℝ)-1) ≤ 1 := by
     rw [show x = (exp 1)⁻¹ from exp_neg 1, inv_eq_one_div]
     exact one_div_le_one_div_of_le (by norm_num) (by linarith [add_one_le_exp 1])
   have e (k : ℕ) : exp (-(k:ℝ)-1) = x^k * x := by
-    rw [show -(k:ℝ)-1 = k*(-1)+(-1) by ring, exp_add, exp_nat_mul]
+    rw [show -(k:ℝ)-1 = k*(-1)+(-1) by ring, exp_add, exp_natCast_mul]
   simp_rw [e,← Finset.sum_mul]
   rw [Fin.sum_univ_eq_sum_range, geom_sum_eq (by linarith : x ≠ 1), div_mul_eq_mul_div,
     div_le_iff_of_neg (by linarith)]

@@ -20,6 +20,7 @@ module
 
 public import Azurite.Theory.Schanuel.OAI.Analysis.Harmonic.Poisson
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
+public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Azurite.Theory.Schanuel.OAI.Analysis.Harmonic.ThreeCircles
 
 set_option linter.all false -- as in the upstream build

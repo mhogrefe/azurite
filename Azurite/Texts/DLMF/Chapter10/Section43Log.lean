@@ -44,7 +44,7 @@ theorem besselJ_nat_I_mul (n : ℕ) {z : ℂ} (hz : 0 < z.re) :
   have h0 : z ≠ 0 := fun h => by simp [h] at hz
   have ha : arg z ≤ π / 2 := (le_abs_self _).trans (abs_arg_le_pi_div_two_iff.2 hz.le)
   rw [besselI_eq_besselJ n h0 ha, ← mul_assoc,
-    show -((n : ℂ) * π * I / 2) = n * (-(π / 2 * I)) by ring, Complex.exp_nat_mul, ← mul_pow,
+    show -((n : ℂ) * π * I / 2) = n * (-(π / 2 * I)) by ring, Complex.exp_natCast_mul, ← mul_pow,
     Complex.exp_neg, Complex.exp_pi_div_two_mul_I, mul_inv_cancel₀ I_ne_zero, one_pow, one_mul]
 
 /-- `d/dt A(it) = (1 − I₀(t))/t`. -/

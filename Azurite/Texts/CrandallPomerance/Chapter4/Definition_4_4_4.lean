@@ -131,7 +131,7 @@ theorem natCast_dvd_iff_dvd_content (n : ℕ) (α : CycPQ p q) :
       push_cast
       ring
     rw [hsmul, map_smul]
-    simp only [Finsupp.smul_apply, smul_eq_mul, Int.natAbs_mul,
+    simp only [smul_apply, smul_eq_mul, Int.natAbs_mul,
       Int.natAbs_natCast]
     exact Dvd.intro _ rfl
   · intro h

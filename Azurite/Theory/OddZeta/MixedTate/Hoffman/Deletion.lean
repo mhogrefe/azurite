@@ -53,7 +53,7 @@ abbrev Poly := W →₀ ℤ
 def word (w : W) : Poly := Finsupp.single w 1
 
 @[simp] theorem word_apply (v w : W) : word v w = if v = w then 1 else 0 :=
-  Finsupp.single_apply
+  Finsupp.single_apply.trans (by simp only [eq_comm])
 
 variable {P Q : Poly} {w : W} {a b l : Letter}
 

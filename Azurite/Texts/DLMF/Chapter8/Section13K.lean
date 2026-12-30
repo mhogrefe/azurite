@@ -56,7 +56,7 @@ theorem integrableOn_kM_integrand (p : ℕ) (b : ℝ) {x : ℝ} (hx : 0 < x) :
   have h1 := exp_neg_le_factorial_div (mul_pos hx (Real.exp_pos σ)) N
   have h2 : Real.exp (b * σ) * ((N ! : ℝ) / (x * Real.exp σ) ^ N) ≤
       (N ! : ℝ) / x ^ N * Real.exp (-σ) := by
-    rw [mul_pow, ← Real.exp_nat_mul]
+    rw [mul_pow, ← Real.exp_natCast_mul]
     have h3 : Real.exp (b * σ) / Real.exp (N * σ) ≤ Real.exp (-σ) := by
       rw [← Real.exp_sub]; exact Real.exp_le_exp.mpr (by nlinarith)
     calc Real.exp (b * σ) * ((N ! : ℝ) / (x ^ N * Real.exp (N * σ)))

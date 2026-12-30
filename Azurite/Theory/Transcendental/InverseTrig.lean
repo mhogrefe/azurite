@@ -368,7 +368,7 @@ theorem arctan_parts {z : ℂ} (h : z.re ≠ 0 ∨ z.im ^ 2 ≠ 1) : Complex.arc
     · simp only [Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im, ure, uim, vre, vim]
       ring
   have harg : Complex.arg (u / v) = Complex.arg ⟨1 - z.re ^ 2 - z.im ^ 2, 2 * z.re⟩ := by
-    rw [hquot, Complex.arg_real_mul _ (inv_pos.mpr (by rw [nv]; exact d1))]
+    rw [hquot, Complex.arg_ofReal_mul (inv_pos.mpr (by rw [nv]; exact d1)) _]
   have hlog : Real.log ‖u / v‖ = -(2 * atanIm z.re z.im) := by
     have e : ‖u / v‖ ^ 2 = (z.re ^ 2 + (1 - z.im) ^ 2) / (z.re ^ 2 + (1 + z.im) ^ 2) := by
       rw [norm_div, div_pow, Complex.sq_norm, Complex.sq_norm, nu, nv]

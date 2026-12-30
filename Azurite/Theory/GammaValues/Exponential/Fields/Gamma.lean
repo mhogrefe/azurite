@@ -172,7 +172,7 @@ theorem cisQ_add (x y : ℚ) : cisQ (x + y) = cisQ x * cisQ y :=
   Subtype.ext (by simp [coe_cisQ, mul_add, exp_add])
 
 theorem cisQ_nat_mul (n : ℕ) (x : ℚ) : cisQ (n * x) = cisQ x ^ n :=
-  Subtype.ext (by simp [coe_cisQ, ← exp_nat_mul, mul_left_comm])
+  Subtype.ext (by simp [coe_cisQ, ← exp_natCast_mul, mul_left_comm])
 
 theorem cisQ_eq : cisQ x = cisQ y ↔ Int.fract x = Int.fract y := by
   rw [Int.fract_eq_fract, ← Subtype.coe_inj, coe_cisQ, coe_cisQ, ← div_eq_one_iff_eq (exp_ne_zero _),

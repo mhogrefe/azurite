@@ -54,7 +54,7 @@ theorem hankelF_add_nat (ν : ℂ) (k : ℕ) {r : ℝ} (hr : 0 < r) (ϑ : ℝ) :
     rw [show -(ν + k + 1) = -(ν + 1) + -(k : ℂ) by ring, cpow_add _ _ hr0, cpow_neg (r : ℂ) (k : ℂ),
       cpow_natCast]
   have e2 : cexp (-((ν + k + 1) * ϑ * I)) = cexp (-((ν + 1) * ϑ * I)) * (cexp (ϑ * I) ^ k)⁻¹ := by
-    rw [← Complex.exp_nat_mul, ← Complex.exp_neg, ← Complex.exp_add]; congr 1; ring
+    rw [← Complex.exp_natCast_mul, ← Complex.exp_neg, ← Complex.exp_add]; congr 1; ring
   unfold hankelF
   rw [e1, e2, inv_pow, mul_pow, mul_inv]
   ring
@@ -251,7 +251,7 @@ theorem integral_schlafli_ray_subst (ν : ℂ) {x : ℝ} (hx : 0 < x) :
   rw [abs_of_pos (by positivity)]
   have hpow : (((x / 2 * Real.exp u : ℝ)) : ℂ) ^ (-(ν + 1)) =
       ((x / 2 : ℝ) : ℂ) ^ (-(ν + 1)) * cexp (-(ν + 1) * u) := by
-    rw [ofReal_mul, mul_cpow_ofReal_nonneg hx2.le (Real.exp_pos u).le, ofReal_exp,
+    rw [ofReal_mul, ofReal_mul_cpow hx2.le, ofReal_exp,
       cpow_def_of_ne_zero (Complex.exp_ne_zero _), Complex.log_exp (by simp [Real.pi_pos])
         (by simp [Real.pi_pos.le])]
     ring_nf
@@ -392,7 +392,7 @@ theorem exp_mul_sub_sinh_le (c : ℝ) {ε : ℝ} (hε : 0 < ε) :
     simp only [a]; nlinarith [hsinh, hε]
   have h2 : Real.exp (N * t) * Real.exp (-(a * Real.exp t)) ≤ N ! / a ^ N := by
     have hf := Real.pow_div_factorial_le_exp (a * Real.exp t) (by positivity) N
-    rw [show Real.exp (N * t) = Real.exp t ^ N by rw [← Real.exp_nat_mul], Real.exp_neg,
+    rw [show Real.exp (N * t) = Real.exp t ^ N by rw [← Real.exp_natCast_mul], Real.exp_neg,
       ← div_eq_mul_inv, div_le_div_iff₀ (Real.exp_pos _) (by positivity)]
     rw [div_le_iff₀ (by positivity), mul_pow] at hf
     nlinarith [hf, pow_pos ha N, Real.exp_pos (a * Real.exp t)]

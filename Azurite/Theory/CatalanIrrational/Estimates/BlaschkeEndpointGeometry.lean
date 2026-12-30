@@ -97,7 +97,7 @@ theorem blaschkeDensity_endpoint_norm_le_exp {ι : Type*} (s : Finset ι) (x : �
     _ ≤ (Real.exp d) ^ D * ∏ _i ∈ s, Real.exp (3 * d) :=
       mul_le_mul hpow hp (Finset.prod_nonneg (fun _ _ => norm_nonneg _)) (by positivity)
     _ = Real.exp (((D : ℝ) + 3 * (s.card : ℝ)) * d) := by
-      rw [Finset.prod_const, ← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add]
+      rw [Finset.prod_const, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add]
       congr 1
       ring
 

@@ -122,7 +122,7 @@ theorem dlmf_3_4_18 {F : ℂ → ℂ} {x₀ : ℂ} {r : ℝ} (hr : 0 < r)
     simp only [deriv_circleMap, circleMap, smul_eq_mul, zero_add, add_sub_cancel_left]
     have he : cexp (θ * I) ≠ 0 := Complex.exp_ne_zero _
     rw [show cexp (-(k * θ * I)) = (cexp (θ * I) ^ k)⁻¹ by
-      rw [← Complex.exp_nat_mul, ← Complex.exp_neg]; ring_nf]
+      rw [← Complex.exp_natCast_mul, ← Complex.exp_neg]; ring_nf]
     field_simp
     ring
   rw [hint, smul_eq_mul] at h

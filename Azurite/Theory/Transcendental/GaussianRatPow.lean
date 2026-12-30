@@ -113,7 +113,7 @@ theorem eq_of_pow_eq_of_near {x y : ℂ} {n : ℕ} (hn : n ≠ 0) (h : x ^ n = y
   by_contra hA
   -- `n arg ζ` is a multiple of `2π`
   obtain ⟨k, hk⟩ : ∃ k : ℤ, (n : ℝ) * arg ζ = k * (2 * Real.pi) := by
-    have h2 : exp ((n : ℂ) * (arg ζ * I)) = 1 := by rw [exp_nat_mul, ← hexp, h1]
+    have h2 : exp ((n : ℂ) * (arg ζ * I)) = 1 := by rw [exp_natCast_mul, ← hexp, h1]
     obtain ⟨k, hk⟩ := exp_eq_one_iff.mp h2
     refine ⟨k, ?_⟩
     have := congrArg im hk
@@ -323,7 +323,7 @@ theorem trig_mul_arg_ne_zero (sn : Bool) {z : ℂ} (hz : z ∈ gaussField) (h1 :
     push_cast; linarith
   have h4 : (z ^ (2 * K)).im = Real.sin ((2 * K : ℕ) * arg z) := by
     conv_lhs => rw [hexp]
-    rw [← exp_nat_mul, ← mul_assoc, ← ofReal_natCast, ← ofReal_mul, exp_ofReal_mul_I_im]
+    rw [← exp_natCast_mul, ← mul_assoc, ← ofReal_natCast, ← ofReal_mul, exp_ofReal_mul_I_im]
   rw [h4, Real.sin_eq_zero_iff]
   rcases hK with h5 | h5 <;> rw [h5] at h3
   · exact ⟨j * u.den, by rw [← h3]; push_cast; ring⟩

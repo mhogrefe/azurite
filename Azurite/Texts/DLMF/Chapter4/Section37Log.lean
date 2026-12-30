@@ -69,13 +69,13 @@ theorem log_eq_neg_log_of_mul_eq_one {u v S : ℂ} (h : u * v = 1) (hs : u + v =
 theorem log_mul_I_of_pos {r : ℝ} (hr : 0 < r) : log ((r : ℂ) * I) = Real.log r + π / 2 * I := by
   apply Complex.ext
   · simp [log_re, abs_of_pos hr]
-  · simp [log_im, arg_real_mul _ hr]
+  · simp [log_im, arg_ofReal_mul hr _]
 
 theorem log_mul_neg_I_of_pos {r : ℝ} (hr : 0 < r) :
     log ((r : ℂ) * -I) = Real.log r - π / 2 * I := by
   apply Complex.ext
   · simp [log_re, abs_of_pos hr]
-  · rw [log_im, arg_real_mul _ hr, arg_neg_I]; simp
+  · rw [log_im, arg_ofReal_mul hr _, arg_neg_I]; simp
 
 /-! ### Inverse hyperbolic sine -/
 
@@ -354,7 +354,7 @@ theorem dlmf_4_37_21 {z : ℂ} (hz : z ∈ arccoshCut ∨ z = 1) :
     have hw0 : p + q ≠ 0 := fun h0 => by rw [h0, zero_re] at hre; exact lt_irrefl _ hre
     have harg := abs_lt.mp (abs_arg_lt_pi_div_two_iff.mpr (Or.inl hre))
     rw [arccoshD_eq_log hz, hsum, show (p + q) ^ 2 = exp (2 * log (p + q)) by
-      rw [show (2 : ℂ) * log (p + q) = ((2 : ℕ) : ℂ) * log (p + q) by norm_num, exp_nat_mul,
+      rw [show (2 : ℂ) * log (p + q) = ((2 : ℕ) : ℂ) * log (p + q) by norm_num, exp_natCast_mul,
         exp_log hw0], log_exp]
     · simp [log_im]; linarith
     · simp [log_im]; linarith

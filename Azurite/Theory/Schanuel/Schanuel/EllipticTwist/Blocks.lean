@@ -317,7 +317,7 @@ lemma depth_lower {d : ℕ} (hd : 0 < d) (n) :
       2 * (3 * 2^n) ≤ Real.exp (depth n d) := by
   have d1 : (1 : ℝ) ≤ d := by exact_mod_cast hd
   have n2 : 2^n ≤ Real.exp n := by
-    simpa [← Real.exp_nat_mul] using
+    simpa [← Real.exp_natCast_mul] using
       pow_le_pow_left₀ (by norm_num) (show 2 ≤ Real.exp 1 by
         linarith [Real.add_one_le_exp 1]) n
   have six : 6 ≤ Real.exp 4 := by

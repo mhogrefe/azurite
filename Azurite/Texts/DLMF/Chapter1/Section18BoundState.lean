@@ -172,7 +172,7 @@ theorem memLp_wellFun {α : ℝ} (hα : 0 < α) (a : ℝ) :
   refine (memLp_two_iff_integrable_sq_norm (by unfold wellFun; fun_prop)).mpr ?_
   have h := (integrable_exp_neg_abs hα).comp_sub_right a
   refine h.congr (ae_of_all _ fun x => ?_)
-  simp only [wellFun, Complex.norm_real, Real.norm_eq_abs, sq_abs, ← Real.exp_nat_mul]
+  simp only [wellFun, Complex.norm_real, Real.norm_eq_abs, sq_abs, ← Real.exp_natCast_mul]
   congr 1
   push_cast; ring
 
@@ -201,7 +201,7 @@ theorem kinetic_trialFun {ε : ℝ} (hε : 0 < ε) :
   have e : ∀ x, (deriv (trialFun ε) x) ^ 2 = c ^ 2 * ((c * x) ^ 2 * Real.exp (-(c * x) ^ 2)) :=
     fun x => by
       have hsq : Real.exp (-(ε * x ^ 2)) ^ 2 = Real.exp (-(2 * ε * x ^ 2)) := by
-        rw [← Real.exp_nat_mul]; push_cast; ring_nf
+        rw [← Real.exp_natCast_mul]; push_cast; ring_nf
       rw [(hasDerivAt_trialFun ε x).deriv, show (c * x) ^ 2 = 2 * ε * x ^ 2 by
         rw [mul_pow, hc2], hc2, trialFun, mul_pow, hsq]
       ring
@@ -235,7 +235,7 @@ theorem tendsto_potential_trialFun {q : ℝ → ℝ} (hq : Integrable q) :
     refine ae_of_all _ fun x => ?_
     rw [norm_mul, Real.norm_of_nonneg (by positivity : 0 ≤ trialFun ε x ^ 2)]
     refine mul_le_of_le_one_right (norm_nonneg _) ?_
-    rw [trialFun, ← Real.exp_nat_mul]
+    rw [trialFun, ← Real.exp_natCast_mul]
     exact Real.exp_le_one_iff.mpr (by push_cast; nlinarith [sq_nonneg x])
   · have h : Tendsto (fun ε : ℝ => q x * trialFun ε x ^ 2) (𝓝 0) (𝓝 (q x * trialFun 0 x ^ 2)) :=
       ((by simp only [trialFun]; fun_prop :

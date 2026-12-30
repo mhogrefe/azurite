@@ -250,7 +250,7 @@ end
 
 section
 variable {A : Type u} [CommRing A] {B : Type*} [SetLike B A] [SubringClass B A]
-  [Preorder B] [IsConcreteLE B A]
+  [Preorder B] [IsMemLE B A]
   (s : I → B) (hs : Monotone s)
 
 @[implicit_reducible] def subrings : RingTower I where

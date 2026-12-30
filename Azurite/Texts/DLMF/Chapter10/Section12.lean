@@ -144,9 +144,9 @@ theorem jacobiAnger_core (z θ : ℂ) :
   rw [half_mul_exp_sub] at h1 h2
   rw [Complex.sin_neg] at h2
   have e1 : ∀ n : ℕ, cexp (θ * I) ^ n = cexp (n * θ * I) := fun n => by
-    rw [← Complex.exp_nat_mul]; ring_nf
+    rw [← Complex.exp_natCast_mul]; ring_nf
   have e2 : ∀ n : ℕ, cexp (-θ * I) ^ n = cexp (-(n * θ * I)) := fun n => by
-    rw [← Complex.exp_nat_mul]; ring_nf
+    rw [← Complex.exp_natCast_mul]; ring_nf
   simp only [e1, e2, ← Complex.exp_neg, neg_neg] at h1 h2
   constructor
   · have := (h1.add h2).div_const 2

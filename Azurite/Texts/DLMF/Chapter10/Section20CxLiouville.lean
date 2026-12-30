@@ -62,7 +62,7 @@ theorem exists_rC : ∃ r : ℂ → ℂ, DifferentiableOn ℂ r slitPlane ∧
   set r0 : ℂ → ℂ := fun z => cexp (-(L z) / 2)
   have hr0 : ∀ z ∈ slitPlane, r0 z ^ 2 * qCut z = 1 := fun z hz => by
     simp only [r0]
-    rw [← he z hz, ← Complex.exp_nat_mul, ← Complex.exp_add]
+    rw [← he z hz, ← Complex.exp_natCast_mul, ← Complex.exp_add]
     push_cast; ring_nf; exact Complex.exp_zero
   have h1s : (1 : ℂ) ∈ slitPlane := Or.inl (by simp)
   set Q := unifQ (unifZeta 1)

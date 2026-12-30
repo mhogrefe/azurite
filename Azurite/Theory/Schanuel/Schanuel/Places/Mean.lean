@@ -242,7 +242,7 @@ lemma abv_aeval (hc : 0 ≤ C) {v : Place} (hv : Box b C v)
       (Real.one_le_exp hc) hb P).trans ?_
     · intro z
       simpa using norm_zsmul_le z (1 : ℂ)
-    · rwa [← Real.exp_nat_mul]
+    · rwa [← Real.exp_natCast_mul]
   | fin v =>
     rw [Place.a_fin, mul_zero, Real.exp_zero, Place.abv_fin]
     clear hr

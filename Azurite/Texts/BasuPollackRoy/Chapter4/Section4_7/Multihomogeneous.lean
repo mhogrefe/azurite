@@ -75,7 +75,7 @@ theorem IsMultihomogeneous.mul {P Q : MvPolynomial ((i : Fin m) × Fin (k i + 1)
     IsMultihomogeneous (P * Q) (d + e) := by
   intro i c hc
   obtain ⟨a, ha, b, hb, rfl⟩ := Finset.mem_add.mp (MvPolynomial.support_mul P Q hc)
-  simp only [Finsupp.add_apply]
+  simp only [add_apply]
   rw [Finset.sum_add_distrib, hP i a ha, hQ i b hb, Pi.add_apply]
 
 /-- A sum of two multihomogeneous polynomials of the same multidegree is multihomogeneous of that

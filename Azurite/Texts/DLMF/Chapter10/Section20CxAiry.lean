@@ -185,7 +185,7 @@ theorem cexp_three_halves (θ : ℝ) (k : ℤ) (h : 3 / 2 * θ = k * π) :
     cexp (3 / 2 * (θ : ℂ) * I) = (-1) ^ k := by
   rw [show 3 / 2 * (θ : ℂ) * I = k * (π * I) by
     rw [show 3 / 2 * (θ : ℂ) = ((3 / 2 * θ : ℝ) : ℂ) by push_cast; ring, h]; push_cast; ring,
-    Complex.exp_int_mul, Complex.exp_pi_mul_I]
+    Complex.exp_intCast_mul, Complex.exp_pi_mul_I]
 
 /-! ### Core sector bounds -/
 

@@ -127,9 +127,9 @@ theorem coeff_sumToIter {S₁ S₂ : Type*} (P : MvPolynomial (S₁ ⊕ S₂) C)
         · ext a; have := Finsupp.ext_iff.mp h (Sum.inl a); simpa [Finsupp.sumElim_inl] using this
         · ext b; have := Finsupp.ext_iff.mp h (Sum.inr b); simpa [Finsupp.sumElim_inr] using this
       · rintro ⟨h1, h2⟩; subst h1; subst h2; ext x; cases x <;> simp
-    simp only [sumRingEquiv_C, coeff_C, apply_ite (fun q => AddMonoidAlgebra.coeff q γ₁), AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+    simp only [sumRingEquiv_C, coeff_C, apply_ite (fun q => AddMonoidAlgebra.coeff q γ₁), AddMonoidAlgebra.coeff_zero, zero_apply]
     split_ifs with h0 h1 h2 <;> simp_all
-  | add p q hp hq => simp only [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq]
+  | add p q hp hq => simp only [map_add, AddMonoidAlgebra.coeff_add, add_apply, hp, hq]
   | mul_X p i hp =>
     cases i with
     | inl b =>
@@ -141,7 +141,7 @@ theorem coeff_sumToIter {S₁ S₂ : Type*} (P : MvPolynomial (S₁ ⊕ S₂) C)
         cases x with
         | inl a => simp [Finsupp.sumElim_inl, Finsupp.single_apply, Sum.inl.injEq]
         | inr a => simp [Finsupp.sumElim_inr]
-      rw [map_mul, sumRingEquiv_X_inl, coeff_mul_X', coeff_mul_X', apply_ite (fun q => AddMonoidAlgebra.coeff q γ₁), AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+      rw [map_mul, sumRingEquiv_X_inl, coeff_mul_X', coeff_mul_X', apply_ite (fun q => AddMonoidAlgebra.coeff q γ₁), AddMonoidAlgebra.coeff_zero, zero_apply]
       split_ifs with h1 h2 h2
       · rw [hp, hsub]
       · exact absurd (hmem.1 h1) h2
@@ -220,7 +220,7 @@ theorem split_isHomogeneous {k : Fin 2 → ℕ}
   obtain ⟨γ₁, hγ₁⟩ : ∃ γ₁, ((split k P).coeff γ₀).coeff γ₁ ≠ 0 := by
     by_contra h
     push Not at h
-    exact hγ₀ (MvPolynomial.ext _ _ (fun γ₁ => by rw [h γ₁, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]))
+    exact hγ₀ (MvPolynomial.ext _ _ (fun γ₁ => by rw [h γ₁, AddMonoidAlgebra.coeff_zero, zero_apply]))
   rw [coeff_coeff_split] at hγ₁
   set c := Finsupp.mapDomain (σequiv k).symm (γ₀.sumElim γ₁) with hc
   have hcmem : c ∈ P.support := MvPolynomial.mem_support_iff.mpr hγ₁

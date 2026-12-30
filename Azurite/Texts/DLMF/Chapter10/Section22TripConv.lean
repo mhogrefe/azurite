@@ -138,7 +138,7 @@ theorem integral_exp_tripF0 {ν : ℂ} (hν : 1 / 2 < ν.re) {S : ℂ} (hS : 0 <
     refine setIntegral_congr_fun measurableSet_Ioc fun w hw => ?_
     rw [tripF0_of_mem ν (Ioc_subset_Icc_self hw), poissonC,
       show 1 - w ^ 2 = (1 - w) * (1 + w) by ring, ofReal_mul,
-      mul_cpow_ofReal_nonneg (by linarith [hw.2]) (by linarith [hw.1])]
+      ofReal_mul_cpow (by linarith [hw.2])]
     push_cast
     rw [show I * (I * S) * (w : ℂ) = -(S * w) by linear_combination (S * w) * I_sq]; ring
   have hG : Gamma (ν + 1 / 2) ≠ 0 := Gamma_ne_zero_of_re_pos (by

@@ -661,7 +661,7 @@ theorem dlmf_1_3_15 {n : ℕ} [NeZero n] (a : Fin n → ℂ) :
   rw [show (Matrix.of fun j k : Fin n => a (k - j)) = circ a from rfl,
     det_circ_of_isPrimitiveRoot a (Complex.isPrimitiveRoot_exp n (NeZero.ne n))]
   refine prod_congr rfl fun k _ => sum_congr rfl fun m _ => ?_
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 3
   ring
 
@@ -992,7 +992,7 @@ theorem det_eq_det_submatrix_compl {ι : Type*} [Fintype ι] [DecidableEq ι]
     congr 1
     ext ⟨i, hi⟩ ⟨j, hj⟩
     have hi' : i ∈ T := by simpa [b] using hi
-    rw [toSquareBlock_def, of_apply, hT i hi', Matrix.one_apply]
+    rw [toSquareBlock_def, toBlock_apply, hT i hi', Matrix.one_apply]
     simp only [Subtype.mk.injEq]
   rw [h1, mul_one]
   let e : {a // b a = 0} ≃ {i // i ∉ T} :=

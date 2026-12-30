@@ -19,6 +19,8 @@ module
 
 public import Azurite.Theory.OddZeta.Geo.Smooth.Defs
 public import Azurite.Theory.OddZeta.Geo.Smooth.RingBasic
+public import Mathlib.RingTheory.RingHom.EssFiniteType
+public import Mathlib.RingTheory.RingHom.FinitePresentation
 
 set_option linter.all false -- as in the upstream build
 

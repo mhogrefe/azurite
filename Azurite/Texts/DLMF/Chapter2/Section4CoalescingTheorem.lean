@@ -142,7 +142,7 @@ theorem chester_friedman_ursell {p : ι → ℂ → ℂ} {t₀ : ℂ} {R : ℝ} 
       have e1 : Continuous fun q : ι × closedBall (0 : ℂ) r => p q.1 (S q.2) :=
         hcont.comp_continuous (f := fun q : ι × closedBall (0 : ℂ) r => (q.1, S q.2))
           (continuous_fst.prodMk
-            (hScont.comp_continuous (continuous_subtype_val.comp continuous_snd) fun q => q.2.2))
+            (hScont.comp_continuous (continuous_subtypeVal.comp continuous_snd) fun q => q.2.2))
           fun q => ⟨trivial, hSmem _ q.2.2⟩
       have e2 : Continuous fun q : ι × closedBall (0 : ℂ) r => p q.1 t₀ :=
         hcont.comp_continuous (f := fun q : ι × closedBall (0 : ℂ) r => (q.1, t₀))
@@ -209,12 +209,12 @@ theorem chester_friedman_ursell {p : ι → ℂ → ℂ} {t₀ : ℂ} {R : ℝ} 
     have hu_c : ContinuousOn u (ball t₀ (min ρ₁ ρ₂)) := fun s hs =>
       (hud s (hρ₁' hs)).2.continuousAt.continuousWithinAt
     have c1 : Continuous fun q : N ×ˢ ball t₀ (min ρ₁ ρ₂) => u (q : ι × ℂ).2 :=
-      hu_c.comp_continuous (continuous_snd.comp continuous_subtype_val) fun q => q.2.2
+      hu_c.comp_continuous (continuous_snd.comp continuous_subtypeVal) fun q => q.2.2
     have c2 : Continuous fun q : N ×ˢ ball t₀ (min ρ₁ ρ₂) =>
         ((bch (q : ι × ℂ).1).2.2 : C(closedBall (0 : ℂ) r, ℂ)) := by
       have : ContinuousOn (fun α => ((bch α).2.2 : C(closedBall (0 : ℂ) r, ℂ))) N :=
-        continuous_subtype_val.comp_continuousOn (hbch.mono inter_subset_left).snd.snd
-      exact this.comp_continuous (continuous_fst.comp continuous_subtype_val) fun q => q.2.1
+        continuous_subtypeVal.comp_continuousOn (hbch.mono inter_subset_left).snd.snd
+      exact this.comp_continuous (continuous_fst.comp continuous_subtypeVal) fun q => q.2.1
     have c3 : Continuous fun q : N ×ˢ ball t₀ (min ρ₁ ρ₂) =>
         (⟨u (q : ι × ℂ).2, hucl _ q.2.2⟩ : closedBall (0 : ℂ) r) :=
       c1.subtype_mk _

@@ -54,7 +54,7 @@ theorem factorization_sq_sub_one_eq_add_one {n p : ℕ} (hp : p.Prime) (hp2 : p 
     have : (m + 1) ^ 2 = m * (m + 1 + 1) + 1 := by ring
     omega
   have hn1 : n - 1 ≠ 0 := by omega
-  rw [hsplit, Nat.factorization_mul hn1 (by omega), Finsupp.add_apply,
+  rw [hsplit, Nat.factorization_mul hn1 (by omega), add_apply,
     Nat.factorization_eq_zero_of_not_dvd (n := n - 1) (p := p) ?_, zero_add]
   intro hd
   have h2 : p ∣ (n + 1) - (n - 1) := Nat.dvd_sub hpd hd

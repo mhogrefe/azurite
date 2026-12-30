@@ -330,7 +330,7 @@ theorem erfc_two_count (hS : SquareSide X N) :
     congr 1
     rw [show (((2 : ℝ)) : ℂ) = 2 by norm_num,
       show (1 : ℂ) - erfc (ω8 * X) / 2 = ((1 / 2 : ℝ) : ℂ) * (1 + erf (ω8 * X)) by
-        rw [dlmf_7_2_2]; push_cast; ring, arg_real_mul _ (by norm_num)]
+        rw [dlmf_7_2_2]; push_cast; ring, arg_ofReal_mul (by norm_num) _]
   have m₂ : θ₁ 2 = θ₂ 2 := by
     have h1 := p₁ 2 ⟨by norm_num, le_rfl⟩
     have h2 := p₂ 2 ⟨le_rfl, by norm_num⟩
@@ -369,7 +369,7 @@ theorem erfc_two_count (hS : SquareSide X N) :
       abs_arg_lt_pi_div_two_iff.2 (Or.inl (hg _ (mt3 3 ⟨le_rfl, by norm_num⟩)))
     have a4 : arg ((((X - (3 - 2) * X) : ℝ) : ℂ) + X * I) = π / 2 := by
       rw [show (((X - (3 - 2) * X) : ℝ) : ℂ) + X * I = (X : ℂ) * I by push_cast; ring,
-        arg_real_mul _ hX, arg_I]
+        arg_ofReal_mul hX _, arg_I]
     have key : θ₂ 3 - θ₃ 3 = π / 2 +
         arg (1 + erfcEta (-(ω8 * ((((X - (3 - 2) * X) : ℝ) : ℂ) + X * I)))) -
         arg (g (X - (3 - 3) * X)) := by

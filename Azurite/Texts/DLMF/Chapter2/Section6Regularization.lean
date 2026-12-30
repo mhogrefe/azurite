@@ -109,7 +109,7 @@ theorem dlmf_2_6_57 (f h : ℝ → ℂ) (a bs : ℕ → ℂ) (α β : ℝ) (n : 
       (t : ℂ) ^ (-((k : ℂ) + β)) + stieltjesRem h bs β n (x * t) := by
     have : ∀ k : ℕ, bs k * ((x * t : ℝ) : ℂ) ^ (-((k : ℂ) + β)) =
         bs k * (x : ℂ) ^ (-((k : ℂ) + β)) * (t : ℂ) ^ (-((k : ℂ) + β)) := fun k => by
-      rw [ofReal_mul, mul_cpow_ofReal_nonneg hx.le ht.le, mul_assoc]
+      rw [ofReal_mul, ofReal_mul_cpow hx.le, mul_assoc]
     unfold stieltjesRem
     simp only [this]
     ring
@@ -404,7 +404,7 @@ theorem comp_mul_left {x : ℝ} (hx : 0 < x) :
     filter_upwards [hxt.eventually (eventually_map.mp hC), eventually_gt_atTop 0] with t hCt ht
     have hpow : ∀ s : ℕ, ((x : ℂ) * t) ^ (-((s : ℂ) + β)) =
         (x : ℂ) ^ (-((s : ℂ) + β)) * (t : ℂ) ^ (-((s : ℂ) + β)) := fun s =>
-      mul_cpow_ofReal_nonneg hx.le ht.le _
+      ofReal_mul_cpow hx.le _ _
     have hsum : ∑ s ∈ Finset.range n, bs s * ((x : ℂ) * t) ^ (-((s : ℂ) + β)) =
         ∑ s ∈ Finset.range n, bs s * (x : ℂ) ^ (-((s : ℂ) + β)) * (t : ℂ) ^ (-((s : ℂ) + β)) :=
       Finset.sum_congr rfl fun s _ => by rw [hpow s]; ring
@@ -464,7 +464,7 @@ theorem dlmf_2_6_61 {x : ℝ} (hx : 0 < x) {α : ℝ} (hα0 : 0 < α) (hα1 : α
     simp only [stieltjesRem, ofReal_mul]
     congr 1
     refine Finset.sum_congr rfl fun s _ => ?_
-    rw [mul_cpow_ofReal_nonneg hx.le ht.le]
+    rw [ofReal_mul_cpow hx.le]
     ring
   rw [mellin_congr_ae hrem, mellin_comp_mul_left _ _ hx, smul_eq_mul]
 

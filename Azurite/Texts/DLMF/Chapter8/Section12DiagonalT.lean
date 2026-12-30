@@ -230,7 +230,7 @@ theorem hasPowExpansion_saddle_sector_pi {δ : ℝ} (hδ : 0 < δ) (hδπ : δ �
   have hpow : 0 ≤ ‖a‖⁻¹ ^ n := by positivity
   have b1 : ‖-(a * (saddleG w - saddleSum (2 * (n + 1)) w))‖ ≤ |C1| * ‖a‖⁻¹ ^ n := by
     have hexp : Real.exp (-(((2 * (n + 1) + 1 : ℕ) : ℝ) / 2 * w.re)) ≤ ‖a‖⁻¹ ^ (n + 1) := by
-      rw [hre, ← Real.exp_log (inv_pos.mpr hn0), Real.log_inv, ← Real.exp_nat_mul]
+      rw [hre, ← Real.exp_log (inv_pos.mpr hn0), Real.log_inv, ← Real.exp_natCast_mul]
       apply Real.exp_le_exp.mpr
       have := Real.log_nonneg hn1
       push_cast

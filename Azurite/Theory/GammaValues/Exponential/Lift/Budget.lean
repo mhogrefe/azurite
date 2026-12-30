@@ -80,7 +80,7 @@ lemma MatSmall.viaAffine [NormedField K] {A : Matrix m n K} {B : Matrix I J K}
     apply Real.one_le_exp
     exact mul_nonneg (by positivity) (add_nonneg (Real.log_nonneg (by simp)) ha)
   | coeff M u hM hu p q =>
-    rw [Real.exp_nat_mul, Real.exp_add, Real.exp_log (by positivity)]
+    rw [Real.exp_natCast_mul, Real.exp_add, Real.exp_log (by positivity)]
     exact norm_affMat_le ha1 (fun i j => hh (hM i j)) (fun i => hh (hu i)) p q
 
 variable [Field K] [CharZero K] [Algebra.IsAlgebraic ℚ K]
@@ -104,7 +104,7 @@ lemma MatHeight.viaAffine {A : X → Matrix m n K} {B : X → Matrix I J K}
   | zero => rw [map_zero]; exact Real.exp_nonneg _
   | one => rw [map_one]; exact Real.one_le_exp (g.nonneg v)
   | coeff M u hM hu p q =>
-    simp only [Real.exp_nat_mul, arch]
+    simp only [Real.exp_natCast_mul, arch]
     split
     · rw [Real.exp_add, Real.exp_log (by positivity)]
       refine seminorm_affMat_le (by simp) (one_le_mul_of_one_le_of_one_le (by simp) hv)

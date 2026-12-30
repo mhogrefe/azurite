@@ -101,7 +101,7 @@ theorem airyQ_ofReal {ξ : ℝ} (hξ : 0 ≤ ξ) :
     simp only [← Complex.exp_add]; congr 1; push_cast; ring
   have hθ : cexp (2 * I * ((airyTheta x : ℂ) - π / 4 - ξ)) =
       cexp ((airyTheta x : ℂ) * I) ^ 2 * cexp (-(2 * ξ * I)) * (-I) := by
-    rw [← cexp_neg_pi_div_two_I, ← Complex.exp_nat_mul]; simp only [← Complex.exp_add]
+    rw [← cexp_neg_pi_div_two_I, ← Complex.exp_natCast_mul]; simp only [← Complex.exp_add]
     congr 1; push_cast; ring
   rw [hθ, exp_mul_I, ← ofReal_cos, ← ofReal_sin]
   have hcs := Real.cos_sq_add_sin_sq (airyTheta x)
@@ -366,7 +366,7 @@ theorem airyQ_mul_I_polar {s : ℝ} (hs : 0 ≤ s) :
   rw [div_eq_iff hden]
   push_cast
   field_simp
-  linear_combination (A : ℂ) ^ 3 * I_sq + (A : ℂ) * hNsq'
+  linear_combination (A : ℂ) ^ 2 * I_sq + hNsq'
 
 theorem im_airyQLog_zero : (airyQLog 0).im = -(π / 6) := by
   have h := airyQLog_ofReal (ξ := 0) le_rfl

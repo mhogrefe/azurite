@@ -268,7 +268,7 @@ theorem coordPoly_smul_self [DecidableEq ι] (p : k[X]) (i j : ι) :
     F.coordPoly i (p • F j) = if j = i then p else 0 := by
   rw [← IsScalarTower.algebraMap_smul (R := k[X]) L.R]
   change L.poly (F.repr _ i) = _
-  simp only [map_smul, repr_self, Finsupp.smul_apply, smul_eq_mul, Finsupp.single_apply]
+  simp only [map_smul, repr_self, Finsupp.smul_apply, smul_eq_mul, Finsupp.single_apply, eq_comm (a := i)]
   split <;> simp
 
 namespace BuildBasis
@@ -297,7 +297,6 @@ theorem basis_apply (i : ι) : basis b c hc h i = b i := by
   apply (basis b c hc h).repr.injective
   ext j
   rw [Basis.repr_self, Finsupp.single_apply, basis_repr, h, Pi.single_apply]
-  rw [eq_comm (a := i)]
 
 end
 end BuildBasis

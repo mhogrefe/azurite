@@ -190,7 +190,7 @@ lemma raw_diag (c : R) :
   classical
   ext u v
   by_cases h : u = v <;>
-    simp [raw, coeff_monomial, val_injective.eq_iff, h]
+    simp [raw, coeff_monomial, val_injective.eq_iff, h, eq_comm (a := v)]
 
 @[simp] lemma raw_one : raw d (1 : R) 0 = 1 := by
   ext

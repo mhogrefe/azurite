@@ -258,7 +258,7 @@ theorem firstSheetEvaluationEquiv_apply {n : ℕ} (x : Fin n → ℝ)
     firstSheetEvaluationEquiv x hx a i = firstSheetNumerator a (x i : ℂ) := by
   change (Matrix.toLin (Pi.basisFun ℂ (Fin n)) (Pi.basisFun ℂ (Fin n))
     (Matrix.vandermonde (fun j => (x j : ℂ))) a) i = _
-  rw [Matrix.toLin_eq_toLin', Matrix.toLin'_apply]
+  rw [Matrix.toLin_eq_toLin', Matrix.toLin'_apply', Matrix.mulVecLin_apply]
   exact firstSheetEvaluation_apply x a i
 
 theorem firstSheetNumerator_eq_zero_of_eval_zero {n : ℕ} (x : Fin n → ℝ)
@@ -383,7 +383,7 @@ theorem firstSheetEvaluation_det {n : ℕ} (x : Fin n → ℝ) :
       (Matrix.vandermonde (fun i => (x i : ℂ))).det := by
   unfold firstSheetEvaluation
   rw [← Matrix.toLin'_apply']
-  exact LinearMap.det_toLin' _
+  exact Matrix.det_mulVecLin _
 
 theorem firstSheetMixedEvaluationMatrix_det {n : ℕ} (x : Fin n → ℝ)
     (hxi : Function.Injective x) (h : ℂ → ℂ) :

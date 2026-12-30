@@ -111,13 +111,13 @@ theorem two_sqrt_pi_airyAiD_neg {x : ℝ} (hx : 0 < x) :
   set θ := airyXi x - π / 4 with hθ
   have k1 : cexp (-(2 * π * I / 3)) ^ 2 * cexp (((π / 12 : ℝ) : ℂ) * I) =
       cexp (((π / 2 : ℝ) : ℂ) * I) * cexp (-((θ : ℂ) * I)) * cexp ((airyXi x : ℂ) * I) := by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     simp only [← Complex.exp_add]
     conv_rhs => rw [← cexp_two_pi_shift]
     congr 1; rw [hθ]; push_cast; ring
   have k2 : cexp (2 * π * I / 3) ^ 2 * cexp (((-(π / 12) : ℝ) : ℂ) * I) =
       cexp (((-(π / 2) : ℝ) : ℂ) * I) * cexp (((θ : ℂ) * I)) * cexp (-((airyXi x : ℂ) * I)) := by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     simp only [← Complex.exp_add]
     conv_lhs => rw [← cexp_two_pi_shift]
     congr 1; rw [hθ]; push_cast; ring

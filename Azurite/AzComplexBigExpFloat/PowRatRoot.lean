@@ -87,7 +87,7 @@ theorem lnRatEncl_eCv (h0 : z.toComplex ≠ 0) : ECv (lnRatEncl z) (Real.log ‖
 theorem argRatEncl_eCv (h0 : z.toComplex ≠ 0) : ECv (argRatEncl z) (Complex.arg z.toComplex) := by
   have h := argEncl_eCv (isFinite_of_toVal_coe (toVal_ofAzInt z.num.re))
     (isFinite_of_toVal_coe (toVal_ofAzInt z.num.im)) (num_ne_zero h0)
-  rwa [num_eq_mul, Complex.arg_real_mul _ (den_pos z)] at h
+  rwa [num_eq_mul, Complex.arg_ofReal_mul (den_pos z) _] at h
 
 /-- The enclosures of the parts of `D z^(1/n)`. -/
 def rootEncl (sn : Bool) (z : AzGaussianRat) (n : ℕ) : ℕ → Encl :=

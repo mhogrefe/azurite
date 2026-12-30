@@ -331,7 +331,7 @@ lemma torus_induction (s : Set (GL n ℂ)) (one : 1 ∈ s)
       funext x
       apply Units.ext
       rw [CMTorus.diagonal_apply, Units.val_zpow_eq_zpow_val]
-      exact Complex.exp_int_mul _ _
+      exact Complex.exp_intCast_mul _ _
     dsimp only; rw [he]
     exact step h hh g _
   | zero =>

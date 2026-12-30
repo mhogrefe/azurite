@@ -91,7 +91,7 @@ theorem integral_cosh_mul_one_add_cosh {s ν : ℂ} (h : |ν.re| < s.re) :
       rw [Real.cosh_two_mul, Real.sinh_sq]; ring
     have e2 : (((2 * Real.cosh v) ^ 2 : ℝ) : ℂ) ^ (-s) = ((2 * Real.cosh v : ℝ) : ℂ) ^ (-2 * s) := by
       rw [ofReal_pow, sq_cpow (by rw [ofReal_re]; positivity)]; congr 1; ring
-    rw [e1, ofReal_mul 2⁻¹, mul_cpow_ofReal_nonneg (by norm_num) (by positivity), e2, ofReal_inv,
+    rw [e1, ofReal_mul 2⁻¹, ofReal_mul_cpow (by norm_num), e2, ofReal_inv,
       ofReal_ofNat, inv_cpow _ _ (by
         rw [show (2 : ℂ) = ((2 : ℝ) : ℂ) by norm_num, arg_ofReal_of_nonneg two_pos.le]
         exact Real.pi_pos.ne), cpow_neg 2, inv_inv]
@@ -404,8 +404,7 @@ theorem dlmf_10_43_22 {μ ν : ℂ} (h : |ν.re| < μ.re) {a : ℝ} (h1 : -1 < a
     linarith
   have hpow : (1 + (a : ℂ)) ^ (1 / 2 - μ) = ((1 - a ^ 2 : ℝ) : ℂ) ^ (-(1 / 2) * μ + 1 / 4) *
       (((1 + a) / (1 - a) : ℝ) : ℂ) ^ ((-μ + 1 / 2) / 2) := by
-    rw [show (-μ + 1 / 2) / 2 = -(1 / 2) * μ + 1 / 4 by ring, ← mul_cpow_ofReal_nonneg (by nlinarith)
-      (by positivity), ← ofReal_mul, show (1 - a ^ 2) * ((1 + a) / (1 - a)) = (1 + a) ^ 2 by
+    rw [show (-μ + 1 / 2) / 2 = -(1 / 2) * μ + 1 / 4 by ring, ← ofReal_mul_cpow (by nlinarith), ← ofReal_mul, show (1 - a ^ 2) * ((1 + a) / (1 - a)) = (1 + a) ^ 2 by
         field_simp; ring, ofReal_pow, sq_cpow (by rw [ofReal_re]; exact p1), ofReal_add, ofReal_one]
     congr 1; ring
   rw [hyp2F1Reg_eq_series _ _ _ hz, ferrersP, hpow, show ν - 1 / 2 + 1 = ν + 1 / 2 by ring,

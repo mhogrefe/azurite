@@ -139,7 +139,7 @@ lemma Fits.sub (i j : ι) (h : 1 ≤ d) : Fits d (X i - X j) := by
   · intro m
     apply le_trans _ (one_le_exp (zero_le_one.trans h))
     change ‖(AddMonoidAlgebra.coeff (X i - X j : MvPolynomial ι ℤ)) m‖ ≤ 1
-    rw [coeff_sub, coeff_X, coeff_X]
+    rw [MvPolynomial.coeff_sub, coeff_X, coeff_X]
     split_ifs <;> norm_num
 
 lemma Over.base (h : 1 ≤ d) (i : ι) : Over a d (a i) := by
@@ -176,7 +176,7 @@ lemma isolated_eval {p : Polynomial ℂ} {z : ℂ} {C : ℝ}
   rw [Multiset.map_const', Multiset.prod_replicate, ← s.natDegree_eq_card_roots,
     p.roots.prod_hom' (NormedField.toMulRingNorm ℂ) (fun w => z - w)] at h
   refine le_trans ?_ h
-  rw [← exp_nat_mul, exp_le_exp, mul_neg, neg_le_neg_iff]
+  rw [← exp_natCast_mul, exp_le_exp, mul_neg, neg_le_neg_iff]
   exact mul_le_mul_of_nonneg_right deg hC
 
 lemma Gap.near (ha : Gap a D M) {P} (h : P ≠ 0) (f : Fits d P) (hd : d ≤ D)

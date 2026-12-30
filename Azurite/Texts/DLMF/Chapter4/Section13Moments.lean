@@ -11,6 +11,7 @@ module
 
 public import Azurite.Texts.DLMF.Chapter1.Section13Primitive
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 @[expose] public section
 
@@ -70,7 +71,7 @@ theorem exp_wPath_sub {t : ℝ} (ht : |t| < π) :
 theorem gMom_wPath (n : ℕ) {t : ℝ} (ht : |t| < π) :
     lambertMomG n (wPath t) = ((lamA t ^ n : ℝ) : ℂ) := by
   have hs := sinc_pos_of_abs_lt ht
-  rw [lambertMomG, exp_wPath_sub ht, lamA, ← Real.exp_log hs, ← Real.exp_add, ← Real.exp_nat_mul,
+  rw [lambertMomG, exp_wPath_sub ht, lamA, ← Real.exp_log hs, ← Real.exp_add, ← Real.exp_natCast_mul,
     Real.exp_log hs]
   push_cast
   ring_nf
@@ -207,7 +208,7 @@ theorem integral_gMom_circle (n : ℕ) (L : ℝ) :
       simp [circleMap, R, exp_add, ofReal_exp]
     have hz0 : exp ((L : ℂ) + θ * I) ≠ 0 := exp_ne_zero _
     simp only [f, F, hz, smul_eq_mul, sub_zero, lambertMomG]
-    rw [mul_sub, exp_sub, exp_nat_mul ((L : ℂ) + θ * I) n]
+    rw [mul_sub, exp_sub, exp_natCast_mul n ((L : ℂ) + θ * I)]
     field_simp
     ring
   have hper : Function.Periodic f (2 * π) := fun θ => by

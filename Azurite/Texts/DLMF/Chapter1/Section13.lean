@@ -15,6 +15,7 @@ public import Mathlib.Tactic.Have
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import Mathlib.Topology.Algebra.Order.Floor
 
 @[expose] public section
 

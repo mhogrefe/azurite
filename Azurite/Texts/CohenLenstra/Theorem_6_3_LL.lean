@@ -199,14 +199,14 @@ theorem theorem_6_3_LL_prime {n s₁ s₂ t' : ℕ} (hn1 : 1 < n) (hs₁ : 0 < s
   -- valuations of `s` at primes of `s₁` and of `s₂`
   have hfac₁ : ∀ p ∈ s₁.primeFactors, s.factorization p = s₁.factorization p := by
     intro p hp
-    rw [hsdef, Nat.factorization_mul hs₁.ne' hs₂.ne', Finsupp.add_apply,
+    rw [hsdef, Nat.factorization_mul hs₁.ne' hs₂.ne', add_apply,
       Nat.factorization_eq_zero_of_not_dvd (n := s₂) (p := p) (fun hd => ?_), add_zero]
     have hp' := Nat.prime_of_mem_primeFactors hp
     exact hp'.one_lt.ne' (Nat.Coprime.eq_one_of_dvd
       (Nat.Coprime.coprime_dvd_left (Nat.dvd_of_mem_primeFactors hp) hcop) hd)
   have hfac₂ : ∀ q ∈ s₂.primeFactors, s.factorization q = s₂.factorization q := by
     intro q hq'
-    rw [hsdef, Nat.factorization_mul hs₁.ne' hs₂.ne', Finsupp.add_apply,
+    rw [hsdef, Nat.factorization_mul hs₁.ne' hs₂.ne', add_apply,
       Nat.factorization_eq_zero_of_not_dvd (n := s₁) (p := q) (fun hd => ?_), zero_add]
     have hq'' := Nat.prime_of_mem_primeFactors hq'
     exact hq''.one_lt.ne' (Nat.Coprime.eq_one_of_dvd

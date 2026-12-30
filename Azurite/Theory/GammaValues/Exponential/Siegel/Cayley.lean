@@ -22,6 +22,7 @@ public import Azurite.Theory.GammaValues.Exponential.Siegel.DomainAPI
 import Azurite.Theory.GammaValues.Exponential.Siegel.MatrixAnalytic
 import Azurite.Theory.GammaValues.Exponential.Siegel.ThetaAnalytic
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+import Mathlib.Analysis.Analytic.IsolatedZeros
 
 set_option linter.all false -- as in the upstream build
 

@@ -363,7 +363,7 @@ theorem erfcPhase_erfcPath {θ : ℝ} (hθ : θ ∈ Ioo (-π) π) :
     Real.cos_pos_of_mem_Ioo ⟨by linarith [hθ.1], by linarith [hθ.2]⟩
   have hr : 0 < (Real.cos (θ / 2) ^ 2)⁻¹ := by positivity
   have hw : Complex.exp (θ * Complex.I) = Complex.exp ((θ / 2 : ℝ) * Complex.I) ^ 2 := by
-    rw [← Complex.exp_nat_mul]; push_cast; ring_nf
+    rw [← Complex.exp_natCast_mul]; push_cast; ring_nf
   rw [erfcPhase, erfcPath, cpow_half_polar hr hθ, Real.sqrt_inv, Real.sqrt_sq hc.le, hw,
     Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin, Real.tan_eq_sin_div_cos]
   have hs := Real.sin_sq_add_cos_sq (θ / 2)

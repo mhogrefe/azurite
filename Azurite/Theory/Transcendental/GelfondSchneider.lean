@@ -299,7 +299,7 @@ theorem d_pow_mul_exp (ij : Fin q × Fin q) (k : ℕ) :
   have hd0 : (D.d : ℂ) ≠ 0 := by exact_mod_cast D.hd.ne'
   have hexp : Complex.exp (D.om q ij * (k * D.ℓ))
       = ((D.a : ℂ) / D.d) ^ ((ij.1 : ℕ) * k) * ((D.r : ℂ) / D.d) ^ ((ij.2 : ℕ) * k) := by
-    rw [← D.ha, ← D.hr, ← Complex.exp_nat_mul, ← Complex.exp_nat_mul, ← Complex.exp_add]
+    rw [← D.ha, ← D.hr, ← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul, ← Complex.exp_add]
     congr 1
     unfold om zb
     push_cast
@@ -909,7 +909,7 @@ theorem step_false {κ q T : ℕ} (hκ1 : 1 ≤ κ) (hq : q = 14 * κ) (hT : T =
         * ((D.K : ℝ) * (2 * q)) ^ s))) * D.Bc) := by
     gcongr
   have hexp : Real.exp ((q : ℝ) * (1 + ‖D.β‖) * R) = Real.exp (1 + ‖D.β‖) ^ (q * R) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring

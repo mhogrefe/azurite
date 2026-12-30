@@ -110,7 +110,7 @@ theorem exp_rat_mul (hx : AlgOver T (Complex.exp x)) (q : ℚ) : AlgOver T (Comp
   refine of_pow q.den_pos ?_
   have hd : (q.den : ℂ) ≠ 0 := by exact_mod_cast q.den_nz
   have h : Complex.exp (q * x) ^ q.den = Complex.exp x ^ q.num := by
-    rw [← Complex.exp_nat_mul, ← Complex.exp_int_mul]
+    rw [← Complex.exp_natCast_mul, ← Complex.exp_intCast_mul]
     congr 1
     rw [Rat.cast_def q]
     field_simp

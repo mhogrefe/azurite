@@ -91,7 +91,7 @@ private lemma antidiagonal_card_le_pow_sum {k : ℕ} (r : Fin k →₀ ℕ) :
     intros α β hαβ i
     have h₁ : α i ≤ r i := by
       have : (α + β) i = r i := by rw [hαβ]
-      simp [Finsupp.add_apply] at this; omega
+      simp [add_apply] at this; omega
     have h₂ : r i ≤ d := by
       by_cases hi : i ∈ r.support
       · rw [hd_def, Finsupp.sum, ← Finset.sum_erase_add _ _ hi]

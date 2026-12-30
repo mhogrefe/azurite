@@ -216,7 +216,7 @@ lemma card : (B.pivots g).card = B.k := by
       exact B.depend g _ i (fun j _ p => subset_span ⟨⟨j, by simpa⟩, rfl⟩)
     · exact span_mono (Set.range_comp_subset_range (Subtype.val : B.pivots g → _) M.col)
   have h : LinearIndependent ℚ v := B.indep g _ le_rfl
-  have eq := (M.rank_eq_finrank_span_cols).symm.trans M.rank_eq_finrank_span_row
+  have eq := M.finrank_span_range_col.trans M.rank_eq_finrank_span_row
   rw [e, finrank_span_eq_card h,
     finrank_span_eq_card (show LinearIndependent ℚ M.row from B.rank)] at eq
   simpa only [Fintype.card_coe, Fintype.card_fin] using eq

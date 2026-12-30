@@ -122,7 +122,7 @@ theorem dlmf_1_11_15 :
     push_cast
     ring
   refine ⟨hρ, ?_, ?_⟩
-  · rw [← exp_nat_mul, show ((2 : ℕ) : ℂ) * (2 * π * I / 3) = -2 * π * I / 3 + 2 * π * I by
+  · rw [← exp_natCast_mul, show ((2 : ℕ) : ℂ) * (2 * π * I / 3) = -2 * π * I / 3 + 2 * π * I by
       push_cast; ring, exp_add, exp_two_pi_mul_I, mul_one]
   · rw [hρ]
     have h3 : ((Real.sqrt 3 : ℝ) : ℂ) ^ 2 = 3 := by

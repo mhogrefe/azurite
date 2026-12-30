@@ -45,8 +45,8 @@ section rank
 variable [Field K] [Fintype n]
 
 theorem rank_add_le (A B : Matrix m n K) : (A + B).rank ≤ A.rank + B.rank := by
-  unfold rank
-  rw [mulVecLin_add]
+  rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin, ← finrank_range_mulVecLin,
+    mulVecLin_add]
   exact (Submodule.finrank_mono (LinearMap.range_add_le _ _)).trans
     (Submodule.finrank_add_le_finrank_add_finrank _ _)
 
@@ -60,7 +60,7 @@ theorem eq_zero (h : LowRank 0 A) : A = 0 := by
   classical
   have he : A.rank = 0 := by simpa [LowRank] using h
   have hf : A.mulVecLin = 0 :=
-    LinearMap.range_eq_bot.mp (Submodule.finrank_eq_zero.mp he)
+    LinearMap.range_eq_bot.mp (Submodule.finrank_eq_zero.mp ((finrank_range_mulVecLin A).trans he))
   apply Matrix.ext_of_mulVec_single
   intro i
   rw [zero_mulVec]

@@ -43,7 +43,7 @@ namespace Azurite.DLMF
 noncomputable def rootQ (q : ℕ) : ℂ := cexp (2 * π * I / q)
 
 theorem rootQ_pow (q n : ℕ) : rootQ q ^ n = cexp (((2 * π * n / q : ℝ) : ℂ) * I) := by
-  rw [rootQ, ← Complex.exp_nat_mul]
+  rw [rootQ, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring
@@ -265,7 +265,7 @@ theorem log_one_sub_exp {θ : ℝ} (h0 : 0 < θ) (h1 : θ < 2 * π) :
     rw [h22, Real.log_pow]
     push_cast
     ring
-  · rw [log_im, hrep, arg_real_mul _ hpos, arg_cos_add_sin_mul_I hφmem]
+  · rw [log_im, hrep, arg_ofReal_mul hpos _, arg_cos_add_sin_mul_I hφmem]
     simp
 
 /-! ### The cotangent sum -/

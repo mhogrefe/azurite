@@ -324,7 +324,7 @@ theorem flat_small (k : B.Slot) {n : ℕ} (hn : n ≤ B.ib) :
   let f (i : M.C.S) := (Complex.exp (M.β : ℂ) ^ x) ^ (M.C.wt i)
   have he (i : M.C.S) :
       ‖f i‖ = exp ((M.β : ℂ).re * x * M.C.wt i) := by
-    rw [mul_comm _ (M.C.wt i : ℝ), mul_comm _ (x : ℝ), Real.exp_nat_mul, Real.exp_nat_mul]
+    rw [mul_comm _ (M.C.wt i : ℝ), mul_comm _ (x : ℝ), Real.exp_natCast_mul, Real.exp_natCast_mul]
     simp [f, Complex.norm_exp]
   have h (i : M.C.S) : |(M.β : ℂ).re * x * M.C.wt i| ≤ tiny B M.D := by
     rw [abs_mul, abs_mul, abs_of_nonneg (show (0:ℝ) ≤ x by positivity),

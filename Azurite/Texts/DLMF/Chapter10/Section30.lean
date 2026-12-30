@@ -73,7 +73,7 @@ theorem half_I_mul_cpow_of_arg (ν : ℂ) {z : ℂ} (hz : z ≠ 0) :
   have hz' := half_mul_ne_zero hz
   have ha : arg (1 / 2 * z) = arg z := by
     rw [show (1 / 2 : ℂ) * z = ((1 / 2 : ℝ) : ℂ) * z by push_cast; ring]
-    exact arg_real_mul z (by norm_num)
+    exact arg_ofReal_mul (by norm_num) z
   constructor <;> intro h <;> rw [← ha] at h
   · rw [show 1 / 2 * (I * z) = I * (1 / 2 * z) by ring,
       cpow_def_of_ne_zero (mul_ne_zero I_ne_zero hz'), log_I_mul_of_arg hz' h,

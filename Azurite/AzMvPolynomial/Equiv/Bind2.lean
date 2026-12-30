@@ -17,7 +17,7 @@ public import Mathlib.Algebra.MvPolynomial.Monad
 @[expose] public section
 
 /-!
-# Equivalence: `AzMvPolynomial.bind₂` ↔ `MvPolynomial.bind₂`
+# Equivalence: `AzMvPolynomial.bind₂` ↔ `MvPolynomial.eval₂Hom · X`
 -/
 
 namespace Azurite
@@ -82,12 +82,12 @@ private theorem toMvPoly_foldl_bind₂
 -- ═══════════════════════════════════════════════════════════════════
 
 omit [NoZeroDivisors R] [DecidableEq R] in
-/-- Forward equivalence: `toMvPoly (p.bind₂ f)` agrees with `bind₂` applied
+/-- Forward equivalence: `toMvPoly (p.bind₂ f)` agrees with `eval₂Hom f X` applied
     to `toMvPoly p`, when `f` is a ring homomorphism. -/
 @[simp] theorem toMvPoly_bind₂  (f : R →+* MvPolynomial (Fin n) S)
     (p : AzMvPolynomial n R ord) :
     toMvPoly (p.bind₂ (fun r => AzMvPolynomial.ofMvPoly (f r))) =
-    (MvPolynomial.bind₂ f) (toMvPoly p) := by
+    (MvPolynomial.eval₂Hom f MvPolynomial.X) (toMvPoly p) := by
   show toMvPoly (p.terms.foldl (fun acc m => acc + m.bind₂ (fun r => ofMvPoly (f r))) 0) = _
   rw [← Array.foldl_toList, toMvPoly_foldl_bind₂ ]
   have hzero : toMvPoly (0 : AzMvPolynomial n S ord) = (0 : MvPolynomial (Fin n) S) :=
@@ -95,11 +95,14 @@ omit [NoZeroDivisors R] [DecidableEq R] in
   rw [hzero, zero_add]
   simp only [toMvPoly_monomial_bind₂ , toMvPoly_ofMvPoly]
   rw [toMvPoly_eq_list_sum]
-  have hsums := map_list_sum (MvPolynomial.bind₂ f)
+  have hsums := map_list_sum (MvPolynomial.eval₂Hom f MvPolynomial.X)
     (p.terms.toList.map Monomial.toMvPoly)
   rw [List.map_map] at hsums
   simp only [Function.comp_def] at hsums
-  simp only [Monomial.toMvPoly, MvPolynomial.bind₂_monomial] at hsums
+  have hmon (d : Fin n →₀ ℕ) (r : R) : MvPolynomial.eval₂Hom f MvPolynomial.X
+      (MvPolynomial.monomial d r) = f r * MvPolynomial.monomial d 1 := by
+    rw [MvPolynomial.eval₂Hom_monomial, MvPolynomial.monomial_eq, map_one, one_mul]
+  simp only [Monomial.toMvPoly, hmon] at hsums
   exact hsums.symm
 
 -- ═══════════════════════════════════════════════════════════════════
@@ -111,7 +114,7 @@ omit [NoZeroDivisors R] [DecidableEq R] in
     (p : MvPolynomial (Fin n) R) :
     (AzMvPolynomial.ofMvPoly p : AzMvPolynomial n R ord).bind₂
       (fun r => AzMvPolynomial.ofMvPoly (f r)) =
-    AzMvPolynomial.ofMvPoly ((MvPolynomial.bind₂ f) p) :=
+    AzMvPolynomial.ofMvPoly ((MvPolynomial.eval₂Hom f MvPolynomial.X) p) :=
   toMvPoly_injective (by rw [toMvPoly_bind₂ ]; simp only [toMvPoly_ofMvPoly])
 
 end Azurite

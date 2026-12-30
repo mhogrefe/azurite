@@ -203,8 +203,8 @@ theorem factorization_eq_succ_of_dvd_mul_prime {ω M p : ℕ}
     rw [Nat.factorization_mul hM0 hp.pos.ne'] at h3
     have h4 : p.factorization ℓ = 0 := by
       rw [Nat.Prime.factorization hp, Finsupp.single_apply,
-        ite_eq_right (fun h => hℓ h.symm)]
-    simp only [Finsupp.coe_add, Pi.add_apply] at h3
+        ite_eq_right hℓ]
+    simp only [FunLike.coe_add, Pi.add_apply] at h3
     omega
 
 /-- Exact `p`-valuation from exact integer divisibilities. -/

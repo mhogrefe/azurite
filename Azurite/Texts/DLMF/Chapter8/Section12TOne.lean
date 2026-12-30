@@ -59,14 +59,14 @@ theorem saddleSum_two_mul (J : ℕ) (w : ℂ) :
   rw [saddleSum, sum_range_even_odd_pair, Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum]
   congr 1
   · refine Finset.sum_congr rfl fun j _ => ?_
-    rw [saddleA_even, ← Complex.exp_nat_mul, show cexp (-(w / 2)) * _ * _ =
+    rw [saddleA_even, ← Complex.exp_natCast_mul, show cexp (-(w / 2)) * _ * _ =
       ((Real.sqrt (2 * π) / 2 : ℝ) : ℂ) * (BZ.stirlingCoeff j : ℂ) *
         (cexp (-(w / 2)) * cexp (j * -w)) by ring, ← Complex.exp_add]
     push_cast
     congr 2
     ring
   · refine Finset.sum_congr rfl fun j _ => ?_
-    rw [← Complex.exp_nat_mul, show cexp (-w) * ((saddleA (2 * j + 1) : ℂ) * cexp (j * -w)) =
+    rw [← Complex.exp_natCast_mul, show cexp (-w) * ((saddleA (2 * j + 1) : ℂ) * cexp (j * -w)) =
       (saddleA (2 * j + 1) : ℂ) * (cexp (-w) * cexp (j * -w)) by ring, ← Complex.exp_add]
     push_cast
     congr 2

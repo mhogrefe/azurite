@@ -220,7 +220,7 @@ theorem tendsto_real_mul_sector {a : ℝ} (ha : 0 < a) (ω : ℝ) :
   · filter_upwards [mem_inf_of_right (mem_principal_self _)] with z hz
     obtain ⟨hz0, harg⟩ := mem_closedSector_zero_iff.mp hz
     exact mem_closedSector_zero_iff.mpr ⟨mul_ne_zero (by exact_mod_cast ha.ne') hz0,
-      by rwa [Complex.arg_real_mul _ ha]⟩
+      by rwa [Complex.arg_ofReal_mul ha _]⟩
 
 /-- **DLMF 5.11.7**: `Γ(az + b) ∼ √(2π) e^{−az} (az)^{az+b−½}` as `z → ∞` in `|ph z| ≤ π − δ`,
 for fixed `a > 0` and `b ∈ ℂ` (principal powers). -/

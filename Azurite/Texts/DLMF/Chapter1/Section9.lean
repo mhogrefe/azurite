@@ -377,7 +377,7 @@ theorem dlmf_1_9_21 (x y : ℝ) (n : ℕ) :
 /-- **DLMF 1.9.22** (De Moivre's theorem): `cos nθ + i sin nθ = (cos θ + i sin θ)ⁿ`, `n ∈ ℤ`. -/
 theorem dlmf_1_9_22 (θ : ℝ) (n : ℤ) :
     (Real.cos (n * θ) : ℂ) + I * Real.sin (n * θ) = ((Real.cos θ : ℂ) + I * Real.sin θ) ^ n := by
-  rw [← dlmf_1_9_10, ← dlmf_1_9_10, ← exp_int_mul]
+  rw [← dlmf_1_9_10, ← dlmf_1_9_10, ← exp_intCast_mul]
   push_cast
   ring_nf
 

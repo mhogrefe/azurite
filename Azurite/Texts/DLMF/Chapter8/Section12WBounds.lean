@@ -204,7 +204,7 @@ theorem evalMonW_bound_right {m : EMon} (hm : Good1 m) :
     ring
   have hPle : P ≤ Real.sqrt (8 ^ (b + 1).natAbs * 4 ^ c) := Real.le_sqrt_of_sq_le hPsq
   have hηge : Real.exp (w.re / 2) ≤ ‖etaW w‖ := by
-    have h1 : Real.exp (w.re / 2) ^ 2 = x := by rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    have h1 : Real.exp (w.re / 2) ^ 2 = x := by rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
     exact le_of_sq_le_sq (by rw [h1]; exact hs1) hη0.le
   have hexp : Real.exp (-w.re / 2) = (Real.exp (w.re / 2))⁻¹ := by
     rw [← Real.exp_neg]; congr 1; ring

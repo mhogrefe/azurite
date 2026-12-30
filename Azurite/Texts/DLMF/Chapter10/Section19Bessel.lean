@@ -58,7 +58,7 @@ theorem hasDerivAt_debyeBesselW (ν : ℝ) (a c : ℂ) {s : ℝ}
     · rfl
     simp only [debyeBesselW, Function.comp_apply]
     rw [show (Real.exp (2 * s) : ℂ) = (Real.exp s : ℂ) ^ 2 by
-      rw [← Complex.ofReal_pow, ← Real.exp_nat_mul]; push_cast; ring_nf]
+      rw [← Complex.ofReal_pow, ← Real.exp_natCast_mul]; push_cast; ring_nf]
     have ha : a ≠ 0 := left_ne_zero_of_mul hz0
     have he : (Real.exp s : ℂ) ≠ 0 := by exact_mod_cast (Real.exp_pos s).ne'
     field_simp
@@ -115,7 +115,7 @@ theorem hasDerivAt_debyeODEW {ν : ℝ} {F : ℂ → ℂ}
     · rfl
     simp only [debyeODEW, Function.comp_apply]
     rw [show (Real.exp (2 * s) : ℂ) = (Real.exp s : ℂ) ^ 2 by
-      rw [← Complex.ofReal_pow, ← Real.exp_nat_mul]; push_cast; ring_nf]
+      rw [← Complex.ofReal_pow, ← Real.exp_natCast_mul]; push_cast; ring_nf]
     have ha : a ≠ 0 := left_ne_zero_of_mul hz0
     have he : (Real.exp s : ℂ) ≠ 0 := by exact_mod_cast (Real.exp_pos s).ne'
     field_simp

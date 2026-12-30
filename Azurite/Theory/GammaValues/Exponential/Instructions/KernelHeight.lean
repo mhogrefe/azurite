@@ -49,7 +49,7 @@ theorem Arith.Emb.Budget.exists_factorial (D : ℕ) :
       v.abv n ≤ exp (v.arch (D * log D)) := by
     rw [← Int.cast_natCast]
     apply v.abv_intCast_le
-    rw [Int.cast_natCast, abs_of_nonneg (by positivity), Real.exp_nat_mul]
+    rw [Int.cast_natCast, abs_of_nonneg (by positivity), Real.exp_natCast_mul]
     exact le_trans (by exact_mod_cast hn.trans (Nat.factorial_le_pow D))
       (pow_le_pow_left₀ (Nat.cast_nonneg (α := ℝ) D) (Real.le_exp_log _) _)
   refine ⟨_, (Budget.arch ha).sub_log (fun v => hb v D.factorial le_rfl), ?_⟩

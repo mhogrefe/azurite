@@ -236,8 +236,7 @@ theorem selbergF_cons {a b c : ℂ} (x : ℝ) (s : Fin n → ℝ) :
     selbergF a b c (Fin.cons x s : Fin (n + 1) → ℝ) =
       (x : ℂ) ^ (a - 1) * ((1 - x : ℝ) : ℂ) ^ (b - 1) * consE c s x * selbergF a b c s := by
   rw [selbergF, selbergF, jacobiWeight_cons, vandermondeDelta_cons, abs_mul, abs_prod,
-    Complex.ofReal_mul, Complex.mul_cpow_ofReal_nonneg (prod_nonneg fun _ _ => abs_nonneg _)
-      (abs_nonneg _), ofReal_prod_cpow _ (fun _ _ => abs_nonneg _), consE]
+    Complex.ofReal_mul, Complex.ofReal_mul_cpow (prod_nonneg fun _ _ => abs_nonneg _), ofReal_prod_cpow _ (fun _ _ => abs_nonneg _), consE]
   ring
 
 theorem midProd_cons (k : ℕ) (x : ℝ) (s : Fin n → ℝ) :

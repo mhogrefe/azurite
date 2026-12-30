@@ -335,7 +335,7 @@ theorem axisPoint_spec {k : ℤ} (hk : k = 0 ∨ k = 1 ∨ k = -1 ∨ k = 2 ∨ 
     rw [Complex.exp_add, ← Complex.ofReal_exp, Real.exp_log hs0]
     congr 1
     rw [show ((κ * (Real.pi / 2) : ℝ) : ℂ) * Complex.I = (κ : ℂ) * (Real.pi / 2 * Complex.I) by push_cast; ring,
-      Complex.exp_int_mul, Complex.exp_pi_div_two_mul_I]
+      Complex.exp_intCast_mul, Complex.exp_pi_div_two_mul_I]
   unfold axisPoint
   rcases hk with rfl | rfl | rfl | rfl | rfl
   · refine ⟨hs, rfl, ?_⟩
@@ -405,7 +405,7 @@ theorem exactAxisPow?_spec {k : ℤ} (hk : k = 0 ∨ k = 1 ∨ k = -1 ∨ k = 2 
         cases (oddForm u).1 <;> push_cast <;> ring
       refine ⟨z1, z2, ne0 hz0, ?_⟩
       dsimp only
-      rw [hz, ← Complex.exp_int_mul, hnv]
+      rw [hz, ← Complex.exp_intCast_mul, hnv]
       push_cast; rfl
     · rw [ite_eq_right hE] at hb
       obtain ⟨r, hr, rfl⟩ := Option.map_eq_some_iff.mp hb

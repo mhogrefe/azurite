@@ -150,9 +150,9 @@ open MvPolynomial in
 /-- If the coefficients of generators of the ideal of `x` over Qbar are fixed by `k`,
 then `x` and `k ∘ x` have the same ideal. -/
 private lemma ker_eq (x : X → ℂ) (k : Arch) {S : Finset (MvPolynomial X qbar)}
-    (hS : Ideal.span (S : Set (MvPolynomial X qbar)) = RingHom.ker (aeval (R := qbar) x))
+    (hS : Ideal.span (S : Set (MvPolynomial X qbar)) = RingHom.ker (aeval (R := qbar) x).toRingHom)
     (hk : ∀ Q ∈ S, ∀ m ∈ Q.support, k (Q.coeff m) = Q.coeff m) :
-    RingHom.ker (aeval (R := qbar) x) = RingHom.ker (aeval (R := qbar) (k ∘ x)) := by
+    RingHom.ker (aeval (R := qbar) x).toRingHom = RingHom.ker (aeval (R := qbar) (k ∘ x)).toRingHom := by
   let κ := k.restrictNormal qbar
   have fixκ (Q) (hQ : Q ∈ S) (m) (hm : m ∈ Q.support) : κ (Q.coeff m) = Q.coeff m :=
     Subtype.ext ((AlgEquiv.restrictNormal_commutes k qbar _).trans (hk Q hQ m hm))
@@ -162,8 +162,9 @@ private lemma ker_eq (x : X → ℂ) (k : Arch) {S : Finset (MvPolynomial X qbar
     rw [coeff_map, coeff_map]
     exact κ.apply_symm_apply _
   ext P
-  conv_rhs => rw [RingHom.mem_ker, ← inv P, aeval_map_restrict, map_eq_zero_iff _ k.injective,
-    ← RingHom.mem_ker]
+  change _ ↔ aeval (k ∘ x) P = 0
+  conv_rhs => rw [← inv P, aeval_map_restrict, map_eq_zero_iff _ k.injective]
+  change _ ↔ MvPolynomial.map (κ.symm : qbar →+* qbar) P ∈ RingHom.ker (aeval (R := qbar) x).toRingHom
   rw [← hS]
   refine ⟨map_mem_span κ.symm fun Q hQ m hm => κ.symm_apply_eq.mpr (fixκ Q hQ m hm).symm,
     fun hP => ?_⟩
@@ -173,9 +174,9 @@ private lemma ker_eq (x : X → ℂ) (k : Arch) {S : Finset (MvPolynomial X qbar
 open MvPolynomial in
 /-- Two finite tuples with the same ideal over K are conjugate over K. -/
 private lemma exists_algEquiv_of_ker {K : Type} [Field K] [Algebra K ℂ] [Finite X]
-    (x y : X → ℂ) (ker : RingHom.ker (aeval (R := K) x) = RingHom.ker (aeval (R := K) y)) :
+    (x y : X → ℂ) (ker : RingHom.ker (aeval (R := K) x).toRingHom = RingHom.ker (aeval (R := K) y).toRingHom) :
     ∃ g : ℂ ≃ₐ[K] ℂ, ∀ i, g (x i) = y i := by
-  let A := MvPolynomial X K ⧸ RingHom.ker (aeval (R := K) x)
+  let A := MvPolynomial X K ⧸ RingHom.ker (aeval (R := K) x).toRingHom
   have : Algebra.FiniteType K A := .of_surjective _ (Ideal.Quotient.mkₐ_surjective K _)
   let f₂ : A →ₐ[K] ℂ := (Ideal.kerLiftAlg (aeval (R := K) y)).comp
     (Ideal.quotientEquivAlgOfEq K ker).toAlgHom
@@ -184,8 +185,10 @@ private lemma exists_algEquiv_of_ker {K : Type} [Field K] [Algebra K ℂ] [Finit
   obtain ⟨g, hg⟩ := conjugate_embeddings (Ideal.kerLiftAlg_injective (aeval (R := K) x)) i₂
   refine ⟨g, fun i => ?_⟩
   have h := hg (Ideal.Quotient.mk _ (MvPolynomial.X i))
-  rw [Ideal.kerLiftAlg_mk, aeval_X, AlgHom.comp_apply] at h
-  simpa [Ideal.quotientEquivAlgOfEq_mk, Ideal.kerLiftAlg_mk] using h
+  rw [Ideal.kerLiftAlg_mk, aeval_X] at h
+  change g (x i) = Ideal.kerLiftAlg (aeval (R := K) y)
+    (Ideal.quotientEquivAlgOfEq K ker (Ideal.Quotient.mk _ (MvPolynomial.X i))) at h
+  exact h.trans (aeval_X y i)
 
 /-- On the given tuple, τ can be replaced by σ after an element of
 Aut(ℂ/Qbar), as long as tags at σ and τ pair nontrivially. -/
@@ -193,7 +196,7 @@ public theorem tagged [Finite X] (x : X → ℂ) :
     ∃ t : Tags, ∀ σ τ : Arch, t.Pair σ τ →
       ∃ g : Arch, Fix g ∧ ∀ i, σ (g (x i)) = τ (x i) := by
   classical
-  obtain ⟨S, hS⟩ : (RingHom.ker (MvPolynomial.aeval (R := qbar) x)).FG :=
+  obtain ⟨S, hS⟩ : (RingHom.ker (MvPolynomial.aeval (R := qbar) x).toRingHom).FG :=
     IsNoetherian.noetherian _
   let C : Set ℂ := ⋃ P ∈ S, (fun m => (P.coeff m : ℂ)) '' P.support
   have : Finite C := (S.finite_toSet.biUnion fun P _ => P.support.finite_toSet.image _).to_subtype
@@ -303,7 +306,7 @@ lemma batch_size (w : Place) (i : Shelf t X n) :
   rw [batch, map_mul]
   refine mul_le_mul_of_nonneg_left ?_ (w.abv.nonneg _)
   rw [tpow_apply, map_prod]
-  simpa [Real.exp_nat_mul] using Finset.prod_le_prod₀ (s := Finset.univ)
+  simpa [Real.exp_natCast_mul] using Finset.prod_le_prod₀ (s := Finset.univ)
     (fun k _ => w.abv.nonneg (x (Function.invFun wordType i.2 k)))
     (fun _ _ => w.le_exp_lmax ..)
 

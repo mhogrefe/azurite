@@ -41,7 +41,7 @@ namespace Azurite.DLMF
 
 theorem exp_two_pi_I_div_pow (n k : ℕ) :
     exp (2 * π * I / n) ^ k = exp (2 * π * I * k / n) := by
-  rw [← exp_nat_mul]
+  rw [← exp_natCast_mul]
   ring_nf
 
 /-- If `βⁿ = c`, then `zⁿ − c = ∏_{k=0}^{n−1} (z − β e^{2πik/n})`. -/
@@ -89,7 +89,7 @@ theorem dlmf_1_11_iv_neg_one {n : ℕ} (hn : 0 < n) :
     (∀ z : ℂ, z ^ n + 1 = 0 ↔ ∃ k < n, z = exp ((2 * k + 1) * π * I / n)) ∧
     Set.InjOn (fun k : ℕ => exp ((2 * k + 1) * π * I / n)) (Set.Iio n) := by
   have hβ : exp (π * I / n) ^ n = -1 := by
-    rw [← exp_nat_mul, show (n : ℂ) * (π * I / n) = π * I by
+    rw [← exp_natCast_mul, show (n : ℂ) * (π * I / n) = π * I by
       field_simp [Nat.cast_ne_zero.mpr hn.ne'], exp_pi_mul_I]
   have heq : ∀ k : ℕ, exp (π * I / n) * exp (2 * π * I * k / n) =
       exp ((2 * k + 1) * π * I / n) := fun k => by
@@ -123,7 +123,7 @@ theorem dlmf_1_11_23 {n : ℕ} (hn : 0 < n) (a b : ℝ) :
   set β : ℂ := (R ^ ((n : ℝ)⁻¹) : ℝ) * exp (α / n * I) with hβdef
   have hβ : β ^ n = a + b * I := by
     rw [hβdef, mul_pow, ← ofReal_pow, Real.rpow_inv_natCast_pow (Real.sqrt_nonneg _) hn.ne',
-      ← exp_nat_mul, show (n : ℂ) * (α / n * I) = α * I by field_simp]
+      ← exp_natCast_mul, show (n : ℂ) * (α / n * I) = α * I by field_simp]
     have := norm_mul_exp_arg_mul_I ((a : ℂ) + b * I)
     rw [hR] at this
     exact this

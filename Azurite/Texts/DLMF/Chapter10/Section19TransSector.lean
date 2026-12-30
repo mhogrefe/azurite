@@ -45,10 +45,10 @@ noncomputable def transT1 (L a : ℂ) (n : ℕ) : ℂ :=
 /-! ### The principal picture -/
 
 theorem norm_cexp_div_three (L : ℂ) : ‖cexp (L / 3)‖ ^ 3 = ‖cexp L‖ := by
-  rw [← norm_pow, ← Complex.exp_nat_mul]; congr 2; push_cast; ring
+  rw [← norm_pow, ← Complex.exp_natCast_mul]; congr 2; push_cast; ring
 
 theorem norm_cexp_neg_two_thirds (L : ℂ) : ‖cexp (-(2 * L / 3))‖ = ‖cexp (L / 3)‖⁻¹ ^ 2 := by
-  rw [← norm_inv, ← norm_pow, ← Complex.exp_neg, ← Complex.exp_nat_mul]; congr 2; push_cast; ring
+  rw [← norm_inv, ← norm_pow, ← Complex.exp_neg, ← Complex.exp_natCast_mul]; congr 2; push_cast; ring
 
 theorem cexp_transW {L a : ℂ} (h : 1 + a * cexp (-(2 * L / 3)) ≠ 0) :
     cexp (transW L a) = cexp L + a * cexp (L / 3) := by
@@ -96,14 +96,14 @@ theorem hankelH1L_neg_shift (μ : ℂ) {z : ℂ} (hz : z ≠ 0) :
   simp
 
 theorem cexp_pi_div_three_cube : cexp (π * I / 3) ^ 3 = -1 := by
-  rw [← Complex.exp_nat_mul]; push_cast; rw [show 3 * (π * I / 3) = π * I by ring, exp_pi_mul_I]
+  rw [← Complex.exp_natCast_mul]; push_cast; rw [show 3 * (π * I / 3) = π * I by ring, exp_pi_mul_I]
 
 theorem cexp_neg_two_pi_div_three : cexp (-(2 * π * I / 3)) = -cexp (π * I / 3) := by
   rw [show -(2 * π * I / 3) = π * I / 3 - π * I by ring, Complex.exp_sub, exp_pi_mul_I]; ring
 
 theorem cexp_neg_pi_div_three : cexp (-(π * I / 3)) = -cexp (π * I / 3) ^ 2 := by
   rw [show -(π * I / 3) = ((2 : ℕ) : ℂ) * (π * I / 3) - π * I by push_cast; ring, Complex.exp_sub,
-    Complex.exp_nat_mul, exp_pi_mul_I]; ring
+    Complex.exp_natCast_mul, exp_pi_mul_I]; ring
 
 /-- **10.19.9 (`H⁽¹⁾`) for `½π + δ ≤ ph ν ≤ 3π/2 − δ`** on the log surface. -/
 theorem transH1L_upper {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ π / 2) (a : ℂ) (n : ℕ) :
@@ -166,7 +166,7 @@ theorem transH1L_upper {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ π / 2) (a : ℂ
     rw [hW, hw, hν, hankelH1L_neg_shift μ hz]
   -- the expansion
   have hpow : ∀ k : ℕ, μ ^ (2 * k / 3 : ℂ) = cexp (2 * k * L / 3) * ω ^ k := fun k => by
-    rw [cpow_def_of_ne_zero (Complex.exp_ne_zero _), hlog, ← Complex.exp_nat_mul,
+    rw [cpow_def_of_ne_zero (Complex.exp_ne_zero _), hlog, ← Complex.exp_natCast_mul,
       ← Complex.exp_add]
     congr 1; simp only [L']; ring
   have hcb' : μ ^ (1 / 3 : ℂ) = cexp (L / 3) * -u ^ 2 := by

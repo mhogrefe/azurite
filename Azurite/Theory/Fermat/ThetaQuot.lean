@@ -201,7 +201,7 @@ theorem exists_growth [DecidableEq J] (a v : J → Idx N → ℂ) (c : ℂ) :
   have hcg := Nat.le_ceil (G + 2 * n * C * R ^ 2 + 2 * n * C)
   have hz2 : (0 : ℝ) ≤ ‖z‖ ^ 2 := by positivity
   have hpow : β z ^ n = C ^ n * Real.exp (n * (C * (R + ‖z‖) ^ 2)) := by
-    rw [hβdef, mul_pow, ← Real.exp_nat_mul]
+    rw [hβdef, mul_pow, ← Real.exp_natCast_mul]
   have hsq : (R + ‖z‖) ^ 2 ≤ 2 * R ^ 2 + 2 * ‖z‖ ^ 2 := by nlinarith [sq_nonneg (R - ‖z‖)]
   have hmain : (‖c‖ + n + 1) * β z ^ n
       ≤ Real.exp ((⌈G + 2 * n * C * R ^ 2 + 2 * n * C⌉₊ : ℝ) * (1 + ‖z‖ ^ 2)) := by

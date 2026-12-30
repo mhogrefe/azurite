@@ -108,7 +108,7 @@ private theorem row [DecidableEq ι]
   rcases i with _ | i
   · exact (hi ⟨none, rfl⟩).elim
   obtain ⟨d, hd, hd', e, he, eq⟩ := chart.express i
-  simp only [← exp_nat_mul, ← exp_int_mul, ← exp_sum] at eq
+  simp only [← exp_natCast_mul, ← exp_intCast_mul, ← exp_sum] at eq
   obtain ⟨m, hm⟩ := exp_eq_exp_iff_exists_int.mp eq
   refine ⟨d, fun j => j.elim m e, hd, hd', ?_, ?_, fun j hj => (hi ⟨j, hj⟩).elim⟩
   · rintro (_ | j)
@@ -135,8 +135,8 @@ private theorem row [DecidableEq ι]
 
 private theorem power_lift (z : ℂ) (v : ℤ) (n : ℕ) :
     exp ((z + τ * v) / 2 ^ n) ^ (2 ^ n : ℕ) = exp z := by
-  rw [← exp_nat_mul, Nat.cast_pow, Nat.cast_ofNat, mul_div_cancel₀ _ (pow_ne_zero _ (by norm_num)),
-    exp_add, mul_comm τ, exp_int_mul, exp_tatePeriod, one_zpow, mul_one]
+  rw [← exp_natCast_mul, Nat.cast_pow, Nat.cast_ofNat, mul_div_cancel₀ _ (pow_ne_zero _ (by norm_num)),
+    exp_add, mul_comm τ, exp_intCast_mul, exp_tatePeriod, one_zpow, mul_one]
 
 private theorem positive_lift (u : ℤ) (n : ℕ) :
     ∃ (t : ℕ) (w : ℤ), u = t + 2 ^ n * w :=
@@ -166,13 +166,13 @@ private theorem pivot_shift (chart : Chart F Y J H) (period : L none = τ) :
   refine ⟨σ, ?_⟩
   rintro (_ | j)
   · rw [show col J none = none from rfl, period, he, hc _ ((pow _).trans exp_tatePeriod),
-      ← exp_nat_mul]
+      ← exp_natCast_mul]
     refine (exp_eq_exp_iff_exists_int.mpr ⟨2 ^ b * q * w, ?_⟩).symm
     push_cast
     unfold tatePeriod
     field_simp
     ring
-  · rw [show col J (some j) = some j.val from rfl, hz j, ← exp_nat_mul, ← exp_add]
+  · rw [show col J (some j) = some j.val from rfl, hz j, ← exp_natCast_mul, ← exp_add]
     congr 1
     push_cast
     ring
@@ -198,8 +198,8 @@ private theorem full_shift (mem : ∀ i, exp (L i) ∈ F) {p : ℕ}
     exact σ.commutes ⟨_, mem i⟩
   · have prod {z : ℂ} {v : B → ℂ} (h : (p : ℂ) * z = ∑ j, (W i j : ℂ) * v j) :
         exp (z / 2 ^ d) ^ m = ∏ j, exp (v j / 2 ^ (k + d)) ^ (W i j) := by
-      rw [← exp_nat_mul]
-      simp only [← exp_int_mul, ← exp_sum, div_eq_mul_inv, ← mul_assoc,
+      rw [← exp_natCast_mul]
+      simp only [← exp_intCast_mul, ← exp_sum, div_eq_mul_inv, ← mul_assoc,
         ← Finset.sum_mul, ← h, eq, pow_add]
       push_cast
       field_simp
@@ -436,7 +436,7 @@ private lemma propagate (L : Logs S z y n) {J : Type} [Fintype J]
   have prod (D) :
       exp ((∑ j, (v j : ℂ) * L.L D (i j)) / 2 ^ d) =
         ∏ j, exp (L.L D (i j) / 2 ^ d) ^ v j := by
-    simp only [Finset.sum_div, mul_div_assoc, exp_sum, exp_int_mul]
+    simp only [Finset.sum_div, mul_div_assoc, exp_sum, exp_intCast_mul]
   rw [prod]
   simp_rw [← eq, ← map_zpow₀, ← map_prod, ← prod, h]
   simp

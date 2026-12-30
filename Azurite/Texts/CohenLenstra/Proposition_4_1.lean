@@ -81,13 +81,13 @@ private theorem factorization_e_eq (t : ℕ) (ht2 : ¬ Odd t) {p : ℕ}
     Nat.factorization_mul two_ne_zero (Finset.prod_ne_zero_iff.mpr
       fun d _ => pow_ne_zero _ (Nat.succ_ne_zero d)),
     Nat.factorization_prod fun d _ => pow_ne_zero _ (Nat.succ_ne_zero d)]
-  simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.finsetSum_apply]
+  simp only [FunLike.coe_add, Pi.add_apply, sum_apply]
   congr 1
   · rw [Nat.Prime.factorization Nat.prime_two, Finsupp.single_apply]
-    exact if_congr eq_comm rfl rfl
   · refine Finset.sum_congr rfl fun d hd => ?_
     rw [Nat.Prime.factorization_pow (Finset.mem_filter.mp hd).2,
       Finsupp.single_apply]
+    exact if_congr eq_comm rfl rfl
 
 /-- For even `t ≠ 0` and an odd prime `p`:
 `v_p(e t) = v_p(t) + 1` if `p − 1 ∣ t`, and `0` otherwise. -/

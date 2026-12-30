@@ -54,7 +54,7 @@ variable {x y z : p.C}
 
 /-- Sole log-letter integral. -/
 def logPath (q : πpath x y) : ℂ :=
-  iteratedIntegral (q.map p.equiv) [poleForm p.punct false]
+  iteratedIntegral (q.map p.equiv.toContinuousMap) [poleForm p.punct false]
 
 lemma hol_short (hn : 1 ≤ n) (q : πpath x y) :
     (hol n q).val [false] = logPath q := by
@@ -64,7 +64,8 @@ lemma hol_short (hn : 1 ≤ n) (q : πpath x y) :
 
 lemma logPath_trans (q : πpath x y) (r : πpath y z) :
     logPath (q.trans r) = logPath q + logPath r := by
-  simp [logPath, single_trans]
+  rw [logPath, πpath.map_trans]
+  exact single_trans _ _ _
 
 @[simp] lemma logPath_refl : logPath (.refl x) = 0 := by simp [logPath]
 
@@ -243,8 +244,12 @@ lemma hol_rep {x y : p.C} (q : πpath x y) {k : ℕ} (h : k ≤ n) :
   change _ * (p.series n).app q _ = _
   rw [p.series_app, holonomy_apply _ _ (show (Bound.fin n).Allows
     (List.replicate k false).length by rw [List.length_replicate]; exact h)]
-  have e := (holonomy_shuffle (poleForm p.punct) (q.map p.equiv)).factorial_mul_replicate false k
-  simpa [holonomy_apply, logPath] using e
+  have e := (holonomy_shuffle (poleForm p.punct) (q.map p.equiv.toContinuousMap)).factorial_mul_replicate false k
+  have h1 (l : List Bool) := holonomy_apply (b := .top) (poleForm p.punct)
+    (q.map p.equiv.toContinuousMap) (l := l) trivial
+  change _ = iteratedIntegral _ ([false].map (poleForm p.punct)) ^ k
+  rw [← h1, ← h1]
+  exact e
 
 variable [DecidableEq ι]
 

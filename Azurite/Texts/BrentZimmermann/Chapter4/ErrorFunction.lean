@@ -372,7 +372,7 @@ theorem erfcTermMag_le {x : ℝ} (hx : 0 < x) {j : ℕ} (hj : 1 ≤ j) :
         rw [div_le_div_iff₀ (by positivity) (exp_pos 1)]
         nlinarith [exp_pos 1]
     _ = exp (-(j : ℝ)) := by
-        rw [one_div, inv_pow, ← Real.exp_nat_mul, mul_one, exp_neg]
+        rw [one_div, inv_pow, ← Real.exp_natCast_mul, mul_one, exp_neg]
 
 /-! ### Algorithm 4.2 `Erf`: the bookkeeping -/
 
@@ -396,12 +396,12 @@ theorem erfSeriesTerm_le_two_pow {x : ℝ} (hx : 0 < x) {j : ℕ} (hj : 1 ≤ j)
     _ = exp (-(j * (Real.log j - 2 * Real.log x - 1))) := by
         have hxe : x ^ (2 * j) = exp (((2 * j : ℕ) : ℝ) * Real.log x) := by
           conv_lhs => rw [← Real.exp_log hx]
-          rw [← Real.exp_nat_mul]
+          rw [← Real.exp_natCast_mul]
         have hje : ((j : ℝ) / exp 1) ^ j = exp ((j : ℝ) * (Real.log j - 1)) := by
           have : (j : ℝ) / exp 1 = exp (Real.log j - 1) := by
             rw [Real.exp_sub, Real.exp_log hj0]
           conv_lhs => rw [this]
-          rw [← Real.exp_nat_mul]
+          rw [← Real.exp_natCast_mul]
         rw [hxe, hje, ← Real.exp_sub]
         congr 1
         push_cast

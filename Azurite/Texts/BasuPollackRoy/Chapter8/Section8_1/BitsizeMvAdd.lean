@@ -48,7 +48,7 @@ theorem MvPolynomial.bitsize_coeff_add_le {σ : Type _}
     (hQ : ∀ m, (Q.coeff m).natAbs.size ≤ τ) :
     ∀ m, ((P + Q).coeff m).natAbs.size ≤ τ + 1 := by
   intro m
-  rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+  rw [AddMonoidAlgebra.coeff_add, add_apply]
   exact Int.size_add_le _ _ τ (hP m) (hQ m)
 
 end Azurite.BPR

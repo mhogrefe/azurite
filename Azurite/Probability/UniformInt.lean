@@ -215,7 +215,7 @@ theorem isMode_iff (h : a ≤ b) (k : ℤ) : IsMode (uniformIcc a b) k ↔ a ≤
     by_contra hout
     have := hk a
     rw [measure_singleton, measure_singleton, ite_eq_left ⟨le_refl a, h⟩, ite_eq_right hout] at this
-    exact hn (le_zero_iff.mp this)
+    exact hn (nonpos_iff_eq_zero.mp this)
   · intro hk y
     rw [measure_singleton, measure_singleton, ite_eq_left hk]
     split_ifs <;> simp

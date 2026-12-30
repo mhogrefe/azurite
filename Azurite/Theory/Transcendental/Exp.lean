@@ -15,6 +15,7 @@ public import Mathlib.RingTheory.Localization.Integral
 public import Mathlib.Topology.Algebra.Order.Floor
 public import Mathlib.Data.Nat.Prime.Infinite
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.Nat.Prime.Int
 
 @[expose] public section
 
@@ -80,7 +81,7 @@ theorem aeval_exp_one_ne_zero {Q : ℤ[X]} (hQ0 : Q.eval 0 ≠ 0) : aeval (Real.
     rw [← h]
     refine sum_congr rfl fun k _ => ?_
     simp only [zsmul_eq_mul, Complex.ofReal_mul, Complex.ofReal_intCast, Complex.ofReal_pow,
-      Complex.ofReal_exp, Complex.ofReal_one, ← Complex.exp_nat_mul, mul_one]
+      Complex.ofReal_exp, Complex.ofReal_one, ← Complex.exp_natCast_mul, mul_one]
   have hsum' : (Q.coeff 0 : ℂ)
       + ∑ k ∈ range n, (Q.coeff (k + 1) : ℂ) * Complex.exp ((k : ℂ) + 1) = 0 := by
     rw [sum_range_succ', Nat.cast_zero, Complex.exp_zero, mul_one, add_comm] at hsum
@@ -170,7 +171,7 @@ theorem transcendental_exp_nat {m : ℕ} (hm : 0 < m) : Transcendental ℚ (Real
   intro h
   apply transcendental_exp_one
   refine IsAlgebraic.of_pow hm ?_
-  rwa [← Real.exp_nat_mul, mul_one]
+  rwa [← Real.exp_natCast_mul, mul_one]
 
 /-- `e^q` is transcendental for every nonzero rational `q`. -/
 theorem transcendental_exp_rat {q : ℚ} (hq : q ≠ 0) : Transcendental ℚ (Real.exp q) := by
@@ -178,7 +179,7 @@ theorem transcendental_exp_rat {q : ℚ} (hq : q ≠ 0) : Transcendental ℚ (Re
   have hnum : q.num ≠ 0 := Rat.num_ne_zero.mpr hq
   have h1 : IsAlgebraic ℚ (Real.exp q.num) := by
     have := h.pow q.den
-    rwa [← Real.exp_nat_mul, show (q.den : ℝ) * q = (q.num : ℝ) by
+    rwa [← Real.exp_natCast_mul, show (q.den : ℝ) * q = (q.num : ℝ) by
       rw [mul_comm]; exact_mod_cast Rat.mul_den_eq_num q] at this
   have hm : 0 < q.num.natAbs := Int.natAbs_pos.mpr hnum
   apply transcendental_exp_nat hm

@@ -50,7 +50,7 @@ theorem halfOrder_mul_ne_zero (n : ℕ) {z : ℂ} (hz : z ≠ 0) : ((n : ℂ) + 
   rw [← ofReal_halfOrder]; exact mul_ne_zero (ofReal_ne_zero.2 (halfOrder_pos n).ne') hz
 
 theorem halfOrder_mul_mem_slitPlane (n : ℕ) {z : ℂ} (hz : z ∈ slitPlane) : ((n : ℂ) + 1 / 2) * z ∈ slitPlane := by
-  rw [← ofReal_halfOrder, mem_slitPlane_iff_arg, arg_real_mul z (halfOrder_pos n)]
+  rw [← ofReal_halfOrder, mem_slitPlane_iff_arg, arg_ofReal_mul (halfOrder_pos n) z]
   exact ⟨(mem_slitPlane_iff_arg.1 hz).1, mul_ne_zero (ofReal_ne_zero.2 (halfOrder_pos n).ne') (slitPlane_ne_zero hz)⟩
 
 /-- `√(½π/((n + ½)z)) = π^{1/2}/((2n + 1)z)^{1/2}`. -/

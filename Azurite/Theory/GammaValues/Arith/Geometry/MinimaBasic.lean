@@ -19,6 +19,7 @@ module
 
 public import Azurite.Theory.GammaValues.Arith.Geometry.Minima
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.Data.Set.Finite.Lemmas
 
 set_option linter.all false -- as in the upstream build
 

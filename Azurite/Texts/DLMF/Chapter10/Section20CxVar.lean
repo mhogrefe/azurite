@@ -146,7 +146,7 @@ theorem arg_radArc {r₀ r₁ θ₀ : ℝ} (h0 : 0 < r₁) (h : r₁ ≤ r₀) (
     (t : ℝ) : arg (radArc r₀ r₁ θ₀ t) = pathTheta θ₀ t := by
   obtain ⟨a, b⟩ := pathTheta_mem hθ t
   have hρ := (pathRho_mem h t).1
-  rw [radArc, Complex.arg_real_mul _ (by linarith), Complex.exp_mul_I,
+  rw [radArc, Complex.arg_ofReal_mul (by linarith) _, Complex.exp_mul_I,
     Complex.arg_cos_add_sin_mul_I ⟨by linarith [Real.pi_pos], by linarith⟩]
 
 theorem st_deriv_of_one_lt {t : ℝ} (ht : 1 < t) : deriv Real.smoothTransition t = 0 := by

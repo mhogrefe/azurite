@@ -139,6 +139,6 @@ theorem proposition_8_16 (M : Matrix (Fin n) (Fin n) (MvPolynomial (Fin k) ℤ))
       rw [Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin]; exact not_le.mp hi
     rw [hzero]
     refine ⟨by rw [MvPolynomial.totalDegree_zero]; exact Nat.zero_le _, fun r => ?_⟩
-    rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]; exact Nat.zero_le _
+    rw [AddMonoidAlgebra.coeff_zero, zero_apply]; exact Nat.zero_le _
 
 end Azurite.BPR

@@ -402,7 +402,7 @@ theorem dlmf_4_2_37 {z : ℂ} (hz : z ≠ 0) :
     obtain ⟨h1, h2⟩ := abs_le.mp harg
     refine ⟨2 * arg y, by linarith, by linarith, ?_, ?_⟩
     · conv_lhs => rw [← norm_mul_exp_arg_mul_I y]
-      rw [norm_pow, mul_pow, ← exp_nat_mul]
+      rw [norm_pow, mul_pow, ← exp_natCast_mul]
       push_cast; ring_nf
     · rw [norm_pow, Real.log_pow]
       conv_lhs => rw [← norm_mul_exp_arg_mul_I y]

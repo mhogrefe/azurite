@@ -230,7 +230,7 @@ theorem sResP_clear_domain {D : Type*} [CommRing D] [IsDomain D] (P Q : D[X])
       hk0K
     rwa [hkdegK] at h
   have hkneK : sResP (P.map f) (Q.map f) k ≠ 0 := fun h =>
-    hk0K ((associated_zero_iff_eq_zero _).mp (h ▸ hassoc).symm)
+    hk0K (associated_zero_iff.mp (h ▸ hassoc).symm)
   have hkdegKk : (sResP (P.map f) (Q.map f) k).natDegree = k :=
     (Polynomial.natDegree_eq_of_degree_eq
       (Polynomial.degree_eq_degree_of_associated hassoc)).trans hkdegK
@@ -395,7 +395,7 @@ theorem SRemS_eq_C_mul_sResP {K : Type*} [Field K] (P Q : K[X]) (hP : P ≠ 0) (
         * sResP P Q ((SRemS P Q (ℓ - 1)).natDegree - 1) := by
   have hassoc := (corollary_8_38 P Q hP hQ hpq hq1 hℓ1 hℓne).1
   have hsne : sResP P Q ((SRemS P Q (ℓ - 1)).natDegree - 1) ≠ 0 := fun h => hℓne
-    ((associated_zero_iff_eq_zero _).mp (h ▸ hassoc).symm)
+    (associated_zero_iff.mp (h ▸ hassoc).symm)
   exact eq_C_leadingCoeff_ratio_mul_of_associated hsne hassoc.symm
 
 /-- **Theorem 8.34 recurrence in remainder form.**  In the recurrence setting, the remainder of

@@ -68,7 +68,7 @@ private lemma expand [Algebra k ℂ] {I : Type} (b : Basis I k ℂ)
   refine (b.linearCombination_repr (P.coeff m)).symm.trans ?_
   rw [Finsupp.linearCombination_apply_of_mem_supported k hs, coeff_sum]
   refine Finset.sum_congr rfl (fun i _ => ?_)
-  rw [coeff_smul, coeff_map, hQ, smul_eq_mul, Algebra.smul_def, mul_comm]
+  rw [MvPolynomial.coeff_smul, coeff_map, hQ, smul_eq_mul, Algebra.smul_def, mul_comm]
 
 lemma CP.descends_of_galois {f : M → CP ι} {σ : k →+* ℂ}
     (hf : ∀ τ : ℂ ≃+* ℂ, τ.toRingHom.comp σ = σ →

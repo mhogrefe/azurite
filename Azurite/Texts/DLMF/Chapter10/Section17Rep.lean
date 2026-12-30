@@ -79,7 +79,7 @@ theorem integral_poissonC_eq {ν : ℂ} (hν : 1 / 2 < ν.re) (z : ℂ) :
   simp only [poissonC, sub_neg_eq_add]
   have e1 : ((1 - t ^ 2 : ℝ) : ℂ) ^ (ν - 1 / 2) =
       ((1 - t : ℝ) : ℂ) ^ (ν - 1 / 2) * ((1 + t : ℝ) : ℂ) ^ (ν - 1 / 2) := by
-    rw [← mul_cpow_ofReal_nonneg h1 h2]; congr 2; push_cast; ring
+    rw [← ofReal_mul_cpow h1]; congr 2; push_cast; ring
   rw [e1, Complex.cos]
   push_cast
   ring_nf

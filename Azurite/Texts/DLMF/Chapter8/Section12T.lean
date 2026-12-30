@@ -323,7 +323,7 @@ theorem hasDerivAt_etaTW {a t : ℝ} (ha : 0 < a) (ht : 0 < t) :
   push_cast at hdC ⊢
   rw [← hdC]
   field_simp
-  linear_combination (-(Gamma ((a : ℂ) + 1) * (((a * t) ^ (-a) : ℝ) : ℂ))) * I_sq
+  linear_combination -Gamma ((a : ℂ) + 1) * I_sq
 
 theorem etaU_sq {a t : ℝ} (ha : 0 < a) (ht : 0 < t) :
     Real.exp ((etaR t * Real.sqrt (a / 2)) ^ 2) = 1 / gaussR a t := by

@@ -68,7 +68,7 @@ theorem linearMap_isSemialgebraicFunction {m n : ℕ}
     IsSemialgebraicFunction (Set.univ : Set (Fin n → R)) (⇑f) := by
   have hf : (⇑f) = fun x => (LinearMap.toMatrix' f).mulVec x := by
     funext x
-    rw [← Matrix.toLin'_apply, Matrix.toLin'_toMatrix']
+    rw [← Matrix.mulVecLin_apply, LinearMap.mulVecLin_toMatrix']
   rw [hf]
   exact mulVec_isSemialgebraicFunction _
 

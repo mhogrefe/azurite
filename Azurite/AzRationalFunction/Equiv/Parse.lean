@@ -362,7 +362,9 @@ recovers it. -/
 theorem parse_toString (r : AzRationalFunction) : parse (toString r) = some r := by
   by_cases hd1 : displayDen r = 1
   · -- denominator `1`: the string is just the numerator
-    rw [toString, ite_eq_left (by rw [beq_iff_eq]; exact hd1), parse, splitSlash_wrap_none,
+    rw [toString, ite_eq_left (by rw [beq_iff_eq]; exact hd1), parse]
+    dsimp only
+    rw [splitSlash_wrap_none,
       stripParens_of_no_open _ (bad_notin_polyChars h40 _), ofList_toList,
       Azurite.AzPolynomial.parseAzPolynomial_toChars, Option.map_some]
     have h1 : ofPolynomial (displayNum r) = r := by
@@ -378,7 +380,9 @@ theorem parse_toString (r : AzRationalFunction) : parse (toString r) = some r :=
           ++ '/' :: (wrapDenominator (displayDen r)).toList := by
       rw [String.toList_append, String.toList_append]
       simp
-    rw [hcs, (wrap_facts (displayNum r)).1 _]
+    rw [hcs]
+    dsimp only
+    rw [(wrap_facts (displayNum r)).1 _]
     show (do
       let n ← parseAzPolynomial
         (String.ofList (stripParens (wrapComponent (displayNum r)).toList))

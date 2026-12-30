@@ -208,7 +208,7 @@ theorem besselPhiD_sub_eq_arg {ν : ℝ} (hν : 0 ≤ ν) {x : ℝ} (hx : 0 < x)
     change w = (‖w‖ : ℂ) * (w / (‖w‖ : ℂ))
     field_simp
   have hmem := besselPhiD_sub_mem hν hx
-  rw [hrep, arg_real_mul _ hn, Complex.exp_mul_I,
+  rw [hrep, arg_ofReal_mul hn _, Complex.exp_mul_I,
     arg_cos_add_sin_mul_I ⟨by linarith [hmem.1, Real.pi_pos], hmem.2.le⟩]
 
 /-- **DLMF §10.18(i)**: `(ν, x) ↦ φ_ν(x)` is continuous on `[0, ∞) × (0, ∞)`. -/

@@ -120,11 +120,11 @@ theorem sum_range_cos_two_pi {M : ℕ} (hM : 0 < M) (a : ℤ) :
         linear_combination this
       exact_mod_cast this
     have hζn : ζ ^ M = 1 := by
-      rw [← Complex.exp_nat_mul, show (M : ℂ) * (2 * π * a / M * Complex.I) =
+      rw [← Complex.exp_natCast_mul, show (M : ℂ) * (2 * π * a / M * Complex.I) =
         (a : ℂ) * (2 * π * Complex.I) by field_simp]
       exact Complex.exp_int_mul_two_pi_mul_I a
     have hterm : ∀ k : ℕ, Real.cos (2 * π * a * k / M) = (ζ ^ k).re := fun k => by
-      rw [← Complex.exp_nat_mul, ← Complex.exp_ofReal_mul_I_re]
+      rw [← Complex.exp_natCast_mul, ← Complex.exp_ofReal_mul_I_re]
       congr 2
       push_cast; ring
     rw [sum_congr rfl fun k _ => hterm k, ← Complex.re_sum, geom_sum_eq hζ, hζn]

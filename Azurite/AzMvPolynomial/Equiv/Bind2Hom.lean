@@ -22,7 +22,7 @@ Provides `AzMvPolynomial.bind₂Hom`: given a ring homomorphism
 `f : R →+* AzMvPolynomial n S ord`, the map `p ↦ p.bind₂ f` is a ring
 homomorphism `AzMvPolynomial n R ord →+* AzMvPolynomial n S ord`.
 
-Fin-only counterpart of Mathlib's `MvPolynomial.bind₂`, which is already
+Fin-only counterpart of Mathlib's `MvPolynomial.eval₂Hom · X`, which is already
 bundled as `MvPolynomial σ R →+* MvPolynomial σ S` (for `f : R →+* MvPolynomial σ S`).
 -/
 
@@ -38,13 +38,13 @@ variable {R S : Type _}
 omit [NoZeroDivisors R] [DecidableEq R] in
 /-- Ring-hom-friendly bridge: for a ring hom `f : R →+* AzMvPolynomial n S ord`,
     the composition `toMvPoly ∘ (·.bind₂ f)` agrees with
-    `MvPolynomial.bind₂ (toMvPolyHom.comp f) ∘ toMvPoly`. -/
+    `MvPolynomial.eval₂Hom (toMvPolyHom.comp f) X ∘ toMvPoly`. -/
 private theorem toMvPoly_bind₂_ringHom (f : R →+* AzMvPolynomial n S ord)
     (p : AzMvPolynomial n R ord) :
     (p.bind₂ (fun r => f r)).toMvPoly =
-      (MvPolynomial.bind₂
+      (MvPolynomial.eval₂Hom
         ((AzMvPolynomial.toMvPolyHom : AzMvPolynomial n S ord →+*
-            MvPolynomial (Fin n) S).comp f)) p.toMvPoly := by
+            MvPolynomial (Fin n) S).comp f) MvPolynomial.X) p.toMvPoly := by
   have hfun : (fun r => (f r : AzMvPolynomial n S ord)) =
       (fun r => AzMvPolynomial.ofMvPoly
         (((AzMvPolynomial.toMvPolyHom : AzMvPolynomial n S ord →+*
@@ -86,7 +86,7 @@ def AzMvPolynomial.bind₂Hom (f : R →+* AzMvPolynomial n S ord) :
   toMvPoly_injective (by
     show ((AzMvPolynomial.C r : AzMvPolynomial n R ord).bind₂
           (fun r => (f r : AzMvPolynomial n S ord))).toMvPoly = (f r).toMvPoly
-    rw [toMvPoly_bind₂_ringHom, toMvPoly_C, MvPolynomial.bind₂_C_right,
+    rw [toMvPoly_bind₂_ringHom, toMvPoly_C, MvPolynomial.eval₂Hom_C,
         RingHom.comp_apply]
     rfl)
 
@@ -98,6 +98,6 @@ def AzMvPolynomial.bind₂Hom (f : R →+* AzMvPolynomial n S ord) :
     show ((AzMvPolynomial.X i : AzMvPolynomial n R ord).bind₂
           (fun r => (f r : AzMvPolynomial n S ord))).toMvPoly =
          (AzMvPolynomial.X i : AzMvPolynomial n S ord).toMvPoly
-    rw [toMvPoly_bind₂_ringHom, toMvPoly_X, toMvPoly_X, MvPolynomial.bind₂_X_right])
+    rw [toMvPoly_bind₂_ringHom, toMvPoly_X, toMvPoly_X, MvPolynomial.eval₂Hom_X'])
 
 end Azurite

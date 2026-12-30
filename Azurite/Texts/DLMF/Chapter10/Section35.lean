@@ -81,7 +81,7 @@ theorem dlmf_10_35_2 (z θ : ℂ) :
   rw [show cexp (z * cos θ) + besselI 0 z - (1 + 1) * besselI 0 z = cexp (z * cos θ) - besselI 0 z by ring] at h1
   refine h1.congr_fun fun k => ?_
   have e2 : cexp (θ * I) ^ (k + 1) + (cexp (θ * I) ^ (k + 1))⁻¹ = 2 * cos ((k + 1) * θ) := by
-    rw [← Complex.exp_nat_mul, ← Complex.exp_neg, Complex.cos]; push_cast
+    rw [← Complex.exp_natCast_mul, ← Complex.exp_neg, Complex.cos]; push_cast
     rw [show ((k : ℂ) + 1) * (θ * I) = (k + 1) * θ * I by ring, ← neg_mul]; ring
   rw [e2]; push_cast; ring
 

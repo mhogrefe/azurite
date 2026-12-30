@@ -22,6 +22,7 @@ public import Azurite.Theory.Schanuel.Schanuel.Holonomy.Transport
 import Azurite.Theory.Schanuel.Schanuel.Holonomy.Analytic
 import Azurite.Theory.Schanuel.Shared.IsPoly
 import Mathlib.Algebra.MvPolynomial.Funext
+import Mathlib.Algebra.Ring.Action.ConjAct
 import Mathlib.RingTheory.PowerSeries.PiTopology
 
 set_option linter.all false -- as in the upstream build

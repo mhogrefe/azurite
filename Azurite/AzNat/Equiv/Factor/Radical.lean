@@ -142,7 +142,7 @@ theorem eq_of_squarefree_mul_sq {s s' m m' : ℕ} (hs : Squarefree s) (hs' : Squ
   have hp := congrArg (fun x => x.factorization p) h
   simp only [Nat.factorization_mul hs.ne_zero (pow_ne_zero 2 hm),
     Nat.factorization_mul hs'.ne_zero (pow_ne_zero 2 hm'), Nat.factorization_pow,
-    Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul] at hp
+    add_apply, smul_apply, smul_eq_mul] at hp
   have h1 := hs.natFactorization_le_one p
   have h2 := hs'.natFactorization_le_one p
   omega

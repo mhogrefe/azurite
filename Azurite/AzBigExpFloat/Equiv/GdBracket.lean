@@ -104,7 +104,7 @@ theorem exp_neg_le_half_pow {a : ℝ} {N : ℕ} (hN : (N : ℝ) ≤ a) :
     Real.exp (-a) ≤ (1 / 2 : ℝ) ^ N := by
   have h1 : Real.exp (-a) ≤ Real.exp (-(N : ℝ)) := exp_le_exp.mpr (by linarith)
   have h2 : Real.exp (-(N : ℝ)) = Real.exp (-1) ^ N := by
-    rw [← exp_nat_mul]; congr 1; ring
+    rw [← exp_natCast_mul]; congr 1; ring
   have h3 : Real.exp (-1) ≤ 1 / 2 := by
     rw [exp_neg, one_div]
     exact inv_anti₀ (by norm_num) (by linarith [add_one_le_exp (1 : ℝ)])

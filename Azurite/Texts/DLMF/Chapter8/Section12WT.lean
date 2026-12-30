@@ -103,7 +103,7 @@ theorem gamma_prefactor {a : ℂ} (him : a.im ≠ 0) :
     rw [hX, ← Complex.exp_neg]; congr 1; ring
   have hX0 : X ≠ 0 := Complex.exp_ne_zero _
   have hE : cexp (-(2 * π * I * a)) = X⁻¹ ^ 2 := by
-    rw [← hXinv, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← hXinv, ← Complex.exp_natCast_mul]; congr 1; push_cast; ring
   have hX1 : cexp (1 * π * I * a) = X := by rw [hX]; congr 1; ring
   rw [hXinv] at hsin
   have hpi : (π : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero

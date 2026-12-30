@@ -56,7 +56,7 @@ theorem etaW_conj {w : ℂ} (hw : w ∈ etaOm) : etaW (conj w) = conj (etaW w) :
   have hUsq : ∀ z ∈ etaOm, U z ^ 2 = gW z := fun z hz => by
     rw [hU]
     simp only
-    rw [← Complex.exp_nat_mul, ← exp_etaLog hz]
+    rw [← Complex.exp_natCast_mul, ← exp_etaLog hz]
     congr 1; push_cast; ring
   have hsq : EqOn (U ^ 2) (V ^ 2) etaOm := fun z hz => by
     simp only [Pi.pow_apply, hV]

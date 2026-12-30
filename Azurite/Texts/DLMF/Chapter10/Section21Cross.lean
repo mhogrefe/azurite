@@ -196,7 +196,7 @@ theorem sinh_sq_le_exp {t : ℝ} (ht : 0 ≤ t) : Real.sinh t ^ 2 ≤ Real.exp (
   have h1 : Real.sinh t ≤ Real.exp t := by
     rw [Real.sinh_eq]; linarith [Real.exp_pos t, Real.exp_pos (-t)]
   calc Real.sinh t ^ 2 ≤ Real.exp t ^ 2 := pow_le_pow_left₀ (Real.sinh_nonneg_iff.2 ht) h1 2
-    _ = _ := by rw [← Real.exp_nat_mul]; norm_num
+    _ = _ := by rw [← Real.exp_natCast_mul]; norm_num
 
 theorem hasDerivAt_crossA {δ : ℝ} (hδ : |δ| < 1) (κ : ℝ) {x : ℝ} (hx : 0 < x) :
     HasDerivAt (crossA δ κ) (crossB δ κ x / x) x := by

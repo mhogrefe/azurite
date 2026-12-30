@@ -351,7 +351,7 @@ theorem monomial_sq_le_small {t s u : ℝ} (ht : 0 < t) (ht2 : t ≤ 1 / 2)
         rw [div_le_iff₀ (by positivity)] at this; linarith
       have hta2 : t ^ (2 * a) ≤ t ^ 2 := pow_le_pow_of_le_one ht.le ht1 (by omega)
       have key : t ^ 2 * (2 * x) ^ n ≤ 2 ^ n * n.factorial := by
-        rw [mul_pow, htx, ← Real.exp_nat_mul]
+        rw [mul_pow, htx, ← Real.exp_natCast_mul]
         calc Real.exp (2 * -x) * (2 ^ n * x ^ n)
             ≤ Real.exp (2 * -x) * (2 ^ n * (n.factorial * Real.exp x)) := by gcongr
           _ = 2 ^ n * n.factorial * (Real.exp (2 * -x) * Real.exp x) := by ring

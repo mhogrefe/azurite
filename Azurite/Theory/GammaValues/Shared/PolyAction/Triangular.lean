@@ -40,7 +40,7 @@ variable {σ τ R : Type*} [Fintype σ] [CommSemiring R] {d : ℕ}
 section shift
 variable [DecidableEq σ]
 
-lemma bind₁_affine_shift (b : σ → R) : bind₁ (affine 1 b) = translate b := by
+lemma bind₁_affine_shift (b : σ → R) : aeval (affine 1 b) = translate b := by
   ext i
   simp [affine, Matrix.one_apply, add_comm]
 

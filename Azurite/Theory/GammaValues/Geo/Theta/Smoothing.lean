@@ -54,7 +54,7 @@ lemma factor_mv [DecidableEq ι] (p : ι → MvPolynomial ι R) (x : ι → D)
   let I := Ideal.span (Set.range p)
   let Q : Algebra.PreSubmersivePresentation R (MvPolynomial ι R ⧸ I) ι ι :=
     ⟨Algebra.Presentation.naive, id, Function.injective_id⟩
-  have hI : I ≤ RingHom.ker (aeval x : MvPolynomial ι R →ₐ[R] D) :=
+  have hI : I ≤ RingHom.ker (aeval x : MvPolynomial ι R →ₐ[R] D).toRingHom :=
     Ideal.span_le.mpr (by rintro _ ⟨i,rfl⟩; exact h i)
   let f := Ideal.Quotient.liftₐ I (aeval x) (fun _ h => hI h)
   have hj' : IsUnit (f Q.jacobian) := by

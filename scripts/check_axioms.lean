@@ -54,7 +54,7 @@ unsafe def checkAllAxioms : IO Unit := do
   let mut allAxioms : Std.HashSet Name := {}
   let mut violations : Array (Name × List Name) := #[]
   let mut count := 0
-  for (root, _) in env.constants.map₁.toList do
+  for (root, _) in env.constants.toList do
     if root.getRoot == `Azurite && !root.isInternal then
       count := count + 1
       if clean.contains root then

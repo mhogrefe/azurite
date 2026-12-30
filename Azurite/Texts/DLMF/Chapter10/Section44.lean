@@ -51,7 +51,7 @@ theorem exists_modZL_eq_cylL (A B ν : ℂ) {z : ℂ} (hz : z ≠ 0) : ∃ c h A
       cylL A' B' (ν + k) (w + h) = cexp (ν * h) * c ^ k * modZL A B (ν + k) w := by
   have hc : ∀ {c h : ℂ}, cexp h = c → ∀ k : ℤ,
       cexp (ν * h) * c ^ k = cexp ((ν + k) * h) := fun {c h} e k => by
-    rw [← e, ← Complex.exp_int_mul, ← Complex.exp_add]; congr 1; ring
+    rw [← e, ← Complex.exp_intCast_mul, ← Complex.exp_add]; congr 1; ring
   rcases le_or_gt (arg z) (π / 2) with ha | ha
   · have e0 : cexp (π / 2 * I) = I := Complex.exp_pi_div_two_mul_I
     refine ⟨I, π / 2 * I, A + B * cexp (2 * ν * π * I) * (π * I / 2),

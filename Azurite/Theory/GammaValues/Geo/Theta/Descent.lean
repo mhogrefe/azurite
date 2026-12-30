@@ -141,7 +141,7 @@ lemma projects_mul {f f' : ℕ → ℂ} (hf : Projects (endo P) f f') (h : IsSie
     convert! hs.hasSum using 1
     funext i
     dsimp [a, b, θterm, θexp, ray]
-    rw [← phase_dot, ← Complex.exp_nat_mul, ← Complex.exp_add]
+    rw [← phase_dot, ← Complex.exp_natCast_mul, ← Complex.exp_add]
     have hu : (fun j => (u i j : ℂ)) =
         (fun j => (i j : ℂ)) + (fun j => (χ.1 j : ℂ)) := by ext; simp [u]
     rw [hu, zero_add, zero_add, dotProduct_zero, smul_mulVec, dotProduct_smul, smul_eq_mul]

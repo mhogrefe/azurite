@@ -407,7 +407,7 @@ lemma isLocalization_ptOs (x : Sp R) :
     IsLocalization.AtPrime ((Sp R).Os x) (x.asIdeal : Ideal R) := by
   let := ((Sp R).ptOs x).toRingHom.toAlgebra
   let e : (Sp R).Os x ≃ₐ[R] Localization.AtPrime x.asIdeal :=
-    { osEquiv x with commutes' := osEquiv_ptOs x }
+    .ofCommutes (osEquiv x) (osEquiv_ptOs x)
   exact (IsLocalization.isLocalization_iff_of_algEquiv _ e).mpr inferInstance
 
 lemma support_asIdeal [IsLocalRing A] (a : (Sp R).pt A) :

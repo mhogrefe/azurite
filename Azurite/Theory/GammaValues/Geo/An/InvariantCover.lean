@@ -142,8 +142,11 @@ public theorem match_ringHom_of_sum [IsDomain S] [CharZero S] {ι κ : Type*}
   have := DFunLike.congr_fun e (f i)
   simp only [Finsupp.finsetSum_apply, Finsupp.single_apply, Finset.sum_boole,
     Nat.cast_inj] at this
-  rw [← Finset.filter_nonempty_iff, ← Finset.card_pos, ← this]
-  exact Finset.card_pos.mpr ⟨i, Finset.mem_filter.mpr ⟨hi,rfl⟩⟩
+  have hpos : 0 < (s.filter fun j => f i = f j).card :=
+    Finset.card_pos.mpr ⟨i, Finset.mem_filter.mpr ⟨hi, rfl⟩⟩
+  rw [this] at hpos
+  obtain ⟨j, hj⟩ := Finset.card_pos.mp hpos
+  exact ⟨j, (Finset.mem_filter.mp hj).1, (Finset.mem_filter.mp hj).2.symm⟩
 
 variable [Algebra R S]
 
@@ -157,8 +160,7 @@ public theorem invariant_transitive [Finite (S ≃ₐ[R] S)] [Algebra.IsInvarian
   have he (s : S) : (∑ g : S ≃ₐ[R] S, y (g s)) = ∑ g : S ≃ₐ[R] S, x (g s) := by
     obtain ⟨r,er⟩ := Algebra.IsInvariant.isInvariant (A := R) (G := S ≃ₐ[R] S)
       (∑ g : S ≃ₐ[R] S, g s) (fun a => by
-        change a _ = _
-        rw [map_sum]
+        rw [AlgEquiv.smul_def, map_sum]
         exact Equiv.sum_comp (Equiv.mulLeft a) (fun g => g s))
     rw [← map_sum, ← map_sum, ← er]
     exact DFunLike.congr_fun e.symm r

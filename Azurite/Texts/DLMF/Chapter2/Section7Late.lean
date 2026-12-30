@@ -241,7 +241,7 @@ theorem ray_gamma_asymp (κ : ℂ) (X₀ : ℝ) {u : ℝ → ℂ} {B : ℕ → �
           norm_integral_Iic_gexp_le (by linarith) X₀
       _ ≤ Real.exp (((s : ℂ) + κ - j).re * X₀) := div_le_self (by positivity) h1
       _ = Real.exp ((κ.re - j) * X₀) * Real.exp X₀ ^ s := by
-          rw [← Real.exp_nat_mul, ← Real.exp_add]; congr 1
+          rw [← Real.exp_natCast_mul, ← Real.exp_add]; congr 1
           simp only [sub_re, add_re, natCast_re]; ring
       _ ≤ Real.exp ((κ.re - j) * X₀) * (C₁ * Γr) :=
           mul_le_mul_of_nonneg_left hpow (by positivity)
@@ -272,7 +272,7 @@ theorem integral_cexp_pow_period (R θ : ℝ) (m : ℕ) :
   · subst hm; simp
   · have hc : (m : ℂ) * I ≠ 0 := mul_ne_zero (by exact_mod_cast hm) I_ne_zero
     have e : ∀ y : ℝ, cexp (R + y * I) ^ m = cexp (m * R) * cexp ((m * I) * y) := by
-      intro y; rw [← Complex.exp_nat_mul, ← Complex.exp_add]; congr 1; ring
+      intro y; rw [← Complex.exp_natCast_mul, ← Complex.exp_add]; congr 1; ring
     simp_rw [e]
     rw [intervalIntegral.integral_const_mul, integral_exp_mul_complex hc]
     have : cexp ((m * I) * ((θ + 2 * π : ℝ) : ℂ)) = cexp ((m * I) * (θ : ℂ)) := by
@@ -306,7 +306,7 @@ theorem tendsto_right_side {v : ℂ → ℂ} {b θ : ℝ} (hv : DifferentiableOn
     refine Finset.sum_congr rfl fun k hk => ?_
     have hk : k ≤ s := Nat.lt_succ_iff.mp (mem_range.mp hk)
     have h0 : cexp ζ ^ k ≠ 0 := pow_ne_zero _ (Complex.exp_ne_zero ζ)
-    rw [Complex.exp_nat_mul, ← pow_sub_mul_pow (cexp ζ) hk, inv_pow]
+    rw [Complex.exp_natCast_mul, ← pow_sub_mul_pow (cexp ζ) hk, inv_pow]
     field_simp
   have hcont : ∀ R : ℝ, b < R → ContinuousOn (fun y : ℝ => v (R + y * I)) (uIcc θ (θ + 2 * π)) :=
     fun R hR => hv.continuousOn.comp (by fun_prop) fun y _ => by simpa using hR
@@ -468,7 +468,7 @@ theorem late_coeff {v : ℂ → ℂ} {u : ℝ → ℂ} {b θ : ℝ} {q κ L : �
   -- `e^{s(x + iθ)} = q^{−s} e^{s(x + σ)}`
   have hexp : ∀ x : ℝ, cexp (s * (x + θ * I)) = (q ^ s)⁻¹ * cexp (s * ((x + σ : ℝ) : ℂ)) := by
     intro x
-    rw [Complex.exp_nat_mul, Complex.exp_nat_mul, Complex.exp_add, hθ, ofReal_add,
+    rw [Complex.exp_natCast_mul, Complex.exp_natCast_mul, Complex.exp_add, hθ, ofReal_add,
       Complex.exp_add, ← ofReal_exp σ, heσ, mul_div_assoc', div_pow, mul_pow]
     field_simp
   have hprod : ∀ x : ℝ, b < x → cexp (s * (x + θ * I)) *
@@ -538,7 +538,7 @@ theorem late_coeff {v : ℂ → ℂ} {u : ℝ → ℂ} {b θ : ℝ} {q κ L : �
           intervalIntegral.norm_integral_le_of_norm_le_const hb
       _ = _ := by rw [show θ + 2 * π - θ = 2 * π by ring, abs_of_pos (by positivity)]
   have hqR : ‖q‖ ^ s * Real.exp (s * R₀) = Real.exp X₀ ^ s := by
-    rw [← heσ, ← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_nat_mul]
+    rw [← heσ, ← Real.exp_natCast_mul, ← Real.exp_add, ← Real.exp_natCast_mul]
     congr 1; simp only [X₀]; ring
   have hpow : Real.exp X₀ ^ s ≤ C₁ * Real.Gamma ((s : ℝ) + κ.re - J) := by
     have := hC₁ s hs₁; rwa [← add_sub_assoc] at this
@@ -696,7 +696,7 @@ theorem late_coeff_one (hne : l₁ ≠ l₂) (hω : ω = (l₂ - l₁).arg)
     have hsum : ∑ k ∈ range m, A₂ k * (cexp ((X : ℂ) - c + π * I))⁻¹ ^ k =
         ∑ j ∈ range m, A₂ j * (l₁ - l₂) ^ j * cexp (-(j * X)) := by
       refine Finset.sum_congr rfl fun j _ => ?_
-      rw [hinv, mul_pow, ← Complex.exp_nat_mul]
+      rw [hinv, mul_pow, ← Complex.exp_natCast_mul]
       ring_nf
     rw [hsum, hre] at h
     simp only [u]
@@ -806,7 +806,7 @@ theorem late_coeff_two (hne : l₁ ≠ l₂) (hω : ω = (l₂ - l₁).arg)
     have hsum : ∑ k ∈ range m, A₁ k * (cexp ((X : ℂ) - c))⁻¹ ^ k =
         ∑ j ∈ range m, A₁ j * (l₂ - l₁) ^ j * cexp (-(j * X)) := by
       refine Finset.sum_congr rfl fun j _ => ?_
-      rw [hinv, mul_pow, ← Complex.exp_nat_mul]
+      rw [hinv, mul_pow, ← Complex.exp_natCast_mul]
       ring_nf
     rw [hsum, hre] at h
     simp only [u]

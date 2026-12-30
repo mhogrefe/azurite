@@ -95,14 +95,14 @@ theorem dirichletG_cons_smul {n : ℕ} (z : Fin (n + 1) → ℂ) (w : ℂ) {x : 
     have hS : 0 ≤ 1 - ∑ k, s k := by linarith [hs.2]
     rw [hsum]
     simp only [ofReal_mul]
-    rw [mul_cpow_ofReal_nonneg hR.le hS]
+    rw [ofReal_mul_cpow hR.le]
     have hprod : ∏ k : Fin n, ((R : ℂ) * (s k : ℂ)) ^ (z k.succ - 1) =
         (R : ℂ) ^ (∑ k : Fin n, z k.succ - n) * ∏ k : Fin n, (s k : ℂ) ^ (z k.succ - 1) := by
       rw [show ∑ k : Fin n, z k.succ - n = ∑ k : Fin n, (z k.succ - 1) by
           simp [Finset.sum_sub_distrib],
         ← prod_ofReal_cpow hR, ← Finset.prod_mul_distrib]
       refine Finset.prod_congr rfl fun k _ => ?_
-      exact_mod_cast mul_cpow_ofReal_nonneg hR.le (hs.1 k) _
+      exact_mod_cast ofReal_mul_cpow hR.le (s k : ℂ) (z k.succ - 1)
     rw [show ((R : ℝ) : ℂ) = (R : ℂ) from rfl] at *
     have hR0 : (R : ℂ) ≠ 0 := ofReal_ne_zero.mpr hR.ne'
     rw [show ∏ k : Fin n, ((R : ℂ) * (s k : ℂ)) ^ (z k.succ - 1) = _ from hprod,

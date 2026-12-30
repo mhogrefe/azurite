@@ -13,6 +13,7 @@ public import Azurite.Texts.DLMF.Chapter1.Section11Division
 public import Azurite.Texts.DLMF.Chapter1.Section11LowDegree
 public import Azurite.Texts.DLMF.Chapter3.Section8AbelRuffini
 public import Azurite.Texts.DLMF.Chapter3.Section8Newton
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux

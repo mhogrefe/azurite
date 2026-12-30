@@ -1234,7 +1234,8 @@ says that one exists. -/
 (`Module.End.hasEigenvector_iff`, `Module.End.mem_eigenspace_iff`). -/
 theorem dlmf_1_2_70 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (μ : ℂ) (a : Fin n → ℂ) :
     Module.End.HasEigenvector (toLin' A) μ a ↔ a ≠ 0 ∧ A *ᵥ a = μ • a := by
-  rw [Module.End.hasEigenvector_iff, Module.End.mem_eigenspace_iff, toLin'_apply, and_comm]
+  rw [Module.End.hasEigenvector_iff, Module.End.mem_eigenspace_iff, toLin'_apply', mulVecLin_apply,
+    and_comm]
 
 /-- **DLMF 1.2.70**, the remark that `a` and `λ` may be complex even if `A` is real: the
 rotation `!![0, −1; 1, 0]` has no real eigenvalue, but over `ℂ` it has the eigenvalue `i` with
@@ -1244,7 +1245,7 @@ theorem dlmf_1_2_70_real :
       Module.End.HasEigenvector (toLin' !![(0 : ℂ), -1; 1, 0]) Complex.I ![1, -Complex.I] := by
   constructor
   · intro μ h
-    rw [Module.End.hasEigenvalue_iff_isRoot_charpoly, charpoly_toLin', charpoly_fin_two,
+    rw [Module.End.hasEigenvalue_iff_isRoot_charpoly, toLin'_apply', charpoly_mulVecLin, charpoly_fin_two,
       trace_fin_two_of, det_fin_two_of, IsRoot.def] at h
     simp only [eval_add, eval_sub, eval_pow, eval_X, eval_mul, eval_C] at h
     nlinarith [sq_nonneg μ]
@@ -1280,7 +1281,7 @@ characteristic polynomial `det(λ I − A)` (`Module.End.hasEigenvalue_iff_isRoo
 `Matrix.charpoly_toLin'`). -/
 theorem dlmf_1_2_71_charpoly {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (μ : ℂ) :
     Module.End.HasEigenvalue (toLin' A) μ ↔ A.charpoly.IsRoot μ := by
-  rw [Module.End.hasEigenvalue_iff_isRoot_charpoly, charpoly_toLin']
+  rw [Module.End.hasEigenvalue_iff_isRoot_charpoly, toLin'_apply', charpoly_mulVecLin]
 
 /-- **DLMF 1.2.72**: the eigenvectors for `λ` are the nonzero solutions of `(A − λ I) a = 0`. -/
 theorem dlmf_1_2_72 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (μ : ℂ) (a : Fin n → ℂ) :

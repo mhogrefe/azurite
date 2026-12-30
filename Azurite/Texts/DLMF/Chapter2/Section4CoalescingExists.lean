@@ -44,7 +44,7 @@ namespace Azurite.DLMF
 /-! ### Helpers -/
 
 theorem sqrtP_sq {φ₀ : ℝ} {P : ℂ → ℂ} {t : ℂ} (hP : P t ≠ 0) : sqrtP φ₀ P t ^ 2 = P t := by
-  rw [sqrtP, ← Complex.exp_nat_mul, ← UnifSetup.exp_LogP hP]
+  rw [sqrtP, ← Complex.exp_natCast_mul, ← UnifSetup.exp_LogP hP]
   congr 1
   push_cast
   ring
@@ -55,7 +55,7 @@ theorem unif_two_sq (a : ℂ) (φ₀ : ℝ) {P : ℂ → ℂ} {t : ℂ} (hP : P 
 
 theorem unif_three_cube (a : ℂ) (φ₀ : ℝ) {P : ℂ → ℂ} {t : ℂ} (hP : P t ≠ 0) :
     unif a φ₀ 3 P t ^ 3 = (t - a) ^ 3 * P t := by
-  rw [unif, mul_pow, ← Complex.exp_nat_mul, ← UnifSetup.exp_LogP hP]
+  rw [unif, mul_pow, ← Complex.exp_natCast_mul, ← UnifSetup.exp_LogP hP]
   congr 2
   push_cast
   ring

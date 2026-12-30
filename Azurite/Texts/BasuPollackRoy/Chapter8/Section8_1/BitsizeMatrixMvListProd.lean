@@ -557,7 +557,7 @@ theorem Matrix.bitsize_coeff_mvList_prod_le_bpr_exact :
         unfold Matrix.polyCoeffList
         rw [List.mem_ofFn]
         exact ⟨l, h_mat_zero⟩
-      rw [List.prod_eq_zero h_zero_in, Matrix.zero_apply, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+      rw [List.prod_eq_zero h_zero_in, Matrix.zero_apply, AddMonoidAlgebra.coeff_zero, zero_apply]
     -- Reduce the sum to its filtered subset (the rest are zero).
     rw [show
       (∑ ds ∈ Finset.Nat.antidiagonalTuple (Ms.map (Matrix.map · fe)).length (r 0),

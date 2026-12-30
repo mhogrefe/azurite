@@ -235,7 +235,7 @@ theorem sphT_split (n : ℕ) (z ε : ℂ) (hε : ε ^ 2 = 1) : sphT n (ε * I / 
 
 theorem cexp_sub_half_pi (n : ℕ) (z : ℂ) : cexp ((z - 1 / 2 * n * π) * I) = (I ^ n)⁻¹ * cexp (I * z) := by
   rw [show (z - 1 / 2 * n * π) * I = -((n : ℂ) * (π / 2 * I)) + I * z by ring, Complex.exp_add, Complex.exp_neg,
-    Complex.exp_nat_mul, Complex.exp_pi_div_two_mul_I]
+    Complex.exp_natCast_mul, Complex.exp_pi_div_two_mul_I]
 
 /-- **DLMF 10.49.2** and **10.49.4**. The second sums are over `k ≤ ⌊(n − 1)/2⌋`, empty for `n = 0`. -/
 theorem dlmf_10_49_2_4 (n : ℕ) {z : ℂ} (hz : z ≠ 0) :

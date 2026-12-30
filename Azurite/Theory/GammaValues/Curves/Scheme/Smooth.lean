@@ -88,7 +88,7 @@ lemma rdim_map [Algebra R A] (x : Sp A) :
   change finrank Ax Ω[Ax⁄Ry] = _
   rw [← change_left R Ax Ry,
     ← (tensorKaehlerEquivOfFormallyEtale R A Ax).finrank_eq]
-  exact finrank_tensor_congr A _ _ { osEquiv x with commutes' := osEquiv_ptOs x } _
+  exact finrank_tensor_congr A _ _ (.ofCommutes (osEquiv x) (osEquiv_ptOs x)) _
 
 end AlgebraicGeometry.Sp
 

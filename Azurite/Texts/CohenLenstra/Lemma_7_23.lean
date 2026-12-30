@@ -159,7 +159,7 @@ theorem lemma_7_23 {n r : ℕ} [hrF : Fact r.Prime] {a : ℤ}
           (Nat.Prime.pow_dvd_iff_le_factorization Nat.prime_two
             hr10).mp hd
         have h2 := congrArg (fun f => f 2) hfr
-        simp only [Finsupp.coe_add, Pi.add_apply,
+        simp only [FunLike.coe_add, Pi.add_apply,
           Nat.Prime.factorization_self Nat.prime_two] at h2
         omega
       · have hle := (Nat.factorization_le_iff_dvd hω0 hr10).mpr hωr
@@ -167,8 +167,8 @@ theorem lemma_7_23 {n r : ℕ} [hrF : Fact r.Prime] {a : ℤ}
         have h2 := congrArg (fun f => f ℓ) hfr
         have h4 : (2 : ℕ).factorization ℓ = 0 := by
           rw [Nat.Prime.factorization Nat.prime_two,
-            Finsupp.single_apply, ite_eq_right (fun h => hℓ h.symm)]
-        simp only [Finsupp.coe_add, Pi.add_apply, h4] at h2
+            Finsupp.single_apply, ite_eq_right hℓ]
+        simp only [FunLike.coe_add, Pi.add_apply, h4] at h2
         omega
   constructor
   · -- part (i)

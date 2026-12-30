@@ -19,6 +19,7 @@ module
 
 public import Azurite.Theory.GammaValues.Geo.Theta.Separation
 import Azurite.Theory.GammaValues.Geo.Analytic.Montel
+import Mathlib.Analysis.Calculus.FDeriv.Pow
 
 set_option linter.all false -- as in the upstream build
 
@@ -194,7 +195,7 @@ lemma θexp_parallelogram (z w u v) :
 
 lemma θexp_nsmul (z u) (k : ℕ) :
     θexp τ (k • z) (k • u) = θexp τ z u ^ (k ^ 2) := by
-  rw [θexp, θexp, ← Complex.exp_nat_mul]
+  rw [θexp, θexp, ← Complex.exp_natCast_mul]
   congr 1
   simp only [mulVec_smul, smul_dotProduct, dotProduct_smul, Nat.cast_pow]
   simp only [nsmul_eq_mul]

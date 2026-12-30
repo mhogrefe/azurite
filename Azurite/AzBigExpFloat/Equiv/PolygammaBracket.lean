@@ -102,6 +102,7 @@ theorem polySumLoop_spec {V : ℕ} [NeZero V] (hV : 2 ≤ V) {M n : ℕ} (hn : 1
     obtain ⟨r, hν, hsign, habs⟩ := polyNu_eq_sum_add hn hk hy
     have hclose := stirlingClose_spec (V := V) hacc hτ hν hsign habs
     rw [polySumLoop]
+    dsimp only
     split_ifs with hstop hodd hodd
     · rwa [ite_eq_left hodd] at hclose
     · rwa [ite_eq_right hodd] at hclose

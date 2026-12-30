@@ -389,13 +389,13 @@ theorem dlmf_1_18_40_coeff (f : L2pi) (n : ℤ) :
 /-- The coefficients are those of the Fourier series of period `π` (1.8.3–1.8.4):
 `⟨f, φ_exp(n)⟩ = √π cₙ`. -/
 theorem dlmfInner_expVec_eq_fourierCoeffOn (f : L2pi) (n : ℤ) :
-    dlmfInner f (expVec n) = ((√π : ℝ) : ℂ) * fourierCoeffOn Real.pi_pos f n := by
-  rw [dlmf_1_18_40_coeff, fourierCoeffOn_eq_integral, Complex.real_smul,
+    dlmfInner f (expVec n) = ((√π : ℝ) : ℂ) * AddCircle.fourierCoeffOn Real.pi_pos f n := by
+  rw [dlmf_1_18_40_coeff, AddCircle.fourierCoeffOn_eq_integral, Complex.real_smul,
     ← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_const_mul,
     ← intervalIntegral.integral_const_mul]
   refine intervalIntegral.integral_congr fun x _ => ?_
-  have hexp : fourier (-n) (x : AddCircle (π - 0)) = Complex.exp (-(2 * Complex.I * n * x)) := by
-    rw [fourier_coe_apply]
+  have hexp : AddCircle.fourier (-n) (x : AddCircle (π - 0)) = Complex.exp (-(2 * Complex.I * n * x)) := by
+    rw [AddCircle.fourier_coe_apply]
     congr 1
     have : (π : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
     simp only [sub_zero]
@@ -415,7 +415,7 @@ theorem dlmfInner_expVec_eq_fourierCoeffOn (f : L2pi) (n : ℤ) :
 /-- Parseval for the periodic eigenfunctions. -/
 theorem hasSum_norm_sq_expVec (f : L2pi) :
     HasSum (fun n : ℤ => ‖dlmfInner f (expVec n)‖ ^ 2) (‖f‖ ^ 2) := by
-  have h := (hasSum_sq_fourierCoeffOn Real.pi_pos (memLp_Ioc_of_L2pi f)).mul_left π
+  have h := (AddCircle.hasSum_sq_fourierCoeffOn Real.pi_pos (memLp_Ioc_of_L2pi f)).mul_left π
   rw [norm_sq_L2pi]
   convert h using 1
   · funext n

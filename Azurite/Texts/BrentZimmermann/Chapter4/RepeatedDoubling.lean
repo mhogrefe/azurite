@@ -102,7 +102,7 @@ theorem prod_one_add_abs_pow_le_exp (a : ℕ → ℝ) (e : ℕ → ℕ) (n : ℕ
     ∏ i ∈ range n, (1 + |a i|) ^ e i ≤ exp (∑ i ∈ range n, (e i : ℝ) * |a i|) := by
   rw [Real.exp_sum]
   gcongr with i _
-  rw [Real.exp_nat_mul]
+  rw [Real.exp_natCast_mul]
   exact pow_le_pow_left₀ (by positivity) (by linarith [add_one_le_exp |a i|]) _
 
 /-- `exp S − 1 ≤ 2 S` for `0 ≤ S ≤ 1`. -/
@@ -243,7 +243,7 @@ leave at most two or three. -/
 theorem exp_twenty_gt : (10 : ℝ) ^ 8 < exp 20 := by
   have h := Real.exp_one_gt_d9
   have h2 : (2.7 : ℝ) ^ 20 ≤ exp 1 ^ 20 := pow_le_pow_left₀ (by norm_num) (by linarith) 20
-  rw [← Real.exp_nat_mul] at h2
+  rw [← Real.exp_natCast_mul] at h2
   push_cast at h2
   rw [mul_one] at h2
   calc (10 : ℝ) ^ 8 < 2.7 ^ 20 := by norm_num

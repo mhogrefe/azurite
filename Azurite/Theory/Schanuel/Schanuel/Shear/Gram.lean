@@ -106,7 +106,7 @@ lemma mgf_tensorSVD (n : ℕ) {c : ℂ} {u : ℝ} (hu : 0 ≤ u) (h : u * ‖c�
   simp only [tensorSVD, Finset.mul_sum, exp_sum]
   rw [sum_sea (fun (_ : Fin n) x => exp (u * (r.singleSVD c).pitch x)),
     Finset.prod_const, Finset.card_univ, Fintype.card_fin, card_sea, Nat.cast_pow,
-    Nat.cast_ofNat, exp_nat_mul, ← mul_pow]
+    Nat.cast_ofNat, exp_natCast_mul, ← mul_pow]
   exact pow_le_pow_left₀ (Finset.sum_nonneg (fun _ _ => (exp_pos _).le)) (r.mgf_singleSVD hu h) _
 
 end OffDiagonal

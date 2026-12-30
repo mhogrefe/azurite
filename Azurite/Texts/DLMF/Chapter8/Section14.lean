@@ -374,7 +374,7 @@ theorem incGammaLower_ofReal_eq_laplace (b : ℂ) {x : ℝ} (hx : 0 < x) (a s : 
     ← integral_const_mul (μ := volume.restrict (Ioc (0 : ℝ) 1)) ((x : ℂ) ^ (a + b - 1))]
   refine setIntegral_congr_fun measurableSet_Ioc fun u hu => ?_
   have h1 : ((x : ℂ) * u) ^ (b - 1) = (x : ℂ) ^ (b - 1) * (u : ℂ) ^ (b - 1) := by
-    rw [mul_cpow_ofReal_nonneg hx.le hu.1.le]
+    rw [ofReal_mul_cpow hx.le]
   rw [h1, show a + b - 1 = (a - 1) + (b - 1) + 1 by ring, cpow_add _ _ hx0, cpow_add _ _ hx0,
     cpow_one, show -((s + (u : ℂ)) * x) = -(s * x) + -(x * u) by ring, exp_add]
   ring

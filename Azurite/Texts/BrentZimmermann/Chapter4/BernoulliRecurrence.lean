@@ -110,7 +110,6 @@ theorem coeff_scaledBernoulliPowerSeries_odd (j : ℕ) :
   rw [map_add, coeff_mk, coeff_C_mul, coeff_X, algebraMap_rat_rat]
   rcases Nat.eq_zero_or_pos j with rfl | hj
   · simp [bernoulli_one]
-    norm_num
   · rw [bernoulli_eq_zero_of_odd ⟨j, rfl⟩ (by omega), ite_eq_right (by omega)]
     simp
 

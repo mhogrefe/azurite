@@ -89,7 +89,7 @@ theorem norm_eiF_ofReal (p : ℂ) (x : ℝ) :
 theorem exp_neg_exp_le (k : ℕ) (x : ℝ) :
     Real.exp (-Real.exp x) ≤ k.factorial * Real.exp (-(k * x)) := by
   have h := Real.pow_div_factorial_le_exp _ (Real.exp_pos x).le k
-  rw [← Real.exp_nat_mul, div_le_iff₀ (by positivity)] at h
+  rw [← Real.exp_natCast_mul, div_le_iff₀ (by positivity)] at h
   rw [Real.exp_neg, Real.exp_neg]
   have h1 : 0 < Real.exp (Real.exp x) := Real.exp_pos _
   have h2 : 0 < Real.exp (k * x) := Real.exp_pos _
@@ -365,7 +365,7 @@ theorem genExpInt_expansion (p w : ℂ) (n : ℕ) :
   congr 1
   · refine Finset.sum_congr rfl fun s _ => ?_
     have e : cexp ((p - 1) * w) * cexp (-((p + s) * w)) = 1 / (cexp w * cexp w ^ s) := by
-      rw [← Complex.exp_add, ← Complex.exp_nat_mul, ← Complex.exp_add, one_div,
+      rw [← Complex.exp_add, ← Complex.exp_natCast_mul, ← Complex.exp_add, one_div,
         ← Complex.exp_neg]
       congr 1; ring
     calc cexp ((p - 1) * w) * (cexp (-cexp w) * ((-1) ^ s * (ascPochhammer ℂ s).eval p *

@@ -10,6 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.Texts.BasuPollackRoy.Chapter3.Section3_5.Limits
+public import Mathlib.Algebra.Order.Field.Basic
 
 @[expose] public section
 

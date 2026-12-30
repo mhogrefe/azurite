@@ -273,7 +273,7 @@ theorem integral_mul_negLap {p : ℂ} (hp : 0 < p.re) :
 noncomputable def airyLapW (p : ℂ) : ℂ := 3 * log p - log 3
 
 theorem cexp_airyLapW {p : ℂ} (hp : p ≠ 0) : cexp (airyLapW p) = p ^ 3 / 3 := by
-  rw [airyLapW, Complex.exp_sub, show 3 * log p = (3 : ℕ) * log p by norm_num, Complex.exp_nat_mul,
+  rw [airyLapW, Complex.exp_sub, show 3 * log p = (3 : ℕ) * log p by norm_num, Complex.exp_natCast_mul,
     exp_log hp, exp_log (by norm_num)]
 
 theorem cexp_third_airyLapW {p : ℂ} (hp : p ≠ 0) :
@@ -286,7 +286,7 @@ theorem cexp_twothird_airyLapW {p : ℂ} (hp : p ≠ 0) :
     cexp (2 / 3 * airyLapW p) = p ^ 2 * (3 : ℂ) ^ (-(2 / 3 : ℂ)) := by
   rw [airyLapW, cpow_def_of_ne_zero (by norm_num : (3 : ℂ) ≠ 0),
     show p ^ 2 = cexp (2 * log p) by rw [show 2 * log p = (2 : ℕ) * log p by norm_num,
-      Complex.exp_nat_mul, exp_log hp], ← Complex.exp_add]
+      Complex.exp_natCast_mul, exp_log hp], ← Complex.exp_add]
   congr 1; ring
 
 theorem re_pos_mem_slitPlane {p : ℂ} (hp : 0 < p.re) : p ∈ slitPlane := mem_slitPlane_iff.2 (Or.inl hp)

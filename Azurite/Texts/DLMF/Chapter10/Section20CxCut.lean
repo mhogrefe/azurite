@@ -323,7 +323,7 @@ theorem dlmf_10_20_16_upper :
         · exact h
         · rw [← h, ofReal_zero, mul_zero] at hζ; exact absurd hζ hne
       have harg : arg (zetaCut z) = -(π / 3) := by
-        rw [hζ, mul_comm, arg_real_mul _ hτ0, arg_exp_neg_pi_third]
+        rw [hζ, mul_comm, arg_ofReal_mul hτ0 _, arg_exp_neg_pi_third]
       have hF := (arg_zetaCut_eq_iff him).1 harg
       have hn : ‖z‖ ≤ 1 := by
         by_contra h

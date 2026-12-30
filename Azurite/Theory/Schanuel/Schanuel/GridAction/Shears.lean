@@ -392,8 +392,15 @@ lemma Realizable.symm (h : Realizable e) : Realizable e.symm := by
   exact hp.symm.cut
 
 lemma GridRealization.trans {f : Chart κ μ} {p q} (hp : GridRealization e p) (hq : GridRealization f q) :
-    GridRealization (e.trans f) (fun n => (p n).trans (q n)) :=
-  ⟨hp.warp.trans hq.warp, hq.back.trans hp.back⟩
+    GridRealization (e.trans f) (fun n => (p n).trans (q n)) := by
+  have h1 := hp.warp.trans hq.warp
+  have h2 := hq.back.trans hp.back
+  constructor
+  · exact h1
+  · have e1 : ⇑(e.trans f).symm = ⇑e.symm ∘ ⇑f.symm := rfl
+    have e2 : (fun n => ((p n).trans (q n)).symm) = fun n => (q n).symm.trans (p n).symm := rfl
+    rw [e1, e2]
+    exact h2
 
 lemma Realizable.trans {f : Chart κ μ} (h : Realizable e) (g : Realizable f) : Realizable (e.trans f) := by
   obtain ⟨_, hp⟩ := h

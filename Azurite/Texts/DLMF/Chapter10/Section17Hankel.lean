@@ -765,20 +765,20 @@ theorem arg_cexp {w : ℂ} (h1 : -π < w.im) (h2 : w.im ≤ π) : arg (cexp w) =
   rw [← log_im, log_exp h1 h2]
 
 theorem cexp_zpow_neg (w : ℂ) (k : ℕ) : cexp w ^ (-(k : ℤ)) = cexp (-(k : ℂ) * w) := by
-  rw [← Complex.exp_int_mul]; push_cast; ring_nf
+  rw [← Complex.exp_intCast_mul]; push_cast; ring_nf
 
 theorem norm_cexp_zpow (w : ℂ) (n : ℕ) : ‖cexp w‖ ^ (-(n : ℤ)) = Real.exp (-(n * w.re)) := by
-  rw [Complex.norm_exp, zpow_neg, zpow_natCast, ← Real.exp_nat_mul, ← Real.exp_neg]
+  rw [Complex.norm_exp, zpow_neg, zpow_natCast, ← Real.exp_natCast_mul, ← Real.exp_neg]
 
 theorem cexp_neg_mul_add_pi (k : ℕ) (u : ℂ) :
     cexp (-(k : ℂ) * (u + π * I)) = (-1) ^ k * cexp (-(k : ℂ) * u) := by
   rw [show -(k : ℂ) * (u + π * I) = -(k : ℂ) * u + k * (-(π * I)) by ring, Complex.exp_add,
-    Complex.exp_nat_mul, Complex.exp_neg, Complex.exp_pi_mul_I]; norm_num; ring
+    Complex.exp_natCast_mul, Complex.exp_neg, Complex.exp_pi_mul_I]; norm_num; ring
 
 theorem cexp_neg_mul_sub_pi (k : ℕ) (u : ℂ) :
     cexp (-(k : ℂ) * (u - π * I)) = (-1) ^ k * cexp (-(k : ℂ) * u) := by
   rw [show -(k : ℂ) * (u - π * I) = -(k : ℂ) * u + k * (π * I) by ring, Complex.exp_add,
-    Complex.exp_nat_mul, Complex.exp_pi_mul_I]; ring
+    Complex.exp_natCast_mul, Complex.exp_pi_mul_I]; ring
 
 /-- **DLMF 10.17.5** (normalized form): for every `n`, as `z → ∞` in `−π + δ ≤ ph z ≤ 2π − δ`
 (`z = eʷ` on the logarithmic surface),

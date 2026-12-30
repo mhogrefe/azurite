@@ -98,7 +98,7 @@ theorem sq_mul_exp_neg_le {y : ℝ} (hy : 0 ≤ y) :
   have hsinh : Real.sinh (y / 2) = (e⁻¹ - e) / 2 := by
     rw [Real.sinh_eq, he, Real.exp_neg, inv_inv]
   have hey : Real.exp (-y) = e ^ 2 := by
-    rw [he, ← Real.exp_nat_mul]; ring_nf
+    rw [he, ← Real.exp_natCast_mul]; ring_nf
   have hid : 1 - Real.exp (-y) = e * (2 * Real.sinh (y / 2)) := by
     rw [hey, hsinh]; field_simp
   rw [hid, hey, mul_pow, mul_comm]
@@ -146,8 +146,8 @@ theorem norm_qLogTerm_le_geom (k : ℕ) :
   -- the bracket
   set x1 : ℂ := (m : ℂ) * (-(h * (z - 1))) with hx1
   set x2 : ℂ := (m : ℂ) * (-(h : ℂ)) with hx2
-  have hd : cexp (-(h * (z - 1))) ^ m = cexp x1 := by rw [hx1, Complex.exp_nat_mul]
-  have he : cexp (-(h : ℂ)) ^ m = cexp x2 := by rw [hx2, Complex.exp_nat_mul]
+  have hd : cexp (-(h * (z - 1))) ^ m = cexp x1 := by rw [hx1, Complex.exp_natCast_mul]
+  have he : cexp (-(h : ℂ)) ^ m = cexp x2 := by rw [hx2, Complex.exp_natCast_mul]
   have hx1re : x1.re ≤ 0 := by
     have e : x1.re = -((m : ℝ) * h * (z.re - 1)) := by simp [hx1]; ring
     have : 0 ≤ z.re - 1 := by linarith
@@ -309,7 +309,7 @@ theorem qGamma_exp_neg_eq (hsum : Summable (qLogTerm h z)) :
   have hqn := norm_ofReal_lt_one_of_pos hq0 hq1
   have hqc : (q : ℂ) = cexp (-(h : ℂ)) := by rw [hq, ofReal_exp]; push_cast; ring_nf
   have hqk : ∀ k : ℕ, (q : ℂ) ^ k = cexp (-(h * (k : ℂ))) := by
-    intro k; rw [hqc, ← Complex.exp_nat_mul]; ring_nf
+    intro k; rw [hqc, ← Complex.exp_natCast_mul]; ring_nf
   have hqz : (q : ℂ) ^ z = cexp (-(h * z)) := cpow_ofReal_exp_neg
   -- numerator and denominator
   have hA := (dlmf_5_18_3 (a := (q : ℂ)) hqn).2
@@ -337,7 +337,7 @@ theorem qGamma_exp_neg_eq (hsum : Summable (qLogTerm h z)) :
     rw [Complex.log_one] at this
     refine this.congr fun n => ?_
     simp only [Function.comp_apply, qLogF]
-    rw [← Complex.exp_nat_mul]; congr 3; push_cast; ring
+    rw [← Complex.exp_natCast_mul]; congr 3; push_cast; ring
   have hE : Tendsto (fun n : ℕ => cexp ((1 - z) * (qLogF h 1 - qLogF h ((n : ℂ) + 1)))) atTop
       (𝓝 (((1 - q : ℝ) : ℂ) ^ (1 - z))) := by
     have := (Complex.continuous_exp.tendsto _).comp

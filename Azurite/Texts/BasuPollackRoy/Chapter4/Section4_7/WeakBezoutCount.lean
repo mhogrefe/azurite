@@ -466,7 +466,7 @@ theorem intervalSet_clopen_dichotomy {U : Set (Fin 1 → R)} (hUsub : U ⊆ inte
     by_contra hUne
     have hconn := isSemialgebraicallyConnected_intervalSet (R := R)
     rw [isSemialgebraicallyConnected_iff isSemialgebraicSet_intervalSet] at hconn
-    exact hconn ⟨U, Set.nonempty_iff_ne_empty.mpr hUempty, hUne, hUsub, hUsa, hUopen, hUclosed⟩
+    exact hconn ⟨U, Set.ne_empty_iff_nonempty.mp hUempty, hUne, hUsub, hUsa, hUopen, hUclosed⟩
 
 /-! ### The connectedness conclusion: a uniform bound on the number of zeros along `γ` (steps 4+5) -/
 
@@ -516,7 +516,7 @@ theorem ncard_le_of_forall_finset_card_le {α : Type*} {T : Set α} {N : ℕ}
     Cardinal.mk_le_iff_forall_finset_subset_card_le.mpr h
   have hlt : Cardinal.mk (T : Set α) < Cardinal.aleph0 :=
     lt_of_le_of_lt hmk (Cardinal.natCast_lt_aleph0 (n := N))
-  have hfin : T.Finite := Set.finite_coe_iff.mp (Cardinal.lt_aleph0_iff_finite.mp hlt)
+  have hfin : T.Finite := Set.finite_coe_iff.mp (Cardinal.mk_lt_aleph0_iff.mp hlt)
   have hcast : (T.ncard : Cardinal) = Cardinal.mk (T : Set α) := Set.cast_ncard hfin
   have : (T.ncard : Cardinal) ≤ (N : Cardinal) := hcast ▸ hmk
   exact_mod_cast this

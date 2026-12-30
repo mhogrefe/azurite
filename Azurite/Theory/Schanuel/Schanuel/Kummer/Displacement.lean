@@ -56,7 +56,7 @@ private lemma exp_div_pow {m n : ℕ} [NeZero n] (d : m ∣ n) (x : ℂ) :
     exp (x / n) ^ (n / m) = exp (x / m) := by
   have hn := NeZero.ne n
   have hm : m ≠ 0 := ne_zero_of_dvd_ne_zero hn d
-  rw [← exp_nat_mul, Nat.cast_div d (by exact_mod_cast hm)]
+  rw [← exp_natCast_mul, Nat.cast_div d (by exact_mod_cast hm)]
   congr 1
   field_simp
 
@@ -157,7 +157,7 @@ lemma shift_neg {x y : ℂ} (h : σ (exp x) = exp y) :
 lemma shift_zsmul {x y : ℂ} (h : σ (exp x) = exp y) (n : ℤ) :
     shift σ (n • x) (n • y) = n • shift σ x y := by
   have hc (m : ℤ) : σ (exp (m • x)) = exp (m • y) := by
-    rw [zsmul_eq_mul, zsmul_eq_mul, exp_int_mul, exp_int_mul, map_zpow₀, h]
+    rw [zsmul_eq_mul, zsmul_eq_mul, exp_intCast_mul, exp_intCast_mul, map_zpow₀, h]
   induction n using Int.induction_on with
   | zero => simp
   | succ n ih =>

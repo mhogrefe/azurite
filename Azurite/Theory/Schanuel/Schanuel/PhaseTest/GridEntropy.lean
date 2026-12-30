@@ -48,8 +48,8 @@ theorem H_int (μ : Law Ω) (f : Ω → ℤ) {t : ℝ} (ht : 0 < t) :
     have h := hasSum_geometric_of_lt_one (exp_pos _).le (exp_lt_one_iff.mpr (neg_lt_zero.mpr ht))
     convert h.int_rec (h.mul_right (exp (-t))) using 1
     · ext (n | n)
-      · simp [q, mul_comm (-t), ← exp_nat_mul]
-      · simp only [q, Int.cast_negSucc, abs_neg, Nat.cast_succ, ← exp_nat_mul, ← exp_add,
+      · simp [q, mul_comm (-t), ← exp_natCast_mul]
+      · simp only [q, Int.cast_negSucc, abs_neg, Nat.cast_succ, ← exp_natCast_mul, ← exp_add,
           abs_of_pos (Nat.cast_add_one_pos (α := ℝ) n)]
         ring_nf
     · simp only [c, exp_neg]

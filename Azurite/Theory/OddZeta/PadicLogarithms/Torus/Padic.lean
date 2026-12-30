@@ -230,7 +230,7 @@ theorem norm_coeff (h : Small x) (n : ℕ) :
     ‖x^n / n.factorial‖ ≤ Real.exp (-n) := by
   have hf : (n.factorial : ℂ_[p]) ≠ 0 := Nat.cast_ne_zero.mpr n.factorial_ne_zero
   rw [norm_div, norm_pow, div_le_iff₀ (norm_pos_iff.mpr hf),
-    ← mul_neg_one (n : ℝ), Real.exp_nat_mul]
+    ← mul_neg_one (n : ℝ), Real.exp_natCast_mul]
   refine (pow_le_pow_left₀ (norm_nonneg _) h n).trans ?_
   rw [mul_pow]
   refine mul_le_mul_of_nonneg_left (le_trans ?_ (LogTheory.le_norm_factorial p _ n))

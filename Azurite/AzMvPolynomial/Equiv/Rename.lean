@@ -109,8 +109,8 @@ theorem MonicMonomial.toFinsupp_rename
   apply Finsupp.ext; intro v
   unfold MonicMonomial.toFinsupp MonicMonomial.rename
   simp only [Finsupp.onFinset_apply, Finsupp.mapDomain, Finsupp.sum]
-  rw [Finset.sum_apply']
-  simp only [Finsupp.single_apply]
+  rw [sum_apply]
+  simp only [Finsupp.single_apply, eq_comm (a := v)]
   simp only [Fin.getElem_fin, Vector.getElem_ofFn, Fin.eta]
   symm
   rw [Finset.sum_subset Finsupp.support_onFinset_subset (by

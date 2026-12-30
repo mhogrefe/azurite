@@ -24,6 +24,8 @@ import Azurite.Theory.Schanuel.Groups.Affine.Locus
 import Mathlib.Analysis.Analytic.Polynomial
 import Mathlib.Topology.Baire.Lemmas
 import Mathlib.Data.Finsupp.Encodable
+import Mathlib.Analysis.Analytic.Uniqueness
+import Mathlib.Topology.Baire.CompleteMetrizable
 
 set_option linter.all false -- as in the upstream build
 
@@ -124,7 +126,7 @@ private theorem conjugate {s : Set (Base)} (hs : IsOpen s) (hc : IsConnected s)
     simp [hP, Finset.sum_range_succ'] at h1
     refine hq (Subtype.ext ?_)
     rw [← hQ, algebraicIndependent_iff.mp iA _ h1, map_zero, ZeroMemClass.coe_zero]
-  let I := RingHom.ker (aeval (R := ℚ) (f C))
+  let I := RingHom.ker (aeval (R := ℚ) (f C)).toRingHom
   have emb {A} (hA : A ∈ s) (iA : AlgebraicIndependent ℚ A) :
       ∃ g : (MvPolynomial ι ℚ ⧸ I) →ₐ[ℚ] ℂ, Function.Injective g ∧
         ∀ i, g (Ideal.Quotient.mk I (X i)) = f A i := by
@@ -178,7 +180,7 @@ public theorem transport (L : (Base) → ι → ℂ) (y : ι → t)
   · rintro B hB iB (i | i)
     · exact sheet_alg hB iB i
     · apply IsAlgebraic.of_pow (by positivity : 0 < 2 ^ d)
-      rw [show f B (.inr i) = exp _ from rfl, ← exp_nat_mul, Nat.cast_pow, Nat.cast_ofNat,
+      rw [show f B (.inr i) = exp _ from rfl, ← exp_natCast_mul, Nat.cast_pow, Nat.cast_ofNat,
         mul_div_cancel₀ _ (pow_ne_zero _ (by norm_num)), ex B hB]
       exact sheet_alg hB iB _
 

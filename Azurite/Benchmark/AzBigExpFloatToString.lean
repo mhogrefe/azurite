@@ -87,7 +87,6 @@ def runAzBigExpFloatToString (_limit : Nat) (cfg : Std.HashMap String String) (_
     let digits := shortestDecimalPrecision xs[0]!
     let qs := xs.map fun x => x.toAzRat?.get!
     let est := P * 30103 / 100000 + 2
-    let root2 := (sqrtPrecRound two P .Nearest).1
     let nsSci ← timeOver qs (fun q => q.toSciNumber (decimalOptions est))
       (fun o => if o.isSome then 1 else 2)
     let sns := qs.filterMap fun q => q.toSciNumber (decimalOptions est)

@@ -167,6 +167,7 @@ theorem eq_4_21_of_forall_ne {w u N j₀ : ℕ} (hp : p.Prime)
     intro v q
     rw [factorization_mul_apply (pow_ne_zero v hp.pos.ne') hu0,
       hp.factorization_pow, Finsupp.single_apply]
+    simp only [eq_comm]
   have hvu : u.factorization p = 0 := Nat.factorization_eq_zero_of_not_dvd hu
   have hle : ∀ q, h.factorization q ≤ (p ^ w * u).factorization q :=
     fun q => (Nat.factorization_le_iff_dvd hpos.ne' hpw0).mpr hdvd1 q
@@ -214,6 +215,7 @@ theorem eq_4_21_of_forall_ne {w u N j₀ : ℕ} (hp : p.Prime)
         conv_lhs => rw [hmul]
         rw [factorization_mul_apply hg0 hp.pos.ne', hp.factorization,
           Finsupp.single_apply]
+        simp only [eq_comm]
       have hlq := hle q
       rw [hvexp w q] at hlq
       rw [hvexp (w - 1) q]

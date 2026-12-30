@@ -48,7 +48,7 @@ theorem OnDisk.tcoeff {f : ℂ → E} {h : ℝ}
     (hf : OnDisk k h x f) (i : ℕ) :
     ‖tcoeff f x i‖ ≤ exp (h + i*k) := by
   have := norm_tcoeff_le (Real.exp_pos _) hf.diff hf.bound i
-  rwa [← Real.exp_nat_mul, mul_neg, ← Real.exp_sub, sub_neg_eq_add] at this
+  rwa [← Real.exp_natCast_mul, mul_neg, ← Real.exp_sub, sub_neg_eq_add] at this
 
 variable {h : ℝ} {t : ℕ} {z : ℕ → ℂ} {f : ℕ → ℂ → E}
 

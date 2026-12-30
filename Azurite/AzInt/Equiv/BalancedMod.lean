@@ -65,7 +65,7 @@ theorem balancedMod_modEq (x y : AzNat) :
     (balancedMod x y).toInt ≡ x.toNat [ZMOD y.toNat] := by
   rw [toInt_balancedMod]
   have h : ((x.toNat % y.toNat : ℕ) : ℤ) ≡ x.toNat [ZMOD y.toNat] := by
-    rw [Int.natCast_mod]; exact Int.mod_modEq _ _
+    rw [Int.natCast_emod]; exact Int.mod_modEq _ _
   split_ifs
   · exact h
   · exact (Int.ModEq.sub_right _ h).trans (by

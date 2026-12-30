@@ -371,7 +371,7 @@ theorem deriv_expansion_comb (ε ν u N0 N1 : ℂ) (n : ℕ) {e0 e1 : ℝ}
   exact mul_le_mul_of_nonneg_left h0 (by positivity)
 
 theorem cexp_neg_mul_eq_pow (k : ℕ) (w : ℂ) : cexp (-(k : ℂ) * w) = cexp (-w) ^ k := by
-  rw [← Complex.exp_nat_mul]; ring_nf
+  rw [← Complex.exp_natCast_mul]; ring_nf
 
 /-- **DLMF 10.17.11** (normalized form): in `−π + δ ≤ ph z ≤ 2π − δ`,
 `√(πz/2) e^{−iω} H⁽¹⁾_ν′(z)/i = ∑_{k≤n} iᵏ b_k(ν) z^{−k} + O(|z|^{−n−1})`. -/

@@ -149,7 +149,7 @@ include h
 theorem ne : σ ≠ 0 := fun e => by have := h.sq; rw [e] at this; norm_num at this
 
 theorem exp_nat (n : ℕ) : cexp (σ * n * π / 2) = σ ^ n := by
-  rw [show σ * n * π / 2 = n * (σ * π / 2) by ring, Complex.exp_nat_mul, h.exp]
+  rw [show σ * n * π / 2 = n * (σ * π / 2) by ring, Complex.exp_natCast_mul, h.exp]
 
 theorem exp_neg_nat (n : ℕ) : cexp (-(σ * n * π / 2)) = (-1) ^ n * σ ^ n := by
   rw [Complex.exp_neg, h.exp_nat, ← mul_pow, ← inv_pow]

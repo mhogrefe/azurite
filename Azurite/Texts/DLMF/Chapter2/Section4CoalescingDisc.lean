@@ -62,23 +62,23 @@ theorem continuousOn_discExt (F : C(closedBall (0 : ℂ) r, ℂ)) :
 
 theorem discExt_add (F G : C(closedBall (0 : ℂ) r, ℂ)) {z : ℂ} (hz : z ∈ closedBall (0 : ℂ) r) :
     discExt r (F + G) z = discExt r F z + discExt r G z := by
-  simp only [discExt_apply r _ hz, ContinuousMap.add_apply]
+  simp only [discExt_apply r _ hz, add_apply]
 
 theorem discExt_mul (F G : C(closedBall (0 : ℂ) r, ℂ)) {z : ℂ} (hz : z ∈ closedBall (0 : ℂ) r) :
     discExt r (F * G) z = discExt r F z * discExt r G z := by
-  simp only [discExt_apply r _ hz, ContinuousMap.mul_apply]
+  simp only [discExt_apply r _ hz, mul_apply]
 
 theorem discExt_smul (c : ℂ) (F : C(closedBall (0 : ℂ) r, ℂ)) {z : ℂ}
     (hz : z ∈ closedBall (0 : ℂ) r) : discExt r (c • F) z = c * discExt r F z := by
-  simp only [discExt_apply r _ hz, ContinuousMap.smul_apply, smul_eq_mul]
+  simp only [discExt_apply r _ hz, smul_apply, smul_eq_mul]
 
 theorem discExt_one {z : ℂ} (hz : z ∈ closedBall (0 : ℂ) r) : discExt r 1 z = 1 := by
-  simp only [discExt_apply r _ hz, ContinuousMap.one_apply]
+  simp only [discExt_apply r _ hz, one_apply]
 
 theorem discExt_algebraMap (c : ℂ) {z : ℂ} (hz : z ∈ closedBall (0 : ℂ) r) :
     discExt r (algebraMap ℂ C(closedBall (0 : ℂ) r, ℂ) c) z = c := by
-  simp only [discExt_apply r _ hz, Algebra.algebraMap_eq_smul_one, ContinuousMap.smul_apply,
-    ContinuousMap.one_apply, smul_eq_mul, mul_one]
+  simp only [discExt_apply r _ hz, Algebra.algebraMap_eq_smul_one, smul_apply,
+    one_apply, smul_eq_mul, mul_one]
 
 /-- The disc algebra: continuous on `|z| ≤ r`, analytic on `|z| < r`. -/
 def discAlg : Subalgebra ℂ C(closedBall (0 : ℂ) r, ℂ) where
@@ -89,7 +89,7 @@ def discAlg : Subalgebra ℂ C(closedBall (0 : ℂ) r, ℂ) where
   add_mem' {F G} hF hG := (hF.add hG).congr fun z hz =>
     discExt_add r F G (ball_subset_closedBall hz)
   zero_mem' := (differentiableOn_const 0).congr fun z hz => by
-    simp only [discExt_apply r _ (ball_subset_closedBall hz), ContinuousMap.zero_apply]
+    simp only [discExt_apply r _ (ball_subset_closedBall hz), zero_apply]
   algebraMap_mem' c := (differentiableOn_const c).congr fun z hz =>
     discExt_algebraMap r c (ball_subset_closedBall hz)
 
@@ -115,7 +115,7 @@ instance : CompleteSpace (discAlg r) := (isClosed_discAlg r).completeSpace_coe
 
 /-- The coordinate function `z ↦ z` on the closed disc. -/
 noncomputable def discZ : discAlg r :=
-  ⟨⟨fun x => (x : ℂ), continuous_subtype_val⟩, by
+  ⟨⟨fun x => (x : ℂ), continuous_subtypeVal⟩, by
     rw [mem_discAlg]
     exact differentiableOn_id.congr fun z hz => by
       simp only [discExt_apply r _ (ball_subset_closedBall hz), ContinuousMap.coe_mk, id]⟩

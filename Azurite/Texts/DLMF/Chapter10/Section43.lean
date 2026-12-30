@@ -204,11 +204,11 @@ theorem half_cpow_eq (c : ℂ) : (1 / 2 : ℂ) ^ c = 2 ^ (-c) := by
     rw [show (2 : ℂ) = ((2 : ℝ) : ℂ) by push_cast; rfl, arg_ofReal_of_nonneg (by norm_num)]; exact Real.pi_ne_zero.symm
   rw [one_div, inv_cpow _ _ h, cpow_neg]
 
-/-- `I_ν(t) = 2^{−ν}t^νE_ν(it)`, `t > 0`. -/
-theorem besselI_ofReal_eq (ν : ℂ) {t : ℝ} (ht : 0 < t) :
+/-- `I_ν(t) = 2^{−ν}t^νE_ν(it)`, `t` real. -/
+theorem besselI_ofReal_eq (ν : ℂ) (t : ℝ) :
     besselI ν t = (1 / 2 : ℂ) ^ ν * (t : ℂ) ^ ν * besselE ν (I * t) := by
   rw [besselI_eq_mul_besselE, show (1 / 2 : ℂ) = ((1 / 2 : ℝ) : ℂ) by push_cast; rfl,
-    mul_cpow_ofReal_nonneg (by norm_num) ht.le]
+    ofReal_mul_cpow (by norm_num)]
 
 theorem continuous_besselE_I (ν : ℂ) : Continuous fun t : ℝ => besselE ν (I * (t : ℂ)) :=
   (differentiable_besselE_z ν).continuous.comp (by fun_prop)
@@ -237,7 +237,7 @@ theorem dlmf_10_43_7 {ν : ℂ} (hν : -(1 / 2) < ν.re) {s : ℂ} (hs : s ^ 2 =
       (((by fun_prop : Continuous fun t : ℝ => (1 / 2 : ℂ) ^ ν * cexp (s * t)).mul (continuous_besselE_I ν)).continuousOn)
     refine h.congr fun t ht => ?_
     rw [uIoc_of_le hx.le] at ht
-    rw [besselI_ofReal_eq ν ht.1, show 2 * ν = ν + ν by ring, cpow_add _ _ (ofReal_ne_zero.2 ht.1.ne')]; ring
+    rw [besselI_ofReal_eq ν, show 2 * ν = ν + ν by ring, cpow_add _ _ (ofReal_ne_zero.2 ht.1.ne')]; ring
   refine ⟨hint, ?_⟩
   have hd : ∀ t : ℝ, 0 < t → HasDerivAt (fun t : ℝ => cexp (s * t) * (t : ℂ) ^ (ν + 1) / (2 * ν + 1) *
       (besselI ν t - s * besselI (ν + 1) t)) (cexp (s * t) * (t : ℂ) ^ ν * besselI ν t) t := fun t ht => by
@@ -260,7 +260,7 @@ theorem dlmf_10_43_7 {ν : ℂ} (hν : -(1 / 2) < ν.re) {s : ℂ} (hs : s ^ 2 =
       rw [cpow_add_one_eq htc, two_mul, cpow_add _ _ htc]
     have eb : (t : ℂ) ^ (2 * ν + 2) = (t : ℂ) ^ ν * (t : ℂ) ^ ν * t * t := by
       rw [show 2 * ν + 2 = 2 * ν + 1 + 1 by ring, cpow_add_one_eq htc, ea]
-    rw [besselI_ofReal_eq ν ht0, besselI_ofReal_eq (ν + 1) ht0, ea, eb, cpow_add_one_eq htc]
+    rw [besselI_ofReal_eq ν, besselI_ofReal_eq (ν + 1), ea, eb, cpow_add_one_eq htc]
     ring
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt_of_tendsto hx (fun t ht => hd t ht.1) hint h0
     ((hd x hx).continuousAt.tendsto.mono_left nhdsWithin_le_nhds), sub_zero]
@@ -280,7 +280,7 @@ theorem dlmf_10_43_8 {ν : ℂ} (hν : ν ≠ 1 / 2) {s : ℂ} (hs : s ^ 2 = 1) 
       (by fun_prop : Continuous fun t : ℝ => (1 / 2 : ℂ) ^ ν * cexp (s * t)).mul (continuous_besselE_I ν)
     refine (hc.intervalIntegrable 0 x).congr fun t ht => ?_
     rw [uIoc_of_le hx.le] at ht
-    rw [besselI_ofReal_eq ν ht.1]
+    rw [besselI_ofReal_eq ν]
     linear_combination (-((1 / 2 : ℂ) ^ ν * cexp (s * t) * besselE ν (I * t))) * hq t ht.1
   refine ⟨hint, ?_⟩
   have hd : ∀ t : ℝ, 0 < t → HasDerivAt (fun t : ℝ => cexp (s * t) * (t : ℂ) ^ (-ν + 1) / (1 - 2 * ν) *
@@ -305,7 +305,7 @@ theorem dlmf_10_43_8 {ν : ℂ} (hν : ν ≠ 1 / 2) {s : ℂ} (hs : s ^ 2 = 1) 
     have htc : (t : ℂ) ≠ 0 := ofReal_ne_zero.2 ht0.ne'
     have q := hq t ht0
     have e1 : (t : ℂ) ^ ν = (t : ℂ) ^ (ν - 1) * t := by rw [← cpow_add_one_eq htc, sub_add_cancel]
-    rw [besselI_ofReal_eq ν ht0, besselI_ofReal_eq (ν - 1) ht0, cpow_one, cpow_add_one_eq htc]
+    rw [besselI_ofReal_eq ν, besselI_ofReal_eq (ν - 1), cpow_one, cpow_add_one_eq htc]
     rw [e1] at q ⊢
     linear_combination (-(cexp (s * t) / (1 - 2 * ν) * ((1 / 2 : ℂ) ^ ν * t * besselE ν (I * t) -
       s * (1 / 2 : ℂ) ^ (ν - 1) * besselE (ν - 1) (I * t)))) * q
@@ -333,7 +333,7 @@ theorem tendsto_cpow_mul_besselK_zero {ν : ℂ} (hν : 0 < ν.re) :
     rw [← cpow_add _ _ (ofReal_ne_zero.2 ht0.ne'), add_neg_cancel, cpow_zero]
   have e2 : (1 / 2 : ℂ) ^ (-ν) = 2 ^ ν := by rw [half_cpow_eq, neg_neg]
   simp only [Pi.mul_apply, Function.comp_apply]
-  rw [show (1 / 2 * (t : ℂ)) = ((1 / 2 : ℝ) : ℂ) * t by push_cast; ring, mul_cpow_ofReal_nonneg (by norm_num) ht0.le,
+  rw [show (1 / 2 * (t : ℂ)) = ((1 / 2 : ℝ) : ℂ) * t by push_cast; ring, ofReal_mul_cpow (by norm_num),
     show ((1 / 2 : ℝ) : ℂ) = 1 / 2 by push_cast; rfl, e2, cpow_sub _ _ two_ne_zero, cpow_one]
   linear_combination (-(1 / 2 * Gamma ν * 2 ^ ν)) * q
 

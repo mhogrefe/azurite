@@ -163,7 +163,7 @@ theorem incGammaUpper_ofReal_eq_ray (a : ℂ) {x : ℝ} (hx : 0 < x) :
     rw [hG]
     dsimp only
     rw [show (x : ℂ) + ((x * t : ℝ) : ℂ) = ((x : ℝ) : ℂ) * ((1 + t : ℝ) : ℂ) by push_cast; ring,
-      mul_cpow_ofReal_nonneg hx.le (by linarith), show -((x : ℂ) * ((1 + t : ℝ) : ℂ)) =
+      ofReal_mul_cpow hx.le, show -((x : ℂ) * ((1 + t : ℝ) : ℂ)) =
         -(x : ℂ) + -((x : ℂ) * t) by push_cast; ring, Complex.exp_add]
     ring
   rw [setIntegral_congr_fun measurableSet_Ioi hpt, integral_const_mul] at hsub

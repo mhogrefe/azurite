@@ -52,7 +52,7 @@ theorem sResP_natDegree_realized (P Q : K[X]) (hP : P ≠ 0) (hQ : Q ≠ 0)
     refine ⟨Polynomial.natDegree_eq_of_degree_eq
       (Polynomial.degree_eq_degree_of_associated hA), fun h => hn ?_⟩
     rw [h] at hA
-    exact (associated_zero_iff_eq_zero _).mp hA.symm
+    exact associated_zero_iff.mp hA.symm
   · by_cases hnp2 : n = P.natDegree
     · rw [hnp2, sResP_eq_self P Q hpq, sResP_eq_self P Q hpq]; exact ⟨rfl, hP⟩
     · have heq : n = P.natDegree - 1 := by

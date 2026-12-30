@@ -199,12 +199,12 @@ set_option linter.unusedSectionVars false in
 concrete homogeneous coordinates `insertNth i 1 ![u 0]`. -/
 theorem aeval_jointSubst (P : Fin k → MvPolynomial (Fin (k + 1)) (Ri R)) (d : Fin k → ℕ)
     (i : Fin 2) (a : Fin m) (i' : Fin k) (u : Fin (1 + m * (k + 1)) → Ri R) :
-    aeval u (bind₁ (jointSubstMap m i a) (homotopyJointPoly P d i'))
+    aeval u (aeval (jointSubstMap (R := R) m i a) (homotopyJointPoly P d i'))
       = aeval (packR m u a)
           (homotopyPoly P d
             ((Fin.insertNth i 1 (fun _ : Fin 1 => packZ m u) : Fin 2 → Ri R) 0)
             ((Fin.insertNth i 1 (fun _ : Fin 1 => packZ m u) : Fin 2 → Ri R) 1) i') := by
-  rw [aeval_bind₁]
+  rw [comp_aeval_apply]
   -- the evaluated substitution is exactly `packLamMuR i u a`
   have hsubst : (fun b : Fin (2 + (k + 1)) =>
         (MvPolynomial.aeval u : MvPolynomial (Fin (1 + m * (k + 1))) (Ri R) →ₐ[Ri R] Ri R)
@@ -295,13 +295,13 @@ set_option linter.unusedSectionVars false in
 theorem isSemialgebraicSetC_jointZero (P : Fin k → MvPolynomial (Fin (k + 1)) (Ri R))
     (d : Fin k → ℕ) (i : Fin 2) (a : Fin m) :
     IsSemialgebraicSetC {u : Fin (1 + m * (k + 1)) → Ri R |
-      ∀ i' : Fin k, aeval u (bind₁ (jointSubstMap m i a) (homotopyJointPoly P d i')) = 0} := by
+      ∀ i' : Fin k, aeval u (aeval (jointSubstMap (R := R) m i a) (homotopyJointPoly P d i')) = 0} := by
   classical
   have heq : {u : Fin (1 + m * (k + 1)) → Ri R |
-        ∀ i' : Fin k, aeval u (bind₁ (jointSubstMap m i a) (homotopyJointPoly P d i')) = 0}
+        ∀ i' : Fin k, aeval u (aeval (jointSubstMap (R := R) m i a) (homotopyJointPoly P d i')) = 0}
       = ⋂ i' ∈ (Finset.univ : Finset (Fin k)),
           {u : Fin (1 + m * (k + 1)) → Ri R |
-            aeval u (bind₁ (jointSubstMap m i a) (homotopyJointPoly P d i')) = 0} := by
+            aeval u (aeval (jointSubstMap (R := R) m i a) (homotopyJointPoly P d i')) = 0} := by
     ext u
     simp only [Set.mem_ofPred_eq, Set.mem_iInter, Finset.mem_univ, forall_true_left]
   rw [heq]
@@ -377,20 +377,20 @@ theorem isSemialgebraicSetC_predC (P : Fin k → MvPolynomial (Fin (k + 1)) (Ri 
       (∀ a, packR m u a ≠ 0) ∧
       (∀ a b, a ≠ b →
         ∃ j l : Fin (k + 1), packR m u a j * packR m u b l ≠ packR m u a l * packR m u b j) ∧
-      (∀ a (i' : Fin k), aeval u (bind₁ (jointSubstMap m i a) (homotopyJointPoly P d i')) = 0)} := by
+      (∀ a (i' : Fin k), aeval u (aeval (jointSubstMap (R := R) m i a) (homotopyJointPoly P d i')) = 0)} := by
   classical
   have heq : {u : Fin (1 + m * (k + 1)) → Ri R |
         (∀ a, packR m u a ≠ 0) ∧
         (∀ a b, a ≠ b →
           ∃ j l : Fin (k + 1), packR m u a j * packR m u b l ≠ packR m u a l * packR m u b j) ∧
-        (∀ a (i' : Fin k), aeval u (bind₁ (jointSubstMap m i a) (homotopyJointPoly P d i')) = 0)}
+        (∀ a (i' : Fin k), aeval u (aeval (jointSubstMap (R := R) m i a) (homotopyJointPoly P d i')) = 0)}
       = (⋂ a ∈ (Finset.univ : Finset (Fin m)),
             {u | packR m u a ≠ 0})
         ∩ (⋂ ab ∈ (Finset.univ : Finset (Fin m × Fin m)).filter (fun ab => ab.1 ≠ ab.2),
             {u | ∃ j l : Fin (k + 1),
               packR m u ab.1 j * packR m u ab.2 l ≠ packR m u ab.1 l * packR m u ab.2 j})
         ∩ (⋂ a ∈ (Finset.univ : Finset (Fin m)),
-            {u | ∀ i' : Fin k, aeval u (bind₁ (jointSubstMap m i a) (homotopyJointPoly P d i')) = 0}) := by
+            {u | ∀ i' : Fin k, aeval u (aeval (jointSubstMap (R := R) m i a) (homotopyJointPoly P d i')) = 0}) := by
     ext u
     simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter, Finset.mem_univ,
       forall_true_left, Finset.mem_filter, Prod.forall, true_and]

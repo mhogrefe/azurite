@@ -639,7 +639,7 @@ def periodShift (l : ℂ) (b : ℤ) : ℂ := l + tatePeriod * b
 
 theorem exp_periodShift (l : ℂ) (b : ℤ) :
     Complex.exp (periodShift l b) = Complex.exp l := by
-  rw [periodShift, Complex.exp_add, mul_comm tatePeriod, Complex.exp_int_mul, exp_tatePeriod,
+  rw [periodShift, Complex.exp_add, mul_comm tatePeriod, Complex.exp_intCast_mul, exp_tatePeriod,
       _root_.one_zpow, mul_one]
 
 def path (A : AffRep I B) (b : I → ℤ) : GL B ℤ := A.gl 1 b

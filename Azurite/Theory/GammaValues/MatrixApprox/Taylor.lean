@@ -57,7 +57,7 @@ theorem taylor_error_one (hR : 2 ≤ R) {f : ℂ → ℂ}
   have hg : HasSum (fun n => exp a / R^N / 2 * (1 / 2)^n) (exp (a - N * log R)) := by
     convert! (hasSum_geometric_of_lt_one (r := 1 / 2) (by norm_num) (by norm_num)).mul_left
       (exp a / R^N / 2) using 1
-    rw [Real.exp_sub, Real.exp_nat_mul, Real.exp_log hR0]
+    rw [Real.exp_sub, Real.exp_natCast_mul, Real.exp_log hR0]
     ring
   refine ht.norm_le_of_bounded hg fun n =>
     (norm_coeff_taylorSeries_le hR0 hf hb _).trans ?_

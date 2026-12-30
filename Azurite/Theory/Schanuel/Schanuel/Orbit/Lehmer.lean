@@ -557,7 +557,7 @@ private theorem polynomial {P : Poly} (hp : IntMvSize H H P) :
       refine (Finset.sum_le_card_nsmul _ _ _ (fun i _ => hp.coeff i)).trans ?_
       rw [nsmul_eq_mul]
       exact mul_le_mul_of_nonneg_right (by simpa using card_support_exp hp.deg) (exp_pos _).le
-    · rw [← exp_nat_mul, mul_comm (16 * _), exp_le_exp]
+    · rw [← exp_natCast_mul, mul_comm (16 * _), exp_le_exp]
       exact mul_le_mul_of_nonneg_right hp.deg hc
 
 private def Paid (A : Fin m → ℂ) (H : ℕ) (z : ℂ) (b : ℕ) : Prop :=
@@ -568,7 +568,7 @@ private theorem paid_pow {b : ℕ} (h : Paid A H z b) (k : ℕ) :
     Paid A H (z ^ k) (k * b) := by
   obtain ⟨d, ne, mem, hd, hz⟩ := h
   refine ⟨d ^ k, pow_ne_zero _ ne, pow_mem mem _, ?_⟩
-  rw [Nat.cast_mul, exp_nat_mul, ← mul_pow]
+  rw [Nat.cast_mul, exp_natCast_mul, ← mul_pow]
   exact ⟨hd.pow k, hz.pow k⟩
 
 private theorem paid_prod {I : Type} [Fintype I] {z : I → ℂ} {b : I → ℕ}
@@ -657,7 +657,7 @@ private theorem cheap {b n : ℕ} (hn : 0 < n)
     linarith
   have hj' : 3 * j * (b : ℝ) ≤ n := by
     exact_mod_cast (Nat.mul_le_mul_right b (Nat.mul_le_mul_left 3 hj)).trans hb
-  rw [← exp_nat_mul, ← le_log_iff_exp_le (by positivity), log_pow]
+  rw [← exp_natCast_mul, ← le_log_iff_exp_le (by positivity), log_pow]
   exact le_trans (by linarith) (mul_le_mul_of_nonneg_left loglb (Nat.cast_nonneg n))
 
 private theorem small_sum {I : Type} [Fintype I] {s C n : ℕ} (hH : 2 ≤ H)

@@ -23,6 +23,8 @@ import Mathlib.Analysis.Complex.Schwarz
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.Analysis.Analytic.Uniqueness
+public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Azurite.Theory.Schanuel.OAI.Analysis.Harmonic.Disc
 
 set_option linter.all false -- as in the upstream build

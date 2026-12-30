@@ -333,7 +333,7 @@ lemma ev_canLift (h : Lambda l) : ∀ᶠ H in atTop, CanLift l H := by
   intro b w hw
   have bound : dist w ((l ∘ ofComplex) (b.val : ℂ)) ≤ exp (-H)^2 := by
     rwa [dist_eq_norm,Function.comp_apply,ofComplex_apply,
-         ← exp_nat_mul, Nat.cast_ofNat, mul_neg, ← neg_mul]
+         ← exp_natCast_mul, Nat.cast_ofNat, mul_neg, ← neg_mul]
   obtain ⟨_,⟨v,hv,rfl⟩,e,hv'⟩ := hH _ (mem_image_of_mem _ b.prop) (exp_pos _) w bound
   rw [Function.comp_apply,ofComplex_apply] at e
   rw [dist_eq_norm] at hv'

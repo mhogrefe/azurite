@@ -93,7 +93,7 @@ theorem hasSum_exp_neg_succ {t : ℝ} (ht : 0 < t) :
   have h := (hasSum_geometric_of_norm_lt_one hq1).mul_left q
   have e1 : (fun k : ℕ => cexp (-(((k : ℂ) + 1) * t))) = fun k : ℕ => q * q ^ k := by
     funext k
-    rw [hq, ← Complex.exp_nat_mul, ← Complex.exp_add]
+    rw [hq, ← Complex.exp_natCast_mul, ← Complex.exp_add]
     congr 1
     ring
   have e2 : 1 / (cexp (t : ℂ) - 1) = q * (1 - q)⁻¹ := by
@@ -114,7 +114,7 @@ theorem hasSum_rpow_exp_neg_succ (σ : ℝ) {t : ℝ} (ht : 0 < t) :
   have e1 : (fun k : ℕ => t ^ (σ - 1) * Real.exp (-(((k : ℝ) + 1) * t))) =
       fun k : ℕ => t ^ (σ - 1) * (q * q ^ k) := by
     funext k
-    rw [hq, ← Real.exp_nat_mul, ← Real.exp_add]
+    rw [hq, ← Real.exp_natCast_mul, ← Real.exp_add]
     congr 2
     ring
   have hden : Real.exp t - 1 ≠ 0 := by
@@ -225,7 +225,7 @@ theorem integral_zetaTerm_eq_incGammaLower (s : ℂ) (k : ℕ) {x : ℝ} (hx : 0
   rw [sub_add_cancel] at h
   have hm : (((k : ℂ) + 1) * x) ^ s = ((k : ℂ) + 1) ^ s * (x : ℂ) ^ s := by
     rw [← hr]
-    exact mul_cpow_ofReal_nonneg (by positivity) hx.le s
+    exact ofReal_mul_cpow (by positivity) _ s
   have hp : ((k : ℂ) + 1) ^ (-s) * ((k : ℂ) + 1) ^ s = 1 := by
     rw [← cpow_add _ _ hk0, neg_add_cancel, cpow_zero]
   rw [incGammaLower_eq_cpow_mul hz, hm]

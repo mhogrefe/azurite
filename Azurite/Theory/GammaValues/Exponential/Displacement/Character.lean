@@ -431,7 +431,7 @@ private theorem scale_result (hG : Setting G) (p : G)
     apply lifts_of_no_witness hG hk hS hy
     intro M hm ν _ z hz c hc m
     apply h σ M hm z hz ((m : qbar) * β) c hc _ _ rfl
-    simp [eq, Complex.exp_nat_mul]
+    simp [eq, Complex.exp_natCast_mul]
   constructor
   · exact generic hG (lift 1 0 (by simp) isAlgebraic_one) hp
   · intro β hy

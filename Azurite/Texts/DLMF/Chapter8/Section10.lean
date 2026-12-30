@@ -664,7 +664,7 @@ theorem dlmf_8_10_7 {a : ℂ} (ha : 0 < a.re) {x : ℝ} (hx : 0 < x) :
     rw [← intervalIntegral.integral_const_mul]
     refine intervalIntegral.integral_congr fun s hs => ?_
     rw [uIcc_of_le zero_le_one] at hs
-    rw [Complex.ofReal_mul, Complex.mul_cpow_ofReal_nonneg hx.le hs.1]
+    rw [Complex.ofReal_mul, Complex.ofReal_mul_cpow hx.le]
     ring_nf
   have hpow : (x : ℂ) * (x : ℂ) ^ (a - 1) = (x : ℂ) ^ a := by
     rw [Complex.cpow_sub _ _ hxc, cpow_one]

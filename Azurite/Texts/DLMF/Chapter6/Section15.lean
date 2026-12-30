@@ -265,7 +265,7 @@ theorem integral_Tg {c : ℝ} (hc : 0 < c) :
         2 * (u / ((u ^ 2 + 1) * (Real.exp ((2 * c) * u) - 1))) := fun u (hu : 0 < u) => by
     have h1 := exp_sub_one_pos (mul_pos hc hu)
     have h2 : Real.exp ((2 * c) * u) = Real.exp (c * u) ^ 2 := by
-      rw [← Real.exp_nat_mul]; ring_nf
+      rw [← Real.exp_natCast_mul]; ring_nf
     rw [h2]
     have hE1 : Real.exp (c * u) - 1 ≠ 0 := h1.ne'
     have hE2 : Real.exp (c * u) ^ 2 - 1 ≠ 0 := by nlinarith
@@ -292,7 +292,7 @@ theorem integral_Tf {c : ℝ} (hc : 1 ≤ c) :
     have hx1 : Real.exp (-(c * u)) < 1 := Real.exp_lt_one_iff.2 (by nlinarith)
     have hx0 := Real.exp_pos (-(c * u))
     have h2 : Real.exp (-((2 * c) * u)) = Real.exp (-(c * u)) ^ 2 := by
-      rw [← Real.exp_nat_mul]; ring_nf
+      rw [← Real.exp_natCast_mul]; ring_nf
     rw [h2, show 1 - Real.exp (-(c * u)) ^ 2 =
       (1 - Real.exp (-(c * u))) * (1 + Real.exp (-(c * u))) by ring,
       Real.log_mul (by linarith) (by linarith)]
@@ -383,7 +383,7 @@ theorem hasSum_gR {c : ℝ} (hc : 0 < c) :
     have hF : ∀ n : ℕ, F n u = x * u / (u ^ 2 + 1) * (-x) ^ n := fun n => by
       simp only [F, x]
       rw [neg_pow, show -(c * ((n : ℝ) + 1) * u) = (n + 1 : ℕ) * (-(c * u)) by push_cast; ring,
-        Real.exp_nat_mul]
+        Real.exp_natCast_mul]
       ring
     simp only [hF]
     rw [hg.tsum_eq]
@@ -447,7 +447,7 @@ theorem hasSum_fR {c : ℝ} (hc : 0 < c) :
     have hF : ∀ n : ℕ, F n u = 1 / (u ^ 2 + 1) * -((-x) ^ (n + 1) / (n + 1)) := fun n => by
       simp only [F, x]
       rw [show -(c * ((n : ℝ) + 1) * u) = (n + 1 : ℕ) * (-(c * u)) by push_cast; ring,
-        Real.exp_nat_mul, neg_pow (Real.exp _) (n + 1), pow_succ (-1 : ℝ)]
+        Real.exp_natCast_mul, neg_pow (Real.exp _) (n + 1), pow_succ (-1 : ℝ)]
       ring
     simp only [hF]
     rw [hl.tsum_eq, sub_neg_eq_add, neg_neg]

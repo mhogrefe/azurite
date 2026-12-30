@@ -439,7 +439,7 @@ theorem dlmf_10_16_5 {ν : ℂ} (hν : ∀ n : ℕ, 2 * ν + 1 ≠ -n) (z : ℂ)
 /-! ### 10.16.7 -/
 
 theorem arg_two_mul (z : ℂ) : arg (2 * z) = arg z := by
-  rw [show (2 : ℂ) = ((2 : ℝ) : ℂ) by norm_num, arg_real_mul _ two_pos]
+  rw [show (2 : ℂ) = ((2 : ℝ) : ℂ) by norm_num, arg_ofReal_mul two_pos _]
 
 theorem two_cpow_two_mul (ν : ℂ) : (2 : ℂ) ^ (2 * ν) = 2 ^ ν * 2 ^ ν := by
   rw [two_mul, cpow_add _ _ two_ne_zero]

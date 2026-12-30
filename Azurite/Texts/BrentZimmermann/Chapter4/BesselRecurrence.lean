@@ -11,6 +11,7 @@ module
 
 public import Azurite.Texts.BrentZimmermann.Chapter4.Bessel
 public import Mathlib.Analysis.SpecialFunctions.Stirling
+public import Mathlib.Topology.Algebra.Order.Floor
 
 @[expose] public section
 

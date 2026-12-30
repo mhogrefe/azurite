@@ -215,7 +215,7 @@ theorem hasSum_hankelArc {δ : ℝ} (hδ : 0 < δ) {α β : ℝ} (hαβ : -β �
     · funext n
       simp only [hF]
       rw [show (n : ℂ) + 1 - z = (-z) + (n : ℂ) + 1 by ring, cpow_add _ _ hδ0, cpow_add _ _ hδ0,
-        cpow_natCast, cpow_one, mul_pow, ← Complex.exp_nat_mul]
+        cpow_natCast, cpow_one, mul_pow, ← Complex.exp_natCast_mul]
       rw [show ((-z + n + 1) * I) * θ = (n * (θ * I)) + (-(z * θ * I)) + θ * I by ring,
         Complex.exp_add, Complex.exp_add]
       ring
@@ -255,7 +255,7 @@ theorem hankelLoop_eq_of_re_lt_one {z : ℂ} (hz : z.re < 1) {δ α β : ℝ} (h
     rw [← intervalIntegral.integral_const_mul] at h
     convert h using 1
     · funext n
-      rw [show (1 - z) + (n : ℂ) = (n : ℂ) + 1 - z by ring, ← Complex.exp_nat_mul,
+      rw [show (1 - z) + (n : ℂ) = (n : ℂ) + 1 - z by ring, ← Complex.exp_natCast_mul,
         show ((n : ℂ) + 1 - z) * ϑ * I = (1 - z) * ϑ * I + n * (ϑ * I) by ring, Complex.exp_add]
       ring
     · refine intervalIntegral.integral_congr fun r _ => ?_

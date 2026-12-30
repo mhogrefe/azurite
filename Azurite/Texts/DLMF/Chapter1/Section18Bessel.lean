@@ -40,7 +40,7 @@ theorem dlmf_1_18_55 (ν : ℝ) {lam : ℝ} (hl : 0 < lam) {x : ℝ} (hx : 0 < x
   set F : ℂ → ℂ := fun z => z ^ (1 / 2 : ℂ) * cylinderC 1 0 ν ((√lam : ℝ) * z) with hF
   have hmem : ∀ y : ℝ, 0 < y → (y : ℂ) ∈ slitPlane := fun y hy => Complex.ofReal_mem_slitPlane.2 hy
   have hmem2 : ∀ {z : ℂ}, z ∈ slitPlane → ((√lam : ℝ) : ℂ) * z ∈ slitPlane := fun {z} hz => by
-    rw [mem_slitPlane_iff_arg, arg_real_mul z hs]
+    rw [mem_slitPlane_iff_arg, arg_ofReal_mul hs z]
     exact ⟨(mem_slitPlane_iff_arg.1 hz).1, mul_ne_zero (ofReal_ne_zero.2 hs.ne') (slitPlane_ne_zero hz)⟩
   have hFd : DifferentiableOn ℂ F slitPlane := fun z hz => by
     have h1 : DifferentiableAt ℂ (fun z : ℂ => z ^ (1 / 2 : ℂ)) z := (hasDerivAt_id z).cpow_const hz |>.differentiableAt

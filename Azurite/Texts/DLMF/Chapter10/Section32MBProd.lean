@@ -84,7 +84,7 @@ theorem integral_cosh_mul_two_cosh_cpow {t d : ℂ} (h : |d.re| / 2 < t.re) :
   rw [dlmfBeta, show t + d / 2 + (t - d / 2) = 2 * t by ring] at h1
   have e : ∀ s : ℝ, cosh (d * s) * ((2 * Real.cosh s : ℝ) : ℂ) ^ (-2 * t) =
       (2 : ℂ) ^ (-2 * t) * (cosh (2 * (d / 2) * s) / (Real.cosh s : ℂ) ^ (2 * t)) := fun s => by
-    rw [ofReal_mul, mul_cpow_ofReal_nonneg (by norm_num) (Real.cosh_pos s).le, ofReal_ofNat,
+    rw [ofReal_mul, ofReal_mul_cpow (by norm_num), ofReal_ofNat,
       show (-2 * t) = -(2 * t) by ring, cpow_neg (Real.cosh s : ℂ), show 2 * (d / 2) = d by ring]
     ring
   simp only [e]
@@ -126,7 +126,7 @@ theorem dlmf_10_32_19 (μ ν : ℂ) {c : ℝ} (hc : 1 / 2 * (|μ.re| + |ν.re|) 
       C₁ * C₂ * ‖1 / 2 * z‖ ^ (-2 * c) * Real.exp (-(η * |τ|)) := fun τ => by
     have harg2 : arg (1 / 2 * z) = arg z := by
       rw [show (1 / 2 : ℂ) * z = ((1 / 2 : ℝ) : ℂ) * z by push_cast; ring]
-      exact arg_real_mul z (by norm_num)
+      exact arg_ofReal_mul (by norm_num) z
     have hr : (-2 * ((c : ℂ) + τ * I)).re = -2 * c := by simp
     have hi : (-2 * ((c : ℂ) + τ * I)).im = -2 * τ := by simp
     have hz3 : ‖(1 / 2 * z) ^ (-2 * ((c : ℂ) + τ * I))‖ ≤

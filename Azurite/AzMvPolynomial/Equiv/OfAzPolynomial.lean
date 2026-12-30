@@ -51,7 +51,7 @@ theorem ofVarPow_toFinsupp (i : Fin n) (k : ℕ) :
   · subst h; simp
   · have h' : (i : Fin n) ≠ ⟨(w : Fin n).val, w.isLt⟩ := by
       intro heq; apply h; ext; exact Fin.val_eq_of_eq heq
-    simp [h']
+    simp [h', Ne.symm h]
 
 /-! ### buildTermsDesc loop invariant -/
 

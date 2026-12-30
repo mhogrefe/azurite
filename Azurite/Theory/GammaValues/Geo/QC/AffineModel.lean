@@ -20,6 +20,7 @@ module
 public import Azurite.Theory.GammaValues.Geo.QC.Finite
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Algebra.Module.LocalizedModule.Basic
+public import Mathlib.RingTheory.Flat.Localization
 
 set_option linter.all false -- as in the upstream build
 

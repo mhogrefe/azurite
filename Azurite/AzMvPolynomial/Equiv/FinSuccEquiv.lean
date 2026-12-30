@@ -243,31 +243,21 @@ theorem bridge_injective
   apply toPoly_inj.mp
   exact Polynomial.map_injective _ toMvPoly_injective h
 
-/-- `AzMvPolynomial.finSuccEquiv` bundled as an `R`-algebra isomorphism. -/
-def AzMvPolynomial.finSuccAlgEquiv :
-    AzMvPolynomial (n+1) R ord ≃ₐ[R]
-      AzPolynomial (AzMvPolynomial n R ord) where
-  toFun := AzMvPolynomial.finSuccEquiv
-  invFun := AzMvPolynomial.finSuccEquivSymm
-  left_inv p := toMvPoly_injective (by
-    rw [AzMvPolynomial.toMvPoly_finSuccEquivSymm,
-        AzMvPolynomial.toPoly_map_finSuccEquiv,
-        AlgEquiv.symm_apply_apply])
-  right_inv q := bridge_injective (by
-    rw [AzMvPolynomial.toPoly_map_finSuccEquiv,
-        AzMvPolynomial.toMvPoly_finSuccEquivSymm,
-        AlgEquiv.apply_symm_apply])
-  map_add' p q := bridge_injective (by
-    rw [AzMvPolynomial.toPoly_map_finSuccEquiv, toMvPoly_add, map_add,
-        AzPolynomial.toPoly_add, Polynomial.map_add,
-        AzMvPolynomial.toPoly_map_finSuccEquiv,
-        AzMvPolynomial.toPoly_map_finSuccEquiv])
-  map_mul' p q := bridge_injective (by
+omit [AzPolynomial.AzPolynomialMulConfig R] in
+lemma finSuccEquiv_map_mul_aux (p q : AzMvPolynomial (n + 1) R ord) :
+    AzMvPolynomial.finSuccEquiv (p * q) =
+      AzMvPolynomial.finSuccEquiv p * AzMvPolynomial.finSuccEquiv q :=
+  bridge_injective (by
     rw [AzMvPolynomial.toPoly_map_finSuccEquiv, toMvPoly_mul, map_mul,
         AzPolynomial.toPoly_mul, Polynomial.map_mul,
         AzMvPolynomial.toPoly_map_finSuccEquiv,
         AzMvPolynomial.toPoly_map_finSuccEquiv])
-  commutes' r := bridge_injective (by
+
+omit [AzPolynomial.AzPolynomialMulConfig R] in
+lemma finSuccEquiv_C_aux (r : R) :
+    AzMvPolynomial.finSuccEquiv (AzMvPolynomial.C r : AzMvPolynomial (n + 1) R ord) =
+      algebraMap R (AzPolynomial (AzMvPolynomial n R ord)) r :=
+  bridge_injective (by
     show Polynomial.map
           (AzMvPolynomial.toMvPolyHom (R := R) (n := n) (ord := ord))
           (AzPolynomial.toPoly
@@ -289,6 +279,30 @@ def AzMvPolynomial.finSuccAlgEquiv :
             (AzMvPolynomial.toMvPoly
               (AzMvPolynomial.C r : AzMvPolynomial n R ord))
     rw [toMvPoly_C])
+
+/-- `AzMvPolynomial.finSuccEquiv` bundled as an `R`-algebra isomorphism. -/
+def AzMvPolynomial.finSuccAlgEquiv :
+    AzMvPolynomial (n+1) R ord ≃ₐ[R]
+      AzPolynomial (AzMvPolynomial n R ord) where
+  toFun := AzMvPolynomial.finSuccEquiv
+  invFun := AzMvPolynomial.finSuccEquivSymm
+  left_inv p := toMvPoly_injective (by
+    rw [AzMvPolynomial.toMvPoly_finSuccEquivSymm,
+        AzMvPolynomial.toPoly_map_finSuccEquiv,
+        AlgEquiv.symm_apply_apply])
+  right_inv q := bridge_injective (by
+    rw [AzMvPolynomial.toPoly_map_finSuccEquiv,
+        AzMvPolynomial.toMvPoly_finSuccEquivSymm,
+        AlgEquiv.apply_symm_apply])
+  map_add' p q := bridge_injective (by
+    rw [AzMvPolynomial.toPoly_map_finSuccEquiv, toMvPoly_add, map_add,
+        AzPolynomial.toPoly_add, Polynomial.map_add,
+        AzMvPolynomial.toPoly_map_finSuccEquiv,
+        AzMvPolynomial.toPoly_map_finSuccEquiv])
+  map_mul' := finSuccEquiv_map_mul_aux
+  map_smul' r p := by
+    have hs : r • p = AzMvPolynomial.C r * p := instAzMvPolynomialAlgebra.smul_def' r p
+    rw [hs, finSuccEquiv_map_mul_aux, finSuccEquiv_C_aux, ← Algebra.smul_def]
 
 end Bundled
 

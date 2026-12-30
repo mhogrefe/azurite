@@ -67,7 +67,7 @@ theorem fixed_reversedT_typed_data_16 : reversedRow 63 fixedChebyshevTData_16 = 
 
 theorem fixed_reversedT_typed_coeff_16 (n : ℕ) :
     fixedReversedTData_16.coeff n = fixedReversedTCoeff_16 n := by
-  simp only [fixedReversedTData_16, fixedReversedTCoeff_16, coeff_add, coeff_monomial_apply]
+  simp only [fixedReversedTData_16, fixedReversedTCoeff_16, coeff_add, coeff_monomial_apply, eq_comm]
 
 theorem fixed_reversedT_typed_tail_16 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedTCoeff_16 n = 0 := by
@@ -109,7 +109,7 @@ theorem fixed_reversedT_typed_data_17 : reversedRow 63 fixedChebyshevTData_17 = 
 
 theorem fixed_reversedT_typed_coeff_17 (n : ℕ) :
     fixedReversedTData_17.coeff n = fixedReversedTCoeff_17 n := by
-  simp only [fixedReversedTData_17, fixedReversedTCoeff_17, coeff_add, coeff_monomial_apply]
+  simp only [fixedReversedTData_17, fixedReversedTCoeff_17, coeff_add, coeff_monomial_apply, eq_comm]
 
 theorem fixed_reversedT_typed_tail_17 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedTCoeff_17 n = 0 := by
@@ -154,7 +154,7 @@ theorem fixed_reversedT_typed_data_18 : reversedRow 63 fixedChebyshevTData_18 = 
 
 theorem fixed_reversedT_typed_coeff_18 (n : ℕ) :
     fixedReversedTData_18.coeff n = fixedReversedTCoeff_18 n := by
-  simp only [fixedReversedTData_18, fixedReversedTCoeff_18, coeff_add, coeff_monomial_apply]
+  simp only [fixedReversedTData_18, fixedReversedTCoeff_18, coeff_add, coeff_monomial_apply, eq_comm]
 
 theorem fixed_reversedT_typed_tail_18 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedTCoeff_18 n = 0 := by
@@ -199,7 +199,7 @@ theorem fixed_reversedT_typed_data_19 : reversedRow 63 fixedChebyshevTData_19 = 
 
 theorem fixed_reversedT_typed_coeff_19 (n : ℕ) :
     fixedReversedTData_19.coeff n = fixedReversedTCoeff_19 n := by
-  simp only [fixedReversedTData_19, fixedReversedTCoeff_19, coeff_add, coeff_monomial_apply]
+  simp only [fixedReversedTData_19, fixedReversedTCoeff_19, coeff_add, coeff_monomial_apply, eq_comm]
 
 theorem fixed_reversedT_typed_tail_19 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedTCoeff_19 n = 0 := by
@@ -247,7 +247,7 @@ theorem fixed_reversedT_typed_data_20 : reversedRow 63 fixedChebyshevTData_20 = 
 
 theorem fixed_reversedT_typed_coeff_20 (n : ℕ) :
     fixedReversedTData_20.coeff n = fixedReversedTCoeff_20 n := by
-  simp only [fixedReversedTData_20, fixedReversedTCoeff_20, coeff_add, coeff_monomial_apply]
+  simp only [fixedReversedTData_20, fixedReversedTCoeff_20, coeff_add, coeff_monomial_apply, eq_comm]
 
 theorem fixed_reversedT_typed_tail_20 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedTCoeff_20 n = 0 := by
@@ -295,7 +295,7 @@ theorem fixed_reversedT_typed_data_21 : reversedRow 63 fixedChebyshevTData_21 = 
 
 theorem fixed_reversedT_typed_coeff_21 (n : ℕ) :
     fixedReversedTData_21.coeff n = fixedReversedTCoeff_21 n := by
-  simp only [fixedReversedTData_21, fixedReversedTCoeff_21, coeff_add, coeff_monomial_apply]
+  simp only [fixedReversedTData_21, fixedReversedTCoeff_21, coeff_add, coeff_monomial_apply, eq_comm]
 
 theorem fixed_reversedT_typed_tail_21 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedTCoeff_21 n = 0 := by
@@ -346,7 +346,7 @@ theorem fixed_reversedT_typed_data_22 : reversedRow 63 fixedChebyshevTData_22 = 
 
 theorem fixed_reversedT_typed_coeff_22 (n : ℕ) :
     fixedReversedTData_22.coeff n = fixedReversedTCoeff_22 n := by
-  simp only [fixedReversedTData_22, fixedReversedTCoeff_22, coeff_add, coeff_monomial_apply]
+  simp only [fixedReversedTData_22, fixedReversedTCoeff_22, coeff_add, coeff_monomial_apply, eq_comm]
 
 theorem fixed_reversedT_typed_tail_22 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedTCoeff_22 n = 0 := by
@@ -397,7 +397,7 @@ theorem fixed_reversedT_typed_data_23 : reversedRow 63 fixedChebyshevTData_23 = 
 
 theorem fixed_reversedT_typed_coeff_23 (n : ℕ) :
     fixedReversedTData_23.coeff n = fixedReversedTCoeff_23 n := by
-  simp only [fixedReversedTData_23, fixedReversedTCoeff_23, coeff_add, coeff_monomial_apply]
+  simp only [fixedReversedTData_23, fixedReversedTCoeff_23, coeff_add, coeff_monomial_apply, eq_comm]
 
 theorem fixed_reversedT_typed_tail_23 (n : ℕ) (hn : 63 ≤ n) :
     fixedReversedTCoeff_23 n = 0 := by

@@ -23,6 +23,7 @@ import Mathlib.NumberTheory.Padics.Hensel
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.Polynomial.Basic
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 set_option linter.all false -- as in the upstream build
 

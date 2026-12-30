@@ -166,7 +166,7 @@ theorem rank_deficiencySpace_const {T : V →ₗ.[ℂ] V} (hT : IsSymmetricDLMF 
     have hball : Metric.ball (u : ℂ) (|(u : ℂ).im| / 2) ∈ 𝓝 (u : ℂ) :=
       Metric.ball_mem_nhds _ (by positivity)
     have hev : ∀ᶠ y : H in 𝓝 u, (y : ℂ) ∈ Metric.ball (u : ℂ) (|(u : ℂ).im| / 2) :=
-      continuous_subtype_val.continuousAt.preimage_mem_nhds hball
+      continuous_subtypeVal.continuousAt.preimage_mem_nhds hball
     filter_upwards [hev] with y hy
     rw [Metric.mem_ball, dist_eq_norm] at hy
     have hyim : |(u : ℂ).im| / 2 < |(y : ℂ).im| := by

@@ -388,7 +388,7 @@ theorem log_tanh_bound {a : ℝ} {M : ℕ} (hM : 1 ≤ M) (h : (M : ℝ) ≤ 2 *
     have h1 : Real.exp (M : ℝ) ≤ X := exp_le_exp.mpr h
     have h2 : (2 : ℝ) ^ M < Real.exp 1 ^ M :=
       pow_lt_pow_left₀ (by linarith [exp_one_gt_d9]) (by norm_num) (by omega)
-    rw [← exp_nat_mul, mul_one] at h2
+    rw [← exp_natCast_mul, mul_one] at h2
     linarith
   have h2M : (2 : ℝ) ≤ (2 : ℝ) ^ M := by
     calc (2 : ℝ) = 2 ^ 1 := by norm_num

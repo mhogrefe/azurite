@@ -322,7 +322,7 @@ theorem AzMatrix.rank_le_start_of_rows_zero
     Matrix.rank (Matrix.of M.toFn) ≤ start := by
   -- Use `rank_eq_finrank_span_row`. The row span is contained in the
   -- subspace spanned by the first `start` rows.
-  rw [Matrix.rank_eq_finrank_span_row]
+  rw [← Matrix.finrank_span_range_row]
   -- We bound the span by `Submodule.span K (M.row '' { i | i.val < start })`.
   have h_subset :
       Set.range (Matrix.of M.toFn).row ⊆

@@ -91,13 +91,13 @@ theorem sin_eq (t : ℝ) : ((Real.sin (Real.pi * t) : ℝ) : ℂ)
   linear_combination ((cexp (Real.pi * I * t))⁻¹ - cexp (Real.pi * I * t)) * I_sq
 
 theorem psi_fst (k : Idx N) : psi k.1.1 = cexp (Real.pi * I * ea k) ^ 2 := by
-  rw [psi_eq, ← Complex.exp_nat_mul, ea]
+  rw [psi_eq, ← Complex.exp_natCast_mul, ea]
   congr 1
   push_cast
   ring
 
 theorem psi_snd (k : Idx N) : psi k.1.2 = cexp (Real.pi * I * eb k) ^ 2 := by
-  rw [psi_eq, ← Complex.exp_nat_mul, eb]
+  rw [psi_eq, ← Complex.exp_natCast_mul, eb]
   congr 1
   push_cast
   ring

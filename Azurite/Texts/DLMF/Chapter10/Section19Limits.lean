@@ -284,7 +284,7 @@ theorem tendsto_debyePhi_I_atTop {ν : ℝ} (hν : 0 < ν) :
     have e : ∀ s, Real.exp s - debyeQ 1 s = -(Real.exp s + debyeQ 1 s)⁻¹ := fun s => by
       have h := debyeQ_sq (debyeQ_one_pos s |> fun _ => (debyeQ_one_pos s).le |> fun _ =>
         (show (0 : ℝ) ≤ 1 + 1 * Real.exp (2 * s) by positivity))
-      have he : Real.exp (2 * s) = Real.exp s ^ 2 := by rw [← Real.exp_nat_mul]; ring_nf
+      have he : Real.exp (2 * s) = Real.exp s ^ 2 := by rw [← Real.exp_natCast_mul]; ring_nf
       field_simp [(hpos s).ne']
       nlinarith [h, he]
     simp_rw [e]

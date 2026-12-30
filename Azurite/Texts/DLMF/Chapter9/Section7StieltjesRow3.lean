@@ -677,7 +677,7 @@ theorem airyAiDRem_row3_eq {z : ℂ} (hz : z ≠ 0) (h1 : 2 * π / 3 ≤ arg z) 
     rw [show 2 * (π : ℂ) * I / 3 = π * I + -(π * I / 3) by ring, Complex.exp_add, exp_pi_mul_I]
     ring
   have hP3 : cexp (-(π * I / 3)) ^ 3 = -1 := by
-    rw [← Complex.exp_nat_mul, show ((3 : ℕ) : ℂ) * -(π * I / 3) = -(π * I) by push_cast; ring,
+    rw [← Complex.exp_natCast_mul, show ((3 : ℕ) : ℂ) * -(π * I / 3) = -(π * I) by push_cast; ring,
       Complex.exp_neg, exp_pi_mul_I]; norm_num
   have hq : z ^ (1 / 4 : ℂ) ≠ 0 := cpow_ne_zero_iff.2 (Or.inl hz)
   have hP : cexp (-(π * I / 3)) ≠ 0 := Complex.exp_ne_zero _

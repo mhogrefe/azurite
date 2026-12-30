@@ -20,6 +20,7 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import Mathlib.RingTheory.Nilpotent.Basic
+public import Mathlib.Algebra.Ring.GeomSum
 public import Azurite.Theory.Schanuel.Shared.Matrix.BlockUnitriangular
 
 set_option linter.all false -- as in the upstream build

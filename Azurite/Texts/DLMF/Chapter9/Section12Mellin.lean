@@ -351,7 +351,7 @@ theorem norm_three_third_mul_cpow {w : ℂ} (hw : w ≠ 0) (c y : ℝ) :
       ((3 : ℝ) ^ ((1 : ℝ) / 3) * ‖w‖) ^ c / Real.exp (arg w * y) := by
   have h0 : (3 : ℂ) ^ ((1 : ℂ) / 3) * w ≠ 0 := by
     rw [three_cpow_third]; exact mul_ne_zero (ofReal_ne_zero.2 three_rpow_third_pos.ne') hw
-  rw [norm_cpow_of_ne_zero h0, three_cpow_third, arg_real_mul _ three_rpow_third_pos, norm_mul,
+  rw [norm_cpow_of_ne_zero h0, three_cpow_third, arg_ofReal_mul three_rpow_third_pos _, norm_mul,
     Complex.norm_real, Real.norm_of_nonneg three_rpow_third_pos.le]
   simp
 

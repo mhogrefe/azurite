@@ -23,6 +23,7 @@ public import Mathlib.Analysis.Normed.Algebra.Basic
 import Mathlib.Analysis.Normed.Field.Dense
 import Mathlib.Analysis.Normed.Field.Instances
 import Mathlib.Analysis.Normed.Module.Completion
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 set_option linter.all false -- as in the upstream build
 

@@ -163,7 +163,7 @@ theorem scorer_rotate (m : ℕ) (z : ℂ) {θ σ : ℝ} (hσ : 0 < σ)
     intro r ψ hr hψ
     have hu : ‖cexp (ψ * I)‖ = 1 := Complex.norm_exp_ofReal_mul_I ψ
     have hcube : ((r : ℂ) * cexp (ψ * I)) ^ 3 = ((r ^ 3 : ℝ) : ℂ) * cexp (((3 * ψ : ℝ)) * I) := by
-      rw [mul_pow, ← Complex.exp_nat_mul]; push_cast; ring_nf
+      rw [mul_pow, ← Complex.exp_natCast_mul]; push_cast; ring_nf
     have hre : (-((r : ℂ) * cexp (ψ * I)) ^ 3 / 3 + z * (r * cexp (ψ * I))).re ≤
         -(σ * r ^ 3) / 3 + B * r - r := by
       have h1 : (-((r : ℂ) * cexp (ψ * I)) ^ 3 / 3).re = -(r ^ 3 * Real.cos (3 * ψ)) / 3 := by
@@ -261,7 +261,7 @@ theorem scorerMoment_asym (m n : ℕ) {δ ph r : ℝ} (hδ : 0 < δ) (hr : 0 < r
     rw [hz, neg_neg]; exact mul_ne_zero (ofReal_ne_zero.2 hr.ne') (Complex.exp_ne_zero _)
   have hw0 : w ≠ 0 := fun h => by rw [h] at hwpos; simp at hwpos
   have hu3 : 0 ≤ (u ^ 3).re := by
-    rw [hu, ← Complex.exp_nat_mul, show ((3 : ℕ) : ℂ) * (θ * I) = ((3 * θ : ℝ) : ℂ) * I by
+    rw [hu, ← Complex.exp_natCast_mul, show ((3 : ℕ) : ℂ) * (θ * I) = ((3 * θ : ℝ) : ℂ) * I by
       push_cast; ring, Complex.exp_ofReal_mul_I_re]
     exact hσ.le.trans (hcos θ right_mem_uIcc)
   -- the pieces

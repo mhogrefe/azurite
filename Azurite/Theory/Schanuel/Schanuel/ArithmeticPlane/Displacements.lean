@@ -62,7 +62,7 @@ lemma b_linear (hσ : σ ∈ P.packet n u) (i) :
   simp only [lin]
   apply shift_sum
   intro j
-  rw [Complex.exp_int_mul, Complex.exp_int_mul, map_zpow₀, P.b_valid hσ]
+  rw [Complex.exp_intCast_mul, Complex.exp_intCast_mul, map_zpow₀, P.b_valid hσ]
 
 local notation "τ" => 2 * (Real.pi : ℂ) * Complex.I
 
@@ -71,7 +71,7 @@ lemma b_shoot (hσ : σ ∈ P.packet n u) (i) :
   let t := (P.W n).mulVec u i
   have h₁ : σ (Complex.exp τ) = Complex.exp 0 := by simp
   have h₂ : σ (Complex.exp (t • τ)) = Complex.exp (t • (0 : ℂ)) := by
-    rw [zsmul_eq_mul, zsmul_eq_mul, Complex.exp_int_mul, Complex.exp_int_mul, map_zpow₀, h₁]
+    rw [zsmul_eq_mul, zsmul_eq_mul, Complex.exp_intCast_mul, Complex.exp_intCast_mul, map_zpow₀, h₁]
   rw [mul_comm, ← shift_theta_zero σ, ← zsmul_eq_mul, ← shift_zsmul h₁,
     b, ← shift_add (P.b_valid hσ i) h₂]
   rw [← Ideal.mem_span_singleton, ← Nat.cast_ofNat (R := ℤ_[2]), ← PadicInt.ker_toZModPow,

@@ -60,7 +60,7 @@ theorem ml1_add_le (p q : MvPolynomial σ ℤ) : ml1 (p + q) ≤ ml1 p + ml1 q :
     ml1_eq_sum_of_subset (Finset.subset_union_left (s₂ := q.support)),
     ml1_eq_sum_of_subset (Finset.subset_union_right (s₁ := p.support)), ← Finset.sum_add_distrib]
   refine Finset.sum_le_sum fun s _ => ?_
-  rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+  rw [AddMonoidAlgebra.coeff_add, add_apply]
   push_cast
   exact abs_add_le _ _
 

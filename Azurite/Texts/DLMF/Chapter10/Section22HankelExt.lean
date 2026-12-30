@@ -411,7 +411,7 @@ theorem extPhi_mul {c ν x y t : ℝ} (hc : 0 < c) (h0 : 0 < ν) (h1 : ν < 1) (
         rw [hpoly, mul_inv_cancel₀ hSc]
         push_cast
         field_simp
-        linear_combination ((c : ℂ) * ((Y : ℂ) * I + S * X * (I ^ 2 - 1))) * I_sq
+        linear_combination ((Y : ℂ) * I + S * X * (I ^ 2 - 1)) * I_sq
   have hre : (extG c ν x y t).re = c / extDen c ν t * X := by
     rw [hG, add_re, re_ofReal_mul, ofReal_re, I_re, mul_zero, add_zero]
   have hD2 : extDen c ν t = c ^ 2 + 2 * c * Cc * T + T * T := by

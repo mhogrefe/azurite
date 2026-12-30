@@ -234,7 +234,7 @@ theorem norm_psi (t : ZMod N) : ‖psi t‖ = 1 := by
 theorem norm_chi (k : Idx N) (g : Grp N) : ‖chi k g‖ = 1 := norm_psi _
 
 theorem psi_fst_mul (k : Idx N) : psi k.1.1 * -cexp (-(π * I * eα k)) = 1 := by
-  rw [psi_fst, ← Complex.exp_nat_mul]
+  rw [psi_fst, ← Complex.exp_natCast_mul]
   have hm : cexp (-(π * I)) = -1 := by
     rw [Complex.exp_neg, Complex.exp_pi_mul_I]
     norm_num
@@ -246,7 +246,7 @@ theorem psi_fst_mul (k : Idx N) : psi k.1.1 * -cexp (-(π * I * eα k)) = 1 := b
   simp
 
 theorem psi_neg_snd_mul (k : Idx N) : psi (-k.1.2) * -cexp (π * I * eβ k) = 1 := by
-  rw [psi_neg, psi_conj, psi_snd, ← Complex.exp_nat_mul, ← Complex.exp_neg]
+  rw [psi_neg, psi_conj, psi_snd, ← Complex.exp_natCast_mul, ← Complex.exp_neg]
   have : -cexp (π * I * eβ k) = cexp (2 * (π * I * eb k)) := by
     rw [show 2 * ((π : ℂ) * I * eb k) = π * I * eβ k + π * I by
       unfold eβ; push_cast; ring, Complex.exp_add, Complex.exp_pi_mul_I]

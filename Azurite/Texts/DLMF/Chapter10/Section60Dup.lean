@@ -331,7 +331,7 @@ theorem sphH_dup (n : ℕ) {z : ℂ} (hz : z ≠ 0) :
       generalize (∑ k ∈ Finset.range (n + 1), (2 * (n - k : ℕ) + 1) / ((k ! : ℂ) * ((2 * n - k + 1)! : ℂ)) * h (n - k) z ^ 2) = X at h1 ⊢
       refine mul_left_cancel₀ (mul_ne_zero (mul_ne_zero (by norm_num : -(1 / 2 : ℂ) ≠ 0) hπ) hεn) (h1.trans ?_)
       field_simp
-      linear_combination (-(4 * (n ! : ℂ) * X)) * e4
+      linear_combination (-(4 * X)) * e4
   constructor
   · refine gen (ε := I) (h := sphH1) I_mul_I fun m w hw => ?_
     rw [(dlmf_10_47_13 m (mul_ne_zero (neg_ne_zero.2 I_ne_zero) hw)).1, show I * (-I * w) = w by linear_combination (-w) * I_sq]

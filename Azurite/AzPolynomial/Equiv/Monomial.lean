@@ -72,8 +72,7 @@ variable {R : Type _} [Semiring R] [DecidableEq R]
       rw [ht]
       rfl
     · rw [Polynomial.coeff_monomial_apply]
-      have hn : ¬(n = i) := by intro h; exact h_i h.symm
-      simp [hn]
+      simp [h_i]
       dsimp [List.getCoeff]
       cases lt_trichotomy i n with
       | inl h_lt =>
@@ -149,6 +148,6 @@ variable {R : Type _} [Semiring R] [DecidableEq R]
     coeff (monomial n c) k = if k = n then c else 0 := by
   have h := coeff_toPoly_eq (monomial n c) k
   rw [toPoly_monomial, Polynomial.coeff_monomial_apply] at h
-  rw [← h]; simp [eq_comm]
+  rw [← h]
 
 end Azurite.AzPolynomial

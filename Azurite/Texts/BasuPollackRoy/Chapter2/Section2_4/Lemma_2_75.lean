@@ -188,8 +188,8 @@ theorem lemma_2_75_reduction (hIVP : HasIntermediateValueProperty R) {ι : Type*
           exact ⟨hQrootC i y hQy, hy⟩
         rw [hbelowEmpty] at hm; simp at hm
       · refine Or.inr (Or.inr ?_)
-        have hbne : below.Nonempty := Finset.nonempty_iff_ne_empty.mpr hbelowEmpty
-        have hane : above.Nonempty := Finset.nonempty_iff_ne_empty.mpr haboveEmpty
+        have hbne : below.Nonempty := Finset.ne_empty_iff_nonempty.mp hbelowEmpty
+        have hane : above.Nonempty := Finset.ne_empty_iff_nonempty.mp haboveEmpty
         set a := below.max' hbne
         set b := above.min' hane
         have ha_mem := below.max'_mem hbne

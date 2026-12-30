@@ -390,7 +390,7 @@ private theorem map_toInt_oddWindow (n s : AzNat) (a b cᵢ : AzInt) :
   have hcount : (n / s.pow 3).toNat + 1 = n.toNat / s.toNat ^ 3 + 1 := by
     rw [toNat_div, toNat_pow]
   rw [hcount]
-  refine List.filterMap_congr ?_
+  refine List.filterMap_congr rfl ?_
   intro j _
   have hcexp : (2 * (a * b) + (cᵢ - 2 * (a * b)) % s.toAzInt
       + (ofNat j).toAzInt * s.toAzInt).toInt

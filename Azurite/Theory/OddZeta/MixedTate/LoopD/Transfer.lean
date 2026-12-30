@@ -98,10 +98,10 @@ lemma coeffVec_series (x : σ → ℂ) (m : Mon σ d) :
 end
 
 lemma bind_series (g : GL ι ℂ) :
-    bind₁ (affine (glCopies ι g).val 0)
+    aeval (R := ℂ) (affine (glCopies ι g).val 0)
       (series d (fun i => if i.1 = i.2 then 1 else 0)) =
     series d (fun i => g.val i.1 i.2) := by
-  have tr : bind₁ (affine (glCopies ι g).val 0)
+  have tr : aeval (R := ℂ) (affine (glCopies ι g).val 0)
       (∑ i : ι × ι, (if i.1 = i.2 then (1:ℂ) else 0) • X i)
       = ∑ i : ι × ι, g.val i.1 i.2 • X i := by
     simp [Fintype.sum_prod_type, ite_smul]
@@ -181,7 +181,7 @@ lemma height_test (d : ℕ) (p : MvPolynomial (ι × ι) qbar) :
     rw [← Int.cast_natCast]
     apply v.abv_intCast_le
     rw [Int.cast_natCast, Nat.abs_cast, ← Nat.cast_pow,
-      ← mul_one (↑(d^2) : ℝ), Real.exp_nat_mul]
+      ← mul_one (↑(d^2) : ℝ), Real.exp_natCast_mul]
     exact (Nat.cast_le.mpr hn).trans ((factorial_le _).trans
       (pow_le_pow_left₀ (by norm_num) (by simpa [one_add_one_eq_two] using Real.add_one_le_exp 1) _))
   rw [← total]

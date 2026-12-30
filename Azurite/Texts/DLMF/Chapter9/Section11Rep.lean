@@ -59,7 +59,7 @@ theorem differentiable_airyExpF (x : ℝ) : Differentiable ℂ (airyExpF x) := b
 theorem airyExpF_ray (x r : ℝ) :
     airyExpF x (0 + r * lowerOmega) = airyMomentF 0 (cexp (-(π * I / 3))) x r := by
   have h3 : lowerOmega ^ 3 = -1 := by
-    rw [lowerOmega_eq, ← Complex.exp_nat_mul]
+    rw [lowerOmega_eq, ← Complex.exp_natCast_mul]
     rw [show ((3 : ℕ) : ℂ) * -(π * I / 3) = -(π * I) by push_cast; ring, Complex.exp_neg,
       Complex.exp_pi_mul_I]
     norm_num

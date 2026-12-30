@@ -121,10 +121,10 @@ lemma Disk.tail (h : Disk c r b f) {s : ℝ} (hs : r+1 ≤ s)
     rw [norm_smul, norm_pow, ← dist_eq_norm]
     calc
       _ ≤ exp (-s)^k * exp (b + k*r) := by gcongr; exact h.cauchy k
-      _ = _ := by rw [← exp_nat_mul, ← exp_nat_mul, ← exp_add, ← exp_add]; ring_nf
+      _ = _ := by rw [← exp_natCast_mul, ← exp_natCast_mul, ← exp_add, ← exp_add]; ring_nf
   refine (norm_sub_le_of_geometric_bound_of_hasSum small est
     (sum_tcoeff h.onDisk.diff.differentiableOn inb) n).trans ?_
-  rw [div_le_iff₀ (by linarith : 0 < 1 - exp (r-s)), ← exp_nat_mul, ← exp_add]
+  rw [div_le_iff₀ (by linarith : 0 < 1 - exp (r-s)), ← exp_natCast_mul, ← exp_add]
   have e : exp 1 * exp (r-s) ≤ 1 := by rw [← exp_add]; exact exp_le_one_iff.mpr (by linarith)
   rw [show b+1+(r-s)*n = b+n*(r-s)+1 by ring, exp_add _ 1, mul_assoc]
   exact le_mul_of_one_le_right (exp_nonneg _) (by linarith [add_one_le_exp 1])
@@ -223,7 +223,7 @@ lemma norm_slot (p : Point A Z) (x : p.Sheets) (b : A) (q : ℂ)
     intro z hz
     have hw := hp.near hH hz
     refine ⟨(analytic_ride p x b (hp.seg hz)).mul (by fun_prop), ?_⟩
-    rw [norm_mul, norm_pow, ← dist_eq_norm, exp_add B, exp_nat_mul]
+    rw [norm_mul, norm_pow, ← dist_eq_norm, exp_add B, exp_natCast_mul]
     gcongr
     · exact hc _ (by rw [Ride, A.z_directSection x hw.mem]; exact hw)
     · exact dist_exp hw.1 (hq.trans (by gcongr; linarith))
@@ -343,7 +343,7 @@ lemma GrowthBound.disk (s : GrowthBound A Z H J B) (hJ : H+1 ≤ J)
         exact max_le (one_le_pow₀ (one_le_exp_iff.mpr (by linarith)))
           (pow_le_pow_left₀ dist_nonneg h _)
     _ ≤ _ := by
-        rw [← exp_nat_mul, ← exp_add, exp_le_exp]
+        rw [← exp_natCast_mul, ← exp_add, exp_le_exp]
         push_cast
         linarith [hd_mul hH D]
 

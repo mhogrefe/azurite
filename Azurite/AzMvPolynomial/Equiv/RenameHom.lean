@@ -177,6 +177,11 @@ def AzMvPolynomial.renameAlgEquiv (e : Fin n₁ ≃ Fin n₂) :
         AzMvPolynomial.renameHom_id]
   map_add' p q := (AzMvPolynomial.renameHom (ord := ord) e).map_add p q
   map_mul' p q := (AzMvPolynomial.renameHom (ord := ord) e).map_mul p q
-  commutes' r := AzMvPolynomial.renameHom_C (ord := ord) (e : Fin n₁ → Fin n₂) r
+  map_smul' r p := by
+    have hs : r • p = AzMvPolynomial.C r * p := instAzMvPolynomialAlgebra.smul_def' r p
+    have hs' (q : AzMvPolynomial n₂ R ord) : r • q = AzMvPolynomial.C r * q :=
+      instAzMvPolynomialAlgebra.smul_def' r q
+    rw [hs, map_mul, hs']
+    exact congrArg (· * _) (AzMvPolynomial.renameHom_C (ord := ord) (e : Fin n₁ → Fin n₂) r)
 
 end Azurite

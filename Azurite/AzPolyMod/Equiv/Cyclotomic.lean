@@ -201,12 +201,11 @@ noncomputable def cycMQuotEquiv (m N : ℕ) :
 theorem cycMQuotEquiv_mk_zetaM (m N : ℕ) :
     cycMQuotEquiv m N (Ideal.Quotient.mk _ (zetaM m))
       = AdjoinRoot.root (cyclotomic m (ZMod N)) := by
-  rw [cycMQuotEquiv]
-  erw [RingEquiv.trans_apply, RingEquiv.trans_apply,
-    Ideal.quotEquivOfEq_mk (span_natCast_eq_map m N),
-    show zetaM m = AdjoinRoot.mk (cyclotomic m ℤ) X from rfl,
-    AdjoinRoot.quotAdjoinRootEquivQuotPolynomialQuot_mk_of, Polynomial.map_X]
-  exact adjoinRootCongr_root _ _
+  have h := AdjoinRoot.quotAdjoinRootEquivQuotPolynomialQuot_mk_of (Ideal.span {(N : ℤ)})
+    (cyclotomic m ℤ) X
+  rw [Polynomial.map_X] at h
+  exact (congrArg (adjoinRootCongr (Int.quotientSpanNatEquivZMod N)
+    (by rw [map_cyclotomic, map_cyclotomic])) h).trans (adjoinRootCongr_root _ _)
 
 variable (hp : p.Prime) (hk : 0 < k)
 include hp hk

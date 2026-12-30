@@ -195,7 +195,7 @@ lemma exists_mat_bound :
       (fun i => (hc ⟨i,rfl⟩).trans ((le_max_of_le_right (le_max_left ..)).trans hb))
       (fun i j => (hs ⟨(i,j),rfl⟩).trans ((le_max_of_le_right (le_max_right ..)).trans hb))
       hl) i w j).trans ?_
-  · rw [mul_add, mul_one, Nat.cast_add, Nat.cast_mul, Real.exp_add, Real.exp_nat_mul]
+  · rw [mul_add, mul_one, Nat.cast_add, Nat.cast_mul, Real.exp_add, Real.exp_natCast_mul]
     apply mul_le_mul_of_nonneg_right _ (by positivity)
     exact (Real.add_one_le_exp l).trans
       (Real.exp_le_exp.mpr (by exact_mod_cast Nat.le_succ_of_le hl))

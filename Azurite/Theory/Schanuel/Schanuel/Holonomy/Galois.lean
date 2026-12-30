@@ -252,7 +252,7 @@ theorem delta_at (x : p.C) (i) :
 variable {x y : p.C}
 
 theorem turns_path (γ : πpath x y) (i : Bool) :
-    Turns (p.delta i) (.of γ) (iteratedIntegral (γ.map p.equiv) [poleForm p.punct i]) 0 := by
+    Turns (p.delta i) (.of γ) (iteratedIntegral (γ.map p.equiv.toContinuousMap) [poleForm p.punct i]) 0 := by
   induction γ using Quotient.inductionOn with
   | _ γ =>
   let q := γ.map p.equiv.continuous
@@ -270,12 +270,13 @@ theorem turns_path (γ : πpath x y) (i : Bool) :
   rfl
 
 private theorem loop_integral (γ : πpath x x) (i : Bool) :
-    iteratedIntegral (γ.map p.equiv) [poleForm p.punct i] =
+    iteratedIntegral (γ.map p.equiv.toContinuousMap) [poleForm p.punct i] =
       tatePeriod * (p.basis.betti ℤ 1 γ [i] : ℂ) := by
   let f : LoopChar x := .mk
-    (fun γ => iteratedIntegral (γ.map p.equiv) [poleForm p.punct i]) (by
+    (fun γ => iteratedIntegral (γ.map p.equiv.toContinuousMap) [poleForm p.punct i]) (by
       intro γ δ
-      simp [single_trans])
+      rw [πpath.map_trans]
+      exact single_trans _ _ _)
   let g : LoopChar x := .mk
     (fun γ => tatePeriod * (p.basis.betti ℤ 1 γ [i] : ℂ)) (by
       intro γ δ

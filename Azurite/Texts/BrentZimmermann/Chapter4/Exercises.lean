@@ -1134,7 +1134,7 @@ theorem two_pow_mul_le_one_add_pow_sub_one {ε : ℝ} (hε : 0 ≤ ε) (k : ℕ)
 theorem one_add_pow_sub_one_le_two_mul {ε : ℝ} (hε : 0 ≤ ε) {k : ℕ} (hk : 2 ^ k * ε ≤ 1) :
     (1 + ε) ^ 2 ^ k - 1 ≤ 2 * (2 ^ k * ε) := by
   have h1 : (1 + ε) ^ 2 ^ k ≤ Real.exp (2 ^ k * ε) := by
-    rw [show (2 ^ k * ε : ℝ) = ((2 ^ k : ℕ) : ℝ) * ε by push_cast; ring, Real.exp_nat_mul]
+    rw [show (2 ^ k * ε : ℝ) = ((2 ^ k : ℕ) : ℝ) * ε by push_cast; ring, Real.exp_natCast_mul]
     exact pow_le_pow_left₀ (by linarith) (by linarith [Real.add_one_le_exp ε]) _
   have h2 := exp_sub_one_le_two_mul (by positivity : (0 : ℝ) ≤ 2 ^ k * ε) hk
   linarith
@@ -2645,7 +2645,7 @@ theorem abs_prod_one_add_sub_one_le {δ : ℕ} {e : ℕ → ℝ} {η : ℝ} (hη
     calc ∏ i ∈ range δ, (1 + e i) ≤ ∏ _i ∈ range δ, Real.exp η :=
           prod_le_prod₀ (fun i hi => by linarith [hlo i hi])
             fun i hi => by linarith [hhi i hi, Real.add_one_le_exp η]
-      _ = Real.exp (δ * η) := by rw [prod_const, card_range, ← Real.exp_nat_mul]
+      _ = Real.exp (δ * η) := by rw [prod_const, card_range, ← Real.exp_natCast_mul]
   have hdown : 1 - δ * η ≤ ∏ i ∈ range δ, (1 + e i) := by
     calc (1 : ℝ) - δ * η = 1 + δ * (-η) := by ring
       _ ≤ (1 + -η) ^ δ := one_add_mul_le_pow (by linarith) δ
@@ -2746,7 +2746,7 @@ theorem norm_prod_one_add_sub_one_le {δ : ℕ} {e : ℕ → ℂ} {η : ℝ}
     calc ∏ i ∈ range δ, (1 + ‖e i‖) ≤ ∏ _i ∈ range δ, Real.exp η :=
           prod_le_prod₀ (fun i _ => by positivity)
             fun i hi => by linarith [he i hi, Real.add_one_le_exp η]
-      _ = Real.exp (δ * η) := by rw [prod_const, card_range, ← Real.exp_nat_mul]
+      _ = Real.exp (δ * η) := by rw [prod_const, card_range, ← Real.exp_natCast_mul]
   linarith
 
 /-- `Γ(iy) Γ(−iy) = π/(y sinh(πy))` for real `y ≠ 0`. -/
@@ -2942,7 +2942,7 @@ theorem pow_div_ge_exp_neg {K : ℕ} (hK : 1 ≤ K) {N : ℝ} (hN : 0 < N) :
   have hbase : (K : ℝ) / (2 * Real.exp 1 * N) = Real.exp (-(1 + Real.log (2 * N / K))) := by
     rw [Real.exp_neg, Real.exp_add, Real.exp_log hu]
     field_simp
-  rw [hbase, ← Real.exp_nat_mul, Real.exp_le_exp]
+  rw [hbase, ← Real.exp_natCast_mul, Real.exp_le_exp]
   have h1 : (K : ℝ) * (1 + Real.log (2 * N / K)) ≤ K * (2 * N / K) :=
     mul_le_mul_of_nonneg_left (by linarith) hK0.le
   have h2 : (K : ℝ) * (2 * N / K) = 2 * N := by field_simp
@@ -3005,7 +3005,7 @@ theorem convergentTerm_gt_stirling_floor {K N : ℕ} (hK : 1 ≤ K) (hKN : K ≤
     nlinarith
   have hexp4 : 4 * (N : ℝ) * (N + 2) < Real.exp (4 * N) := by
     have h : Real.exp (4 * N) = Real.exp (2 * N) ^ 2 := by
-      rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+      rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
     rw [h]
     nlinarith [hquad, hN]
   have hpi : Real.exp (4 * N) ≤ Real.exp ((2 * Real.pi - 2) * N) := by
@@ -4587,9 +4587,10 @@ theorem stirlingLogCoeff_two : stirlingLogCoeff 2 = 0 := by simp [stirlingLogCoe
 
 theorem bernoulli_four' : bernoulli 4 = -1 / 30 := by
   rw [bernoulli_eq_bernoulli'_of_ne_one (by norm_num), bernoulli'_four]
+  norm_num
 
 theorem stirlingLogCoeff_three : stirlingLogCoeff 3 = -1 / 360 := by
-  simp [stirlingLogCoeff, bernoulli_four']; norm_num
+  simp [stirlingLogCoeff]; norm_num
 
 theorem stirlingCoeff_zero : stirlingCoeff 0 = 1 := seriesExp_zero _
 
@@ -4764,7 +4765,7 @@ theorem abs_pi_approx_exp {j : ℝ} (hj : Real.log 4 ≤ j) :
   rw [hlog, hlogk] at h
   calc |2 * j * AGM 1 k - Real.pi| ≤ k ^ 2 / 2 * (2 - (Real.log 4 - j)) := h
     _ = 8 * Real.exp (-(2 * j)) * (j + 2 - Real.log 4) := by
-        rw [hk, mul_pow, ← Real.exp_nat_mul]
+        rw [hk, mul_pow, ← Real.exp_natCast_mul]
         push_cast
         ring_nf
 
@@ -5535,7 +5536,7 @@ theorem exp_two_pi_div_pow_half {k : ℕ} (hk : k % 2 = 0) (hk0 : 0 < k) :
   have hk2 : ((k / 2 : ℕ) : ℂ) * 2 = (k : ℂ) := by
     exact_mod_cast Nat.div_mul_cancel (Nat.dvd_of_mod_eq_zero hk)
   have hk2' : ((k / 2 : ℕ) : ℂ) ≠ 0 := by exact_mod_cast (by omega : k / 2 ≠ 0)
-  rw [← Complex.exp_nat_mul, ← Complex.exp_pi_mul_I]
+  rw [← Complex.exp_natCast_mul, ← Complex.exp_pi_mul_I]
   congr 1
   rw [← hk2]
   field_simp

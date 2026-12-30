@@ -37,7 +37,7 @@ theorem toComplex_rootExponent (n : AzInt) : (rootExponent n).toComplex = (n.toI
 /-- The `n`-th power of `z ^ (1/n)` is `z`. -/
 theorem cpow_inv_int_zpow (z : ℂ) {n : ℤ} (hn : n ≠ 0) (hz : z ≠ 0) : (z ^ (n : ℂ)⁻¹) ^ n = z := by
   have hnc : (n : ℂ) ≠ 0 := by exact_mod_cast hn
-  rw [Complex.cpow_def_of_ne_zero hz, ← Complex.exp_int_mul, mul_left_comm, mul_inv_cancel₀ hnc, mul_one,
+  rw [Complex.cpow_def_of_ne_zero hz, ← Complex.exp_intCast_mul, mul_left_comm, mul_inv_cancel₀ hnc, mul_one,
     Complex.exp_log hz]
 
 theorem toInt_three : (3 : AzInt).toInt = 3 := by decide +kernel

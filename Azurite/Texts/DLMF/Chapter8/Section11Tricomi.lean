@@ -61,7 +61,7 @@ theorem one_sub_incGammaUpperW_add_two_pi_I (b w : ℂ) :
     rw [← Complex.exp_neg, show (π : ℂ) * I * (1 - b) = -(π * I * b) + π * I by ring,
       Complex.exp_add, Complex.exp_pi_mul_I]; ring
   have e3 : cexp (2 * π * I * b) = cexp (π * I * b) ^ 2 := by
-    rw [← Complex.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← Complex.exp_natCast_mul]; congr 1; push_cast; ring
   have hs : Complex.sin (π * b) = (cexp (-(π * I * b)) - cexp (π * I * b)) * I / 2 := by
     rw [Complex.sin]; congr 3 <;> ring_nf
   have hG := inv_Gamma_mul_inv_Gamma_one_sub b

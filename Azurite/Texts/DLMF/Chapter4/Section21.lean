@@ -393,7 +393,7 @@ theorem cos_add_I_mul_sin (z : ℂ) : cos z + I * sin z = exp (z * I) := by
 /-- **DLMF 4.21.34** (De Moivre): `cos(nz) + i sin(nz) = (cos z + i sin z)ⁿ`, `n ∈ ℤ`. -/
 theorem dlmf_4_21_34 (n : ℤ) (z : ℂ) :
     cos (n * z) + I * sin (n * z) = (cos z + I * sin z) ^ n := by
-  rw [cos_add_I_mul_sin, cos_add_I_mul_sin, ← exp_int_mul, mul_assoc]
+  rw [cos_add_I_mul_sin, cos_add_I_mul_sin, ← exp_intCast_mul, mul_assoc]
 
 /-- **DLMF 4.21.34** for complex `n` (principal power), valid for `−π < Re z ≤ π`. -/
 theorem dlmf_4_21_34_complex (n : ℂ) {z : ℂ} (h1 : -π < z.re) (h2 : z.re ≤ π) :
@@ -450,9 +450,9 @@ theorem dlmf_4_21_35 {n : ℕ} (hn : 0 < n) (z : ℂ) :
   have hroot : ∀ k : ℕ,
       exp (2 * I * (z + k * π / n)) = exp (2 * π * I / n) ^ k * exp (2 * I * z) := by
     intro k
-    rw [← exp_nat_mul, ← exp_add]; congr 1; field_simp; ring
+    rw [← exp_natCast_mul, ← exp_add]; congr 1; field_simp; ring
   simp only [hroot]
-  rw [prod_one_sub_rootsOfUnity_mul hn, ← exp_nat_mul, show (n : ℂ) * (2 * I * z) = 2 * I * (n * z)
+  rw [prod_one_sub_rootsOfUnity_mul hn, ← exp_natCast_mul, show (n : ℂ) * (2 * I * z) = 2 * I * (n * z)
     by ring]
   have hs : (∑ k ∈ Finset.range n, (k : ℂ)) = n * (n - 1 : ℕ) / 2 := by
     rw [eq_div_iff two_ne_zero]
@@ -467,7 +467,7 @@ theorem dlmf_4_21_35 {n : ℕ} (hn : 0 < n) (z : ℂ) :
           rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul,
             Finset.sum_mul]
       _ = _ := by rw [hs]; field_simp
-  rw [hsum, exp_add, exp_nat_mul]
+  rw [hsum, exp_add, exp_natCast_mul]
   have hiπ : exp (-(I * π / 2)) = -I := by
     rw [show -(I * π / 2) = (-(π / 2)) * I by ring, exp_mul_I, cos_neg, sin_neg,
       cos_pi_div_two, sin_pi_div_two]; ring

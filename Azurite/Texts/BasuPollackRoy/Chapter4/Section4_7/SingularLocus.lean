@@ -100,7 +100,7 @@ theorem isMultihomogeneous_one :
   intro i c hc
   rw [MvPolynomial.mem_support_iff, MvPolynomial.coeff_one] at hc
   obtain rfl : (0 : (i : Fin m) × Fin (κ i + 1) →₀ ℕ) = c := by
-    by_contra h; rw [ite_eq_right h] at hc; exact hc rfl
+    by_contra h; rw [ite_eq_right (Ne.symm h)] at hc; exact hc rfl
   simp
 
 theorem IsMultihomogeneous.sum {ι : Type*} (s : Finset ι)

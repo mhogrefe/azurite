@@ -47,7 +47,7 @@ theorem tendsto_arg_add_ofReal (z₀ : ℂ) :
   filter_upwards [eventually_gt_atTop 0] with t ht
   simp only [Function.comp]
   have htc : (t : ℂ) ≠ 0 := by exact_mod_cast ht.ne'
-  rw [show z₀ + t = (t : ℂ) * (z₀ / t + 1) by field_simp, arg_real_mul _ ht]
+  rw [show z₀ + t = (t : ℂ) * (z₀ / t + 1) by field_simp, arg_ofReal_mul ht _]
 
 theorem tendsto_norm_add_ofReal (z₀ : ℂ) :
     Tendsto (fun t : ℝ => ‖z₀ + t‖) atTop atTop := by
@@ -63,7 +63,7 @@ theorem re_airyZeta_ge {z : ℂ} (hz : z ≠ 0) (ha : |arg z| ≤ 2 * π / 9) :
     ‖airyZeta z‖ / 2 ≤ (airyZeta z).re := by
   set b : ℂ := 3 * ((1 / 2) * log z) with hb
   have hw3 : (z ^ (1 / 2 : ℂ)) ^ 3 = cexp b := by
-    rw [cpow_def_of_ne_zero hz, ← Complex.exp_nat_mul, hb]; push_cast; ring_nf
+    rw [cpow_def_of_ne_zero hz, ← Complex.exp_natCast_mul, hb]; push_cast; ring_nf
   have hbre : b.re = 3 / 2 * Real.log ‖z‖ := by
     simp [hb, log_re]; ring
   have hbim : b.im = 3 / 2 * arg z := by
@@ -262,7 +262,7 @@ theorem tendsto_airy_prod_ray (z₀ : ℂ) :
       rw [mul_pow, Real.sq_sqrt Real.pi_pos.le]; norm_num
     rw [nA, nD, h4]; field_simp
   have h1e : 1 / e ^ 2 ≤ Real.exp (-‖airyZeta (z₀ + t)‖) := by
-    rw [he_def, ← Real.exp_nat_mul, one_div, ← Real.exp_neg]
+    rw [he_def, ← Real.exp_natCast_mul, one_div, ← Real.exp_neg]
     exact Real.exp_le_exp.2 (by push_cast; linarith)
   rw [hprod, hB]
   have hnA := norm_nonneg (airyAiRem 0 (z₀ + t))

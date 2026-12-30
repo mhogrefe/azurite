@@ -84,7 +84,7 @@ lemma gap (hH : 4 ≤ H) (r s : ℝ) (h : r + H ≤ s) :
   have h16 : 16 ≤ exp H := calc
     _ = (2:ℝ)^4 := by norm_num
     _ ≤ (exp 1)^4 := pow_le_pow_left₀ (by norm_num) MumfordTate.L.Paid.two_le_exp _
-    _ ≤ _ := by rw [← Real.exp_nat_mul]; simpa using hH
+    _ ≤ _ := by rw [← Real.exp_natCast_mul]; simpa using hH
   calc
     _ ≤ exp H * exp r := by gcongr
     _ ≤ _ := by rw [mul_comm, ← Real.exp_add]; exact Real.exp_le_exp.mpr h
@@ -442,12 +442,12 @@ lemma half_bound {s : ℝ} (h : s ≤ -1) : exp s ≤ 1 / 2 := by
 
 lemma pow_bound {t r : ℝ} (ht : 0 ≤ t) (h : t ≤ exp r) (n : ℕ) :
     t^n ≤ exp (n*r) := by
-  rw [Real.exp_nat_mul]
+  rw [Real.exp_natCast_mul]
   exact pow_le_pow_left₀ ht h n
 
 lemma inv_pow_bound {t r : ℝ} (h : exp r ≤ t) (n : ℕ) :
     (t^n)⁻¹ ≤ exp (-(n*r)) := by
-  rw [Real.exp_neg, Real.exp_nat_mul]
+  rw [Real.exp_neg, Real.exp_natCast_mul]
   exact inv_anti₀ (pow_pos (Real.exp_pos _) _) (pow_le_pow_left₀ (Real.exp_pos _).le h n)
 
 variable {t : ℂ}

@@ -67,9 +67,9 @@ theorem arg_natCast_ne_pi (N : ℕ) : (N : ℂ).arg ≠ Real.pi := by
   rw [← Complex.ofReal_natCast, Complex.arg_ofReal_of_nonneg (Nat.cast_nonneg _)]
   exact Real.pi_ne_zero.symm
 
-theorem ofReal_inv_mul_cpow {N : ℕ} {x : ℝ} (hx : 0 ≤ x) (w : ℂ) :
+theorem ofReal_inv_mul_cpow (N : ℕ) (x : ℝ) (w : ℂ) :
     ((((N : ℝ))⁻¹ * x : ℝ) : ℂ) ^ w = (N : ℂ) ^ (-w) * (x : ℂ) ^ w := by
-  rw [Complex.ofReal_mul, Complex.mul_cpow_ofReal_nonneg (inv_nonneg.mpr (Nat.cast_nonneg _)) hx,
+  rw [Complex.ofReal_mul, Complex.ofReal_mul_cpow (inv_nonneg.mpr (Nat.cast_nonneg _)),
     Complex.ofReal_inv, Complex.ofReal_natCast, Complex.inv_cpow _ _ (arg_natCast_ne_pi N),
     Complex.cpow_neg]
 
@@ -83,8 +83,8 @@ theorem ofReal_pow_cpow {N : ℕ} (hN : 0 < N) (P : ℕ) (w : ℂ) :
   ring_nf
 
 /-- The scaled Selberg integrand. -/
-theorem scaled_integrand {N : ℕ} (hN : 0 < N) (m : ℕ) (a c : ℂ) {s : Fin n → ℝ}
-    (hs : ∀ i, 0 ≤ s i) :
+theorem scaled_integrand {N : ℕ} (hN : 0 < N) (m : ℕ) (a c : ℂ)
+    (s : Fin n → ℝ) :
     initProd m ((N : ℝ)⁻¹ • s) * selbergF a ((N : ℂ) + 1) c ((N : ℝ)⁻¹ • s) =
       (N : ℂ) ^ (-((min n m : ℕ) + n * (a - 1) + pairCount n * (2 * c))) *
         (initProd m s * laguerreApprox N a c s) := by
@@ -101,14 +101,13 @@ theorem scaled_integrand {N : ℕ} (hN : 0 < N) (m : ℕ) (a c : ℂ) {s : Fin n
       Complex.cpow_natCast]
     rw [Complex.cpow_nat_mul, ← Fin.prod_const, ← prod_mul_distrib]
     refine prod_congr rfl fun k _ => ?_
-    rw [ofReal_inv_mul_cpow (hs k), div_eq_inv_mul]
+    rw [ofReal_inv_mul_cpow, div_eq_inv_mul]
     ring
   have h3 : ((|vandermondeDelta ((N : ℝ)⁻¹ • s)| : ℝ) : ℂ) ^ (2 * c) =
       (N : ℂ) ^ (-((pairCount n : ℂ) * (2 * c))) *
         ((|vandermondeDelta s| : ℝ) : ℂ) ^ (2 * c) := by
     rw [vandermondeDelta_smul, abs_mul, abs_pow, abs_inv, Nat.abs_cast, inv_pow,
-      Complex.ofReal_mul, Complex.mul_cpow_ofReal_nonneg (inv_nonneg.mpr (by positivity))
-        (abs_nonneg _), Complex.ofReal_inv,
+      Complex.ofReal_mul, Complex.ofReal_mul_cpow (inv_nonneg.mpr (by positivity)), Complex.ofReal_inv,
       Complex.inv_cpow _ _ (by
         rw [Complex.arg_ofReal_of_nonneg (by positivity)]; exact Real.pi_ne_zero.symm),
       ofReal_pow_cpow hN, Complex.cpow_neg]
@@ -147,7 +146,7 @@ theorem box_indicator_eq {N : ℕ} (hN : 0 < N) (m : ℕ) (a c : ℂ) (s : Fin n
   have hN0 : (N : ℂ) ≠ 0 := by exact_mod_cast hN.ne'
   by_cases hs : s ∈ Set.Icc (0 : Fin n → ℝ) (fun _ => (N : ℝ))
   · rw [Set.indicator_of_mem hs, Set.indicator_of_mem ((mem_cube_smul_iff hN s).mpr hs),
-      scaled_integrand hN m a c (fun i => hs.1 i), ← mul_assoc, ← Complex.cpow_add _ _ hN0,
+      scaled_integrand hN m a c s, ← mul_assoc, ← Complex.cpow_add _ _ hN0,
       add_neg_cancel, Complex.cpow_zero, one_mul]
   · rw [Set.indicator_of_notMem hs, Set.indicator_of_notMem (mt (mem_cube_smul_iff hN s).mp hs),
       mul_zero]

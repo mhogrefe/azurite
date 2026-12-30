@@ -151,7 +151,7 @@ private lemma galois_fiber {R : Type u} [CommRing R] (p : Sp R ⟶ Sp K) :
   obtain ⟨φ,rfl⟩ : ∃ φ, Sp.map φ = p :=
     ⟨_, congrArg Scheme.pt.hom (Sp.pt_toRingHom ⟨p⟩)⟩
   let := (φ.comp (algebraMap k K)).toAlgebra
-  let j : K →ₐ[k] R := ⟨φ, fun _ => rfl⟩
+  let j : K →ₐ[k] R := { toRingHom := φ, commutes' := fun _ => rfl }
   let G (σ : K ≃ₐ[k] K) := lift (j.comp σ.toAlgHom) (AlgHom.id k R) (fun _ _ => Commute.all ..)
   rw [← Sp.map_comp]
   refine ⟨_,_,_,fun σ => Sp.map (G σ).toRingHom, Sp.pb_tensor k K R, ?_, ?_, ?_⟩

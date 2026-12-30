@@ -23,6 +23,8 @@ public import Mathlib.Topology.ContinuousMap.Ordered
 public import Mathlib.Algebra.Order.Module.PositiveLinearMap
 public import Mathlib.Analysis.LocallyConvex.Separation
 public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.Analysis.Convex.Cone.Extension
 
 set_option linter.all false -- as in the upstream build
 

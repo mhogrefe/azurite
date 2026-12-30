@@ -55,13 +55,13 @@ theorem rank_eq_iff_det_submatrix_succAbove_ne_zero {F : Type*} [Field F]
   have hspan : Submodule.span F (Set.range M.col) = Submodule.span F (Set.range Maff.col) := by
     rw [hcols, Submodule.span_insert_eq_span hcol]
   have hrankeq : M.rank = Maff.rank := by
-    rw [Matrix.rank_eq_finrank_span_cols, Matrix.rank_eq_finrank_span_cols, hspan]
+    rw [← Matrix.finrank_span_range_col, ← Matrix.finrank_span_range_col, hspan]
   rw [hrankeq]
   constructor
   · intro hrank hdet
     obtain ⟨v, hv0, hvker⟩ := (Matrix.exists_mulVec_eq_zero_iff (M := Maff)).mpr hdet
     have : Maff.rank < k := by
-      rw [Matrix.rank]
+      rw [← Matrix.finrank_range_mulVecLin]
       have hle : LinearMap.range Maff.mulVecLin < ⊤ := by
         rw [lt_top_iff_ne_top]
         intro htop
@@ -133,7 +133,7 @@ theorem projJacobian_rank_lt_iff_forall_det_eq_zero
   · intro hrank c
     by_contra hdet
     have hsub : (M.submatrix id c.succAbove).rank ≤ M.rank := by
-      rw [Matrix.rank_eq_finrank_span_cols, Matrix.rank_eq_finrank_span_cols]
+      rw [← Matrix.finrank_span_range_col, ← Matrix.finrank_span_range_col]
       apply Submodule.finrank_mono
       apply Submodule.span_mono
       rintro _ ⟨j, rfl⟩

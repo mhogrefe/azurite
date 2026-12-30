@@ -446,7 +446,11 @@ noncomputable def AzMvPolynomial.optionEquivRightAlgEquiv :
   right_inv := optionEquivRight_right_inv_aux
   map_add' := optionEquivRight_map_add_aux
   map_mul' := optionEquivRight_map_mul_aux
-  commutes' := optionEquivRight_commutes_aux
+  map_smul' r p := by
+    have hs : r • p = AzMvPolynomial.C r * p := instAzMvPolynomialAlgebra.smul_def' r p
+    have hc : optionEquivRight (AzMvPolynomial.C r : AzMvPolynomial (n + 1) R ord) =
+      algebraMap R (AzMvPolynomial n (AzPolynomial R) ord) r := optionEquivRight_commutes_aux r
+    rw [hs, optionEquivRight_map_mul_aux, hc, ← Algebra.smul_def]
 
 end Bundled
 

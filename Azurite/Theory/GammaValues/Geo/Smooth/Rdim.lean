@@ -18,6 +18,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.Theory.GammaValues.Geo.Smooth.Tangent
+public import Mathlib.LinearAlgebra.Dual.Basis
 
 set_option linter.all false -- as in the upstream build
 

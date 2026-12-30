@@ -177,7 +177,7 @@ theorem integral_sin_div_exp_sub_one {s : ℝ} (hs : 0 < s) :
     have hq1 : q < 1 := Real.exp_lt_one_iff.mpr (by have := Real.pi_pos; nlinarith)
     have hg := (hasSum_geometric_of_lt_one hq0 hq1).mul_left (Real.sin (s * t) * q)
     have e : ∀ m : ℕ, F m t = Real.sin (s * t) * q * q ^ m := fun m => by
-      rw [hF, hq, mul_assoc, ← Real.exp_nat_mul, ← Real.exp_add, hc]
+      rw [hF, hq, mul_assoc, ← Real.exp_natCast_mul, ← Real.exp_add, hc]
       simp only
       congr 2
       ring

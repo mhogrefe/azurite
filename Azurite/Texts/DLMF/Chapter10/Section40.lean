@@ -62,7 +62,7 @@ theorem besselKL_eq_KN (ν w : ℂ) : besselKL ν w = besselKPre w * besselKN ν
 
 theorem cexp_add_half_shift (k : ℕ) (w : ℂ) : I ^ k * cexp (-(k : ℂ) * (w + π / 2 * I)) = cexp (-(k : ℂ) * w) := by
   rw [show -(k : ℂ) * (w + π / 2 * I) = -(k : ℂ) * w + k * (-(π / 2 * I)) by ring, Complex.exp_add,
-    Complex.exp_nat_mul, Complex.exp_neg, exp_pi_div_two_mul_I, inv_I, mul_left_comm, ← mul_pow, mul_neg, I_mul_I,
+    Complex.exp_natCast_mul, Complex.exp_neg, exp_pi_div_two_mul_I, inv_I, mul_left_comm, ← mul_pow, mul_neg, I_mul_I,
     neg_neg, one_pow, mul_one]
 
 theorem sum_shift_half (c : ℕ → ℂ) (n : ℕ) (w : ℂ) :
@@ -170,9 +170,9 @@ theorem sum_shift_pi (c : ℕ → ℂ) (n : ℕ) (w : ℂ) :
     ∑ k ∈ Finset.range n, c k * cexp (-(k : ℂ) * (w - π * I)) =
       ∑ k ∈ Finset.range n, (-1) ^ k * c k * cexp (-(k : ℂ) * w) := by
   constructor <;> refine Finset.sum_congr rfl fun k _ => ?_
-  · rw [show -(k : ℂ) * (w + π * I) = -(k : ℂ) * w + k * (-(π * I)) by ring, Complex.exp_add, Complex.exp_nat_mul,
+  · rw [show -(k : ℂ) * (w + π * I) = -(k : ℂ) * w + k * (-(π * I)) by ring, Complex.exp_add, Complex.exp_natCast_mul,
       Complex.exp_neg, exp_pi_mul_I, inv_neg, inv_one]; ring
-  · rw [show -(k : ℂ) * (w - π * I) = -(k : ℂ) * w + k * (π * I) by ring, Complex.exp_add, Complex.exp_nat_mul,
+  · rw [show -(k : ℂ) * (w - π * I) = -(k : ℂ) * w + k * (π * I) by ring, Complex.exp_add, Complex.exp_natCast_mul,
       exp_pi_mul_I]; ring
 
 /-- **DLMF 10.40.5**: as `z → ∞` in `−½π + δ ≤ ±ph z ≤ 3π/2 − δ`,
@@ -264,7 +264,7 @@ theorem besselIN_expansion (ν : ℂ) {δ : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ �
       linarith
     rw [hre]
     refine h2.trans ?_
-    rw [← Real.exp_nat_mul] at h1
+    rw [← Real.exp_natCast_mul] at h1
     rw [Real.exp_neg (n * w.re)]
     rwa [← one_div, le_div_iff₀' (Real.exp_pos _)]
   calc ‖besselIN ν w - ∑ k ∈ Finset.range n, (-1) ^ k * hankelA ν k * cexp (-(k : ℂ) * w)‖
@@ -303,9 +303,9 @@ theorem besselKPre_eq {w : ℂ} (hw : |w.im| < π) :
 theorem log_facts {z : ℂ} (hz : z ≠ 0) (k : ℕ) : cexp (-(k : ℂ) * log z) = (z ^ k)⁻¹ ∧
     ∀ n : ℕ, Real.exp (-(n * (log z).re)) = (‖z‖ ^ n)⁻¹ := by
   constructor
-  · rw [neg_mul, Complex.exp_neg, Complex.exp_nat_mul, Complex.exp_log hz]
+  · rw [neg_mul, Complex.exp_neg, Complex.exp_natCast_mul, Complex.exp_log hz]
   · intro n
-    rw [Real.exp_neg, Real.exp_nat_mul, Complex.log_re, Real.exp_log (norm_pos_iff.2 hz)]
+    rw [Real.exp_neg, Real.exp_natCast_mul, Complex.log_re, Real.exp_log (norm_pos_iff.2 hz)]
 
 theorem sum_log {z : ℂ} (hz : z ≠ 0) (c : ℕ → ℂ) (n : ℕ) :
     ∑ k ∈ Finset.range n, c k * cexp (-(k : ℂ) * log z) = ∑ k ∈ Finset.range n, c k / z ^ k :=
@@ -366,7 +366,7 @@ theorem besselIN_deriv_expansion (ν : ℂ) {δ : ℝ} (hδ : 0 < δ) (hδ' : δ
   obtain ⟨C, R, h⟩ := besselIN_expansion ν hδ hδ' n
   obtain ⟨C', R', h'⟩ := besselIN_expansion (ν + 1) hδ hδ' (n + 1)
   refine ⟨‖ν‖ * C + C', max R R', fun w hw hR => ?_⟩
-  have e : ∀ k : ℕ, cexp (-(k : ℂ) * w) = cexp (-w) ^ k := fun k => by rw [← Complex.exp_nat_mul]; congr 1; ring
+  have e : ∀ k : ℕ, cexp (-(k : ℂ) * w) = cexp (-w) ^ k := fun k => by rw [← Complex.exp_natCast_mul]; congr 1; ring
   have a := h w hw ((le_max_left _ _).trans hR)
   have b := h' w hw ((le_max_right _ _).trans hR)
   simp only [e] at a b ⊢

@@ -19,6 +19,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.Theory.Schanuel.Schanuel.TensorPrice.Labels
+public import Mathlib.Data.Fin.Tuple.Sort
 
 set_option linter.all false -- as in the upstream build
 

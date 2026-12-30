@@ -446,10 +446,10 @@ theorem dlmf_3_5_31_hasEigenvalue {n : ℕ} (hn : 1 ≤ n) (x : ℝ) :
   constructor
   · intro h
     obtain ⟨v, hv⟩ := h.exists_hasEigenvector
-    exact ⟨v, hv.2, by simpa [Matrix.toLin'_apply] using Module.End.mem_eigenspace_iff.mp hv.1⟩
+    exact ⟨v, hv.2, by simpa [Matrix.mulVecLin_apply] using Module.End.mem_eigenspace_iff.mp hv.1⟩
   · rintro ⟨v, hv0, hv⟩
     exact Module.End.hasEigenvalue_of_hasEigenvector
-      ⟨Module.End.mem_eigenspace_iff.mpr (by simpa [Matrix.toLin'_apply] using hv), hv0⟩
+      ⟨Module.End.mem_eigenspace_iff.mpr (by simpa [Matrix.mulVecLin_apply] using hv), hv0⟩
 
 /-- **DLMF 3.5.32**: if `v_k` is a normalized eigenvector of `J_n` for the eigenvalue `x_k`, then
 `w_k = β_0 v_{k,1}²`. -/

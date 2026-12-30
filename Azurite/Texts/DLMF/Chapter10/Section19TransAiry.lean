@@ -46,7 +46,7 @@ noncomputable def trRayI (θ : ℝ) (m : ℕ) (a : ℂ) : ℂ := ∫ r in Ioi (0
 theorem norm_trDir (θ : ℝ) : ‖trDir θ‖ = 1 := Complex.norm_exp_ofReal_mul_I θ
 
 theorem re_cube_ray (θ r : ℝ) : (((r : ℂ) * trDir θ) ^ 3).re = r ^ 3 * Real.cos (3 * θ) := by
-  rw [mul_pow, trDir, ← Complex.exp_nat_mul, show ((3 : ℕ) : ℂ) * (θ * I) = ((3 * θ : ℝ) : ℂ) * I
+  rw [mul_pow, trDir, ← Complex.exp_natCast_mul, show ((3 : ℕ) : ℂ) * (θ * I) = ((3 * θ : ℝ) : ℂ) * I
     by push_cast; ring, ← ofReal_pow, re_ofReal_mul, exp_ofReal_mul_I_re]
 
 /-- `‖E(re^{iθ})‖ ≤ exp(−κr³/6 + ‖a‖r)` when `cos 3θ ≤ −κ`. -/
@@ -370,7 +370,7 @@ theorem trDir_pi : trDir π = -1 := by
 theorem trDir_cube_eq {θ : ℝ} (h : Real.cos (3 * θ) = -1) : trDir θ ^ 3 = -1 := by
   have hs : Real.sin (3 * θ) = 0 := by
     have := Real.sin_sq_add_cos_sq (3 * θ); rw [h] at this; nlinarith [sq_nonneg (Real.sin (3 * θ))]
-  rw [trDir, ← Complex.exp_nat_mul, show ((3 : ℕ) : ℂ) * (θ * I) = ((3 * θ : ℝ) : ℂ) * I by
+  rw [trDir, ← Complex.exp_natCast_mul, show ((3 : ℕ) : ℂ) * (θ * I) = ((3 * θ : ℝ) : ℂ) * I by
     push_cast; ring, Complex.exp_mul_I, ← ofReal_cos, ← ofReal_sin, h, hs]
   simp
 

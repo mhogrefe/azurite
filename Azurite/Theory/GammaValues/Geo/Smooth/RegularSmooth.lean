@@ -124,7 +124,7 @@ lemma Algebra.EssFiniteType.exists_local_presentation (R A : Type*) [CommRing R]
   obtain ⟨T,M,ft,loc⟩ := (Algebra.essFiniteType_iff_exists_subalgebra _ _).mp e
   obtain ⟨n,h,sur⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp ft
   let f := T.val.comp h
-  let p := (maximalIdeal A).comap f
+  let p := (maximalIdeal A).comap f.toRingHom
   have hf (z : p.primeCompl) : IsUnit (f z) :=
     of_not_not z.property
   let g : Localization.AtPrime p →ₐ[R] A := IsLocalization.liftAlgHom hf

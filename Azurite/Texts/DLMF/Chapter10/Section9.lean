@@ -367,7 +367,7 @@ theorem sin_pow_eq_sum (θ : ℝ) (m : ℕ) :
   congr 1
   refine Finset.sum_congr rfl fun j hj => ?_
   have hj' : j ≤ m := Nat.lt_succ_iff.1 (Finset.mem_range.1 hj)
-  rw [neg_pow, ← Complex.exp_nat_mul, ← Complex.exp_nat_mul]
+  rw [neg_pow, ← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul]
   have h := Complex.exp_add ((j : ℂ) * ((θ : ℂ) * I)) (((m - j : ℕ) : ℂ) * -((θ : ℂ) * I))
   have harg : (j : ℂ) * ((θ : ℂ) * I) + ((m - j : ℕ) : ℂ) * -((θ : ℂ) * I) =
       ((2 * j - m : ℤ) : ℂ) * θ * I := by
@@ -546,7 +546,7 @@ theorem besselJ_nat_integral_cos (n : ℕ) (z : ℂ) :
     simp only [F, Real.sin_add_pi_div_two]
     have hi : exp (-((n : ℂ) * (π / 2 * I))) = (I ^ n)⁻¹ := by
       rw [show -((n : ℂ) * (π / 2 * I)) = -((n : ℂ) * (π / 2 * I)) from rfl, Complex.exp_neg,
-        Complex.exp_nat_mul, exp_pi_div_two_mul_I]
+        Complex.exp_natCast_mul, exp_pi_div_two_mul_I]
     rw [← hi, show -((n : ℂ) * ((θ + π / 2 : ℝ) : ℂ) * I) = -((n : ℂ) * θ * I) +
       -((n : ℂ) * (π / 2 * I)) by push_cast; ring, Complex.exp_add]
     ring

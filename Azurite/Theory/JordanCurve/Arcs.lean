@@ -81,7 +81,7 @@ noncomputable def circleEquivSphere : Circle ≃ sphere (0 : Plane) 1 where
 noncomputable def circleHomeoSphere : Circle ≃ₜ sphere (0 : Plane) 1 :=
   Continuous.homeoOfEquivCompactToT2 (f := circleEquivSphere) <| by
     apply Continuous.subtype_mk
-    exact complexLIE.continuous.comp continuous_subtype_val
+    exact complexLIE.continuous.comp continuous_subtypeVal
 
 /-- **Circle model bridge** (as requested): `sphere (0:Plane) 1 ≃ₜ Circle`. -/
 noncomputable def spherePlaneHomeoCircle : sphere (0 : Plane) 1 ≃ₜ Circle :=
@@ -145,7 +145,7 @@ noncomputable def arcHomeoIcc {a b : ℝ} (h : b - a < 2 * π) :
     (Icc a b) ≃ₜ (param '' Icc a b) :=
   Continuous.homeoOfEquivCompactToT2
     (f := Equiv.Set.imageOfInjOn param (Icc a b) (param_injOn h))
-    (continuous_induced_rng.2 (continuous_param.comp continuous_subtype_val))
+    (continuous_induced_rng.2 (continuous_param.comp continuous_subtypeVal))
 
 /-- **Closed arc ≃ₜ unitInterval.** A closed arc `param '' Icc a b` with
 `a < b` and `b - a < 2π` is homeomorphic to the unit interval. -/
@@ -204,7 +204,7 @@ theorem arc_interior_isPathConnected {X : Type*} [TopologicalSpace X] {A : Set X
   -- the parametrizing map from `Ioo 0 1 ⊆ ℝ`
   set g : ℝ → X := fun s => ((e.symm (Set.projIcc 0 1 (by norm_num) s) : A) : X) with hg
   have hgcont : Continuous g :=
-    continuous_subtype_val.comp (e.symm.continuous.comp continuous_projIcc)
+    continuous_subtypeVal.comp (e.symm.continuous.comp continuous_projIcc)
   have hIoo : IsPathConnected (Set.Ioo (0 : ℝ) 1) :=
     (convex_Ioo (0 : ℝ) 1).isPathConnected ⟨1 / 2, by norm_num⟩
   have himg : g '' Set.Ioo (0 : ℝ) 1 = A \ {x, y} := by

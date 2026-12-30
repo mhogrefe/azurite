@@ -428,7 +428,7 @@ theorem integral_gexp_div {q : ℂ} (hq : 0 < q.re) {ρ φ : ℝ} (hρ : 0 < ρ)
     refine setIntegral_congr_fun measurableSet_Ioi fun u hu => ?_
     have hu0 : (0 : ℝ) < u := hu
     simp only [g]
-    rw [ofReal_mul, Complex.mul_cpow_ofReal_nonneg hρ.le hu0.le, hW]
+    rw [ofReal_mul, Complex.ofReal_mul_cpow hρ.le, hW]
     have hne : cexp (φ * I) + (u : ℂ) ≠ 0 := by
       obtain ⟨m, hm, hmle⟩ := exists_pos_le_norm_cexp_add hφ
       intro h0; have := hmle u hu0.le; rw [h0, norm_zero] at this; linarith
@@ -645,7 +645,7 @@ theorem superexp_le (c a B : ℝ) (hc : 0 < c) :
   have hq0 : 0 ≤ c / ρ := by positivity
   have h1 : (c / ρ) ^ n ≤ Real.exp (-2 * (ρ - |B|)) := by
     calc (c / ρ) ^ n ≤ Real.exp (-2) ^ n := pow_le_pow_left₀ hq0 hq n
-      _ = Real.exp (-2 * n) := by rw [← Real.exp_nat_mul]; ring_nf
+      _ = Real.exp (-2 * n) := by rw [← Real.exp_natCast_mul]; ring_nf
       _ ≤ _ := Real.exp_le_exp.mpr (by
           have := (abs_le.mp hn).1; have := neg_abs_le B; nlinarith [le_abs_self B])
   have h2 := hρ₁ ρ (le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hρ)
@@ -841,7 +841,7 @@ theorem stripRem_repr {v u : ℂ → ℂ} {A : ℕ → ℂ} {b θ R₀ : ℝ} {�
       refine Finset.sum_congr rfl fun k hk => ?_
       have hk' : k ≤ n := (Finset.mem_range.mp hk).le
       have h0 : cexp ((R₀ : ℂ) + y * I) ^ k ≠ 0 := pow_ne_zero _ (Complex.exp_ne_zero _)
-      rw [Complex.exp_nat_mul, ← pow_sub_mul_pow (cexp ((R₀ : ℂ) + y * I)) hk', inv_pow]
+      rw [Complex.exp_natCast_mul, ← pow_sub_mul_pow (cexp ((R₀ : ℂ) + y * I)) hk', inv_pow]
       field_simp
     simp_rw [hpt]
     have hI1 : IntervalIntegrable (fun y : ℝ => v (R₀ + y * I) * cexp (n * (R₀ + y * I)) *
@@ -866,7 +866,7 @@ theorem stripRem_repr {v u : ℂ → ℂ} {A : ℕ → ℂ} {b θ R₀ : ℝ} {�
   -- solve for the remainder
   have hζ₀ : cexp (n * ζ₀) = (-1) ^ n * cexp (n * W) * cexp (n * (θ * I)) := by
     rw [show (n : ℂ) * ζ₀ = n * W + n * (θ * I) + n * (π * I) by simp only [ζ₀]; push_cast; ring,
-      Complex.exp_add, Complex.exp_add, Complex.exp_nat_mul (π * I), Complex.exp_pi_mul_I]
+      Complex.exp_add, Complex.exp_add, Complex.exp_natCast_mul _ (π * I), Complex.exp_pi_mul_I]
     ring
   have hg0 : g ζ₀ = stripRem v A n ζ₀ * cexp (n * ζ₀) := rfl
   rw [hg0, hζ₀] at hcauchy
@@ -909,13 +909,13 @@ theorem reexp_algebra (W κ L Gξ E2 Lf eθ Fq Tq rem : ℂ) (n m : ℕ) (B F T 
   have e1 : ∀ j : ℕ, cexp (((n : ℂ) + κ - j - 1) * W) = a * E ^ n / E ^ (j + 1) := by
     intro j
     rw [show ((n : ℂ) + κ - j - 1) * W = κ * W + n * W - (j + 1 : ℕ) * W by push_cast; ring,
-      Complex.exp_sub, Complex.exp_add, Complex.exp_nat_mul, Complex.exp_nat_mul]
+      Complex.exp_sub, Complex.exp_add, Complex.exp_natCast_mul, Complex.exp_natCast_mul]
   have e2 : ∀ j : ℕ, cexp (-(j * W)) = 1 / E ^ j := by
-    intro j; rw [Complex.exp_neg, Complex.exp_nat_mul, one_div]
+    intro j; rw [Complex.exp_neg, Complex.exp_natCast_mul, one_div]
   have e3 : cexp (-(n * W)) = 1 / E ^ n := e2 n
   have e4 : cexp (-((n + κ) * W)) = 1 / (E ^ n * a) := by
     rw [show -((n + κ) * W) = -(n * W + κ * W) by ring, Complex.exp_neg, Complex.exp_add,
-      Complex.exp_nat_mul, one_div]
+      Complex.exp_natCast_mul, one_div]
   have e5 : cexp (-cexp W) = 1 / X := by rw [Complex.exp_neg, one_div]
   have hsum : ∑ j ∈ range m, B j * (2 * π * cexp (((n : ℂ) + κ - j - 1) * W) * X * F j - T j) =
       2 * π * a * E ^ n * X / E * (∑ j ∈ range m, B j * cexp (-(j * W)) * F j) -
@@ -1200,7 +1200,7 @@ theorem reexp_bound {v u : ℂ → ℂ} {A B : ℕ → ℂ} {b θ : ℝ} {κ L :
   have hemW : ‖cexp (-(m * W))‖ = (ρ ^ m)⁻¹ := by
     rw [Complex.norm_exp]
     have : (-((m : ℂ) * W)).re = -(m * Real.log ρ) := by simp [W, polarW]
-    rw [this, Real.exp_neg, Real.exp_nat_mul, Real.exp_log hρ0]
+    rw [this, Real.exp_neg, Real.exp_natCast_mul, Real.exp_log hρ0]
   have hFq : ‖terminant q W‖ ≤ CF * Real.exp (-ρ) * N := by
     set α : ℂ := (((n : ℝ) - ρ : ℝ) : ℂ) + κ - m
     have hα : ‖α‖ ≤ A' := by
@@ -1232,7 +1232,7 @@ theorem reexp_bound {v u : ℂ → ℂ} {A B : ℕ → ℂ} {b θ : ℝ} {κ L :
     refine h.trans ?_
     rw [hpre] at h1 ⊢
     have hexp : Real.exp ((n + κ.re - j) * R₀) = Real.exp ((κ.re - j) * R₀) * c ^ n := by
-      simp only [c]; rw [← Real.exp_nat_mul, ← Real.exp_add]; ring_nf
+      simp only [c]; rw [← Real.exp_natCast_mul, ← Real.exp_add]; ring_nf
     rw [hexp]
     have hX : 0 ≤ Real.exp ((κ.re - j) * R₀) * c ^ n := by positivity
     have hρc2 : ρ / 2 ≤ ρ - c := by linarith only [h2c]
@@ -1264,7 +1264,7 @@ theorem reexp_bound {v u : ℂ → ℂ} {A B : ℕ → ℂ} {b θ : ℝ} {κ L :
       rw [norm_mul, norm_mul]
       have h1 : ‖v (R₀ + y * I)‖ ≤ Mv' := (hMv y hy').trans (le_max_left _ _)
       have h2 : ‖cexp (n * ((R₀ : ℂ) + y * I))‖ = c ^ n := by
-        rw [Complex.norm_exp]; simp only [c]; rw [← Real.exp_nat_mul]; simp
+        rw [Complex.norm_exp]; simp only [c]; rw [← Real.exp_natCast_mul]; simp
       have h3 : ‖cauchyK (polarW ρ φ + ((θ + π : ℝ) : ℂ) * I) (R₀ + y * I)‖ ≤ 2 := by
         rw [cauchyK, norm_div]
         have hz : ‖cexp (polarW ρ φ + ((θ + π : ℝ) : ℂ) * I)‖ = ρ := by
@@ -1415,7 +1415,7 @@ theorem reexp_one_open (hd : l₂ - l₁ = 1)
         ∑ j ∈ range m', A₂ j * (-1) ^ j * cexp (-(j * ξ)) := by
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [Complex.exp_add, Complex.exp_pi_mul_I, show cexp ξ * -1 = -cexp ξ by ring, inv_neg,
-        neg_pow, ← Complex.exp_neg, ← Complex.exp_nat_mul]
+        neg_pow, ← Complex.exp_neg, ← Complex.exp_natCast_mul]
       ring_nf
     rw [hsum] at h
     simpa [u] using h
@@ -1475,7 +1475,7 @@ theorem reexp_one_open (hd : l₂ - l₁ = 1)
           cexp (-(j * W)) * terminant (n + κ - j) W := by
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [show (n : ℂ) + μ₂ - μ₁ - j = n + κ - j by simp only [κ]; ring, Complex.exp_neg,
-        Complex.exp_nat_mul]
+        Complex.exp_natCast_mul]
       field_simp
     have hP0 : ((-1) ^ (n + 1) * I * cexp (κ * W) * cexp (cexp W)) ≠ 0 := by
       simp [Complex.exp_ne_zero, I_ne_zero]
@@ -1572,7 +1572,7 @@ theorem reexp_one_closed (ha : 0 < a) (hd : l₂ - l₁ = 1)
 theorem cexp_pi_I_mul_sub (κ : ℂ) (n s : ℕ) :
     cexp (π * I * ((n : ℂ) + κ - s)) = cexp (κ * π * I) * (-1) ^ n * (-1) ^ s := by
   rw [show (π : ℂ) * I * ((n : ℂ) + κ - s) = κ * π * I + n * (π * I) + s * (-(π * I)) by ring,
-    Complex.exp_add, Complex.exp_add, Complex.exp_nat_mul, Complex.exp_nat_mul,
+    Complex.exp_add, Complex.exp_add, Complex.exp_natCast_mul, Complex.exp_natCast_mul,
     Complex.exp_neg, Complex.exp_pi_mul_I]
   simp
 
@@ -1580,7 +1580,7 @@ theorem cexp_two_pi_I_mul_sub (κ : ℂ) (n s : ℕ) :
     cexp (2 * π * I * ((n : ℂ) + κ - s)) = cexp (κ * π * I) ^ 2 := by
   rw [show 2 * (π : ℂ) * I * ((n : ℂ) + κ - s) = 2 * (κ * π * I) + ((n : ℤ) - s : ℤ) * (2 * π * I)
     by push_cast; ring, Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one,
-    ← Complex.exp_nat_mul]
+    ← Complex.exp_natCast_mul]
   norm_num
 
 /-- The connection formula 2.7.17 for `R^{(1)}_{m,n}` (Olde Daalhuis–Olver 1994, (7.3) with
@@ -1603,7 +1603,7 @@ theorem reexpRem₁_conn {ζ : ℂ}
   have hμ : ∀ μ : ℂ, cexp (μ * (ζ - 2 * π * I)) = cexp (μ * ζ) * (cexp (2 * π * I * μ))⁻¹ := by
     intro μ; rw [← Complex.exp_neg, ← Complex.exp_add]; congr 1; ring
   have he2 : cexp (2 * π * I * μ₂) = e1 * h ^ 2 := by
-    rw [← Complex.exp_nat_mul, ← Complex.exp_add]; congr 1; simp only [κ]; push_cast; ring
+    rw [← Complex.exp_natCast_mul, ← Complex.exp_add]; congr 1; simp only [κ]; push_cast; ring
   have hF : ∀ s ∈ range m, terminant ((n : ℂ) + μ₂ - μ₁ - s) (ζ - 2 * π * I) =
       h ^ 2 * terminant ((n : ℂ) + μ₂ - μ₁ - s) ζ - I * (h * (-1) ^ n * (-1) ^ s) := by
     intro s hs
@@ -1626,7 +1626,7 @@ theorem reexpRem₁_conn {ζ : ℂ}
   simp only [rkE, zero_add]
   rw [hc, Complex.exp_add (l₂ * cexp ζ)]
   have hmh : cexp (-(2 * π * I * κ)) = (h ^ 2)⁻¹ := by
-    rw [Complex.exp_neg, ← Complex.exp_nat_mul]; congr 2; push_cast; ring
+    rw [Complex.exp_neg, ← Complex.exp_natCast_mul]; congr 2; push_cast; ring
   have hmh1 : cexp (-(π * I * κ)) = h⁻¹ := by
     rw [Complex.exp_neg]; congr 2; ring
   rw [hmh, hmh1]
@@ -1706,7 +1706,7 @@ theorem reexp_one_beyond (ha : 0 < a) (hd : l₂ - l₁ = 1)
     rw [hsum]
     refine h.trans ?_
     have hre : (polarW ρ φ').re = Real.log ρ := by simp [polarW]
-    rw [hre, Real.exp_neg, Real.exp_nat_mul, Real.exp_log hρ0, ← div_eq_mul_inv]
+    rw [hre, Real.exp_neg, Real.exp_natCast_mul, Real.exp_log hρ0, ← div_eq_mul_inv]
     exact div_le_div_of_nonneg_right (le_max_left _ _) hρm.le
   have hbd : ∀ φ' : ℝ, |φ'| ≤ π →
       ‖reexpRem₁ l₂ μ₁ μ₂ C₁ A₂ (odeRem l₁ μ₁ A₁ w₁ n) m n (polarW ρ φ')‖ ≤ Cb' / ρ ^ m := by
@@ -1823,7 +1823,7 @@ theorem reexp_two_open (hd : l₂ - l₁ = 1)
     have h := hC _ hS hr
     have hsum : ∑ k ∈ range m', A₁ k * (cexp ξ)⁻¹ ^ k = ∑ j ∈ range m', A₁ j * cexp (-(j * ξ)) := by
       refine Finset.sum_congr rfl fun j _ => ?_
-      rw [← Complex.exp_neg, ← Complex.exp_nat_mul]; ring_nf
+      rw [← Complex.exp_neg, ← Complex.exp_natCast_mul]; ring_nf
     rw [hsum] at h
     simpa [u] using h
   case hjump =>
@@ -1887,7 +1887,7 @@ theorem reexp_two_open (hd : l₂ - l₁ = 1)
         cexp (W + π * I) ^ s = ∑ j ∈ range m, A₁ j * cexp (-(j * W)) * terminant (n + κ - j) W := by
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [add_sub_cancel_right, hZ, show (n : ℂ) + μ₁ - μ₂ - j = n + κ - j by simp only [κ]; ring,
-        Complex.exp_neg, Complex.exp_nat_mul, neg_pow]
+        Complex.exp_neg, Complex.exp_natCast_mul, neg_pow]
       have hW : cexp W ^ j ≠ 0 := pow_ne_zero _ (Complex.exp_ne_zero _)
       have hs2 : ((-1 : ℂ) ^ j) * (-1) ^ j = 1 := by rw [← mul_pow]; simp
       field_simp
@@ -1921,7 +1921,7 @@ theorem reexpRem₂_conn {ζ : ℂ}
   have hμ : ∀ μ : ℂ, cexp (μ * (ζ + 2 * π * I)) = cexp (μ * ζ) * cexp (2 * π * I * μ) := by
     intro μ; rw [← Complex.exp_add]; congr 1; ring
   have he2 : cexp (2 * π * I * μ₂) = e1 * h ^ 2 := by
-    rw [← Complex.exp_nat_mul, ← Complex.exp_add]; congr 1; simp only [κ]; push_cast; ring
+    rw [← Complex.exp_natCast_mul, ← Complex.exp_add]; congr 1; simp only [κ]; push_cast; ring
   have hhinv : cexp (-κ * π * I) = h⁻¹ := by
     rw [← Complex.exp_neg]; congr 1; ring
   have hF : ∀ s ∈ range m, terminant ((n : ℂ) + μ₁ - μ₂ - s) (ζ + 2 * π * I - π * I) =
@@ -1949,7 +1949,7 @@ theorem reexpRem₂_conn {ζ : ℂ}
   simp only [rkE, zero_add]
   rw [Complex.exp_add (l₁ * cexp ζ)]
   have hmh : cexp (-(2 * π * I * κ)) = (h ^ 2)⁻¹ := by
-    rw [Complex.exp_neg, ← Complex.exp_nat_mul]; congr 2; push_cast; ring
+    rw [Complex.exp_neg, ← Complex.exp_natCast_mul]; congr 2; push_cast; ring
   have hmh1 : cexp (-(π * I * κ)) = h⁻¹ := by
     rw [Complex.exp_neg]; congr 2; ring
   rw [hmh, hmh1]
@@ -2054,7 +2054,7 @@ theorem reexp_two_beyond (ha : 0 < a) (hd : l₂ - l₁ = 1)
     rw [hsum]
     refine h.trans ?_
     have hre : (polarW ρ φ' + π * I).re = Real.log ρ := by simp [polarW]
-    rw [hre, Real.exp_neg, Real.exp_nat_mul, Real.exp_log hρ0, ← div_eq_mul_inv]
+    rw [hre, Real.exp_neg, Real.exp_natCast_mul, Real.exp_log hρ0, ← div_eq_mul_inv]
     exact div_le_div_of_nonneg_right (le_max_left _ _) hρm.le
   have hbd : ∀ φ' : ℝ, |φ'| ≤ π →
       ‖reexpRem₂ l₁ μ₁ μ₂ C₂ A₁ (odeRem l₂ μ₂ A₂ w₂ n) m n (polarW ρ φ' + π * I)‖ ≤

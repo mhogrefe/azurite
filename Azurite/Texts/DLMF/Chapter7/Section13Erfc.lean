@@ -49,7 +49,7 @@ theorem ω8_eq : ω8 = ((√2 / 2 : ℝ) : ℂ) * (1 + I) := by
   ring
 
 theorem ω8_sq : ω8 ^ 2 = I := by
-  rw [ω8, ← Complex.exp_nat_mul]
+  rw [ω8, ← Complex.exp_natCast_mul]
   push_cast
   rw [show (2 : ℂ) * (π / 4 * I) = (π / 2 : ℝ) * I by push_cast; ring, Complex.exp_mul_I,
     ← ofReal_cos, ← ofReal_sin, Real.cos_pi_div_two, Real.sin_pi_div_two]

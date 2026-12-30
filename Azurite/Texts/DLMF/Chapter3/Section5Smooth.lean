@@ -154,7 +154,7 @@ theorem sum_cos_two_pi_mul_div (n M : ℕ) (hn : 1 ≤ n) :
         zify; rw [hM, Int.toNat_of_nonneg hj0]; ring⟩
     have hωn : ω ^ n = 1 := by
       have hnC : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
-      rw [← Complex.exp_nat_mul, show (n : ℂ) * (2 * π * M / n * Complex.I) =
+      rw [← Complex.exp_natCast_mul, show (n : ℂ) * (2 * π * M / n * Complex.I) =
         (M : ℕ) * (2 * π * Complex.I) by field_simp, Complex.exp_nat_mul_two_pi_mul_I]
     have hgeom : ∑ k ∈ range n, ω ^ k = 0 := by
       rw [geom_sum_eq hω, hωn, sub_self, zero_div]
@@ -162,7 +162,7 @@ theorem sum_cos_two_pi_mul_div (n M : ℕ) (hn : 1 ≤ n) :
     rw [Complex.re_sum, Complex.zero_re] at hre
     rw [← hre]
     refine sum_congr rfl fun k _ => ?_
-    rw [← Complex.exp_nat_mul, show (k : ℂ) * (2 * π * M / n * Complex.I) =
+    rw [← Complex.exp_natCast_mul, show (k : ℂ) * (2 * π * M / n * Complex.I) =
       ((2 * π * M * k / n : ℝ) : ℂ) * Complex.I by push_cast; ring, Complex.exp_ofReal_mul_I_re]
 
 theorem continuous_smoothTerm (m : ℕ) : Continuous (smoothTerm m) := by

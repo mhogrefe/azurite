@@ -318,7 +318,7 @@ lemma tiny_iff_superpolynomialDecay [SeminormedAddCommGroup E] {f : ι → E} :
       SuperpolynomialDecay s.U (fun i => exp (s.B i)) (fun i => ‖f i‖) := by
   have h (x : ℝ) (z : ℤ) : exp (z * x) = exp x ^ z := by
     apply Complex.ofReal_injective
-    simp [Complex.exp_int_mul]
+    simp [Complex.exp_intCast_mul]
   have ht : Tendsto (fun i => exp (s.B i)) s.U atTop := tendsto_exp_atTop.comp s.tendsto
   rw [superpolynomialDecay_iff_isBigO _ ht]
   simp only [← h, isBigO_norm_left]

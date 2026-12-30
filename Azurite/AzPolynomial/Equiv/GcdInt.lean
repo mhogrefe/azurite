@@ -429,7 +429,9 @@ theorem subresGcd_int_qassoc (P Q : AzPolynomial AzInt) (hP : P ≠ 0) (hQ : Q �
     firstNonzero_eq_some sP j₀ (by omega) hzero hne
   have hout : subresGcd P Q = sP[j₀]! := by
     rw [subresGcd]
-    rw [← hsP, hfind]
+    rw [← hsP]
+    dsimp only
+    rw [hfind]
   rw [hout]
   refine ⟨?_, hne⟩
   rw [hidx j₀ hj₀lt]

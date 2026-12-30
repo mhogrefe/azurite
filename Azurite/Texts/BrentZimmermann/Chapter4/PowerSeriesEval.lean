@@ -343,7 +343,7 @@ theorem exp_roundedSum_error {x : ℝ} (hx : |x| ≤ 1) {θ σ : ℕ → ℝ} {�
   have hpow : (1 + ε) ^ d ≤ 2 := by
     calc (1 + ε) ^ d ≤ exp ε ^ d :=
           pow_le_pow_left₀ (by linarith) (by linarith [add_one_le_exp ε]) d
-      _ = exp (d * ε) := by rw [← Real.exp_nat_mul]
+      _ = exp (d * ε) := by rw [← Real.exp_natCast_mul]
       _ ≤ 2 := by linarith [exp_sub_one_le_two_mul hdε hdε1]
   have hinner : 6 * d * ε * ∑ i ∈ range (d + 1), |expTerm x i|
       + d * ε * (exp 1 + (1 + 6 * d * ε) * 1) ≤ 6 * d * ε * 3 + d * ε * (3 + 2) := by

@@ -897,7 +897,7 @@ theorem carlemanW_div_le (j : ℕ) : carlemanW j / ((j : ℝ) + 1) ≤ Real.exp 
         gcongr
         linarith [Real.add_one_le_exp (1 / ((j : ℝ) + 1))]
     _ = Real.exp 1 := by
-        rw [← Real.exp_nat_mul]; congr 1; push_cast; field_simp
+        rw [← Real.exp_natCast_mul]; congr 1; push_cast; field_simp
 
 /-- **Carleman's inequality**, in the form used here: if `∏_{j<n} bⱼ ≥ (c/n)ⁿ` for all `n ≥ 1`,
 then `∑ bⱼ = ∞`. -/

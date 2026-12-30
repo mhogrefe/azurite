@@ -20,6 +20,7 @@ module
 public import Azurite.Theory.OddZeta.Curves.Paths.TWordsBasis
 public import Mathlib.RingTheory.Nilpotent.Exp
 public import Mathlib.Algebra.Algebra.Rat
+import Mathlib.Algebra.Ring.Semiconj
 import Azurite.Theory.OddZeta.Groups.Structure.NilExp
 
 set_option linter.all false -- as in the upstream build

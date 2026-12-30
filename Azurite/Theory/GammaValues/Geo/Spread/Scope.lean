@@ -110,7 +110,7 @@ theorem mono_up (h : b ≤ c) : Monotone (up h) :=
 
 @[elab_as_elim] def cases {motive : Scope c → Sort u} (top : motive ⊤)
     (stage : (d : I) → (h : c ≤ d) → motive (of d h)) (i : Scope c) : motive i :=
-  WithTop.recTopCoe (C := fun j => (hj : ↑c ≤ j) → motive ⟨j, hj⟩)
+  WithTop.recTopCoe (motive := fun j => (hj : ↑c ≤ j) → motive ⟨j, hj⟩)
     (fun _ => top) (fun d hd => stage d (WithTop.coe_le_coe.mp hd)) i.idx i.le
 
 theorem exists_of {i : Scope c} (h : i ≠ ⊤) :

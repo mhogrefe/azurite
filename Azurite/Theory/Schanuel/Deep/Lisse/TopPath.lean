@@ -108,7 +108,7 @@ theorem tr_iff (ha : a.IsLocal) {g : Path x y} {v : A x} {w : A y} :
       ∃ l : I → a.Total, Continuous l ∧ (∀ t, (l t).base = g t) ∧
         l 0 = ⟨x, v⟩ ∧ l 1 = ⟨y, w⟩ := by
   rw [← (Total.fiberEquiv a y).injective.eq_iff, Subtype.ext_iff, tr_eq]
-  refine (exists_eq_left (a' := ⇑(ha.covering.liftPath g ⟨x,v⟩ g.source))
+  refine (exists_eq_left (a' := ⇑(ha.covering.liftPath g.toContinuousMap ⟨x,v⟩ g.source))
     (p := fun l => l 1 = ⟨y, w⟩)).symm.trans ?_
   exact exists_congr fun l => by rw [IsCoveringMap.eq_liftPath_iff, and_assoc, and_assoc, funext_iff]; rfl
 

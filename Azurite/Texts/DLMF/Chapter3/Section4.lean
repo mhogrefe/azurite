@@ -424,7 +424,8 @@ theorem dlmf_3_4_3_erratum :
       ((hasDerivAt_pow 3 (1 / 2 : ℝ)).fun_sub (hasDerivAt_id' (1 / 2 : ℝ))).deriv]
     norm_num
   · have hPi' : deriv (fun s : ℝ => s * (s - 1)) (1 / 2) = 0 := by
-      rw [((hasDerivAt_id' _).mul ((hasDerivAt_id' _).sub_const 1)).deriv]; norm_num
+      rw [((hasDerivAt_id' (1 / 2 : ℝ)).fun_mul ((hasDerivAt_id' (1 / 2 : ℝ)).sub_const 1)).deriv]
+      norm_num
     have i2 : iteratedDeriv 2 (fun x : ℝ => x ^ 3) = fun x => 6 * x := by
       rw [show (2 : ℕ) = 1 + 1 from rfl, iteratedDeriv_succ, iteratedDeriv_one, d1, d2]
     have i3 : iteratedDeriv 3 (fun x : ℝ => x ^ 3) = fun _ => 6 := by

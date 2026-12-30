@@ -105,7 +105,7 @@ theorem lindemannWeierstrass_lattice {ι : Type*} [DecidableEq ι] (γ : ι → 
     set E : (ι → ℤ) → ℂ := fun v => Complex.exp (∑ j ∈ s', (v j : ℂ) * γ j) with hE
     -- the sum as a Laurent polynomial in `X`
     have hsplit : ∀ v : ι → ℤ, Complex.exp (∑ j ∈ insert j0 s', (v j : ℂ) * γ j) = E v * X ^ (v j0) := fun v => by
-      rw [Finset.sum_insert hj0, Complex.exp_add, hE, hX, mul_comm, Complex.exp_int_mul]
+      rw [Finset.sum_insert hj0, Complex.exp_add, hE, hX, mul_comm, Complex.exp_intCast_mul]
     set K := I.image fun v => v j0 with hK
     set c : ℤ → ℂ := fun k => ∑ v ∈ I.filter (fun v => v j0 = k), β v * E v with hc
     have hrel : ∑ k ∈ K, c k * X ^ k = 0 := by
@@ -122,7 +122,7 @@ theorem lindemannWeierstrass_lattice {ι : Type*} [DecidableEq ι] (γ : ι → 
       dsimp only
       rw [Complex.exp_sum]
       refine AlgOver.prod _ fun j hj => ?_
-      rw [Complex.exp_int_mul]
+      rw [Complex.exp_intCast_mul]
       exact (AlgOver.of_mem (by rw [hT]; exact Finset.mem_coe.mpr (Finset.mem_image_of_mem _ hj))).zpow _
     have hcne : ∀ k ∈ K, c k ≠ 0 := fun k hk => by
       obtain ⟨v, hv, hvk⟩ := Finset.mem_image.mp hk

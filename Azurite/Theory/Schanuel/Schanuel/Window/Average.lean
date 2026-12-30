@@ -20,6 +20,7 @@ module
 
 public import Azurite.Theory.Schanuel.Schanuel.Window.DFT
 public import Azurite.Theory.Schanuel.OAI.Analysis.Harmonic.CircleMeasure
+public import Mathlib.MeasureTheory.Group.Integral
 
 set_option linter.all false -- as in the upstream build
 

@@ -62,7 +62,7 @@ theorem Int.size_finset_sum_le {ι : Type _} {s : Finset ι} {f : ι → ℤ} {B
       ≤ ∑ i ∈ s, (f i).natAbs := Int.natAbs_finset_sum_le s f
     _ ≤ ∑ _i ∈ s, (2 ^ B : ℕ) :=
         Finset.sum_le_sum fun i hi => Nat.le_of_lt (Nat.size_le.mp (hB i hi))
-    _ = s.card * 2 ^ B := by simp [Finset.sum_const, smul_eq_mul]
+    _ = s.card * 2 ^ B := by simp [Finset.sum_const]
     _ < 2 ^ s.card.size * 2 ^ B :=
         Nat.mul_lt_mul_of_pos_right (Nat.lt_size_self _) (Nat.two_pow_pos _)
     _ = 2 ^ (B + s.card.size) := by rw [← pow_add]; congr 1; omega
@@ -100,7 +100,7 @@ theorem Int.size_finset_sum_le' {ι : Type _} {s : Finset ι} {f : ι → ℤ} {
         have := hB i hi
         rw [Nat.size_le] at this
         omega
-    _ = s.card * (2 ^ B - 1) := by simp [Finset.sum_const, smul_eq_mul]
+    _ = s.card * (2 ^ B - 1) := by simp [Finset.sum_const]
     _ ≤ 2 ^ Nat.size (s.card - 1) * (2 ^ B - 1) :=
         Nat.mul_le_mul_right _ h_card_le
     _ < 2 ^ Nat.size (s.card - 1) * 2 ^ B :=

@@ -131,7 +131,7 @@ theorem existsUnique_extension [CompleteSpace V] {D : Submodule ℂ V} (hD : Den
     rw [DenseRange, Submodule.coe_subtypeL, Submodule.coe_subtype, Subtype.range_coe]
     exact hD
   have hui : IsUniformInducing (D.subtypeL : D → V) :=
-    isUniformEmbedding_subtype_val.isUniformInducing
+    isUniformEmbedding_subtypeVal.isUniformInducing
   refine ⟨Tc.extend D.subtypeL, fun v => ?_, fun S hS => ?_⟩
   · have := Tc.extend_eq hdr hui v
     simpa [Tc] using this

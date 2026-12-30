@@ -80,7 +80,7 @@ noncomputable def lpCLM (p : ℝ≥0∞) [Fact (1 ≤ p)] (A : Matrix (Fin n) (F
 
 theorem lpCLM_toLp (p : ℝ≥0∞) [Fact (1 ≤ p)] (A : Matrix (Fin n) (Fin n) 𝕜) (x : Fin n → 𝕜) :
     lpCLM p A (toLp p x) = toLp p (A *ᵥ x) := by
-  simp [lpCLM, toLpLin_toLp, Matrix.toLin'_apply]
+  simp [lpCLM, toLpLin_toLp]
 
 /-- The supremum 3.2.14 is the operator norm on `ℓ^p`. -/
 theorem matNorm_eq (p : ℝ≥0∞) [Fact (1 ≤ p)] (A : Matrix (Fin n) (Fin n) 𝕜) :
@@ -271,9 +271,9 @@ noncomputable def eigRadius (M : Matrix (Fin n) (Fin n) 𝕜) : ℝ :=
 
 theorem mem_spectrum_iff_eigen (M : Matrix (Fin n) (Fin n) 𝕜) (μ : 𝕜) :
     μ ∈ spectrum 𝕜 M ↔ ∃ v : Fin n → 𝕜, v ≠ 0 ∧ M *ᵥ v = μ • v := by
-  rw [← Matrix.spectrum_toLin', ← Module.End.hasEigenvalue_iff_mem_spectrum,
+  rw [← Matrix.spectrum_mulVecLin, ← Module.End.hasEigenvalue_iff_mem_spectrum,
     Module.End.hasEigenvalue_iff, Submodule.ne_bot_iff]
-  simp only [Module.End.mem_eigenspace_iff, Matrix.toLin'_apply]
+  simp only [Module.End.mem_eigenspace_iff, Matrix.mulVecLin_apply]
   exact ⟨fun ⟨v, h1, h2⟩ => ⟨v, h2, h1⟩, fun ⟨v, h1, h2⟩ => ⟨v, h2, h1⟩⟩
 
 open scoped Matrix.Norms.L2Operator in
@@ -287,7 +287,7 @@ theorem dlmf_3_2_15_two (A : Matrix (Fin n) (Fin n) 𝕜) :
     have : IsSelfAdjoint H := by
       simpa [H, Matrix.star_eq_conjTranspose] using IsSelfAdjoint.star_mul_self Aᴴ
     exact this.map _
-  have hrad := T.spectralRadius_eq_nnNorm hsa
+  have hrad := T.spectralRadius_eq_eNorm hsa
   have hspec : spectrum 𝕜 T = spectrum 𝕜 H := AlgEquiv.spectrum_eq
     (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := 𝕜)) H
   have hT : ‖T‖ = ‖A‖ * ‖A‖ := by
@@ -299,25 +299,24 @@ theorem dlmf_3_2_15_two (A : Matrix (Fin n) (Fin n) 𝕜) :
     rw [hspec, mem_spectrum_iff_eigen]
   have hle : ∀ μ ∈ spectrum 𝕜 T, ‖μ‖ ≤ ‖T‖ := by
     intro μ hμ
-    have : (‖μ‖₊ : ℝ≥0∞) ≤ spectralRadius 𝕜 T :=
-      le_iSup₂ (f := fun k (_ : k ∈ quasispectrum 𝕜 T) => (‖k‖₊ : ℝ≥0∞)) μ
+    have : ‖μ‖ₑ ≤ spectralRadius 𝕜 T :=
+      le_iSup₂ (f := fun k (_ : k ∈ quasispectrum 𝕜 T) => ‖k‖ₑ) μ
         (spectrum_subset_quasispectrum 𝕜 T hμ)
-    rw [hrad] at this
-    exact_mod_cast this
+    rwa [hrad, ← ofReal_norm, ← ofReal_norm, ENNReal.ofReal_le_ofReal_iff (norm_nonneg _)] at this
   have hS : sSup S = ‖T‖ := by
     have hS0 : 0 ≤ sSup S := Real.sSup_nonneg fun y ⟨μ, _, hy⟩ => hy ▸ norm_nonneg _
     have hbdd : BddAbove S := ⟨‖T‖, by rintro _ ⟨μ, hμ, rfl⟩; exact hle μ ((hmem μ).mpr hμ)⟩
     apply le_antisymm
     · exact Real.sSup_le (by rintro _ ⟨μ, hμ, rfl⟩; exact hle μ ((hmem μ).mpr hμ))
         (norm_nonneg _)
-    · have : (‖T‖₊ : ℝ≥0∞) ≤ ENNReal.ofReal (sSup S) := by
+    · have : ‖T‖ₑ ≤ ENNReal.ofReal (sSup S) := by
         rw [← hrad]
         refine iSup₂_le fun k hk => ?_
-        rw [← eNorm_eq_nnNorm, ← ofReal_norm]
+        rw [← ofReal_norm]
         rcases (quasispectrum_eq_spectrum_union_zero 𝕜 T ▸ hk) with hk | hk
         · exact ENNReal.ofReal_le_ofReal (le_csSup hbdd ⟨k, (hmem k).mp hk, rfl⟩)
         · rw [Set.mem_singleton_iff.mp hk, norm_zero]; exact ENNReal.ofReal_le_ofReal hS0
-      rw [ENNReal.le_ofReal_iff_toReal_le ENNReal.coe_ne_top hS0] at this
+      rw [← ofReal_norm, ENNReal.ofReal_le_ofReal_iff hS0] at this
       simpa using this
   rw [h2, eigRadius, show (fun μ : 𝕜 => ‖μ‖) '' {μ | ∃ v : Fin n → 𝕜, v ≠ 0 ∧ H *ᵥ v = μ • v}
     = S from rfl, hS, hT, Real.sqrt_mul_self (norm_nonneg _)]

@@ -442,7 +442,7 @@ theorem rho_const {z : ℂ} (hz : z ∈ ucRhp) :
   have h3 : ∀ w ∈ ucRhp, ρ w ^ 3 = 1 := fun w hw => by
     have h1 := kR_ne_zero hw
     have h2 : cexp (zL w / 3) ^ 3 = kR w ^ 3 := by
-      rw [← Complex.exp_nat_mul, show ((3 : ℕ) : ℂ) * (zL w / 3) = zL w by push_cast; ring,
+      rw [← Complex.exp_natCast_mul, show ((3 : ℕ) : ℂ) * (zL w / 3) = zL w by push_cast; ring,
         exp_zL (slit_of_ucRhp hw), hZ_eq_hR hw, kR_cube]
     simp only [ρ, div_pow, h2]
     exact div_self (pow_ne_zero 3 h1)
@@ -481,7 +481,7 @@ theorem zetaCut_ofReal {x : ℝ} (hx : 0 < x) : zetaCut x = unifZeta x := by
 theorem zκ_cube : zκ ^ 3 = 1 := by
   have h := zetaCut_eq_zetaRH (z := ((1 / 2 : ℝ) : ℂ)) (by simp)
   have h3 := congrArg (· ^ 3) h
-  rw [zetaCut, zetaRH_eq_hR, mul_pow, mul_pow, ← Complex.exp_nat_mul,
+  rw [zetaCut, zetaRH_eq_hR, mul_pow, mul_pow, ← Complex.exp_natCast_mul,
     show ((3 : ℕ) : ℂ) * (zL ((1 / 2 : ℝ) : ℂ) / 3) = zL ((1 / 2 : ℝ) : ℂ) by push_cast; ring,
     exp_zL (slit_of_ucRhp half_mem_ucRhp), hZ_eq_hR (by simp)] at h3
   have hh : ((1 : ℂ) - ((1 / 2 : ℝ) : ℂ)) ^ 3 ≠ 0 := by norm_num
@@ -495,13 +495,13 @@ theorem zκ_cube : zκ ^ 3 = 1 := by
 /-- **`ζ³ = (9/4)φ²`**, i.e. `((2/3)ζ^{3/2})² = φ²`, off `[1, ∞)`. -/
 theorem zetaCut_cube {z : ℂ} (hz : z ∈ om0) : zetaCut z ^ 3 = 9 / 4 * phiC z ^ 2 := by
   have h1 : (1 : ℂ) - z ≠ 0 := sub_ne_zero.2 (ne_one_of_mem_om0 hz).symm
-  rw [zetaCut, mul_pow, mul_pow, zκ_cube, ← Complex.exp_nat_mul,
+  rw [zetaCut, mul_pow, mul_pow, zκ_cube, ← Complex.exp_natCast_mul,
     show ((3 : ℕ) : ℂ) * (zL z / 3) = zL z by push_cast; ring, exp_zL hz.1, hZ_eq_hL hz, hL]
   field_simp
 
 /-- `ζ³ = (1 − z)³(ζ/(1 − z))³` on the whole cut plane. -/
 theorem zetaCut_cube' {z : ℂ} (hz : z ∈ slitPlane) : zetaCut z ^ 3 = (1 - z) ^ 3 * hZ z := by
-  rw [zetaCut, mul_pow, mul_pow, zκ_cube, ← Complex.exp_nat_mul,
+  rw [zetaCut, mul_pow, mul_pow, zκ_cube, ← Complex.exp_natCast_mul,
     show ((3 : ℕ) : ℂ) * (zL z / 3) = zL z by push_cast; ring, exp_zL hz]
   ring
 

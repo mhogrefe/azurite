@@ -76,7 +76,7 @@ theorem besselN_envelope (ν x : ℝ) :
 /-! ### Reflection in the real axis -/
 
 theorem arg_half_mul (z : ℂ) : (1 / 2 * z).arg = z.arg := by
-  have := arg_real_mul z (r := 1 / 2) (by norm_num)
+  have := arg_ofReal_mul (r := 1 / 2) (by norm_num) z
   simpa using this
 
 /-- `J_{ν̄}(z̄) = conj J_ν(z)` off the negative real axis. -/

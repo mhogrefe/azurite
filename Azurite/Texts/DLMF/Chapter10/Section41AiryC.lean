@@ -410,7 +410,7 @@ theorem airS_good {w : ℂ} (hw : w ∈ airS) : AirGood (cexp (-w)) := airR_spec
 
 theorem airc_cube {w : ℂ} (hw : w ∈ airS) : airc w ^ 3 = 3 / 2 * (cexp w * airG (cexp (-w))) := by
   have h0 := slitPlane_ne_zero (airG_mem (airS_good hw)).1
-  rw [airc, ← Complex.exp_nat_mul, airL, show ((3 : ℕ) : ℂ) * ((Real.log (3 / 2) + w + log (airG (cexp (-w)))) / 3) =
+  rw [airc, ← Complex.exp_natCast_mul, airL, show ((3 : ℕ) : ℂ) * ((Real.log (3 / 2) + w + log (airG (cexp (-w)))) / 3) =
     Real.log (3 / 2) + w + log (airG (cexp (-w))) by push_cast; ring, Complex.exp_add, Complex.exp_add, Complex.exp_log h0,
     ← ofReal_exp, Real.exp_log (by norm_num)]
   push_cast; ring
@@ -496,7 +496,7 @@ theorem airc_facts {w : ℂ} (hw : w ∈ airS) :
     have hcx : airc x = (cr : ℂ) := by rw [airc, hLx, ← ofReal_exp]
     have hcr0 : 0 < cr := Real.exp_pos _
     have hc2 : cr ^ 2 = (3 / 2 * Φ) ^ (2 / 3 : ℝ) := by
-      rw [hcr, ← Real.exp_nat_mul, Real.rpow_def_of_pos (by positivity)]; congr 1; push_cast; ring
+      rw [hcr, ← Real.exp_natCast_mul, Real.rpow_def_of_pos (by positivity)]; congr 1; push_cast; ring
     have hζ : unifZeta (Real.exp x) = -cr ^ 2 := by rw [unifZeta_of_gt hz1, hc2]
     have a1 : zetaCut (cexp x) = -airc x ^ 2 := by
       rw [hzc, zetaCut_ofReal (Real.exp_pos x), hζ, hcx]; push_cast; ring

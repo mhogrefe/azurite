@@ -120,7 +120,7 @@ theorem b_large : (10000 : ℝ) ≤ B.b := h.s_large.trans h.s_b
 set_option exponentiation.threshold 1001 in
 theorem far : Kernel.Far (anchor B) := by
   have he : exp 20 ≤ (3 : ℝ)^20 := by
-    rw [← mul_one (20 : ℝ), ← Nat.cast_ofNat, Real.exp_nat_mul]
+    rw [← mul_one (20 : ℝ), ← Nat.cast_ofNat, Real.exp_natCast_mul]
     exact pow_le_pow_left₀ (Real.exp_pos _).le Real.exp_one_lt_three.le _
   have hb : exp 20 + 1 ≤ B.stride :=
     (add_le_add_left he 1).trans (by

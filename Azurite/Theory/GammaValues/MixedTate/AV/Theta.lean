@@ -61,9 +61,9 @@ lemma expU_sub (z w : ℂ) : expU (z-w) = expU z / expU w := by ext; simp [Compl
 @[simp] lemma expU_zero : expU 0 = 1 := Units.ext Complex.exp_zero
 @[simp] lemma expU_neg (z : ℂ) : expU (-z) = (expU z)⁻¹ := by ext; simp [Complex.exp_neg]
 lemma expU_nat_mul (n : ℕ) (z : ℂ) : expU (n * z) = expU z ^ n := by
-  ext; simp [Complex.exp_nat_mul]
+  ext; simp [Complex.exp_natCast_mul]
 lemma expU_int_mul (n : ℤ) (z : ℂ) : expU (n * z) = expU z ^ n := by
-  ext; simp [Complex.exp_int_mul]
+  ext; simp [Complex.exp_intCast_mul]
 
 lemma expU_eq_one {z : ℂ} : expU z = 1 ↔ ∃ n : ℤ, z = n * tatePeriod := by
   rw [Units.ext_iff]

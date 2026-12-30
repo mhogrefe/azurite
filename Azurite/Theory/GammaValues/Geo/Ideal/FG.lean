@@ -20,6 +20,7 @@ module
 public import Azurite.Theory.GammaValues.Geo.Ideal.Basic
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import Mathlib.RingTheory.Flat.Localization
 
 set_option linter.all false -- as in the upstream build
 

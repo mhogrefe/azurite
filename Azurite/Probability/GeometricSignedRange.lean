@@ -199,7 +199,7 @@ theorem isMode_map_cast_iff (n₀ : ℕ) (hmode : ∀ n, IsMode ν n ↔ n = n�
       omega
     · have := h n₀
       rw [map_singleton_cast, map_singleton_cast_of_neg ν (by omega)] at this
-      exact absurd (le_zero_iff.mp this) hpos
+      exact absurd (nonpos_iff_eq_zero.mp this) hpos
   · rintro rfl y
     by_cases hy : 0 ≤ y
     · rw [show y = (y.toNat : ℤ) by omega, map_singleton_cast, map_singleton_cast]
@@ -220,7 +220,7 @@ theorem isMode_map_neg_iff (n₀ : ℕ) (hmode : ∀ n, IsMode ν n ↔ n = n₀
       omega
     · have := h (-(n₀ : ℤ))
       rw [map_singleton_neg, map_singleton_neg_of_pos ν (by omega)] at this
-      exact absurd (le_zero_iff.mp this) hpos
+      exact absurd (nonpos_iff_eq_zero.mp this) hpos
   · rintro rfl y
     by_cases hy : y ≤ 0
     · rw [show y = -((-y).toNat : ℤ) by omega, map_singleton_neg, map_singleton_neg]

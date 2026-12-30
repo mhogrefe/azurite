@@ -100,7 +100,7 @@ theorem abs_im_pow_ge {x : ℂ} {N : ℕ} (hN : 2 ≤ N) (h : N * |x.im| ≤ |x.
     rw [← abs_of_pos hr, ← abs_div, ← h1]
     exact Real.abs_sin_le_abs
   have him : (x ^ N).im = ‖x‖ ^ N * Real.sin (N * θ) := by
-    conv_lhs => rw [← norm_mul_exp_arg_mul_I x, mul_pow, ← Complex.exp_nat_mul, ← ofReal_pow]
+    conv_lhs => rw [← norm_mul_exp_arg_mul_I x, mul_pow, ← Complex.exp_natCast_mul, ← ofReal_pow]
     rw [show (N : ℂ) * ((arg x : ℂ) * I) = ((N * θ : ℝ) : ℂ) * I by push_cast; ring, im_ofReal_mul,
       exp_ofReal_mul_I_im]
   rw [him, abs_mul, abs_of_pos (pow_pos hr N)]

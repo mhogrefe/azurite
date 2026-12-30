@@ -713,7 +713,7 @@ theorem refl_factors_big (d : ℝ) {b : ℝ} {V : ℕ} (hV : 64 ≤ V) (hb : (V 
       have := Real.add_one_le_exp (1 : ℝ)
       linarith
     have h2 : (2 : ℝ) ^ (3 * V) ≤ Real.exp 1 ^ (3 * V) := pow_le_pow_left₀ (by norm_num) h1 _
-    have h3 : Real.exp 1 ^ (3 * V) = Real.exp ((3 * V : ℕ) * 1) := (Real.exp_nat_mul 1 (3 * V)).symm
+    have h3 : Real.exp 1 ^ (3 * V) = Real.exp ((3 * V : ℕ) * 1) := (Real.exp_natCast_mul (3 * V) 1).symm
     have h4 : Real.exp ((3 * V : ℕ) * 1) ≤ E := by
       rw [hE]
       apply Real.exp_le_exp.mpr

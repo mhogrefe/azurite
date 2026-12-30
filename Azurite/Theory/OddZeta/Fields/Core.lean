@@ -19,6 +19,7 @@ module
 
 public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
+public import Mathlib.Data.Fintype.Order
 public import Azurite.Theory.Schanuel.Fields.Core
 
 set_option linter.all false -- as in the upstream build

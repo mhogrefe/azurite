@@ -135,7 +135,7 @@ theorem dlmf_8_15_1_cont {a : ℂ} (ha : ∀ n : ℕ, a ≠ -n) {x : ℝ} (hx : 
   have hlx : lam * x ∈ slitPlane := by
     rw [mem_slitPlane_iff_arg] at hl ⊢
     refine ⟨?_, mul_ne_zero hl.2 hx0⟩
-    rw [arg_mul_real hx]; exact hl.1
+    rw [arg_mul_ofReal _ hx]; exact hl.1
   have hk : ∀ k : ℕ, ∀ n : ℕ, a + k ≠ -n := fun k n h =>
     ha (n + k) (by push_cast; linear_combination h)
   rw [incGammaLowerCont_eq_series ha hlx, mul_ofReal_cpow _ _ hx.le, incGammaSeries_mul_eq ha,

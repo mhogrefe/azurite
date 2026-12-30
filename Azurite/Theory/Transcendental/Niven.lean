@@ -46,7 +46,7 @@ theorem isIntegral_exp_two_pi_mul_rat_mul_I (r : ℚ) :
     IsIntegral ℤ (Complex.exp (2 * Real.pi * (r : ℂ) * Complex.I)) := by
   have hden : 0 < r.den := r.den_pos
   refine IsIntegral.of_pow hden ?_
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   have : (r.den : ℂ) * (2 * Real.pi * (r : ℂ) * Complex.I)
       = (r.num : ℂ) * (2 * Real.pi * Complex.I) := by
     have h : (r.den : ℂ) * (r : ℂ) = (r.num : ℂ) := by

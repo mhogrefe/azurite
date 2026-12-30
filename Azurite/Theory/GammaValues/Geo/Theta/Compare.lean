@@ -21,6 +21,7 @@ public import Azurite.Theory.GammaValues.Geo.Theta.Model
 public import Azurite.Theory.GammaValues.MixedTate.AV.Compare
 import Azurite.Theory.GammaValues.Exponential.Siegel.ThetaAnalytic
 import Azurite.Theory.GammaValues.Exponential.Siegel.Darboux
+import Mathlib.Analysis.Calculus.FDeriv.Pow
 
 set_option linter.all false -- as in the upstream build
 

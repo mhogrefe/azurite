@@ -76,7 +76,7 @@ theorem hasFPowerSeriesOnBall_tsum {f : ι → E → ℂ} {p : ι → FormalMult
       (Equiv.prodComm ℕ ι).hasSum_iff.mpr ha.hasSum
     have h2 : HasSum (fun n => (∑' i, p i n) fun _ => y) (∑' z, a z) :=
       hswap.prod_fiberwise fun n =>
-        ContinuousMultilinearMap.hasSum_eval (hsum n).hasSum _
+        hasSum_apply (hsum n).hasSum _
     show HasSum (fun n => (∑' i, p i n) fun _ => y) (∑' i, f i (x + y))
     rw [h1.tsum_eq]
     exact h2

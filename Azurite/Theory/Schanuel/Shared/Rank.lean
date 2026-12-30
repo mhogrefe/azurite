@@ -70,7 +70,7 @@ theorem det_submatrix_ne_zero_iff [DecidableEq q] (M : Matrix m n K)
       rw [Submodule.map_span, Submodule.map_span, ← range_comp, ← range_comp] at hs
       exact congrArg (fun S : Submodule K (q → K) => Module.finrank K S) hs
     have hfull : (M.submatrix rows cols).rank = Fintype.card q := by
-      rw [hrank, Matrix.rank_eq_finrank_span_cols]
+      rw [hrank, ← Matrix.finrank_span_range_col]
       exact (linearIndependent_iff_card_eq_finrank_span.mp hcols).symm
     have h : LinearIndependent K (M.submatrix rows cols).row := by
       apply linearIndependent_iff_card_eq_finrank_span.mpr

@@ -209,7 +209,7 @@ theorem integrand_majorant {H : ℂ → ℂ} (hH : ContinuousOn H slitPlane) {f 
         have : r ≤ Real.exp 16 := by
           have h2 : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
           have : (10000 : ℝ) ≤ Real.exp 16 := by
-            rw [show (16 : ℝ) = ((16 : ℕ) : ℝ) * 1 by norm_num, Real.exp_nat_mul]
+            rw [show (16 : ℝ) = ((16 : ℕ) : ℝ) * 1 by norm_num, Real.exp_natCast_mul]
             calc (10000 : ℝ) ≤ 2 ^ 16 := by norm_num
               _ ≤ Real.exp 1 ^ 16 := by gcongr
           linarith

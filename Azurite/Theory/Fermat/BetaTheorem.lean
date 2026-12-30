@@ -50,7 +50,7 @@ theorem transcendental_mul_of_isAlgebraic {c x : ℂ} (hc : IsAlgebraic ℚ c) (
 theorem isAlgebraic_cexp_pi_rat (q : ℚ) : IsAlgebraic ℚ (cexp (π * I * q)) := by
   have hden := q.den_pos
   refine IsAlgebraic.of_pow (n := 2 * q.den) (by omega) ?_
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   have h : ((2 * q.den : ℕ) : ℂ) * (π * I * q) = (q.num : ℂ) * (2 * π * I) := by
     have hq : (q : ℂ) * q.den = q.num := by exact_mod_cast Rat.mul_den_eq_num q
     push_cast

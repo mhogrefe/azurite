@@ -270,7 +270,7 @@ theorem schottky_core {g : ℂ → ℂ} (hg : DifferentiableOn ℂ g (ball 0 1))
     rw [← hcosh z hzb, norm_pow]
     calc ‖Complex.cosh (H z)‖ ^ 2 ≤ Real.exp ‖H z‖ ^ 2 :=
           pow_le_pow_left₀ (norm_nonneg _) (norm_cosh_le _) 2
-      _ = Real.exp (2 * ‖H z‖) := by rw [← Real.exp_nat_mul]; push_cast; ring_nf
+      _ = Real.exp (2 * ‖H z‖) := by rw [← Real.exp_natCast_mul]; push_cast; ring_nf
       _ ≤ Real.exp (2 * K₁) := Real.exp_le_exp.mpr (by linarith)
   rw [← hLe z hzb, Complex.norm_exp, schottkyS]
   refine Real.exp_le_exp.mpr ((Complex.re_le_norm _).trans ?_)

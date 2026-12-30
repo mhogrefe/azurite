@@ -11,6 +11,7 @@ module
 
 public import Azurite.Texts.DLMF.Chapter4.Section2Exp
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 @[expose] public section
 

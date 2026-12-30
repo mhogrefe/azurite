@@ -12,6 +12,7 @@ module
 public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.Notation_8_7
 public import Azurite.Texts.BasuPollackRoy.Chapter8.Section8_1.Algorithm_8_8
 public import Mathlib.Algebra.Polynomial.Degree.SmallDegree
+public import Mathlib.Data.Nat.Choose.Bounds
 
 @[expose] public section
 

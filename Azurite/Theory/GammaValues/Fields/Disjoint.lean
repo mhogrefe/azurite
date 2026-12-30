@@ -19,6 +19,7 @@ module
 
 public import Azurite.Theory.GammaValues.Fields.Kaehler
 public import Mathlib.FieldTheory.LinearDisjoint
+import Mathlib.RingTheory.MvPolynomial.Tower
 
 import Azurite.Theory.OddZeta.Shared.FieldDerivation
 
@@ -398,8 +399,8 @@ variable {F E : Type*} [Field F] [Field E] [Algebra F E]
 
 theorem LinearDisjoint.ker_aeval {L : Type*} [Field L] [Algebra F L] [Algebra L E]
     [IsScalarTower F L E] (h : A.LinearDisjoint L) (hm : ∀ i, a i ∈ A) :
-    RingHom.ker (aeval (R := L) a) =
-      (RingHom.ker (aeval a)).map (MvPolynomial.map (algebraMap F L)) := by
+    RingHom.ker (aeval (R := L) a).toRingHom =
+      (RingHom.ker (aeval (R := F) a).toRingHom).map (MvPolynomial.map (algebraMap F L)) := by
   let b := Module.Free.chooseBasis F L
   have he (p : MvPolynomial ι F) : aeval a p ∈ A := by
     let x : ι → A := fun i => ⟨_, hm i⟩
@@ -409,14 +410,17 @@ theorem LinearDisjoint.ker_aeval {L : Type*} [Field L] [Algebra F L] [Algebra L 
   apply le_antisymm
   · intro p hp
     obtain ⟨t, q, rfl⟩ := exists_basisExpansion b p
-    simp only [RingHom.mem_ker, map_sum, map_mul, aeval_map_algebraMap, aeval_C] at hp
+    simp only [RingHom.mem_ker, map_sum, map_mul, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, aeval_map_algebraMap,
+      aeval_C] at hp
     have hq := linearIndependent_iff'.mp (h.linearIndependent_right' b.linearIndependent) t
       (fun j => ⟨_, he (q j)⟩) hp
     refine sum_mem fun j hj => Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ ?_)
     exact congrArg Subtype.val (hq j hj)
   · rw [Ideal.map_le_iff_le_comap]
     intro p hp
-    rw [Ideal.mem_comap, RingHom.mem_ker, aeval_map_algebraMap]
+    rw [Ideal.mem_comap, RingHom.mem_ker]
+    change aeval a (MvPolynomial.map (algebraMap F L) p) = 0
+    rw [aeval_map_algebraMap]
     exact RingHom.mem_ker.mp hp
 
 theorem RelLD.ld {K B : IntermediateField F E} (h : RelLD K A B)
@@ -426,8 +430,8 @@ theorem RelLD.ld {K B : IntermediateField F E} (h : RelLD K A B)
 
 theorem RelLD.ker_aeval {K B : IntermediateField F E}
     (h : RelLD K A B) (hK : K ≤ B) (hm : ∀ i, a i ∈ A) :
-    RingHom.ker (aeval (R := B) a) =
-      (RingHom.ker (aeval a)).map (MvPolynomial.map (inclusion hK).toRingHom) := by
+    RingHom.ker (aeval (R := B) a).toRingHom =
+      (RingHom.ker (aeval (R := K) a).toRingHom).map (MvPolynomial.map (inclusion hK).toRingHom) := by
   have hp := h.ld le_rfl (supOver_of_le hK).ge
   exact hp.ker_aeval (a := a) (fun i => (show A ≤ K ⊔ A from le_sup_right) (hm i))
 

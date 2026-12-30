@@ -230,8 +230,8 @@ lemma spray_bound {k : ℕ} (hk : k ≤ n) {ρ : ℝ} (hr : 0 < ρ) (hu : ρ ≤
            (pow_le_pow_right₀ (Real.one_le_exp hr.le) l.isLt.le))
            (norm_dft_apply_le l j) (by positivity) (by positivity)
       _ = _ := by simp
-  · rw [mul_assoc, ← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add,
-      show ρ ^ i.val = exp ((i.val:ℝ) * log ρ) from by rw [Real.exp_nat_mul, Real.exp_log hr],
+  · rw [mul_assoc, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add,
+      show ρ ^ i.val = exp ((i.val:ℝ) * log ρ) from by rw [Real.exp_natCast_mul, Real.exp_log hr],
       mul_div_assoc, ← Real.exp_sub]
     apply mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr _) (by positivity)
     linarith only [mul_le_mul_of_nonneg_right (show (k:ℝ) ≤ n by exact_mod_cast hk) hr.le,
@@ -276,8 +276,8 @@ private lemma calibrate {t R ε δ ρ : ℝ} {k : ℕ} (hm : 0 < m) (hk : k ≤ 
     refine (div_le_div_of_nonneg_right
       (pow_le_pow_left₀ (by positivity) (show 1 + ρ ≤ exp ρ by
         linarith only [Real.add_one_le_exp ρ]) n) (by positivity)).trans ?_
-    rw [show ρ ^ m = exp ((m:ℝ)*log ρ) by rw [Real.exp_nat_mul, Real.exp_log hr],
-      ← Real.exp_nat_mul, ← Real.exp_sub]
+    rw [show ρ ^ m = exp ((m:ℝ)*log ρ) by rw [Real.exp_natCast_mul, Real.exp_log hr],
+      ← Real.exp_natCast_mul, ← Real.exp_sub]
     exact Real.exp_le_exp.mpr (by linarith only [hcost, hpm', show 0 ≤ n * ρ by positivity])
   · exact fun z i j => (c z i j).trans (Real.exp_le_exp.mpr (sub_le_self _ (by positivity)))
   · intro z i j h

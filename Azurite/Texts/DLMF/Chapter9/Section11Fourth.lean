@@ -327,7 +327,7 @@ theorem norm_airySqMellin_le {y : ℝ} (hy : y ≠ 0) :
       abs_of_pos (by positivity : (0 : ℝ) < 12 * π)]
     field_simp
   have h3 : ‖airySqMellin (1 / 2 + y * I)‖ ^ 2 ≤ Real.exp (-(π / 3) * |y|) ^ 2 := by
-    rw [h2, e1, div_le_iff₀ (by positivity), ← Real.exp_nat_mul]
+    rw [h2, e1, div_le_iff₀ (by positivity), ← Real.exp_natCast_mul]
     have e2 : Real.exp (((2 : ℕ) : ℝ) * (-(π / 3) * |y|)) = Real.exp (-(2 * π / 3) * |y|) := by
       congr 1; push_cast; ring
     rw [e2]

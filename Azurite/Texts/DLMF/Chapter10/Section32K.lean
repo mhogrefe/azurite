@@ -266,7 +266,7 @@ theorem besselK_half {x : ℝ} (hx : 0 < x) :
   have hE := Complex.exp_ne_zero (1 / 2 * π * I / 2)
   push_cast
   field_simp
-  linear_combination (-((√(2 / (π * x)) : ℝ) : ℂ)) * I_sq
+  linear_combination -I_sq
 
 /-- Subordination: `∫₀^∞ u^{−1/2}exp(−us² − x²/(4u))du = (√π/s)e^{−xs}`. -/
 theorem integral_subordination {x s : ℝ} (hx : 0 < x) (hs : 0 < s) :

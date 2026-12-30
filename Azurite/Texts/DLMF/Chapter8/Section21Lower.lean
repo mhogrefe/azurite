@@ -422,7 +422,7 @@ theorem integral_cpow_mul_cexp (b c : ℂ) {R : ℝ} (hR : 0 < R) :
     rw [incGammaJ, ← intervalIntegral.integral_const_mul]
     refine intervalIntegral.integral_congr fun x hx => ?_
     rw [uIcc_of_le zero_le_one] at hx
-    rw [ofReal_mul, mul_cpow_ofReal_nonneg hR.le hx.1, mul_assoc c]
+    rw [ofReal_mul, ofReal_mul_cpow hR.le, mul_assoc c]
     ring
   rw [e] at h
   have h2 : ∫ t in (0 : ℝ)..R, (t : ℂ) ^ b * cexp (-(c * t)) =

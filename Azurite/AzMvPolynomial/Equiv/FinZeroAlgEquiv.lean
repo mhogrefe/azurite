@@ -95,6 +95,8 @@ def AzMvPolynomial.finZeroAlgEquiv :
   right_inv := finZero_right_inv
   map_add' := finZero_map_add
   map_mul' := finZero_map_mul
-  commutes' := finZero_commutes
+  map_smul' r p := by
+    rw [Algebra.smul_def, finZero_map_mul, finZero_commutes]
+    rfl
 
 end Azurite

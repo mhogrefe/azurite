@@ -62,7 +62,7 @@ where the map is smooth (assuming the target nonempty). -/
 theorem Regular.exists_zOpen_isSmoothAt [Nonempty Y] {f : X → Y} (hf : Regular f)
     (hd : zClosure (range f) = univ) :
     letI := hf.pullAlgebra
-    ∃ s : Set X, ZOpen s ∧ s.Nonempty ∧ ∀ x ∈ s, Algebra.IsSmoothAt (coords Y) (RingHom.ker (point x)) := by
+    ∃ s : Set X, ZOpen s ∧ s.Nonempty ∧ ∀ x ∈ s, Algebra.IsSmoothAt (coords Y) (RingHom.ker (point x).toRingHom) := by
   let := hf.pullAlgebra
   have := coord_jacobson (X := X)
   have : Algebra.FinitePresentation (coords Y) (coords X) :=
@@ -99,7 +99,7 @@ def leftTranslation (a : X) : coords X ≃ₐ[ℂ] coords X :=
 
 theorem exists_leftTranslation_ideal [Affine X] {p q : Ideal (coords X)}
     (hp : p.IsMaximal) (hq : q.IsMaximal) :
-    ∃ a, p = q.comap (leftTranslation a).toRingEquiv := by
+    ∃ a : X, p = q.comap (leftTranslation a).toRingEquiv := by
   obtain ⟨x, rfl⟩ := isMaximal_iff_ker_point.mp hp
   obtain ⟨y, rfl⟩ := isMaximal_iff_ker_point.mp hq
   refine ⟨x * y⁻¹, Ideal.ext fun g => ?_⟩

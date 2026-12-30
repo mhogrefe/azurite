@@ -128,7 +128,7 @@ theorem dlmf_10_9_26 (μ ν : ℂ) (h : -1 < (μ + ν).re) {z : ℂ} (hz : z ≠
     have hc : 0 < Real.cos θ := Real.cos_pos_of_mem_Ioo ⟨by linarith [hθ2.1], hθ2.2⟩
     rw [ofReal_mul, show ((2 : ℝ) : ℂ) = (2 : ℂ) by norm_num,
       show (2 : ℂ) * (Real.cos θ : ℂ) = ((2 : ℝ) : ℂ) * ((Real.cos θ : ℝ) : ℂ) by norm_num,
-      mul_cpow_ofReal_nonneg (by norm_num) hc.le, ← cpow_natCast (((Real.cos θ : ℝ) : ℂ)),
+      ofReal_mul_cpow (by norm_num), ← cpow_natCast (((Real.cos θ : ℝ) : ℂ)),
       mul_assoc (((2 : ℝ) : ℂ) ^ l), ← cpow_add _ _ (ofReal_ne_zero.2 hc.ne'),
       show l + ((2 * m : ℕ) : ℂ) = l + 2 * m + 1 - 1 by push_cast; ring]
     norm_num

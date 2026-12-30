@@ -98,7 +98,7 @@ theorem sqrt_sq_mul {d : ℝ} (hd : 0 < d) (c : ℂ) :
   have h5 : ((d ^ 2 : ℝ) : ℂ) * c = ((d : ℂ) * csqrt c.re c.im) ^ 2 := by
     rw [mul_pow, h3]; push_cast; ring
   rw [h5]
-  refine Complex.pow_cpow_nat_inv ?_ ?_ <;> rw [Complex.arg_real_mul _ hd] <;> assumption
+  refine Complex.pow_cpow_nat_inv ?_ ?_ <;> rw [Complex.arg_ofReal_mul hd _] <;> assumption
 
 namespace CSpec
 

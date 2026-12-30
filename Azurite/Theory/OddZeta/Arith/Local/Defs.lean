@@ -104,8 +104,9 @@ theorem continuous_cycQ : Continuous (cycQ p) :=
   cyclotomicCharacter.continuous ..
 
 theorem cycQ_spec (g : GQ) {n : ℕ} {x : qbar} (hx : x ^ p ^ n = 1) :
-    g x = x ^ (PadicInt.toZModPow n (cycQ p g).val).val :=
-  cyclotomicCharacter.spec p (MulSemiringAction.toRingAut _ _ g) _ hx
+    g x = x ^ (PadicInt.toZModPow n (cycQ p g).val).val := by
+  have h := cyclotomicCharacter.spec p (MulSemiringAction.toRingAut GQ qbar g) x hx
+  rwa [MulSemiringAction.toRingAut_apply, MulSemiringAction.toRingEquiv_apply, AlgEquiv.smul_def] at h
 
 variable {p}
 
@@ -282,7 +283,7 @@ theorem isClosed_localField : IsClosed (localField K ι : Set (Qpbar p)) := by
     ext x; simp only [Set.mem_iInter, Set.mem_ofPred, SetLike.mem_coe, mem_localField]
   rw [this]
   exact isClosed_iInter fun g => isClosed_iInter fun _ =>
-    isClosed_eq (continuous_const_smul g) continuous_id
+    isClosed_eq (show Continuous fun x : Qpbar p => g • x from continuous_const_smul g) continuous_id
 
 theorem localField_eq_closure :
     (localField K ι : Set (Qpbar p)) = closure (ι '' qPart K) := by

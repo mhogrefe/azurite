@@ -338,7 +338,7 @@ theorem logInt_rotate (z : ℂ) {θ σ : ℝ} (hσ : 0 < σ)
     intro r ψ hr hψ
     have hu : ‖cexp (ψ * I)‖ = 1 := Complex.norm_exp_ofReal_mul_I ψ
     have hcube : ((r : ℂ) * cexp (ψ * I)) ^ 3 = ((r ^ 3 : ℝ) : ℂ) * cexp (((3 * ψ : ℝ)) * I) := by
-      rw [mul_pow, ← Complex.exp_nat_mul]; push_cast; ring_nf
+      rw [mul_pow, ← Complex.exp_natCast_mul]; push_cast; ring_nf
     have h1 : (-((r : ℂ) * cexp (ψ * I)) ^ 3 / 3).re = -(r ^ 3 * Real.cos (3 * ψ)) / 3 := by
       rw [neg_div, neg_re, hcube, div_ofNat_re, re_ofReal_mul, Complex.exp_ofReal_mul_I_re]
       ring
@@ -525,7 +525,7 @@ theorem dlmf_9_12_31 (m : ℕ) {δ : ℝ} (hδ : 0 < δ) {z : ℂ} (hz : z ≠ 0
   have hun : ‖u₀‖ = 1 := Complex.norm_exp_ofReal_mul_I θ
   have hu₀0 : u₀ ≠ 0 := Complex.exp_ne_zero _
   have hu3e : u₀ ^ 3 = cexp (((3 * θ : ℝ)) * I) := by
-    rw [hu₀, ← Complex.exp_nat_mul]; push_cast; ring_nf
+    rw [hu₀, ← Complex.exp_natCast_mul]; push_cast; ring_nf
   have hu3 : 0 ≤ (u₀ ^ 3).re := by
     rw [hu3e, Complex.exp_ofReal_mul_I_re]; exact hσ.le.trans (hcos θ right_mem_uIcc)
   set w := z * u₀ with hw

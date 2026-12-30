@@ -110,7 +110,7 @@ theorem saddleG_add_two_pi_I {w : ℂ} (h1 : -(2 * π) < w.im) (h2 : w.im < 0) :
 /-! ### The coefficients of `1/Γ*` -/
 
 theorem cexp_nat_mul_pi_I (n : ℕ) : cexp ((n : ℂ) * (π * I)) = (-1) ^ n := by
-  rw [Complex.exp_nat_mul, Complex.exp_pi_mul_I]
+  rw [Complex.exp_natCast_mul, Complex.exp_pi_mul_I]
 
 theorem cexp_neg_nat_mul_pi_I (n : ℕ) : cexp (-((n : ℂ) * (π * I))) = (-1) ^ n := by
   rw [Complex.exp_neg, cexp_nat_mul_pi_I, ← inv_pow]; norm_num
@@ -385,7 +385,7 @@ theorem saddleG_bound_shift {δ : ℝ} (hδ : 0 < δ) (hδπ : δ ≤ π) (N : �
     rw [Finset.mul_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
     have hp : (-cexp (-w)) ^ j = (-1) ^ j * cexp (-((j : ℂ) * w)) := by
-      rw [neg_pow, ← Complex.exp_nat_mul]; congr 2; ring
+      rw [neg_pow, ← Complex.exp_natCast_mul]; congr 2; ring
     have h1 : ((-1 : ℂ) ^ j) * (-1) ^ j = 1 := by rw [← mul_pow]; norm_num
     have h2 : ((Real.sqrt (2 * π) : ℝ) : ℂ) * ((Real.sqrt (2 * π) : ℝ) : ℂ)⁻¹ = 1 :=
       mul_inv_cancel₀ hs0
@@ -418,7 +418,7 @@ theorem saddleG_bound_shift {δ : ℝ} (hδ : 0 < δ) (hδπ : δ ≤ π) (N : �
     have hb2' : ‖(scaledGamma ζ)⁻¹ - ∑ j ∈ Finset.range N, invStirlingC j * ζ⁻¹ ^ j‖ ≤
         |C₂| * Real.exp (-(N * w.re)) := by
       refine hb2.trans ?_
-      rw [hζn, ← Real.exp_neg, ← Real.exp_nat_mul]
+      rw [hζn, ← Real.exp_neg, ← Real.exp_natCast_mul]
       refine mul_le_mul_of_nonneg_right (le_abs_self _) (Real.exp_pos _).le |>.trans (le_of_eq ?_)
       congr 2; ring
     have hEe : Real.exp (-(w.re / 2)) * Real.exp (-(N * w.re)) ≤ E := by

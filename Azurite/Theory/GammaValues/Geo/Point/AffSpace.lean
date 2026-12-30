@@ -128,7 +128,7 @@ private lemma surj_generators
     (t : Set B) (ht : Algebra.adjoin R t = ⊤)
     (ht' : ∀ b ∈ t, ∃ a, f a = b) : Function.Surjective f := by
   let := i.toAlgebra
-  let g : A →ₐ[R] B := ⟨f, hf⟩
+  let g : A →ₐ[R] B := { toRingHom := f, commutes' := hf }
   have h : (⊤ : Subalgebra R B) ≤ g.range := by
     rw [← ht]
     exact Algebra.adjoin_le (fun b hb => ht' b hb)

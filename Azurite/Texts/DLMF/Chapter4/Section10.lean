@@ -138,7 +138,7 @@ theorem dlmf_4_10_10 {a z : ℂ} (ha : a ≠ 0)
   refine h.congr_deriv ?_
   have hD := slitPlane_ne_zero hz
   have he2 : exp (-(a * z) / 2) = (exp (a * z / 2))⁻¹ := by rw [← exp_neg]; ring_nf
-  have hE : exp (a * z) = exp (a * z / 2) ^ 2 := by rw [← exp_nat_mul]; ring_nf
+  have hE : exp (a * z) = exp (a * z / 2) ^ 2 := by rw [← exp_natCast_mul]; ring_nf
   have he1 := exp_ne_zero (a * z / 2)
   rw [he2] at hD ⊢
   rw [hE]

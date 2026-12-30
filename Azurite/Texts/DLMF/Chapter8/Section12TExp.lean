@@ -167,7 +167,7 @@ theorem saddle_err_bound (n : ℕ) :
   have h1 := h w him hR
   rw [hre] at h1
   have hexp : Real.exp (-(((2 * (n + 1) + 1 : ℕ) : ℝ) / 2 * Real.log a)) ≤ a⁻¹ ^ (n + 1) := by
-    rw [← Real.exp_log (inv_pos.mpr ha0), Real.log_inv, ← Real.exp_nat_mul]
+    rw [← Real.exp_log (inv_pos.mpr ha0), Real.log_inv, ← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     push_cast
     nlinarith

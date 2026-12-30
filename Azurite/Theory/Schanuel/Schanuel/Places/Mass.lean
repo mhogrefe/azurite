@@ -114,7 +114,7 @@ lemma root (i) : ∃ k : ℕ, 0 < k ∧ k ≤ 2^d ∧ SizedRoot a (S.H n) (tuple
       by rw [pow_one]; exact (S.sheet n).sizedRoot (center S n) i⟩
   | inr i =>
     refine ⟨_, pow_pos (by decide) d, le_rfl, ?_⟩
-    simp only [tuple, Sum.elim_inr, ← Complex.exp_nat_mul, Nat.cast_pow, Nat.cast_ofNat,
+    simp only [tuple, Sum.elim_inr, ← Complex.exp_natCast_mul, Nat.cast_pow, Nat.cast_ofNat,
       mul_div_cancel₀ _ (pow_ne_zero d (by norm_num : (2:ℂ) ≠ 0)), st.exponential (center S n)]
     exact (S.sheet n).sizedRoot (center S n) _
 
@@ -134,7 +134,7 @@ lemma cylinder (u) {σ θ : Arch} (e : ∀ i, σ (tuple st d i) = θ (tuple st d
       Complex.exp ((st.L a i + τ * (k:ℂ)) / 2^d) =
         tuple st d (.inr i) * tuple st d (.inr none) ^ k := by
     simp only [tuple, Sum.elim_inr, st.period (center S n), add_div, Complex.exp_add,
-      ← Complex.exp_int_mul, div_mul_eq_mul_div, mul_comm (k:ℂ)]
+      ← Complex.exp_intCast_mul, div_mul_eq_mul_div, mul_comm (k:ℂ)]
   rw [split, map_mul, map_mul, map_zpow₀, map_zpow₀, e, e]
 
 lemma lift [Fintype ι] (u) (σ : Arch) (hσ : (σ ∘ a) ∈ ball a (S.r n)) :

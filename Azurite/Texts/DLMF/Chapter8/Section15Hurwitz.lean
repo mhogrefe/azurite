@@ -123,7 +123,7 @@ theorem hurJ_ofReal_eq_of_re_pos (a : ℂ) {c : ℂ} (hc : 0 < c.re) {x : ℝ} (
   refine setIntegral_congr_fun measurableSet_Ioi fun s hs => ?_
   have hs0 : (0 : ℝ) ≤ s := le_of_lt hs
   rw [show (x : ℂ) + ((x * s : ℝ) : ℂ) = ((x : ℝ) : ℂ) * ((1 + s : ℝ) : ℂ) by push_cast; ring,
-    mul_cpow_ofReal_nonneg hx.le (by linarith), show c * ((x * s : ℝ) : ℂ) = c * x * s by
+    ofReal_mul_cpow hx.le, show c * ((x * s : ℝ) : ℂ) = c * x * s by
       push_cast; ring]
   linear_combination (-(((1 + s : ℝ) : ℂ) ^ (a - 1) * cexp (-(c * x * s)))) * hxa
 
@@ -309,9 +309,9 @@ theorem hasSum_exp_add_exp_div_sq (u : ℝ) :
       (2 * π ^ 2 * (bernoulliFun 2 (Int.fract u) : ℂ)) := by
   have h := hasSum_one_div_nat_pow_mul_fourier (k := 2) le_rfl
     (x := Int.fract u) ⟨Int.fract_nonneg u, (Int.fract_lt_one u).le⟩
-  have hf : ∀ m : ℤ, fourier m ((Int.fract u : ℝ) : UnitAddCircle) = cexp (2 * π * I * m * u) := by
+  have hf : ∀ m : ℤ, AddCircle.fourier m ((Int.fract u : ℝ) : UnitAddCircle) = cexp (2 * π * I * m * u) := by
     intro m
-    rw [fourier_coe_apply]
+    rw [AddCircle.fourier_coe_apply]
     simp only [ofReal_one, div_one]
     rw [show ((Int.fract u : ℝ) : ℂ) = (u : ℂ) - ((⌊u⌋ : ℤ) : ℂ) by
         rw [← Int.self_sub_floor]; push_cast; ring,

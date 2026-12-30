@@ -307,7 +307,7 @@ theorem etaW_zero : etaW 0 = 0 := by simp [etaW]
 
 /-- `η² = 2(e^w − 1 − w)`. -/
 theorem etaW_sq {w : ℂ} (hw : w ∈ etaOm) : etaW w ^ 2 = 2 * phiW w := by
-  rw [etaW, mul_pow, ← Complex.exp_nat_mul, ← mul_gW, ← exp_etaLog hw]
+  rw [etaW, mul_pow, ← Complex.exp_natCast_mul, ← mul_gW, ← exp_etaLog hw]
   congr 2
   push_cast; ring
 

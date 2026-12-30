@@ -41,7 +41,7 @@ theorem mul_ofReal_mem_slitPlane {a : ℂ} (ha : 0 < a.re) {t : ℝ} (ht : 0 < t
   left; rw [re_mul_ofReal]; positivity
 
 theorem arg_mul_ofReal_pos (a : ℂ) {t : ℝ} (ht : 0 < t) : arg (a * (t : ℂ)) = arg a := by
-  rw [mul_comm]; exact arg_real_mul a ht
+  rw [mul_comm]; exact arg_ofReal_mul ht a
 
 /-- `Γ(a, aλ) → 0` as `λ → +∞`, `ℜa > 0`. -/
 theorem tendsto_incGammaUpper_ray {a : ℂ} (ha : 0 < a.re) :

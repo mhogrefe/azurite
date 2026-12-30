@@ -68,22 +68,22 @@ theorem volume_curve_sub_local {ψ : (ι → ℂ) → ℂ} (hψ : ∀ z, ContDif
     rw [hΥ, hμ]
     exact (hasFDerivAt_id z₀).add
       ((((hψ z₀).differentiableAt (by simp)).hasFDerivAt.sub lam.hasFDerivAt).smul_const v)
-  let A : (ι → ℂ) ≃L[ℂ] (ι → ℂ) := ContinuousLinearEquiv.equivOfInverse
+  let A : (ι → ℂ) ≃L[ℂ] (ι → ℂ) := ContinuousLinearEquiv.ofContinuousLinearMap
     (ContinuousLinearMap.id ℂ (ι → ℂ) + μ.smulRight v)
     (ContinuousLinearMap.id ℂ (ι → ℂ) - (d⁻¹ • μ).smulRight v)
-    (fun y => by
-      simp only [add_apply, sub_apply, ContinuousLinearMap.id_apply,
-        ContinuousLinearMap.smulRight_apply, smul_apply, map_add, map_smul, hμv, smul_eq_mul]
-      have hc : μ y - d⁻¹ * μ y - μ y * (d⁻¹ * (d - 1)) = 0 := by field_simp; ring
-      calc y - (d⁻¹ * μ y) • v + μ y • (v - (d⁻¹ * (d - 1)) • v)
-          = y + (μ y - d⁻¹ * μ y - μ y * (d⁻¹ * (d - 1))) • v := by module
-        _ = y := by rw [hc, zero_smul, add_zero])
-    (fun y => by
-      simp only [add_apply, sub_apply, ContinuousLinearMap.id_apply,
+    (ContinuousLinearMap.ext fun y => by
+      simp only [ContinuousLinearMap.comp_apply, add_apply, sub_apply, ContinuousLinearMap.id_apply,
         ContinuousLinearMap.smulRight_apply, smul_apply, map_sub, map_smul, hμv, smul_eq_mul]
       have hc : μ y - d⁻¹ * μ y - d⁻¹ * μ y * (d - 1) = 0 := by field_simp; ring
       calc y + μ y • v - (d⁻¹ * μ y) • (v + (d - 1) • v)
           = y + (μ y - d⁻¹ * μ y - d⁻¹ * μ y * (d - 1)) • v := by module
+        _ = y := by rw [hc, zero_smul, add_zero])
+    (ContinuousLinearMap.ext fun y => by
+      simp only [ContinuousLinearMap.comp_apply, add_apply, sub_apply, ContinuousLinearMap.id_apply,
+        ContinuousLinearMap.smulRight_apply, smul_apply, map_add, map_smul, hμv, smul_eq_mul]
+      have hc : μ y - d⁻¹ * μ y - μ y * (d⁻¹ * (d - 1)) = 0 := by field_simp; ring
+      calc y - (d⁻¹ * μ y) • v + μ y • (v - (d⁻¹ * (d - 1)) • v)
+          = y + (μ y - d⁻¹ * μ y - μ y * (d⁻¹ * (d - 1))) • v := by module
         _ = y := by rw [hc, zero_smul, add_zero])
   have hΥd' : HasFDerivAt Υ (A : (ι → ℂ) →L[ℂ] (ι → ℂ)) z₀ := hΥd
   have hω : (ω : WithTop ℕ∞) ≠ 0 := by simp

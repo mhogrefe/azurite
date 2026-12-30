@@ -162,7 +162,7 @@ theorem sweeneyU_eulerGamma_le {w : ℕ} (hw : 64 ≤ w) {n : ℕ} (hn : 1 ≤ n
     calc (1 + 17 / (A * Q * (m * m))) ^ (eulerGammaTermsOf n + 1)
         ≤ Real.exp (17 / (A * Q * (m * m))) ^ (eulerGammaTermsOf n + 1) :=
           pow_le_pow_left₀ (by linarith) hle _
-      _ = Real.exp (c * (17 / (A * Q * (m * m)))) := by rw [← Real.exp_nat_mul]
+      _ = Real.exp (c * (17 / (A * Q * (m * m)))) := by rw [← Real.exp_natCast_mul]
       _ ≤ Real.exp (Real.log 2) := Real.exp_le_exp.mpr (by
           have := Real.log_two_gt_d9
           linarith)

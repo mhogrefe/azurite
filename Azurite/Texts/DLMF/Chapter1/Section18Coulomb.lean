@@ -250,7 +250,7 @@ theorem memLp_coulombFun {n ℓ : ℕ} (hn : ℓ + 1 ≤ n) :
   refine h1.congr_left fun r => ?_
   rw [Real.norm_eq_abs, sq_abs, coulombFun, mul_pow, eval_pow, mul_assoc, ← Real.exp_add, mul_comm]
   congr 2
-  rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+  rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
 
 /-- The Coulomb eigenvalues `λ_n = −1/(2n²)`. -/
 noncomputable def coulombEigenvalue (n : ℕ) : ℝ := -(1 / (2 * (n : ℝ) ^ 2))

@@ -160,7 +160,7 @@ theorem dlmf_5_11_15 (a b : ℂ) :
 theorem genBernoulli_half_four (ℓ : ℂ) :
     genBernoulli ℓ (ℓ / 2) 4 = (2 * ℓ + 5 * ℓ ^ 2) / 240 := by
   have h3 : bernoulli' 3 = 0 := bernoulli'_three
-  have h4 : bernoulli' 4 = -1 / 30 := bernoulli'_four
+  have h4 : bernoulli' 4 = -1 / 30 := by rw [bernoulli'_four]; norm_num
   rw [genBernoulli, cSeriesExp_succ]
   simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, zero_add]
   norm_num [cSeriesExp_succ, cSeriesExp_one, cSeriesExp_zero, Finset.sum_range_succ,

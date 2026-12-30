@@ -660,9 +660,8 @@ lemma map_comp (i : K →+* L) (j : L →+* M) (h : w.comap i = v) (h' : u.comap
   v.algHom_ext (by simp)
 
 def mapEquiv (e : K ≃+* L) (h : w.comap e.toRingHom = v) :
-    v.place.Completion ≃ₐ[ℚ_[p]] w.place.Completion where
-  __ := Place.mapEquiv e ((comap_eq_iff _).mp h)
-  commutes' := (map e.toRingHom h).commutes
+    v.place.Completion ≃ₐ[ℚ_[p]] w.place.Completion :=
+  .ofCommutes (Place.mapEquiv e ((comap_eq_iff _).mp h)) (map e.toRingHom h).commutes
 
 lemma mapEquiv_apply (e : K ≃+* L) (h : w.comap e.toRingHom = v) (x) :
     mapEquiv e h x = map e.toRingHom h x := rfl

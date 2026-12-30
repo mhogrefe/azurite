@@ -48,9 +48,9 @@ open NumberField.InfinitePlace
 variable (v : InfinitePlace K)
 
 def equivMathlib :
-    (Place.inf v).Completion ≃ₐ[K] v.Completion where
-  __ := (Place.inf v).completionEquiv.trans (InfinitePlace.Completion.equiv v).symm
-  commutes' _ := rfl
+    (Place.inf v).Completion ≃ₐ[K] v.Completion :=
+  .ofCommutes ((Place.inf v).completionEquiv.trans (InfinitePlace.Completion.equiv v).symm)
+    fun _ => rfl
 
 lemma isometry_equivMathlib : Isometry (equivMathlib v) :=
   Isometry.of_dist_eq fun _ _ => rfl
@@ -114,9 +114,8 @@ instance : NormedAlgebra ℝ (Place.inf v).Completion where
 
 variable {v}
 
-def equivReal (hv : v.IsReal) : (Place.inf v).Completion ≃ₐ[ℝ] ℝ where
-  __ := ringEquivReal hv
-  commutes' x := Complex.ofReal_injective
+def equivReal (hv : v.IsReal) : (Place.inf v).Completion ≃ₐ[ℝ] ℝ :=
+  .ofCommutes (ringEquivReal hv) fun x => Complex.ofReal_injective
     ((coe_ringEquivReal hv _).trans (embedding_algebraMap_real v x))
 
 @[simp] lemma coe_equivReal (hv : v.IsReal) (x) :
@@ -133,9 +132,8 @@ lemma isometry_equivReal (hv : v.IsReal) : Isometry (equivReal hv) :=
     equivReal hv (algebraMap K _ x) = InfinitePlace.embedding_of_isReal hv x :=
   Complex.ofReal_injective (by simp)
 
-def equivComplex (hv : v.IsComplex) : (Place.inf v).Completion ≃ₐ[ℝ] ℂ where
-  __ := ringEquivComplex hv
-  commutes' := embedding_algebraMap_real v
+def equivComplex (hv : v.IsComplex) : (Place.inf v).Completion ≃ₐ[ℝ] ℂ :=
+  .ofCommutes (ringEquivComplex hv) (embedding_algebraMap_real v)
 
 lemma equivComplex_apply (hv : v.IsComplex) (x) :
     equivComplex hv x = embedding v x := rfl

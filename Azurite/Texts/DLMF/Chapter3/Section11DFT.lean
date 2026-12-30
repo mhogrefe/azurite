@@ -54,7 +54,7 @@ theorem omegaN_prim {n : ℕ} (hn : n ≠ 0) : IsPrimitiveRoot (omegaN n) n :=
   Complex.isPrimitiveRoot_exp n hn
 
 theorem dftPhi_node (n k j : ℕ) : dftPhi k (dftNode n j) = omegaN n ^ (j * k) := by
-  rw [dftPhi, dftNode, omegaN, ← Complex.exp_nat_mul]
+  rw [dftPhi, dftNode, omegaN, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring
@@ -152,14 +152,14 @@ theorem dlmf_3_11_41 (n : ℕ) (a : ℕ → ℂ) (j : ℕ) :
 theorem omegaN_two_mul_sq (N : ℕ) : omegaN (2 * N) ^ 2 = omegaN N := by
   rcases Nat.eq_zero_or_pos N with rfl | hN
   · simp [omegaN]
-  rw [omegaN, omegaN, ← Complex.exp_nat_mul]
+  rw [omegaN, omegaN, ← Complex.exp_natCast_mul]
   congr 1
   have : (N : ℂ) ≠ 0 := by exact_mod_cast hN.ne'
   push_cast
   field_simp
 
 theorem omegaN_two_mul_pow_half {N : ℕ} (hN : N ≠ 0) : omegaN (2 * N) ^ N = -1 := by
-  rw [omegaN, ← Complex.exp_nat_mul]
+  rw [omegaN, ← Complex.exp_natCast_mul]
   have : (N : ℂ) ≠ 0 := by exact_mod_cast hN
   have e : (N : ℂ) * (2 * Real.pi * I / ((2 * N : ℕ) : ℂ)) = Real.pi * I := by
     push_cast; field_simp

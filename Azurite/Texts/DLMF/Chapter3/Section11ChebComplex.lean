@@ -141,7 +141,7 @@ theorem T_joukowski (n : ℕ) {w : ℂ} (hw : w ≠ 0) :
     rw [he2] at h2
     linear_combination (h1 + h2) / 2
   have he3 : exp ((n : ℂ) * θ * I) = w ^ n := by
-    rw [mul_assoc, exp_nat_mul, he1]
+    rw [mul_assoc, exp_natCast_mul, he1]
   have he4 : exp (-((n : ℂ) * θ) * I) = (w ^ n)⁻¹ := by
     rw [neg_mul, exp_neg, he3]
   rw [← hc, T_complex_cos]
@@ -195,7 +195,7 @@ theorem laurentCoeff_joukowski (f : ℂ → ℂ) (k : ℤ) :
     rw [deriv_circleMap, hcm, smul_eq_mul]
     simp only [sub_zero, hcos, g]
     rw [zpow_add_one₀ (hne θ), show (k : ℂ) * θ * I = k * (θ * I) by ring, exp_neg,
-      exp_int_mul]
+      exp_intCast_mul]
     field_simp
   -- the integrand over a period
   set φ : ℝ → ℂ := fun θ => g θ * exp (-(k * θ * I))

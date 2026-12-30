@@ -21,6 +21,7 @@ public import Azurite.Theory.OddZeta.Curves.Localization.Geometry
 public import Azurite.Theory.OddZeta.Curves.Localization.Uniformization
 public import Mathlib.Analysis.Complex.Schwarz
 public import Mathlib.Analysis.Complex.RemovableSingularity
+public import Mathlib.Analysis.Calculus.Deriv.Pow
 
 set_option linter.all false -- as in the upstream build
 
@@ -362,7 +363,7 @@ public lemma sum_mass_of_dslope (hp : 0 < ρ) (sub : ball y ρ ⊆ Ω)
       refine Finset.sum_le_sum fun i hi => ?_
       refine le_trans ?_ (mul_le_mul_of_nonneg_left (m.decay_factor hp sub i) (pow_nonneg Cp h))
       rw [mass, weight, norm_pow, norm_div, norm_mul, norm_pow, i.over,
-        show depth i.z * h / 2 = h * (depth i.z / 2) by ring, Real.exp_nat_mul,
+        show depth i.z * h / 2 = h * (depth i.z / 2) by ring, Real.exp_natCast_mul,
         ← mul_pow, ← mul_pow]
       refine pow_le_pow_left₀ (by positivity) ?_ _
       calc

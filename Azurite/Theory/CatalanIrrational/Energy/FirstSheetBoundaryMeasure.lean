@@ -55,7 +55,7 @@ instance firstSheetBoundaryMeasure_finite : IsFiniteMeasure firstSheetBoundaryMe
 def firstSheetBoundaryFunction {E : Type*} [TopologicalSpace E]
     (u : ℂ → E) (hu : ContinuousOn u (closedBall (0 : ℂ) 1)) : C(Circle, E) where
   toFun z := u (z : ℂ)
-  continuous_toFun := hu.comp_continuous continuous_subtype_val (by
+  continuous_toFun := hu.comp_continuous continuous_subtypeVal (by
     intro z
     simp only [mem_closedBall, dist_zero_right, Circle.norm_coe, le_refl])
 

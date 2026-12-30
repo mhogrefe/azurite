@@ -165,7 +165,7 @@ theorem mellin_fresnelIntK {k : ℕ} (hk : k ≤ 2) {w : ℂ} (hw0 : 0 < w.re) (
     have hpow : (1 / ((π / 2 * u ^ 2 : ℝ) : ℂ)) ^ (w / 2) =
         (2 / (π : ℂ)) ^ (w / 2) * (u : ℂ) ^ (-w) := by
       rw [show (1 / ((π / 2 * u ^ 2 : ℝ) : ℂ)) = ((2 / π : ℝ) : ℂ) * (((u ^ 2)⁻¹ : ℝ) : ℂ) by
-        push_cast; field_simp, mul_cpow_ofReal_nonneg (by positivity) (by positivity),
+        push_cast; field_simp, ofReal_mul_cpow (by positivity),
         ofReal_cpow_eq_exp (by positivity : (0 : ℝ) < (u ^ 2)⁻¹), ofReal_cpow_eq_exp hu,
         Real.log_inv, Real.log_pow]
       push_cast
@@ -279,7 +279,7 @@ theorem exists_bound_fresnelMB {k : ℕ} (hk : k ≤ 2) {c : ℝ} (hc0 : 0 < c) 
   set E := Real.exp (-((π / 2 - π / 8) * |t|))
   have hE : E ^ 4 = Real.exp (-(3 * π / 2 * |t|)) := by
     simp only [E]
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring

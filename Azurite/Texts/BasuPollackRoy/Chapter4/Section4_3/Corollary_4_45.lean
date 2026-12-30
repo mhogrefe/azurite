@@ -52,12 +52,12 @@ private theorem equiv_weightedSumSquares_of_congr (M : Matrix (Fin n) (Fin n) R)
   -- the linear automorphism with matrix `P`
   set e : (Fin n → R) ≃ₗ[R] (Fin n → R) := Matrix.toLinearEquiv' P hinv with he
   have hemat : LinearMap.toMatrix' (e : (Fin n → R) →ₗ[R] (Fin n → R)) = P := by
-    rw [he, Matrix.toLinearEquiv'_apply, LinearMap.toMatrix'_toLin']
+    rw [he, Matrix.toLinearEquiv'_apply, Matrix.toMatrix'_mulVecLin]
   -- `e f = P *ᵥ f`
   have hef : ∀ f : Fin n → R, (e f) = P *ᵥ f := by
     intro f
     rw [he]
-    exact Matrix.toLin'_apply P f
+    exact Matrix.mulVecLin_apply P f
   -- bridge: `Matrix.toQuadraticForm' N v = v ⬝ᵥ N *ᵥ v`
   have hbridge : ∀ (N : Matrix (Fin n) (Fin n) R) (v : Fin n → R),
       Matrix.toQuadraticForm' N v = v ⬝ᵥ N *ᵥ v := by

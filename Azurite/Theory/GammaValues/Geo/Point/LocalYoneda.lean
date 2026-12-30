@@ -21,6 +21,7 @@ public import Azurite.Theory.OddZeta.Geo.Point.Yoneda
 public import Mathlib.AlgebraicGeometry.SpreadingOut
 public import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 public import Mathlib.AlgebraicGeometry.Morphisms.FlatMono
+public import Mathlib.RingTheory.Flat.Localization
 
 set_option linter.all false -- as in the upstream build
 

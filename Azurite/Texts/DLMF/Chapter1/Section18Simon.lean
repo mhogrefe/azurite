@@ -494,7 +494,7 @@ theorem dlmf_1_18_viii_simon {q : ℝ → ℝ} (hq : Continuous q) {R : ℝ} (hR
     have := pow_le_pow_left₀ (abs_nonneg _) (hbound x) 2
     rw [sq_abs] at this
     refine this.trans (le_of_eq ?_)
-    rw [mul_pow, ← Real.exp_nat_mul]
+    rw [mul_pow, ← Real.exp_natCast_mul]
     congr 2
     push_cast
     ring

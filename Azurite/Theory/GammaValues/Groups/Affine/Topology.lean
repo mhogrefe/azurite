@@ -63,7 +63,7 @@ theorem coordsRestrict_surjective (s : Set X) : Function.Surjective (coordsRestr
   zInducing_subtype_val.surjective_pull
 
 /-- The ideal of functions vanishing on a set. -/
-def vanishingIdeal (s : Set X) : Ideal (coords X) := RingHom.ker (coordsRestrict s)
+def vanishingIdeal (s : Set X) : Ideal (coords X) := RingHom.ker (coordsRestrict s).toRingHom
 
 theorem mem_vanishingIdeal {f : coords X} :
     f ∈ vanishingIdeal s ↔ ∀ x ∈ s, f.val x = 0 :=
@@ -74,10 +74,10 @@ theorem vanishingIdeal_anti (h : s ⊆ t) : vanishingIdeal t ≤ vanishingIdeal 
   fun _ hf => mem_vanishingIdeal.mpr fun x hx => mem_vanishingIdeal.mp hf x (h hx)
 
 theorem isRadical_vanishingIdeal (s : Set X) : (vanishingIdeal s).IsRadical :=
-  Ideal.isRadical_bot.comap (coordsRestrict s)
+  Ideal.isRadical_bot.comap (coordsRestrict s).toRingHom
 
 theorem vanishingIdeal_singleton (x : X) :
-    vanishingIdeal {x} = RingHom.ker (point x) := by
+    vanishingIdeal {x} = RingHom.ker (point x).toRingHom := by
   ext
   simp [mem_vanishingIdeal, RingHom.mem_ker]
 
@@ -102,19 +102,19 @@ theorem vanishingIdeal_union :
     mem_vanishingIdeal.mpr fun _ hx => mem_zClosure_iff.mp hx f (mem_vanishingIdeal.mp hf)
 
 theorem Regular.vanishingIdeal_image {f : X → Y} (hf : Regular f) (s : Set X) :
-    vanishingIdeal (f '' s) = (vanishingIdeal s).comap hf.pull := by
+    vanishingIdeal (f '' s) = (vanishingIdeal s).comap hf.pull.toRingHom := by
   ext
   simp [mem_vanishingIdeal]
 
 theorem Regular.vanishingIdeal_range {f : X → Y} (hf : Regular f) :
-    vanishingIdeal (range f) = RingHom.ker hf.pull := by
+    vanishingIdeal (range f) = RingHom.ker hf.pull.toRingHom := by
   rw [← image_univ, hf.vanishingIdeal_image, vanishingIdeal_univ]
   rfl
 
 /-- Coordinates of a subspace are the quotient by the vanishing ideal. -/
 def quotientVanishingIdealEquiv (s : Set X) :
     ((coords X) ⧸ vanishingIdeal s) ≃ₐ[ℂ] coords s :=
-  Ideal.quotientKerAlgEquivOfSurjective (coordsRestrict_surjective s)
+  Ideal.quotientKerAlgEquivOfSurjective (f := coordsRestrict s) (coordsRestrict_surjective s)
 
 @[simp] theorem quotientVanishingIdealEquiv_mk (s : Set X) (f : coords X) :
     quotientVanishingIdealEquiv s (Ideal.Quotient.mk _ f) = coordsRestrict s f :=
@@ -129,7 +129,7 @@ variable {I J : Ideal (coords X)}
 
 theorem mem_zeroLocus : x ∈ zeroLocus I ↔ ∀ f ∈ I, f.val x = 0 := .rfl
 
-theorem mem_zeroLocus_iff : x ∈ zeroLocus I ↔ I ≤ RingHom.ker (point x) := .rfl
+theorem mem_zeroLocus_iff : x ∈ zeroLocus I ↔ I ≤ RingHom.ker (point x).toRingHom := .rfl
 
 theorem zClosed_zeroLocus : ZClosed (zeroLocus I) :=
   zClosed_setOf_forall fun f => zClosed_setOf_forall fun _ => zClosed_coord_eq_zero f

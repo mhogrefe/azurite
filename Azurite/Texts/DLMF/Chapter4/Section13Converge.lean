@@ -13,6 +13,8 @@ public import Azurite.Texts.DLMF.Chapter4.Section13AsympSeries
 public import Azurite.Texts.DLMF.Chapter4.Section13BranchPoint
 public import Azurite.Texts.DLMF.Chapter4.Section13Figure
 public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.Analytic.Uniqueness
 
 @[expose] public section
 

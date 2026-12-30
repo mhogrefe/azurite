@@ -56,14 +56,13 @@ theorem freeVars_Φ : Φ_ex.freeVars = {0} := by
       ⟨(MvPolynomial.mem_vars_iff_mem_support _).mpr
         ⟨Finsupp.single 0 1 + Finsupp.single 1 1,
           MvPolynomial.mem_support_iff.mpr (by
-            simp only [MvPolynomial.coeff_sub, MvPolynomial.coeff_one]
+            simp only [AddMonoidAlgebra.coeff_sub, MvPolynomial.coeff_one]
             rw [show MvPolynomial.X (0 : Fin 2) * MvPolynomial.X 1 =
               MvPolynomial.monomial (Finsupp.single 0 1 + Finsupp.single 1 1) (1 : ℤ)
               from by simp [MvPolynomial.X, MvPolynomial.monomial_mul_monomial]]
-            simp only [MvPolynomial.coeff_monomial,
-              ite_eq_right (show (0 : (Fin 2) →₀ ℕ) ≠ Finsupp.single 0 1 + Finsupp.single 1 1
-                from by intro h; have := DFunLike.congr_fun h 0; simp at this)]
-            norm_num),
+            have hs : (Finsupp.single 0 1 + Finsupp.single 1 1 : (Fin 2) →₀ ℕ) ≠ 0 := by
+              intro h; have := DFunLike.congr_fun h 0; simp at this
+            simp [MvPolynomial.coeff_monomial, MvPolynomial.coeff_one, hs]),
           by simp [Finsupp.mem_support_iff]⟩, by decide⟩⟩
   · -- x = 1
     simp [Finset.mem_sdiff, Finset.mem_singleton]

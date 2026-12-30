@@ -151,7 +151,7 @@ theorem arc_real_bound {x R a m W : ℝ} (hx : 0 < x) (hR : 1 ≤ R) (hW : R ≤
     Real.rpow_le_rpow_of_nonpos hR0 hW (by linarith)
   have hlR : 0 ≤ Real.log R := Real.log_nonneg hR
   have hcube : ∀ u : ℝ, Real.exp u ^ 3 = Real.exp (3 * u) := fun u => by
-    rw [← Real.exp_nat_mul]; norm_num
+    rw [← Real.exp_natCast_mul]; norm_num
   have h3 : (gammaLowC * W ^ (-(1 / 2) - a) * Real.exp (a + 1 + π / 2 * m)) ^ 3 ≤
       (gammaLowC * R ^ (-(1 / 2) - a) * Real.exp (a + 1 + π / 2 * m)) ^ 3 :=
     pow_le_pow_left₀ (mul_nonneg (mul_nonneg hC.le (Real.rpow_nonneg (by linarith) _))
@@ -298,7 +298,7 @@ theorem norm_imag_integrand_le {x : ℝ} (hx : 0 < x) {y : ℝ} (hy : 1 / 2 ≤ 
       ≤ (gammaLowC * Real.exp (1 + π / 2 * y)) ^ 3 * (2 * Real.exp (-(2 * π * y))) :=
         mul_le_mul h3 hden (norm_nonneg _) (by positivity)
     _ = 2 * gammaLowC ^ 3 * Real.exp 3 * Real.exp (-(π / 2 * y)) := by
-        rw [mul_pow, ← Real.exp_nat_mul, mul_assoc (2 * gammaLowC ^ 3), ← Real.exp_add,
+        rw [mul_pow, ← Real.exp_natCast_mul, mul_assoc (2 * gammaLowC ^ 3), ← Real.exp_add,
           show gammaLowC ^ 3 * Real.exp (((3 : ℕ) : ℝ) * (1 + π / 2 * y)) *
             (2 * Real.exp (-(2 * π * y))) = 2 * gammaLowC ^ 3 *
             (Real.exp (((3 : ℕ) : ℝ) * (1 + π / 2 * y)) * Real.exp (-(2 * π * y))) by ring,
@@ -326,7 +326,7 @@ theorem norm_hypF_real_le {x : ℝ} (hx : 0 < x) {t : ℝ} (ht : 0 ≤ t)
     _ = gammaLowC ^ 3 * Real.exp (Real.log x * t +
           3 * (Real.log (t + 1) * (-(1 / 2) - t) + (t + 1))) := by
         rw [Real.rpow_def_of_pos hx, Real.rpow_def_of_pos ht1, mul_pow, mul_pow,
-          ← Real.exp_nat_mul, ← Real.exp_nat_mul]
+          ← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
         rw [show ∀ a b c : ℝ, Real.exp a * (gammaLowC ^ 3 * Real.exp b * Real.exp c) =
           gammaLowC ^ 3 * (Real.exp a * Real.exp b * Real.exp c) from fun a b c => by ring,
           ← Real.exp_add, ← Real.exp_add]

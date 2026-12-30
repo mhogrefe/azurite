@@ -21,6 +21,7 @@ module
 public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 public import Azurite.Theory.Schanuel.Fields.Automorphism
 public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Algebra.Ring.Hom.InjSurj
 
 set_option linter.all false -- as in the upstream build
 

@@ -332,7 +332,7 @@ theorem norm_inv_Gamma_I {y : ℝ} (hy : y ≠ 0) :
     rw [Real.sinh_eq]; linarith [Real.exp_pos (π * |y|), Real.exp_pos (-(π * |y|))]
   refine le_of_sq_le_sq ?_ (by positivity)
   rw [norm_inv, inv_pow, sq ‖Gamma (I * y)‖, h1, inv_div, mul_pow, Real.sq_sqrt (abs_nonneg _), h3,
-    ← Real.exp_nat_mul, show ((2 : ℕ) : ℝ) * (π / 2 * |y|) = π * |y| by push_cast; ring,
+    ← Real.exp_natCast_mul, show ((2 : ℕ) : ℝ) * (π / 2 * |y|) = π * |y| by push_cast; ring,
     div_le_iff₀ hπ]
   have h5 : |y| * Real.sinh (π * |y|) ≤ |y| * Real.exp (π * |y|) := by gcongr
   have h6 : 0 ≤ |y| * Real.exp (π * |y|) := by positivity
@@ -362,7 +362,7 @@ theorem norm_inv_Gamma_one_add_I (y : ℝ) : ‖(Gamma (I * y + 1))⁻¹‖ ≤ 
     nlinarith [Real.exp_pos (π * |y|)]
   refine le_of_sq_le_sq ?_ (by positivity)
   rw [Gamma_add_one _ hI, norm_inv, norm_mul, norm_mul, norm_I, one_mul, norm_real, Real.norm_eq_abs,
-    inv_pow, mul_pow, sq ‖Gamma (I * y)‖, h1, ← Real.exp_nat_mul,
+    inv_pow, mul_pow, sq ‖Gamma (I * y)‖, h1, ← Real.exp_natCast_mul,
     show ((2 : ℕ) : ℝ) * (π / 2 * |y|) = π * |y| by push_cast; ring]
   have e : (|y| ^ 2 * (π / (|y| * Real.sinh (π * |y|))))⁻¹ = Real.sinh (π * |y|) / (π * |y|) := by
     field_simp

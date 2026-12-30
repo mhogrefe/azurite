@@ -78,7 +78,7 @@ theorem sqrt_pi_mul_erfc_exp (v : ℂ) : √π * erfc (cexp v) = eiP (1 / 2) (2 
       rw [Complex.exp_re]
       exact mul_pos (Real.exp_pos _) (Real.cos_pos_of_mem_Ioo ⟨hv'.1, hv'.2⟩)
     have hsq : (cexp v) ^ 2 = cexp (2 * v) := by
-      rw [← Complex.exp_nat_mul]; push_cast; ring_nf
+      rw [← Complex.exp_natCast_mul]; push_cast; ring_nf
     have hlog : Complex.log (cexp (2 * v)) = 2 * v :=
       Complex.log_exp (by simp; linarith) (by simp; linarith)
     rw [← eiP_half_log_sq hre, hsq, hlog]
@@ -86,7 +86,7 @@ theorem sqrt_pi_mul_erfc_exp (v : ℂ) : √π * erfc (cexp v) = eiP (1 / 2) (2 
 
 theorem cexp_half_add_mul (s : ℕ) (v : ℂ) :
     cexp (-((1 / 2 + s) * (2 * v))) = 1 / cexp v ^ (2 * s + 1) := by
-  rw [← Complex.exp_nat_mul, eq_div_iff (Complex.exp_ne_zero _), ← Complex.exp_add,
+  rw [← Complex.exp_natCast_mul, eq_div_iff (Complex.exp_ne_zero _), ← Complex.exp_add,
     show -((1 / 2 + (s : ℂ)) * (2 * v)) + ((2 * s + 1 : ℕ) : ℂ) * v = 0 by push_cast; ring,
     Complex.exp_zero]
 
@@ -99,7 +99,7 @@ theorem erfc_exp_sub_erfcAsymp (n : ℕ) (v : ℂ) :
   have h := sqrt_pi_mul_erfc_exp v
   rw [eiP_expansion] at h
   have hsq : cexp (2 * v) = cexp v ^ 2 := by
-    rw [← Complex.exp_nat_mul]; push_cast; ring_nf
+    rw [← Complex.exp_natCast_mul]; push_cast; ring_nf
   have hsum : cexp (-cexp (2 * v)) * ∑ s ∈ Finset.range n,
       (-1) ^ s * (ascPochhammer ℂ s).eval (1 / 2) * cexp (-((1 / 2 + s) * (2 * v))) =
       √π * erfcAsymp n (cexp v) := by
@@ -134,12 +134,12 @@ theorem norm_erfc_exp_sub_erfcAsymp_le (n : ℕ) {δ : ℝ} (hδ : 0 < δ) (hδ'
   have hr : 0 < r := norm_pos_iff.2 (Complex.exp_ne_zero v)
   have h1 : ‖cexp ((1 - q) * (2 * v))‖ = r / r ^ (2 * n) := by
     rw [show (1 - q) * (2 * v) = v - (2 * n : ℕ) * v by simp [q]; ring, Complex.exp_sub,
-      Complex.exp_nat_mul, norm_div, norm_pow]
+      Complex.exp_natCast_mul, norm_div, norm_pow]
   have h2 : Real.exp (2 * v).re = r ^ 2 := by
     rw [show (2 * v).re = v.re + v.re by simp; ring, Real.exp_add,
       show r = Real.exp v.re from Complex.norm_exp v, sq]
   have h3 : cexp (2 * v) = cexp v ^ 2 := by
-    rw [← Complex.exp_nat_mul]; push_cast; ring_nf
+    rw [← Complex.exp_natCast_mul]; push_cast; ring_nf
   rw [h1, h2, h3] at hb
   rw [erfc_exp_sub_erfcAsymp, norm_div, norm_mul, norm_mul, norm_pow, norm_neg, norm_one, one_pow,
     one_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (Real.sqrt_pos.2 hπ)]
@@ -178,7 +178,7 @@ theorem two_log_sub_arg (z : ℂ) :
 /-- The ray bound of `eiP(½ + n, 2 ln z)` along `t = z²(1 + σe)`, `|1 + σe| ≥ 1`. -/
 theorem exp_two_log {z : ℂ} (hz : z ≠ 0) : cexp (2 * Complex.log z) = z ^ 2 := by
   rw [show (2 : ℂ) * Complex.log z = ((2 : ℕ) : ℂ) * Complex.log z by norm_num,
-    Complex.exp_nat_mul, exp_log hz]
+    Complex.exp_natCast_mul, exp_log hz]
 
 theorem norm_eiP_half_le_ray (n : ℕ) {z e : ℂ} (hz : z ≠ 0)
     (hslit : ∀ σ : ℝ, 0 ≤ σ → 1 + σ * e ∈ slitPlane) (hcb : ∀ σ : ℝ, 0 ≤ σ → 1 ≤ ‖1 + σ * e‖)
@@ -192,7 +192,7 @@ theorem norm_eiP_half_le_ray (n : ℕ) {z e : ℂ} (hz : z ≠ 0)
   have e1 : ‖cexp ((1 - (1 / 2 + n)) * (2 * Complex.log z))‖ = ‖z‖ / ‖z‖ ^ (2 * n) := by
     rw [show (1 - (1 / 2 + (n : ℂ))) * (2 * Complex.log z) =
       Complex.log z - (2 * n : ℕ) * Complex.log z by push_cast; ring, Complex.exp_sub,
-      Complex.exp_nat_mul, exp_log hz, norm_div, norm_pow]
+      Complex.exp_natCast_mul, exp_log hz, norm_div, norm_pow]
   have e2 : ((1 : ℂ) / 2 + n).im = 0 := by simp
   rw [e1, e2, abs_zero, mul_zero, Real.exp_zero, Real.one_rpow, mul_one, mul_one, hsq, he1,
     mul_one] at h
@@ -363,7 +363,7 @@ theorem dlmf_7_12_1_remainder_real {x : ℝ} (hx : 0 < x) (n : ℕ) :
       ((x / x ^ (2 * n) : ℝ) : ℂ) := by
     rw [mul_one, show (1 - ((1 : ℂ) / 2 + n)) * (2 * Complex.log x) =
       Complex.log x - (2 * n : ℕ) * Complex.log x by push_cast; ring, Complex.exp_sub,
-      Complex.exp_nat_mul, exp_log hx0]
+      Complex.exp_natCast_mul, exp_log hx0]
     push_cast
     rfl
   rw [hint, hpre] at hray

@@ -118,7 +118,10 @@ theorem HasLeading.tendsto_ratio (h : HasLeading w ρ α) :
   simp only [Pi.div_apply, leadRatio]
   rw [key, pow_succ]
   field_simp
-  exact mul_div_cancel_right₀ _ (by simpa [one_div] using hQ)
+  have hn0 : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+  have e : 1 + (n : ℂ)⁻¹ = ((n : ℂ) + 1) / n := by field_simp
+  rw [e] at hQ
+  exact mul_div_cancel_right₀ _ hQ
 
 /-- **DLMF 2.9.8**: solutions with the leading behaviours `ρⱼⁿ n^{αⱼ}`, `ρ₁ ≠ ρ₂`, are linearly
 independent (even as germs at `∞`). -/

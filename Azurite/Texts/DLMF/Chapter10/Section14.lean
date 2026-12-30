@@ -292,7 +292,7 @@ theorem dlmf_10_14_9 (n : ℕ) {z : ℂ} (hz : z ∈ kapteynRegion) : ‖besselJ
   refine (dlmf_10_14_8 n z).trans ?_
   have e : ‖z ^ n * cexp (n * (1 - z ^ 2) ^ (1 / 2 : ℂ))‖ / ‖1 + (1 - z ^ 2) ^ (1 / 2 : ℂ)‖ ^ n =
       ‖z * cexp ((1 - z ^ 2) ^ (1 / 2 : ℂ)) / (1 + (1 - z ^ 2) ^ (1 / 2 : ℂ))‖ ^ n := by
-    rw [Complex.exp_nat_mul, ← mul_pow, norm_pow, norm_div, div_pow]
+    rw [Complex.exp_natCast_mul, ← mul_pow, norm_pow, norm_div, div_pow]
   rw [e]
   exact pow_le_one₀ (norm_nonneg _) hz
 

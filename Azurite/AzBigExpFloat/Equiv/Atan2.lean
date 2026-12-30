@@ -128,11 +128,11 @@ theorem arg_zero_re {y : ℝ} (hy : y ≠ 0) :
   · rw [ite_eq_right (not_lt.mpr h.le)]
     have e : (⟨0, y⟩ : ℂ) = ((-y : ℝ) : ℂ) * (-Complex.I) := by
       apply Complex.ext <;> simp
-    rw [e, Complex.arg_real_mul _ (neg_pos.mpr h), Complex.arg_neg_I]
+    rw [e, Complex.arg_ofReal_mul (neg_pos.mpr h) _, Complex.arg_neg_I]
   · rw [ite_eq_left h]
     have e : (⟨0, y⟩ : ℂ) = ((y : ℝ) : ℂ) * Complex.I := by
       apply Complex.ext <;> simp
-    rw [e, Complex.arg_real_mul _ h, Complex.arg_I]
+    rw [e, Complex.arg_ofReal_mul h _, Complex.arg_I]
 
 /-- **`atan2 (y, x)` is correctly rounded.** -/
 theorem atan2PrecRound_eq_liftVal₂ (y x : AzBigExpFloat) (p : ℕ) [NeZero p] (mode : RoundingMode) :

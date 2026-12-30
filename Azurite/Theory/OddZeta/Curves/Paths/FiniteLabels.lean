@@ -93,8 +93,8 @@ variable [NumberField k]
 
 omit [ProGalois] in
 lemma conjugate (ι ι' : k →+* ℂ) : ∃ σ : Gal(ℂ/ℚ), ∀ t, σ (ι t) = ι' t := by
-  let i : k →ₐ[ℚ] ℂ := ⟨ι, by simp⟩
-  let j : k →ₐ[ℚ] ℂ := ⟨ι', by simp⟩
+  let i : k →ₐ[ℚ] ℂ := { toRingHom := ι, commutes' := by simp }
+  let j : k →ₐ[ℚ] ℂ := { toRingHom := ι', commutes' := by simp }
   let e : k ≃ₐ[ℚ] i.fieldRange := AlgEquiv.ofInjectiveField i
   obtain ⟨σ, h⟩ := Fields.exists_extend (j.comp e.symm.toAlgHom)
     (.inl (by erw [← e.trdeg_eq, trdeg_eq_zero]; exact Cardinal.aleph0_pos))

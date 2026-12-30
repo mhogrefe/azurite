@@ -231,7 +231,7 @@ theorem zetaCut_eq_on_ucQ {z : ℂ} (hz : z ∈ ucQ) : zetaCut z = zc * phiC z ^
     have hpow : ∀ k : ℕ, ω ^ k * phiC I ^ (2 / 3 : ℂ) =
         cexp (k * (2 * π * I / 3) + log (phiC I) * (2 / 3)) := by
       intro k
-      rw [cpow_def_of_ne_zero hφ0, Complex.exp_add, Complex.exp_nat_mul]
+      rw [cpow_def_of_ne_zero hφ0, Complex.exp_add, Complex.exp_natCast_mul]
       simp only [ω]; push_cast; ring_nf
     have himw : ∀ k : ℕ, (k * (2 * π * I / 3) + log (phiC I) * (2 / 3) : ℂ).im =
         k * (2 * π / 3) + α * (2 / 3) := by

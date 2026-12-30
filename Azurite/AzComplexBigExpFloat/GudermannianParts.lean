@@ -467,7 +467,7 @@ theorem gdArgFar_isEncl {x : ℝ} {W : ℕ} (hW : 64 ≤ W) (h : (W : ℝ) ≤ x
   rw [AzInt.toInt_ofInt] at hu
   have hs : (2 : ℝ) ^ W ≤ Real.sinh x := by
     have h1 : Real.exp (W : ℝ) ≤ Real.exp x := Real.exp_le_exp.mpr h
-    have h2 : Real.exp (W : ℝ) = Real.exp 1 ^ W := by rw [← Real.exp_nat_mul, mul_one]
+    have h2 : Real.exp (W : ℝ) = Real.exp 1 ^ W := by rw [← Real.exp_natCast_mul, mul_one]
     have h3 : (2 : ℝ) ^ (W - 4) ≤ Real.exp 1 ^ (W - 4) := pow_le_pow_left₀ (by norm_num) (by linarith [Real.exp_one_gt_d9]) _
     have h4 : (2.7 : ℝ) ^ 4 ≤ Real.exp 1 ^ 4 := pow_le_pow_left₀ (by norm_num) (by linarith [Real.exp_one_gt_d9]) _
     have h5 : Real.exp 1 ^ W = Real.exp 1 ^ 4 * Real.exp 1 ^ (W - 4) := by rw [← pow_add]; congr 1; omega

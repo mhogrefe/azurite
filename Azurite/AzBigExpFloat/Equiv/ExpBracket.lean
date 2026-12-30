@@ -461,7 +461,7 @@ theorem pow_width_le (n : ℕ) {u : ℝ} (hu : 0 ≤ u) (hu8 : 8 * u ≤ 1) (hnu
   have hupper : (1 + 8 * u) ^ n ≤ 1 + 16 * n * u := by
     have h1 : (1 + 8 * u) ^ n ≤ Real.exp (8 * u) ^ n :=
       pow_le_pow_left₀ (by linarith) (by linarith [Real.add_one_le_exp (8 * u)]) n
-    rw [← Real.exp_nat_mul] at h1
+    rw [← Real.exp_natCast_mul] at h1
     have h2 := Real.abs_exp_sub_one_sub_id_le (x := n * (8 * u))
       (by rw [abs_of_nonneg (by positivity)]; linarith)
     rw [abs_le] at h2

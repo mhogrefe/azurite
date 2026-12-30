@@ -47,7 +47,7 @@ variable {n : ℕ}
 
 lemma coe_sample (j : Fin n) :
     (sample j : ℂ) = Complex.exp (2 * Real.pi * Complex.I / n) ^ j.val := by
-  rw [sample, Circle.coe_exp, ← Complex.exp_nat_mul]
+  rw [sample, Circle.coe_exp, ← Complex.exp_natCast_mul]
   push_cast
   congr 1
   ring

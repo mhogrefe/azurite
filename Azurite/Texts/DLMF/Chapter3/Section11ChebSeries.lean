@@ -319,7 +319,7 @@ theorem dlmf_3_11_13 {a b : ℝ} (hab : a < b) (f : C(Icc a b, ℝ)) {n : ℕ} {
   have herr : minimaxErr f p = |d| := by
     apply le_antisymm
     · refine (ContinuousMap.norm_le _ (abs_nonneg d)).mpr fun x => ?_
-      simp only [ContinuousMap.sub_apply, polyOn_apply, Real.norm_eq_abs, hf x, abs_mul]
+      simp only [sub_apply, polyOn_apply, Real.norm_eq_abs, hf x, abs_mul]
       exact mul_le_of_le_one_right (abs_nonneg d)
         (abs_eval_T_real_le_one _ (abs_le.mpr (rescale_mem hab x.2)))
     · have := abs_err_le f p ⟨y 0, hymem 0⟩

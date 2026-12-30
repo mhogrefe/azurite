@@ -127,7 +127,7 @@ def expPath (ℓ : ℂ) (h : exp ℓ = y (t k) / x (t k)) : Path x y where
   pt_t _ _ (by simp)
 
 theorem single_expPath (ℓ : ℂ) (h : exp ℓ = y (t k) / x (t k)) :
-    iteratedIntegral ((Path.Homotopic.Quotient.mk (expPath ℓ h)).map (poleEquiv (puncture k) ι))
+    iteratedIntegral ((Path.Homotopic.Quotient.mk (expPath ℓ h)).map (poleEquiv (puncture k) ι).toContinuousMap)
       [poleForm (poleMap (puncture k) ι) ()] = ℓ := by
   have H := single_pole_log (poleMap (puncture k) ι) ()
     ((expPath ℓ h).map (poleEquiv (puncture k) ι).continuous)
@@ -141,7 +141,7 @@ attribute [local instance] analyticCurve
 
 theorem regularWord_ω (γ : πpath x y) :
     regularWord γ [ω k] =
-      iteratedIntegral (γ.map (poleEquiv (puncture k) ι))
+      iteratedIntegral (γ.map (poleEquiv (puncture k) ι).toContinuousMap)
         [poleForm (poleMap (puncture k) ι) ()] := by
   rw [iteratedIntegral_map _ _ (hol_poleEquiv (puncture k) ι)]
   simp only [regularWord, ω, List.map_cons, List.map_nil, oneForm_poleDlog]

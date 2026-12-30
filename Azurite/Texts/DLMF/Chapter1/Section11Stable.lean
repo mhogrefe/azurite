@@ -514,7 +514,7 @@ theorem exists_rhp_root_iff_of_homotopy {P Q : ℂ[X]} {N : ℕ} {a : ℂ} (hN :
       exact hbound _ (x k).2.1 (x k).2.2 _ (hz k).1
     obtain ⟨w, -, φ, hφ, hlimz⟩ := (isCompact_closedBall _ _).tendsto_subseq hzM
     have hlimt : Tendsto (fun k => ((x (φ k) : ℝ))) atTop (𝓝 (p : ℝ)) :=
-      (continuous_subtype_val.tendsto p).comp (hlim.comp hφ.tendsto_atTop)
+      (continuous_subtypeVal.tendsto p).comp (hlim.comp hφ.tendsto_atTop)
     have h1 := (hFcont.tendsto ((p : ℝ), w)).comp (hlimt.prodMk_nhds hlimz)
     refine ⟨w, tendsto_nhds_unique h1 (tendsto_const_nhds.congr fun k => ((hz (φ k)).1).symm),
       (isClosed_le continuous_const continuous_re).mem_of_tendsto hlimz

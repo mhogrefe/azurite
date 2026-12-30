@@ -280,7 +280,7 @@ theorem shuffle (h : IsTraverse p x y V) : IsShuffle V := by
   rintro _ ⟨n, rfl⟩
   have he : Complex.exp (d n) = t := by
     unfold d
-    rw [Complex.exp_add, Complex.exp_log h0, Complex.exp_nat_mul,
+    rw [Complex.exp_add, Complex.exp_log h0, Complex.exp_natCast_mul,
       tatePeriod, Complex.exp_two_pi_mul_I, one_pow, mul_one]
   simp [z, he]
 

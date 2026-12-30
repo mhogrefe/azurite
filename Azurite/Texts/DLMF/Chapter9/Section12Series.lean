@@ -147,10 +147,10 @@ theorem cos_gi_coeff (k : ℕ) : ((Real.cos ((2 * k - 1) / 3 * π) : ℝ) : ℂ)
     1 / 2 * (zeta12 ^ 2 * (zeta12 ^ 8) ^ k + zeta12 ^ 10 * (zeta12 ^ 4) ^ k) := by
   obtain ⟨-, e2, e4, e8, e10, -⟩ := cexp_eq_zeta12_pow
   have h1 : cexp ((2 * (k : ℂ) - 1) / 3 * π * I) = cexp (-(π * I / 3)) * cexp (2 * π * I / 3) ^ k := by
-    rw [← Complex.exp_nat_mul, ← Complex.exp_add]; congr 1; ring
+    rw [← Complex.exp_natCast_mul, ← Complex.exp_add]; congr 1; ring
   have h2 : cexp (-((2 * (k : ℂ) - 1) / 3 * π) * I) =
       cexp (π * I / 3) * cexp (-(2 * π * I / 3)) ^ k := by
-    rw [← Complex.exp_nat_mul, ← Complex.exp_add]; congr 1; ring
+    rw [← Complex.exp_natCast_mul, ← Complex.exp_add]; congr 1; ring
   rw [ofReal_cos]; push_cast
   rw [Complex.cos, h1, h2, e2, e4, e8, e10]; ring
 
@@ -159,10 +159,10 @@ theorem cos_gid_coeff (k : ℕ) : ((Real.cos ((2 * k + 1) / 3 * π) : ℝ) : ℂ
     1 / 2 * (zeta12 ^ 10 * (zeta12 ^ 8) ^ k + zeta12 ^ 2 * (zeta12 ^ 4) ^ k) := by
   obtain ⟨-, e2, e4, e8, e10, -⟩ := cexp_eq_zeta12_pow
   have h1 : cexp ((2 * (k : ℂ) + 1) / 3 * π * I) = cexp (π * I / 3) * cexp (2 * π * I / 3) ^ k := by
-    rw [← Complex.exp_nat_mul, ← Complex.exp_add]; congr 1; ring
+    rw [← Complex.exp_natCast_mul, ← Complex.exp_add]; congr 1; ring
   have h2 : cexp (-((2 * (k : ℂ) + 1) / 3 * π) * I) =
       cexp (-(π * I / 3)) * cexp (-(2 * π * I / 3)) ^ k := by
-    rw [← Complex.exp_nat_mul, ← Complex.exp_add]; congr 1; ring
+    rw [← Complex.exp_natCast_mul, ← Complex.exp_add]; congr 1; ring
   rw [ofReal_cos]; push_cast
   rw [Complex.cos, h1, h2, e2, e4, e8, e10]; ring
 

@@ -220,7 +220,7 @@ theorem stage {C₁ : ℝ} {N₀ l : ℕ} (hC : D.Consts C₁ N₀ l) {g e : ℕ
     have e1 : 2 * Real.pi * D.t * ((K : ℝ) + 1)
         = ((J + 1 : ℕ) : ℝ) * (2 * Real.pi * D.t * (N₀ + 1)) := by
       rw [hK1]; push_cast; ring
-    rw [e1, Real.exp_nat_mul]
+    rw [e1, Real.exp_natCast_mul]
     calc Real.exp (2 * Real.pi * D.t * (N₀ + 1)) ^ (J + 1) ≤ ((2 : ℝ) ^ l) ^ (J + 1) :=
           pow_le_pow_left₀ (Real.exp_pos _).le hC.h5 _
       _ = 2 ^ (l * (4 * m + 1)) := by rw [← pow_mul, hJ]

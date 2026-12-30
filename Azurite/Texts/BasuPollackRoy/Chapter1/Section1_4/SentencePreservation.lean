@@ -232,7 +232,7 @@ private theorem splitLast_monomial_polyConst_of_supp_subset_last
         exact hj (Finset.mem_singleton.mp (hu hjs))
       have hu_j : u j = 0 := Finsupp.notMem_support_iff.mp hj_not_supp
       rw [hu_j, Finsupp.single_apply]
-      simp [Ne.symm hj]
+      simp [hj]
   set n := u (Fin.last k)
   have hmono_eq : (MvPolynomial.monomial u d : MvPolynomial (Fin (k+1)) D) =
       MvPolynomial.C d * (MvPolynomial.X (Fin.last k))^n := by

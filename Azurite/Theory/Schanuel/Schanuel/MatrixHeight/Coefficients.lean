@@ -96,7 +96,7 @@ lemma LocalBound.eval_of_coeff (hd : ∀ i j, (A i j).natDegree ≤ d)
   rw [map_pow]
   calc
     _ ≤ Real.exp r ^ k := by gcongr
-    _ ≤ _ := by rw [← Real.exp_nat_mul]; gcongr
+    _ ≤ _ := by rw [← Real.exp_natCast_mul]; gcongr
 
 lemma LocalPolyBound.of_coeff (hd : ∀ i j, (A i j).natDegree ≤ d)
     (hc : ∀ k ≤ d, LocalBound v b (A.map fun p => p.coeff k)) :

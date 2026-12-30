@@ -100,7 +100,7 @@ namespace L1Aux
 def addNorm : AddGroupSeminorm (MvPolynomial σ R) where
   toFun p := ∑ d ∈ p.support, v (coeff d p) * radiusWeight r d
   map_zero' := by simp
-  neg' p := by simp [map_neg_eq_map]
+  neg' p := by simp [coeff_neg_apply, map_neg_eq_map]
   add_le' p q := by
     classical
     let s := p.support ∪ q.support
@@ -327,7 +327,7 @@ lemma norm_eval_le_pow {x : σ → R} (hB : 1 ≤ B) (hx : ∀ i, ‖x i‖ ≤ 
 
 lemma norm_bind₁_le_pow {x : σ → MvPolynomial τ R}
     (hB : 1 ≤ B) (hx : ∀ i, ‖x i‖ ≤ B) (p : MvPolynomial σ R) :
-    ‖bind₁ x p‖ ≤ ‖p‖ * B ^ p.totalDegree :=
+    ‖aeval x p‖ ≤ ‖p‖ * B ^ p.totalDegree :=
   norm_eval₂Hom_le_pow (φ := C) (fun _ => (norm_C _).le) hB hx p
 
 end MvPolynomial

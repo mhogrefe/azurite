@@ -87,7 +87,7 @@ theorem coeff_eq_zero_of_PhiS {a : ℂ} (ha : a ≠ 0) (q : ℕ) (c : ℕ → �
         have e : 2 * (Real.pi : ℂ) * Complex.I * (u + (k : ℕ) * ((t : ℂ) * Complex.I))
             = 2 * Real.pi * Complex.I * u
               + ((k : ℕ) : ℂ) * (2 * Real.pi * Complex.I * ((t : ℂ) * Complex.I)) := by ring
-        rw [e, Complex.exp_add, Complex.exp_nat_mul, hρexp]
+        rw [e, Complex.exp_add, Complex.exp_natCast_mul, hρexp]
       rw [PhiS, hP, hE, Finset.sum_comm] at hz
       rw [← hz, ← Finset.sum_range (fun j => (∑ i ∈ Finset.range q,
         c i j * (L.weierstrassP u / a ^ 2) ^ i) * w ^ j * ((ρ : ℂ) ^ j) ^ (k : ℕ))]

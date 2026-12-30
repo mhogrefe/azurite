@@ -95,7 +95,7 @@ theorem graf_fiber {a : ℤ → ℂ} {v α T : ℂ}
         Int.toNat_neg_natCast, add_zero]
       rw [show (((k + p : ℕ) : ℤ) - (k : ℕ)) = p by push_cast; ring]
     · have e : cexp (I * ((p : ℤ) * α)) = cexp (I * α) ^ p := by
-        rw [← Complex.exp_nat_mul]; congr 1; push_cast; ring
+        rw [← Complex.exp_natCast_mul]; congr 1; push_cast; ring
       rw [e]; push_cast; rw [besselJ_nat_eq, mul_pow (1 / 2 * v)]; ring
   · have h2 := (hasSum_fiber p (show -(1 / 2 * v * cexp (-(I * α))) * (1 / 2 * v * cexp (I * α)) =
         -(1 / 4 * v ^ 2) by rw [mul_comm]; exact hxy)).mul_right (a (-(p : ℤ)))
@@ -106,7 +106,7 @@ theorem graf_fiber {a : ℤ → ℂ} {v α T : ℂ}
       rw [show ((k : ℕ) : ℤ) - ((k + p : ℕ) : ℤ) = -p by push_cast; ring]; ring
     · have hn := besselJ_neg_int p v
       have e : cexp (I * (((-(p : ℤ) : ℤ) : ℂ) * α)) = cexp (-(I * α)) ^ p := by
-        rw [← Complex.exp_nat_mul]; congr 1; push_cast; ring
+        rw [← Complex.exp_natCast_mul]; congr 1; push_cast; ring
       rw [e]; push_cast at hn ⊢
       rw [hn, besselJ_nat_eq, neg_pow (1 / 2 * v * _), mul_pow (1 / 2 * v), zpow_natCast]; ring
 
@@ -264,7 +264,7 @@ theorem graf_expL (A B ν : ℂ) {u v α : ℂ} (h : GrafCond u v α) :
       have e2 : x ^ j * cexp s ^ j = (grafP u v α - 1) ^ j * (-(cexp (log u + s) / 2)) ^ j := by
         rw [← mul_pow, ← mul_pow, e, hx, Complex.exp_add, Complex.exp_log hu]; congr 1; field_simp
       have e3 : cexp ((ν + j) * s) = cexp (ν * s) * cexp s ^ j := by
-        rw [← Complex.exp_nat_mul, ← Complex.exp_add]; congr 1; ring
+        rw [← Complex.exp_natCast_mul, ← Complex.exp_add]; congr 1; ring
       rw [multG', multG, ← hs, e3]
       simp only [log_one, zero_div, mul_zero, neg_zero, Complex.exp_zero, one_mul, add_zero]
       linear_combination (cexp (ν * s) * cylL A B (ν + j) (log u + s) / (j ! : ℂ)) * e2
@@ -422,7 +422,7 @@ theorem laurent_unique {c d : ℤ → ℂ} (hc : Summable fun m => ‖c m‖) (h
         if m = n then 2 * π * c n else 0 := fun m => by
       have e : ∀ θ : ℝ, c m * cexp (θ * I) ^ m * cexp (θ * I) ^ (-n) =
           c m * cexp ((((m - n : ℤ) : ℂ) * I) * θ) := fun θ => by
-        rw [mul_assoc, ← zpow_add₀ (Complex.exp_ne_zero _), ← Complex.exp_int_mul]
+        rw [mul_assoc, ← zpow_add₀ (Complex.exp_ne_zero _), ← Complex.exp_intCast_mul]
         congr 2; push_cast; ring
       simp only [e]
       rw [intervalIntegral.integral_const_mul]
@@ -533,10 +533,10 @@ theorem graf_J_exp (n : ℤ) {u v α w χ : ℂ} (h1 : w * cos χ = u - v * cos 
       rw [← zpow_add₀ (by norm_num : (-1 : ℂ) ≠ 0), neg_add_cancel, zpow_zero]
     push_cast at h3 ⊢
     have h6 : cexp (-(I * α)) ^ (-k) = cexp (I * (k * α)) := by
-      rw [← Complex.exp_int_mul]; congr 1; push_cast; ring
+      rw [← Complex.exp_intCast_mul]; congr 1; push_cast; ring
     rw [h3, h4, h6]
     linear_combination (-(besselJ (n + k) u * besselJ k v * cexp (I * (k * α)))) * h5
-  · simp only [hd]; rw [← Complex.exp_int_mul]; congr 2; ring
+  · simp only [hd]; rw [← Complex.exp_intCast_mul]; congr 2; ring
 
 /-- **DLMF 10.23.7**, `𝒞 = J`, `ν = n ∈ ℤ`: no restriction on `u, v, α`, and any `w, χ` satisfying 10.23.6. -/
 theorem dlmf_10_23_7_J (n : ℤ) {u v α w χ : ℂ} (h1 : u - v * cos α = w * cos χ)

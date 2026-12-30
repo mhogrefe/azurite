@@ -59,10 +59,10 @@ theorem cover : IsCoveringMap ((↑) : ℝ → AddCircle (1 : ℝ)) :=
 
 /-- The once-around loop `t ↦ ↑t` in `AddCircle 1`. -/
 noncomputable def acLoop : C(I, AddCircle (1 : ℝ)) :=
-  ⟨fun t => ((t : ℝ) : AddCircle (1 : ℝ)), cover.continuous.comp continuous_subtype_val⟩
+  ⟨fun t => ((t : ℝ) : AddCircle (1 : ℝ)), cover.continuous.comp continuous_subtypeVal⟩
 
 /-- The lift of `acLoop` to `ℝ` starting at `0`: the identity `t ↦ ↑t`. -/
-noncomputable def idLift : C(I, ℝ) := ⟨fun t => (t : ℝ), continuous_subtype_val⟩
+noncomputable def idLift : C(I, ℝ) := ⟨fun t => (t : ℝ), continuous_subtypeVal⟩
 
 @[simp] lemma acLoop_apply (t : I) : acLoop t = ((t : ℝ) : AddCircle (1 : ℝ)) := rfl
 @[simp] lemma idLift_apply (t : I) : idLift t = (t : ℝ) := rfl
@@ -160,7 +160,7 @@ theorem no_retraction (ρ : C(closedBall (0 : Plane) 1, closedBall (0 : Plane) 1
   -- The homotopy `H t s = ρ ((1-t)·loop s + t·base)`, valued in the sphere.
   set H : C(I × I, sphere (0 : Plane) 1) :=
     ⟨fun p => ⟨(ρ (diskMap p) : Plane), hrange _⟩,
-      (map_continuous ρ |>.comp (map_continuous diskMap)).subtype_val.subtype_mk _⟩ with hH
+      (map_continuous ρ |>.comp (map_continuous diskMap)).subtypeVal.subtype_mk _⟩ with hH
   refine ⟨{
     toContinuousMap := H
     map_zero_left := ?_
@@ -324,11 +324,11 @@ lemma rhoPt_of_mem_sphere (x : closedBall (0 : Plane) 1)
 
 omit hf in
 lemma continuous_fval : Continuous fun x : closedBall (0 : Plane) 1 => (f x : Plane) :=
-  continuous_subtype_val.comp (map_continuous f)
+  continuous_subtypeVal.comp (map_continuous f)
 
 omit hf in
 lemma continuous_dvec : Continuous (dvec f) :=
-  continuous_subtype_val.sub (continuous_fval f)
+  continuous_subtypeVal.sub (continuous_fval f)
 
 omit hf in
 lemma continuous_Acoef : Continuous (Acoef f) :=
@@ -487,10 +487,10 @@ theorem brouwerFPT : ∀ s : Set Plane, Convex ℝ s → IsCompact s → s.Nonem
   intro s hconv hcomp hne f
   obtain ⟨R, hR, hsub⟩ := hcomp.isBounded.subset_closedBall_lt 0 0
   let incl : C(s, closedBall (0 : Plane) R) :=
-    ⟨fun y => ⟨(y : Plane), hsub y.2⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun y => ⟨(y : Plane), hsub y.2⟩, continuous_subtypeVal.subtype_mk _⟩
   let r : C(closedBall (0 : Plane) R, s) :=
     ⟨fun x => ⟨projFun hconv hcomp hne (x : Plane), projFun_mem hconv hcomp hne (x : Plane)⟩,
-      ((continuous_projFun hconv hcomp hne).comp continuous_subtype_val).subtype_mk _⟩
+      ((continuous_projFun hconv hcomp hne).comp continuous_subtypeVal).subtype_mk _⟩
   obtain ⟨x, hx⟩ := brouwer_ball R hR (incl.comp (f.comp r))
   refine ⟨r x, ?_⟩
   apply Subtype.ext

@@ -18,6 +18,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Ring.Divisibility.Basic
 public meta import Azurite.Theory.OddZeta.Arith.Scl.Simplex
 
 set_option linter.all false -- as in the upstream build

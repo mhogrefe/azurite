@@ -41,7 +41,7 @@ or complex valued); integrals over `[−π, π]` are interval integrals.
   `2π`-periodic `f` with summable `cₙ` is shown to be the pointwise sum of both series.
 * Parseval 1.8.5, 1.8.6, 1.8.6_1, 1.8.6_2 for square-integrable `f`, `g`
   (`dlmf_1_8_5`, `dlmf_1_8_6`, `dlmf_1_8_6_1`, `dlmf_1_8_6_2`): 1.8.6 is Mathlib's
-  `hasSum_sq_fourierCoeffOn`; 1.8.6_2 by polarization (`four_mul_mul_conj`,
+  `AddCircle.hasSum_sq_fourierCoeffOn`; 1.8.6_2 by polarization (`four_mul_mul_conj`,
   `fourierC_add_mul`); the real forms by pairing `n` with `−n` (`fourier_pair_mul_conj`).
   The `HasSum` statements carry `½ a₀ ā'₀` to the other side.
 * 1.8.7 `dlmf_1_8_7`: `aₙ, bₙ, cₙ, c₋ₙ = o(n⁻ᵐ)`.  "`f⁽ᵐ⁾` piecewise continuous" is modelled by a
@@ -119,13 +119,13 @@ theorem neg_pi_lt_pi : -π < π := by linarith [Real.pi_pos]
 
 /-- The coefficients `cₙ` are Mathlib's `fourierCoeffOn` on `[−π, π]`. -/
 theorem fourierC_eq_fourierCoeffOn (f : ℝ → ℂ) (n : ℤ) :
-    fourierC f n = fourierCoeffOn neg_pi_lt_pi f n := by
-  rw [fourierCoeffOn_eq_integral, fourierC]
+    fourierC f n = AddCircle.fourierCoeffOn neg_pi_lt_pi f n := by
+  rw [AddCircle.fourierCoeffOn_eq_integral, fourierC]
   congr 1
   · ring
   refine intervalIntegral.integral_congr fun x _ => ?_
-  have hexp : fourier (-n) (x : AddCircle (π - -π)) = Complex.exp (-(n * x * Complex.I)) := by
-    rw [fourier_coe_apply]
+  have hexp : AddCircle.fourier (-n) (x : AddCircle (π - -π)) = Complex.exp (-(n * x * Complex.I)) := by
+    rw [AddCircle.fourier_coe_apply]
     congr 1
     push_cast
     field_simp
@@ -137,12 +137,12 @@ instance fact_two_pi_pos : Fact (0 < 2 * π) := ⟨by positivity⟩
 
 /-- For a `2π`-periodic `f`, the `cₙ` are the Fourier coefficients of `f` on `AddCircle (2π)`. -/
 theorem fourierCoeff_lift_eq {f : ℝ → ℂ} (hper : Function.Periodic f (2 * π)) (n : ℤ) :
-    fourierCoeff (T := 2 * π) hper.lift n = fourierC f n := by
-  rw [fourierCoeff_eq_intervalIntegral _ _ (-π), show -π + 2 * π = π by ring, fourierC]
+    AddCircle.fourierCoeff (T := 2 * π) hper.lift n = fourierC f n := by
+  rw [AddCircle.fourierCoeff_eq_intervalIntegral _ _ (-π), show -π + 2 * π = π by ring, fourierC]
   congr 1
   refine intervalIntegral.integral_congr fun x _ => ?_
-  have hexp : fourier (-n) (x : AddCircle (2 * π)) = Complex.exp (-(n * x * Complex.I)) := by
-    rw [fourier_coe_apply]
+  have hexp : AddCircle.fourier (-n) (x : AddCircle (2 * π)) = Complex.exp (-(n * x * Complex.I)) := by
+    rw [AddCircle.fourier_coe_apply]
     congr 1
     push_cast
     field_simp
@@ -234,13 +234,13 @@ theorem dlmf_1_8_3 {f : ℝ → ℂ} (hper : Function.Periodic f (2 * π)) (hc :
     (hs : Summable (fourierC f)) (x : ℝ) :
     HasSum (fun n : ℤ => fourierC f n * Complex.exp (n * x * Complex.I)) (f x) := by
   let F : C(AddCircle (2 * π), ℂ) := ⟨hper.lift, hc.quotient_liftOn' _⟩
-  have hF : ∀ n, fourierCoeff F n = fourierC f n := fourierCoeff_lift_eq hper
-  have h := has_pointwise_sum_fourier_series_of_summable (f := F)
-    (by rw [show fourierCoeff ⇑F = fourierC f from funext hF]; exact hs) (x : AddCircle (2 * π))
+  have hF : ∀ n, AddCircle.fourierCoeff F n = fourierC f n := fourierCoeff_lift_eq hper
+  have h := AddCircle.hasSum_fourier_series_apply_of_summable (f := F)
+    (by rw [show AddCircle.fourierCoeff ⇑F = fourierC f from funext hF]; exact hs) (x : AddCircle (2 * π))
   convert h using 1
   · funext n
-    have hexp : fourier n (x : AddCircle (2 * π)) = Complex.exp (n * x * Complex.I) := by
-      rw [fourier_coe_apply]
+    have hexp : AddCircle.fourier n (x : AddCircle (2 * π)) = Complex.exp (n * x * Complex.I) := by
+      rw [AddCircle.fourier_coe_apply]
       congr 1
       push_cast
       field_simp
@@ -291,7 +291,7 @@ theorem intervalIntegrable_sq_norm_of_memLp {f : ℝ → ℂ}
 `(1/(2π)) ∫_{−π}^{π} |f(x)|² dx = ∑_{n ∈ ℤ} |cₙ|²`. -/
 theorem dlmf_1_8_6 {f : ℝ → ℂ} (hf : MemLp f 2 (volume.restrict (Ioc (-π) π))) :
     HasSum (fun n : ℤ => ‖fourierC f n‖ ^ 2) (1 / (2 * π) * ∫ x in (-π)..π, ‖f x‖ ^ 2) := by
-  have h := hasSum_sq_fourierCoeffOn neg_pi_lt_pi hf
+  have h := AddCircle.hasSum_sq_fourierCoeffOn neg_pi_lt_pi hf
   simp only [← fourierC_eq_fourierCoeffOn, smul_eq_mul] at h
   convert h using 2
   ring
@@ -541,7 +541,7 @@ theorem fourierC_eq_div_of_hasDerivWithinAt {f f' : ℝ → ℂ} (hper : Functio
     (hi : IntervalIntegrable f' volume (-π) π) {n : ℤ} (hn : n ≠ 0) :
     fourierC f n = fourierC f' n / (n * Complex.I) := by
   rw [fourierC_eq_fourierCoeffOn, fourierC_eq_fourierCoeffOn,
-    fourierCoeffOn_of_hasDeriv_right neg_pi_lt_pi hn hc.continuousOn (fun x _ => hd x) hi]
+    AddCircle.fourierCoeffOn_of_hasDeriv_right neg_pi_lt_pi hn hc.continuousOn (fun x _ => hd x) hi]
   have hper' : f π = f (-π) := by
     have := hper (-π)
     rwa [show -π + 2 * π = π by ring] at this

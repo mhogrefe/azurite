@@ -235,7 +235,7 @@ theorem mulVecLin_eq (y : Fin (k₂ + 1) → C)
   have hL : (elimMatrixAt d p y).mulVec c α = ∑ cc, elimMatrixAt d p y α cc * c cc := rfl
   rw [hL]
   refine Finset.sum_congr rfl fun cc _ => ?_
-  rw [elimMatrixAt_apply, coeff_smul, smul_eq_mul, mul_comm]
+  rw [elimMatrixAt_apply, AddMonoidAlgebra.coeff_smul, smul_apply, smul_eq_mul, mul_comm]
 
 /-- Each generator `gen (i, β) = X^β · P_i(·, y)` is homogeneous of degree `N` in `X`. -/
 theorem gen_isHomogeneous (hd : ∀ i, (p i).IsHomogeneous (d i)) (y : Fin (k₂ + 1) → C)
@@ -277,9 +277,11 @@ theorem coeff_polyOfVec {N : ℕ} (t : Mon k₁ N → C) (β : Mon k₁ N) :
   rw [polyOfVec, MvPolynomial.coeff_sum,
     Finset.sum_eq_single β
       (fun α _ hαβ => by
-        rw [coeff_smul, coeff_monomial, ite_eq_right (fun h => hαβ (Subtype.ext h)), smul_zero])
+        rw [AddMonoidAlgebra.coeff_smul, smul_apply, coeff_monomial,
+          ite_eq_right (fun h => hαβ (Subtype.ext h.symm)), smul_zero])
       (fun h => absurd (Finset.mem_univ β) h)]
-  rw [coeff_smul, coeff_monomial, ite_eq_left rfl, smul_eq_mul, mul_one]
+  rw [AddMonoidAlgebra.coeff_smul, smul_apply, coeff_monomial, ite_eq_left rfl, smul_eq_mul,
+    mul_one]
 
 theorem polyOfVec_isHomogeneous {N : ℕ} (t : Mon k₁ N → C) :
     (polyOfVec t).IsHomogeneous N := by
@@ -415,7 +417,7 @@ theorem key [IsAlgClosed C] [CharZero C] (hd : ∀ i, (p i).IsHomogeneous (d i))
   have hmon : (monomial dd (1 : C)) = monomial dd' 1 * (X i') ^ n := by
     rw [hsplit, monomial_add_single]
   have hadd : (dd' + Finsupp.single i' n).degree = dd'.degree + n := by
-    simp only [Finsupp.degree_eq_sum, Finsupp.add_apply, Finset.sum_add_distrib]
+    simp only [Finsupp.degree_eq_sum, add_apply, Finset.sum_add_distrib]
     congr 1
     rw [← Finsupp.degree_eq_sum, Finsupp.degree_single]
   have hdd'deg : dd'.degree + n = bigDeg k₁ d := by rw [← hadd, ← hsplit, hdeg]

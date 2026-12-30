@@ -24,6 +24,7 @@ import Azurite.Theory.Schanuel.Schanuel.ThermalPrice.Disk
 import Azurite.Theory.Schanuel.PeriodRelations.TensorCost.GaussianWidth
 public import Azurite.Theory.Schanuel.Schanuel.Presentation.VolumeLimit
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.LinearAlgebra.Matrix.Vec
 
 set_option linter.all false -- as in the upstream build
 

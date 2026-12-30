@@ -70,7 +70,7 @@ theorem auxV_pi (q₀ q n : ℕ) (y : ℕ × ℕ × ℕ → ℤ) (ξ : ℂ) (s x
   have h : (l : ℂ) * (Complex.I * x * Real.pi) = ((l * x : ℕ) : ℂ) * (Real.pi * Complex.I) := by
     push_cast
     ring
-  rw [h, Complex.exp_nat_mul, Complex.exp_pi_mul_I]
+  rw [h, Complex.exp_natCast_mul, Complex.exp_pi_mul_I]
 
 theorem differentiable_auxF (q₀ q n : ℕ) (y : ℕ × ℕ × ℕ → ℤ) (ξ : ℂ) :
     Differentiable ℂ (auxF q₀ q n y ξ) := by

@@ -125,14 +125,14 @@ theorem rank_eq_iff_det_submatrix_succ_ne_zero {F : Type*} [Field F]
   have hspan : Submodule.span F (Set.range M.col) = Submodule.span F (Set.range Maff.col) := by
     rw [hcols, Submodule.span_insert_eq_span hcol]
   have hrankeq : M.rank = Maff.rank := by
-    rw [Matrix.rank_eq_finrank_span_cols, Matrix.rank_eq_finrank_span_cols, hspan]
+    rw [← Matrix.finrank_span_range_col, ← Matrix.finrank_span_range_col, hspan]
   rw [hrankeq]
   constructor
   · intro hrank hdet
     -- det = 0 gives a nonzero kernel vector, contradicting full rank.
     obtain ⟨v, hv0, hvker⟩ := (Matrix.exists_mulVec_eq_zero_iff (M := Maff)).mpr hdet
     have : Maff.rank < k := by
-      rw [Matrix.rank]
+      rw [← Matrix.finrank_range_mulVecLin]
       have hle : LinearMap.range Maff.mulVecLin < ⊤ := by
         rw [lt_top_iff_ne_top]
         intro htop

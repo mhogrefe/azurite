@@ -93,7 +93,7 @@ lemma quadraticFactor_coeff_nonneg {c d : R} (hc : c ≤ 0) :
     exact zero_le_one
   | n + 3 =>
     have h1 : (n + 3 = 2) = False := by simp
-    have h2 : (1 = n + 3) = False := by simp
+    have h2 : (n + 3 = 1) = False := by simp
     have h3 : (n + 3 = 0) = False := by simp
     simp only [h1, h2, h3, ite_false, mul_zero, add_zero, le_refl]
 

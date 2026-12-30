@@ -175,7 +175,7 @@ theorem cxEH_bdd {ν : ℝ} (hν : 1 ≤ ν) {n : ℕ} (hn : 1 ≤ n) {Λ : ℂ}
 theorem arg_arcUp (hr : 0 < r₀) (h0 : 0 < θ₀) (hπ : θ₀ < π) (t : ℝ) :
     arg (arcUp r₀ θ₀ t) = upTheta θ₀ t := by
   obtain ⟨a, b⟩ := upTheta_pos h0 hπ t
-  rw [arcUp, Complex.arg_real_mul _ (upRho_pos hr t), Complex.exp_mul_I,
+  rw [arcUp, Complex.arg_ofReal_mul (upRho_pos hr t) _, Complex.exp_mul_I,
     Complex.arg_cos_add_sin_mul_I ⟨by linarith [Real.pi_pos], by linarith⟩]
 
 theorem arg_arcUp_le {δ : ℝ} (hδ : 0 < δ) (hδ2 : δ ≤ π / 2) (hr : 0 < r₀) (h0 : 0 < θ₀) (hθδ : θ₀ ≤ π - δ)

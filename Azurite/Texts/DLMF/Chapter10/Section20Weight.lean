@@ -55,7 +55,7 @@ theorem mul (hf : UfWt c K f) (hg : UfWt c L g) : UfWt c (K + L) (f * g) := fun 
   obtain ⟨a, ha, b, hb, rfl⟩ := Finset.mem_add.1 (support_mul f g hm)
   have h1 := hf a ha
   have h2 := hg b hb
-  simp only [ufWtOf, Finsupp.add_apply, Nat.cast_add] at h1 h2 ⊢
+  simp only [ufWtOf, add_apply, Nat.cast_add] at h1 h2 ⊢
   linarith
 
 theorem C_mul (hf : UfWt c K f) (r : ℝ) : UfWt c K (C r * f) := fun m hm => by
@@ -92,11 +92,11 @@ theorem sum {ι : Type*} (s : Finset ι) {F : ι → UfPoly} (h : ∀ i ∈ s, U
     exact (h a (Finset.mem_insert_self _ _)).add (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
 theorem nsmul (hf : UfWt c K f) (n : ℕ) : UfWt c K (n • f) := fun m hm => by
-  rw [mem_support_iff, coeff_smul, nsmul_eq_mul] at hm
+  rw [mem_support_iff, AddMonoidAlgebra.coeff_smul, smul_apply, nsmul_eq_mul] at hm
   exact hf m (mem_support_iff.2 (right_ne_zero_of_mul hm))
 
 theorem smul (hf : UfWt c K f) (r : ℝ) : UfWt c K (r • f) := fun m hm => by
-  rw [mem_support_iff, coeff_smul, smul_eq_mul] at hm
+  rw [mem_support_iff, AddMonoidAlgebra.coeff_smul, smul_apply, smul_eq_mul] at hm
   exact hf m (mem_support_iff.2 (right_ne_zero_of_mul hm))
 
 /-- `d(Xⁿ)` for a derivation lowering `X` by `2`. -/

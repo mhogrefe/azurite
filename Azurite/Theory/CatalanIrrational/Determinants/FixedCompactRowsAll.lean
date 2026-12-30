@@ -88,7 +88,7 @@ def fixedRowPCoeff_4 (n : ℕ) : ℤ :=
 
 theorem fixed_rowP_typed_coeff_4 (n : ℕ) :
     fixedRowPData_4.coeff n = fixedRowPCoeff_4 n := by
-  simp only [fixedRowPData_4, fixedRowPCoeff_4, coeff_add, coeff_monomial_apply]
+  simp only [fixedRowPData_4, fixedRowPCoeff_4, coeff_add, coeff_monomial_apply, eq_comm]
 
 theorem fixed_rowP_typed_tail_4 (n : ℕ) (hn : 65 ≤ n) :
     fixedRowPCoeff_4 n = 0 := by
@@ -202,7 +202,7 @@ def fixedRowPCoeff_19 (n : ℕ) : ℤ :=
 
 theorem fixed_rowP_typed_coeff_19 (n : ℕ) :
     fixedRowPData_19.coeff n = fixedRowPCoeff_19 n := by
-  simp only [fixedRowPData_19, fixedRowPCoeff_19, coeff_add, coeff_monomial_apply]
+  simp only [fixedRowPData_19, fixedRowPCoeff_19, coeff_add, coeff_monomial_apply, eq_comm]
 
 theorem fixed_rowP_typed_tail_19 (n : ℕ) (hn : 65 ≤ n) :
     fixedRowPCoeff_19 n = 0 := by
@@ -286,7 +286,7 @@ def fixedRowDCoeff_19 (n : ℕ) : ℤ :=
 
 theorem fixed_rowD_typed_coeff_19 (n : ℕ) :
     fixedRowDData_19.coeff n = fixedRowDCoeff_19 n := by
-  simp only [fixedRowDData_19, fixedRowDCoeff_19, coeff_add, coeff_monomial_apply]
+  simp only [fixedRowDData_19, fixedRowDCoeff_19, coeff_add, coeff_monomial_apply, eq_comm]
 
 theorem fixed_rowD_typed_tail_19 (n : ℕ) (hn : 65 ≤ n) :
     fixedRowDCoeff_19 n = 0 := by
@@ -388,7 +388,7 @@ def fixedRowPCoeff_20 (n : ℕ) : ℤ :=
 
 theorem fixed_rowP_typed_coeff_20 (n : ℕ) :
     fixedRowPData_20.coeff n = fixedRowPCoeff_20 n := by
-  simp only [fixedRowPData_20, fixedRowPCoeff_20, coeff_add, coeff_monomial_apply]
+  simp only [fixedRowPData_20, fixedRowPCoeff_20, coeff_add, coeff_monomial_apply, eq_comm]
 
 theorem fixed_rowP_typed_tail_20 (n : ℕ) (hn : 65 ≤ n) :
     fixedRowPCoeff_20 n = 0 := by
@@ -472,7 +472,7 @@ def fixedRowDCoeff_20 (n : ℕ) : ℤ :=
 
 theorem fixed_rowD_typed_coeff_20 (n : ℕ) :
     fixedRowDData_20.coeff n = fixedRowDCoeff_20 n := by
-  simp only [fixedRowDData_20, fixedRowDCoeff_20, coeff_add, coeff_monomial_apply]
+  simp only [fixedRowDData_20, fixedRowDCoeff_20, coeff_add, coeff_monomial_apply, eq_comm]
 
 theorem fixed_rowD_typed_tail_20 (n : ℕ) (hn : 65 ≤ n) :
     fixedRowDCoeff_20 n = 0 := by

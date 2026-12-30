@@ -259,7 +259,7 @@ theorem dlmf_1_6_i_area {a : Fin 3 → ℝ} (ha : a ≠ 0) (b : Fin 3 → ℝ) :
 /-- **DLMF §1.6(i)**: the volume of the parallelepiped with edges `a`, `b`, `c` is
 `|a · (b × c)|` (Lebesgue measure of `{s a + t b + u c : s, t, u ∈ [0, 1]}`). -/
 theorem dlmf_1_6_i_volume (a b c : Fin 3 → ℝ) :
-    volume (parallelepiped ![a, b, c]) = ENNReal.ofReal |a ⬝ᵥ (b ⨯₃ c)| := by
+    volume (parallelepiped ℝ ![a, b, c]) = ENNReal.ofReal |a ⬝ᵥ (b ⨯₃ c)| := by
   have h : (Pi.basisFun ℝ (Fin 3)).addHaar = volume := by
     rw [Module.Basis.addHaar_def, Module.Basis.parallelepiped_basisFun,
       addHaarMeasure_eq_volume_pi]
@@ -358,7 +358,7 @@ theorem sum_leviCivita_eq_triple (a b c : Fin 3 → ℝ) :
 /-- **DLMF §1.6(ii)**: the volume of the parallelepiped with edges `a`, `b`, `c` is
 `|ε_{jkℓ} aⱼ bₖ cℓ|`. -/
 theorem dlmf_1_6_ii_volume (a b c : Fin 3 → ℝ) :
-    volume (parallelepiped ![a, b, c]) =
+    volume (parallelepiped ℝ ![a, b, c]) =
       ENNReal.ofReal |∑ j, ∑ k, ∑ l, (leviCivita j k l : ℝ) * a j * b k * c l| := by
   rw [sum_leviCivita_eq_triple, dlmf_1_6_i_volume]
 

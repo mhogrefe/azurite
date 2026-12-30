@@ -210,7 +210,7 @@ lemma Bid.shift {v : Profile} {r} (h : Bid v L T s r) (c : ℝ) :
   obtain ⟨hr,n,hn,m,d,hm,hc,he⟩ := h
   refine ⟨mul_nonneg hr (Real.exp_pos _).le,n,hn,m,d + n*c,hm,fun x hx => ?_, ?_⟩
   · simpa [total,Finset.sum_add_distrib] using hc x hx
-  · rw [mul_pow, he, mul_assoc, Real.exp_add, Real.exp_nat_mul]
+  · rw [mul_pow, he, mul_assoc, Real.exp_add, Real.exp_natCast_mul]
 
 lemma rate_shift (L : Layout Plane X) (T s) (c : ℝ) :
     rate v L T (fun x => s x + c) = rate v L T s * Real.exp c := by

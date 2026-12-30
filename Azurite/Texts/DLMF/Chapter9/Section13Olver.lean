@@ -174,7 +174,7 @@ theorem olverAiryU_asymp (n : ℕ) {δ : ℝ} (hδ : 0 < δ) : ∃ C R : ℝ, �
     rw [norm_mul, norm_real, Real.norm_of_nonneg hβ.le, mul_comm]
     exact (div_le_iff₀ hβ).1 ((le_max_right _ _).trans h2)
   obtain ⟨E, hE, hA⟩ := h (olverScale n * t) (by
-    rw [arg_real_mul _ hβ, two_mul_genAiryP_mul]; exact h1) h3
+    rw [arg_ofReal_mul hβ _, two_mul_genAiryP_mul]; exact h1) h3
   rw [genAiryZeta_scale n ht] at hE hA
   refine ⟨E, hE, ?_⟩
   have hs := sin_pi_div_pos n
@@ -212,7 +212,7 @@ theorem olverAiryVbar_asymp (n : ℕ) {δ : ℝ} (hδ : 0 < δ) : ∃ C R : ℝ,
   obtain ⟨E, hE, hB⟩ := h (olverScale n * t) (by
     have := two_mul_genAiryP_mul n 1
     rw [one_mul, one_mul] at this
-    rw [arg_real_mul _ hβ, this]; exact h1) h3
+    rw [arg_ofReal_mul hβ _, this]; exact h1) h3
   rw [genAiryZeta_scale n ht] at hE hB
   refine ⟨E, hE, ?_⟩
   have hπ := Real.pi_pos
@@ -236,7 +236,7 @@ noncomputable def olverRot (n : ℕ) (j : ℤ) : ℂ := cexp (((-(2 * j * π / (
 
 theorem olverRot_pow (n : ℕ) (j : ℤ) : olverRot n j ^ (n + 2) = 1 := by
   have hc : ((n : ℂ) + 2) ≠ 0 := by exact_mod_cast (by positivity : (n + 2 : ℕ) ≠ 0)
-  rw [olverRot, ← Complex.exp_nat_mul, Complex.exp_eq_one_iff]
+  rw [olverRot, ← Complex.exp_natCast_mul, Complex.exp_eq_one_iff]
   exact ⟨-j, by push_cast; field_simp⟩
 
 /-- **DLMF 9.13.18**: `w = U_m(te^{−2jπi/m})`, `j ∈ ℤ`, solves 9.13.13. -/
@@ -251,7 +251,7 @@ theorem dlmf_9_13_18 (n : ℕ) (j : ℤ) (t : ℂ) :
   exact h
 
 theorem arg_mul_cexp_I {r θ : ℝ} (hr : 0 < r) (h1 : -π < θ) (h2 : θ ≤ π) : arg ((r : ℂ) * cexp (θ * I)) = θ := by
-  rw [arg_real_mul _ hr, ← log_im, Complex.log_exp] <;> simp [h1, h2]
+  rw [arg_ofReal_mul hr _, ← log_im, Complex.log_exp] <;> simp [h1, h2]
 
 theorem cpow_mul_cexp_I {r θ : ℝ} (hr : 0 < r) (h1 : -π < θ) (h2 : θ ≤ π) (a : ℝ) :
     ((r : ℂ) * cexp (θ * I)) ^ (a : ℂ) = ((r ^ a : ℝ) : ℂ) * cexp ((a * θ : ℝ) * I) := by
@@ -512,7 +512,7 @@ theorem hasDerivAt_smirnovF (n : ℕ) : ∃ g1 g2 : ℂ → ℂ, (∀ x, HasDeri
   set c := cexp (π * I / (n + 2)) with hcdef
   have hc0 : c ≠ 0 := Complex.exp_ne_zero _
   have hcp : c ^ (n + 2) = -1 := by
-    rw [hcdef, ← Complex.exp_nat_mul, ← Complex.exp_pi_mul_I]; congr 1; push_cast; field_simp
+    rw [hcdef, ← Complex.exp_natCast_mul, ← Complex.exp_pi_mul_I]; congr 1; push_cast; field_simp
   have hcc : c * c * c ^ n = -1 := by rw [← hcp]; ring
   have e1 : smirnovF1 n = fun x => Gamma (1 - genAiryP n) * genAiryF n (c * x) := funext fun x => by
     rw [smirnovF1, genAiryF, mul_pow, hcp]; ring_nf

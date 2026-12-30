@@ -1036,8 +1036,8 @@ theorem palindromicEigenChangeInv_mulVec (p : ℕ) [Fact p.Prime]
 theorem palindromicEigenChange_mul_inv {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2) :
     palindromicEigenChange p * palindromicEigenChangeInv p = 1 := by
   apply Matrix.toLin'.injective
-  simp only [palindromicEigenChange, palindromicEigenChangeInv,
-    Matrix.toLin'_mul, Matrix.toLin'_toMatrix', Matrix.toLin'_one]
+  simp only [palindromicEigenChange, palindromicEigenChangeInv, Matrix.toLin'_apply',
+    Matrix.mulVecLin_mul, LinearMap.mulVecLin_toMatrix', Matrix.mulVecLin_one]
   apply LinearMap.ext
   intro v
   exact palindromicEigenSynthesis_coordinates hp2 v
@@ -1045,8 +1045,8 @@ theorem palindromicEigenChange_mul_inv {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2) 
 theorem palindromicEigenChangeInv_mul {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2) :
     palindromicEigenChangeInv p * palindromicEigenChange p = 1 := by
   apply Matrix.toLin'.injective
-  simp only [palindromicEigenChange, palindromicEigenChangeInv,
-    Matrix.toLin'_mul, Matrix.toLin'_toMatrix', Matrix.toLin'_one]
+  simp only [palindromicEigenChange, palindromicEigenChangeInv, Matrix.toLin'_apply',
+    Matrix.mulVecLin_mul, LinearMap.mulVecLin_toMatrix', Matrix.mulVecLin_one]
   apply LinearMap.ext
   intro v
   exact palindromicEigenCoordinates_synthesis hp2 v
@@ -1114,8 +1114,8 @@ theorem palindromicEigenChange_diagonalizes {p : ℕ} [Fact p.Prime] (hp2 : p �
     palindromicEigenChangeInv p * (palindromicReversalMatrix p)ᵀ *
         palindromicEigenChange p = Matrix.diagonal (palindromicEigenLambda p) := by
   apply Matrix.toLin'.injective
-  simp only [palindromicEigenChange, palindromicEigenChangeInv,
-    Matrix.toLin'_mul, Matrix.toLin'_toMatrix']
+  simp only [palindromicEigenChange, palindromicEigenChangeInv, Matrix.toLin'_apply',
+    Matrix.mulVecLin_mul, LinearMap.mulVecLin_toMatrix']
   apply LinearMap.ext
   intro v
   change palindromicEigenCoordinatesLinear p

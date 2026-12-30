@@ -72,12 +72,12 @@ theorem baseChange_mulMap (Ps : Finset (MvPolynomial (Fin k) K)) (f : quotPolys 
 
 /-- Bridge C: conjugating `baseChange C (L_f)` by `algEquivExt` gives `L_f` on `Ā` (`mulMapBaseExt`). -/
 theorem conj_baseChange_mulMap (Ps : Finset (MvPolynomial (Fin k) K)) (f : quotPolys Ps) :
-    (algEquivExt C Ps).toLinearEquiv.conj ((mulMap Ps f).baseChange C) = mulMapBaseExt C Ps f := by
+    (algEquivExtLin C Ps).conj ((mulMap Ps f).baseChange C) = mulMapBaseExt C Ps f := by
   apply LinearMap.ext
   intro z
   rw [LinearEquiv.conj_apply, mulMapBaseExt_apply]
   show (algEquivExt C Ps) ((mulMap Ps f).baseChange C
-      ((algEquivExt C Ps).toLinearEquiv.symm z)) = inclExt C Ps f * z
+      ((algEquivExtLin C Ps).symm z)) = inclExt C Ps f * z
   rw [baseChange_mulMap, LinearMap.mulLeft_apply, map_mul, algEquivExt_one_tmul]
   congr 1
   exact (algEquivExt C Ps).apply_symm_apply z
@@ -118,9 +118,9 @@ theorem toMatrix_mulMap_mem (Ps : Finset (MvPolynomial (Fin k) K)) (f : quotPoly
   have hfj : f * B j = ∑ i, B.repr f i • (B i * B j) := by
     conv_lhs => rw [← B.sum_repr f, Finset.sum_mul]
     exact Finset.sum_congr rfl fun i _ => (smul_mul_assoc _ _ _)
-  rw [hfj, map_sum, Finsupp.finsetSum_apply]
+  rw [hfj, map_sum, sum_apply]
   refine Subring.sum_mem _ fun i _ => ?_
-  rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
+  rw [map_smul, smul_apply, smul_eq_mul]
   exact Subring.mul_mem _ (hf i) (hmul i j l)
 
 theorem remark_4_99_trace_mem (Ps : Finset (MvPolynomial (Fin k) K)) (f : quotPolys Ps)

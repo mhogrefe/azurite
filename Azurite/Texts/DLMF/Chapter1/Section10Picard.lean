@@ -13,6 +13,7 @@ module
 public import Azurite.Texts.DLMF.Chapter1.Section10Schottky
 public import Mathlib.Analysis.Complex.Liouville
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.Analytic.IsolatedZeros
 
 @[expose] public section
 

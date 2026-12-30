@@ -79,7 +79,7 @@ theorem coeff_unpack (M : Matrix (Fin n × I) J K) (i j) (k : ℕ) :
   simp only [unpack, Matrix.of_apply, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
   split
   · next h =>
-      have (x : Fin n) : x.val = k ↔ x = ⟨k,h⟩ := by rw [Fin.ext_iff]
+      have (x : Fin n) : k = x.val ↔ x = ⟨k,h⟩ := by rw [Fin.ext_iff, eq_comm]
       simp [this]
   · exact Finset.sum_eq_zero fun _ _ => ite_eq_right (by omega)
 

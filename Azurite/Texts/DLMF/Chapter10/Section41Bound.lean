@@ -60,7 +60,7 @@ theorem norm_debyeP_facts {δ : ℝ} (hδ : 0 < δ) {w : ℂ} (hwδ : |w.im| ≤
     refine le_of_sq_le_sq ?_ (by positivity)
     have h6 : (Real.sin δ * (1 + ρ)) ^ 3 ≤ (‖debyeQC w‖ ^ 2) ^ 3 := pow_le_pow_left₀ (by positivity) hq2 3
     have hx : ρ ^ 2 ≤ Real.exp (-|w.re|) ^ 2 * (1 + ρ) ^ 3 := by
-      have he2 : Real.exp (-|w.re|) ^ 2 = Real.exp (2 * -|w.re|) := by rw [← Real.exp_nat_mul]; norm_num
+      have he2 : Real.exp (-|w.re|) ^ 2 = Real.exp (2 * -|w.re|) := by rw [← Real.exp_natCast_mul]; norm_num
       rw [he2]
       rcases le_total 0 w.re with h | h
       · rw [abs_of_nonneg h, show 2 * -w.re = -(2 * w.re) by ring, Real.exp_neg, ← hρ,
@@ -328,7 +328,7 @@ theorem debye_limits_top (hδ : 0 < δ) (hω : ∀ x, |(ω x).im| ≤ π / 2 - �
         rw [add_re, exp_re]
         nlinarith [mul_le_mul_of_nonneg_left hc (Real.exp_pos (ω x).re).le]
       have h2 : (debyeQC (ω x) - cexp (ω x)) * (debyeQC (ω x) + cexp (ω x)) = 1 := by
-        have e : cexp (2 * ω x) = cexp (ω x) ^ 2 := by rw [← Complex.exp_nat_mul]; norm_num
+        have e : cexp (2 * ω x) = cexp (ω x) ^ 2 := by rw [← Complex.exp_natCast_mul]; norm_num
         have := (debyeQC_sq (hst x)).1
         rw [e] at this; linear_combination this
       have h3 := congrArg norm h2

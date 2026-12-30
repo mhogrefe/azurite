@@ -100,7 +100,7 @@ theorem lg_wronskian_nonpos (hIo : IsOpen I) (hIc : I.OrdConnected) (hu : 0 < u)
     have h1 := hle ξ hξ'
     have h2 := hW₁pos ξ hξ'
     have hsq : W₁ ξ ^ 2 ≤ 4 * exp (2 * u * ξ) := by
-      have : exp (2 * u * ξ) = exp (u * ξ) ^ 2 := by rw [← exp_nat_mul]; ring_nf
+      have : exp (2 * u * ξ) = exp (u * ξ) ^ 2 := by rw [← exp_natCast_mul]; ring_nf
       rw [this]; nlinarith
     have hexp : exp (-(2 * u * ξ)) * exp (2 * u * ξ) = 1 := by rw [← exp_add]; simp
     have : ω / 4 * exp (-(2 * u * ξ)) ≤ ω / W₁ ξ ^ 2 := by

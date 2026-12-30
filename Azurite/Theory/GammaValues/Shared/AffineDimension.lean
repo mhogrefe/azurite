@@ -53,7 +53,7 @@ theorem affineSpace_point_height {K : Type*} [Field K] (n : ℕ)
     simpa using h
   | succ n ih =>
     let e := (MvPolynomial.finSuccEquiv K n).toRingEquiv
-    let Q := m.map e
+    let Q := m.map e.toRingHom
     have : Q.IsMaximal := Ideal.map_isMaximal_of_equiv e
     let p := Q.under (MvPolynomial (Fin n) K)
     have : p.IsMaximal := Polynomial.isMaximal_comap_C_of_isJacobsonRing Q

@@ -44,7 +44,7 @@ theorem besselE_neg_one_zpow (ν u : ℂ) (m : ℤ) : besselE ν ((-1) ^ m * u) 
   rw [h]
 
 theorem cexp_int_mul_pi_I (m : ℤ) : cexp (m * π * I) = (-1) ^ m := by
-  rw [show (m : ℂ) * π * I = m * (π * I) by ring, Complex.exp_int_mul, exp_pi_mul_I]
+  rw [show (m : ℂ) * π * I = m * (π * I) by ring, Complex.exp_intCast_mul, exp_pi_mul_I]
 
 /-- On the principal sheet `besselJL ν (ln z) = J_ν(z)`. -/
 theorem besselJL_log (ν : ℂ) {z : ℂ} (hz : z ≠ 0) : besselJL ν (log z) = besselJ ν z := by

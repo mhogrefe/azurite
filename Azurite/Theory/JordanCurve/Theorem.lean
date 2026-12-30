@@ -436,7 +436,7 @@ theorem arc_not_separates (hbr : BrouwerFPT) {A : Set Plane}
   have : TietzeExtension ↥A := TietzeExtension.of_homeo φ
   obtain ⟨g, hg⟩ := ContinuousMap.exists_restrict_eq hAcl (ContinuousMap.id ↥A)
   set ρ : Plane → Plane := fun x => (g x : Plane) with hρdef
-  have hρcont : Continuous ρ := continuous_subtype_val.comp g.continuous
+  have hρcont : Continuous ρ := continuous_subtypeVal.comp g.continuous
   have hρmem : ∀ x, ρ x ∈ A := fun x => (g x).2
   have hρid : ∀ a ∈ A, ρ a = a := by
     intro a ha
@@ -567,7 +567,7 @@ theorem arc_not_separates (hbr : BrouwerFPT) {A : Set Plane}
     -- Package as a self-map of `D` and apply Brouwer.
     let F : C(↥D, ↥D) :=
       ⟨fun z => ⟨Φ z.1, hΦD z.1 z.2⟩,
-        Continuous.subtype_mk (hΦcont.comp continuous_subtype_val) _⟩
+        Continuous.subtype_mk (hΦcont.comp continuous_subtypeVal) _⟩
     obtain ⟨x, hx⟩ := hbr D hDconv hDcomp hDne F
     set x0 : Plane := (x : Plane) with hx0
     have hfix : Φ x0 = x0 := congrArg Subtype.val hx
@@ -669,7 +669,7 @@ theorem component_boundary_eq (hbr : BrouwerFPT)
   have hcsA0 : CompactSpace ↥A₀ := isCompact_iff_compactSpace.mp hA0closed.isCompact
   have eImg : (↥A₀) ≃ₜ (↥A) :=
     Continuous.homeoOfEquivCompactToT2 (f := Equiv.Set.image r A₀ hinj)
-      (continuous_induced_rng.2 (hcont.comp continuous_subtype_val))
+      (continuous_induced_rng.2 (hcont.comp continuous_subtypeVal))
   have eA : A ≃ₜ unitInterval := eImg.symm.trans e0
   -- `A ⊆ range r`, `frontier U ⊆ A`, and a point of `range r ∖ A`.
   have hAr : A ⊆ range r := by
@@ -992,7 +992,7 @@ private lemma planar_arc_homeo {K : Set Plane} {A : Set ↥K}
     (e : A ≃ₜ unitInterval) : Nonempty (((↑) '' A : Set Plane) ≃ₜ unitInterval) := by
   have : CompactSpace ↥A := e.symm.compactSpace
   let k : ↥A → Plane := fun a => ((a : ↥K) : Plane)
-  have hkc : Continuous k := continuous_subtype_val.comp continuous_subtype_val
+  have hkc : Continuous k := continuous_subtypeVal.comp continuous_subtypeVal
   have hki : Injective k := Subtype.coe_injective.comp Subtype.coe_injective
   have hemb : Topology.IsEmbedding k := (hkc.isClosedEmbedding hki).isEmbedding
   have hrange : Set.range k = ((↑) '' A : Set Plane) := by
@@ -1051,11 +1051,11 @@ theorem jordan_arcs (hbr : BrouwerFPT)
     (isCompact_iff_compactSpace.mpr hn2.some.symm.compactSpace).isClosed
   -- transport path-connectedness of the arc interiors down to the plane
   have hpcB1 : IsPathConnected (B₁ \ {!₂[(-1:ℝ), 0], !₂[(1:ℝ), 0]}) := by
-    have h := hpcA1.image (continuous_subtype_val (p := fun z => z ∈ range r))
+    have h := hpcA1.image (continuous_subtypeVal (p := fun z => z ∈ range r))
     rwa [Set.image_sdiff Subtype.coe_injective, Set.image_insert_eq, Set.image_singleton,
       hJx, hJy] at h
   have hpcB2 : IsPathConnected (B₂ \ {!₂[(-1:ℝ), 0], !₂[(1:ℝ), 0]}) := by
-    have h := hpcA2.image (continuous_subtype_val (p := fun z => z ∈ range r))
+    have h := hpcA2.image (continuous_subtypeVal (p := fun z => z ∈ range r))
     rwa [Set.image_sdiff Subtype.coe_injective, Set.image_insert_eq, Set.image_singleton,
       hJx, hJy] at h
   -- `l` lies in `range r = B₁ ∪ B₂`; label the containing arc `J_n`
@@ -1082,7 +1082,7 @@ theorem arc_isPathConnected {J : Set Plane} (e : ↥J ≃ₜ unitInterval) :
   have h1 : IsPathConnected (univ : Set unitInterval) := isPathConnected_univ
   have h2 := h1.image
     (show Continuous (fun x : unitInterval => ((e.symm x : ↥J) : Plane)) from
-      continuous_subtype_val.comp e.symm.continuous)
+      continuous_subtypeVal.comp e.symm.continuous)
   rw [Set.image_univ] at h2
   have hrange : (Set.range fun x : unitInterval => ((e.symm x : ↥J) : Plane)) = J := by
     ext p

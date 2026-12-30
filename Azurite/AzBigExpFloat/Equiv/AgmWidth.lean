@@ -58,7 +58,7 @@ theorem LEncl.add' {A B : Encl} {x y lam : ℝ} {w : ℕ} [NeZero w]
 
 theorem sqrt_exp (t : ℝ) : Real.sqrt (Real.exp t) = Real.exp (t / 2) := by
   have h : Real.exp t = Real.exp (t / 2) ^ 2 := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring

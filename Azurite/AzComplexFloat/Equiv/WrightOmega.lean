@@ -35,7 +35,7 @@ open scoped Real ComplexConjugate
 /-! ### Very negative real parts -/
 
 theorem exp_neg_nat_le (n : ℕ) : Real.exp (-(n : ℝ)) ≤ (2 : ℝ) ^ (-(n : ℤ)) := by
-  rw [show -(n : ℝ) = n * (-1) by ring, Real.exp_nat_mul, zpow_neg, zpow_natCast, ← inv_pow]
+  rw [show -(n : ℝ) = n * (-1) by ring, Real.exp_natCast_mul, zpow_neg, zpow_natCast, ← inv_pow]
   refine pow_le_pow_left₀ (Real.exp_pos _).le ?_ n
   rw [Real.exp_neg]
   exact inv_anti₀ two_pos (by linarith [Real.add_one_le_exp (1 : ℝ)])

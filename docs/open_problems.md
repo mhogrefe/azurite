@@ -104,7 +104,7 @@ threshold, which does not bound the Ziv loop.
 **Comparator statements read 2026-12-13** (`lean/ComparatorChallenges/*.lean`, each a `sorry`-stub whose
 `.json` names the solution module and permits exactly `propext`, `Quot.sound`, `Classical.choice`;
 `ℚ̄` is `algebraicClosure ℚ ℂ`; toolchain `leanprover/lean4:v4.34.1`, Mathlib commit `d13f23b7`
-of 2026-09-24, two releases behind our v4.36.0):
+of 2026-09-24, two releases behind the v4.36.0 we used then):
 
 | File | Statement | Fit for us |
 |---|---|---|

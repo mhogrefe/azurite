@@ -48,14 +48,14 @@ theorem norm_eval_mvL (hz : ∀ b, Tame h (z b)) (ht : 0 ≤ t) (hx : ∀ b, ‖
     (i : B → ι) :
     ‖eval x (mvL z i)‖ ≤
       exp (card B * (card ι * (2*h+2) + ((card ι - 1 : ℕ) : ℝ)*t)) := by
-  rw [eval_mvL, norm_prod, Real.exp_nat_mul, ← Finset.card_univ (α := B),
+  rw [eval_mvL, norm_prod, Real.exp_natCast_mul, ← Finset.card_univ (α := B),
     ← Finset.prod_const]
   apply Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)
   intro b _
   let D := exp (((card ι - 1 : ℕ) : ℝ) * t) * exp (card ι * (2*h+1))
   refine (norm_sum_le _ _).trans ?_
   have hj (j : Fin (card ι)) : ‖x b‖ ^ j.val ≤ exp (((card ι - 1 : ℕ) : ℝ) * t) := by
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     exact (pow_le_pow_left₀ (norm_nonneg _) (hx b) _).trans
       (pow_le_pow_right₀ (Real.one_le_exp ht) (Nat.le_pred_of_lt j.isLt))
   refine (Finset.sum_le_card_nsmul _ _ D (fun j _ => ?term)).trans ?_
@@ -80,7 +80,7 @@ theorem sum_norm_eval_mvL [DecidableEq B] (hz : ∀ b, Tame h (z b)) (ht : 0 ≤
     (le_add_of_nonneg_right zero_le_one).trans (Real.add_one_le_exp _)
   refine (mul_le_mul_of_nonneg_right
     (pow_le_pow_left₀ (Nat.cast_nonneg _) hc _) (Real.exp_nonneg _)).trans ?_
-  rw [← Real.exp_nat_mul, ← Real.exp_add]
+  rw [← Real.exp_natCast_mul, ← Real.exp_add]
   exact (congrArg exp (by ring)).le
 
 end Grid
@@ -156,9 +156,9 @@ theorem Recovers.map (r : Recovers d h W x)
     Recovers d h (f ∘ W) (f x) := by
   obtain ⟨a, ha, he⟩ := r
   refine ⟨a, ha, fun p hp => ?_⟩
-  have e (z) : eval z (bind₁ g p) = eval (f z) p := by
+  have e (z) : eval z (aeval g p) = eval (f z) p := by
     calc
-      _ = eval (fun i => eval z (g i)) p := eval₂Hom_bind₁ ..
+      _ = eval (fun i => eval z (g i)) p := comp_aeval_apply g (aeval z) p
       _ = _ := by rw [show (fun i => eval z (g i)) = f z from funext (hf z)]
   rw [← e, he _ ((totalDegree_bind₁_le hd p).trans (by simpa using hp))]
   simp only [e, Function.comp_apply]
@@ -397,7 +397,8 @@ theorem covered_of_rank [Fintype B] [Fintype G] [Fintype A]
     (h : ∀ j, (M j).rank ≤ d) (count : (card G : ℝ) ≤ g)
     (cover : ∀ i, ∃ j x, W i = M j *ᵥ x + c j) :
     Covered d g W := by
-  apply covered_of_submodules (fun j => (M j).mulVecLin.range) c h count
+  apply covered_of_submodules (fun j => (M j).mulVecLin.range) c
+    (fun j => (Matrix.finrank_range_mulVecLin (M j)).trans_le (h j)) count
   intro i
   obtain ⟨j, x, hx⟩ := cover i
   exact ⟨j, x, (sub_eq_iff_eq_add.mpr hx).symm⟩

@@ -94,7 +94,7 @@ theorem norm_dysonRatio_le {n : ℕ} (hn : 1 ≤ n) {b : ℂ} (hb : 0 ≤ b.re) 
             Real.exp (1 + x + Real.pi / 2 * |y|)) ^ n := by
           gcongr
       _ = _ := by
-          rw [mul_pow, mul_pow, ← Real.exp_nat_mul]
+          rw [mul_pow, mul_pow, ← Real.exp_natCast_mul]
           have e : Real.exp (-(n * Real.pi * |y|) / 2) * Real.exp (1 / 6) *
               Real.exp (n * (1 + x + Real.pi / 2 * |y|)) =
               Real.exp (1 / 6 + n) * Real.exp (n * x) := by
@@ -346,7 +346,7 @@ theorem sqrt_one_add_le_exp (t : ℝ) : Real.sqrt (1 + t) ≤ Real.exp (t / 2) :
   rw [show Real.exp (t / 2) = Real.sqrt (Real.exp (t / 2) ^ 2) by
     rw [Real.sqrt_sq (Real.exp_pos _).le]]
   refine Real.sqrt_le_sqrt ?_
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   push_cast
   rw [show (2 : ℝ) * (t / 2) = t by ring]
   linarith [Real.add_one_le_exp t]

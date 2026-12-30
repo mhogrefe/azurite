@@ -168,6 +168,7 @@ theorem psiSumLoop_spec {V : ℕ} [NeZero V] (hV : 2 ≤ V) {M : ℕ} {inv2 : En
     have hclose := stirlingClose_spec (V := V) (r := -r) hacc hτ
       (show -psiNu y = _ by rw [hν]; ring) (by rw [pow_succ]; linarith) (by rwa [abs_neg])
     rw [psiSumLoop]
+    dsimp only
     split_ifs with hstop hodd hodd
     · rwa [ite_eq_left hodd] at hclose
     · rwa [ite_eq_right hodd] at hclose

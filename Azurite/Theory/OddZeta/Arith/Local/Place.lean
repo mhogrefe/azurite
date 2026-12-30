@@ -151,7 +151,8 @@ theorem SamePlace.exists_post_eq (h : SamePlace K ι ι') :
     obtain ⟨g, _, hg⟩ := this
     exact ⟨g, fun x hx => Set.mem_iInter.mp hg ⟨x, hx⟩⟩
   apply isCompact_univ.inter_iInter_nonempty
-  · intro x; exact isClosed_eq (continuous_id.smul continuous_const) continuous_const
+  · intro x; exact isClosed_eq (f := fun g : GQp p => g • ι x)
+      (continuous_id.fun_smul continuous_const) continuous_const
   · intro s
     let S := (fun x : qPart K => ((x : qbar) : ℂ)) '' (s : Set (qPart K))
     have hS : S.Finite := s.finite_toSet.image _
@@ -332,8 +333,10 @@ theorem denseRange_qbar : DenseRange ι := by
 
 theorem resQ_injective : Function.Injective (resQ ι) := by
   intro g h e
-  refine AlgEquiv.ext fun x => (denseRange_qbar ι).induction_on x
-    (isClosed_eq (continuous_const_smul g) (continuous_const_smul h)) ?_
+  have hc (g : GQp p) : Continuous fun x : Qpbar p => g x := by
+    simpa only [AlgEquiv.smul_def] using
+      (continuous_const_smul g : Continuous fun x : Qpbar p => g • x)
+  refine AlgEquiv.ext fun x => (denseRange_qbar ι).induction_on x (isClosed_eq (hc g) (hc h)) ?_
   show ∀ x : qbar, g (ι x) = h (ι x)
   intro x; rw [← resQ_apply, ← resQ_apply, e]
 

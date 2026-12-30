@@ -80,8 +80,8 @@ noncomputable def cycM_quot_equiv (m n : ℕ) :
     (Polynomial.mapEquiv (Int.quotientSpanNatEquivZMod n)) ?_
   rw [Ideal.map_span, Set.image_singleton]
   congr 2
-  simp only [RingEquiv.coe_toRingHom, Polynomial.mapEquiv_apply,
-    map_cyclotomic]
+  change _ = Polynomial.mapEquiv (Int.quotientSpanNatEquivZMod n) _
+  simp only [Polynomial.mapEquiv_apply, map_cyclotomic]
 
 /-- **Vectors of length `m = (p−1)p^(k−1)`**: the power basis
 `1, ζ, …, ζ^(m−1)` of `CycModN (p^k) n`. -/

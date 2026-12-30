@@ -405,7 +405,7 @@ noncomputable def airyCubeQ : ℝ :=
   ∫ t in Ioi (0 : ℝ), Real.exp (-t ^ 3 / 4) * (π / t) ^ (1 / 2 : ℝ) / (2 * π)
 
 theorem lowerOmega_cube : lowerOmega ^ 3 = -1 := by
-  rw [lowerOmega_eq, ← Complex.exp_nat_mul,
+  rw [lowerOmega_eq, ← Complex.exp_natCast_mul,
     show ((3 : ℕ) : ℂ) * -(π * I / 3) = -(π * I) by push_cast; ring, Complex.exp_neg,
     Complex.exp_pi_mul_I]
   norm_num
@@ -431,7 +431,7 @@ theorem cpow_half_neg_ray {r : ℝ} (hr : 0 < r) :
   have hω0 : lowerOmega ≠ 0 := by
     intro h; have := norm_lowerOmega; rw [h, norm_zero] at this; norm_num at this
   have hω2 : lowerOmega ^ 2 = cexp (-(2 * π * I / 3)) := by
-    rw [lowerOmega_eq, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
+    rw [lowerOmega_eq, ← Complex.exp_natCast_mul]; congr 1; push_cast; ring
   have e1 : (π : ℂ) / (0 - r * lowerOmega) = ((π / r : ℝ) : ℂ) * lowerOmega ^ 2 := by
     have h3 := lowerOmega_cube
     have hr' : (r : ℂ) ≠ 0 := ofReal_ne_zero.2 hr.ne'

@@ -57,7 +57,7 @@ theorem digitPhase_congr (n : ℕ) {z w : ℂ} (h : exp z = exp w) :
   congr 1
   funext i
   unfold digitPulse
-  have aux (u : ℂ) (m : ℕ) : exp (u * m) = exp u ^ m := by rw [mul_comm, exp_nat_mul]
+  have aux (u : ℂ) (m : ℕ) : exp (u * m) = exp u ^ m := by rw [mul_comm, exp_natCast_mul]
   split <;> simp only [exp_neg, aux, h]
 
 /-- At the point tick, the digit phase is a masked shear by this same digit. -/

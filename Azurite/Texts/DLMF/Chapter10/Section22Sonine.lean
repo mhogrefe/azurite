@@ -58,7 +58,7 @@ theorem sonine_scalar (μ ν : ℂ) {z : ℂ} (hz : z ≠ 0) :
   have h1 : z ^ (-ν - 1) * z ^ (ν + 1) = 1 := by
     rw [← cpow_add _ _ hz]; simp
   have h2 : (2 : ℂ) ^ ν * ((1 / 2 : ℝ) : ℂ) ^ ν = 1 := by
-    rw [show (2 : ℂ) = ((2 : ℝ) : ℂ) by norm_num, ← mul_cpow_ofReal_nonneg (by norm_num) (by norm_num)]
+    rw [show (2 : ℂ) = ((2 : ℝ) : ℂ) by norm_num, ← ofReal_mul_cpow (by norm_num)]
     norm_num
   rw [h3]
   linear_combination (1 / 2 * (1 / 2 * z) ^ μ * (z ^ (-ν - 1) * z ^ (ν + 1))) * h2 +

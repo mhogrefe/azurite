@@ -122,7 +122,7 @@ theorem integral_zetaIntegrand (j : ℕ) :
     have hr0 : 0 ≤ r := (Real.exp_pos _).le
     have hr1 : r < 1 := by linarith [one_sub_exp_pos ht']
     have hterm : ∀ k : ℕ, F k t = t ^ n * r * r ^ k := fun k => by
-      rw [mul_assoc, ← pow_succ', ← Real.exp_nat_mul]
+      rw [mul_assoc, ← pow_succ', ← Real.exp_natCast_mul]
       simp only [hF]
       congr 2
       push_cast

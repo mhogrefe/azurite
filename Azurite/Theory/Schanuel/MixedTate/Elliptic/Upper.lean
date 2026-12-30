@@ -300,7 +300,7 @@ lemma ex_sub (z t : ℂ) : ex (z-t) = ex z / ex t := by
 @[simp] lemma ex_ne (z : ℂ) : ex z ≠ 0 := Complex.exp_ne_zero _
 
 lemma ex_nat (n : ℕ) (z : ℂ) : ex (n*z) = ex z ^ n := by
-  simp [ex, mul_left_comm ω, Complex.exp_nat_mul]
+  simp [ex, mul_left_comm ω, Complex.exp_natCast_mul]
 
 lemma ex_eq_one : ex z = 1 ↔ ∃ n : ℤ, z = n := by
   rw [ex, Complex.exp_eq_one_iff]

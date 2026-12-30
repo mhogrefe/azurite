@@ -276,7 +276,7 @@ theorem exp_neg_two_mul_div_sq {w : ℝ} (hw : 0 < w) :
   have hy0 : 0 < y := Real.exp_pos _
   have hy1 : y < 1 := Real.exp_lt_one_iff.2 (by linarith)
   have h2 : Real.exp (-(2 * w)) = y ^ 2 := by
-    rw [hy, ← Real.exp_nat_mul]; ring_nf
+    rw [hy, ← Real.exp_natCast_mul]; ring_nf
   have hs : Real.sinh w = (y⁻¹ - y) / 2 := by
     rw [Real.sinh_eq, hy, Real.exp_neg, inv_inv]
   have hy2 : 1 - y ^ 2 ≠ 0 := by nlinarith

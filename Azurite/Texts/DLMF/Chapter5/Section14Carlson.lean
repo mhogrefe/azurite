@@ -575,7 +575,7 @@ theorem carlson {f : ℂ → ℂ} {δ : ℝ} (hδ : 0 < δ) (hf : Differentiable
           Real.exp (-κ * ((x + 1) * Real.log (x + 1)))) := by
           rw [norm_carlsonE_real κ hx]; gcongr
       _ = A' * Real.exp (T x) := by
-          rw [← Real.exp_nat_mul]
+          rw [← Real.exp_natCast_mul]
           simp only [T]
           rw [show A' * Real.exp ((N + B') * x - κ * ((x + 1) * Real.log (x + 1))) =
             A' * (Real.exp (N * x) * Real.exp (B' * x) *

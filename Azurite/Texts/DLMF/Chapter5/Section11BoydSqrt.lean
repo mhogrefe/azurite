@@ -359,7 +359,7 @@ theorem zeta_le_of_four_le {j : ℕ} (hj : 2 ≤ j) : (riemannZeta (j + 2)).re �
 theorem exp_five_eighths_lt : Real.exp (5 / 8) < 1.9 := by
   have h1 := Real.exp_one_lt_d9
   have h8 : Real.exp (5 / 8) ^ 8 = Real.exp 1 ^ 5 := by
-    rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]; norm_num
+    rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul]; norm_num
   have h5 : Real.exp 1 ^ 5 < (2.7182818286 : ℝ) ^ 5 :=
     pow_lt_pow_left₀ h1 (Real.exp_pos 1).le (by norm_num)
   have h : Real.exp (5 / 8) ^ 8 < (1.9 : ℝ) ^ 8 := by
@@ -393,7 +393,7 @@ theorem zeta_mul_le {j : ℕ} (hj : 1 ≤ j) :
     have hKpos : (0 : ℝ) < (j : ℝ) + 2 := by positivity
     have hae : a ≤ Real.exp (1 / (2 * ((j : ℝ) + 2))) := by
       have hsq : Real.exp (1 / (2 * ((j : ℝ) + 2))) ^ 2 = Real.exp (1 / ((j : ℝ) + 2)) := by
-        rw [← Real.exp_nat_mul]; congr 1; push_cast; field_simp
+        rw [← Real.exp_natCast_mul]; congr 1; push_cast; field_simp
       have := Real.add_one_le_exp (1 / ((j : ℝ) + 2))
       calc a = Real.sqrt (1 + 1 / ((j : ℝ) + 2)) := ha
         _ ≤ Real.sqrt (Real.exp (1 / (2 * ((j : ℝ) + 2))) ^ 2) :=
@@ -401,7 +401,7 @@ theorem zeta_mul_le {j : ℕ} (hj : 1 ≤ j) :
         _ = _ := Real.sqrt_sq (Real.exp_pos _).le
     have hpow : a ^ (j + 3) ≤ Real.exp (5 / 8) := by
       refine (pow_le_pow_left₀ (by linarith) hae _).trans ?_
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       gcongr
       push_cast
       rw [show ((j : ℝ) + 3) * (1 / (2 * ((j : ℝ) + 2))) = ((j : ℝ) + 3) / (2 * ((j : ℝ) + 2)) by

@@ -18,7 +18,7 @@ public import Mathlib.Algebra.MvPolynomial.Monad
 @[expose] public section
 
 /-!
-# Equivalence: `AzMvPolynomial.bind₁` ↔ `MvPolynomial.bind₁`
+# Equivalence: `AzMvPolynomial.bind₁` ↔ `MvPolynomial.aeval`
 -/
 
 namespace Azurite
@@ -140,11 +140,12 @@ theorem toMvPoly_monicBind₁  (m : MonicMonomial n ord)
 theorem toMvPoly_monomial_bind₁  (m : Monomial n R ord)
     (f : Fin n → AzMvPolynomial n R ord) :
     toMvPoly (m.bind₁ f) =
-    (MvPolynomial.bind₁ (fun v => toMvPoly (f v))) m.toMvPoly := by
+    (MvPolynomial.aeval (fun v => toMvPoly (f v))) m.toMvPoly := by
   show toMvPoly (m.coeff.val • m.monic.bind₁ f) = _
   have hsmul := toMvPoly_smul m.coeff.val (m.monic.bind₁ f)
   rw [hsmul, toMvPoly_monicBind₁ , Algebra.smul_def, MvPolynomial.algebraMap_eq,
-      Monomial.toMvPoly, MvPolynomial.bind₁_monomial]
+      Monomial.toMvPoly, MvPolynomial.aeval_monomial, MvPolynomial.algebraMap_eq]
+  rfl
 
 -- ═══════════════════════════════════════════════════════════════════
 -- Full AzMvPolynomial.bind₁
@@ -167,7 +168,7 @@ private theorem toMvPoly_foldl_bind₁
 @[simp] theorem toMvPoly_bind₁  (p : AzMvPolynomial n R ord)
     (f : Fin n → AzMvPolynomial n R ord) :
     toMvPoly (p.bind₁ f) =
-    (MvPolynomial.bind₁ (fun v => toMvPoly (f v))) (toMvPoly p) := by
+    (MvPolynomial.aeval (fun v => toMvPoly (f v))) (toMvPoly p) := by
   show toMvPoly (p.terms.foldl (fun acc m => acc + m.bind₁ f) 0) = _
   rw [← Array.foldl_toList, toMvPoly_foldl_bind₁ ]
   have hzero : toMvPoly (0 : AzMvPolynomial n R ord) = (0 : MvPolynomial (Fin n) R) :=
@@ -175,7 +176,7 @@ private theorem toMvPoly_foldl_bind₁
   rw [hzero, zero_add]
   simp only [toMvPoly_monomial_bind₁ ]
   rw [toMvPoly_eq_list_sum]
-  have := map_list_sum (MvPolynomial.bind₁ (fun v => toMvPoly (f v)))
+  have := map_list_sum (MvPolynomial.aeval (fun v => toMvPoly (f v)))
             (p.terms.toList.map Monomial.toMvPoly)
   rw [List.map_map] at this
   simp only [Function.comp_def] at this
@@ -185,7 +186,7 @@ private theorem toMvPoly_foldl_bind₁
     (g : Fin n → MvPolynomial (Fin n) R) :
     (AzMvPolynomial.ofMvPoly p : AzMvPolynomial n R ord).bind₁
       (fun v => AzMvPolynomial.ofMvPoly (g v)) =
-    AzMvPolynomial.ofMvPoly ((MvPolynomial.bind₁ g) p) :=
+    AzMvPolynomial.ofMvPoly ((MvPolynomial.aeval g) p) :=
   toMvPoly_injective (by rw [toMvPoly_bind₁ ]; simp only [toMvPoly_ofMvPoly])
 
 end Azurite

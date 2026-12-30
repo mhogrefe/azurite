@@ -219,7 +219,7 @@ theorem abs_gdArg_sub_le {x : ℝ} (hx : 0 < x) (y : ℝ) : |gdArg x y - Real.pi
   · unfold gdArg
     have e : (⟨0, Real.sinh x⟩ : ℂ) = ((Real.sinh x : ℝ) : ℂ) * I := by
       apply Complex.ext <;> simp only [mul_re, I_re, I_im, mul_im, ofReal_re, ofReal_im] <;> ring
-    rw [h, e, arg_real_mul _ hs, arg_I, sub_self, abs_zero]
+    rw [h, e, arg_ofReal_mul hs _, arg_I, sub_self, abs_zero]
     positivity
   · rw [gdArg_of_cos_pos h]; exact key h (Real.cos_le_one y)
 

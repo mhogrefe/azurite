@@ -147,7 +147,7 @@ theorem lencl_cbrt {lo hi : AzBigExpFloat} {lam : ℝ} {w : ℕ} [NeZero w]
       _ = realCbrt l * Real.exp (lam / 3) := by
           refine realCbrt_eq_of_pow_three
             (mul_nonneg (realCbrt_nonneg p.le) (Real.exp_pos _).le) ?_
-          rw [mul_pow, realCbrt_pow_three, ← Real.exp_nat_mul]
+          rw [mul_pow, realCbrt_pow_three, ← Real.exp_natCast_mul]
           congr 2
           push_cast
           ring

@@ -62,9 +62,10 @@ lemma exists_residue_injective [IsDomain R] [Algebra k R] (f : R →ₐ[k] A)
     (hf : Function.Injective f) :
     ∃ (p : Ideal A) (_ : p.IsPrime),
       Function.Injective ((IsScalarTower.toAlgHom k A p.ResidueField).comp f) := by
-  obtain ⟨p, -, hp, h⟩ := Ideal.exists_ideal_comap_le_prime (f := f) ⊥ ⊥
-    ((RingHom.injective_iff_ker_eq_bot f).mp hf).le
-  refine ⟨p, hp, (RingHom.injective_iff_ker_eq_bot _).mpr
+  obtain ⟨p, -, hp, h⟩ := Ideal.exists_ideal_comap_le_prime (f := f.toRingHom) ⊥ ⊥
+    ((RingHom.injective_iff_ker_eq_bot f.toRingHom).mp hf).le
+  refine ⟨p, hp, (RingHom.injective_iff_ker_eq_bot
+    ((IsScalarTower.toAlgHom k A p.ResidueField).comp f).toRingHom).mpr
     (le_bot_iff.mp fun x hx => h (show f x ∈ p from Ideal.algebraMap_residueField_eq_zero.mp hx))⟩
 
 lemma algebraic_of_D_zero [CharZero k] {x : A} (h : D k A x = 0) :

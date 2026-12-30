@@ -61,7 +61,7 @@ variable [Fintype p]
 omit [Fintype m] in
 lemma range_le_iff_rank (M : Matrix m n K) (N : Matrix m p K) :
     M.mulVecLin.range ≤ N.mulVecLin.range ↔ (M.fromCols N).rank ≤ N.rank := by
-  rw [rank, rank, range_fromCols]
+  rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin, range_fromCols]
   constructor
   · intro h
     exact Submodule.finrank_mono (sup_le h le_rfl)
@@ -81,7 +81,7 @@ omit [Fintype m] in
 lemma injective_mulVec_iff_rank (M : Matrix m n K) :
     Function.Injective M.mulVec ↔ M.rank = Fintype.card n := by
   change Function.Injective M.mulVecLin ↔ _
-  rw [← LinearMap.ker_eq_bot, ← Submodule.finrank_eq_zero, rank]
+  rw [← LinearMap.ker_eq_bot, ← Submodule.finrank_eq_zero, ← finrank_range_mulVecLin]
   have h := M.mulVecLin.finrank_range_add_finrank_ker
   rw [Module.finrank_pi] at h
   omega
@@ -89,7 +89,7 @@ lemma injective_mulVec_iff_rank (M : Matrix m n K) :
 lemma surjective_mulVec_iff_rank (M : Matrix m n K) :
     Function.Surjective M.mulVec ↔ M.rank = Fintype.card m := by
   change Function.Surjective M.mulVecLin ↔ _
-  rw [← LinearMap.range_eq_top, rank, ← Module.finrank_pi K]
+  rw [← LinearMap.range_eq_top, ← finrank_range_mulVecLin, ← Module.finrank_pi K]
   constructor
   · intro h; rw [h]; simp
   · exact Submodule.eq_top_of_finrank_eq
@@ -129,7 +129,8 @@ namespace Matrix
 lemma rank_add_rank_le_rank_mul_add_card {m n p K : Type*} [Field K] [Fintype n] [Fintype p]
     (M : Matrix m n K) (N : Matrix n p K) :
     M.rank + N.rank ≤ (M * N).rank + Fintype.card n := by
-  rw [rank, rank, rank, mulVecLin_mul, LinearMap.range_comp]
+  rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin, ← finrank_range_mulVecLin,
+    mulVecLin_mul, LinearMap.range_comp]
   have hp := M.mulVecLin.finrank_range_add_finrank_ker
   rw [Module.finrank_pi] at hp
   have hn := M.mulVecLin.finrank_map_add_finrank_inf_ker N.mulVecLin.range

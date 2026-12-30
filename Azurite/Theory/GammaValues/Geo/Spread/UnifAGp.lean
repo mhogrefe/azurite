@@ -19,6 +19,7 @@ module
 
 public import Azurite.Theory.GammaValues.Geo.Spread.AGp
 public import Azurite.Theory.GammaValues.MixedTate.AV.Cart
+public import Mathlib.Algebra.Group.Ext
 
 set_option linter.all false -- as in the upstream build
 

@@ -328,7 +328,7 @@ theorem exp_nine_pi_le (k : ℕ) : Real.exp (9 * Real.pi * k) ≤ (2 : ℝ) ^ (4
     Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right h1 (Nat.cast_nonneg k))
   refine h2.trans (le_of_eq ?_)
   rw [show 42 * Real.log 2 * (k : ℝ) = ((42 * k : ℕ) : ℝ) * Real.log 2 by push_cast; ring,
-    Real.exp_nat_mul, Real.exp_log (by norm_num)]
+    Real.exp_natCast_mul, Real.exp_log (by norm_num)]
 
 /-- The invariant `Z(X)`: `V(s, x, ξ) = 0` for `s < s₀`, `x ≤ X`. -/
 def Zero (y : ℕ × ℕ × ℕ → ℤ) (X : ℕ) : Prop :=

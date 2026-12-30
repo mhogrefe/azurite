@@ -357,7 +357,8 @@ theorem hasFDerivAt_dixonPhi (a : Fin (n + 1) → ℝ) (t : Fin n → ℝ) :
     rw [div_eq_inv_mul]
   · ext v
     simp only [ContinuousLinearMap.coe_comp, Function.comp_apply, ContinuousLinearMap.proj_apply,
-      LinearMap.coe_toContinuousLinearMap', Matrix.toLin'_apply, Matrix.mulVec, dotProduct,
+      LinearMap.coe_toContinuousLinearMap', Matrix.toLin'_apply', Matrix.mulVecLin_apply,
+      Matrix.mulVec, dotProduct,
       dixonJac, Matrix.of_apply, smul_apply, FunLike.coe_sum,
       Finset.sum_apply, neg_apply, smul_eq_mul, mul_sum]
     refine sum_congr rfl fun j _ => ?_
@@ -365,7 +366,8 @@ theorem hasFDerivAt_dixonPhi (a : Fin (n + 1) → ℝ) (t : Fin n → ℝ) :
 
 theorem det_dixonPhi' (a : Fin (n + 1) → ℝ) (t : Fin n → ℝ) :
     (LinearMap.toContinuousLinearMap (Matrix.toLin' (dixonJac a t))).det = (dixonJac a t).det := by
-  rw [LinearMap.det_toContinuousLinearMap, LinearMap.det_toLin']
+  rw [LinearMap.det_toContinuousLinearMap, Matrix.toLin'_apply',
+    Matrix.det_mulVecLin]
 
 theorem node_ne_point {a : Fin (n + 1) → ℝ} (ha : StrictAnti a) {t : Fin n → ℝ}
     (ht : t ∈ dixonRegion a) (i : Fin (n + 1)) (j : Fin n) : a i ≠ t j := by

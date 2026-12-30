@@ -179,7 +179,7 @@ theorem exp_le_twenty_four : Real.exp (63 / 20) ≤ 24 := by
   have h1 := Real.exp_one_lt_d9
   have h2 := Real.exp_bound_div_one_sub_of_interval (x := 3 / 20) (by norm_num) (by norm_num)
   have e : Real.exp (63 / 20) = Real.exp 1 ^ 3 * Real.exp (3 / 20) := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]
     norm_num
   rw [e]
   have h3 : Real.exp 1 ^ 3 ≤ 2.7182818286 ^ 3 :=
@@ -202,7 +202,7 @@ theorem eventually_lcm_cube_le : ∀ᶠ n : ℕ in atTop, (Nat.lcmUpto n : ℝ) 
         rw [mul_comm, Real.exp_mul, Real.exp_log hd]
         norm_cast
     _ ≤ Real.exp ((n : ℝ) * (63 / 20)) := Real.exp_le_exp.mpr (by linarith)
-    _ = Real.exp (63 / 20) ^ n := by rw [Real.exp_nat_mul]
+    _ = Real.exp (63 / 20) ^ n := by rw [Real.exp_natCast_mul]
     _ ≤ 24 ^ n := pow_le_pow_left₀ (Real.exp_pos _).le exp_le_twenty_four n
 
 /-! ### The theorem -/

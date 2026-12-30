@@ -64,7 +64,7 @@ theorem charPoly_coeff (P : Polynomial (PuiseuxSeries R)) (A B : ℕ × ℚ) (k 
       else 0 := by
   rw [charPoly, Polynomial.finsetSum_coeff]
   simp only [Polynomial.coeff_monomial_apply]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
 
 /-- The characteristic polynomial has degree at most `i_j = B.1`. -/
 theorem charPoly_natDegree_le (P : Polynomial (PuiseuxSeries R)) (A B : ℕ × ℚ) :

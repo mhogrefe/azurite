@@ -59,7 +59,7 @@ theorem eventually_sqrtP (h : UnifSetup a φ₀ 2 ρ P) :
   filter_upwards [h.eventually_local] with t ht
   obtain ⟨hP0, -, hL, hLd⟩ := ht
   refine ⟨(analyticAt_const.mul hL).cexp', ?_, ?_⟩
-  · rw [sqrtP, ← Complex.exp_nat_mul, ← exp_LogP hP0]
+  · rw [sqrtP, ← Complex.exp_natCast_mul, ← exp_LogP hP0]
     congr 1
     push_cast
     ring
@@ -385,7 +385,7 @@ theorem denom_eq (h : SaddlePoint p q γ γ' A B t₀ ω T P ω₀ ρ θ₁ θ�
         ← Real.rpow_mul (by norm_num)]
       norm_num,
     mul_pow, ← ofReal_pow, ← Real.rpow_natCast, ← Real.rpow_mul (norm_nonneg _),
-    ← Complex.exp_nat_mul]
+    ← Complex.exp_natCast_mul]
   push_cast
   ring_nf
 
