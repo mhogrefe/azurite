@@ -41,7 +41,9 @@ value; `gammaRat q p` and `reciprocalGammaRat q p` round to nearest.
   and one test of `roundingPossible` settles the rounding.  The test fails when a rounding
   boundary lies within `2` of `1/q` (say `q = 1/(2^200 + 1)` at 53 bits); then the value has
   to be known to about `|e|` bits beyond the precision, and the loop starts there.
-* **Everything else.**  Ziv's loop with the fuel of the float functions on the pieces of
+* **Everything else.**  Ziv's loop, backed by a termination certificate (`zivLoopBacked`,
+  `gammaRatApprox_cert_nonint`: `Γ(q)` is irrational at every rational that is not an integer,
+  `Azurite.irrational_gamma_rat`), on the pieces of
   `AzBigExpFloat/GammaBracket.lean`, the argument entering by enclosures of rationals: the roundings
   of `q` (or of `1 − q`, an exact rational, for `q < 0`) for the bracket of `ln Γ`, and those
   of `|q − k|`, `k` the integer nearest to `q`, for the sine of the reflection formula.
@@ -51,9 +53,8 @@ value; `gammaRat q p` and `reciprocalGammaRat q p` round to nearest.
   them a certified loop without fuel (`gammaRatCertified`), since `Γ(q)` is irrational there
   by Chudnovsky's theorem.
 
-The specifications `gammaRatPrecRound_eq_or` and `reciprocalGammaRatPrecRound_eq_or`
-("correctly rounded, or `NaN`") and `gammaRatPrecRound_eq_of_special`,
-`reciprocalGammaRatPrecRound_eq_of_special` ("correctly rounded") are in
+The specifications `gammaRatPrecRound_eq` and `reciprocalGammaRatPrecRound_eq` ("correctly
+rounded", at every rational: since 2026-12-30 no result depends on the fuel) are in
 `Equiv/GammaRat.lean`.
 -/
 
@@ -94,6 +95,10 @@ whose one-test path failed. -/
 def gammaRatStart (q : AzRat) (e : AzInt) (p : Nat) : Nat :=
   max 64 (p + 32 + (if gammaRatIsTiny q e p then e.abs.toNat else 0))
 
+/-- The first working precision is positive. -/
+theorem gammaRatStart_pos (q : AzRat) (e : AzInt) (p : Nat) : 0 < gammaRatStart q e p :=
+  lt_of_lt_of_le (by decide) (Nat.le_max_left 64 _)
+
 /-- Is `q = 1/d`? -/
 def isUnitFraction (q : AzRat) (d : Nat) : Bool :=
   q.sign && decide (q.num = 1) && decide (q.den = AzNat.ofNat d)
@@ -107,8 +112,9 @@ def gammaRatCertified (recip : Bool) (q : AzRat) (hc : gammaRatSpecial q = true)
 
 /-- **`Γ(q)` with the fuel of its Ziv loop as an argument**: `Γ(q)` rounded to precision `p`
 with `mode`, and the comparison with the exact value (`(nan, .eq)` at the poles, for `p = 0`
-unless the value is `+∞`, or if the fuel runs out).  The specification is
-`gammaRatPrecRoundFuel_zivSpec` (`Equiv/GammaRat.lean`).
+unless the value is `+∞`).  The result does not depend on the fuel
+(`gammaRatPrecRoundFuel_eq`, `Equiv/GammaRat.lean`): the fuel loop of the last branch is
+backed by a certified loop.
 
 * **The denominators `2, 3, 4, 6`** (`gammaRatSpecial`) go through `√π` and the AGM constants
   `Γ(1/4)`, `Γ(1/3)` (`gammaSpecialFast?`, `AzBigExpFloat/GammaSpecial.lean`).  There `Γ(q)` is
@@ -136,13 +142,14 @@ def gammaRatPrecRoundFuel (fuel : Nat) (q : AzRat) (p : Nat) (mode : RoundingMod
       let e := gammaRatExp q
       match gammaRatTiny? q e p mode with
       | some r => r
-      | none => zivLoop (gammaRatApprox false q e q.sign) p mode fuel (gammaRatStart q e p)
+      | none =>
+        zivLoopBacked (gammaRatApprox false q e q.sign) p mode fuel (gammaRatStart q e p)
+          (gammaRatApprox_cert_nonint false h0 hI e p mode _ (gammaRatStart_pos q e p))
 
 /-- `Γ(q)` rounded to precision `p` with `mode`, and the comparison with the exact value
-(`(nan, .eq)` at the poles, for `p = 0` unless the value is `+∞`, or if the fuel runs out):
-`gammaRatPrecRoundFuel` at the fuel `gammaFuel p`.  No fuel is involved at the integers and
-for the denominators `2, 3, 4, 6`, where the result is always the correctly rounded value
-(`gammaRatPrecRound_eq_of_special`, `gammaRatPrecRound_eq_of_den_one`). -/
+(`(nan, .eq)` at the poles and for `p = 0` unless the value is `+∞`):
+`gammaRatPrecRoundFuel` at the fuel `gammaFuel p`; always the correctly rounded value
+(`gammaRatPrecRound_eq`). -/
 def gammaRatPrecRound (q : AzRat) (p : Nat) (mode : RoundingMode) : AzBigExpFloat × Ordering :=
   gammaRatPrecRoundFuel (gammaFuel p) q p mode
 
@@ -150,8 +157,8 @@ def gammaRatPrecRound (q : AzRat) (p : Nat) (mode : RoundingMode) : AzBigExpFloa
 def gammaRat (q : AzRat) (p : Nat) : AzBigExpFloat := (gammaRatPrecRound q p .Nearest).1
 
 /-- **`1/Γ(q)` with the fuel of its Ziv loop as an argument** (`(nan, .eq)` for `p = 0`
-unless the value is `0`, or if the fuel runs out).  The branches are those of
-`gammaRatPrecRoundFuel`; the specification is `reciprocalGammaRatPrecRoundFuel_zivSpec`. -/
+unless the value is `0`).  The branches are those of `gammaRatPrecRoundFuel`; the result does
+not depend on the fuel (`reciprocalGammaRatPrecRoundFuel_eq`). -/
 def reciprocalGammaRatPrecRoundFuel (fuel : Nat) (q : AzRat) (p : Nat) (mode : RoundingMode) :
     AzBigExpFloat × Ordering :=
   if h0 : q.num = 0 then (zero, .eq)
@@ -172,12 +179,14 @@ def reciprocalGammaRatPrecRoundFuel (fuel : Nat) (q : AzRat) (p : Nat) (mode : R
       let e := gammaRatExp q
       match reciprocalGammaRatTiny? q e p mode with
       | some r => r
-      | none => zivLoop (gammaRatApprox true q e q.sign) p mode fuel (gammaRatStart q e p)
+      | none =>
+        zivLoopBacked (gammaRatApprox true q e q.sign) p mode fuel (gammaRatStart q e p)
+          (gammaRatApprox_cert_nonint true h0 hI e p mode _ (gammaRatStart_pos q e p))
 
 /-- `1/Γ(q)` rounded to precision `p` with `mode`, and the comparison with the exact value
-(`(nan, .eq)` for `p = 0` unless the value is `0`, or if the fuel runs out):
-`reciprocalGammaRatPrecRoundFuel` at the fuel `gammaFuel p`.  No fuel at the integers and for
-the denominators `2, 3, 4, 6`, as for `gammaRatPrecRound`. -/
+(`(nan, .eq)` for `p = 0` unless the value is `0`):
+`reciprocalGammaRatPrecRoundFuel` at the fuel `gammaFuel p`; always the correctly rounded
+value (`reciprocalGammaRatPrecRound_eq`). -/
 def reciprocalGammaRatPrecRound (q : AzRat) (p : Nat) (mode : RoundingMode) :
     AzBigExpFloat × Ordering :=
   reciprocalGammaRatPrecRoundFuel (gammaFuel p) q p mode

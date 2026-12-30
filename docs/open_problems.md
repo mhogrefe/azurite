@@ -15,7 +15,7 @@ the literature before work starts.
 | 1.1 | `γ` (Euler's constant) is irrational | `eulerGamma`; then, with 2.2, `ψ` at every rational | The classic.  Known: a rational `γ` has an astronomically large denominator (continued fraction), nothing more. |
 | 1.2 | `ln A` / `A` (Glaisher–Kinkelin) is irrational; equivalently `ζ′(−1)`, or `ζ′(2)/π²` given 1.1 and 1.3 | `glaisherKinkelin` | `ln A = 1/12 − ζ′(−1)`. |
 | 1.3 | `ln π` is irrational (**claimed proved 2026-12-12, §4**) | `lnGamma` at half-integers (`ln Γ(1/2) = ½ ln π`), `lnAbsGamma`, `lnBeta` at such arguments | Open although `π` is transcendental; follows from Schanuel. |
-| 1.4 | `Γ(a/q)` is irrational for a denominator `q ∉ {1, 2, 3, 4, 6}` (**possibly covered by a 2026-12-12 claim, §4**) | `gamma`, `reciprocalGamma`, `gammaRat` there; for floats this is every argument `k/8`, `k/16`, … | First cases `Γ(1/5)`, `Γ(1/8)`.  Known for `q = 5`: two of `π, Γ(1/5), Γ(2/5)` are algebraically independent, which does not settle `Γ(1/5)` alone.  The general statement is part of the Rohrlich–Lang conjecture. |
+| 1.4 | `Γ(a/q)` is irrational for a denominator `q ∉ {1, 2, 3, 4, 6}` (**settled for Azurite 2026-12-30: a kernel-checked proof is vendored, `Azurite.irrational_gamma_rat`, and `gamma`, `reciprocalGamma`, `gammaRat`, `reciprocalGammaRat` no longer depend on fuel anywhere: §5**) | `gamma`, `reciprocalGamma`, `gammaRat` there; for floats this is every argument `k/8`, `k/16`, … | First cases `Γ(1/5)`, `Γ(1/8)`.  Known for `q = 5`: two of `π, Γ(1/5), Γ(2/5)` are algebraically independent, which does not settle `Γ(1/5)` alone.  The general statement is part of the Rohrlich–Lang conjecture. |
 | 1.5 | `B(a, n)` at an integer `n` beyond the exact values (`n > 64`, or a long `a`) | `beta`, `betaRat`, `betaFloatRat` | **Everything else is settled (2026-12-03):** for `a`, `b` not integers the loop has no fuel (`betaSpecial`, `betaRatSpecial`) — `π / sin (π a)` times a rational when `a + b ∈ ℤ`, Schneider's theorem (2.3) otherwise.  At an integer argument the value is rational and may be a rounding boundary; this is a matter of computing it exactly, not an open problem. |
 | 1.6 | `Γ(x + y)/Γ(x)` and the Pochhammer family at non-integer `y` | `genPochhammer`, `genPochhammerRat`, falling factorials | Reduces to 1.4/1.5 in the rational case. |
 | 1.7 | `ψ(a/q)` is irrational | `digamma`, `digammaRat` | By Gauss's formula `ψ(a/q) = −γ − (elementary terms)`; needs 1.1 and 2.2.  Known: `ψ(a/q) + γ` is transcendental (2.2). |
@@ -91,7 +91,7 @@ What would follow, if the claims hold:
 | 1.8, even `n`, `q ≤ 2` | `ζ(5), ζ(7), …` irrational: `polygamma`/`polygammaRat` fuel-free at the positive integers and half-integers for every even `n`. | Yes (irrationality of every odd `ζ` value).  **Vendored and used 2026-12-29.** |
 | 1.8, even `n`, `q ∈ {3, 4, 6}` | `ψ⁽ⁿ⁾(a/q)` is a rational multiple of `ζ(n + 1)` plus an algebraic multiple of `π^(n+1)` (the characters mod `q` are trivial or odd), so the independence of `π` and `ζ(n + 1)` over `ℚ̄` makes it irrational.  This deduction is ours; **formalized 2026-12-29** (`Theory/Transcendental/PolygammaEven`, by the reflection and multiplication formulas instead of characters). | Independence of `π` and the odd `ζ` values: yes |
 | 2.2, 2.4, 2.6 | Baker's theorem, Gelfond–Schneider in general, and transcendence of `ln α` for algebraic `α ≠ 0, 1` all follow from the independence of logarithms (e.g. `a^b` algebraic would give the `ℚ̄`-linear relation `log(a^b) − b log a = 0`).  For 1.15 this covers `lnAbsQBeta`/`lnQBeta` at an integer argument, once a closed-form path exists. | Yes |
-| 1.4, 1.6 | The period conjecture for CM abelian varieties of Fermat type should give the Rohrlich–Lang statements; whether it isolates a single value such as `Γ(1/5)` has not been checked. | No |
+| 1.4, 1.6 | The period conjecture for CM abelian varieties of Fermat type should give the Rohrlich–Lang statements.  **A preprint now derives them, and they do isolate every single value; the single-value statement is formalized upstream and vendored here (2026-12-30): §5.** | The single values `Γ(a/q)`: yes |
 
 Not affected: 1.1 (`γ`, hence 1.7 and 1.10), 1.2 (`ln A`, `ζ′(−1)`), 1.8 for odd `n` (e.g.
 `ψ′(1/4) = π² + 8G` needs `1, π², G` linearly independent; Catalan's `G` is outside the multiple
@@ -124,3 +124,106 @@ small.  Only the statements and import lines were read.
 **When vendoring** (as for Catalan's constant, `Azurite/CatalanIrrational/`): port from Lean
 v4.34.1, pass the three-axiom check, and take first the odd-`ζ` irrationality and the `π`/odd-`ζ`
 independence (`polygamma`), then Schanuel (`ln Γ` at half-integers).
+
+## 5. Claimed proof of the Rohrlich–Lang conjecture (Goel, 2026-12-13) — conditional, unreviewed
+
+D. Goel, *The Rohrlich–Lang Conjecture Holds; Abelian and Mixed Tate Periods Are Disjoint*, Hexagon
+preprint [2612.01638](https://hexagonmath.org/2612.01638v2) (v1 2026-12-13; the current "v2" is the
+author's fifth TeX version, 2026-12-23).  Read 2026-12-30: the whole TeX source of v2 and the first
+40 % of v1 (the theorem statements are the same), through a fetch tool, so quotations should be checked
+against the source; none of the inputs was read.
+
+**The claim** (Theorem 1.2(1)).  For every `n ≥ 3`, with `Lₙ = ℚ̄(π, Γ(1/n), …, Γ((n−1)/n))`,
+
+* `trdeg_ℚ̄ Lₙ = 1 + φ(n)/2`;
+* the Gamma values at any `φ(n)/2` arguments whose classes form a `ℚ`-basis of the odd part of the
+  universal distribution of level `n` are algebraically independent over `ℚ̄(π)`;
+* the relations among the `Γ(a/n)` are generated by binomials from the reflection and multiplication
+  formulas **and their square roots** (`2·Sat(Rₙ) ⊆ Rₙ`): at `n = 12`,
+  `Γ(1/12) Γ(1/2) = c Γ(1/4) Γ(1/3)` with `c² = 2·3^(3/4) sin(5π/12)` is not in the ideal of the
+  formulas themselves.
+
+**What it gives for 1.4** (our deduction; the paper states no such corollary, only the sets
+`{π, Γ(1/5), Γ(2/5)}`, `{π, Γ(1/8), Γ(1/4)}`, `{π, Γ(1/3), Γ(1/4)}` and Chudnovsky's cases).  Every
+`Γ(a/n)` at a rational non-integer is transcendental:
+
+1. `Γ(x + 1) = x Γ(x)` reduces to `0 < a < n` in lowest terms; `n = 2` is `√π`.
+2. For `n ≥ 3` the class of `a/n` in the odd part is not `0`: a monomial `∏ Γ(aᵢ/n)^{mᵢ}` is in `ℚ̄ π^ℚ`
+   by the standard relations only if `∑ mᵢ (⟨u aᵢ/n⟩ − 1/2)` does not depend on the unit `u` mod `n`
+   (Koblitz–Ogus), and for a single `a/n` the units `u = ±1` give `⟨a/n⟩ = 1/2`, that is `n = 2`.
+3. So `a/n` extends to a basis, and `π`, `Γ(a/n)` are algebraically independent.
+
+Every non-integer float is `m/2^k`, so this would make **`gamma`, `reciprocalGamma`, `gammaRat`,
+`reciprocalGammaRat` fuel-free at every argument** (done 2026-12-30, see the end of this section), and
+with them 1.6 in the rational case.  It does not touch 1.11 (`ln Γ(a/q)`: Theorem 1.2(2), the linear disjointness of
+the Gamma field from the mixed Tate periods, is about `ζ` values and logarithms of algebraic numbers,
+not about `ln Γ`), 1.7 (`ψ`, `γ`), 1.10, or the complex functions (a part of `Γ(a + ib)` is no period
+of this kind).
+
+**How it is proved.**  A squeeze `1 + φ(n)/2 = dim MT(Aₙ) = trdeg ℚ̄(periods of Aₙ) ≤ trdeg Lₙ ≤ 1 + φ(n)/2`
+for `Aₙ` the product of the Jacobians of `y^d = x(1 − x)`, `3 ≤ d ∣ n`:
+
+| Step | Source |
+|---|---|
+| the periods of `Aₙ` are Beta values, so lie in `Lₙ`; `dim MT(Aₙ) = 1 + φ(n)/2` (CM theory, `L(1, χ) ≠ 0`) | classical (Gross–Rohrlich, Pohlmann, Yu) |
+| `trdeg Lₙ ≤ 1 + φ(n)/2` (universal distribution is free of rank `φ(n)`) | classical (Kubert, Lang) |
+| `trdeg(periods) ≤ dim MT` | Deligne 1982 |
+| **`trdeg(periods) ≥ dim MT`** — the period conjecture for these CM abelian varieties | **OpenAI, "Monodromy and algebraic relations among periods" (2026-12-11), Thm 7.3**, in `openai/math` (`preprints/…/paper.pdf`) |
+
+So for our purpose the whole content is the last line: the same release as §4, the result that its scope
+note **excludes from the Lean statements**.  The paper says its theorems are proved "building on the
+cited recent preprints" (v1: "assuming the cited unrefereed preprints").
+
+**Status.**  AI-generated ("None of this contribution has been checked and understood by any human", the
+record says); unrefereed; conditional on an unrefereed, unformalized input.  Lean: the paper reports 24
+checked statements, 13 unconditional and 11 conditional, and names as *not* formalized the monodromy and
+motivic inputs, the geometry of the curves, **the specialization to actual Gamma values**, and the step to
+all rationals; M. Kosters' Lean 4 formalization (`michielkosters/lean`, `Rohrlich/Main.lean`) is said to
+give the multiplicative conjecture up to a power and the transcendence degree *from the hypotheses of the
+OpenAI preprint*.  A second preprint (Z. Wang, arXiv:2612.21122) is said to derive the same formula.
+
+**Correction, same day: the Lean proof we need exists.**  Looking in the repositories instead of the
+papers: `openai/math` (commit 0364b3e, the one already used for §4) contains
+
+```lean
+theorem OAI.NumberTheory.Transcendence.Exponential.EP.GammaLabels.assembled : EP.GammaLabels
+-- structure GammaLabels : Prop where …
+--   gamma (x : ℚ) : (¬ ∃ n : ℤ, x = n) → Gamma x ∈ C ∧ mclass (Gamma x) ≠ 0 ∧ (the Galois labels)
+```
+
+(`Proofs/ExponentialIndependence.lean`; the structure in `Exponential/Fields/EPSpec.lean`).  `mclass t` is
+the class of `log t` modulo the logarithms of algebraic numbers, so `mclass (Γ(x)) ≠ 0` says that
+**`Γ(x)` is not algebraic, for every rational non-integer `x`** — item 1.4 outright, with no hypothesis
+argument.  Next to it: `EP.GammaApplications.assembled` (`Γ(x)` and `sin b`, `cos b`, `tan b` algebraically
+independent for a real algebraic `b ≠ 0`; `e^β` and `Γ(x)` dependent for at most one `x ∈ (0, 1)`),
+`EP.Labels.assembled` (the transcendence degree is the rank of the labels), `CMTheory.assembled`.  This is
+the CM case, by another route than the general period theorem that the scope note excludes; M. Kosters'
+`Rohrlich/` takes exactly these three declarations as hypotheses and derives the saturated Rohrlich
+statement and `trdeg = 1 + φ(N)/2`.  There is no Comparator challenge for them.
+
+**Vendored, 2026-12-30.**  The part of `openai/math` (commit 0364b3e) that `EP.GammaLabels.assembled`
+needs rests on 669 modules of `Azurite/Theory/OddZeta/` and 34 of `Azurite/Theory/Schanuel/` (§4), and
+on 482 further files, now in `Azurite/Theory/GammaValues/`, ported from Lean 4.34 to 4.36 (no statement changed; one instance body,
+`MixedTate/AV/Basic.lean`, and proof repairs), plus `Theory/GammaValues/Assembled.lean` with the 57
+assembly steps that upstream keeps in `Proofs/ExponentialIndependence.lean` (a file whose own import
+closure is 1551 modules, most of them for other theorems).  `#print axioms` gives `propext`,
+`Classical.choice`, `Quot.sound`.  The statement is about `Complex.Gamma ↑x` for `x : ℚ`, and
+`mclass t = 0 ↔ t ∈ ℚ̄` is a three-line lemma of the same tree, so there is no gap between it and
+
+```lean
+theorem Azurite.transcendental_gamma_rat (x : ℚ) (hx : ¬ ∃ n : ℤ, x = n) :
+    Transcendental ℚ (Complex.Gamma (x : ℂ))
+theorem Azurite.irrational_gamma_rat (q : ℚ) (hq : q.den ≠ 1) : Irrational (Real.Gamma (q : ℝ))
+```
+
+(`Theory/Transcendental/GammaRational.lean`).  As for §4: the kernel checks the proof; the manuscripts are
+AI-written and unreviewed, and there is no Comparator challenge for this statement.
+
+**Used.**  `gammaPrecRound`, `reciprocalGammaPrecRound`, `gammaRatPrecRound`, `reciprocalGammaRatPrecRound`
+are correctly rounded at every argument (`gammaPrecRound_eq`, `reciprocalGammaPrecRound_eq`,
+`gammaRatPrecRound_eq`, `reciprocalGammaRatPrecRound_eq`): the loop of the last branch is the fuel loop
+backed by a certified one (`gammaApprox_cert_nonint`, `gammaRatApprox_cert_nonint`).  The closed forms for
+the denominators 2, 3, 4, 6 stay, as the faster path.  Not yet used: 1.6 in the rational case (the
+Pochhammer family needs quotients `Γ(x + y)/Γ(x)`, which `EP.Labels.assembled` would give — its closure
+is larger), and the algebraic independence statements `EP.GammaApplications.assembled`.
+

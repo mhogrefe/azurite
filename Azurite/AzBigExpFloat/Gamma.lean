@@ -43,16 +43,16 @@ public import Azurite.AzBigExpFloat.Equiv.GammaCertificate
 * **Everything else.**  Ziv's loop on `gammaApprox` (`AzBigExpFloat/GammaBracket.lean`: the
   exponential of the bracket of `ln Γ`, and the reflection formula for `x < 0`), from
   `max 64 (p + 32)` bits.
-* **Fuel.**  The loops have fuel (`gammaFuel p`, the common `zivDefaultFuel`): a termination
-  certificate would need `Γ(x)` to be irrational at the float `x`, which is known only in
-  special cases.  The
-  specifications `gammaPrecRound_eq_or` and `reciprocalGammaPrecRound_eq_or`
-  (`Equiv/Gamma.lean`) are "correctly rounded, or `NaN`".
-* **No fuel at the quarter-integers** `x = n/4`, not integers (`gammaSpecial`): `Γ(x)` is
-  irrational there by Chudnovsky's theorem (`Azurite/Chudnovsky`), the brackets converge
-  (`Equiv/GammaWidth.lean`), and the loop is a certified one (`gammaApprox_cert`,
-  `Equiv/GammaCertificate.lean`).  The specifications `gammaPrecRound_eq_of_special` and
-  `reciprocalGammaPrecRound_eq_of_special` are "correctly rounded".  The values themselves
+* **No fuel is needed** (since 2026-12-30).  `Γ(x)` is transcendental at every rational `x`
+  that is not an integer (`Azurite.irrational_gamma_rat`,
+  `Theory/Transcendental/GammaRational.lean`: a vendored, kernel-checked proof), so at every
+  float that is not an integer the value is no rounding boundary, the brackets converge
+  (`Equiv/GammaWidth.lean`), and the loop has a termination certificate
+  (`gammaApprox_cert_nonint`, `Equiv/GammaCertificate.lean`).  The loop still takes the fuel
+  `gammaFuel p` first, so that the kernel can evaluate it, and is backed by the certified loop
+  (`zivLoopBacked`).  The specifications `gammaPrecRound_eq` and `reciprocalGammaPrecRound_eq`
+  (`Equiv/Gamma.lean`) are "correctly rounded", at every argument.
+* **The quarter-integers** `x = n/4`, not integers (`gammaSpecial`): the values
   come from `√π` and the AGM constant `Γ(1/4)` with an exact rational factor
   (`gammaSpecialFast?`, `AzBigExpFloat/GammaSpecial.lean`), which is 4 to 100 times faster; the
   certified loop is the fallback (a shift beyond `gammaIntBound p`, or the fuel of the AGM
@@ -69,10 +69,10 @@ def isQuarter (x : AzBigExpFloat) : Bool :=
   le x (one <<< AzInt.ofInt (-2)) && le (one <<< AzInt.ofInt (-2)) x
 
 /-- **`Γ(x)` with the fuel of its Ziv loop as an argument**: `Γ(x)` rounded to precision `p`
-with `mode`, and the comparison with the exact value (`(nan, .eq)` at the poles, for `p = 0`
-unless the value is `+∞`, or if the fuel runs out).  `gammaPrecRound` is this function at the
-fuel `gammaFuel p`; the specification (`gammaPrecRoundFuel_zivSpec`, `Equiv/Gamma.lean`) is
-stated for every fuel.
+with `mode`, and the comparison with the exact value (`(nan, .eq)` at the poles and for
+`p = 0` unless the value is `+∞`).  `gammaPrecRound` is this function at the fuel
+`gammaFuel p`; the result does not depend on the fuel (`gammaPrecRoundFuel_eq`,
+`Equiv/Gamma.lean`).
 
 * **Positive integers**: the exact factorial up to `gammaIntBound p`; beyond it `(n − 1)!` is
   no rounding boundary (its odd part has more than `p + 1` bits), so the loop is a certified
@@ -81,7 +81,8 @@ stated for every fuel.
   constants `√π` and `Γ(1/4)` (`gammaSpecialFast?`, `AzBigExpFloat/GammaSpecial.lean`).  There
   `Γ(x)` is irrational by Chudnovsky's theorem, so behind the constants stands a certified
   loop (`gammaApprox_cert`).
-* **Everything else**: the loop with fuel. -/
+* **Everything else**: the loop with fuel, backed by the certified loop (`zivLoopBacked`,
+  `gammaApprox_cert_nonint`): `Γ(x)` is irrational at every float that is not an integer. -/
 def gammaPrecRoundFuel (fuel : Nat) (x : AzBigExpFloat) (p : Nat) (mode : RoundingMode) :
     AzBigExpFloat × Ordering :=
   match x with
@@ -113,13 +114,13 @@ def gammaPrecRoundFuel (fuel : Nat) (x : AzBigExpFloat) (p : Nat) (mode : Roundi
           zivLoopCertified (gammaApprox false (finite s e q m hv) e s) p mode
             (max 64 (p + 32)) (gammaApprox_cert_int hv p hpole hsm hI mode _ (by omega))
         else
-          zivLoop (gammaApprox false (finite s e q m hv) e s) p mode fuel (max 64 (p + 32))
+          zivLoopBacked (gammaApprox false (finite s e q m hv) e s) p mode fuel (max 64 (p + 32))
+            (gammaApprox_cert_nonint false hv hI p mode _ (by omega))
 
 /-- `Γ(x)` rounded to precision `p` with `mode`, and the comparison with the exact value
-(`(nan, .eq)` at the poles, for `p = 0` unless the value is `+∞`, or if the fuel runs out):
-`gammaPrecRoundFuel` at the fuel `gammaFuel p`.  No fuel is involved at the integers and at
-the quarter-integers, where the result is always the correctly rounded value
-(`gammaPrecRound_eq_of_special`, `gammaPrecRound_eq_of_isInteger`). -/
+(`(nan, .eq)` at the poles and for `p = 0` unless the value is `+∞`): `gammaPrecRoundFuel` at
+the fuel `gammaFuel p`.  The result is always the correctly rounded value
+(`gammaPrecRound_eq`). -/
 def gammaPrecRound (x : AzBigExpFloat) (p : Nat) (mode : RoundingMode) : AzBigExpFloat × Ordering :=
   gammaPrecRoundFuel (gammaFuel p) x p mode
 
@@ -128,10 +129,10 @@ def gamma (x : AzBigExpFloat) : AzBigExpFloat := (gammaPrecRound x (x.precision?
 
 /-- **`1/Γ(x)` with the fuel of its Ziv loop as an argument**: `1/Γ(x)` rounded to precision
 `p` with `mode`, and the comparison with the exact value (`(nan, .eq)` for `p = 0` unless the
-value is `0`, or if the fuel runs out).  The branches are those of `gammaPrecRoundFuel`; at a
-positive integer beyond `gammaIntBound p` the value `1/(n − 1)!` is not dyadic, so the loop is a
-certified one (`gammaApprox_cert_int_recip`).  The specification is
-`reciprocalGammaPrecRoundFuel_zivSpec` (`Equiv/Gamma.lean`). -/
+value is `0`).  The branches are those of `gammaPrecRoundFuel`; at a positive integer beyond
+`gammaIntBound p` the value `1/(n − 1)!` is not dyadic, so the loop is a certified one
+(`gammaApprox_cert_int_recip`).  The result does not depend on the fuel
+(`reciprocalGammaPrecRoundFuel_eq`, `Equiv/Gamma.lean`). -/
 def reciprocalGammaPrecRoundFuel (fuel : Nat) (x : AzBigExpFloat) (p : Nat) (mode : RoundingMode) :
     AzBigExpFloat × Ordering :=
   match x with
@@ -163,12 +164,13 @@ def reciprocalGammaPrecRoundFuel (fuel : Nat) (x : AzBigExpFloat) (p : Nat) (mod
           zivLoopCertified (gammaApprox true (finite s e q m hv) e s) p mode
             (max 64 (p + 32)) (gammaApprox_cert_int_recip hv p hpole hsm hI mode _ (by omega))
         else
-          zivLoop (gammaApprox true (finite s e q m hv) e s) p mode fuel (max 64 (p + 32))
+          zivLoopBacked (gammaApprox true (finite s e q m hv) e s) p mode fuel (max 64 (p + 32))
+            (gammaApprox_cert_nonint true hv hI p mode _ (by omega))
 
 /-- `1/Γ(x)` rounded to precision `p` with `mode`, and the comparison with the exact value
-(`(nan, .eq)` for `p = 0` unless the value is `0`, or if the fuel runs out):
-`reciprocalGammaPrecRoundFuel` at the fuel `gammaFuel p`.  No fuel is involved at the integers
-and at the quarter-integers (`gammaSpecial`), as for `gammaPrecRound`. -/
+(`(nan, .eq)` for `p = 0` unless the value is `0`): `reciprocalGammaPrecRoundFuel` at the fuel
+`gammaFuel p`.  The result is always the correctly rounded value
+(`reciprocalGammaPrecRound_eq`). -/
 def reciprocalGammaPrecRound (x : AzBigExpFloat) (p : Nat) (mode : RoundingMode) :
     AzBigExpFloat × Ordering :=
   reciprocalGammaPrecRoundFuel (gammaFuel p) x p mode

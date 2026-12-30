@@ -136,15 +136,6 @@ theorem betaSpecial_spec {a b : AzBigExpFloat} (hc : betaSpecial a b = true) :
   obtain ⟨bv, hb⟩ := exists_toVal_of_isFinite hfb
   exact ⟨av, bv, ha, hb, by simp [hia], by simp [hib]⟩
 
-/-- A float that is not an integer is a rational with a denominator other than `1`. -/
-theorem exists_rat_den_ne_one {x : AzBigExpFloat} {xv : ℝ} (hx : x.toVal = some (xv : EReal))
-    (hni : ¬ isInteger x = true) : ∃ q : ℚ, xv = q ∧ q.den ≠ 1 := by
-  obtain ⟨q, hq⟩ := exists_rat_of_toVal hx
-  refine ⟨q, hq, fun h1 => hni ((isInteger_iff_of_toVal hx).mpr ⟨q.num, ?_⟩)⟩
-  rw [hq]
-  have := Rat.intCast_num_of_den_eq_one h1
-  exact_mod_cast this.symm
-
 /-- **`B(a, b)` is irrational at the arguments recognized by `betaSpecial`**, off its
 zeros: a rational multiple of `π / sin (π a)` when `a + b` is an integer, and transcendental
 by Schneider's theorem otherwise. -/

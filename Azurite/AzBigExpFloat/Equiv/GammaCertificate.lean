@@ -14,6 +14,8 @@ public import Azurite.AzBigExpFloat.Equiv.LogBaseExact
 public import Azurite.AzNat.Equiv.Compare
 public import Azurite.AzBigExpFloat.Equiv.RoundToInteger
 public import Azurite.Theory.Chudnovsky.GammaValues
+public import Azurite.Theory.Transcendental.GammaRational
+public import Azurite.AzBigExpFloat.Equiv.Ln2Bracket
 public import Azurite.AzBigExpFloat.Equiv.PowBracket
 public import Mathlib.Data.Nat.Multiplicity
 
@@ -30,6 +32,14 @@ of `gammaPrecRound`, `reciprocalGammaPrecRound`, `gammaRatPrecRound` and
 
 * `gammaSpecial_spec`, `gammaApprox_cert`: floats `n/4` that are not integers.
 * `gammaRatSpecial_spec`, `gammaRatApprox_cert`: rationals with denominator `2, 3, 4, 6`.
+
+Since 2026-12-30 the same holds at **every** rational that is not an integer, by the
+transcendence of `Γ` there (`Azurite.irrational_gamma_rat`,
+`Theory/Transcendental/GammaRational.lean`):
+
+* `irrational_gammaVal_rat`, `irrational_gammaVal_float`: the values are irrational.
+* `gammaApprox_cert_nonint`: every float that is not an integer.
+* `gammaRatApprox_cert_nonint`: every rational that is not an integer.
 -/
 
 namespace Azurite.AzBigExpFloat
@@ -345,5 +355,65 @@ theorem gammaRatApprox_cert_int (recip : Bool) {q : AzRat} {p : ℕ} [NeZero p] 
   rw [hval] at hconv
   exact hconv.exists_isSome (gammaVal_int_ne_zero recip n) p
     (gammaVal_int_not_boundary recip p hn) mode w₀ hw₀
+
+/-! ### Every rational that is not an integer -/
+
+/-- `Γ(q)` and `1/Γ(q)` are irrational for a rational `q` that is not an integer. -/
+theorem irrational_gammaVal_rat (recip : Bool) (q : ℚ) (hden : q.den ≠ 1) :
+    Irrational (gammaVal recip (q : ℝ)) := by
+  have h := Azurite.irrational_gamma_rat q hden
+  unfold gammaVal
+  cases recip
+  · simpa using h
+  · simpa using h.inv
+
+/-- A float that is not an integer is a rational with a denominator other than `1`. -/
+theorem exists_rat_den_ne_one {x : AzBigExpFloat} {xv : ℝ} (hx : x.toVal = some (xv : EReal))
+    (hni : ¬ isInteger x = true) : ∃ q : ℚ, xv = q ∧ q.den ≠ 1 := by
+  obtain ⟨q, hq⟩ := exists_rat_of_toVal hx
+  refine ⟨q, hq, fun h1 => hni ((isInteger_iff_of_toVal hx).mpr ⟨q.num, ?_⟩)⟩
+  rw [hq]
+  have := Rat.intCast_num_of_den_eq_one h1
+  exact_mod_cast this.symm
+
+/-- `Γ(x)` and `1/Γ(x)` are irrational at a float `x` that is not an integer. -/
+theorem irrational_gammaVal_float (recip : Bool) {x : AzBigExpFloat} {xv : ℝ}
+    (hx : x.toVal = some (xv : EReal)) (hni : ¬ isInteger x = true) :
+    Irrational (gammaVal recip xv) := by
+  obtain ⟨q, hq, hden⟩ := exists_rat_den_ne_one hx hni
+  rw [hq]
+  exact irrational_gammaVal_rat recip q hden
+
+/-- **The Ziv certificate of `Γ(x)` and `1/Γ(x)` at a float `x` that is not an integer.** -/
+theorem gammaApprox_cert_nonint (recip : Bool) {s : Bool} {e : AzInt} {q : ℕ} {m : AzNat}
+    (hv : FiniteValid q m) (hI : ¬ isInteger (finite s e q m hv) = true) (p : ℕ) [NeZero p]
+    (mode : RoundingMode) (w₀ : ℕ) (hw₀ : 0 < w₀) :
+    ∃ f : ℕ, (roundingPossible (gammaApprox recip (finite s e q m hv) e s (w₀ * 2 ^ f)).1
+      (gammaApprox recip (finite s e q m hv) e s (w₀ * 2 ^ f)).2 p mode).isSome = true := by
+  have hx := toVal_finite s e q m hv
+  exact gammaApprox_isSome_exists recip hx e
+    (fun hs => by subst hs; exact finiteVal_true_pos e hv)
+    (fun hs => by
+      subst hs
+      exact ⟨finiteVal_false_neg e hv, fun k hk =>
+        hI ((isInteger_finite false e hv).mpr ⟨k, hk⟩)⟩)
+    (irrational_gammaVal_float recip hx hI) p mode w₀ hw₀
+
+/-- The denominator of the value of a rational that is not an integer is not `1`. -/
+theorem toRat_den_ne_one {q : AzRat} (hI : ¬ q.den = 1) : (AzRat.toRat q).den ≠ 1 := fun h =>
+  hI (AzNat.toNat_injective (by
+    have : q.den.toNat = 1 := h
+    rw [this, AzNat.toNat_one]))
+
+/-- **The Ziv certificate of `Γ(q)` and `1/Γ(q)` at a rational `q` that is not an
+integer.** -/
+theorem gammaRatApprox_cert_nonint (recip : Bool) {q : AzRat} (h0 : q.num ≠ 0)
+    (hI : ¬ q.den = 1) (e : AzInt) (p : ℕ) [NeZero p] (mode : RoundingMode) (w₀ : ℕ)
+    (hw₀ : 0 < w₀) :
+    ∃ f : ℕ, (roundingPossible (gammaRatApprox recip q e q.sign (w₀ * 2 ^ f)).1
+      (gammaRatApprox recip q e q.sign (w₀ * 2 ^ f)).2 p mode).isSome = true :=
+  gammaRatApprox_isSome_exists recip q e (fun hs => (toRat_sign_iff q h0).mp hs)
+    (fun hs => ⟨toRat_neg_of_sign_false q h0 hs, ne_int_of_den_ne_one (toRat_den_ne_one hI)⟩)
+    (irrational_gammaVal_rat recip _ (toRat_den_ne_one hI)) p mode w₀ hw₀
 
 end Azurite.AzBigExpFloat

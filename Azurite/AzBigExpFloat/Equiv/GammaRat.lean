@@ -189,6 +189,23 @@ theorem gammaRat_zivLoop (recip : Bool) (q : AzRat) (h0 : q.num ≠ 0) (e : AzIn
           (fun hs => toRat_neg_of_sign_false q h0 hs) hw hc) w p mode)
       _ _ (le_max_left _ _) hz
 
+/-- **The backed loop at a rational that is not an integer** gives the correctly rounded
+value: `Γ(q)` is irrational there. -/
+theorem gammaRatBacked_eq (recip : Bool) (q : AzRat) (h0 : q.num ≠ 0) (hI : ¬ q.den = 1)
+    (p : ℕ) [NeZero p] (mode : RoundingMode) (fuel : ℕ)
+    (h : ∃ f : ℕ, (roundingPossible
+      (gammaRatApprox recip q (gammaRatExp q) q.sign
+        (gammaRatStart q (gammaRatExp q) p * 2 ^ f)).1
+      (gammaRatApprox recip q (gammaRatExp q) q.sign
+        (gammaRatStart q (gammaRatExp q) p * 2 ^ f)).2 p mode).isSome = true) :
+    zivLoopBacked (gammaRatApprox recip q (gammaRatExp q) q.sign) p mode fuel
+        (gammaRatStart q (gammaRatExp q) p) h
+      = roundVal p mode (some ((gammaVal recip ((AzRat.toRat q : ℚ) : ℝ) : ℝ) : EReal)) :=
+  zivLoopBacked_eq p mode _
+    (not_mem_floatSet_of_irrational p (irrational_gammaVal_rat recip _ (toRat_den_ne_one hI)))
+    64 (fun w hw => gammaRatApprox_valid recip q h0 _ p mode w hw) fuel _ (le_max_left _ _)
+    (gammaRatStart_pos q _ p) h
+
 /-- `isUnitFraction` recognizes `1/d`. -/
 theorem isUnitFraction_spec {q : AzRat} {d : ℕ} (h : isUnitFraction q d = true) :
     ((AzRat.toRat q : ℚ) : ℝ) = 1 / d := by
@@ -265,40 +282,33 @@ theorem gammaRatCertInt_eq (recip : Bool) {q : AzRat} {p : ℕ} [NeZero p] (h0 :
   rw [hval]
   exact gammaVal_int_not_boundary recip p hn
 
-/-- **The branches of `gammaRatPrecRoundFuel`**: the correctly rounded value, whatever the
-fuel, or — at a rational that is not an integer and whose denominator is none of
-`2, 3, 4, 6` — the fuel loop on `gammaRatApprox`. -/
-theorem gammaRatPrecRoundFuel_eq_or_loop (fuel : ℕ) (q : AzRat) (p : ℕ) [NeZero p]
+/-- **`gammaRatPrecRoundFuel` is correctly rounded, whatever the fuel**: by an exact path, or by a
+certified loop — at the integers beyond the factorial bound, for the denominators `2, 3, 4, 6`
+(Chudnovsky's theorem), and since 2026-12-30 for every other denominator, where `Γ(q)` is
+irrational (`Azurite.irrational_gamma_rat`) and the fuel loop is backed by the certified one. -/
+theorem gammaRatPrecRoundFuel_eq (fuel : ℕ) (q : AzRat) (p : ℕ) [NeZero p]
     (mode : RoundingMode) :
     gammaRatPrecRoundFuel fuel q p mode
-        = roundVal p mode (Spec.gamma (((AzRat.toRat q : ℚ) : ℝ) : EReal)) ∨
-      (gammaRatSpecial q = false ∧ q.den ≠ 1 ∧ q.num ≠ 0 ∧
-        gammaRatPrecRoundFuel fuel q p mode
-          = zivLoop (gammaRatApprox false q (gammaRatExp q) q.sign) p mode fuel
-            (gammaRatStart q (gammaRatExp q) p)) := by
+      = roundVal p mode (Spec.gamma (((AzRat.toRat q : ℚ) : ℝ) : EReal)) := by
   have hp := NeZero.ne p
   unfold gammaRatPrecRoundFuel
   by_cases h0 : q.num = 0
-  · left
-    rw [dite_eq_left h0, coe_toRat_eq_zero_of_num_eq_zero q h0, EReal.coe_zero,
+  · rw [dite_eq_left h0, coe_toRat_eq_zero_of_num_eq_zero q h0, EReal.coe_zero,
       Spec.gamma_zero, roundVal_none]
   rw [dite_eq_right h0]
   have hx0 : ((AzRat.toRat q : ℚ) : ℝ) ≠ 0 := fun h' =>
     h0 ((AzRat.toRat_eq_zero_iff q).mp (by exact_mod_cast h'))
   by_cases hpole : q.den = 1 ∧ q.sign = false
-  · left
-    obtain ⟨hneg, hk⟩ := gammaRat_pole h0 hpole
+  · obtain ⟨hneg, hk⟩ := gammaRat_pole h0 hpole
     rw [dite_eq_left hpole, Spec.gamma_coe_of_pole hneg hk, roundVal_none]
   rw [dite_eq_right hpole, dite_eq_right hp, Spec.gamma_coe hx0 (gammaRat_not_pole h0 hpole)]
   by_cases hsm : gammaRatSmallInt q (gammaIntBound p) = true
-  · left
-    obtain ⟨n, hn, hval⟩ := gammaRatSmallInt_spec h0 hsm
+  · obtain ⟨n, hn, hval⟩ := gammaRatSmallInt_spec h0 hsm
     rw [dite_eq_left hsm, hn, Nat.add_sub_cancel, hval, Real.Gamma_nat_eq_factorial,
       setPrecRound_eq_roundVal (toVal_ofAzNat _), AzNat.toNat_factorial]
   rw [dite_eq_right hsm]
   by_cases hc : gammaRatSpecial q = true
-  · left
-    simp only [hc, ↓reduceDIte]
+  · simp only [hc, ↓reduceDIte]
     have hcert := gammaRatCertified_eq false q hc p mode
     rw [show gammaVal false ((AzRat.toRat q : ℚ) : ℝ) = Real.Gamma ((AzRat.toRat q : ℚ) : ℝ)
       from rfl] at hcert
@@ -306,19 +316,16 @@ theorem gammaRatPrecRoundFuel_eq_or_loop (fuel : ℕ) (q : AzRat) (p : ℕ) [NeZ
     · rename_i r hr
       exact nanOrElse_eq (gammaRatSpecialFast_eq_or false hc p mode hr) hcert
     · exact hcert
-  have hc' : gammaRatSpecial q = false := by simpa using hc
   rw [dite_eq_right hc]
   by_cases hI : q.den = 1
-  · left
-    rw [dite_eq_left hI]
+  · rw [dite_eq_left hI]
     exact gammaRatCertInt_eq false h0 hpole hsm hI _ mode _
   rw [dite_eq_right hI]
   dsimp only
   split
   · rename_i r hr
-    left
     exact gammaRatTiny?_eq q h0 _ p mode hr
-  · exact Or.inr ⟨hc', hI, h0, rfl⟩
+  · exact gammaRatBacked_eq false q h0 hI p mode fuel _
 
 /-- **`Γ` of a rational with explicit fuel is correctly rounded unless the fuel runs out**,
 which happens neither at an integer nor for the denominators `2, 3, 4, 6`. -/
@@ -327,16 +334,8 @@ theorem gammaRatPrecRoundFuel_eq_or (fuel : ℕ) (q : AzRat) (p : ℕ) [NeZero p
     gammaRatPrecRoundFuel fuel q p mode
         = roundVal p mode (Spec.gamma (((AzRat.toRat q : ℚ) : ℝ) : EReal)) ∨
       (gammaRatPrecRoundFuel fuel q p mode = (nan, .eq) ∧ gammaRatSpecial q = false ∧
-        q.den ≠ 1) := by
-  rcases gammaRatPrecRoundFuel_eq_or_loop fuel q p mode with h | ⟨hc, hI, h0, h⟩
-  · exact Or.inl h
-  · rcases gammaRat_zivLoop false q h0 (gammaRatExp q) p mode fuel with hz | hz
-    · left
-      have hx0 : ((AzRat.toRat q : ℚ) : ℝ) ≠ 0 := fun h' =>
-        h0 ((AzRat.toRat_eq_zero_iff q).mp (by exact_mod_cast h'))
-      rw [h, hz, Spec.gamma_coe hx0 (gammaRat_not_pole h0 (fun hp => hI hp.1))]
-      rfl
-    · exact Or.inr ⟨h.trans hz, hc, hI⟩
+        q.den ≠ 1) :=
+  Or.inl (gammaRatPrecRoundFuel_eq fuel q p mode)
 
 /-- **`Γ` of a rational is correctly rounded unless the fuel runs out**, which does not happen
 for the denominators `2, 3, 4, 6`. -/
@@ -391,59 +390,50 @@ theorem gammaRatSpecial_iff (q : AzRat) :
   · exact Or.inl (Or.inr (key _ h))
   · exact Or.inr (key _ h)
 
-/-- **The branches of `reciprocalGammaRatPrecRoundFuel`**, as for
-`gammaRatPrecRoundFuel_eq_or_loop`. -/
-theorem reciprocalGammaRatPrecRoundFuel_eq_or_loop (fuel : ℕ) (q : AzRat) (p : ℕ) [NeZero p]
+/-- **`reciprocalGammaRatPrecRoundFuel` is correctly rounded, whatever the fuel**: by an exact path, or by a
+certified loop — at the integers beyond the factorial bound, for the denominators `2, 3, 4, 6`
+(Chudnovsky's theorem), and since 2026-12-30 for every other denominator, where `Γ(q)` is
+irrational (`Azurite.irrational_gamma_rat`) and the fuel loop is backed by the certified one. -/
+theorem reciprocalGammaRatPrecRoundFuel_eq (fuel : ℕ) (q : AzRat) (p : ℕ) [NeZero p]
     (mode : RoundingMode) :
     reciprocalGammaRatPrecRoundFuel fuel q p mode
-        = roundVal p mode (Spec.reciprocalGamma (((AzRat.toRat q : ℚ) : ℝ) : EReal)) ∨
-      (gammaRatSpecial q = false ∧ q.den ≠ 1 ∧ q.num ≠ 0 ∧
-        reciprocalGammaRatPrecRoundFuel fuel q p mode
-          = zivLoop (gammaRatApprox true q (gammaRatExp q) q.sign) p mode fuel
-            (gammaRatStart q (gammaRatExp q) p)) := by
+      = roundVal p mode (Spec.reciprocalGamma (((AzRat.toRat q : ℚ) : ℝ) : EReal)) := by
   have hp := NeZero.ne p
   unfold reciprocalGammaRatPrecRoundFuel
   rw [Spec.reciprocalGamma_coe]
   by_cases h0 : q.num = 0
-  · left
-    rw [dite_eq_left h0, coe_toRat_eq_zero_of_num_eq_zero q h0, Real.Gamma_zero, inv_zero,
+  · rw [dite_eq_left h0, coe_toRat_eq_zero_of_num_eq_zero q h0, Real.Gamma_zero, inv_zero,
       EReal.coe_zero, roundVal_zero]
   rw [dite_eq_right h0]
   by_cases hpole : q.den = 1 ∧ q.sign = false
-  · left
-    obtain ⟨hneg, hk⟩ := gammaRat_pole h0 hpole
+  · obtain ⟨hneg, hk⟩ := gammaRat_pole h0 hpole
     rw [dite_eq_left hpole, Gamma_eq_zero_of_int_nonpos hneg.le hk, inv_zero, EReal.coe_zero,
       roundVal_zero]
   rw [dite_eq_right hpole, dite_eq_right hp]
   by_cases hsm : gammaRatSmallInt q (gammaIntBound p) = true
-  · left
-    obtain ⟨n, hn, hval⟩ := gammaRatSmallInt_spec h0 hsm
+  · obtain ⟨n, hn, hval⟩ := gammaRatSmallInt_spec h0 hsm
     have hf0 : ((n.factorial : ℕ) : ℝ) ≠ 0 := by positivity
     rw [dite_eq_left hsm, hn, Nat.add_sub_cancel, hval, Real.Gamma_nat_eq_factorial,
       divPrecRound_eq_liftVal₂, liftVal₂, toVal_one', toVal_ofAzNat, Option.bind_some,
       Option.bind_some, AzNat.toNat_factorial, Spec.div_coe_coe _ _ hf0, one_div]
   rw [dite_eq_right hsm]
   by_cases hc : gammaRatSpecial q = true
-  · left
-    simp only [hc, ↓reduceDIte]
+  · simp only [hc, ↓reduceDIte]
     split
     · rename_i r hr
       exact nanOrElse_eq (gammaRatSpecialFast_eq_or true hc p mode hr)
         (gammaRatCertified_eq true q hc p mode)
     · exact gammaRatCertified_eq true q hc p mode
-  have hc' : gammaRatSpecial q = false := by simpa using hc
   rw [dite_eq_right hc]
   by_cases hI : q.den = 1
-  · left
-    rw [dite_eq_left hI]
+  · rw [dite_eq_left hI]
     exact gammaRatCertInt_eq true h0 hpole hsm hI _ mode _
   rw [dite_eq_right hI]
   dsimp only
   split
   · rename_i r hr
-    left
     exact reciprocalGammaRatTiny?_eq q h0 _ p mode hr
-  · exact Or.inr ⟨hc', hI, h0, rfl⟩
+  · exact gammaRatBacked_eq true q h0 hI p mode fuel _
 
 /-- **`1/Γ` of a rational with explicit fuel is correctly rounded unless the fuel runs
 out**, which happens neither at an integer nor for the denominators `2, 3, 4, 6`. -/
@@ -452,14 +442,8 @@ theorem reciprocalGammaRatPrecRoundFuel_eq_or (fuel : ℕ) (q : AzRat) (p : ℕ)
     reciprocalGammaRatPrecRoundFuel fuel q p mode
         = roundVal p mode (Spec.reciprocalGamma (((AzRat.toRat q : ℚ) : ℝ) : EReal)) ∨
       (reciprocalGammaRatPrecRoundFuel fuel q p mode = (nan, .eq) ∧
-        gammaRatSpecial q = false ∧ q.den ≠ 1) := by
-  rcases reciprocalGammaRatPrecRoundFuel_eq_or_loop fuel q p mode with h | ⟨hc, hI, h0, h⟩
-  · exact Or.inl h
-  · rcases gammaRat_zivLoop true q h0 (gammaRatExp q) p mode fuel with hz | hz
-    · left
-      rw [h, hz, Spec.reciprocalGamma_coe]
-      rfl
-    · exact Or.inr ⟨h.trans hz, hc, hI⟩
+        gammaRatSpecial q = false ∧ q.den ≠ 1) :=
+  Or.inl (reciprocalGammaRatPrecRoundFuel_eq fuel q p mode)
 
 /-- **`1/Γ` of a rational is correctly rounded unless the fuel runs out**, which does not
 happen for the denominators `2, 3, 4, 6`. -/
@@ -533,22 +517,7 @@ theorem gammaRatPrecRoundFuel_zivSpec :
     ZivSpec (fun q : AzRat => Spec.gamma (((AzRat.toRat q : ℚ) : ℝ) : EReal))
       gammaRatPrecRoundFuel {q | q.den = 1} {q | gammaRatSpecial q = true} where
   sound := fun fuel q p _ mode => (gammaRatPrecRoundFuel_eq_or fuel q p mode).imp_right And.left
-  complete := fun q p _ mode hB => by
-    by_cases hgen : q.den ≠ 1 ∧ q.num ≠ 0
-    · obtain ⟨hI, h0⟩ := hgen
-      have hx0 : ((AzRat.toRat q : ℚ) : ℝ) ≠ 0 := fun h' =>
-        h0 ((AzRat.toRat_eq_zero_iff q).mp (by exact_mod_cast h'))
-      have hval := Spec.gamma_coe hx0 (gammaRat_not_pole h0 (fun hp => hI hp.1))
-      obtain ⟨F, hF⟩ := gammaRat_zivLoop_eventually false q h0 hI p mode (hB _ hval)
-      refine ⟨F, fun fuel hfuel => ?_⟩
-      rcases gammaRatPrecRoundFuel_eq_or_loop fuel q p mode with h | ⟨-, -, -, h⟩
-      · exact h
-      · rw [h, hval]
-        exact hF fuel hfuel
-    · refine ⟨0, fun fuel _ => ?_⟩
-      rcases gammaRatPrecRoundFuel_eq_or_loop fuel q p mode with h | ⟨-, hI, h0, -⟩
-      · exact h
-      · exact absurd ⟨hI, h0⟩ hgen
+  complete := fun q p _ mode _ => ⟨0, fun fuel _ => gammaRatPrecRoundFuel_eq fuel q p mode⟩
   dyadic := fun q hq v hv => by
     have hq : q.den = 1 := hq
     rw [coe_toRat_eq_mkNorm_of_den_one q hq] at hv
@@ -565,14 +534,7 @@ theorem gammaRatPrecRoundFuel_zivSpec :
         obtain ⟨k, hk⟩ := h.2
         exact ne_int_of_den_ne_one hne k hk),
       not_isDyadic_of_irrational (irrational_gammaVal false _ hden)⟩
-  correct := fun q hq fuel p _ mode => by
-    rcases gammaRatPrecRoundFuel_eq_or fuel q p mode with h | ⟨-, hc, hI⟩
-    · exact h
-    · rcases hq with hD | hN
-      · exact absurd hD hI
-      · have hN' : gammaRatSpecial q = true := hN
-        rw [hc] at hN'
-        exact Bool.noConfusion hN'
+  correct := fun q _ fuel p _ mode => gammaRatPrecRoundFuel_eq fuel q p mode
 
 /-- **The specification of `1/Γ` of a rational** (`ZivSpec`): correct at every fuel at the
 integers (`0`, `1`, `1/2` up to `3`; from `4` on `1/(n − 1)!` is not dyadic) and for the
@@ -584,20 +546,7 @@ theorem reciprocalGammaRatPrecRoundFuel_zivSpec :
       {q | gammaRatSpecial q = true ∨ (q.den = 1 ∧ 4 ≤ ((AzRat.toRat q : ℚ) : ℝ))} where
   sound := fun fuel q p _ mode =>
     (reciprocalGammaRatPrecRoundFuel_eq_or fuel q p mode).imp_right And.left
-  complete := fun q p _ mode hB => by
-    by_cases hgen : q.den ≠ 1 ∧ q.num ≠ 0
-    · obtain ⟨hI, h0⟩ := hgen
-      have hval := Spec.reciprocalGamma_coe ((AzRat.toRat q : ℚ) : ℝ)
-      obtain ⟨F, hF⟩ := gammaRat_zivLoop_eventually true q h0 hI p mode (hB _ hval)
-      refine ⟨F, fun fuel hfuel => ?_⟩
-      rcases reciprocalGammaRatPrecRoundFuel_eq_or_loop fuel q p mode with h | ⟨-, -, -, h⟩
-      · exact h
-      · rw [h, hval]
-        exact hF fuel hfuel
-    · refine ⟨0, fun fuel _ => ?_⟩
-      rcases reciprocalGammaRatPrecRoundFuel_eq_or_loop fuel q p mode with h | ⟨-, hI, h0, -⟩
-      · exact h
-      · exact absurd ⟨hI, h0⟩ hgen
+  complete := fun q p _ mode _ => ⟨0, fun fuel _ => reciprocalGammaRatPrecRoundFuel_eq fuel q p mode⟩
   dyadic := fun q hq v hv => by
     obtain ⟨hd, h3⟩ : q.den = 1 ∧ ((AzRat.toRat q : ℚ) : ℝ) ≤ 3 := hq
     rw [Spec.reciprocalGamma_coe, Option.some.injEq, EReal.coe_eq_coe_iff] at hv
@@ -611,13 +560,19 @@ theorem reciprocalGammaRatPrecRoundFuel_zivSpec :
         (irrational_gammaVal true _ (gammaRatSpecial_spec hq))
     · rw [coe_toRat_eq_mkNorm_of_den_one q hd] at h4 ⊢
       exact not_isDyadic_reciprocalGamma_int (by exact_mod_cast h4)
-  correct := fun q hq fuel p _ mode => by
-    rcases reciprocalGammaRatPrecRoundFuel_eq_or fuel q p mode with h | ⟨-, hc, hI⟩
-    · exact h
-    · rcases hq with hD | hN | hN
-      · exact absurd hD.1 hI
-      · rw [hc] at hN
-        exact Bool.noConfusion hN
-      · exact absurd hN.1 hI
+  correct := fun q _ fuel p _ mode => reciprocalGammaRatPrecRoundFuel_eq fuel q p mode
+
+/-- **`Γ` of a rational is correctly rounded at every rational, precision and mode**: no fuel
+is involved anywhere (`gammaRatPrecRoundFuel_eq`). -/
+theorem gammaRatPrecRound_eq (q : AzRat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
+    gammaRatPrecRound q p mode
+      = roundVal p mode (Spec.gamma (((AzRat.toRat q : ℚ) : ℝ) : EReal)) :=
+  gammaRatPrecRoundFuel_eq (gammaFuel p) q p mode
+
+/-- **`1/Γ` of a rational is correctly rounded at every rational, precision and mode.** -/
+theorem reciprocalGammaRatPrecRound_eq (q : AzRat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
+    reciprocalGammaRatPrecRound q p mode
+      = roundVal p mode (Spec.reciprocalGamma (((AzRat.toRat q : ℚ) : ℝ) : EReal)) :=
+  reciprocalGammaRatPrecRoundFuel_eq (gammaFuel p) q p mode
 
 end Azurite.AzBigExpFloat

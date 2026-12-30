@@ -165,6 +165,28 @@ theorem gammaCertified_eq (recip : Bool) {s : Bool} {e : AzInt} {q : ℕ} {m : A
   · exact Or.inl ⟨lv, hv', h1, h2, h3, h4⟩
   · exact Or.inr hn
 
+/-- **The backed loop at a float that is not an integer** gives the correctly rounded
+value: `Γ(x)` is irrational there. -/
+theorem gammaBacked_eq (recip : Bool) {s : Bool} {e : AzInt} {q : ℕ} {m : AzNat}
+    (hv : FiniteValid q m) (hI : ¬ isInteger (finite s e q m hv) = true) (p : ℕ) [NeZero p]
+    (mode : RoundingMode) (fuel : ℕ)
+    (h : ∃ f : ℕ, (roundingPossible
+      (gammaApprox recip (finite s e q m hv) e s (max 64 (p + 32) * 2 ^ f)).1
+      (gammaApprox recip (finite s e q m hv) e s (max 64 (p + 32) * 2 ^ f)).2 p mode).isSome
+        = true) :
+    zivLoopBacked (gammaApprox recip (finite s e q m hv) e s) p mode fuel (max 64 (p + 32)) h
+      = roundVal p mode (some ((gammaVal recip (finiteVal s e m) : ℝ) : EReal)) := by
+  have hx := toVal_finite s e q m hv
+  refine zivLoopBacked_eq p mode _
+    (not_mem_floatSet_of_irrational p (irrational_gammaVal_float recip hx hI)) 64
+    (fun w hw => ?_) fuel _ (le_max_left _ _) (by omega) h
+  rcases gammaApprox_valid_or_none recip hx e (pos := s)
+    (fun h => by subst h; exact finiteVal_true_pos e hv)
+    (fun h => by subst h; exact finiteVal_false_neg e hv) (w := w) hw p mode
+    with ⟨lv, hv', h1, h2, h3, h4, -⟩ | hn
+  · exact Or.inl ⟨lv, hv', h1, h2, h3, h4⟩
+  · exact Or.inr hn
+
 theorem quarter_coprime {r : ℕ} (h0 : r ≠ 0) (h4 : r < 4) : Nat.Coprime r 4 ∨ 2 * r = 4 := by
   interval_cases r
   · exact absurd rfl h0
@@ -212,38 +234,31 @@ theorem gammaSpecial_num {s : Bool} {e : AzInt} {q : ℕ} {m : AzNat} (hv : Fini
   rw [hni] at hint
   exact Bool.noConfusion hint
 
-/-- **The branches of `gammaPrecRoundFuel`**: the correctly rounded value, whatever the fuel,
-or — at a finite argument that is neither an integer nor a quarter-integer — the fuel loop on
-`gammaApprox`. -/
-theorem gammaPrecRoundFuel_eq_or_loop (fuel : ℕ) (x : AzBigExpFloat) (p : ℕ) [NeZero p]
+/-- **`gammaPrecRoundFuel` is correctly rounded, whatever the fuel**: by an exact path, or by a
+certified loop — at the integers beyond the factorial bound, at the quarter-integers
+(Chudnovsky's theorem), and since 2026-12-30 at every other float, where `Γ(x)` is irrational
+(`Azurite.irrational_gamma_rat`) and the fuel loop is backed by the certified one. -/
+theorem gammaPrecRoundFuel_eq (fuel : ℕ) (x : AzBigExpFloat) (p : ℕ) [NeZero p]
     (mode : RoundingMode) :
-    gammaPrecRoundFuel fuel x p mode = liftVal Spec.gamma x p mode ∨
-      (gammaSpecial x = false ∧ isInteger x = false ∧
-        ∃ (s : Bool) (e : AzInt) (q : ℕ) (m : AzNat) (hv : FiniteValid q m),
-          x = finite s e q m hv ∧ gammaPrecRoundFuel fuel x p mode
-            = zivLoop (gammaApprox false (finite s e q m hv) e s) p mode fuel
-              (max 64 (p + 32))) := by
+    gammaPrecRoundFuel fuel x p mode = liftVal Spec.gamma x p mode := by
   have hp := NeZero.ne p
   unfold liftVal
   cases x with
-  | nan => left; simp [gammaPrecRoundFuel, toVal_nan]
+  | nan => simp [gammaPrecRoundFuel, toVal_nan]
   | infinity s =>
-    left
     cases s
     · simp only [gammaPrecRoundFuel, Bool.false_eq_true, ↓reduceIte, toVal_infinity,
         Option.bind_some, Spec.gamma_bot, roundVal_none]
     · simp only [gammaPrecRoundFuel, ↓reduceIte, toVal_infinity, Option.bind_some,
         Spec.gamma_top, roundVal_top]
   | zero =>
-    left
     simp only [gammaPrecRoundFuel, toVal_zero, Option.bind_some, Spec.gamma_zero, roundVal_none]
   | finite s e q m hv =>
     have hx := toVal_finite s e q m hv
     have hx0 : finiteVal s e m ≠ 0 := finiteVal_ne_zero s e hv
     simp only [gammaPrecRoundFuel, toVal_finite, Option.bind_some]
     by_cases hpole : (isInteger (finite s e q m hv) && !s) = true
-    · left
-      rw [dite_eq_left hpole]
+    · rw [dite_eq_left hpole]
       rw [Bool.and_eq_true] at hpole
       obtain ⟨hi, hs⟩ := hpole
       have hs' : s = false := by simpa using hs
@@ -262,15 +277,12 @@ theorem gammaPrecRoundFuel_eq_or_loop (fuel : ℕ) (x : AzBigExpFloat) (p : ℕ)
       rw [Spec.gamma_coe hx0 hnot]
       split
       · rename_i r hr
-        left
         exact gammaTiny?_eq hv p mode hr
       · split_ifs with hsm hc hI
-        · left
-          obtain ⟨n, hn, hval⟩ := gammaSmallInt_spec hv hsm
+        · obtain ⟨n, hn, hval⟩ := gammaSmallInt_spec hv hsm
           rw [hn, Nat.add_sub_cancel, hval, Real.Gamma_nat_eq_factorial,
             setPrecRound_eq_roundVal (toVal_ofAzNat _), AzNat.toNat_factorial]
-        · left
-          obtain ⟨hval, hmod⟩ := gammaSpecial_num hv hc
+        · obtain ⟨hval, hmod⟩ := gammaSpecial_num hv hc
           split
           · rename_i r hr
             have h4 := gammaSpecialFast?_eq_or false s (d := 4) (by norm_num) hmod
@@ -278,8 +290,7 @@ theorem gammaPrecRoundFuel_eq_or_loop (fuel : ℕ) (x : AzBigExpFloat) (p : ℕ)
             rw [hval] at h4
             exact nanOrElse_eq h4 (gammaCertified_eq false hv hc p mode _)
           · exact gammaCertified_eq false hv hc p mode _
-        · left
-          obtain ⟨-, n, hn, hval⟩ := gammaBigInt_spec hv hpole hsm hI
+        · obtain ⟨-, n, hn, hval⟩ := gammaBigInt_spec hv hpole hsm hI
           have hG : Real.Gamma (finiteVal s e m) = ((n.factorial : ℕ) : ℝ) := by
             rw [hval]
             exact Real.Gamma_nat_eq_factorial n
@@ -292,8 +303,7 @@ theorem gammaPrecRoundFuel_eq_or_loop (fuel : ℕ) (x : AzBigExpFloat) (p : ℕ)
               (le_trans (le_max_left _ _) hw) p mode with ⟨lv, hv', h1, h2, h3, h4, -⟩ | hn'
             · exact Or.inl ⟨lv, hv', h1, h2, h3, h4⟩
             · exact Or.inr hn'
-        · right
-          exact ⟨by simpa using hc, by simpa using hI, s, e, q, m, hv, rfl, rfl⟩
+        · exact gammaBacked_eq false hv hI p mode fuel _
 
 /-- The fuel loop on `gammaApprox` is correct when it does not give up. -/
 theorem gammaApprox_zivLoop (recip : Bool) {s : Bool} {e : AzInt} {q : ℕ} {m : AzNat}
@@ -329,16 +339,8 @@ theorem gammaPrecRoundFuel_eq_or (fuel : ℕ) (x : AzBigExpFloat) (p : ℕ) [NeZ
     (mode : RoundingMode) :
     gammaPrecRoundFuel fuel x p mode = liftVal Spec.gamma x p mode ∨
       (gammaPrecRoundFuel fuel x p mode = (nan, .eq) ∧ gammaSpecial x = false ∧
-        isInteger x = false) := by
-  rcases gammaPrecRoundFuel_eq_or_loop fuel x p mode with h | ⟨hc, hI, s, e, q, m, hv, rfl, h⟩
-  · exact Or.inl h
-  · rcases gammaApprox_zivLoop false hv p mode fuel with hz | hz
-    · left
-      rw [h, hz]
-      unfold liftVal
-      rw [liftVal_gamma_finite hv hI]
-      rfl
-    · exact Or.inr ⟨h.trans hz, hc, hI⟩
+        isInteger x = false) :=
+  Or.inl (gammaPrecRoundFuel_eq fuel x p mode)
 
 /-- **`Γ` is correctly rounded unless the fuel runs out**, which does not happen at a
 quarter-integer. -/
@@ -382,30 +384,24 @@ theorem gammaSpecial_iff {x : AzBigExpFloat} {xv : ℝ} (hx : x.toVal = some (xv
   rw [Bool.and_eq_true, Bool.not_eq_true', ← Bool.not_eq_true, isInteger_iff_of_toVal hx4,
     isInteger_iff_of_toVal hx, h4]
 
-/-- **The branches of `reciprocalGammaPrecRoundFuel`**: the correctly rounded value, whatever
-the fuel, or — at a finite argument that is neither an integer nor a quarter-integer — the fuel
-loop on `gammaApprox`. -/
-theorem reciprocalGammaPrecRoundFuel_eq_or_loop (fuel : ℕ) (x : AzBigExpFloat) (p : ℕ) [NeZero p]
+/-- **`reciprocalGammaPrecRoundFuel` is correctly rounded, whatever the fuel**: by an exact path, or by a
+certified loop — at the integers beyond the factorial bound, at the quarter-integers
+(Chudnovsky's theorem), and since 2026-12-30 at every other float, where `Γ(x)` is irrational
+(`Azurite.irrational_gamma_rat`) and the fuel loop is backed by the certified one. -/
+theorem reciprocalGammaPrecRoundFuel_eq (fuel : ℕ) (x : AzBigExpFloat) (p : ℕ) [NeZero p]
     (mode : RoundingMode) :
-    reciprocalGammaPrecRoundFuel fuel x p mode = liftVal Spec.reciprocalGamma x p mode ∨
-      (gammaSpecial x = false ∧ isInteger x = false ∧
-        ∃ (s : Bool) (e : AzInt) (q : ℕ) (m : AzNat) (hv : FiniteValid q m),
-          x = finite s e q m hv ∧ reciprocalGammaPrecRoundFuel fuel x p mode
-            = zivLoop (gammaApprox true (finite s e q m hv) e s) p mode fuel
-              (max 64 (p + 32))) := by
+    reciprocalGammaPrecRoundFuel fuel x p mode = liftVal Spec.reciprocalGamma x p mode := by
   have hp := NeZero.ne p
   unfold liftVal
   cases x with
-  | nan => left; simp [reciprocalGammaPrecRoundFuel, toVal_nan]
+  | nan => simp [reciprocalGammaPrecRoundFuel, toVal_nan]
   | infinity s =>
-    left
     cases s
     · simp only [reciprocalGammaPrecRoundFuel, Bool.false_eq_true, ↓reduceIte, toVal_infinity,
         Option.bind_some, Spec.reciprocalGamma_bot, roundVal_none]
     · simp only [reciprocalGammaPrecRoundFuel, ↓reduceIte, toVal_infinity, Option.bind_some,
         Spec.reciprocalGamma_top, roundVal_zero]
   | zero =>
-    left
     simp only [reciprocalGammaPrecRoundFuel, toVal_zero, Option.bind_some]
     rw [← EReal.coe_zero, Spec.reciprocalGamma_coe, Real.Gamma_zero, inv_zero, EReal.coe_zero,
       roundVal_zero]
@@ -414,8 +410,7 @@ theorem reciprocalGammaPrecRoundFuel_eq_or_loop (fuel : ℕ) (x : AzBigExpFloat)
     simp only [reciprocalGammaPrecRoundFuel, toVal_finite, Option.bind_some]
     rw [Spec.reciprocalGamma_coe]
     by_cases hpole : (isInteger (finite s e q m hv) && !s) = true
-    · left
-      rw [dite_eq_left hpole]
+    · rw [dite_eq_left hpole]
       rw [Bool.and_eq_true] at hpole
       obtain ⟨hi, hs⟩ := hpole
       have hs' : s = false := by simpa using hs
@@ -425,17 +420,14 @@ theorem reciprocalGammaPrecRoundFuel_eq_or_loop (fuel : ℕ) (x : AzBigExpFloat)
     · rw [dite_eq_right hpole, dite_eq_right hp]
       split
       · rename_i r hr
-        left
         exact reciprocalGammaTiny?_eq hv p mode hr
       · split_ifs with hsm hc hI
-        · left
-          obtain ⟨n, hn, hval⟩ := gammaSmallInt_spec hv hsm
+        · obtain ⟨n, hn, hval⟩ := gammaSmallInt_spec hv hsm
           have hf0 : ((n.factorial : ℕ) : ℝ) ≠ 0 := by positivity
           rw [hn, Nat.add_sub_cancel, hval, Real.Gamma_nat_eq_factorial,
             divPrecRound_eq_liftVal₂, liftVal₂, toVal_one', toVal_ofAzNat, Option.bind_some,
             Option.bind_some, AzNat.toNat_factorial, Spec.div_coe_coe _ _ hf0, one_div]
-        · left
-          obtain ⟨hval, hmod⟩ := gammaSpecial_num hv hc
+        · obtain ⟨hval, hmod⟩ := gammaSpecial_num hv hc
           split
           · rename_i r hr
             have h4 := gammaSpecialFast?_eq_or true s (d := 4) (by norm_num) hmod
@@ -443,8 +435,7 @@ theorem reciprocalGammaPrecRoundFuel_eq_or_loop (fuel : ℕ) (x : AzBigExpFloat)
             rw [hval] at h4
             exact nanOrElse_eq h4 (gammaCertified_eq true hv hc p mode _)
           · exact gammaCertified_eq true hv hc p mode _
-        · left
-          obtain ⟨-, n, hn, hval⟩ := gammaBigInt_spec hv hpole hsm hI
+        · obtain ⟨-, n, hn, hval⟩ := gammaBigInt_spec hv hpole hsm hI
           have hG : (Real.Gamma (finiteVal s e m))⁻¹ = (((n.factorial : ℕ) : ℝ))⁻¹ := by
             rw [hval]
             exact congrArg (·⁻¹) (Real.Gamma_nat_eq_factorial n)
@@ -458,8 +449,7 @@ theorem reciprocalGammaPrecRoundFuel_eq_or_loop (fuel : ℕ) (x : AzBigExpFloat)
               (le_trans (le_max_left _ _) hw) p mode with ⟨lv, hv', h1, h2, h3, h4, -⟩ | hn'
             · exact Or.inl ⟨lv, hv', h1, h2, h3, h4⟩
             · exact Or.inr hn'
-        · right
-          exact ⟨by simpa using hc, by simpa using hI, s, e, q, m, hv, rfl, rfl⟩
+        · exact gammaBacked_eq true hv hI p mode fuel _
 
 /-- **`1/Γ` with explicit fuel is correctly rounded unless the fuel runs out**, which happens
 neither at an integer nor at a quarter-integer. -/
@@ -467,17 +457,8 @@ theorem reciprocalGammaPrecRoundFuel_eq_or (fuel : ℕ) (x : AzBigExpFloat) (p :
     (mode : RoundingMode) :
     reciprocalGammaPrecRoundFuel fuel x p mode = liftVal Spec.reciprocalGamma x p mode ∨
       (reciprocalGammaPrecRoundFuel fuel x p mode = (nan, .eq) ∧ gammaSpecial x = false ∧
-        isInteger x = false) := by
-  rcases reciprocalGammaPrecRoundFuel_eq_or_loop fuel x p mode with
-    h | ⟨hc, hI, s, e, q, m, hv, rfl, h⟩
-  · exact Or.inl h
-  · rcases gammaApprox_zivLoop true hv p mode fuel with hz | hz
-    · left
-      rw [h, hz]
-      unfold liftVal
-      rw [toVal_finite, Option.bind_some, Spec.reciprocalGamma_coe]
-      rfl
-    · exact Or.inr ⟨h.trans hz, hc, hI⟩
+        isInteger x = false) :=
+  Or.inl (reciprocalGammaPrecRoundFuel_eq fuel x p mode)
 
 /-- **`1/Γ` is correctly rounded unless the fuel runs out**, which does not happen at a
 quarter-integer. -/
@@ -584,40 +565,7 @@ theorem gammaPrecRoundFuel_zivSpec :
       {x | gammaSpecial x = true} where
   sound := fun fuel x p _ mode =>
     (gammaPrecRoundFuel_eq_or fuel x p mode).imp_right And.left
-  complete := fun x p _ mode hB => by
-    by_cases hgen : ∃ (s : Bool) (e : AzInt) (q : ℕ) (m : AzNat) (hv : FiniteValid q m),
-        x = finite s e q m hv ∧ isInteger x = false
-    · obtain ⟨s, e, q, m, hv, rfl, hI⟩ := hgen
-      have hval := liftVal_gamma_finite hv hI
-      have hx := toVal_finite s e q m hv
-      have hni : ∀ k : ℤ, finiteVal s e m ≠ k := fun k hk => by
-        rw [(isInteger_finite s e hv).mpr ⟨k, hk⟩] at hI
-        exact Bool.noConfusion hI
-      have hG0 : Real.Gamma (finiteVal s e m) ≠ 0 := by
-        refine Real.Gamma_ne_zero fun n hn => hni (-(n : ℤ)) (by rw [hn]; push_cast; rfl)
-      obtain ⟨F, hF⟩ := zivLoop_eventually_eq p mode
-        (gammaApprox false (finite s e q m hv) e s)
-        (gammaApprox_bracketConv false hx e (pos := s)
-          (fun h => by subst h; exact finiteVal_true_pos e hv)
-          (fun h => by subst h; exact ⟨finiteVal_false_neg e hv, hni⟩))
-        hG0 (hB _ hval) (max 64 (p + 32)) (by omega) (fun w hw => by
-          rcases gammaApprox_valid_or_none false hx e (pos := s)
-            (fun h => by subst h; exact finiteVal_true_pos e hv)
-            (fun h => by subst h; exact finiteVal_false_neg e hv) (w := w)
-            (le_trans (le_max_left _ _) hw) p mode with ⟨lv, hv', h1, h2, h3, h4, -⟩ | hn
-          · exact Or.inl ⟨lv, hv', h1, h2, h3, h4⟩
-          · exact Or.inr hn)
-      refine ⟨F, fun fuel hfuel => ?_⟩
-      rcases gammaPrecRoundFuel_eq_or_loop fuel (finite s e q m hv) p mode with
-        h | ⟨-, -, s', e', q', m', hv', heq, h⟩
-      · exact h
-      · rw [h, hval]
-        cases heq
-        exact hF fuel hfuel
-    · refine ⟨0, fun fuel _ => ?_⟩
-      rcases gammaPrecRoundFuel_eq_or_loop fuel x p mode with h | ⟨-, hI, s, e, q, m, hv, rfl, -⟩
-      · exact h
-      · exact absurd ⟨s, e, q, m, hv, rfl, hI⟩ hgen
+  complete := fun x p _ mode _ => ⟨0, fun fuel _ => gammaPrecRoundFuel_eq fuel x p mode⟩
   dyadic := fun x hx v hv => by
     cases hxv : x.toVal with
     | none => rw [hxv] at hv; exact absurd hv (by simp)
@@ -645,22 +593,17 @@ theorem gammaPrecRoundFuel_zivSpec :
       rw [Bool.and_eq_true, Bool.not_eq_true'] at hx
       exact hx.2
     exact ⟨_, liftVal_gamma_finite hv hI, not_isDyadic_of_irrational hirr⟩
-  correct := fun x hx fuel p _ mode => by
-    rcases gammaPrecRoundFuel_eq_or fuel x p mode with h | ⟨-, hc, hI⟩
-    · exact h
-    · rcases gammaPrecRoundFuel_eq_or_loop fuel x p mode with h | ⟨-, -, s, e, q, m, hv, rfl, -⟩
-      · exact h
-      · rcases hx with hD | hN
-        · obtain ⟨n, hn⟩ := hD _ (toVal_finite s e q m hv)
-          rw [(isInteger_finite s e hv).mpr ⟨n, hn⟩] at hI
-          exact Bool.noConfusion hI
-        · have hN' : gammaSpecial (finite s e q m hv) = true := hN
-          rw [hc] at hN'
-          exact Bool.noConfusion hN'
+  correct := fun x _ fuel p _ mode => gammaPrecRoundFuel_eq fuel x p mode
 
 /-- `gammaPrecRound` is `gammaPrecRoundFuel` at the fuel `gammaFuel p`. -/
 theorem gammaPrecRound_eq_fuel (x : AzBigExpFloat) (p : ℕ) (mode : RoundingMode) :
     gammaPrecRound x p mode = gammaPrecRoundFuel (gammaFuel p) x p mode := rfl
+
+/-- **`Γ` is correctly rounded at every float, precision and mode**: no fuel is involved
+anywhere (`gammaPrecRoundFuel_eq`). -/
+theorem gammaPrecRound_eq (x : AzBigExpFloat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
+    gammaPrecRound x p mode = liftVal Spec.gamma x p mode :=
+  gammaPrecRoundFuel_eq (gammaFuel p) x p mode
 
 /-- The value of `Spec.reciprocalGamma` at a float with a real value. -/
 theorem liftVal_reciprocalGamma_coe {x : AzBigExpFloat} {t : ℝ} (hx : x.toVal = some (t : EReal)) :
@@ -677,42 +620,7 @@ theorem reciprocalGammaPrecRoundFuel_zivSpec :
       {x | gammaSpecial x = true ∨ ∃ n : ℤ, 4 ≤ n ∧ x.toVal = some (((n : ℝ) : ℝ) : EReal)} where
   sound := fun fuel x p _ mode =>
     (reciprocalGammaPrecRoundFuel_eq_or fuel x p mode).imp_right And.left
-  complete := fun x p _ mode hB => by
-    by_cases hgen : ∃ (s : Bool) (e : AzInt) (q : ℕ) (m : AzNat) (hv : FiniteValid q m),
-        x = finite s e q m hv ∧ isInteger x = false
-    · obtain ⟨s, e, q, m, hv, rfl, hI⟩ := hgen
-      have hx := toVal_finite s e q m hv
-      have hval := liftVal_reciprocalGamma_coe hx
-      have hni : ∀ k : ℤ, finiteVal s e m ≠ k := fun k hk => by
-        rw [(isInteger_finite s e hv).mpr ⟨k, hk⟩] at hI
-        exact Bool.noConfusion hI
-      have hG0 : (Real.Gamma (finiteVal s e m))⁻¹ ≠ 0 := by
-        refine inv_ne_zero (Real.Gamma_ne_zero fun n hn => hni (-(n : ℤ)) ?_)
-        rw [hn]; push_cast; rfl
-      obtain ⟨F, hF⟩ := zivLoop_eventually_eq p mode
-        (gammaApprox true (finite s e q m hv) e s)
-        (gammaApprox_bracketConv true hx e (pos := s)
-          (fun h => by subst h; exact finiteVal_true_pos e hv)
-          (fun h => by subst h; exact ⟨finiteVal_false_neg e hv, hni⟩))
-        hG0 (hB _ hval) (max 64 (p + 32)) (by omega) (fun w hw => by
-          rcases gammaApprox_valid_or_none true hx e (pos := s)
-            (fun h => by subst h; exact finiteVal_true_pos e hv)
-            (fun h => by subst h; exact finiteVal_false_neg e hv) (w := w)
-            (le_trans (le_max_left _ _) hw) p mode with ⟨lv, hv', h1, h2, h3, h4, -⟩ | hn
-          · exact Or.inl ⟨lv, hv', h1, h2, h3, h4⟩
-          · exact Or.inr hn)
-      refine ⟨F, fun fuel hfuel => ?_⟩
-      rcases reciprocalGammaPrecRoundFuel_eq_or_loop fuel (finite s e q m hv) p mode with
-        h | ⟨-, -, s', e', q', m', hv', heq, h⟩
-      · exact h
-      · rw [h, hval]
-        cases heq
-        exact hF fuel hfuel
-    · refine ⟨0, fun fuel _ => ?_⟩
-      rcases reciprocalGammaPrecRoundFuel_eq_or_loop fuel x p mode with
-        h | ⟨-, hI, s, e, q, m, hv, rfl, -⟩
-      · exact h
-      · exact absurd ⟨s, e, q, m, hv, rfl, hI⟩ hgen
+  complete := fun x p _ mode _ => ⟨0, fun fuel _ => reciprocalGammaPrecRoundFuel_eq fuel x p mode⟩
   dyadic := fun x hx v hv => by
     cases hxv : x.toVal with
     | none => rw [hxv] at hv; exact absurd hv (by simp)
@@ -742,26 +650,17 @@ theorem reciprocalGammaPrecRoundFuel_zivSpec :
       exact ⟨_, liftVal_reciprocalGamma_coe (toVal_finite s e q m hv),
         not_isDyadic_of_irrational hirr⟩
     · exact ⟨_, liftVal_reciprocalGamma_coe hx, not_isDyadic_reciprocalGamma_int hn⟩
-  correct := fun x hx fuel p _ mode => by
-    rcases reciprocalGammaPrecRoundFuel_eq_or fuel x p mode with h | ⟨-, hc, hI⟩
-    · exact h
-    · rcases reciprocalGammaPrecRoundFuel_eq_or_loop fuel x p mode with
-        h | ⟨-, -, s, e, q, m, hv, rfl, -⟩
-      · exact h
-      · have hxv := toVal_finite s e q m hv
-        rcases hx with hD | hN | ⟨n, -, hn⟩
-        · obtain ⟨n, hn, -⟩ := hD _ hxv
-          rw [(isInteger_finite s e hv).mpr ⟨n, hn⟩] at hI
-          exact Bool.noConfusion hI
-        · rw [hc] at hN
-          exact Bool.noConfusion hN
-        · rw [hxv, Option.some.injEq, EReal.coe_eq_coe_iff] at hn
-          rw [(isInteger_finite s e hv).mpr ⟨n, hn⟩] at hI
-          exact Bool.noConfusion hI
+  correct := fun x _ fuel p _ mode => reciprocalGammaPrecRoundFuel_eq fuel x p mode
 
 /-- `reciprocalGammaPrecRound` is `reciprocalGammaPrecRoundFuel` at the fuel `gammaFuel p`. -/
 theorem reciprocalGammaPrecRound_eq_fuel (x : AzBigExpFloat) (p : ℕ) (mode : RoundingMode) :
     reciprocalGammaPrecRound x p mode = reciprocalGammaPrecRoundFuel (gammaFuel p) x p mode :=
   rfl
+
+/-- **`1/Γ` is correctly rounded at every float, precision and mode**: no fuel is involved
+anywhere (`reciprocalGammaPrecRoundFuel_eq`). -/
+theorem reciprocalGammaPrecRound_eq (x : AzBigExpFloat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
+    reciprocalGammaPrecRound x p mode = liftVal Spec.reciprocalGamma x p mode :=
+  reciprocalGammaPrecRoundFuel_eq (gammaFuel p) x p mode
 
 end Azurite.AzBigExpFloat
