@@ -574,7 +574,7 @@ theorem genPochCore_coreConv {x y : AzBigExpFloat} {xv yv : ℝ} (hx : x.toVal =
     (hS : 0 < xv + yv ∨ (xv + yv < 0 ∧ ∀ k : ℤ, xv + yv ≠ k)) :
     CoreConv (genPochCore x y) (Real.Gamma (xv + yv) / Real.Gamma xv) :=
   (gammaQuotEnclOf_coreConv (argConv_float hx hX) (argConv_sum hx hy hS)
-    (ex := expOf x) (es := (if expOf x ≤ expOf y then expOf y else expOf x) + 1)
+    (ex := expOf x) (es := betaSumExp x y)
     (fun W σ k E hW hF => by
       have : NeZero W := ⟨by omega⟩
       exact gammaFloatFrac_spec hx hF)

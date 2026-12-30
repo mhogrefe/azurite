@@ -23,9 +23,9 @@ public import Azurite.AzBigExpFloat.Equiv.NanIf
 The functions are those of two rationals at the rational a finite float is, so their
 specifications are those (`ZivSpec.floatRat`), with the values at `NaN` and `±∞` added:
 
-* **`betaFloatRatLimPrecRoundFuel_zivSpec`**: sound at every fuel, complete in the limit of the
-  fuel wherever the value is no rounding boundary, and correct at every fuel on the special
-  values and where `betaRatSpecial` knows the value to be irrational;
+* **`betaFloatRatLimPrecRoundFuel_eq`**, **`betaFloatRatPrecRound_eq`**: correctly rounded at
+  every argument, at every fuel (`betaFloatRatLimPrecRoundFuel_zivSpec` is the same as a
+  `ZivSpec`);
 * **`lnAbsBetaFloatRatPrecRoundFuel_zivSpec`** (the value component),
   **`lnAbsBetaFloatRatPrecRoundFuel_sign`** (the sign component is the sign of `B`),
   **`lnBetaFloatRatPrecRoundFuel_zivSpec`**;
@@ -184,10 +184,22 @@ theorem beta_infinite_cases {a : AzBigExpFloat} (h : a.toAzRat? = none) (y : ℝ
 
 /-! ### `B` -/
 
-/-- **The specification of `B` for a float and a rational** (`ZivSpec`): sound at every fuel;
-complete in the limit of the fuel wherever the value is no rounding boundary; and correct at
-every fuel at the arguments that are not finite, on the special values (`NaN`, `+∞`, the
-zeros) and where `betaRatSpecial` knows the value to be irrational. -/
+/-- **`B` of a float and a rational is correctly rounded at every argument**, at every fuel. -/
+theorem betaFloatRatLimPrecRoundFuel_eq (fuel : ℕ) (a : AzBigExpFloat) (b : AzRat) (p : ℕ)
+    [NeZero p] (mode : RoundingMode) :
+    betaFloatRatLimPrecRoundFuel fuel a b p mode = roundVal p mode
+      (a.toVal.bind fun x => Spec.beta x (((AzRat.toRat b : ℚ) : ℝ) : EReal)) := by
+  unfold betaFloatRatLimPrecRoundFuel
+  cases hq : a.toAzRat? with
+  | none => exact betaFloatRatInfinite_eq hq b p mode
+  | some q =>
+    rw [toVal_of_toAzRat? _ _ hq, Option.bind_some]
+    exact betaRatLimPrecRoundFuel_eq fuel q b p mode
+
+/-- **The specification of `B` for a float and a rational** (`ZivSpec`): correctly rounded at
+every fuel and every argument (`betaFloatRatLimPrecRoundFuel_eq`).  The two sets are the special
+values (`NaN`, `+∞`, the zeros) with the arguments that are not finite, and the arguments where
+`betaRatSpecial` knows the value to be irrational. -/
 theorem betaFloatRatLimPrecRoundFuel_zivSpec :
     ZivSpec
       (fun ab : AzBigExpFloat × AzRat =>
@@ -219,7 +231,14 @@ theorem betaFloatRatLimPrecRoundFuel_zivSpec :
         exact isDyadic_zero)).mono
     (fun ab hab q hq => hab _ (toVal_of_toAzRat? _ _ hq)) (fun _ h => h)
 
-/-- **`B` of a float and a rational is correctly rounded, or the fuel ran out.** -/
+/-- **`B` of a float and a rational is correctly rounded at every argument.** -/
+theorem betaFloatRatLimPrecRound_eq (a : AzBigExpFloat) (b : AzRat) (p : ℕ) [NeZero p]
+    (mode : RoundingMode) :
+    betaFloatRatLimPrecRound a b p mode = roundVal p mode
+      (a.toVal.bind fun x => Spec.beta x (((AzRat.toRat b : ℚ) : ℝ) : EReal)) :=
+  betaFloatRatLimPrecRoundFuel_eq (gammaFuel p) a b p mode
+
+/-- `betaFloatRatLimPrecRound_eq` in the form of the functions with fuel. -/
 theorem betaFloatRatLimPrecRound_eq_or (a : AzBigExpFloat) (b : AzRat) (p : ℕ) [NeZero p]
     (mode : RoundingMode) :
     betaFloatRatLimPrecRound a b p mode = roundVal p mode
@@ -379,7 +398,30 @@ theorem betaFloatRatPrecRoundFuel_zivSpec :
   ZivSpec.nanIf (betaFloatRatLimPrecRoundFuel_zivSpec) (fun ab => ab.1.isZero || ab.2.num == 0)
     (fun _ h => h) (fun _ h => h)
 
-/-- `betaFloatRatPrecRound` is correctly rounded or `NaN`, and `NaN` when `a` or `b` is `0`. -/
+/-- **`betaFloatRatPrecRoundFuel` is correctly rounded at every argument and every fuel**, and
+`NaN` when `a` or `b` is `0`. -/
+theorem betaFloatRatPrecRoundFuel_eq (fuel : ℕ) (a : AzBigExpFloat) (b : AzRat) (p : ℕ)
+    [NeZero p] (mode : RoundingMode) :
+    betaFloatRatPrecRoundFuel fuel a b p mode = roundVal p mode
+      (Spec.nanIf ((a.isZero || b.num == 0) = true)
+        (a.toVal.bind fun x => Spec.beta x (((AzRat.toRat b : ℚ) : ℝ) : EReal))) := by
+  unfold betaFloatRatPrecRoundFuel Spec.nanIf
+  by_cases h : (a.isZero || b.num == 0) = true
+  · rw [ite_eq_left h, ite_eq_left h, roundVal_none]
+  · rw [ite_eq_right h, ite_eq_right h]
+    exact betaFloatRatLimPrecRoundFuel_eq fuel a b p mode
+
+/-- **`betaFloatRatPrecRound` is correctly rounded at every argument**, and `NaN` when `a` or
+`b` is `0`: no fuel is involved anywhere. -/
+theorem betaFloatRatPrecRound_eq (a : AzBigExpFloat) (b : AzRat) (p : ℕ) [NeZero p]
+    (mode : RoundingMode) :
+    betaFloatRatPrecRound a b p mode = roundVal p mode
+      (Spec.nanIf ((a.isZero || b.num == 0) = true)
+        (a.toVal.bind fun x => Spec.beta x (((AzRat.toRat b : ℚ) : ℝ) : EReal))) :=
+  betaFloatRatPrecRoundFuel_eq (gammaFuel p) a b p mode
+
+/-- `betaFloatRatPrecRound` is the correct rounding or `NaN`: `betaFloatRatPrecRound_eq` in the
+form of the functions with fuel. -/
 theorem betaFloatRatPrecRound_eq_or (a : AzBigExpFloat) (b : AzRat) (p : ℕ) [NeZero p]
     (mode : RoundingMode) :
     betaFloatRatPrecRound a b p mode = roundVal p mode (Spec.nanIf ((a.isZero || b.num == 0) = true)

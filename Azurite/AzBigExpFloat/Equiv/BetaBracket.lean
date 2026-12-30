@@ -336,7 +336,6 @@ theorem betaCore_spec {a b : AzBigExpFloat} {av bv : ℝ} (ha : a.toVal = some (
     IsEnclPos r ((if neg then -1 else 1)
       * (Real.Gamma av * Real.Gamma bv / Real.Gamma (av + bv))) := by
   unfold betaCore at h
-  dsimp only at h
   obtain ⟨c, hc, hr⟩ := Option.bind_eq_some_iff.mp h
   obtain ⟨neg', Lg⟩ := c
   obtain ⟨g, hg, hgeq⟩ := Option.map_eq_some_iff.mp hr

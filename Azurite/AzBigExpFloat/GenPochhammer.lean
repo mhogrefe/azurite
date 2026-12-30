@@ -127,10 +127,8 @@ def gammaQuotEnclOf (X S : Nat → Encl) (ex es : AzInt)
 /-- `gammaQuotEnclOf` for floats `x`, `y`: the sign of `Γ(x + y)/Γ(x)` and a positive
 enclosure of its absolute value. -/
 def genPochCore (x y : AzBigExpFloat) (w : Nat) : Option (Bool × Encl) :=
-  let ex := expOf x
-  let ey := expOf y
   gammaQuotEnclOf (fun _ => Encl.exact x) (fun V => Encl.add V (Encl.exact x) (Encl.exact y))
-    ex ((if ex ≤ ey then ey else ex) + 1) (gammaFloatFrac x) (betaSumFrac x y) w
+    (expOf x) (betaSumExp x y) (gammaFloatFrac x) (betaSumFrac x y) w
 
 /-! ### The driver -/
 

@@ -44,11 +44,23 @@ def betaRatApprox (a b s : AzRat) (w : Nat) : Roundable × Roundable :=
     (betaEnclOf (lnGammaRatEncl a) (lnGammaRatEncl b) (lnGammaRatEncl s) (gammaRatExp a)
       (gammaRatExp b) (gammaRatExp s) (gammaRatFrac a) (gammaRatFrac b) (gammaRatFrac s) w) w
 
-/-- Arguments where `B(a, b)` is known to be irrational, so that Ziv's loop needs no fuel
-(`betaRatApprox_cert`, `Equiv/BetaRatCertificate.lean`): `a` and `b` are not integers.  If
+/-- Is `q` a negative integer? -/
+def betaRatPole (q : AzRat) : Bool :=
+  decide (q.num ≠ 0) && decide (q.den = 1) && !q.sign
+
+/-- **Is `B(a, b)` computed as a rational number?**  For a positive integer `b = n ≤ 64`, and an
+`a` whose numerator and denominator have at most `2p + 1024` bits together; for `n = 1`, where
+the value `1/a` is one division, any `a`. -/
+def betaRatIsSmallInt (a b : AzRat) (p : Nat) : Bool :=
+  decide (b.den = 1 ∧ b.sign = true ∧ b.num ≠ 0 ∧ b.num ≤ AzNat.ofNat 64
+    ∧ (b.num = 1 ∨ a.num.size + a.den.size ≤ 2 * p + 1024))
+
+/-- Arguments where `B(a, b)` is known to be irrational: `a` and `b` are not integers.  If
 `a + b` is an integer, `B(a, b)` is a rational multiple of `π / sin (π a)`; otherwise it is
 transcendental by Schneider's theorem (`Azurite.Fermat.transcendental_beta`).  To be used off
-the zeros of `B`, where `a + b` is a non-positive integer. -/
+the zeros of `B`, where `a + b` is a non-positive integer.  (Where `a` or `b` is an integer the
+value is rational, and Ziv's loop needs no fuel either: `betaRatApprox_cert`,
+`Equiv/BetaRatCertificate.lean`.) -/
 def betaRatSpecial (a b : AzRat) : Bool :=
   decide (a.den ≠ 1) && decide (b.den ≠ 1)
 

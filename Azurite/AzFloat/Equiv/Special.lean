@@ -135,6 +135,26 @@ theorem barnesGRatPrecRound_eq_or (q : AzRat) (p : ℕ) [NeZero p] (mode : Round
   · exact Or.inl (by rw [barnesGRatPrecRound, h])
   · exact Or.inr (by rw [barnesGRatPrecRound, h]; rfl)
 
+/-- `B` of a float and a rational is correctly rounded at every argument. -/
+theorem betaFloatRatPrecRound_eq (a : AzFloat) (b : AzRat) (p : ℕ)
+    [NeZero p] (mode : RoundingMode)
+    (hz : zeroSigns [a] ++ ratZeroSigns [b] = []) :
+    betaFloatRatPrecRound a b p mode = fitRange (roundVal p mode (a.big.toVal.bind fun x =>
+        Spec.beta x (((AzRat.toRat b : ℚ) : ℝ) : EReal))) p mode true := by
+  rw [betaFloatRatPrecRound, hz, fitPole_nil, AzBigExpFloat.betaFloatRatLimPrecRound_eq]
+
+/-- `B` is correctly rounded at every argument. -/
+theorem betaPrecRound_eq (a b : AzFloat) (p : ℕ) [NeZero p] (mode : RoundingMode)
+    (hz : zeroSigns [a, b] = []) :
+    betaPrecRound a b p mode = fitRange (liftVal₂ Spec.beta a.big b.big p mode) p mode true := by
+  rw [betaPrecRound, hz, fitPole_nil, AzBigExpFloat.betaLimPrecRound_eq]
+
+/-- `B` of two rationals is correctly rounded at every argument. -/
+theorem betaRatPrecRound_eq (a b : AzRat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
+    betaRatPrecRound a b p mode = fitRange (roundVal p mode (Spec.beta (((AzRat.toRat a : ℚ) : ℝ)
+        : EReal) (((AzRat.toRat b : ℚ) : ℝ) : EReal))) p mode true := by
+  rw [betaRatPrecRound, AzBigExpFloat.betaRatLimPrecRound_eq]
+
 theorem betaFloatRatPrecRound_eq_or (a : AzFloat) (b : AzRat) (p : ℕ)
     [NeZero p] (mode : RoundingMode)
     (hz : zeroSigns [a] ++ ratZeroSigns [b] = []) :

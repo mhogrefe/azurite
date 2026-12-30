@@ -11,7 +11,7 @@ module
 
 public import Azurite.AzBigExpFloat.BetaRatBracket
 public import Azurite.AzBigExpFloat.Equiv.BetaCertificate
-public import Azurite.AzBigExpFloat.Equiv.GammaRatBracket
+public import Azurite.AzBigExpFloat.Equiv.GammaRat
 public import Azurite.AzBigExpFloat.Equiv.PowRat
 public import Azurite.AzBigExpFloat.Equiv.RatPowRat
 public import Azurite.AzRat.Equiv.Add
@@ -23,8 +23,10 @@ public import Azurite.AzRat.Equiv.Add
 
 * `argConv_rat`: a rational argument converges (`ArgConv`), so the bracket of `B(a, b)`
   converges (`betaRatApprox_bracketConv`).
-* `irrational_beta_of_ratSpecial`, `betaRatApprox_cert`: at the arguments recognized by
-  `betaRatSpecial`, off the zeros of `B`, the value is irrational and Ziv's loop terminates.
+* `irrational_beta_of_ratSpecial`: at the arguments recognized by `betaRatSpecial`, off the zeros
+  of `B`, the value is irrational.
+* `betaRat_not_mem_floatSet`, `betaRatApprox_cert`: at all the arguments that reach Ziv's loop
+  the value is no rounding boundary, and the loop terminates.
 -/
 
 namespace Azurite.AzBigExpFloat
@@ -204,20 +206,113 @@ theorem rat_arg_cases {q : AzRat} (hd : q.den ≠ 1) :
   have hni := not_exists_int_of_den_ne_one q hd
   exact beta_arg_cases (fun h0 => hni ⟨0, by simpa using h0⟩) (fun h => hni h.2)
 
-/-- **The Ziv certificate of `B(a, b)` at the rationals recognized by `betaRatSpecial`**, off
-the zeros of `B`: some level `w₀ 2^f` is accepted. -/
-theorem betaRatApprox_cert {a b : AzRat} (hc : betaRatSpecial a b = true)
-    (hs : ¬ ((a + b).den = 1 ∧ ((a + b).num = 0 ∨ (a + b).sign = false))) (p : ℕ) [NeZero p]
-    (mode : RoundingMode) (w₀ : ℕ) (hw₀ : 0 < w₀) :
+/-- `betaRatPole` decides whether a rational is a negative integer. -/
+theorem betaRatPole_iff (q : AzRat) :
+    betaRatPole q = true ↔
+      ((AzRat.toRat q : ℚ) : ℝ) < 0 ∧ ∃ k : ℤ, ((AzRat.toRat q : ℚ) : ℝ) = k := by
+  unfold betaRatPole
+  rw [Bool.and_eq_true, Bool.and_eq_true, decide_eq_true_eq, decide_eq_true_eq,
+    Bool.not_eq_true']
+  by_cases h0 : q.num = 0
+  · have hz := coe_toRat_eq_zero_of_num_eq_zero q h0
+    constructor
+    · rintro ⟨⟨hne, -⟩, -⟩; exact absurd h0 hne
+    · rintro ⟨hlt, -⟩; rw [hz] at hlt; exact absurd hlt (lt_irrefl _)
+  · constructor
+    · rintro ⟨⟨-, hd⟩, hs⟩
+      exact gammaRat_pole h0 ⟨hd, hs⟩
+    · intro h
+      by_contra hcon
+      exact gammaRat_not_pole h0 (fun hp => hcon ⟨⟨h0, hp.1⟩, hp.2⟩) h
+
+theorem num_eq_zero_iff_coe (q : AzRat) : q.num = 0 ↔ ((AzRat.toRat q : ℚ) : ℝ) = 0 :=
+  ⟨coe_toRat_eq_zero_of_num_eq_zero q, fun h =>
+    (AzRat.toRat_eq_zero_iff q).mp (by exact_mod_cast h)⟩
+
+/-- `B(a, b)` is no rounding boundary at an integer `b` beyond the range of the exact values. -/
+theorem betaRat_not_mem_floatSet_of_int {a b : AzRat} {p : ℕ} [NeZero p]
+    (hpa : betaRatPole a ≠ true) (hpb : betaRatPole b ≠ true) (ha0 : a.num ≠ 0)
+    (hb0 : b.num ≠ 0) (h1 : ¬ betaRatIsSmallInt a b p = true)
+    (h2 : ¬ betaRatIsSmallInt b a p = true) (hd : b.den = 1) :
+    ((Real.Gamma ((AzRat.toRat a : ℚ) : ℝ) * Real.Gamma ((AzRat.toRat b : ℚ) : ℝ)
+      / Real.Gamma (((AzRat.toRat a : ℚ) : ℝ) + ((AzRat.toRat b : ℚ) : ℝ)) : ℝ) : EReal)
+      ∉ floatSet (p + 1) := by
+  have hsb : b.sign = true := by
+    by_contra h
+    exact hpb (by simp [betaRatPole, hb0, hd, h])
+  have hbv : ((AzRat.toRat b : ℚ) : ℝ) = (b.num.toNat : ℕ) := by
+    rw [coe_toRat_eq_mkNorm_of_den_one b hd, AzNat.toInt_mkNorm, hsb]
+    simp
+  have hbn0 : b.num.toNat ≠ 0 := fun h0 =>
+    hb0 (AzNat.toNat_injective (by rw [h0, AzNat.toNat_zero]))
+  have hbn1 : b.num.toNat ≠ 1 := fun h => h1 (by
+    have h' : b.num = 1 := AzNat.toNat_injective (by rw [h, AzNat.toNat_one])
+    unfold betaRatIsSmallInt
+    rw [decide_eq_true_eq]
+    refine ⟨hd, hsb, hb0, ?_, Or.inl h'⟩
+    rw [AzNat.le_iff_toNat_le, h, AzNat.toNat_ofNat]
+    norm_num)
+  have ha0' : ((AzRat.toRat a : ℚ) : ℝ) ≠ 0 := fun h => ha0 ((num_eq_zero_iff_coe a).mpr h)
+  have hx := ne_neg_nat_of_not_pole ha0' fun h => hpa ((betaRatPole_iff a).mpr h)
+  have hden : (AzRat.toRat a).den = a.den.toNat := rfl
+  have hnum : (AzRat.toRat a).num.natAbs = a.num.toNat := by
+    show (if a.sign then (a.num.toNat : ℤ) else -(a.num.toNat : ℤ)).natAbs = _
+    cases a.sign <;> simp
+  have ha1 : AzRat.toRat a ≠ 1 := fun h => h2 (by
+    have hd1 : a.den = 1 := AzNat.toNat_injective (by rw [← hden, h, AzNat.toNat_one]; rfl)
+    have hn1 : a.num = 1 := AzNat.toNat_injective (by rw [← hnum, h, AzNat.toNat_one]; rfl)
+    have hs1 : a.sign = true := (toRat_sign_iff a ha0).mpr (by rw [h]; norm_num)
+    unfold betaRatIsSmallInt
+    rw [decide_eq_true_eq]
+    refine ⟨hd1, hs1, ha0, ?_, Or.inl hn1⟩
+    rw [AzNat.le_iff_toNat_le, hn1, AzNat.toNat_one, AzNat.toNat_ofNat]
+    norm_num)
+  rw [hbv]
+  refine beta_int_not_mem_floatSet (by omega) hx ha1 p fun h => h1 ?_
+  rw [hnum, hden, AzNat.size_toNat, AzNat.size_toNat] at h
+  unfold betaRatIsSmallInt
+  rw [decide_eq_true_eq]
+  refine ⟨hd, hsb, hb0, ?_, Or.inr h.2⟩
+  rw [AzNat.le_iff_toNat_le, AzNat.toNat_ofNat]
+  exact h.1
+
+/-- **`B(a, b)` is no rounding boundary** at the rationals that reach Ziv's loop. -/
+theorem betaRat_not_mem_floatSet {a b : AzRat} {p : ℕ} [NeZero p]
+    (hn : ¬ (betaRatPole a || betaRatPole b) = true) (hz : ¬ (a.num = 0 ∨ b.num = 0))
+    (h1 : ¬ betaRatIsSmallInt a b p = true) (h2 : ¬ betaRatIsSmallInt b a p = true)
+    (hs : ¬ ((a + b).den = 1 ∧ ((a + b).num = 0 ∨ (a + b).sign = false))) :
+    ((Real.Gamma ((AzRat.toRat a : ℚ) : ℝ) * Real.Gamma ((AzRat.toRat b : ℚ) : ℝ)
+      / Real.Gamma (((AzRat.toRat a : ℚ) : ℝ) + ((AzRat.toRat b : ℚ) : ℝ)) : ℝ) : EReal)
+      ∉ floatSet (p + 1) := by
+  rw [Bool.or_eq_true] at hn
+  push Not at hn hz
+  by_cases hdb : b.den = 1
+  · exact betaRat_not_mem_floatSet_of_int hn.1 hn.2 hz.1 hz.2 h1 h2 hdb
+  by_cases hda : a.den = 1
+  · rw [mul_comm (Real.Gamma _), add_comm ((AzRat.toRat a : ℚ) : ℝ)]
+    exact betaRat_not_mem_floatSet_of_int hn.2 hn.1 hz.2 hz.1 h2 h1 hda
+  · exact not_mem_floatSet_of_irrational p
+      (irrational_beta_of_ratSpecial (by simp [betaRatSpecial, hda, hdb]) hs)
+
+/-- **The Ziv certificate of `B(a, b)`** at all the rationals that reach the loop: some level
+`w₀ 2^f` is accepted. -/
+theorem betaRatApprox_cert {a b : AzRat} {p : ℕ}
+    (hn : ¬ (betaRatPole a || betaRatPole b) = true) (hz : ¬ (a.num = 0 ∨ b.num = 0))
+    (h1 : ¬ betaRatIsSmallInt a b p = true) (h2 : ¬ betaRatIsSmallInt b a p = true)
+    (hs : ¬ ((a + b).den = 1 ∧ ((a + b).num = 0 ∨ (a + b).sign = false)))
+    [NeZero p] (mode : RoundingMode) (w₀ : ℕ) (hw₀ : 0 < w₀) :
     ∃ f : ℕ, (roundingPossible (betaRatApprox a b (a + b) (w₀ * 2 ^ f)).1
       (betaRatApprox a b (a + b) (w₀ * 2 ^ f)).2 p mode).isSome = true := by
-  obtain ⟨hda, hdb⟩ := betaRatSpecial_spec hc
-  have hirr := irrational_beta_of_ratSpecial hc hs
+  have hB := betaRat_not_mem_floatSet hn hz h1 h2 hs
+  rw [Bool.or_eq_true, betaRatPole_iff, betaRatPole_iff] at hn
+  rw [num_eq_zero_iff_coe, num_eq_zero_iff_coe] at hz
   have hsum : ((AzRat.toRat (a + b) : ℚ) : ℝ)
       = ((AzRat.toRat a : ℚ) : ℝ) + ((AzRat.toRat b : ℚ) : ℝ) := by
     rw [AzRat.toRat_add]; push_cast; rfl
   have hS := beta_sum_cases (fun h => hs ((nonpos_int_iff (a + b)).mpr (by rw [hsum]; exact h)))
-  exact gammaApproxOf_isSome_exists
-    (betaRatCore_coreConv a b (rat_arg_cases hda) (rat_arg_cases hdb) hS) hirr p mode w₀ hw₀
+  exact gammaApproxOf_isSome_exists_of_not_mem
+    (betaRatCore_coreConv a b
+      (beta_arg_cases (fun h => hz (Or.inl h)) fun h => hn (Or.inl h))
+      (beta_arg_cases (fun h => hz (Or.inr h)) fun h => hn (Or.inr h)) hS) p hB mode w₀ hw₀
 
 end Azurite.AzBigExpFloat

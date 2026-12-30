@@ -25,14 +25,15 @@ the arguments are not rounded first.
 
 **Method.**  As for floats (`Beta.lean`): Ziv's loop on the product of the enclosures of `Γ(a)`, `Γ(b)` and `1/Γ(a + b)`
 (`cgamRatAny`: the complex enclosures `cgamBoxRat`, `crgamBoxRat` off the real axis, the real one `gammaRatCore` on it), with the
-exact sum `a + b`; the exact parts of `betaExactQ?` are rounded directly.  A float is the Gaussian rational that it is
+exact sum `a + b`; a part that is `0` (`betaZeroPartQ`) and the exact parts of `betaExactQ?` are not left to it.  A float is the Gaussian rational that it is
 (`toAzRat?`), which is as long as its exponents are large.
 
 **Special values.**  `NaN + NaN i` where `a` or `b` is a pole `0, −1, −2, …` of `Γ`, or a part of the float is `NaN` or infinite; two
 real arguments give the real function `AzBigExpFloat.betaRatPrecRound` with the imaginary part `0`; `B(a, b) = 0` where `a + b` is a
 pole of `Γ`.
 
-**Fuel.**  As for floats the loops have fuel, and a part whose fuel runs out is `NaN`.
+**Fuel.**  As for floats: none where an argument is a positive integer or both are real (`betaGaussianRatPrecRoundFuel_eq_of_int`,
+`betaFloatGaussianRatPrecRoundFuel_eq_of_int`); elsewhere the loops have fuel, and a part whose fuel runs out is `NaN`.
 -/
 
 namespace Azurite.AzBigExpFloat
@@ -51,6 +52,11 @@ def cgamRatAny (recip : Bool) (z : AzGaussianRat) (w : ℕ) : Option CEncl :=
 def cbetaBoxRat (a b : AzGaussianRat) (w : ℕ) : Option CEncl :=
   cbetaMul (w + 64) (cgamRatAny false a w) (cgamRatAny false b w) (cgamRatAny true (a + b) w)
 
+/-- `betaIntFuel` for Gaussian rationals. -/
+def betaIntLevelsQ (a b : AzGaussianRat) (p : ℕ) : ℕ :=
+  if a.im.num = 0 then betaIntFuel a.re.num.size (b.re.num.size + b.im.num.size + b.den.size) p
+  else betaIntFuel b.re.num.size (a.re.num.size + a.im.num.size + a.den.size) p
+
 end Azurite.AzBigExpFloat
 
 namespace Azurite.AzComplexBigExpFloat
@@ -63,10 +69,15 @@ def betaGaussianRatPart (im : Bool) (fuel : ℕ) (a b : AzGaussianRat) (p : ℕ)
   else if decide (a.im.num = 0) && decide (b.im.num = 0) then
     if im then (.zero, .eq) else AzBigExpFloat.betaRatPrecRoundFuel fuel a.re b.re p mode
   else if decide ((a + b).im.num = 0) && isPoleQ (a + b).re then (.zero, .eq)
+  else if betaZeroPartQ im a.re a.im b.re b.im then (.zero, .eq)
   else
     match betaExactQ? im a.re a.im b.re b.im with
     | some r => ofAzRatRound r p mode
-    | none => boxLoop im (cbetaBoxRat a b) fuel p mode
+    | none =>
+      if betaIntArgQ a.re a.im b.re b.im then
+        nanOrElse (boxLoop im (cbetaBoxRat a b) (min fuel (betaIntLevelsQ a b p)) p mode)
+          fun _ => betaIntRoundQ im a.re a.im b.re b.im p mode
+      else boxLoop im (cbetaBoxRat a b) fuel p mode
 
 /-- `B(a, b)` for Gaussian rationals, with the fuel of the loops of the two parts explicit. -/
 def betaGaussianRatPrecRoundFuel (fuel : ℕ × ℕ) (a b : AzGaussianRat) (pRe pIm : Nat) (mRe mIm : RoundingMode) : Rounded :=

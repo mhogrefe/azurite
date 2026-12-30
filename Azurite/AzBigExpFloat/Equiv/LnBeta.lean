@@ -699,8 +699,7 @@ theorem lnAbsBetaRealFuel_eventually {a b : AzBigExpFloat} {av bv : ℝ}
     have hS := beta_sum_cases hs
     obtain ⟨F, hF⟩ := lnAbsLoop_eventually (v := Real.log |Real.Gamma av * Real.Gamma bv
         / Real.Gamma (av + bv)|) p mode
-      (core := fun w => lnAbsBetaCore a b (w + betaBits (expOf a) (expOf b)
-        ((if expOf a ≤ expOf b then expOf b else expOf a) + 1)) w)
+      (core := fun w => lnAbsBetaCore a b (w + betaBits (expOf a) (expOf b) (betaSumExp a b)) w)
       (w₀ := max 64 (p + 32)) (by omega)
       (fun w hw neg L hc => by
         obtain ⟨hpos, hL⟩ := lnAbsBetaCore_spec ha hb (by omega) (le_trans (le_max_left _ _) hw) hc
@@ -717,8 +716,8 @@ theorem lnAbsBetaRealFuel_eventually {a b : AzBigExpFloat} {av bv : ℝ}
           (fun W σ k E hW hF => by
             have : NeZero W := ⟨by omega⟩
             exact betaSumFrac_spec ha hb hF)
-          (expOf a) (expOf b) ((if expOf a ≤ expOf b then expOf b else expOf a) + 1)
-          (betaBits (expOf a) (expOf b) ((if expOf a ≤ expOf b then expOf b else expOf a) + 1))
+          (expOf a) (expOf b) (betaSumExp a b)
+          (betaBits (expOf a) (expOf b) (betaSumExp a b))
         exact ⟨E, hE, hev⟩)
       hvB
     refine ⟨F, fun fuel hfuel => ?_⟩

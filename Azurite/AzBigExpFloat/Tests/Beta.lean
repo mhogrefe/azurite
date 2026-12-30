@@ -177,3 +177,17 @@ private def tinyA : AzBigExpFloat := (X "3" 53) <<< AzInt.ofInt (-(2 ^ 30))
   == ("-5.13135e624", .gt)
 #guard D (betaPrecRound (X "-1180591620717411303424.5" 100) (X "-32.25" 53) 20 .Nearest)
   == ("-1.878458e644", .gt)
+
+-- large arguments that nearly cancel: the sum has its own exponent
+#guard D (B "-2047.984375" "2048" 100) == ("0.0005551572103114287694144353682485", .lt)
+#guard D (B "-2048.015625" "2048" 100) == ("0.0004296338423292711618125029164534", .gt)
+#guard D (B "-65535.984375" "65536" 100) == ("0.00001831396564303285987086805206959", .lt)
+#guard D (betaPrecRound (X "-1267650600228229401496703205376.5" 110)
+  (X "1267650600228229401496703205377" 110) 20 .Nearest) == ("-1.574255e-15", .gt)
+
+-- `B(−1/2, 2) = −4`, however long `−1/2` is written
+#guard D (betaPrecRoundFuel 0 (X "-0.5" 2000) (X "2" 53) 10 .Nearest) == ("-4.0", .eq)
+#guard D (betaPrecRoundFuel 0 (X "2" 3000) (X "-0.5" 2000) 10 .Floor) == ("-4.0", .eq)
+-- an integer beyond the exact values: no fuel is needed
+#guard D (betaPrecRoundFuel 0 (X "0.5" 53) (X "65" 53) 10 .Nearest)
+  == D (B "0.5" "65" 10)

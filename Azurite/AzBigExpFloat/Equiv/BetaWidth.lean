@@ -1089,7 +1089,7 @@ theorem betaCore_coreConv {a b : AzBigExpFloat} {av bv : ℝ} (ha : a.toVal = so
     CoreConv (betaCore a b) (Real.Gamma av * Real.Gamma bv / Real.Gamma (av + bv)) :=
   (betaEnclOf_coreConv (argConv_float ha hA) (argConv_float hb hB) (argConv_sum ha hb hS)
     (ea := expOf a) (eb := expOf b)
-    (es := (if expOf a ≤ expOf b then expOf b else expOf a) + 1)
+    (es := betaSumExp a b)
     (fun W σ k E hW hF => by
       have : NeZero W := ⟨by omega⟩
       exact gammaFloatFrac_spec ha hF)

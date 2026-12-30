@@ -20,7 +20,12 @@ Where a part of `B(a, b) = Γ(a) Γ(b) / Γ(a + b)` is a rational function of th
 
 * `beta_nat_left`: `B(n, z) = (n − 1)! / (z (z + 1) ⋯ (z + n − 1))` for a positive integer `n` and `z` off the real axis;
 * `beta_conj_im`: `B(z, conj z) = |Γ(z)|² / Γ(2 Re z)` is real;
-* `beta_one_sub_re`: `B(k + ib, 1 − k − ib) = π / sin (π (k + ib))` is purely imaginary for an integer `k`.
+* `beta_one_sub_re`, `beta_one_sub_im`: `B(x + ib, 1 − x − ib) = π / sin (π (x + ib))` is purely imaginary for an integer `x`, and real
+  for a half-integer `x`;
+* `beta_line_re`, `beta_line_im`: so is `B(1 − 2x, x + ib)`.
+
+With `c = 1 − a − b`, `B(a, b) = Γ(a) Γ(b) Γ(c) sin (π c) / π`.  The last three are the cases where two of `a`, `b`, `c` are conjugate
+(or `c = 0`), so that the product of the three `Γ` is real.
 -/
 
 namespace Azurite.CGamma
@@ -66,5 +71,74 @@ theorem beta_one_sub_re (k : ℤ) (b : ℝ) : (Gamma ⟨k, b⟩ * Gamma ⟨1 - k
   simp only [add_zero, mul_zero, Real.sin_zero, zero_mul, Real.cos_zero, one_mul, mul_re, ofReal_re, ofReal_im,
     mul_im, sub_zero]
   ring
+
+/-- `1/Γ(1 − c) = Γ(c) sin (π c) / π` off the real axis. -/
+theorem inv_gamma_one_sub {c : ℂ} (hc : c.im ≠ 0) : (Gamma (1 - c))⁻¹ = Gamma c * sin (Real.pi * c) / Real.pi := by
+  have h1 : Gamma (1 - c) ≠ 0 := gamma_ne_zero_of_im (by simpa using hc)
+  have h2 := Gamma_mul_Gamma_one_sub c
+  have hs : sin (Real.pi * c) ≠ 0 := fun h => by
+    rw [h, div_zero] at h2
+    exact mul_ne_zero (gamma_ne_zero_of_im hc) h1 h2
+  have hp0 : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+  rw [inv_eq_one_div, div_eq_div_iff h1 hp0, one_mul]
+  rw [eq_div_iff hs] at h2
+  linear_combination -h2
+
+/-- **`B(1 − 2x, x + ib)`** is a real number times `sin (π (x − ib))`: with `c = 1 − a − b` the value is
+`Γ(a) Γ(b) Γ(c) sin (π c) / π`, and here `c = conj b`. -/
+theorem beta_line {b : ℝ} (hb : b ≠ 0) (x : ℝ) :
+    Gamma ⟨1 - 2 * x, 0⟩ * Gamma ⟨x, b⟩ / Gamma (⟨1 - 2 * x, 0⟩ + ⟨x, b⟩)
+      = ((Real.Gamma (1 - 2 * x) * normSq (Gamma ⟨x, b⟩) / Real.pi : ℝ) : ℂ) * sin (Real.pi * ⟨x, -b⟩) := by
+  have e1 : (⟨x, -b⟩ : ℂ) = (starRingEnd ℂ) ⟨x, b⟩ := by apply Complex.ext <;> simp
+  have e2 : (⟨1 - 2 * x, 0⟩ + ⟨x, b⟩ : ℂ) = 1 - ⟨x, -b⟩ := by
+    apply Complex.ext
+    · simp only [add_re, sub_re, one_re]
+      ring
+    · simp
+  have e3 : (⟨1 - 2 * x, 0⟩ : ℂ) = ((1 - 2 * x : ℝ) : ℂ) := rfl
+  rw [e2, div_eq_mul_inv, inv_gamma_one_sub (by simpa using hb), e3, Gamma_ofReal, e1, Gamma_conj, ← e1]
+  have := mul_conj (Gamma ⟨x, b⟩)
+  push_cast
+  rw [← this]
+  ring
+
+theorem sin_pi_mk (x b : ℝ) :
+    sin (Real.pi * ⟨x, b⟩) = ⟨Real.sin (Real.pi * x) * Real.cosh (Real.pi * b), Real.cos (Real.pi * x) * Real.sinh (Real.pi * b)⟩ := by
+  rw [sin_eq]
+  have e1 : ((Real.pi : ℂ) * ⟨x, b⟩).re = Real.pi * x := by simp
+  have e2 : ((Real.pi : ℂ) * ⟨x, b⟩).im = Real.pi * b := by simp
+  rw [e1, e2, ← ofReal_sin, ← ofReal_cosh, ← ofReal_cos, ← ofReal_sinh]
+  apply Complex.ext
+  · simp only [add_re, mul_re, mul_im, ofReal_re, ofReal_im, I_re, I_im]
+    ring
+  · simp only [add_im, mul_re, mul_im, ofReal_re, ofReal_im, I_re, I_im]
+    ring
+
+theorem cos_pi_half_int {x : ℝ} (h : ∃ k : ℤ, x = k + 1 / 2) : Real.cos (Real.pi * x) = 0 := by
+  obtain ⟨k, rfl⟩ := h
+  exact Real.cos_eq_zero_iff.mpr ⟨k, by ring⟩
+
+theorem sin_pi_int {x : ℝ} (h : ∃ k : ℤ, x = k) : Real.sin (Real.pi * x) = 0 := by
+  obtain ⟨k, rfl⟩ := h
+  rw [mul_comm]
+  exact Real.sin_int_mul_pi k
+
+/-- **`B(1 − 2x, x + ib)` is purely imaginary** for an integer `x`. -/
+theorem beta_line_re {b : ℝ} (hb : b ≠ 0) {x : ℝ} (h : ∃ k : ℤ, x = k) :
+    (Gamma ⟨1 - 2 * x, 0⟩ * Gamma ⟨x, b⟩ / Gamma (⟨1 - 2 * x, 0⟩ + ⟨x, b⟩)).re = 0 := by
+  rw [beta_line hb, re_ofReal_mul, sin_pi_mk, sin_pi_int h, zero_mul, mul_zero]
+
+/-- **`B(1 − 2x, x + ib)` is real** for a half-integer `x`. -/
+theorem beta_line_im {b : ℝ} (hb : b ≠ 0) {x : ℝ} (h : ∃ k : ℤ, x = k + 1 / 2) :
+    (Gamma ⟨1 - 2 * x, 0⟩ * Gamma ⟨x, b⟩ / Gamma (⟨1 - 2 * x, 0⟩ + ⟨x, b⟩)).im = 0 := by
+  rw [beta_line hb, im_ofReal_mul, sin_pi_mk, cos_pi_half_int h, zero_mul, mul_zero]
+
+/-- **`B(x + ib, 1 − x − ib) = π / sin (π (x + ib))` is real** for a half-integer `x`. -/
+theorem beta_one_sub_im {x : ℝ} (h : ∃ k : ℤ, x = k + 1 / 2) (b : ℝ) :
+    (Gamma ⟨x, b⟩ * Gamma ⟨1 - x, -b⟩ / Gamma (⟨x, b⟩ + ⟨1 - x, -b⟩)).im = 0 := by
+  have e1 : (⟨1 - x, -b⟩ : ℂ) = 1 - ⟨x, b⟩ := by apply Complex.ext <;> simp
+  have e2 : (⟨x, b⟩ + ⟨1 - x, -b⟩ : ℂ) = 1 := by apply Complex.ext <;> simp
+  rw [e2, Gamma_one, div_one, e1, Gamma_mul_Gamma_one_sub, sin_pi_mk, cos_pi_half_int h, zero_mul, div_im]
+  simp
 
 end Azurite.CGamma

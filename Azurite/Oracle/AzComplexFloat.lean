@@ -12,6 +12,7 @@ import Azurite.Oracle.AzGaussianRat
 import Azurite.AzComplexBigExpFloat.SinhCosh
 import Azurite.AzComplexFloat.Agm
 import Azurite.AzComplexFloat.Arith
+import Azurite.AzComplexFloat.Beta
 import Azurite.AzComplexFloat.Cis
 import Azurite.AzComplexFloat.Compound
 import Azurite.AzComplexFloat.Digamma
@@ -739,6 +740,10 @@ def complexFloatExponentialTable : List (ComplexOp complexFloatKind) := [
   ratOp ["reciprocal_gamma_gaussian_rational"] AzComplexFloat.reciprocalGammaGaussianRatPrecRound,
   unaryOp ["ln_gamma"] AzComplexFloat.lnGammaPrecRound,
   ratOp ["ln_gamma_gaussian_rational"] AzComplexFloat.lnGammaGaussianRatPrecRound,
+  binaryOpC ["beta"] AzComplexFloat.betaPrecRound,
+  complexRatOp ["beta_complex_float_gaussian_rational"] AzComplexFloat.betaFloatGaussianRatPrecRound,
+  complexOp ["beta_gaussian_rational"] [.gaussianRational, .gaussianRational] fun
+    | [.gaussianRational z, .gaussianRational w] => some (AzComplexFloat.betaGaussianRatPrecRound z w) | _ => none,
   unaryOp ["digamma"] AzComplexFloat.digammaPrecRound,
   ratOp ["digamma_gaussian_rational"] AzComplexFloat.digammaGaussianRatPrecRound,
   unaryOp ["gudermannian"] AzComplexFloat.gdPrecRound,
@@ -1037,6 +1042,10 @@ def complexBigExponentFloatExponentialTable : List (ComplexOp complexBigExponent
   ratOp ["reciprocal_gamma_gaussian_rational"] AzComplexBigExpFloat.reciprocalGammaGaussianRatPrecRound,
   unaryOp ["ln_gamma"] AzComplexBigExpFloat.lnGammaPrecRound,
   ratOp ["ln_gamma_gaussian_rational"] AzComplexBigExpFloat.lnGammaGaussianRatPrecRound,
+  binaryOpC ["beta"] AzComplexBigExpFloat.betaPrecRound,
+  complexRatOp ["beta_complex_big_exponent_float_gaussian_rational"] AzComplexBigExpFloat.betaFloatGaussianRatPrecRound,
+  complexOp ["beta_gaussian_rational"] [.gaussianRational, .gaussianRational] fun
+    | [.gaussianRational z, .gaussianRational w] => some (AzComplexBigExpFloat.betaGaussianRatPrecRound z w) | _ => none,
   unaryOp ["digamma"] AzComplexBigExpFloat.digammaPrecRound,
   ratOp ["digamma_gaussian_rational"] AzComplexBigExpFloat.digammaGaussianRatPrecRound,
   unaryOp ["gudermannian"] AzComplexBigExpFloat.gdPrecRound,

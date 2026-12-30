@@ -9,7 +9,9 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 module
 
+public import Azurite.AzBigExpFloat.Equiv.BetaIntCertificate
 public import Azurite.AzBigExpFloat.Equiv.BetaWidth
+public import Azurite.AzBigExpFloat.Equiv.DirectedRounding
 public import Azurite.AzBigExpFloat.Equiv.GammaCertificate
 public import Azurite.AzBigExpFloat.Equiv.RoundToInteger
 public import Azurite.AzBigExpFloat.Equiv.Ln2Bracket
@@ -22,11 +24,13 @@ import all Init.Data.BitVec.BasicAux
 @[expose] public section
 
 /-!
-# The Ziv certificate of the Beta function at arguments with irrational values
+# The Ziv certificate of the Beta function
 
 * `sumIsNonposInt_iff`: the exact decision whether `a + b` is a non-positive integer.
 * `irrational_beta_of_special`: `B(a, b)` is irrational at the arguments recognized by
   `betaSpecial` that are not zeros of `B`.
+* `beta_not_isDyadic`: `B(a, b)` is not dyadic at any floats off the poles, the zeros, the lines
+  `a = 1`, `b = 1`, and `B(−1/2, 2) = −4`.
 * `betaApprox_cert`: there Ziv's loop terminates — the certificate of the loop without fuel.
 -/
 
@@ -178,22 +182,110 @@ theorem beta_sum_cases {sv : ℝ} (hs : ¬ (sv ≤ 0 ∧ ∃ k : ℤ, sv = k)) :
   · refine Or.inr ⟨lt_of_le_of_ne h fun h0 => hs ⟨h, 0, by simpa using h0⟩,
       fun k hk => hs ⟨h, k, hk⟩⟩
 
-/-- **The Ziv certificate of `B(a, b)` at the arguments recognized by `betaSpecial`**, off the
-zeros of `B`: some level `w₀ 2^f` is accepted. -/
-theorem betaApprox_cert {a b : AzBigExpFloat} (hc : betaSpecial a b = true)
+/-! ### The tests on values, and the certificate -/
+
+theorem isZeroVal_iff {x : AzBigExpFloat} {xv : ℝ} (hx : x.toVal = some (xv : EReal)) :
+    isZeroVal x = true ↔ xv = 0 := by
+  unfold isZeroVal
+  rw [Bool.and_eq_true, le_eq_true_iff hx toVal_zero', le_eq_true_iff toVal_zero' hx]
+  exact ⟨fun h => le_antisymm h.1 h.2, fun h => ⟨h.le, h.ge⟩⟩
+
+theorem isOneVal_iff {x : AzBigExpFloat} {xv : ℝ} (hx : x.toVal = some (xv : EReal)) :
+    isOneVal x = true ↔ xv = 1 := by
+  unfold isOneVal
+  rw [Bool.and_eq_true, le_eq_true_iff hx toVal_one', le_eq_true_iff toVal_one' hx]
+  exact ⟨fun h => le_antisymm h.1 h.2, fun h => ⟨h.le, h.ge⟩⟩
+
+theorem isNegInt_iff {x : AzBigExpFloat} {xv : ℝ} (hx : x.toVal = some (xv : EReal)) :
+    isNegInt x = true ↔ xv < 0 ∧ ∃ k : ℤ, xv = k := by
+  unfold isNegInt
+  rw [Bool.and_eq_true, lt_eq_true_iff hx toVal_zero', isInteger_iff_of_toVal hx]
+
+theorem betaIsNegFour_iff {a b : AzBigExpFloat} {av bv : ℝ} (ha : a.toVal = some (av : EReal))
+    (hb : b.toVal = some (bv : EReal)) :
+    betaIsNegFour a b = true ↔ av = -1 / 2 ∧ bv = 2 := by
+  have hh : (-(one <<< AzInt.ofInt (-1))).toVal = some ((-1 / 2 : ℝ) : EReal) := by
+    rw [toVal_neg, toVal_shiftLeft_of_toVal toVal_one', Option.map_some, ← EReal.coe_neg,
+      AzInt.toInt_ofInt, zpow_neg_one]
+    norm_num
+  have ht : (ofAzInt (AzInt.ofInt 2)).toVal = some ((2 : ℝ) : EReal) := by
+    rw [toVal_ofAzInt, AzInt.toInt_ofInt]
+    norm_num
+  unfold betaIsNegFour
+  simp only [Bool.and_eq_true, le_eq_true_iff ha hh, le_eq_true_iff hh ha, le_eq_true_iff hb ht,
+    le_eq_true_iff ht hb]
+  constructor
+  · rintro ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩
+    exact ⟨le_antisymm h1 h2, le_antisymm h3 h4⟩
+  · rintro ⟨rfl, rfl⟩
+    simp
+
+/-- `B(a, b)` is not dyadic for a dyadic `a` and an integer `b ≥ 2`. -/
+theorem beta_not_isDyadic_of_int {av bv : ℝ} (hd : IsDyadic av) (ha0 : av ≠ 0)
+    (hpa : ¬ (av < 0 ∧ ∃ k : ℤ, av = k)) (ha1 : av ≠ 1) (hb0 : bv ≠ 0)
+    (hpb : ¬ (bv < 0 ∧ ∃ k : ℤ, bv = k)) (hb1 : bv ≠ 1) (h4 : ¬ (av = -1 / 2 ∧ bv = 2))
+    (hbi : ∃ k : ℤ, bv = k) :
+    ¬ IsDyadic (Real.Gamma av * Real.Gamma bv / Real.Gamma (av + bv)) := by
+  obtain ⟨k, rfl⟩ := hbi
+  have hk0 : k ≠ 0 := by rintro rfl; exact hb0 (by simp)
+  have hk1 : k ≠ 1 := by rintro rfl; exact hb1 (by simp)
+  have hk : ¬ k < 0 := fun h => hpb ⟨by exact_mod_cast h, k, rfl⟩
+  obtain ⟨n, rfl⟩ : ∃ n : ℕ, k = n := ⟨k.toNat, by omega⟩
+  rw [Int.cast_natCast] at h4 ⊢
+  exact not_isDyadic_beta_int hd (by omega) (ne_neg_nat_of_not_pole ha0 hpa) ha1
+    fun h => h4 ⟨h.1, by rw [h.2]; norm_num⟩
+
+/-- **`B(a, b)` is not dyadic** at floats off the poles, the zeros, the lines `a = 1`, `b = 1`,
+and the pair `−1/2`, `2`. -/
+theorem beta_not_isDyadic {a b : AzBigExpFloat} {av bv : ℝ} (ha : a.toVal = some (av : EReal))
+    (hb : b.toVal = some (bv : EReal))
+    (hpole : ¬ ((av < 0 ∧ ∃ k : ℤ, av = k) ∨ (bv < 0 ∧ ∃ k : ℤ, bv = k)))
+    (ha0 : av ≠ 0) (hb0 : bv ≠ 0) (hb1 : bv ≠ 1) (ha1 : av ≠ 1)
+    (h4 : ¬ ((av = -1 / 2 ∧ bv = 2) ∨ (bv = -1 / 2 ∧ av = 2)))
+    (hs : ¬ sumIsNonposInt a b = true) :
+    ¬ IsDyadic (Real.Gamma av * Real.Gamma bv / Real.Gamma (av + bv)) := by
+  push Not at hpole
+  by_cases hib : isInteger b = true
+  · exact beta_not_isDyadic_of_int (isDyadic_of_toVal ha) ha0
+      (fun h => h.2.elim fun k hk => hpole.1 h.1 k hk) ha1 hb0
+      (fun h => h.2.elim fun k hk => hpole.2 h.1 k hk) hb1 (fun h => h4 (Or.inl h))
+      ((isInteger_iff_of_toVal hb).mp hib)
+  by_cases hia : isInteger a = true
+  · rw [mul_comm, add_comm]
+    exact beta_not_isDyadic_of_int (isDyadic_of_toVal hb) hb0
+      (fun h => h.2.elim fun k hk => hpole.2 h.1 k hk) hb1 ha0
+      (fun h => h.2.elim fun k hk => hpole.1 h.1 k hk) ha1 (fun h => h4 (Or.inr h))
+      ((isInteger_iff_of_toVal ha).mp hia)
+  · refine not_isDyadic_of_irrational (irrational_beta_of_special ha hb ?_ hs)
+    unfold betaSpecial
+    rw [isFinite_of_toVal_coe ha, isFinite_of_toVal_coe hb]
+    simp [hia, hib]
+
+/-- **The Ziv certificate of `B(a, b)`** at all the arguments that reach the loop: some level
+`w₀ 2^f` is accepted. -/
+theorem betaApprox_cert {a b : AzBigExpFloat} (hf : (a.isFinite && b.isFinite) = true)
+    (hn : ¬ (isNegInt a || isNegInt b) = true) (hz : ¬ (isZeroVal a || isZeroVal b) = true)
+    (hb1 : ¬ isOneVal b = true) (ha1 : ¬ isOneVal a = true)
+    (h4 : ¬ (betaIsNegFour a b || betaIsNegFour b a) = true)
     (hs : ¬ sumIsNonposInt a b = true) (p : ℕ) [NeZero p] (mode : RoundingMode) (w₀ : ℕ)
     (hw₀ : 0 < w₀) :
     ∃ f : ℕ, (roundingPossible (betaApprox a b (w₀ * 2 ^ f)).1
       (betaApprox a b (w₀ * 2 ^ f)).2 p mode).isSome = true := by
-  obtain ⟨av, bv, ha, hb, hia, hib⟩ := betaSpecial_spec hc
-  have hirr := irrational_beta_of_special ha hb hc hs
-  have hA : 0 < av ∨ (av < 0 ∧ ∀ k : ℤ, av ≠ k) :=
-    beta_arg_cases (fun h0 => hia ((isInteger_iff_of_toVal ha).mpr ⟨0, by simpa using h0⟩))
-      (fun h => hia ((isInteger_iff_of_toVal ha).mpr h.2))
-  have hB : 0 < bv ∨ (bv < 0 ∧ ∀ k : ℤ, bv ≠ k) :=
-    beta_arg_cases (fun h0 => hib ((isInteger_iff_of_toVal hb).mpr ⟨0, by simpa using h0⟩))
-      (fun h => hib ((isInteger_iff_of_toVal hb).mpr h.2))
+  rw [Bool.and_eq_true] at hf
+  obtain ⟨av, ha⟩ := exists_toVal_of_isFinite hf.1
+  obtain ⟨bv, hb⟩ := exists_toVal_of_isFinite hf.2
+  rw [Bool.or_eq_true, isNegInt_iff ha, isNegInt_iff hb] at hn
+  rw [Bool.or_eq_true, isZeroVal_iff ha, isZeroVal_iff hb] at hz
+  rw [isOneVal_iff hb] at hb1
+  rw [isOneVal_iff ha] at ha1
+  rw [Bool.or_eq_true, betaIsNegFour_iff ha hb, betaIsNegFour_iff hb ha] at h4
+  have ha0 : av ≠ 0 := fun h => hz (Or.inl h)
+  have hb0 : bv ≠ 0 := fun h => hz (Or.inr h)
+  have hA := beta_arg_cases ha0 fun h => hn (Or.inl h)
+  have hB := beta_arg_cases hb0 fun h => hn (Or.inr h)
   have hS := beta_sum_cases (fun h => hs ((sumIsNonposInt_iff ha hb).mpr h))
-  exact gammaApproxOf_isSome_exists (betaCore_coreConv ha hb hA hB hS) hirr p mode w₀ hw₀
+  exact gammaApproxOf_isSome_exists_of_not_mem (betaCore_coreConv ha hb hA hB hS) p
+    (not_mem_floatSet_of_not_isDyadic p (beta_not_isDyadic ha hb hn ha0 hb0 hb1 ha1 h4 hs))
+    mode w₀ hw₀
 
 end Azurite.AzBigExpFloat

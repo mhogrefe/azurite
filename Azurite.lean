@@ -243,6 +243,7 @@ import Azurite.AzBigExpFloat.Equiv.Beta
 import Azurite.AzBigExpFloat.Equiv.BetaBracket
 import Azurite.AzBigExpFloat.Equiv.BetaCertificate
 import Azurite.AzBigExpFloat.Equiv.BetaFloatRat
+import Azurite.AzBigExpFloat.Equiv.BetaIntCertificate
 import Azurite.AzBigExpFloat.Equiv.BetaRat
 import Azurite.AzBigExpFloat.Equiv.BetaRatCertificate
 import Azurite.AzBigExpFloat.Equiv.BetaWidth
@@ -6860,6 +6861,7 @@ import Azurite.Theory.Theta.Symplectic
 import Azurite.Theory.Theta.ZeroNull
 import Azurite.Theory.Transcendental.BarnesG
 import Azurite.Theory.Transcendental.BetaComplex
+import Azurite.Theory.Transcendental.BetaIntDyadic
 import Azurite.Theory.Transcendental.Catalan
 import Azurite.Theory.Transcendental.CatalanIrrational
 import Azurite.Theory.Transcendental.ComplexLogBase

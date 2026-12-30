@@ -22,13 +22,16 @@ part to `(pIm, mIm)`, each once.
 
 **Method.**  Ziv's loop (`boxLoop`) on the parts of the enclosure `cbetaBox` of `BetaBracket.lean`, the product of enclosures of
 `Γ(a)`, `Γ(b)` and `1/Γ(a + b)`; the sum `a + b` is formed exactly.  Where a part is known exactly it is rounded directly
-(`betaExact?` of `BetaExact.lean`: an argument that is a positive integer at most `64`, where `B` is a rational function of the other
-one; `b = conj a`, where `B` is real; `a + b = 1` with an integer real part of `a`, where `B` is purely imaginary).
+(`BetaExact.lean`): a part that is `0` because of a symmetry (`betaZeroPart`: `b = conj a`, `a + b = 1`, or `a` real and
+`a + 2 Re b = 1`), and both parts where an argument is a positive integer at most `64` (`betaExact?`), where `B` is a rational function
+of the other one.
 
-**Fuel.**  It is not known whether a part of `B(a, b)` can be a rounding boundary, so the loops have fuel, as for the real function:
-`betaPrecRoundFuel` takes the numbers of doublings of the working precision for the two parts, and `betaPrecRound` uses
-`zivDefaultFuel`.  A part is the correctly rounded value, or `NaN` if the fuel runs out; enough fuel gives the correctly rounded value
-unless a part of the exact value is a rounding boundary (`Equiv/Beta.lean`).
+**Fuel.**  No fuel is involved where an argument is a positive integer (there the loop hands over to the exact value, a rational
+function: `betaIntRound`) or where both arguments are real (`AzBigExpFloat.betaPrecRound_eq`): `betaPrecRound_eq_of_int`.  Elsewhere it
+is not known whether a part of `B(a, b)` can be a rounding boundary, so the loops have fuel: `betaPrecRoundFuel` takes the numbers of
+doublings of the working precision for the two parts, and `betaPrecRound` uses `zivDefaultFuel`.  A part is the correctly rounded
+value, or `NaN` if the fuel runs out; enough fuel gives the correctly rounded value unless a part of the exact value is a rounding
+boundary (`Equiv/Beta.lean`).
 
 **Special values.**
 
@@ -68,10 +71,15 @@ def betaPart (im : Bool) (fuel : ℕ) (a b : AzComplexBigExpFloat) (p : ℕ) (mo
   else if a.im.isZero && b.im.isZero then
     if im then (.zero, .eq) else AzBigExpFloat.betaPrecRoundFuel fuel a.re b.re p mode
   else if (exactAdd a.im b.im).isZero && isPoleF (exactAdd a.re b.re) then (.zero, .eq)
+  else if betaZeroPart im a.re a.im b.re b.im then (.zero, .eq)
   else
     match betaExact? im a.re a.im b.re b.im p mode with
     | some r => r
-    | none => boxLoop im (cbetaBox a.re a.im b.re b.im) fuel p mode
+    | none =>
+      if betaIntArg a.re a.im b.re b.im then
+        nanOrElse (boxLoop im (cbetaBox a.re a.im b.re b.im) (min fuel (betaIntLevels a.re a.im b.re b.im p)) p mode)
+          fun _ => betaIntRound im a.re a.im b.re b.im p mode
+      else boxLoop im (cbetaBox a.re a.im b.re b.im) fuel p mode
 
 /-- `B(a, b)` with the fuel of the loops of the two parts explicit. -/
 def betaPrecRoundFuel (fuel : ℕ × ℕ) (a b : AzComplexBigExpFloat) (pRe pIm : Nat) (mRe mIm : RoundingMode) : Rounded :=

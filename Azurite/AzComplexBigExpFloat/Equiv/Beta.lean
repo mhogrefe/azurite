@@ -24,6 +24,7 @@ public import Azurite.AzBigExpFloat.Equiv.Beta
 * `boxLoop_eq_or`, `boxLoop_complete`: Ziv's loop on a part of a family of complex enclosures that hold a number gives its correctly
   rounded part or `NaN`, and the former with enough fuel if the enclosures converge and the part is no rounding boundary;
 * `betaPart_cases`: a part of the result is exact, or that of the real function, or that of the loop on `cbetaBox`;
+* `betaPart_eq_of_int`, `betaPrecRound_eq_of_int`: no fuel is involved where an argument is a positive integer, or both are real;
 * `betaPart_eq_or`, `betaPart_complete`, and `betaPrecRoundFuel_eq_or`, `betaPrecRound_eq_or`, `betaPrecRoundFuel_complete` for the
   functions.
 -/
@@ -192,7 +193,8 @@ theorem betaPart_cases (im : Bool) (a b : AzComplexBigExpFloat) (p : ℕ) [NeZer
         (∀ fuel, betaPart im fuel a b p mode = boxLoop im (cbetaBox a.re a.im b.re b.im) fuel p mode) ∧
         (∀ w q, 64 ≤ w → cbetaBox a.re a.im b.re b.im w = some q → IsC q z) ∧
         ∃ (Q : ℕ → CEncl) (ε : ℕ → ℝ), Tendsto ε atTop (𝓝 0) ∧
-          ∀ᶠ w in atTop, cbetaBox a.re a.im b.re b.im w = some (Q w) ∧ CW (Q w) z (ε w)) := by
+          ∀ᶠ w in atTop, cbetaBox a.re a.im b.re b.im w = some (Q w) ∧ CW (Q w) z (ε w)) ∧
+      betaIntArg a.re a.im b.re b.im = false ∧ (a.im.isZero && b.im.isZero) = false := by
   by_cases hfin : (a.isFinite && b.isFinite) = true
   swap
   · left
@@ -320,28 +322,57 @@ theorem betaPart_cases (im : Bool) (a b : AzComplexBigExpFloat) (p : ℕ) [NeZer
   have c3 : y + v = 0 → 0 < x + u ∨ (x + u < 0 ∧ ∀ k : ℤ, x + u ≠ k) := fun h0 => nonpole_cases fun hc => hsum (by
     rw [Bool.and_eq_true, isZero_iff_coe hsi, isPoleF_iff hsr]
     exact ⟨h0, hc⟩)
+  by_cases hZ : betaZeroPart im a.re a.im b.re b.im = true
+  · left
+    intro fuel
+    have e : betaPart im fuel a b p mode = (AzBigExpFloat.zero, Ordering.eq) := by
+      unfold betaPart
+      rw [hfin0, ite_eq_right (by simp), ite_eq_right hpole, ite_eq_right haxis, ite_eq_right hsum, ite_eq_left hZ]
+    rw [e, hpart, betaZeroPart_spec hx hy hu hv hnr hZ, EReal.coe_zero, roundVal_zero]
   cases hE : betaExact? im a.re a.im b.re b.im p mode with
   | some r =>
     left
     intro fuel
     have e : betaPart im fuel a b p mode = r := by
       unfold betaPart
-      rw [hfin0, ite_eq_right (by simp), ite_eq_right hpole, ite_eq_right haxis, ite_eq_right hsum, hE]
+      rw [hfin0, ite_eq_right (by simp), ite_eq_right hpole, ite_eq_right haxis, ite_eq_right hsum, ite_eq_right hZ, hE]
     rw [e, hpart]
     exact betaExact?_spec hx hy hu hv hnr hE
   | none =>
+    have hB : ∀ w q, 64 ≤ w → cbetaBox a.re a.im b.re b.im w = some q → IsC q β := fun w q hw hq =>
+      cbetaBox_spec hx hy hu hv (fun h => ne_of (c1 h)) (fun h => ne_of (c2 h)) (fun h => ne_of (c3 h)) hw hq
+    by_cases hI : betaIntArg a.re a.im b.re b.im = true
+    · left
+      intro fuel
+      unfold betaPart
+      rw [hfin0, ite_eq_right (by simp), ite_eq_right hpole, ite_eq_right haxis, ite_eq_right hsum, ite_eq_right hZ, hE, hpart]
+      dsimp only
+      rw [ite_eq_left hI]
+      exact nanOrElse_eq (boxLoop_eq_or im _ hB p mode) (betaIntRound_eq hx hy hu hv hnr hI p mode)
     right
     right
-    refine ⟨β, hpart, fun fuel => ?_, fun w q hw hq => cbetaBox_spec hx hy hu hv (fun h => ne_of (c1 h)) (fun h => ne_of (c2 h))
-      (fun h => ne_of (c3 h)) hw hq, cbetaBox_conv hx hy hu hv c1 c2 c3⟩
+    refine ⟨⟨β, hpart, fun fuel => ?_, hB, cbetaBox_conv hx hy hu hv c1 c2 c3⟩, Bool.eq_false_iff.mpr hI, Bool.eq_false_iff.mpr haxis⟩
     unfold betaPart
-    rw [hfin0, ite_eq_right (by simp), ite_eq_right hpole, ite_eq_right haxis, ite_eq_right hsum, hE]
+    rw [hfin0, ite_eq_right (by simp), ite_eq_right hpole, ite_eq_right haxis, ite_eq_right hsum, ite_eq_right hZ, hE]
+    dsimp only
+    rw [ite_eq_right hI]
+
+/-- **A part of `B(a, b)` is correctly rounded at every fuel** where an argument is a positive integer, or both are real. -/
+theorem betaPart_eq_of_int (im : Bool) (fuel : ℕ) (a b : AzComplexBigExpFloat) (p : ℕ) [NeZero p] (mode : RoundingMode)
+    (h : betaIntArg a.re a.im b.re b.im = true ∨ (a.im.isZero && b.im.isZero) = true) :
+    betaPart im fuel a b p mode = roundVal p mode (partV im (CSpec.beta (toCVal a) (toCVal b))) := by
+  rcases betaPart_cases im a b p mode with h' | ⟨hV, h'⟩ | ⟨-, h1, h2⟩
+  · exact h' fuel
+  · rw [hV, h' fuel]
+    exact AzBigExpFloat.betaPrecRoundFuel_eq fuel a.re b.re p mode
+  · rw [h1, h2] at h
+    simp at h
 
 /-- **A part of `B(a, b)` is the correctly rounded part of `CSpec.beta`, or `NaN` if the fuel runs out.** -/
 theorem betaPart_eq_or (im : Bool) (fuel : ℕ) (a b : AzComplexBigExpFloat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
     betaPart im fuel a b p mode = roundVal p mode (partV im (CSpec.beta (toCVal a) (toCVal b))) ∨
       betaPart im fuel a b p mode = (AzBigExpFloat.nan, Ordering.eq) := by
-  rcases betaPart_cases im a b p mode with h | ⟨hV, h⟩ | ⟨z, hV, h, hbox, -⟩
+  rcases betaPart_cases im a b p mode with h | ⟨hV, h⟩ | ⟨⟨z, hV, h, hbox, -⟩, -⟩
   · exact Or.inl (h fuel)
   · rw [hV, h fuel]
     exact AzBigExpFloat.betaPrecRoundFuel_zivSpec.sound fuel (a.re, b.re) p mode
@@ -353,7 +384,7 @@ theorem betaPart_complete (im : Bool) (a b : AzComplexBigExpFloat) (p : ℕ) [Ne
     (hB : ∀ t : ℝ, partV im (CSpec.beta (toCVal a) (toCVal b)) = some (t : EReal) → ((t : ℝ) : EReal) ∉ floatSet (p + 1)) :
     ∃ F : ℕ, ∀ fuel, F ≤ fuel →
       betaPart im fuel a b p mode = roundVal p mode (partV im (CSpec.beta (toCVal a) (toCVal b))) := by
-  rcases betaPart_cases im a b p mode with h | ⟨hV, h⟩ | ⟨z, hV, h, hbox, hconv⟩
+  rcases betaPart_cases im a b p mode with h | ⟨hV, h⟩ | ⟨⟨z, hV, h, hbox, hconv⟩, -⟩
   · exact ⟨0, fun fuel _ => h fuel⟩
   · rw [hV] at hB ⊢
     obtain ⟨F, hF⟩ := AzBigExpFloat.betaPrecRoundFuel_zivSpec.complete (a.re, b.re) p mode hB
@@ -394,6 +425,19 @@ theorem betaPrecRound_eq_or (a b : AzComplexBigExpFloat) :
       ((betaPrecRound a b pRe pIm mRe mIm).1.im, (betaPrecRound a b pRe pIm mRe mIm).2.2)
         = (AzBigExpFloat.nan, Ordering.eq)) :=
   betaPrecRoundFuel_eq_or pRe pIm mRe mIm _ a b
+
+/-- **`B(a, b)` is correctly rounded at every fuel** where an argument is a positive integer, or both are real. -/
+theorem betaPrecRoundFuel_eq_of_int (fuel : ℕ × ℕ) (a b : AzComplexBigExpFloat)
+    (h : betaIntArg a.re a.im b.re b.im = true ∨ (a.im.isZero && b.im.isZero) = true) :
+    betaPrecRoundFuel fuel a b pRe pIm mRe mIm = liftC₂ CSpec.beta a b pRe pIm mRe mIm := by
+  rw [betaPrecRoundFuel_eq, betaPart_eq_of_int false fuel.1 a b pRe mRe h, betaPart_eq_of_int true fuel.2 a b pIm mIm h]
+  rfl
+
+/-- **`B(a, b)` is correctly rounded** where an argument is a positive integer, or both are real: no fuel is involved there. -/
+theorem betaPrecRound_eq_of_int (a b : AzComplexBigExpFloat)
+    (h : betaIntArg a.re a.im b.re b.im = true ∨ (a.im.isZero && b.im.isZero) = true) :
+    betaPrecRound a b pRe pIm mRe mIm = liftC₂ CSpec.beta a b pRe pIm mRe mIm :=
+  betaPrecRoundFuel_eq_of_int pRe pIm mRe mIm _ a b h
 
 /-- **Enough fuel gives the correctly rounded `B(a, b)`**, unless a part of the exact value is a rounding boundary. -/
 theorem betaPrecRoundFuel_complete (a b : AzComplexBigExpFloat)

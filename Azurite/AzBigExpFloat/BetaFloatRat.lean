@@ -32,8 +32,8 @@ A finite float is a rational number, exactly (`toAzRat?`), so these are the func
 rationals (`AzBigExpFloat/BetaRat.lean`, `AzBigExpFloat/LnBetaRat.lean`) at that rational: the same
 special values (`NaN` at `0` and at a negative integer, `B = 0` exactly where `a + b` is a
 non-positive integer — the sum is formed exactly), the same exact values (`B(a, n)` and
-`B(n, b)` for a positive integer `n ≤ 64`), and no fuel where the value is known to be
-irrational (`betaRatSpecial`: `a` and `b` not integers; Schneider's theorem).  Rounding `b`
+`B(n, b)` for a positive integer `n ≤ 64`), and no fuel for `B` at any argument
+(`betaFloatRatPrecRound_eq`).  Rounding `b`
 to a float first and calling `betaPrecRound` would give `B` of another number.
 
 * **Not finite**: `NaN` for a `NaN` and for `−∞`; `B(+∞, b) = 0` for `b > 0`, `NaN` otherwise
@@ -80,8 +80,8 @@ def betaFloatRatLimPrecRoundFuel (fuel : Nat) (a : AzBigExpFloat) (b : AzRat) (p
   | none => betaFloatRatInfinite a b
 
 /-- `B(a, b)` for a float `a` and a rational `b`, rounded to precision `p` with `mode`, and
-the comparison with the exact value (`(nan, .eq)` at a negative integer, for `p = 0` unless
-the value is `0` or `+∞`, or if the fuel runs out): `betaFloatRatLimPrecRoundFuel` at the fuel
+the comparison with the exact value (`(nan, .eq)` at a negative integer, and for `p = 0` unless
+the value is `0` or `+∞`): `betaFloatRatLimPrecRoundFuel` at the fuel
 `gammaFuel p`. -/
 def betaFloatRatLimPrecRound (a : AzBigExpFloat) (b : AzRat) (p : Nat) (mode : RoundingMode) :
     AzBigExpFloat × Ordering :=
@@ -97,7 +97,7 @@ def betaFloatRatPrecRoundFuel (fuel : Nat) (a : AzBigExpFloat) (b : AzRat) (p : 
   else betaFloatRatLimPrecRoundFuel fuel a b p mode
 
 /-- `betaFloatRatLimPrecRound` with `NaN` when `a` or `b` is `0` (`betaFloatRatPrecRoundFuel` at the
-same fuel); the specification is `betaFloatRatPrecRound_eq_or`. -/
+same fuel); the specification is `betaFloatRatPrecRound_eq`. -/
 def betaFloatRatPrecRound (a : AzBigExpFloat) (b : AzRat) (p : Nat) (mode : RoundingMode) :
     AzBigExpFloat × Ordering :=
   betaFloatRatPrecRoundFuel (gammaFuel p) a b p mode

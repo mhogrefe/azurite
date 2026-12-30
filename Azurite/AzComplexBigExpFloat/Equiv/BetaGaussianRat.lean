@@ -252,7 +252,8 @@ theorem betaGaussianRatPart_cases (im : Bool) (a b : AzGaussianRat) (p : ℕ) [N
         (∀ fuel, betaGaussianRatPart im fuel a b p mode = boxLoop im (cbetaBoxRat a b) fuel p mode) ∧
         (∀ w q, 64 ≤ w → cbetaBoxRat a b w = some q → IsC q z) ∧
         ∃ (Q : ℕ → CEncl) (ε : ℕ → ℝ), Tendsto ε atTop (𝓝 0) ∧
-          ∀ᶠ w in atTop, cbetaBoxRat a b w = some (Q w) ∧ CW (Q w) z (ε w)) := by
+          ∀ᶠ w in atTop, cbetaBoxRat a b w = some (Q w) ∧ CW (Q w) z (ε w)) ∧
+      betaIntArgQ a.re a.im b.re b.im = false ∧ (decide (a.im.num = 0) && decide (b.im.num = 0)) = false := by
   set x : ℝ := ((AzRat.toRat a.re : ℚ) : ℝ) with hxd
   set y : ℝ := ((AzRat.toRat a.im : ℚ) : ℝ) with hyd
   set u : ℝ := ((AzRat.toRat b.re : ℚ) : ℝ) with hud
@@ -359,27 +360,57 @@ theorem betaGaussianRatPart_cases (im : Bool) (a b : AzGaussianRat) (p : ℕ) [N
   have c3 : y + v = 0 → 0 < x + u ∨ (x + u < 0 ∧ ∀ k : ℤ, x + u ≠ k) := fun h0 => nonpole_cases fun hc => hsum (by
     rw [Bool.and_eq_true, decide_eq_true_eq, zeroQ_iff, isPoleQ_iff, re_add_cast, im_add_cast]
     exact ⟨h0, hc⟩)
+  by_cases hZ : betaZeroPartQ im a.re a.im b.re b.im = true
+  · left
+    intro fuel
+    have e : betaGaussianRatPart im fuel a b p mode = (AzBigExpFloat.zero, Ordering.eq) := by
+      unfold betaGaussianRatPart
+      rw [ite_eq_right hpole, ite_eq_right haxis, ite_eq_right hsum, ite_eq_left hZ]
+    rw [e, hpart, betaZeroPartQ_spec hnr hZ, EReal.coe_zero, roundVal_zero]
   cases hE : betaExactQ? im a.re a.im b.re b.im with
   | some r =>
     left
     intro fuel
     have e : betaGaussianRatPart im fuel a b p mode = ofAzRatRound r p mode := by
       unfold betaGaussianRatPart
-      rw [ite_eq_right hpole, ite_eq_right haxis, ite_eq_right hsum, hE]
+      rw [ite_eq_right hpole, ite_eq_right haxis, ite_eq_right hsum, ite_eq_right hZ, hE]
     rw [e, hpart, ofAzRatRound_eq_roundVal, betaExactQ?_spec hnr hE]
   | none =>
+    have hB : ∀ w q, 64 ≤ w → cbetaBoxRat a b w = some q → IsC q β := fun w q hw hq =>
+      cbetaBoxRat_spec (fun h => ne_of (c1 h)) (fun h => ne_of (c2 h)) (fun h => ne_of (c3 h)) hw hq
+    by_cases hI : betaIntArgQ a.re a.im b.re b.im = true
+    · left
+      intro fuel
+      unfold betaGaussianRatPart
+      rw [ite_eq_right hpole, ite_eq_right haxis, ite_eq_right hsum, ite_eq_right hZ, hE, hpart]
+      dsimp only
+      rw [ite_eq_left hI]
+      exact nanOrElse_eq (boxLoop_eq_or im _ hB p mode) (betaIntRoundQ_eq hnr hI p mode)
     right
     right
-    refine ⟨β, hpart, fun fuel => ?_, fun w q hw hq => cbetaBoxRat_spec (fun h => ne_of (c1 h)) (fun h => ne_of (c2 h))
-      (fun h => ne_of (c3 h)) hw hq, cbetaBoxRat_conv c1 c2 c3⟩
+    refine ⟨⟨β, hpart, fun fuel => ?_, hB, cbetaBoxRat_conv c1 c2 c3⟩, Bool.eq_false_iff.mpr hI, Bool.eq_false_iff.mpr haxis⟩
     unfold betaGaussianRatPart
-    rw [ite_eq_right hpole, ite_eq_right haxis, ite_eq_right hsum, hE]
+    rw [ite_eq_right hpole, ite_eq_right haxis, ite_eq_right hsum, ite_eq_right hZ, hE]
+    dsimp only
+    rw [ite_eq_right hI]
+
+/-- **A part of `B(a, b)` for Gaussian rationals is correctly rounded at every fuel** where an argument is a positive integer, or both
+are real. -/
+theorem betaGaussianRatPart_eq_of_int (im : Bool) (fuel : ℕ) (a b : AzGaussianRat) (p : ℕ) [NeZero p] (mode : RoundingMode)
+    (h : betaIntArgQ a.re a.im b.re b.im = true ∨ (decide (a.im.num = 0) && decide (b.im.num = 0)) = true) :
+    betaGaussianRatPart im fuel a b p mode = roundVal p mode (partV im (CSpec.beta (ratCVal a) (ratCVal b))) := by
+  rcases betaGaussianRatPart_cases im a b p mode with h' | ⟨hV, h'⟩ | ⟨-, h1, h2⟩
+  · exact h' fuel
+  · rw [hV, h' fuel]
+    exact AzBigExpFloat.betaRatPrecRoundFuel_eq fuel a.re b.re p mode
+  · rw [h1, h2] at h
+    simp at h
 
 /-- **A part of `B(a, b)` for Gaussian rationals is the correctly rounded part of `CSpec.beta`, or `NaN` if the fuel runs out.** -/
 theorem betaGaussianRatPart_eq_or (im : Bool) (fuel : ℕ) (a b : AzGaussianRat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
     betaGaussianRatPart im fuel a b p mode = roundVal p mode (partV im (CSpec.beta (ratCVal a) (ratCVal b))) ∨
       betaGaussianRatPart im fuel a b p mode = (AzBigExpFloat.nan, Ordering.eq) := by
-  rcases betaGaussianRatPart_cases im a b p mode with h | ⟨hV, h⟩ | ⟨z, hV, h, hbox, -⟩
+  rcases betaGaussianRatPart_cases im a b p mode with h | ⟨hV, h⟩ | ⟨⟨z, hV, h, hbox, -⟩, -⟩
   · exact Or.inl (h fuel)
   · rw [hV, h fuel]
     exact AzBigExpFloat.betaRatPrecRoundFuel_zivSpec.sound fuel (a.re, b.re) p mode
@@ -392,7 +423,7 @@ theorem betaGaussianRatPart_complete (im : Bool) (a b : AzGaussianRat) (p : ℕ)
     (hB : ∀ t : ℝ, partV im (CSpec.beta (ratCVal a) (ratCVal b)) = some (t : EReal) → ((t : ℝ) : EReal) ∉ floatSet (p + 1)) :
     ∃ F : ℕ, ∀ fuel, F ≤ fuel →
       betaGaussianRatPart im fuel a b p mode = roundVal p mode (partV im (CSpec.beta (ratCVal a) (ratCVal b))) := by
-  rcases betaGaussianRatPart_cases im a b p mode with h | ⟨hV, h⟩ | ⟨z, hV, h, hbox, hconv⟩
+  rcases betaGaussianRatPart_cases im a b p mode with h | ⟨hV, h⟩ | ⟨⟨z, hV, h, hbox, hconv⟩, -⟩
   · exact ⟨0, fun fuel _ => h fuel⟩
   · rw [hV] at hB ⊢
     obtain ⟨F, hF⟩ := AzBigExpFloat.betaRatPrecRoundFuel_zivSpec.complete (a.re, b.re) p mode hB
@@ -493,6 +524,16 @@ theorem betaGaussianRatPrecRoundFuel_eq_or (fuel : ℕ × ℕ) (a b : AzGaussian
   rw [betaGaussianRatPrecRoundFuel_eq]
   exact ⟨betaGaussianRatPart_eq_or false fuel.1 a b pRe mRe, betaGaussianRatPart_eq_or true fuel.2 a b pIm mIm⟩
 
+/-- **`B(a, b)` for Gaussian rationals is correctly rounded at every fuel** where an argument is a positive integer, or both are
+real. -/
+theorem betaGaussianRatPrecRoundFuel_eq_of_int (fuel : ℕ × ℕ) (a b : AzGaussianRat)
+    (h : betaIntArgQ a.re a.im b.re b.im = true ∨ (decide (a.im.num = 0) && decide (b.im.num = 0)) = true) :
+    betaGaussianRatPrecRoundFuel fuel a b pRe pIm mRe mIm
+      = pair (roundVal pRe mRe (CSpec.beta (ratCVal a) (ratCVal b)).1) (roundVal pIm mIm (CSpec.beta (ratCVal a) (ratCVal b)).2) := by
+  rw [betaGaussianRatPrecRoundFuel_eq, betaGaussianRatPart_eq_of_int false fuel.1 a b pRe mRe h,
+    betaGaussianRatPart_eq_of_int true fuel.2 a b pIm mIm h]
+  rfl
+
 /-- **Enough fuel gives the correctly rounded `B(a, b)`** for Gaussian rationals, unless a part of the exact value is a rounding
 boundary. -/
 theorem betaGaussianRatPrecRoundFuel_complete (a b : AzGaussianRat)
@@ -526,6 +567,27 @@ theorem betaFloatGaussianRatPrecRoundFuel_eq_or (fuel : ℕ × ℕ) (a : AzCompl
         = (AzBigExpFloat.nan, Ordering.eq)) := by
   rw [betaFloatGaussianRatPrecRoundFuel_eq]
   exact ⟨betaFloatGaussianRatPart_eq_or false fuel.1 a b pRe mRe, betaFloatGaussianRatPart_eq_or true fuel.2 a b pIm mIm⟩
+
+/-- **`B(a, b)` for a float and a Gaussian rational is correctly rounded at every fuel** where an argument is a positive integer, or both
+are real; `q` is the Gaussian rational that the float is. -/
+theorem betaFloatGaussianRatPrecRoundFuel_eq_of_int (fuel : ℕ × ℕ) (a : AzComplexBigExpFloat) (b : AzGaussianRat) {x y : AzRat}
+    (hx : a.re.toAzRat? = some x) (hy : a.im.toAzRat? = some y)
+    (h : betaIntArgQ x y b.re b.im = true ∨ (decide (y.num = 0) && decide (b.im.num = 0)) = true) :
+    betaFloatGaussianRatPrecRoundFuel fuel a b pRe pIm mRe mIm
+      = pair (roundVal pRe mRe (CSpec.beta (toCVal a) (ratCVal b)).1) (roundVal pIm mIm (CSpec.beta (toCVal a) (ratCVal b)).2) := by
+  have hq : ratCVal (.ofParts x y) = toCVal a := by
+    unfold ratCVal toCVal
+    rw [AzGaussianRat.re_ofParts, AzGaussianRat.im_ofParts, toVal_of_toAzRat? _ _ hx, toVal_of_toAzRat? _ _ hy]
+  have h' : betaIntArgQ (AzGaussianRat.ofParts x y).re (AzGaussianRat.ofParts x y).im b.re b.im = true ∨
+      (decide ((AzGaussianRat.ofParts x y).im.num = 0) && decide (b.im.num = 0)) = true := by
+    rwa [AzGaussianRat.re_ofParts, AzGaussianRat.im_ofParts]
+  have e : ∀ im f p mode, betaFloatGaussianRatPart im f a b p mode = betaGaussianRatPart im f (.ofParts x y) b p mode :=
+    fun im f p mode => by
+      unfold betaFloatGaussianRatPart
+      rw [hx, hy]
+  rw [betaFloatGaussianRatPrecRoundFuel_eq, e, e, betaGaussianRatPart_eq_of_int false fuel.1 _ b pRe mRe h',
+    betaGaussianRatPart_eq_of_int true fuel.2 _ b pIm mIm h', hq]
+  rfl
 
 /-- **Enough fuel gives the correctly rounded `B(a, b)`** for a float and a Gaussian rational, unless a part of the exact value is a
 rounding boundary. -/

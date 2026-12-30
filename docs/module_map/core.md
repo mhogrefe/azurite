@@ -290,6 +290,7 @@ Convergence: `exists_pos_le_abs_add`, `abs_log_barnesProd_le`, the level functio
 - Tests: `AzBigExpFloat/Tests/Beta`. Timed 2026-11-18: `B(1/3, 5/2)` 1.04 / 2.46 / 22.7 ms at 53 / 200 / 1000 bits; `B(1/3, 50)` 0.037 / 0.12 / 1.65.
 - **2026-11-19**: `betaPrecRoundFuel` (explicit fuel), the backed certified loop at `betaSpecial` arguments, and the specification `betaPrecRoundFuel_zivSpec` (`Equiv/Beta`); `betaSumFrac` rounds the sum at `betaSumPrec` bits (a negative sum beyond `2^64` gave `NaN` before).
 - **2026-12-03**: `betaSpecial a b` is now "`a`, `b` finite and not integers" — no fuel at any such pair, by Schneider's theorem (`Azurite.Fermat.irrational_beta_of_den_ne_one`) when `a + b` is not an integer; `sumIsPosInt` removed. The same for `betaRatSpecial a b` (two arguments now: `a`, `b` not integers), hence for `betaRat` and `betaFloatRat`.
+- **2026-12-30**: **no fuel anywhere**: `betaPrecRound_eq`, `betaRatPrecRound_eq`, `betaFloatRatPrecRound_eq` (and `…Fuel_eq`, `…LimPrecRound_eq`) are correct rounding at every argument; the `…_eq_or_loop` theorems are gone. `betaIsNegFour` (`B(−1/2, 2) = −4` whatever the precision of `−1/2`; it was `NaN` for a long one). `betaSumExp`: the shift of Stirling's series for `a + b` follows the exponent of the rounded sum, not that of the larger argument, so large arguments that nearly cancel are fast (`B(−2^100 − 1/2, 2^100 + 1)` ran out of fuel); also in `lnBeta`, `lnAbsBeta` and `genPochhammer`.
 
 <a id="core-48"></a>
 ### `AzBigExpFloat/BetaBracket`
@@ -299,7 +300,7 @@ Convergence: `exists_pos_le_abs_add`, `abs_log_barnesProd_le`, the level functio
 <a id="core-49"></a>
 ### `AzBigExpFloat/BetaRat`
 
-**`B(a, b)` for two `AzRat`s**: `betaRatPrecRound a b p mode`, `betaRat a b p`; `gammaRatFrac` (nearest integer, sign and enclosure of the distance), `betaRatPole`, `betaRatSmallInt?` (a positive integer `b ≤ 64`: `betaIntQuot`), `betaRatApprox` (`betaEnclOf` at the roundings of `a`, `b` and of the exact rational `a + b`). `NaN` at the negative integers and at `0` (`betaRatLimPrecRound`: `+∞`), **`0` exactly when `a + b` is a non-positive integer**. Proofs (`AzBigExpFloat/Equiv/BetaRat`): `lnGammaRatEncl_isEncl`, `gammaRatFrac_spec`, `betaRatPole_iff`, `nonpos_int_iff`, `betaRatSmallInt?_eq`, **`betaRatPrecRound_eq_or`**. Tests: `AzBigExpFloat/Tests/BetaRat`. Timed 2026-11-18: as the float function; exact integer cases 0.02 ms. **2026-11-19**: `betaRatPrecRoundFuel`, the backed certified loop at `betaRatSpecial` arguments, `betaRatPrecRoundFuel_zivSpec` (`Equiv/BetaRat`).
+**`B(a, b)` for two `AzRat`s**: `betaRatPrecRound a b p mode`, `betaRat a b p`; `gammaRatFrac` (nearest integer, sign and enclosure of the distance), `betaRatPole`, `betaRatIsSmallInt`, `betaRatIntQuot` (a positive integer `b ≤ 64` and a short `a`, or `b = 1`: `betaIntQuot`), `betaRatApprox` (`betaEnclOf` at the roundings of `a`, `b` and of the exact rational `a + b`). `NaN` at the negative integers and at `0` (`betaRatLimPrecRound`: `+∞`), **`0` exactly when `a + b` is a non-positive integer**. Proofs (`AzBigExpFloat/Equiv/BetaRat`): `lnGammaRatEncl_isEncl`, `gammaRatFrac_spec`, `betaRatPole_iff`, `nonpos_int_iff`, `betaRatIsSmallInt_eq`, **`betaRatPrecRound_eq_or`**. Tests: `AzBigExpFloat/Tests/BetaRat`. Timed 2026-11-18: as the float function; exact integer cases 0.02 ms. **2026-11-19**: `betaRatPrecRoundFuel`, the backed certified loop at `betaRatSpecial` arguments, `betaRatPrecRoundFuel_zivSpec` (`Equiv/BetaRat`).
 
 <a id="core-50"></a>
 ### `AzBigExpFloat/BetaFloatRat`
@@ -309,10 +310,12 @@ Convergence: `exists_pos_le_abs_add`, `abs_log_barnesProd_le`, the level functio
 <a id="core-51"></a>
 ### `AzBigExpFloat/BetaRatBracket`
 
-**The bracket of `B(a, b)` for two `AzRat`s** (2026-11-19, split from `AzBigExpFloat/BetaRat` so that the Ziv certificate can sit below the function): `gammaRatFrac`, `betaRatApprox`, and `betaRatSpecial a b s` — `a`, `b` not integers and `s = a + b` an integer, or denominators both in `{2, 4}` or both in `{2, 3, 6}`: the arguments where `B(a, b)` is known to be irrational.
+**The bracket of `B(a, b)` for two `AzRat`s** (2026-11-19, split from `AzBigExpFloat/BetaRat` so that the Ziv certificate can sit below the function): `gammaRatFrac`, `betaRatApprox`, and `betaRatIsSmallInt`, `betaRatPole`, and `betaRatSpecial a b` — `a`, `b` not integers: the arguments where `B(a, b)` is known to be irrational.
 
 <a id="core-52"></a>
-### `AzBigExpFloat/Equiv/BetaWidth`, `AzBigExpFloat/Equiv/BetaCertificate`, `AzBigExpFloat/Equiv/BetaRatCertificate`
+### `AzBigExpFloat/Equiv/BetaWidth`, `AzBigExpFloat/Equiv/BetaCertificate`, `AzBigExpFloat/Equiv/BetaRatCertificate`, `AzBigExpFloat/Equiv/BetaIntCertificate`, `Theory/Transcendental/BetaIntDyadic`
+
+**Integer arguments** (2026-12-30). `BetaIntDyadic`: **`beta_int_dyadic_cases`**, the `N/D` in lowest terms and `n ≥ 2` with a dyadic `B(N/D, n)` (`stepProd`, `exists_low_le`, `exists_erase_prod_dvd_factorial`, `not_mul_choose_dvd_two_pow`). `BetaIntCertificate`: `beta_int_cases`, `not_isDyadic_beta_int` (floats), `beta_int_not_mem_floatSet` (rationals). `beta_not_isDyadic`, `betaRat_not_mem_floatSet`: off the exact values `B` is no rounding boundary, so `betaApprox_cert`, `betaRatApprox_cert` cover every argument that reaches the loop.
 
 **The bracket of `B` converges; Ziv certificates at irrational values** (2026-11-19). `BetaWidth`: `pcEps`, `stirlingShifted_width` (Stirling's series on a shared number of terms), `lnGammaPiece_pos_width`, `lnGammaPiece_neg_width`, `betaCombine_width`; `ArgConv` (a convergent argument: enclosures of width `O(2^(−V))` and a convergent sine when negative), `pieceAt_conv`, **`lnAbsBetaEncl_conv`**, `betaEnclOf_coreConv`; the integer next to a sum (`gammaNearInt_spec_nonpos`, `betaSumNear_spec`), `fracOfEncl_some`, `gammaSinOfFrac_some'`, `betaSumSin_conv`; `argConv_float`, `argConv_sum`, `betaCore_coreConv`, **`betaApprox_bracketConv`**. `BetaCertificate`: `sumIsNonposInt_iff`, `betaSpecial_spec`, **`irrational_beta_of_special`**, **`betaApprox_cert`**. `BetaRatCertificate`: `gammaRatFrac_spec`, `nonpos_int_iff`, `argConv_rat`, **`betaRatApprox_bracketConv`**, `betaRatSpecial_spec`, **`irrational_beta_of_ratSpecial`**, **`betaRatApprox_cert`**.
 

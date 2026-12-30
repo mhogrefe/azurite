@@ -83,7 +83,7 @@ def lnAbsBetaRealFuel (fuel : Nat) (a b : AzBigExpFloat) (p : Nat) (mode : Round
   else
     let ea := expOf a
     let eb := expOf b
-    let bits := betaBits ea eb ((if ea ≤ eb then eb else ea) + 1)
+    let bits := betaBits ea eb (betaSumExp a b)
     lnAbsLoop (fun w => lnAbsBetaCore a b (w + bits) w) p mode fuel (max 64 (p + 32))
 
 /-- `lnAbsBetaRealFuel` at the fuel `gammaFuel p`. -/

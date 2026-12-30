@@ -193,6 +193,14 @@ theorem gammaApproxOf_bracketConv {c : ℕ → Option (Bool × Encl)} {v : ℝ} 
   rw [hcw]
   exact gammaApproxOf_width hb hwid w
 
+/-- **The Ziv certificate of a convergent core at a value that is no rounding boundary.** -/
+theorem gammaApproxOf_isSome_exists_of_not_mem {c : ℕ → Option (Bool × Encl)} {v : ℝ}
+    (hc : CoreConv c v) (p : ℕ) [NeZero p] (hv : ((v : ℝ) : EReal) ∉ floatSet (p + 1))
+    (mode : RoundingMode) (w₀ : ℕ) (hw₀ : 0 < w₀) :
+    ∃ f : ℕ, (roundingPossible (gammaApproxOf (c (w₀ * 2 ^ f)) (w₀ * 2 ^ f)).1
+      (gammaApproxOf (c (w₀ * 2 ^ f)) (w₀ * 2 ^ f)).2 p mode).isSome = true :=
+  (gammaApproxOf_bracketConv hc).exists_isSome (ne_zero_of_not_mem_floatSet hv) p hv mode w₀ hw₀
+
 /-- **The Ziv certificate of a convergent core at an irrational value.** -/
 theorem gammaApproxOf_isSome_exists {c : ℕ → Option (Bool × Encl)} {v : ℝ} (hc : CoreConv c v)
     (hv : Irrational v) (p : ℕ) [NeZero p] (mode : RoundingMode) (w₀ : ℕ) (hw₀ : 0 < w₀) :

@@ -138,3 +138,10 @@ private def D (r : AzBigExpFloat × Ordering) : String × Ordering := (toString 
 #guard D (betaRatPrecRoundFuel 2 (Q "1/5") (Q "1/5") 53 .Nearest)
   == ("9.501501389884368", .gt)
 #guard betaRatPrecRoundFuel (gammaFuel 53) (Q "1/5") (Q "1/5") 53 .Nearest == B "1/5" "1/5" 53
+-- `B(1, n) = 1/n` for any length of `n`
+#guard D (betaRatPrecRoundFuel 0 1 ((AzInt.ofInt (2 ^ 2000)).toAzRat) 10 .Nearest)
+  == ("8.71e-603", .eq)
+#guard D (betaRatPrecRoundFuel 0 ((AzInt.ofInt (2 ^ 2000)).toAzRat) 1 10 .Nearest)
+  == ("8.71e-603", .eq)
+-- an integer beyond the exact values
+#guard D (B "1/3" "1000" 53) == ("0.26792362276096743", .gt)

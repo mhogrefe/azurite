@@ -135,3 +135,6 @@ private def LB (a b : String) (p : Nat) (m : RoundingMode := .Nearest) : String 
 #guard lnAbsBetaPrecRoundFuel (gammaFuel 53) (X "10" 53) (X "10" 53) 53 .Nearest == L "10" "10" 53
 #guard (fun r : AzBigExpFloat × Ordering => (toString r.1, r.2))
   (lnBetaPrecRoundFuel 3 (X "-0.5" 53) (X "0.25" 53) 53 .Nearest) == ("0.9639593356315369", .gt)
+-- large arguments that nearly cancel
+#guard D (lnAbsBetaPrecRound (X "-1267650600228229401496703205376.5" 110)
+  (X "1267650600228229401496703205377" 110) 60 .Nearest) == ("-34.0849940850725654", .lt, false)

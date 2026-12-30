@@ -79,6 +79,20 @@ private def value (l : String) : Bool :=
 #guard value "b 0 1 1 -1 53 53 N N = 0 -10036100715736948736@-1:53 e g"
 #guard value "b -2 3 3 -3 53 53 N N = 0 -9577904199168931840@-10:53 e g"
 
+-- a part that is `0` at an integer argument beyond `64`, and at `a + b = 1` with a half-integer real part
+#guard value "b 65 0 -32 1 53 53 N N = 0 -16451231765356847104@59:53 e l"
+#guard value "b 66 0 -65@-1 1 53 53 N N = -16256739883260284928@60:53 0 g e"
+#guard value "b -999@-1 3 1000 0 53 53 N N = 15751297831151728640@983:53 0 g e"
+#guard value "b 3@-1 1 -1@-1 -1 53 53 N N = -9998686897227804672@-1:53 0 g e"
+#guard value "b -7@-1 1@-2 9@-1 -1@-2 53 53 N N = 10937595879200483328@2:53 0 l e"
+-- `B` is real at `b = conj a`, however large the exponents are
+#guard (AzComplexBigExpFloat.betaPrecRoundFuel (0, 0) ⟨f "1", f "1@-20000"⟩ ⟨f "1", f "-1@-20000"⟩ 53 53 .Nearest .Nearest).1.im.isZero
+
+-- an integer argument beyond `64` and a tiny real part: with no fuel the loop hands over to the exact value
+#guard out (AzComplexBigExpFloat.betaPrecRoundFuel (0, 0) ⟨f "65", f "0"⟩
+    ⟨AzBigExpFloat.exactAdd (f "-32") (f "1@-300"), f "1"⟩ 53 53 .Nearest .Nearest)
+  == "12716118964255424512@-239:53 -16451231765356847104@59:53 l l"
+
 /-! ## The sum at a pole -/
 
 #guard value "b 1 3 -1 -3 53 53 N N = 0 0 e e"
@@ -147,6 +161,9 @@ private def valueQ (l : String) : Bool :=
 #guard valueQ "q 0 1 1 -1 53 53 N N = 0 -10036100715736948736@-1:53 e g"
 #guard valueQ "q 1/4 -22/7 1/4 22/7 40 40 N N = 15592322529765621760@-13:40 0 g e"
 #guard valueQ "q -3/2 1/2 1/2 -1/2 53 53 N N = 0 0 e e"
+#guard valueQ "q 65 0 -32 1/3 53 53 N N = 0 -9248000567631816704@63:53 e l"
+#guard valueQ "q -65/2 22/7 66 0 53 53 N N = -13004087824361897984@51:53 0 l e"
+#guard valueQ "q 3/2 1/3 -1/2 -1/3 53 53 N N = -18106802347868387328@1:53 0 g e"
 
 /-! ## Gaussian rationals on the real axis -/
 
@@ -186,3 +203,7 @@ private def valueM (l : String) : Bool :=
 #guard valueM "m inf 0 1/2 0 53 53 N N = NaN NaN e e"
 #guard valueM "m nan 1 1/2 1/2 53 53 N N = NaN NaN e e"
 #guard valueM "m 1 1 1/2 1/2 53 0 N N = NaN NaN e e"
+-- an integer argument beyond `64` and a tiny real part: with no fuel the loop hands over to the exact value
+#guard out (AzComplexBigExpFloat.betaGaussianRatPrecRoundFuel (0, 0) (.ofParts (q "65") (q "0"))
+    (.ofParts (q "-32" + .ofAzInts (AzInt.ofInt 1) (AzInt.ofInt (3 ^ 200))) (q "1")) 53 53 .Nearest .Nearest)
+  == "12782395879180595200@-256:53 -16451231765356847104@59:53 l l"

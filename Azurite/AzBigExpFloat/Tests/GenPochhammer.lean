@@ -117,3 +117,8 @@ private def D (r : AzBigExpFloat × Ordering) : String × Ordering := (toString 
   == ("6.574779833933506e-457", .gt)
 #guard genPochhammerPrecRoundFuel (gammaFuel 53) (X "0.3" 53) (X "2.5" 53) 53 .Nearest
   == P "0.3" "2.5" 53
+-- large arguments that nearly cancel
+#guard (fun r : AzBigExpFloat × Ordering => (toString r.1, r.2))
+  (genPochhammerPrecRound (ofDecimalString "-2047.984375" 53).get!
+    (ofDecimalString "2048.25" 53).get! 100 .Nearest)
+  == ("7.88664304761461206773192441005e5892", .gt)

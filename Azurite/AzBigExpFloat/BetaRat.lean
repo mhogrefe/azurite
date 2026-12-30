@@ -33,59 +33,42 @@ arguments entering by enclosures: the roundings of `a`, of `b` and of the exact 
 * **Exact values**: for a positive integer `b ≤ 64` (`b = 1` included) and an `a` of moderate
   size, `B(a, b)` is the rational `(b − 1)! Dᵇ / ∏ (N + j D)` for `a = N/D`, rounded by one
   division (`betaIntQuot`).
-* **Fuel**, as for floats: `betaRatPrecRoundFuel` has the fuel as an argument, and the
-  specification is `betaRatPrecRoundFuel_zivSpec` (`Equiv/BetaRat.lean`).  **No fuel where
-  the value is known to be irrational** (`betaRatSpecial`, `AzBigExpFloat/BetaRatBracket.lean`):
-  `a` and `b` not integers (off the zeros).  For `a + b` an integer the value is a rational
-  multiple of `π / sin (π a)`; otherwise it is transcendental by Schneider's theorem
-  (`Azurite.Fermat.transcendental_beta`).  Fuel remains only where `a` or `b` is an integer
-  beyond the range of the exact values.
+* **No fuel**, as for floats: every loop is backed by a certified one (`betaRatApprox_cert`,
+  `Equiv/BetaRatCertificate.lean`), so `betaRatPrecRound` is correctly rounded at every argument
+  (`betaRatPrecRound_eq`).  When `a` and `b` are not integers (`betaRatSpecial`) the value is a
+  rational multiple of `π / sin (π a)` if `a + b` is an integer, and transcendental by
+  Schneider's theorem otherwise; when one of them is an integer beyond the range of the exact
+  values, the value is rational but has more than `p + 1` bits (`beta_int_not_mem_floatSet`).
 * **At a zero argument** `betaRatPrecRound` is `NaN` (the one-sided limits `±∞` differ);
   `betaRatLimPrecRound` gives `+∞`, the limit from the right.
 -/
 
 namespace Azurite.AzBigExpFloat
 
-/-- Is `q` a negative integer? -/
-def betaRatPole (q : AzRat) : Bool :=
-  decide (q.num ≠ 0) && decide (q.den = 1) && !q.sign
-
-/-- **`B(a, n)` for a positive integer `b = n ≤ 64`** and an `a` whose numerator and
-denominator have at most `2p + 1024` bits together; `none` otherwise. -/
-def betaRatSmallInt? (a b : AzRat) (p : Nat) (mode : RoundingMode) :
-    Option (AzBigExpFloat × Ordering) :=
-  if b.den = 1 ∧ b.sign = true ∧ b.num ≠ 0 ∧ b.num ≤ AzNat.ofNat 64
-      ∧ a.num.size + a.den.size ≤ 2 * p + 1024 then
-    some (betaIntQuot (AzInt.mkNorm a.sign a.num) a.den.toAzInt b.num.toNat p mode)
-  else none
+/-- `B(a, n)` for a positive integer `b = n`, by one division (`betaRatIsSmallInt`). -/
+def betaRatIntQuot (a b : AzRat) (p : Nat) (mode : RoundingMode) : AzBigExpFloat × Ordering :=
+  betaIntQuot (AzInt.mkNorm a.sign a.num) a.den.toAzInt b.num.toNat p mode
 
 /-- **`B(a, b)` rounded to precision `p` with `mode`, with the fuel of the Ziv loop
-explicit**, and the comparison with the exact value.  At the arguments recognized by
-`betaRatSpecial` the value is irrational and the loop is backed by a certified one
-(`betaRatApprox_cert`): no fuel is involved there.  The specification is
-`betaRatLimPrecRoundFuel_zivSpec` (`Equiv/BetaRat.lean`). -/
+explicit**, and the comparison with the exact value.  The loop is backed by a certified one
+(`betaRatApprox_cert`), so the result does not depend on the fuel: `betaRatLimPrecRoundFuel_eq`
+(`Equiv/BetaRat.lean`). -/
 def betaRatLimPrecRoundFuel (fuel : Nat) (a b : AzRat) (p : Nat) (mode : RoundingMode) :
     AzBigExpFloat × Ordering :=
-  if betaRatPole a || betaRatPole b then (nan, .eq)
-  else if a.num = 0 ∨ b.num = 0 then (infinity true, .eq)
+  if hn : (betaRatPole a || betaRatPole b) = true then (nan, .eq)
+  else if hz : a.num = 0 ∨ b.num = 0 then (infinity true, .eq)
   else if hp : p = 0 then (nan, .eq)
+  else if h1 : betaRatIsSmallInt a b p = true then betaRatIntQuot a b p mode
+  else if h2 : betaRatIsSmallInt b a p = true then betaRatIntQuot b a p mode
+  else if hs : (a + b).den = 1 ∧ ((a + b).num = 0 ∨ (a + b).sign = false) then (zero, .eq)
   else
-    match betaRatSmallInt? a b p mode with
-    | some r => r
-    | none =>
-      match betaRatSmallInt? b a p mode with
-      | some r => r
-      | none =>
-        if hs : (a + b).den = 1 ∧ ((a + b).num = 0 ∨ (a + b).sign = false) then (zero, .eq)
-        else if hc : betaRatSpecial a b = true then
-          haveI : NeZero p := ⟨hp⟩
-          zivLoopBacked (betaRatApprox a b (a + b)) p mode fuel (max 64 (p + 32))
-            (betaRatApprox_cert hc hs p mode _ (by omega))
-        else zivLoop (betaRatApprox a b (a + b)) p mode fuel (max 64 (p + 32))
+    haveI : NeZero p := ⟨hp⟩
+    zivLoopBacked (betaRatApprox a b (a + b)) p mode fuel (max 64 (p + 32))
+      (betaRatApprox_cert hn hz h1 h2 hs mode _ (by omega))
 
 /-- `B(a, b)` rounded to precision `p` with `mode`, and the comparison with the exact value
-(`(nan, .eq)` at a negative integer, for `p = 0` unless the value is `+∞`, or if the fuel runs
-out): `betaRatLimPrecRoundFuel` at the fuel `gammaFuel p`. -/
+(`(nan, .eq)` at a negative integer, and for `p = 0` unless the value is `+∞`):
+`betaRatLimPrecRoundFuel` at the fuel `gammaFuel p`, on which the result does not depend. -/
 def betaRatLimPrecRound (a b : AzRat) (p : Nat) (mode : RoundingMode) : AzBigExpFloat × Ordering :=
   betaRatLimPrecRoundFuel (gammaFuel p) a b p mode
 
@@ -98,7 +81,7 @@ def betaRatPrecRoundFuel (fuel : Nat) (a b : AzRat) (p : Nat) (mode : RoundingMo
   if (a.num == 0 || b.num == 0) = true then (nan, .eq) else betaRatLimPrecRoundFuel fuel a b p mode
 
 /-- `betaRatLimPrecRound` with `NaN` when `a` or `b` is `0` (`betaRatPrecRoundFuel` at the same
-fuel); the specification is `betaRatPrecRound_eq_or`. -/
+fuel); the specification is `betaRatPrecRound_eq`. -/
 def betaRatPrecRound (a b : AzRat) (p : Nat) (mode : RoundingMode) : AzBigExpFloat × Ordering :=
   betaRatPrecRoundFuel (gammaFuel p) a b p mode
 

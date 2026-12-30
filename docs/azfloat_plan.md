@@ -9573,6 +9573,19 @@ arguments where irrationality is reachable by Chudnovsky's theorem, not only the
   `gammaRatFrac`, `betaRatApprox`, `betaRatSpecial` in the new `AzBigExpFloat/BetaRatBracket.lean`;
   `sumIsNonposInt_iff`, `gammaRatFrac_spec`, `nonpos_int_iff` in the certificate files.
 
+* **2026-12-30: no fuel anywhere for `B`** (from the notes of the Malachite port).  At an integer
+  argument the value is rational, and `Theory/Transcendental/BetaIntDyadic.lean` lists the dyadic
+  ones, so both certificates now hold at every argument that reaches the loop
+  (`betaPrecRound_eq`, `betaRatPrecRound_eq`, `betaFloatRatPrecRound_eq`).  Two exact values were
+  missed for long inputs and gave `NaN`: `B(−1/2, 2)` with `−1/2` at a high precision, and
+  `B(1, 2^k)` of rationals.  The exponent of `a + b` is that of the rounded sum (`betaSumExp`).
+  The complex `B` had the same kind of gap: a part that is `0` by symmetry was found only for
+  integers up to `64`.  `betaZeroPart`, `betaZeroPartQ` (`AzComplexBigExpFloat/BetaExact.lean`)
+  now test `b = conj a`, `a + b = 1` and `a + 2 Re b = 1` at any size.  Where an argument is a
+  positive integer the loop hands over to the exact rational value after `betaIntFuel` doublings
+  (an estimate, not tuned), so complex `B` needs no fuel there either
+  (`AzComplexBigExpFloat.betaPrecRound_eq_of_int`).
+
 **11. `ln |B|` and `ln B`, floats and rationals (2026-11-19).**  Their loop carries a sign
 (`lnAbsLoop`); its value component is Ziv's loop on the brackets of the enclosures
 (`lnAbsLoop_fst`: `(lnAbsLoop core …).1 = zivLoop (lnAbsGammaApproxOf ((core w).map snd))`),

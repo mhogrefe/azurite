@@ -67,6 +67,12 @@ def betaSumPrec (a b : AzBigExpFloat) : Nat :=
   let es := (if ea ≤ eb then eb else ea) + 1
   66 + (if es.sign then es.abs.toNat else 0)
 
+/-- The exponent of `a + b`, from the sum rounded to 64 bits.  It chooses the shift of
+Stirling's series for the sum, and one more than the larger exponent of `a` and `b` would not
+do: when `a` and `b` nearly cancel, the sum is far below that, it would not be shifted, and the
+series would be useless at it until the Ziv level is about the size of `a`. -/
+def betaSumExp (a b : AzBigExpFloat) : AzInt := expOf (addPrecRound a b 64 .Nearest).1
+
 /-- The same for the sum `a + b`: `k` next to the sum rounded at `betaSumPrec` bits (a
 negative sum is then less than `1` away from `k`, as the sine needs), and `(a − k) + b` on
 enclosures. -/
@@ -155,16 +161,13 @@ def lnAbsBetaCore (a b : AzBigExpFloat) (w ws : Nat) : Option (Bool × Encl) :=
   let ea := expOf a
   let eb := expOf b
   lnAbsBetaEncl (fun _ => Encl.exact a) (fun _ => Encl.exact b)
-    (fun V => Encl.add V (Encl.exact a) (Encl.exact b)) ea eb ((if ea ≤ eb then eb else ea) + 1)
+    (fun V => Encl.add V (Encl.exact a) (Encl.exact b)) ea eb (betaSumExp a b)
     (gammaFloatFrac a) (gammaFloatFrac b) (betaSumFrac a b) w ws
 
 /-- `(neg, b)`: the sign of `B(a, b)` and a positive enclosure `b` of `|B(a, b)|` at Ziv level
 `w`; `none` when the pieces do not give one at this level. -/
 def betaCore (a b : AzBigExpFloat) (w : Nat) : Option (Bool × Encl) :=
-  let ea := expOf a
-  let eb := expOf b
-  let es := (if ea ≤ eb then eb else ea) + 1
-  (lnAbsBetaCore a b (w + betaBits ea eb es) w).bind fun r =>
+  (lnAbsBetaCore a b (w + betaBits (expOf a) (expOf b) (betaSumExp a b)) w).bind fun r =>
     (gammaExpEncl false r.2 w).map fun g => (r.1, g)
 
 /-- The bracket of `B(a, b)` as a pair of `Roundable`s, strict on both sides; the dummy bracket
@@ -184,11 +187,28 @@ def sumIsNonposInt (a b : AzBigExpFloat) : Bool :=
     let r := addPrecRound a b (a.precision?.getD 1 + b.precision?.getD 1 + 2) .Nearest
     if r.2 = .eq then isInteger r.1 && le r.1 zero else false
 
-/-- Arguments where `B(a, b)` is known to be irrational, so that Ziv's loop needs no fuel
-(`betaApprox_cert`, `Equiv/BetaCertificate.lean`): `a` and `b` are finite and not integers.
-If `a + b` is an integer, `B(a, b)` is a rational multiple of `π / sin (π a)`; otherwise it is
-transcendental by Schneider's theorem (`Azurite.Fermat.transcendental_beta`).  To be used off
-the zeros of `B` (`sumIsNonposInt`). -/
+/-- Is the value of `x` zero? -/
+def isZeroVal (x : AzBigExpFloat) : Bool := le x zero && le zero x
+
+/-- Is the value of `x` one? -/
+def isOneVal (x : AzBigExpFloat) : Bool := le x one && le one x
+
+/-- Is `x` a negative integer? -/
+def isNegInt (x : AzBigExpFloat) : Bool := lt x zero && isInteger x
+
+/-- Is `(a, b) = (−1/2, 2)`?  There `B(a, b) = −4`, the only dyadic value of `B` at floats off
+the zeros and the lines `a = 1`, `b = 1` (`not_isDyadic_beta_int`). -/
+def betaIsNegFour (a b : AzBigExpFloat) : Bool :=
+  let h := -(one <<< AzInt.ofInt (-1))
+  let t := ofAzInt (AzInt.ofInt 2)
+  le a h && le h a && le b t && le t b
+
+/-- Arguments where `B(a, b)` is known to be irrational: `a` and `b` are finite and not
+integers.  If `a + b` is an integer, `B(a, b)` is a rational multiple of `π / sin (π a)`;
+otherwise it is transcendental by Schneider's theorem (`Azurite.Fermat.transcendental_beta`).
+To be used off the zeros of `B` (`sumIsNonposInt`).  (Where `a` or `b` is an integer the value
+is rational, and Ziv's loop needs no fuel either: `betaApprox_cert`,
+`Equiv/BetaCertificate.lean`.) -/
 def betaSpecial (a b : AzBigExpFloat) : Bool :=
   a.isFinite && b.isFinite && !isInteger a && !isInteger b
 
