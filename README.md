@@ -175,7 +175,7 @@ Azurite/
   Texts/                         formalized texts: BasuPollackRoy/, GathenGerhard/, CrandallPomerance/,
                                  CohenLenstra/, BrentZimmermann/, DLMF/
   Theory/                        mathematics without Az* code: Transcendental/, Chudnovsky/, Feldman/,
-                                 CatalanIrrational/, Schanuel/, JordanCurve/, Airy/, Montgomery, Kronecker, PerfectPower
+                                 CatalanIrrational/, Schanuel/, OddZeta/, JordanCurve/, Airy/, Montgomery, Kronecker, PerfectPower
   Primality/                     APRCL/ (the APR-CL test) and ECPP/ (elliptic curve primality proving:
                                  theory, certificate checker, generator)
   Benchmark/                     the benchmark harness

@@ -313,8 +313,9 @@ theorem polygammaLimPrecRound_eq_or (n : ℕ) (x : AzBigExpFloat) (p : ℕ) [NeZ
 /-- **The specification of `ψ⁽ⁿ⁾`, `n ≥ 1`** (`ZivSpec`): sound at every fuel; complete in the
 limit of the fuel wherever the value is no rounding boundary (the bracket converges,
 `polygammaApprox_bracketConv`); and correct at every fuel where the value is not a real number
-(`0`, the negative integers) and, for an odd `n`, at the positive integers and the
-half-integers, where the value is irrational. -/
+(`0`, the negative integers) and at the arguments recognized by `polygammaSpecial` (the
+positive integers and the half-integers; for an even `n` also the odd multiples of `1/4`),
+where the value is irrational. -/
 theorem polygammaLimPrecRoundFuel_zivSpec {n : ℕ} (hn : n ≠ 0) :
     ZivSpec (fun x : AzBigExpFloat => x.toVal.bind (Spec.polygamma n))
       (fun fuel x p mode => polygammaLimPrecRoundFuel fuel n x p mode)
@@ -385,7 +386,7 @@ theorem polygammaLimPrecRoundFuel_zivSpec {n : ℕ} (hn : n ≠ 0) :
   nondyadic := fun x hx => by
     have hc : polygammaSpecial n x = true := hx
     obtain ⟨xv, hxv⟩ := exists_toVal_of_polygammaSpecial hc
-    obtain ⟨-, hsign, N, hN, hNcase⟩ := polygammaSpecial_spec hxv hc
+    obtain ⟨-, hsign, -⟩ := polygammaSpecial_spec hxv hc
     have hirr := irrational_polygamma_of_special hxv hc
     have hx0 : xv ≠ 0 := by
       rintro rfl

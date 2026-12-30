@@ -231,12 +231,19 @@ def polygammaEnclFor (n : Nat) (x : AzBigExpFloat) (pos : Bool) (p w : Nat) : Op
   enclRefine (polygammaEncl n x pos) p w
 
 /-- Arguments where `ψ⁽ⁿ⁾(x)` is known to be irrational, so that Ziv's loop needs no fuel
-(`polygammaApprox_cert`, `Equiv/PolygammaCertificate.lean`): `n` odd or `n = 2`, and `x` a
-positive integer or a half-integer (not an integer).  There `ψ⁽ⁿ⁾(x)` is a rational number plus
-a nonzero rational multiple of `π^(n+1)` for an odd `n`, resp. of `ζ(3)` for `n = 2` (Apéry's
-theorem; `Azurite.irrational_polygammaR_div_two'`). -/
+(`polygammaApprox_cert`, `Equiv/PolygammaCertificate.lean`), for `n ≥ 1`:
+
+* `x` a positive integer or a half-integer (not an integer): `ψ⁽ⁿ⁾(x)` is a rational number
+  plus a nonzero rational multiple of `ψ⁽ⁿ⁾(1) = (−1)ⁿ⁺¹ n! ζ(n + 1)`, a rational multiple of
+  `π^(n+1)` for an odd `n` and irrational for an even `n` too (the odd zeta values are
+  irrational, `Azurite.piZetaIndep`);
+* `n` even and `x` an odd multiple of `1/4`: `ψ⁽ⁿ⁾(x)` is then a rational number plus a
+  nonzero rational multiple of `ζ(n + 1)` plus a rational multiple of `π^(n+1)`, irrational
+  as `π` and `ζ(n + 1)` are algebraically independent
+  (`Azurite.irrational_polygammaR_rat`). -/
 def polygammaSpecial (n : Nat) (x : AzBigExpFloat) : Bool :=
-  (n % 2 == 1 || n == 2) && x.isFinite && isInteger (x <<< AzInt.ofInt 1)
-    && (lt zero x || !isInteger x)
+  n != 0 && x.isFinite &&
+    ((isInteger (x <<< AzInt.ofInt 1) && (lt zero x || !isInteger x)) ||
+      (n % 2 == 0 && isInteger (x <<< AzInt.ofInt 2) && !isInteger (x <<< AzInt.ofInt 1)))
 
 end Azurite.AzBigExpFloat

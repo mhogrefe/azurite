@@ -140,6 +140,17 @@ private def same (a b : AzBigExpFloat) : Bool := le a b && le b a
 #guard D (polygammaPrecRoundFuel 0 2 (X "0.5" 53) 53 .Nearest) == ("-16.82879664423432", .gt)
 #guard D (polygammaPrecRoundFuel 0 2 (X "-1.5" 53) 53 .Nearest) == ("-0.2362040516417274", .gt)
 #guard D (polygammaPrecRoundFuel 0 2 (X "5" 53) 53 .Nearest) == ("-0.048789732245114494", .gt)
+-- every even `n` at the positive integers and half-integers (the odd zeta values are
+-- irrational), and at the odd multiples of `1/4` (`π` and the odd zeta values are independent)
+#guard D (polygammaPrecRoundFuel 0 4 (X "1" 53) 53 .Nearest) == ("-24.88626612344088", .lt)
+#guard D (polygammaPrecRoundFuel 0 4 (X "0.5" 53) 53 .Nearest) == ("-771.4742498266672", .lt)
+#guard D (polygammaPrecRoundFuel 0 4 (X "-1.5" 53) 53 .Nearest) == ("-0.3137559995067314", .lt)
+#guard D (polygammaPrecRoundFuel 0 6 (X "3.5" 53) 53 .Nearest) == ("-0.1383581075500352", .gt)
+#guard D (polygammaPrecRoundFuel 0 2 (X "0.25" 53) 53 .Nearest) == ("-129.32773993753693", .lt)
+#guard D (polygammaPrecRoundFuel 0 2 (X "0.75" 53) 53 .Nearest) == ("-5.3026332163376395", .gt)
+#guard D (polygammaPrecRoundFuel 0 2 (X "-1.25" 53) 53 .Nearest) == ("123.72136678366236", .gt)
+#guard D (polygammaPrecRoundFuel 0 4 (X "0.25" 53) 53 .Nearest) == ("-24584.375388637935", .lt)
+#guard D (polygammaPrecRoundFuel 0 4 (X "2.75" 53) 53 .Nearest) == ("-0.2025554733715731", .lt)
 #guard D (polygammaPrecRoundFuel 3 2 (X "1" 53) 53 .Nearest) == ("-2.4041138063191885", .gt)
 #guard D (polygammaPrecRoundFuel 3 1 (X "0.3" 53) 53 .Nearest) == ("12.245364546107732", .gt)
 #guard polygammaPrecRoundFuel (lnGammaFuel 53) 2 (X "0.3" 53) 53 .Nearest == P 2 "0.3" 53

@@ -16,6 +16,7 @@ import Azurite.AzComplexFloat.Cis
 import Azurite.AzComplexFloat.Compound
 import Azurite.AzComplexFloat.Exp
 import Azurite.AzComplexFloat.Fused
+import Azurite.AzComplexFloat.Gamma
 import Azurite.AzComplexFloat.GaussianRat
 import Azurite.AzComplexFloat.GaussianRatPow
 import Azurite.AzComplexFloat.Gudermannian
@@ -24,6 +25,7 @@ import Azurite.AzComplexFloat.InvRecip
 import Azurite.AzComplexFloat.InvTrig
 import Azurite.AzComplexFloat.LambertW
 import Azurite.AzComplexFloat.Ln
+import Azurite.AzComplexFloat.LnGamma
 import Azurite.AzComplexFloat.LogBase
 import Azurite.AzComplexFloat.Polar
 import Azurite.AzComplexFloat.Pow
@@ -34,6 +36,7 @@ import Azurite.AzComplexFloat.Product
 import Azurite.AzComplexFloat.Recip
 import Azurite.AzComplexFloat.RecipHyp
 import Azurite.AzComplexFloat.RecipTrig
+import Azurite.AzComplexFloat.ReciprocalGamma
 import Azurite.AzComplexFloat.Root
 import Azurite.AzComplexFloat.SinCos
 import Azurite.AzComplexFloat.SinhCosh
@@ -563,6 +566,10 @@ def complexFloatTable : List (ComplexOp complexFloatKind) := [
     | [.complex z] => some (AzComplexFloat.absSquaredPrecRound z) | _ => none,
   realOp ["abs_gaussian_rational"] [.gaussianRational] fun
     | [.gaussianRational w] => some (AzComplexFloat.absGaussianRatPrecRound w) | _ => none,
+  realOp ["ln_abs_gamma"] [.complex] fun
+    | [.complex z] => some (AzComplexFloat.lnAbsGammaPrecRound z) | _ => none,
+  realOp ["ln_abs_gamma_gaussian_rational"] [.gaussianRational] fun
+    | [.gaussianRational w] => some (AzComplexFloat.lnAbsGammaGaussianRatPrecRound w) | _ => none,
   realOp ["arg"] [.complex] fun | [.complex z] => some (AzComplexFloat.argPrecRound z) | _ => none,
   realOp ["arg_pi"] [.complex] fun | [.complex z] => some (AzComplexFloat.argPiPrecRound z) | _ => none,
   realOp ["arg_with_period"] [.complex, .period] fun
@@ -725,6 +732,12 @@ def complexFloatExponentialTable : List (ComplexOp complexFloatKind) := [
     | [.gaussianRational w, .integer k] => some (AzComplexFloat.treeTGaussianRatPrecRound w k) | _ => none,
   unaryOp ["wright_omega"] AzComplexFloat.wrightOmegaPrecRound,
   ratOp ["wright_omega_gaussian_rational"] AzComplexFloat.wrightOmegaGaussianRatPrecRound,
+  unaryOp ["gamma"] AzComplexFloat.gammaPrecRound,
+  ratOp ["gamma_gaussian_rational"] AzComplexFloat.gammaGaussianRatPrecRound,
+  unaryOp ["reciprocal_gamma"] AzComplexFloat.reciprocalGammaPrecRound,
+  ratOp ["reciprocal_gamma_gaussian_rational"] AzComplexFloat.reciprocalGammaGaussianRatPrecRound,
+  unaryOp ["ln_gamma"] AzComplexFloat.lnGammaPrecRound,
+  ratOp ["ln_gamma_gaussian_rational"] AzComplexFloat.lnGammaGaussianRatPrecRound,
   unaryOp ["gudermannian"] AzComplexFloat.gdPrecRound,
   ratOp ["gudermannian_gaussian_rational"] AzComplexFloat.gdGaussianRatPrecRound,
   unaryOp ["inverse_gudermannian"] AzComplexFloat.gdInvPrecRound,
@@ -849,6 +862,10 @@ def complexBigExponentFloatTable : List (ComplexOp complexBigExponentFloatKind) 
     | [.complex z] => some (AzComplexBigExpFloat.absSquaredPrecRound z) | _ => none,
   realOp ["abs_gaussian_rational"] [.gaussianRational] fun
     | [.gaussianRational w] => some (AzComplexBigExpFloat.absGaussianRatPrecRound w) | _ => none,
+  realOp ["ln_abs_gamma"] [.complex] fun
+    | [.complex z] => some (AzComplexBigExpFloat.lnAbsGammaPrecRound z) | _ => none,
+  realOp ["ln_abs_gamma_gaussian_rational"] [.gaussianRational] fun
+    | [.gaussianRational w] => some (AzComplexBigExpFloat.lnAbsGammaGaussianRatPrecRound w) | _ => none,
   realOp ["arg"] [.complex] fun | [.complex z] => some (AzComplexBigExpFloat.argPrecRound z) | _ => none,
   realOp ["arg_pi"] [.complex] fun | [.complex z] => some (AzComplexBigExpFloat.argPiPrecRound z) | _ => none,
   realOp ["arg_with_period"] [.complex, .period] fun
@@ -1011,6 +1028,12 @@ def complexBigExponentFloatExponentialTable : List (ComplexOp complexBigExponent
     | [.gaussianRational w, .integer k] => some (AzComplexBigExpFloat.treeTGaussianRatPrecRound w k) | _ => none,
   unaryOp ["wright_omega"] AzComplexBigExpFloat.wrightOmegaPrecRound,
   ratOp ["wright_omega_gaussian_rational"] AzComplexBigExpFloat.wrightOmegaGaussianRatPrecRound,
+  unaryOp ["gamma"] AzComplexBigExpFloat.gammaPrecRound,
+  ratOp ["gamma_gaussian_rational"] AzComplexBigExpFloat.gammaGaussianRatPrecRound,
+  unaryOp ["reciprocal_gamma"] AzComplexBigExpFloat.reciprocalGammaPrecRound,
+  ratOp ["reciprocal_gamma_gaussian_rational"] AzComplexBigExpFloat.reciprocalGammaGaussianRatPrecRound,
+  unaryOp ["ln_gamma"] AzComplexBigExpFloat.lnGammaPrecRound,
+  ratOp ["ln_gamma_gaussian_rational"] AzComplexBigExpFloat.lnGammaGaussianRatPrecRound,
   unaryOp ["gudermannian"] AzComplexBigExpFloat.gdPrecRound,
   ratOp ["gudermannian_gaussian_rational"] AzComplexBigExpFloat.gdGaussianRatPrecRound,
   unaryOp ["inverse_gudermannian"] AzComplexBigExpFloat.gdInvPrecRound,

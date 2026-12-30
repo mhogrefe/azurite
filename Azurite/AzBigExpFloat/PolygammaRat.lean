@@ -62,8 +62,9 @@ def polygammaRatTiny? (n : Nat) (q : AzRat) (e : AzInt) (p : Nat) (mode : Roundi
 
 /-- **`ψ⁽ⁿ⁾(q)` rounded to precision `p` with `mode`, with the fuel of the Ziv loop explicit**
 (`(nan, .eq)` where the function has no value, for `p = 0` unless the value is infinite, or
-if the fuel runs out; for `n = 0` it is `digammaRatLimPrecRound`).  For an odd `n` at a positive
-integer or a rational of denominator `2` the value is irrational and the loop is backed by a
+if the fuel runs out; for `n = 0` it is `digammaRatLimPrecRound`).  At a positive integer
+or a rational of denominator `2`, and for an even `n` also at a rational of denominator `3`,
+`4` or `6` (`polygammaRatSpecial`), the value is irrational and the loop is backed by a
 certified one (`polygammaRatApprox_cert`).  The specification is
 `polygammaRatLimPrecRoundFuel_zivSpec` (`Equiv/PolygammaRat.lean`). -/
 def polygammaRatLimPrecRoundFuel (fuel : Nat) (n : Nat) (q : AzRat) (p : Nat)

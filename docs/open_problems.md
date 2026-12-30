@@ -19,7 +19,7 @@ the literature before work starts.
 | 1.5 | `B(a, n)` at an integer `n` beyond the exact values (`n > 64`, or a long `a`) | `beta`, `betaRat`, `betaFloatRat` | **Everything else is settled (2026-12-03):** for `a`, `b` not integers the loop has no fuel (`betaSpecial`, `betaRatSpecial`) — `π / sin (π a)` times a rational when `a + b ∈ ℤ`, Schneider's theorem (2.3) otherwise.  At an integer argument the value is rational and may be a rounding boundary; this is a matter of computing it exactly, not an open problem. |
 | 1.6 | `Γ(x + y)/Γ(x)` and the Pochhammer family at non-integer `y` | `genPochhammer`, `genPochhammerRat`, falling factorials | Reduces to 1.4/1.5 in the rational case. |
 | 1.7 | `ψ(a/q)` is irrational | `digamma`, `digammaRat` | By Gauss's formula `ψ(a/q) = −γ − (elementary terms)`; needs 1.1 and 2.2.  Known: `ψ(a/q) + γ` is transcendental (2.2). |
-| 1.8 | `ψ⁽ⁿ⁾(a/q)` for even `n ≥ 4`, for `n = 2` at `q > 2`, and for odd `n` off the certified cases (**even `n` at `q ∈ {1, 2, 3, 4, 6}` claimed 2026-12-12, §4**) | `polygamma`, `polygammaRat` | Even `n` at `q ≤ 2`: `ζ(n + 1)` — `ζ(3)` is Apéry's theorem, **formalized 2026-12-03** (`Azurite.Apery.irrational_zeta3`, `docs/apery_plan.md`), so `n = 2` is certified at the positive integers and the half-integers; `ζ(5)` is open.  Odd `n` at `q = 4`: e.g. `ψ′(1/4) = π² + 8G` needs the linear independence of `1, π², G`, more than the irrationality of Catalan's `G`. |
+| 1.8 | `ψ⁽ⁿ⁾(a/q)` for even `n` at `q ∉ {1, 2, 3, 4, 6}`, and for odd `n` off the certified cases | `polygamma`, `polygammaRat` | Even `n` at `q ∈ {1, 2, 3, 4, 6}`: **certified 2026-12-29** (`Azurite.irrational_polygammaR_div_two_all`, `Azurite.irrational_polygammaR_rat`) from the algebraic independence of `π` and the odd zeta values (`Azurite.algebraicIndependent_pi_oddZeta`, vendored, §4); `n = 2` at `q ≤ 2` also by Apéry's theorem, **formalized 2026-12-03** (`Azurite.Apery.irrational_zeta3`, `docs/apery_plan.md`).  Even `n` at `q = 5, 8, …`: `L`-values of even characters.  Odd `n` at `q = 4`: e.g. `ψ′(1/4) = π² + 8G` needs the linear independence of `1, π², G`, more than the irrationality of Catalan's `G`. |
 | 1.9 | The zeros `xₙ` of `ψ` are irrational; `Γ(xₙ)` is irrational | `psiZero`, `gammaExtremum` | Nothing known, to my knowledge. |
 | 1.10 | `G(a/q)` (Barnes) is irrational at a non-integer | `barnesG`, `barnesGRat` | `G(1/2) = 2^(1/24) e^(1/8) π^(−1/4) A^(−3/2)`: needs 1.2 and more.  `G(1/4)` also involves Catalan's constant and `Γ(1/4)`. |
 | 1.11 | `ln Γ(a/q)` is irrational | `lnGamma`, `lnGammaRat` | Follows from the transcendence of `Γ(a/q)` only via a statement of Schanuel type. |
@@ -73,7 +73,11 @@ used in Azurite yet, except Schanuel's conjecture: vendoring was deferred (decis
 give the proofs time to be checked, shortened and their corollaries worked out, and on **2026-12-25
 the proof of Schanuel's conjecture was vendored** (`Azurite/Theory/Schanuel/`, `Azurite.schanuel`),
 from the trimmed port to Lean 4.36 in <https://github.com/b-mehta/OpenAIproofs> (commit 3a83dd7,
-1052 files; the Lean proof was reported independently checked).  The other results are still not
+1052 files; the Lean proof was reported independently checked).  On **2026-12-29 the independence
+of `π` and the odd zeta values was vendored** too (`Azurite/Theory/OddZeta/`,
+`Azurite.algebraicIndependent_pi_oddZeta`): the import closure of the Hoffman basis theorem (706
+files, `openai/math` commit 0364b3e), ported here from Lean 4.34 to Lean 4.36, with the consequences
+for 1.8 derived in `Theory/Transcendental/PolygammaEven` and `OddZeta`.  The other results are still not
 vendored; the port leaves out the independence of logarithms, a corollary of Schanuel.  Derived in
 Azurite so far (`Theory/Transcendental/SchanuelCorollaries`): `ln π` is transcendental (1.3, not yet
 used in `lnGamma`), and the parts of `z^w` for complex powers.  Read only: the listing, the scope notes and
@@ -84,8 +88,8 @@ What would follow, if the claims hold:
 | Item | Consequence | In their Lean statements? |
 |---|---|---|
 | 1.3 | `ln π` transcendental (`e, π, ln π, e^π, π^e` jointly algebraically independent).  Also `ln Γ(n + 1/2) = ln r + ½ ln π` is not dyadic (a dyadic value would make `π` algebraic over `ℚ(e)`), so `lnGamma`, `lnAbsGamma`, `lnBeta` become fuel-free at half-integers. | Schanuel and the independence of `e` and `π`: yes |
-| 1.8, even `n`, `q ≤ 2` | `ζ(5), ζ(7), …` irrational: `polygamma`/`polygammaRat` fuel-free at the positive integers and half-integers for every even `n`. | Yes (irrationality of every odd `ζ` value) |
-| 1.8, even `n`, `q ∈ {3, 4, 6}` | `ψ⁽ⁿ⁾(a/q)` is a rational multiple of `ζ(n + 1)` plus an algebraic multiple of `π^(n+1)` (the characters mod `q` are trivial or odd), so the independence of `π` and `ζ(n + 1)` over `ℚ̄` makes it irrational.  This deduction is ours and should be checked. | Independence of `π` and the odd `ζ` values: yes |
+| 1.8, even `n`, `q ≤ 2` | `ζ(5), ζ(7), …` irrational: `polygamma`/`polygammaRat` fuel-free at the positive integers and half-integers for every even `n`. | Yes (irrationality of every odd `ζ` value).  **Vendored and used 2026-12-29.** |
+| 1.8, even `n`, `q ∈ {3, 4, 6}` | `ψ⁽ⁿ⁾(a/q)` is a rational multiple of `ζ(n + 1)` plus an algebraic multiple of `π^(n+1)` (the characters mod `q` are trivial or odd), so the independence of `π` and `ζ(n + 1)` over `ℚ̄` makes it irrational.  This deduction is ours; **formalized 2026-12-29** (`Theory/Transcendental/PolygammaEven`, by the reflection and multiplication formulas instead of characters). | Independence of `π` and the odd `ζ` values: yes |
 | 2.2, 2.4, 2.6 | Baker's theorem, Gelfond–Schneider in general, and transcendence of `ln α` for algebraic `α ≠ 0, 1` all follow from the independence of logarithms (e.g. `a^b` algebraic would give the `ℚ̄`-linear relation `log(a^b) − b log a = 0`).  For 1.15 this covers `lnAbsQBeta`/`lnQBeta` at an integer argument, once a closed-form path exists. | Yes |
 | 1.4, 1.6 | The period conjecture for CM abelian varieties of Fermat type should give the Rohrlich–Lang statements; whether it isolates a single value such as `Γ(1/5)` has not been checked. | No |
 

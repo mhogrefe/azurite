@@ -104,13 +104,24 @@ private def tiny (n : Nat) (s : String) : Bool :=
 #guard polygammaRatPrecRound 1 (Q "-201/2") 53 .Nearest
   == polygammaPrecRound 1 (X "-100.5" 53) 53 .Nearest
 
--- the fuel as an argument; for an odd `n` no fuel is needed at the positive integers and at
--- the denominator `2`
+-- the fuel as an argument; no fuel is needed at the positive integers and at the
+-- denominator `2`
 #guard D (polygammaRatPrecRoundFuel 0 1 (Q "1/2") 53 .Nearest) == ("4.934802200544679", .lt)
 #guard D (polygammaRatPrecRoundFuel 0 3 (Q "5") 53 .Nearest) == ("0.021427828192755075", .gt)
 #guard D (polygammaRatPrecRoundFuel 0 1 (Q "-7/2") 53 .Nearest) == ("9.620879298050347", .lt)
 -- `n = 2` (Apéry's theorem): `ψ″(1) = −2 ζ(3)`, `ψ″(3/2) = 16 − 14 ζ(3)`
 #guard D (polygammaRatPrecRoundFuel 0 2 (Q "1") 53 .Nearest) == ("-2.4041138063191885", .gt)
 #guard D (polygammaRatPrecRoundFuel 0 2 (Q "3/2") 53 .Nearest) == ("-0.82879664423432", .gt)
+-- every even `n` at the denominators `1`, `2` (the odd zeta values are irrational) and `3`,
+-- `4`, `6` (`π` and the odd zeta values are independent)
+#guard D (polygammaRatPrecRoundFuel 0 4 (Q "1") 53 .Nearest) == ("-24.88626612344088", .lt)
+#guard D (polygammaRatPrecRoundFuel 0 4 (Q "3/2") 53 .Nearest) == ("-3.4742498266672253", .lt)
+#guard D (polygammaRatPrecRoundFuel 0 6 (Q "5") 53 .Nearest) == ("-0.013316295488550551", .lt)
+#guard D (polygammaRatPrecRoundFuel 0 2 (Q "1/3") 53 .Nearest) == ("-55.122122399401604", .gt)
+#guard D (polygammaRatPrecRoundFuel 0 2 (Q "2/3") 53 .Nearest) == ("-7.384836564897295", .gt)
+#guard D (polygammaRatPrecRoundFuel 0 2 (Q "1/4") 53 .Nearest) == ("-129.32773993753693", .lt)
+#guard D (polygammaRatPrecRoundFuel 0 2 (Q "5/6") 53 .Nearest) == ("-3.956570119776755", .lt)
+#guard D (polygammaRatPrecRoundFuel 0 2 (Q "-7/6") 53 .Nearest) == ("429.30290509888215", .gt)
+#guard D (polygammaRatPrecRoundFuel 0 4 (Q "1/6") 53 .Nearest) == ("-186635.71324994706", .lt)
 #guard D (polygammaRatPrecRoundFuel 3 1 (Q "1/3") 53 .Nearest) == ("10.095597125427094", .gt)
 #guard polygammaRatPrecRoundFuel (lnGammaFuel 53) 2 (Q "1/3") 53 .Nearest == P 2 "1/3" 53

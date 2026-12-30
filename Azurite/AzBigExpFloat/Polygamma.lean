@@ -87,9 +87,10 @@ def polygammaStart (n : Nat) (e : AzInt) (p : Nat) : Nat :=
   max 64 (p + 32 + (if e.sign then 0 else (n + 1) * e.abs.toNat))
 
 /-- **`ψ⁽ⁿ⁾(x)` rounded to precision `p` with `mode`, with the fuel of the Ziv loop
-explicit** (for `n = 0` it is `digammaLimPrecRound`, which has its own fuel).  For an odd `n` at
-a positive integer or a half-integer the value is irrational and the loop is backed by a
-certified one (`polygammaApprox_cert`).  The specification is `polygammaLimPrecRoundFuel_zivSpec`
+explicit** (for `n = 0` it is `digammaLimPrecRound`, which has its own fuel).  At a positive
+integer or a half-integer, and for an even `n` also at an odd multiple of `1/4`
+(`polygammaSpecial`), the value is irrational and the loop is backed by a certified one
+(`polygammaApprox_cert`).  The specification is `polygammaLimPrecRoundFuel_zivSpec`
 (`Equiv/Polygamma.lean`). -/
 def polygammaLimPrecRoundFuel (fuel : Nat) (n : Nat) (x : AzBigExpFloat) (p : Nat)
     (mode : RoundingMode) : AzBigExpFloat × Ordering :=

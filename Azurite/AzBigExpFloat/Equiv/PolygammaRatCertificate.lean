@@ -25,9 +25,9 @@ public import Azurite.Rounding.Int
 
 * `polygammaRatNegEncl_spec`, `polygammaRatEncl_spec`: the enclosures.
 * `polygammaRatEncl_conv`, `polygammaRatApprox_bracketConv`: the bracket converges.
-* `irrational_polygamma_of_ratSpecial`, `polygammaRatApprox_cert`: for an odd `n`, at a
-  positive integer or a rational of denominator `2`, the value is irrational and Ziv's loop
-  terminates.
+* `irrational_polygamma_of_ratSpecial`, `polygammaRatApprox_cert`: at a positive integer or a
+  rational of denominator `2`, and for an even `n` at a rational of denominator `3`, `4` or
+  `6`, the value is irrational and Ziv's loop terminates.
 -/
 
 namespace Azurite.AzBigExpFloat
@@ -292,10 +292,17 @@ theorem irrational_polygamma_of_ratSpecial {n : ℕ} {q : AzRat} (h0 : q.num ≠
     (hpole : ¬ (q.den = 1 ∧ q.sign = false)) (hc : polygammaRatSpecial n q = true) :
     Irrational (polygammaR n ((AzRat.toRat q : ℚ) : ℝ)) := by
   unfold polygammaRatSpecial at hc
-  simp only [Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq, decide_eq_true_eq] at hc
-  obtain ⟨hodd, hden⟩ := hc
+  simp only [Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq, decide_eq_true_eq, bne_iff_ne,
+    ne_eq] at hc
+  obtain ⟨hn0, hden⟩ := hc
+  have hodd : 1 ≤ n := by omega
   have hdenq : (AzRat.toRat q).den = q.den.toNat := rfl
-  rcases hden with h1 | h2
+  rcases hden with (h1 | h2) | ⟨hev, hden⟩
+  rotate_left 2
+  · -- `n` even, denominator `3`, `4` or `6`
+    refine irrational_polygammaR_rat (Nat.even_iff.mpr hev) hodd ?_
+    rw [hdenq]
+    rcases hden with (h | h) | h <;> rw [h, AzNat.toNat_ofNat] <;> simp
   · -- a positive integer
     have hint := coe_toRat_eq_mkNorm_of_den_one q h1
     have hs : q.sign = true := by
@@ -304,7 +311,7 @@ theorem irrational_polygamma_of_ratSpecial {n : ℕ} {q : AzRat} (h0 : q.num ≠
     have hpos := (toRat_sign_iff q h0).mp hs
     rw [hint] at hpos ⊢
     have hNpos : 0 < (AzInt.mkNorm q.sign q.num).toInt := by exact_mod_cast hpos
-    have := irrational_polygammaR_div_two' hodd
+    have := irrational_polygammaR_div_two_all hodd
       (N := 2 * (AzInt.mkNorm q.sign q.num).toInt) (Or.inr (by omega))
     convert this using 2
     push_cast
@@ -325,7 +332,7 @@ theorem irrational_polygamma_of_ratSpecial {n : ℕ} {q : AzRat} (h0 : q.num ≠
       push_cast
       rfl
     rw [hval]
-    exact irrational_polygammaR_div_two' hodd (Or.inl hNodd)
+    exact irrational_polygammaR_div_two_all hodd (Or.inl hNodd)
 
 /-- **The Ziv certificate of `ψ⁽ⁿ⁾(q)` at the rationals recognized by
 `polygammaRatSpecial`**: some level `w₀ 2^f` is accepted. -/
@@ -335,9 +342,9 @@ theorem polygammaRatApprox_cert {n : ℕ} {q : AzRat} (h0 : q.num ≠ 0)
     ∃ f : ℕ, (roundingPossible (polygammaRatApprox n q q.sign p (w₀ * 2 ^ f)).1
       (polygammaRatApprox n q q.sign p (w₀ * 2 ^ f)).2 p mode).isSome = true := by
   have hirr := irrational_polygamma_of_ratSpecial h0 hpole hc
-  have hn : n % 2 = 1 ∨ n = 2 := by
+  have hn : n ≠ 0 := by
     unfold polygammaRatSpecial at hc
-    simp only [Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq] at hc
+    simp only [Bool.and_eq_true, bne_iff_ne, ne_eq] at hc
     exact hc.1
   have hnp := gammaRat_not_pole h0 hpole
   have hconv := polygammaRatApprox_bracketConv (n := n) (by omega) q (pos := q.sign)

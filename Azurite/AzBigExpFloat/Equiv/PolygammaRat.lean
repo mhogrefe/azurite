@@ -178,8 +178,9 @@ theorem polygammaRatLimPrecRound_eq_or (n : ℕ) (q : AzRat) (p : ℕ) [NeZero p
 
 /-- **The specification of `ψ⁽ⁿ⁾` for rationals, `n ≥ 1`** (`ZivSpec`): sound at every fuel;
 complete in the limit of the fuel wherever the value is no rounding boundary; and correct at
-every fuel at `0` and the poles and, for an odd `n`, at the positive integers and the
-rationals of denominator `2`, where the value is irrational. -/
+every fuel at `0` and the poles and at the rationals recognized by `polygammaRatSpecial` (the
+positive integers and the rationals of denominator `2`; for an even `n` also those of
+denominator `3`, `4`, `6`), where the value is irrational. -/
 theorem polygammaRatLimPrecRoundFuel_zivSpec {n : ℕ} (hn : n ≠ 0) :
     ZivSpec (fun q : AzRat => Spec.polygamma n (((AzRat.toRat q : ℚ) : ℝ) : EReal))
       (fun fuel q p mode => polygammaRatLimPrecRoundFuel fuel n q p mode)
