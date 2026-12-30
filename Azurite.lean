@@ -711,6 +711,10 @@ import Azurite.AzComplexBigExpFloat.AgmLoop
 import Azurite.AzComplexBigExpFloat.AgmRoot
 import Azurite.AzComplexBigExpFloat.Arith
 import Azurite.AzComplexBigExpFloat.Basic
+import Azurite.AzComplexBigExpFloat.Beta
+import Azurite.AzComplexBigExpFloat.BetaBracket
+import Azurite.AzComplexBigExpFloat.BetaExact
+import Azurite.AzComplexBigExpFloat.BetaGaussianRat
 import Azurite.AzComplexBigExpFloat.CBox
 import Azurite.AzComplexBigExpFloat.Cis
 import Azurite.AzComplexBigExpFloat.Compound
@@ -723,6 +727,8 @@ import Azurite.AzComplexBigExpFloat.DigammaNear
 import Azurite.AzComplexBigExpFloat.DigammaWidth
 import Azurite.AzComplexBigExpFloat.Equiv.Agm
 import Azurite.AzComplexBigExpFloat.Equiv.Arith
+import Azurite.AzComplexBigExpFloat.Equiv.Beta
+import Azurite.AzComplexBigExpFloat.Equiv.BetaGaussianRat
 import Azurite.AzComplexBigExpFloat.Equiv.Cis
 import Azurite.AzComplexBigExpFloat.Equiv.Compound
 import Azurite.AzComplexBigExpFloat.Equiv.Digamma
@@ -864,11 +870,13 @@ import Azurite.AzComplexBigExpFloat.WrightOmegaSolve
 import Azurite.AzComplexFloat.Agm
 import Azurite.AzComplexFloat.Arith
 import Azurite.AzComplexFloat.Basic
+import Azurite.AzComplexFloat.Beta
 import Azurite.AzComplexFloat.Cis
 import Azurite.AzComplexFloat.Compound
 import Azurite.AzComplexFloat.Digamma
 import Azurite.AzComplexFloat.Equiv.Agm
 import Azurite.AzComplexFloat.Equiv.Arith
+import Azurite.AzComplexFloat.Equiv.Beta
 import Azurite.AzComplexFloat.Equiv.Cis
 import Azurite.AzComplexFloat.Equiv.Compound
 import Azurite.AzComplexFloat.Equiv.Digamma
@@ -6361,6 +6369,7 @@ import Azurite.Theory.Theta.Riemann
 import Azurite.Theory.Theta.Symplectic
 import Azurite.Theory.Theta.ZeroNull
 import Azurite.Theory.Transcendental.BarnesG
+import Azurite.Theory.Transcendental.BetaComplex
 import Azurite.Theory.Transcendental.Catalan
 import Azurite.Theory.Transcendental.CatalanIrrational
 import Azurite.Theory.Transcendental.ComplexLogBase

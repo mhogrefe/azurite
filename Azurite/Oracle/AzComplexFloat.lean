@@ -14,6 +14,7 @@ import Azurite.AzComplexFloat.Agm
 import Azurite.AzComplexFloat.Arith
 import Azurite.AzComplexFloat.Cis
 import Azurite.AzComplexFloat.Compound
+import Azurite.AzComplexFloat.Digamma
 import Azurite.AzComplexFloat.Exp
 import Azurite.AzComplexFloat.Fused
 import Azurite.AzComplexFloat.Gamma
@@ -738,6 +739,8 @@ def complexFloatExponentialTable : List (ComplexOp complexFloatKind) := [
   ratOp ["reciprocal_gamma_gaussian_rational"] AzComplexFloat.reciprocalGammaGaussianRatPrecRound,
   unaryOp ["ln_gamma"] AzComplexFloat.lnGammaPrecRound,
   ratOp ["ln_gamma_gaussian_rational"] AzComplexFloat.lnGammaGaussianRatPrecRound,
+  unaryOp ["digamma"] AzComplexFloat.digammaPrecRound,
+  ratOp ["digamma_gaussian_rational"] AzComplexFloat.digammaGaussianRatPrecRound,
   unaryOp ["gudermannian"] AzComplexFloat.gdPrecRound,
   ratOp ["gudermannian_gaussian_rational"] AzComplexFloat.gdGaussianRatPrecRound,
   unaryOp ["inverse_gudermannian"] AzComplexFloat.gdInvPrecRound,
@@ -1034,6 +1037,8 @@ def complexBigExponentFloatExponentialTable : List (ComplexOp complexBigExponent
   ratOp ["reciprocal_gamma_gaussian_rational"] AzComplexBigExpFloat.reciprocalGammaGaussianRatPrecRound,
   unaryOp ["ln_gamma"] AzComplexBigExpFloat.lnGammaPrecRound,
   ratOp ["ln_gamma_gaussian_rational"] AzComplexBigExpFloat.lnGammaGaussianRatPrecRound,
+  unaryOp ["digamma"] AzComplexBigExpFloat.digammaPrecRound,
+  ratOp ["digamma_gaussian_rational"] AzComplexBigExpFloat.digammaGaussianRatPrecRound,
   unaryOp ["gudermannian"] AzComplexBigExpFloat.gdPrecRound,
   ratOp ["gudermannian_gaussian_rational"] AzComplexBigExpFloat.gdGaussianRatPrecRound,
   unaryOp ["inverse_gudermannian"] AzComplexBigExpFloat.gdInvPrecRound,
