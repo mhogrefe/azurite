@@ -10,6 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 import Azurite.Oracle.AzRat
 import Azurite.AzBigExpFloat.Add
 import Azurite.AzBigExpFloat.AddSubRat
+import Azurite.AzBigExpFloat.DigammaRat
 import Azurite.AzBigExpFloat.Div
 import Azurite.AzBigExpFloat.DivRat
 import Azurite.AzBigExpFloat.Mul
@@ -339,6 +340,8 @@ class FloatDialect where
   cscWithPeriodPrecRound (x : F) (u : UInt64) (p : Nat) (mode : RoundingMode) : F × Ordering
   cschPrecRound (x : F) (p : Nat) (mode : RoundingMode) : F × Ordering
   cschRatPrecRound (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
+  digammaPrecRound (x : F) (p : Nat) (mode : RoundingMode) : F × Ordering
+  digammaRatPrecRound (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
   divPrecRound (x y : F) (p : Nat) (mode : RoundingMode) : F × Ordering
   divRatPrecRound (x : F) (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
   dottiePrecRound (p : Nat) (mode : RoundingMode) : F × Ordering
@@ -618,6 +621,8 @@ instance (priority := low) floatDialect : FloatDialect where
   cscWithPeriodPrecRound := AzFloat.cscWithPeriodPrecRound
   cschPrecRound := AzFloat.cschPrecRound
   cschRatPrecRound := AzFloat.cschRatPrecRound
+  digammaPrecRound := AzFloat.digammaPrecRound
+  digammaRatPrecRound := AzFloat.digammaRatPrecRound
   divPrecRound := AzFloat.divPrecRound
   divRatPrecRound := AzFloat.divRatPrecRound
   dottiePrecRound := AzFloat.dottiePrecRound
@@ -935,6 +940,8 @@ def exactPrecision (x y : AzBigExpFloat) : Nat :=
   cscWithPeriodPrecRound := AzBigExpFloat.cscWithPeriodPrecRound
   cschPrecRound := AzBigExpFloat.cschPrecRound
   cschRatPrecRound := AzBigExpFloat.cschRatPrecRound
+  digammaPrecRound := AzBigExpFloat.digammaPrecRound
+  digammaRatPrecRound := AzBigExpFloat.digammaRatPrecRound
   divPrecRound := AzBigExpFloat.divPrecRound
   divRatPrecRound := AzBigExpFloat.divRatPrecRound
   dottiePrecRound := AzBigExpFloat.dottiePrecRound
@@ -3097,6 +3104,15 @@ def checkFloatGamma : String → Verdict := checkFloatUnaryWith "gamma" FloatDia
 `AzFloat.gammaRatPrecRound`. -/
 def checkFloatGammaRational : String → Verdict :=
   checkFloatOfRational "gamma_rational" FloatDialect.gammaRatPrecRound
+
+/-- `Float`'s `digamma` family, against `AzFloat.digammaPrecRound`. -/
+def checkFloatDigamma : String → Verdict :=
+  checkFloatUnaryWith "digamma" FloatDialect.digammaPrecRound
+
+/-- `Float::digamma_rational_prec[_round][_ref](q, p[, rm]) = (r, o)`, against
+`AzFloat.digammaRatPrecRound`. -/
+def checkFloatDigammaRational : String → Verdict :=
+  checkFloatOfRational "digamma_rational" FloatDialect.digammaRatPrecRound
 
 /-- `Float`'s `reciprocal_gamma` family, against `AzFloat.reciprocalGammaPrecRound`. -/
 def checkFloatReciprocalGamma : String → Verdict :=

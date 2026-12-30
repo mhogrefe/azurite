@@ -67,15 +67,13 @@ def digammaRatIsTiny (q : AzRat) (e : AzInt) (p : Nat) : Bool :=
     && le (-(one <<< AzInt.ofInt (-2))) (ofAzRatRound q 64 .Floor).1
 
 /-- **The tiny-argument path of `ψ(q)`**: `−ψ(q)` lies in `(1/q, 1/q + 2)`, rounded in the
-negated mode from the outward roundings of the two rational ends. -/
+negated mode from the two rational ends, which are rounded exactly: roundings of the ends to a
+working precision could miss a `1/q` next to a rounding boundary when `q` has many bits. -/
 def digammaRatTiny? (q : AzRat) (e : AzInt) (p : Nat) (mode : RoundingMode) :
     Option (AzBigExpFloat × Ordering) :=
   if digammaRatIsTiny q e p then
-    let W := p + zivGuardBits + 8
     let r := q⁻¹
-    let lo := (ofAzRatRound r W .Floor).1
-    let hi := (ofAzRatRound (r + 1 + 1) W .Ceiling).1
-    (roundingPossible (fun P M => setPrecRound lo P M) (fun P M => setPrecRound hi P M) p
+    (roundingPossible (fun P M => ofAzRatRound r P M) (fun P M => ofAzRatRound (r + 1 + 1) P M) p
       (-mode)).map fun r => (-r.1, r.2.swap)
   else none
 

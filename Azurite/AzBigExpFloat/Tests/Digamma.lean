@@ -20,7 +20,7 @@ arguments (`ψ(1) = −γ` in the five modes, `ψ(1/2) = −γ − 2 ln 2`,
 `ψ(1/4) = −γ − π/2 − 3 ln 2`), on either side of the zero `1.4616…`, large arguments
 (`ψ(x) ≈ ln x`), negative arguments through the reflection formula (next to the poles `−1`,
 at a half-integer, next to the zero `−0.504…`), tiny arguments (`ψ(x) ≈ −1/x − γ`, down to
-`2^(−2^30)`), other precisions, and 200- and 1000-bit values.
+`2^(−2^30)`, and ones with many bits), other precisions, and 200- and 1000-bit values.
 -/
 
 open Azurite Azurite.AzBigExpFloat
@@ -107,6 +107,20 @@ private def invTinyX : AzBigExpFloat := (X "1" 53) <<< AzInt.ofInt (2 ^ 30)
 #guard (digammaPrecRound tinyX 53 .Floor).2 == .lt
 #guard digammaPrecRound (-tinyX) 53 .Nearest == (invTinyX, .gt)
 #guard (digammaPrecRound (-tinyX) 53 .Floor).2 == .lt
+
+-- tiny arguments with many bits, `1/x` next to a rounding boundary: the significand `m` and the
+-- exponent `e` of the result `m · 2^(e − size m)`, and its precision
+private def E (r : AzBigExpFloat × Ordering) : String × Ordering :=
+  (match r.1 with
+    | .finite s e q m _ => s!"{if s then "" else "-"}{m.toNat}@{e.toInt}:{q}"
+    | x => s!"{x}", r.2)
+private def M (m e : Int) : AzBigExpFloat := (ofAzInt (AzInt.ofInt m)) <<< AzInt.ofInt e
+#guard E (digammaPrecRound (M (-0x2000000000000000000000000003fff) (-1073741796)) 122 .Nearest)
+  == ("340282366920938463463374607431766114432@1073741675:122", .lt)
+#guard E (digammaPrecRound (M (-0x400000000000000000000000000000000000000000ffffffffffff00)
+    (-1073742032)) 223 .Nearest)
+  == ("115792089237316195423570985008687907853269984665639326099418298632036277026816@1073741810:223",
+    .lt)
 
 -- other precisions
 #guard D (W "2" 1) == ("0.5", .gt)

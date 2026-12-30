@@ -62,7 +62,7 @@ def digammaLimPrecRoundFuel (fuel : Nat) (x : AzBigExpFloat) (p : Nat) (mode : R
     if !s && isInteger (finite s e q m hv) then (nan, .eq)
     else if p = 0 then (nan, .eq)
     else
-      match digammaTiny? (finite s e q m hv) e p mode with
+      match digammaTiny? (finite s e q m hv) e q p mode with
       | some r => r
       | none =>
         zivLoop (digammaApprox (finite s e q m hv) e s) p mode fuel (digammaStart e p)

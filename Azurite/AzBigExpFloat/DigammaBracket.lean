@@ -177,15 +177,18 @@ def digammaEncl (x : AzBigExpFloat) (e : AzInt) (pos : Bool) (w : Nat) : Option 
 
 /-! ### Tiny arguments -/
 
-/-- **The tiny-argument path of `ψ`** for a finite `x` of exponent `e`: when
+/-- **The tiny-argument path of `ψ`** for a finite `x` of exponent `e` and precision `q`: when
 `e ≤ −(p + 72)`, `−ψ(x)` lies in `(1/x, 1/x + 2)`, so it is rounded (in the negated mode, the
-result negated) by one test of `roundingPossible` on `[⌊1/x⌋, ⌈⌈1/x⌉ + 2⌉]` at `p + 72` bits.
-The negation puts `1/x`, which is a float when `x` is a power of two, at the open side of the
-half-open test.  `none` when the argument is not tiny or the test fails. -/
-def digammaTiny? (x : AzBigExpFloat) (e : AzInt) (p : Nat) (mode : RoundingMode) :
+result negated) by one test of `roundingPossible` on `[⌊1/x⌋, ⌈⌈1/x⌉ + 2⌉]` at `p + q + 72`
+bits, as in `gammaTiny?`: `1/x` is then either a rounding boundary of precision `p` or at a
+relative distance of `2^(−p−q−1)` or so from the next one, which `p + 72` bits would not always
+show for an `x` with many bits.  The negation puts `1/x`, which is a float when `x` is a power
+of two, at the open side of the half-open test.  `none` when the argument is not tiny or the
+test fails. -/
+def digammaTiny? (x : AzBigExpFloat) (e : AzInt) (q p : Nat) (mode : RoundingMode) :
     Option (AzBigExpFloat × Ordering) :=
   if e.sign = false ∧ p + zivGuardBits + 8 ≤ e.abs.toNat then
-    let W := p + zivGuardBits + 8
+    let W := p + q + zivGuardBits + 8
     let lo := (divPrecRound one x W .Floor).1
     let hi := (addPrecRound (divPrecRound one x W .Ceiling).1 (ofAzNat (AzNat.ofNat 2)) W
       .Ceiling).1

@@ -337,6 +337,12 @@ def checkBigExponentFloatGamma : String → Verdict :=
 def checkBigExponentFloatGammaRational : String → Verdict :=
   withBigExponentFloatNames <| checkFloatOfRational "gamma_rational" AzBigExpFloat.gammaRatPrecRound
 
+def checkBigExponentFloatDigamma : String → Verdict :=
+  withBigExponentFloatNames checkFloatDigamma
+
+def checkBigExponentFloatDigammaRational : String → Verdict :=
+  withBigExponentFloatNames checkFloatDigammaRational
+
 def checkBigExponentFloatReciprocalGamma : String → Verdict :=
   withBigExponentFloatNames checkFloatReciprocalGamma
 

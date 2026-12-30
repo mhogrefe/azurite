@@ -113,13 +113,10 @@ theorem digammaRatTiny?_eq (q : AzRat) (h0 : q.num ≠ 0) (e : AzInt) (p : ℕ) 
   dsimp only at h
   split_ifs at h with hc
   obtain ⟨r', hr', rfl⟩ := Option.map_eq_some_iff.mp h
-  have : NeZero (p + zivGuardBits + 8) := ⟨by omega⟩
   have hx0 : ((AzRat.toRat q : ℚ) : ℝ) ≠ 0 := fun h' =>
     h0 ((AzRat.toRat_eq_zero_iff q).mp (by exact_mod_cast h'))
   set xv := ((AzRat.toRat q : ℚ) : ℝ) with hxv
   obtain ⟨hG1, hG2⟩ := psiR_near_zero hx0 (abs_le_quarter_of_digammaRatIsTiny hc)
-  obtain ⟨lo, hlo, hlo1, -⟩ := ofAzRatRound_floor_abs q⁻¹ (p + zivGuardBits + 8)
-  obtain ⟨hi, hhi, hhi1, -⟩ := ofAzRatRound_ceiling_abs (q⁻¹ + 1 + 1) (p + zivGuardBits + 8)
   have hv1 : ((AzRat.toRat q⁻¹ : ℚ) : ℝ) = 1 / xv := by
     rw [AzRat.toRat_inv]
     push_cast
@@ -129,12 +126,12 @@ theorem digammaRatTiny?_eq (q : AzRat) (h0 : q.num ≠ 0) (e : AzInt) (p : ℕ) 
     push_cast
     rw [hv1]
     ring
-  rw [hv1] at hlo1
-  rw [hv2] at hhi1
-  have hR1 := rounds_setPrecRound (isFinite_of_toVal_coe hlo)
-  rw [fval_of_toVal_coe hlo] at hR1
-  have hR2 := rounds_setPrecRound (isFinite_of_toVal_coe hhi)
-  rw [fval_of_toVal_coe hhi] at hR2
+  have hR1 : Rounds (fun P M => ofAzRatRound q⁻¹ P M) (1 / xv) := fun P _ M => by
+    rw [← hv1]
+    exact ofAzRatRound_eq_roundVal _ P M
+  have hR2 : Rounds (fun P M => ofAzRatRound (q⁻¹ + 1 + 1) P M) (1 / xv + 2) := fun P _ M => by
+    rw [← hv2]
+    exact ofAzRatRound_eq_roundVal _ P M
   have hr := roundingPossible_eq p (-mode) (v := -DLMF.psiR xv) hR1 hR2 (by linarith)
     (by linarith) (fun h => absurd h (by linarith)) hr'
   rw [hr]

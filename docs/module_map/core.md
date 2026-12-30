@@ -172,7 +172,7 @@ The enclosures of `Γ(1/4)`, `Γ(1/3)`, Gauss's constant and the lemniscate cons
 <a id="core-28"></a>
 ### `AzBigExpFloat/Digamma`
 
-**The digamma function `ψ(x)`** (DLMF §5.2(i), 5.11.2, 5.5.4): `digammaPrecRound x p mode`, `digamma x` (nearest at the precision of `x`). `ψ(+∞) = +∞`, `NaN` at `0` (the one-sided limits differ; `digammaLimPrecRound` gives `−∞`, the limit from the right, for `AzFloat`), at the negative integers, `−∞` and `NaN`. A tiny argument through `digammaTiny?`; otherwise Ziv's loop with fuel (`lnGammaFuel`) on `digammaApprox` = `lnAbsGammaApproxOf (digammaEncl …)`, started at `digammaStart`. Proofs (`AzBigExpFloat/Equiv/Digamma`): `Spec.digamma` and its evaluation lemmas, `digammaApprox_valid_or_none`, **`digammaPrecRound_eq_or`** (correctly rounded, or `(nan, .eq)` when the fuel runs out). Tests: `AzBigExpFloat/Tests/Digamma`. Timed 2026-11-18: 0.28 / 0.87 / 9.5 ms at 53 / 200 / 1000 bits (`az_float_families family:misc`).
+**The digamma function `ψ(x)`** (DLMF §5.2(i), 5.11.2, 5.5.4): `digammaPrecRound x p mode`, `digamma x` (nearest at the precision of `x`). `ψ(+∞) = +∞`, `NaN` at `0` (the one-sided limits differ; `digammaLimPrecRound` gives `−∞`, the limit from the right, for `AzFloat`), at the negative integers, `−∞` and `NaN`. A tiny argument through `digammaTiny?` (one test at `p + q + 72` bits, `q` the precision of `x`, as in `gammaTiny?`, since 2026-12-29: an argument with many bits can have `1/x` next to a rounding boundary); otherwise Ziv's loop with fuel (`lnGammaFuel`) on `digammaApprox` = `lnAbsGammaApproxOf (digammaEncl …)`, started at `digammaStart`. Proofs (`AzBigExpFloat/Equiv/Digamma`): `Spec.digamma` and its evaluation lemmas, `digammaApprox_valid_or_none`, **`digammaPrecRound_eq_or`** (correctly rounded, or `(nan, .eq)` when the fuel runs out). Tests: `AzBigExpFloat/Tests/Digamma`. Timed 2026-11-18: 0.28 / 0.87 / 9.5 ms at 53 / 200 / 1000 bits (`az_float_families family:misc`).
 
 <a id="core-29"></a>
 ### `AzBigExpFloat/DigammaBracket`
@@ -182,7 +182,7 @@ The enclosures of `Γ(1/4)`, `Γ(1/3)`, Gauss's constant and the lemniscate cons
 <a id="core-30"></a>
 ### `AzBigExpFloat/DigammaRat`
 
-**`ψ(q)` for an `AzRat`**: `digammaRatPrecRound q p mode`, `digammaRat q p`; `digammaRatFrac` (sign and enclosure of `\|q − k\|`, `k` the nearest integer), `digammaRatEncl` (the float pieces at enclosures of `q`, or of the exact rational `1 − q`), `digammaRatIsTiny`, `digammaRatTiny?`, `digammaRatStart`. `NaN` at `0` (`digammaRatLimPrecRound`: `−∞`) and at the negative integers. Proofs (`AzBigExpFloat/Equiv/DigammaRat`): `digammaRatFrac_spec`, `digammaRatEncl_spec`, `abs_le_quarter_of_digammaRatIsTiny`, `digammaRatTiny?_eq`, **`digammaRatPrecRound_eq_or`**. Tests: `AzBigExpFloat/Tests/DigammaRat`.
+**`ψ(q)` for an `AzRat`**: `digammaRatPrecRound q p mode`, `digammaRat q p`; `digammaRatFrac` (sign and enclosure of `\|q − k\|`, `k` the nearest integer), `digammaRatEncl` (the float pieces at enclosures of `q`, or of the exact rational `1 − q`), `digammaRatIsTiny`, `digammaRatTiny?` (the exact rational ends `1/q`, `1/q + 2`), `digammaRatStart`. `NaN` at `0` (`digammaRatLimPrecRound`: `−∞`) and at the negative integers. Proofs (`AzBigExpFloat/Equiv/DigammaRat`): `digammaRatFrac_spec`, `digammaRatEncl_spec`, `abs_le_quarter_of_digammaRatIsTiny`, `digammaRatTiny?_eq`, **`digammaRatPrecRound_eq_or`**. Tests: `AzBigExpFloat/Tests/DigammaRat`.
 
 <a id="core-31"></a>
 ### `AzBigExpFloat/PsiZero`

@@ -640,14 +640,14 @@ theorem digammaEncl_spec {x : AzBigExpFloat} {xv : ℝ} (hx : x.toVal = some (xv
 /-- The tiny-argument path answers with the rounding of `ψ(x)`. -/
 theorem digammaTiny?_eq {s : Bool} {e : AzInt} {q : ℕ} {m : AzNat} (hv : FiniteValid q m) (p : ℕ)
     [NeZero p] (mode : RoundingMode) {r : AzBigExpFloat × Ordering}
-    (h : digammaTiny? (finite s e q m hv) e p mode = some r) :
+    (h : digammaTiny? (finite s e q m hv) e q p mode = some r) :
     r = roundVal p mode (some ((DLMF.psiR (finiteVal s e m) : ℝ) : EReal)) := by
   unfold digammaTiny? at h
   dsimp only at h
   split_ifs at h with hc
   obtain ⟨hs, he⟩ := hc
   obtain ⟨r', hr', rfl⟩ := Option.map_eq_some_iff.mp h
-  set W := p + zivGuardBits + 8 with hW
+  set W := p + q + zivGuardBits + 8 with hW
   have : NeZero W := ⟨by omega⟩
   set xv := finiteVal s e m with hxv
   have hx : (finite s e q m hv).toVal = some (xv : EReal) := toVal_finite s e q m hv
