@@ -18,7 +18,8 @@ import Azurite.AzComplexBigExpFloat.ToString
 real axis, exponents at the ends of the range of the bounded type, and special values.  The values without extreme exponents agreed
 with mpmath's `digamma`, as did 3,127 results for random and for hard arguments, precisions and rounding modes (2026-12-29).  Then
 Gaussian rational arguments (`digammaGaussianRatPrecRound`): both half planes, the reflection, arguments next to the real axis and
-to the pole at `0`, the real axis and the poles; 657 random and hard ones agreed with mpmath.
+to the pole at `0`, the real axis and the poles; 657 random and hard ones agreed with mpmath.  At the end: arguments next to the
+poles `−n`, a large real part with `b/a` a float, and exponents up to `10^22` (2026-12-30; 400 more hard cases agreed with mpmath).
 -/
 
 open Azurite
@@ -175,3 +176,38 @@ private def valueQ (l : String) : Bool :=
 #guard valueQ "q 0 0 53 53 N N = NaN NaN e e"
 #guard valueQ "q -3 0 53 53 N N = NaN NaN e e"
 #guard valueQ "q 1/2 1/2 0 53 N N = NaN NaN e e"
+
+/-! ## Next to the poles −n -/
+
+#guard value "b -256 -1@-69631 227 40 N N = 80289211334398921310396396955406836694978735856620951328845536502672894459904@3:227 -9223372036854775808@69632:40 l g"
+#guard value "b -2 1@-32000000 53 53 N N = 17022366464789657600@0:53 9223372036854775808@32000001:53 l l"
+#guard value "b -3 3@-200 24 24 F C = 11585639783782678528@1:24 12297829748976910336@199:24 l g"
+#guard value "b -7 -1@-60 53 53 U D = 9295505622050203648@2:53 -9223372036854775808@61:53 g g"
+#guard value "b -8388607@-22 1@-40 53 53 N N = -18446740014989656064@22:53 18446744073444151296@4:53 l l"
+#guard value "b -1000000 1@-100 64 64 C F = 15928199795860607110@4:64 9223372036854775808@101:64 g l"
+
+/-! ## A large real part -/
+
+#guard value "b 1@20 1 53 53 N N = 15982885256747941888@4:53 9223376434899888128@-19:53 l l"
+#guard value "b 1@20 -1 10 10 F C = 15978771477910519808@4:10 -9223372036854775808@-19:10 l g"
+#guard value "b 3@7 5@-1 113 113 N N = 253057836795437780006592142979124953088@3:113 283934167634803767277889323987190087680@-7:113 g l"
+#guard value "b 1@1000000 1 53 53 N N = 12193974156572966912@20:53 9223372036854775808@-999999:53 l l"
+#guard value "b 1@1000000 3@400000 53 53 U D = 12193974156572968960@20:53 13835058055282163712@-599998:53 g l"
+
+/-! ## Large exponents -/
+
+#guard value "b 0 1@32000000 53 53 N N = 12193974156572966912@25:53 14488038916154245120@1:53 l l"
+#guard value "b -5 1@1000000 53 53 N N = 12193974156572966912@20:53 14488038916154245120@1:53 l l"
+#guard value "b 1@32000000 1@32000000 53 53 N N = 12193974347103813632@25:53 14488038916154245120@0:53 g l"
+#guard value "b -1@1000000 3 53 53 N N = 12193974156572966912@20:53 14488039104858406912@2:53 l l"
+#guard value "b 1@10000000000000000000000 1 53 53 N N = 13538030870311432192@73:53 9223372036854775808@-9999999999999999999999:53 g l"
+#guard value "b -1@10000000000000000000000 -1 53 53 N N = 13538030870311432192@73:53 -14542251320656351232@2:53 g l"
+#guard value "b 1 1@10000000000000000000000 53 53 N N = 13538030870311432192@73:53 14488038916154245120@1:53 g l"
+
+/-! ## Next to the poles −n, and a large real part -/
+
+#guard valueQ "q -200 1/1267650600228229401496703205376 53 53 N N = 12222847863945740288@3:53 9223372036854775808@101:53 l l"
+#guard valueQ "q -7 -1/1048576000 53 53 F C = 9295505622050201600@2:53 -18014398509481984000@30:53 l g"
+#guard valueQ "q -3000001/1000000 1/1000000 40 40 U D = 17592230240032129024@19:40 17592186044516663296@19:40 g l"
+#guard valueQ "q 1000000 1/3 53 53 N N = 15928198642939166720@4:53 12895215190162087936@-21:53 g g"
+#guard valueQ "q 100000000000000000000 -1 53 53 N N = 13273499349499959296@6:53 -13611294676837537792@-66:53 g g"

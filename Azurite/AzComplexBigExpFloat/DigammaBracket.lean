@@ -411,18 +411,59 @@ theorem cpsiBoxE_spec_refl {V w : ℕ} (hV : 64 ≤ V) {X B : Encl} {neg : Bool}
 
 /-! ### Floats -/
 
-/-- The working precision of the enclosure of `ψ(a + ib)`: that of `Γ` and as many bits as `b` is below `1`, at most `w/2 + 8`. -/
-def cpsiPrec (a b : AzBigExpFloat) (w : ℕ) : ℕ := cgamPrec a b w + min (w / 2 + 8) (posExpNat (-(expOf b)))
+/-- The working precision of the enclosure of `ψ(a + ib)`: that of `Γ` at an argument of moderate size, and as many bits as `b` is
+below `1`, at most `w/2 + 8`.  It does not grow with the exponents of large arguments: `ψ(z)` is about `ln z` there, and a relative
+accuracy is enough. -/
+def cpsiPrec (_a b : AzBigExpFloat) (w : ℕ) : ℕ := cgamPrecOf 0 w + min (w / 2 + 8) (posExpNat (-(expOf b)))
 
 theorem le_cpsiPrec (a b : AzBigExpFloat) (w : ℕ) : w + 64 ≤ cpsiPrec a b w := by
-  have := le_cgamPrec a b w
-  unfold cpsiPrec
+  unfold cpsiPrec cgamPrecOf
   omega
+
+/-- `2^(−V)`. -/
+def tinyHalf (V : ℕ) : AzBigExpFloat := one <<< AzInt.ofInt (-(V : ℤ))
+
+theorem toVal_tinyHalf (V : ℕ) : (tinyHalf V).toVal = some ((((1 / 2 : ℝ) ^ V : ℝ) : ℝ) : EReal) := by
+  have := toVal_shift_neg toVal_one' V
+  rw [one_div_pow]
+  exact this
+
+/-- **The enclosure of `ψ(a + ib)` by the reflection formula for `b ≥ V`**, from enclosures `X` of `1 − a` and `B` of `b`: the
+trigonometric factors are `0` and `1` up to `2^(−V)` (`CGamma.refl_factors_big`), and no hyperbolic function of `πb` is computed. -/
+def cpsiBigB (V w : ℕ) (X B : Encl) : Option CEncl :=
+  (cpsiDirect V w X B).map fun L =>
+    (Encl.add V L.1 (-(tinyHalf V), tinyHalf V),
+      Encl.sub V (piMul V ((subPrecRound one (tinyHalf V) V .Floor).1, (addPrecRound one (tinyHalf V) V .Ceiling).1)) L.2)
+
+theorem cpsiBigB_spec {V w : ℕ} (hV : 64 ≤ V) {X B : Encl} {av bv : ℝ} (hX : IsEncl X (1 - av)) (hB : IsEncl B bv)
+    (hb : (V : ℝ) ≤ bv) {q : CEncl} (h : cpsiBigB V w X B = some q) : IsC q (Complex.digamma ⟨av, bv⟩) := by
+  have : NeZero V := ⟨by omega⟩
+  obtain ⟨L, hL, rfl⟩ := Option.map_eq_some_iff.mp h
+  have hb0 : 0 < bv := by
+    have : (64 : ℝ) ≤ V := by exact_mod_cast hV
+    linarith
+  obtain ⟨-, hLC⟩ := cpsiDirect_spec hV hX hB hL
+  obtain ⟨e1, e2⟩ := CGamma.digamma_reflect_parts (a := av) (k := 0) (d := av) hb0 (by simp)
+  obtain ⟨f1, f2⟩ := CGamma.refl_factors_big av hV hb
+  have hρ := toVal_tinyHalf V
+  have f1' := abs_le.mp f1
+  have f2' := abs_le.mp f2
+  constructor
+  · rw [e1, sub_eq_add_neg]
+    refine hLC.1.add ⟨-(1 / 2 : ℝ) ^ V, (1 / 2 : ℝ) ^ V, toVal_neg_of_coe hρ, hρ, by linarith, by linarith⟩
+  · rw [e2, neg_add_eq_sub]
+    obtain ⟨r1, hr1, k1, -⟩ := subFloor_le toVal_one' hρ V
+    obtain ⟨r2, hr2, k2⟩ := addCeiling_ge toVal_one' hρ V
+    exact (piMul_spec hV ⟨r1, r2, hr1, hr2, by linarith, by linarith⟩).sub hLC.2
 
 /-- **The enclosure of `ψ(a + ib)`** for finite floats `a` and `b > 0` at the working precision `w`; `none` if a test fails. -/
 def cpsiBox (a b : AzBigExpFloat) (w : ℕ) : Option CEncl :=
   if le halfF a then
     cpsiBoxE (cpsiPrec a b w) w false (ptEncl a) (ptEncl b) false (ptEncl zero) (ptEncl zero)
+  else if le (ofAzNat (AzNat.ofNat (cpsiPrec a b w))) b then
+    cpsiBigB (cpsiPrec a b w) w (sumEncl [one, -a] (cpsiPrec a b w)) (ptEncl b)
+  else if isInteger a then
+    cpsiBoxE (cpsiPrec a b w) w true (sumEncl [one, -a] (cpsiPrec a b w)) (ptEncl b) false (ptEncl zero) (ptEncl halfF)
   else
     cpsiBoxE (cpsiPrec a b w) w true (sumEncl [one, -a] (cpsiPrec a b w)) (ptEncl b) (sumIsNeg [a, -(ofAzInt (cgamNearInt a))])
       (sumEncl (cgamAbsD a) (cpsiPrec a b w)) (sumEncl (halfF :: negL (cgamAbsD a)) (cpsiPrec a b w))
@@ -437,8 +478,18 @@ theorem cpsiBox_spec {a b : AzBigExpFloat} {av bv : ℝ} (ha : a.toVal = some (a
   · rw [ite_eq_left hhalf] at h
     exact cpsiBoxE_spec_direct hV (ptEncl_spec ha) (ptEncl_spec hb) h
   · rw [ite_eq_right hhalf] at h
-    obtain ⟨hD, hneg⟩ := cgamAbsD_spec ha
     have hX : ListV [one, -a] (1 - av) := (ListV.cons toVal_one' (ListV.single (toVal_neg_of_coe ha))).congr (by ring)
+    by_cases hbig : le (ofAzNat (AzNat.ofNat (cpsiPrec a b w))) b = true
+    · rw [ite_eq_left hbig] at h
+      exact cpsiBigB_spec hV (hX.isEncl hV0) (ptEncl_spec hb) ((le_eq_true_iff (toVal_ofAzNat_ofNat _) hb).mp hbig) h
+    rw [ite_eq_right hbig] at h
+    by_cases hi : isInteger a = true
+    · rw [ite_eq_left hi] at h
+      obtain ⟨k, hk⟩ := (isInteger_iff_of_toVal ha).mp hi
+      exact cpsiBoxE_spec_refl hV (hX.isEncl hV0) (ptEncl_spec hb) (k := k) (d := 0) (by rw [hk]; ring) (by simp)
+        (by simpa using ptEncl_spec toVal_zero_real) (by simpa using ptEncl_spec toVal_halfF) h
+    rw [ite_eq_right hi] at h
+    obtain ⟨hD, hneg⟩ := cgamAbsD_spec ha
     have hA' : ListV (halfF :: negL (cgamAbsD a)) (1 / 2 - |av - (cgamNearInt a).toInt|) :=
       (ListV.cons toVal_halfF hD.neg).congr (by ring)
     exact cpsiBoxE_spec_refl hV (hX.isEncl hV0) (ptEncl_spec hb) (k := (cgamNearInt a).toInt)

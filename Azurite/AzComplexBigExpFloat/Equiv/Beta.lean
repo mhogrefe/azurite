@@ -117,27 +117,27 @@ noncomputable def betaFin (z w : ℂ) : CVal :=
   if IsPole z ∨ IsPole w then (none, none) else CVal.ofComplex (Complex.Gamma z * Complex.Gamma w / Complex.Gamma (z + w))
 
 open Classical in
-/-- **`B` on the values of complex floats**: `betaFin` at finite arguments, undefined otherwise. -/
-noncomputable def beta (u v : CVal) : CVal :=
+/-- A function of two complex numbers on the values of complex floats: undefined unless the four parts are real numbers. -/
+noncomputable def fin2 (f : ℂ → ℂ → CVal) (u v : CVal) : CVal :=
   match u.1, u.2, v.1, v.2 with
   | some a, some b, some c, some d =>
-    if a ≠ ⊤ ∧ a ≠ ⊥ ∧ b ≠ ⊤ ∧ b ≠ ⊥ ∧ c ≠ ⊤ ∧ c ≠ ⊥ ∧ d ≠ ⊤ ∧ d ≠ ⊥ then betaFin ⟨a.toReal, b.toReal⟩ ⟨c.toReal, d.toReal⟩
+    if a ≠ ⊤ ∧ a ≠ ⊥ ∧ b ≠ ⊤ ∧ b ≠ ⊥ ∧ c ≠ ⊤ ∧ c ≠ ⊥ ∧ d ≠ ⊤ ∧ d ≠ ⊥ then f ⟨a.toReal, b.toReal⟩ ⟨c.toReal, d.toReal⟩
     else (none, none)
   | _, _, _, _ => (none, none)
 
-theorem beta_coe (a b c d : ℝ) :
-    beta (some (a : EReal), some (b : EReal)) (some (c : EReal), some (d : EReal)) = betaFin ⟨a, b⟩ ⟨c, d⟩ := by
-  simp [beta]
+theorem fin2_coe (f : ℂ → ℂ → CVal) (a b c d : ℝ) :
+    fin2 f (some (a : EReal), some (b : EReal)) (some (c : EReal), some (d : EReal)) = f ⟨a, b⟩ ⟨c, d⟩ := by
+  simp [fin2]
 
-/-- `B` has no value unless the four parts are real numbers. -/
-theorem beta_none_of {u v : CVal}
+/-- There is no value unless the four parts are real numbers. -/
+theorem fin2_none_of {f : ℂ → ℂ → CVal} {u v : CVal}
     (h : ∀ a b c d : ℝ, ¬(u = (some (a : EReal), some (b : EReal)) ∧ v = (some (c : EReal), some (d : EReal)))) :
-    beta u v = (none, none) := by
+    fin2 f u v = (none, none) := by
   obtain ⟨u1, u2⟩ := u
   obtain ⟨v1, v2⟩ := v
   cases u1 <;> cases u2 <;> cases v1 <;> cases v2 <;> try rfl
   rename_i a b c d
-  unfold beta
+  unfold fin2
   simp only []
   by_cases hf : a ≠ ⊤ ∧ a ≠ ⊥ ∧ b ≠ ⊤ ∧ b ≠ ⊥ ∧ c ≠ ⊤ ∧ c ≠ ⊥ ∧ d ≠ ⊤ ∧ d ≠ ⊥
   · exfalso
@@ -147,12 +147,25 @@ theorem beta_none_of {u v : CVal}
     exact ⟨rfl, rfl⟩
   · rw [ite_eq_right hf]
 
+/-- **`B` on the values of complex floats**: `betaFin` at finite arguments, undefined otherwise. -/
+noncomputable def beta (u v : CVal) : CVal := fin2 betaFin u v
+
+theorem beta_coe (a b c d : ℝ) :
+    beta (some (a : EReal), some (b : EReal)) (some (c : EReal), some (d : EReal)) = betaFin ⟨a, b⟩ ⟨c, d⟩ :=
+  fin2_coe _ a b c d
+
+/-- `B` has no value unless the four parts are real numbers. -/
+theorem beta_none_of {u v : CVal}
+    (h : ∀ a b c d : ℝ, ¬(u = (some (a : EReal), some (b : EReal)) ∧ v = (some (c : EReal), some (d : EReal)))) :
+    beta u v = (none, none) :=
+  fin2_none_of h
+
 end CSpec
 
-/-- `B` has no value at arguments that are not finite. -/
-theorem beta_of_not_finite {a b : AzComplexBigExpFloat} (h : (a.isFinite && b.isFinite) = false) :
-    CSpec.beta (toCVal a) (toCVal b) = (none, none) := by
-  refine CSpec.beta_none_of fun x y u v hc => ?_
+/-- There is no value at arguments that are not finite. -/
+theorem fin2_of_not_finite (f : ℂ → ℂ → CVal) {a b : AzComplexBigExpFloat} (h : (a.isFinite && b.isFinite) = false) :
+    CSpec.fin2 f (toCVal a) (toCVal b) = (none, none) := by
+  refine CSpec.fin2_none_of fun x y u v hc => ?_
   obtain ⟨h1, h2⟩ := hc
   unfold toCVal at h1 h2
   rw [Prod.mk.injEq] at h1 h2
@@ -160,6 +173,11 @@ theorem beta_of_not_finite {a b : AzComplexBigExpFloat} (h : (a.isFinite && b.is
   have fb : b.isFinite = true := (isFinite_iff b).mpr ⟨isFinite_of_toVal_coe h2.1, isFinite_of_toVal_coe h2.2⟩
   rw [fa, fb] at h
   exact Bool.noConfusion h
+
+/-- `B` has no value at arguments that are not finite. -/
+theorem beta_of_not_finite {a b : AzComplexBigExpFloat} (h : (a.isFinite && b.isFinite) = false) :
+    CSpec.beta (toCVal a) (toCVal b) = (none, none) :=
+  fin2_of_not_finite _ h
 
 /-! ### The parts -/
 

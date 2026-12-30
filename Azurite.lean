@@ -751,6 +751,8 @@ import Azurite.AzComplexBigExpFloat.Equiv.InvTrigDLMF
 import Azurite.AzComplexBigExpFloat.Equiv.LambertW
 import Azurite.AzComplexBigExpFloat.Equiv.Lift
 import Azurite.AzComplexBigExpFloat.Equiv.Ln
+import Azurite.AzComplexBigExpFloat.Equiv.LnBeta
+import Azurite.AzComplexBigExpFloat.Equiv.LnBetaGaussianRat
 import Azurite.AzComplexBigExpFloat.Equiv.LnGamma
 import Azurite.AzComplexBigExpFloat.Equiv.LnGammaGaussianRat
 import Azurite.AzComplexBigExpFloat.Equiv.LnSeries
@@ -803,6 +805,9 @@ import Azurite.AzComplexBigExpFloat.LambertWParts
 import Azurite.AzComplexBigExpFloat.LambertWSeries
 import Azurite.AzComplexBigExpFloat.LambertWSolve
 import Azurite.AzComplexBigExpFloat.Ln
+import Azurite.AzComplexBigExpFloat.LnBeta
+import Azurite.AzComplexBigExpFloat.LnBetaBracket
+import Azurite.AzComplexBigExpFloat.LnBetaGaussianRat
 import Azurite.AzComplexBigExpFloat.LnGamma
 import Azurite.AzComplexBigExpFloat.LnGammaAxis
 import Azurite.AzComplexBigExpFloat.LnGammaBracket
@@ -890,6 +895,7 @@ import Azurite.AzComplexFloat.Equiv.InvRecip
 import Azurite.AzComplexFloat.Equiv.InvTrig
 import Azurite.AzComplexFloat.Equiv.LambertW
 import Azurite.AzComplexFloat.Equiv.Ln
+import Azurite.AzComplexFloat.Equiv.LnBeta
 import Azurite.AzComplexFloat.Equiv.LnGamma
 import Azurite.AzComplexFloat.Equiv.LogBase
 import Azurite.AzComplexFloat.Equiv.Polar
@@ -920,6 +926,7 @@ import Azurite.AzComplexFloat.InvRecip
 import Azurite.AzComplexFloat.InvTrig
 import Azurite.AzComplexFloat.LambertW
 import Azurite.AzComplexFloat.Ln
+import Azurite.AzComplexFloat.LnBeta
 import Azurite.AzComplexFloat.LnGamma
 import Azurite.AzComplexFloat.LogBase
 import Azurite.AzComplexFloat.Polar

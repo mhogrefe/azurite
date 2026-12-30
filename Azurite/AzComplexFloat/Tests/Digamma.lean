@@ -152,3 +152,11 @@ private def valueQ (l : String) : Bool :=
 #guard valueQ "q 0 0 53 53 N N = NaN NaN e e"
 #guard valueQ "q -3 0 53 53 N N = NaN NaN e e"
 #guard valueQ "q 1/2 1/2 0 53 N N = NaN NaN e e"
+
+/-! ## Next to the poles, and large arguments -/
+
+#guard value "f -2 1@-1000000 53 53 N N = 0.9227843350984671 9.900656229295898e301029 l l"
+#guard value "f -3 -3@-200 24 24 F C = 1.2561176 -5.35646e59 l g"
+#guard value "f 1@1000000 1 53 53 N N = 693147.1805599453 1.0100340591980302e-301030 l l"
+#guard value "f 0 1@32000000 53 53 N N = 22180709.77791825 1.5707963267948966 l l"
+#guard value "f -1@1000000 3 53 53 N N = 693147.1805599453 3.1415926945084856 l l"

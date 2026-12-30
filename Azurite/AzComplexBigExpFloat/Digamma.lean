@@ -32,9 +32,11 @@ function: `digammaPrecRoundFuel` takes the numbers of doublings of the working p
 uses `zivDefaultFuel`.  A part is the correctly rounded value, or `NaN` if the fuel runs out (`Equiv/Digamma.lean`).  Enough fuel
 gives the correctly rounded value unless a part of the exact value is a rounding boundary (`digammaPrecRoundFuel_complete`).
 
-Next to a pole `−n` the parts of `ψ(z)` are those of `−1/(z + n)` up to a bounded term; where one of them is a float (as for
-`z = −n + ib` with `b` a power of two) the loop needs about twice as many bits as `z + n` is small, and the fuel may run out for a
-very small `z + n`.
+Next to a pole `−n` the parts of `ψ(z)` are those of `−1/(z + n)` up to a bounded term, and for a large real part the imaginary
+part is next to `b/a`; these can be floats, and special brackets decide the rounding there (`cpsiPole?`, `cpsiLargeIm?` in
+`DigammaNear.lean`).  The working precision does not grow with the exponents of the argument (`cpsiPrec`), no long integer is formed
+for an integer real part, and for an imaginary part beyond the working precision the reflection formula needs no hyperbolic function
+(`cpsiBigB`), so exponents of `10^22` cost no more than small ones.
 
 **Special values.**
 

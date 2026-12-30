@@ -341,6 +341,7 @@ class FloatDialect where
   cschPrecRound (x : F) (p : Nat) (mode : RoundingMode) : F × Ordering
   cschRatPrecRound (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
   digammaPrecRound (x : F) (p : Nat) (mode : RoundingMode) : F × Ordering
+  psiZeroPrecRound (n p : Nat) (mode : RoundingMode) : F × Ordering
   digammaRatPrecRound (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
   divPrecRound (x y : F) (p : Nat) (mode : RoundingMode) : F × Ordering
   divRatPrecRound (x : F) (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
@@ -622,6 +623,7 @@ instance (priority := low) floatDialect : FloatDialect where
   cschPrecRound := AzFloat.cschPrecRound
   cschRatPrecRound := AzFloat.cschRatPrecRound
   digammaPrecRound := AzFloat.digammaPrecRound
+  psiZeroPrecRound := AzFloat.psiZeroPrecRound
   digammaRatPrecRound := AzFloat.digammaRatPrecRound
   divPrecRound := AzFloat.divPrecRound
   divRatPrecRound := AzFloat.divRatPrecRound
@@ -941,6 +943,7 @@ def exactPrecision (x y : AzBigExpFloat) : Nat :=
   cschPrecRound := AzBigExpFloat.cschPrecRound
   cschRatPrecRound := AzBigExpFloat.cschRatPrecRound
   digammaPrecRound := AzBigExpFloat.digammaPrecRound
+  psiZeroPrecRound := AzBigExpFloat.psiZeroPrecRound
   digammaRatPrecRound := AzBigExpFloat.digammaRatPrecRound
   divPrecRound := AzBigExpFloat.divPrecRound
   divRatPrecRound := AzBigExpFloat.divRatPrecRound
@@ -3113,6 +3116,26 @@ def checkFloatDigamma : String → Verdict :=
 `AzFloat.digammaRatPrecRound`. -/
 def checkFloatDigammaRational : String → Verdict :=
   checkFloatOfRational "digamma_rational" FloatDialect.digammaRatPrecRound
+
+/-- `digamma_zero_prec_round(n, p, rm) = (z, o)` or `digamma_zero_prec(n, p) = (z, o)`, possibly after
+`Float::`: the zeros of the digamma function, against `AzFloat.psiZeroPrecRound`. -/
+def checkFloatDigammaZero (line : String) : Verdict := do
+  let line := if line.startsWith "Float::" then (line.drop 7).toString else line
+  let (what, args, res) ←
+    match functionCall line "digamma_zero_prec_round", functionCall line "digamma_zero_prec" with
+    | some (args, res), _ => pure ("digamma_zero_prec_round", args, res)
+    | none, some (args, res) => pure ("digamma_zero_prec", args, res)
+    | none, none => fail "not a digamma_zero line"
+  let (n, p, rm) ← match args with
+    | [n, p, rm] => pure (n, p, ← expect "rounding mode" (parseRounding rm))
+    | [n, p] => pure (n, p, .mode .Nearest)
+    | _ => fail s!"{what}: wrong number of arguments"
+  let n ← expect "index" (parseNat n)
+  let p ← expect "precision" (parseNat p)
+  if p == 0 then fail "the precision is zero"
+  let printed ← parseFloatPair res
+  let computed ← roundedResult what (FloatDialect.psiZeroPrecRound n p) rm
+  expectFloatPair what computed printed
 
 /-- `Float`'s `reciprocal_gamma` family, against `AzFloat.reciprocalGammaPrecRound`. -/
 def checkFloatReciprocalGamma : String → Verdict :=

@@ -364,6 +364,149 @@ theorem cpsiTinyRat?_spec {im : Bool} {a b : AzRat} (hb0 : 0 < ((AzRat.toRat b :
       rw [← hav, ← hbv]
       linarith only [h2]
 
+/-! ### Next to a pole `−n`, and a large real part -/
+
+theorem cpsiPoleRat?_spec {im : Bool} {n : AzInt} {d : AzNat} {b : AzRat} (hb0 : 0 < ((AzRat.toRat b : ℚ) : ℝ)) {w : ℕ}
+    (hw : 64 ≤ w) {q : Roundable × Roundable} (h : cpsiPoleRat? im n d b w = some q) :
+    IsBracket q (partC im (Complex.digamma ⟨((AzRat.toRat (AzRat.ofAzInts n d.toAzInt) : ℚ) : ℝ), ((AzRat.toRat b : ℚ) : ℝ)⟩)) := by
+  set a := AzRat.ofAzInts n d.toAzInt with ha
+  set av : ℝ := ((AzRat.toRat a : ℚ) : ℝ) with hav
+  set bv : ℝ := ((AzRat.toRat b : ℚ) : ℝ) with hbv
+  unfold cpsiPoleRat? at h
+  dsimp only at h
+  rw [← ha] at h
+  set k : AzInt := if halfQ < a - (n.ediv d.toAzInt).toAzRat then n.ediv d.toAzInt + 1 else n.ediv d.toAzInt with hk
+  set u : AzRat := a - k.toAzRat with hu
+  by_cases hc : a < halfQ ∧ u.abs < tinyQ ∧ b < tinyQ
+  swap
+  · rw [ite_eq_right hc] at h
+    exact absurd h (by simp)
+  rw [ite_eq_left hc] at h
+  obtain ⟨hc1, hc2, hc3⟩ := hc
+  have huv : ((AzRat.toRat u : ℚ) : ℝ) = av - (k.toInt : ℝ) := by
+    rw [hu, AzRat.toRat_sub, AzRat.toRat_toAzRat_int]
+    push_cast
+    rfl
+  set uv : ℝ := ((AzRat.toRat u : ℚ) : ℝ) with huvd
+  have hav2 : av < 1 / 2 := by
+    have := (ratLt_iff _ _).mp hc1
+    rw [toRat_halfQ] at this
+    have : ((AzRat.toRat a : ℚ) : ℝ) < ((1 / 2 : ℚ) : ℝ) := by exact_mod_cast this
+    rwa [ratCast_half] at this
+  have hu1 : |uv| < 1 / 131072 := by
+    have := (ratLt_iff _ _).mp hc2
+    rw [AzRat.toRat_abs, toRat_tinyQ] at this
+    have : ((|AzRat.toRat u| : ℚ) : ℝ) < ((1 / 131072 : ℚ) : ℝ) := by exact_mod_cast this
+    push_cast at this
+    exact this
+  have hb1 : bv < 1 / 131072 := by
+    have := (ratLt_iff _ _).mp hc3
+    rw [toRat_tinyQ] at this
+    have : ((AzRat.toRat b : ℚ) : ℝ) < ((1 / 131072 : ℚ) : ℝ) := by exact_mod_cast this
+    push_cast at this
+    exact this
+  have hk0 : k.toInt ≤ 0 := by
+    have h1 := (abs_lt.mp hu1).1
+    have : (k.toInt : ℝ) < 1 := by linarith
+    have : k.toInt < 1 := by exact_mod_cast this
+    omega
+  set m : ℕ := (-k.toInt).toNat with hm
+  have hmk : (m : ℝ) = -(k.toInt : ℝ) := by
+    have : ((m : ℕ) : ℤ) = -k.toInt := Int.toNat_of_nonneg (by omega)
+    exact_mod_cast this
+  have hz : (⟨av, bv⟩ : ℂ) = ⟨uv - m, bv⟩ := by rw [huv, hmk]; congr 1; ring
+  obtain ⟨hG, h1, h2⟩ := CGamma.digamma_pole m hb0 (by linarith : |uv| ≤ 1 / 16) (by linarith : bv ≤ 1 / 16)
+  have hpos : 0 < |uv| + bv := by positivity
+  rw [hz]
+  cases im
+  · rw [ite_eq_right (by simp)] at h
+    split at h
+    · next G hGe =>
+      have hone : ((AzRat.toRat (1 - k.toAzRat) : ℚ) : ℝ) = (m : ℝ) + 1 := by
+        rw [AzRat.toRat_sub, AzRat.toRat_one, AzRat.toRat_toAzRat_int]
+        push_cast
+        rw [hmk]
+        ring
+      have hGs := digammaRatEncl_spec (1 - k.toAzRat) (pos := true) (fun _ => by rw [hone]; positivity)
+        (fun hf => absurd hf (by simp)) (gammaRatExp (1 - k.toAzRat)) (by omega : 64 ≤ w + 64) hGe
+      rw [hone] at hGs
+      obtain ⟨gl, gh, hgl, hgh, kl, kh⟩ := hGs
+      split at h
+      · next l u' hl hu' =>
+        obtain rfl := Option.some.inj h
+        have el := toRat_of_toAzRat? hl hgl
+        have eu := toRat_of_toAzRat? hu' hgh
+        have hG' := abs_le.mp hG
+        refine ⟨_, _, fun p _ mode => ofAzRatRound_eq_roundVal _ p mode, fun p _ mode => ofAzRatRound_eq_roundVal _ p mode, ?_, ?_⟩
+        · simp only [partC, Bool.false_eq_true, ↓reduceIte, AzRat.toRat_sub, AzRat.toRat_add, AzRat.toRat_div, AzRat.toRat_neg,
+            AzRat.toRat_mul, AzRat.toRat_abs, AzRat.toRat_natCast]
+          push_cast
+          rw [el, ← huvd, ← hbv, neg_div]
+          linarith only [hG'.1, kl, hpos]
+        · simp only [partC, Bool.false_eq_true, ↓reduceIte, AzRat.toRat_add, AzRat.toRat_div, AzRat.toRat_neg,
+            AzRat.toRat_mul, AzRat.toRat_abs, AzRat.toRat_natCast]
+          push_cast
+          rw [eu, ← huvd, ← hbv, neg_div]
+          linarith only [hG'.2, kh, hpos]
+      · exact absurd h (by simp)
+    · exact absurd h (by simp)
+  · rw [ite_eq_left rfl] at h
+    obtain rfl := Option.some.inj h
+    refine ⟨_, _, fun p _ mode => ofAzRatRound_eq_roundVal _ p mode, fun p _ mode => ofAzRatRound_eq_roundVal _ p mode, ?_, ?_⟩
+    · simp only [partC, ↓reduceIte, AzRat.toRat_add, AzRat.toRat_div, AzRat.toRat_mul, toRat_halfQ]
+      push_cast
+      rw [← huvd, ← hbv]
+      linarith only [h1, hb0]
+    · simp only [partC, ↓reduceIte, AzRat.toRat_add, AzRat.toRat_div, AzRat.toRat_mul, AzRat.toRat_natCast]
+      push_cast
+      rw [← huvd, ← hbv]
+      linarith only [h2]
+
+theorem cpsiLargeImRat?_spec {im : Bool} {a b : AzRat} (hb0 : 0 < ((AzRat.toRat b : ℚ) : ℝ)) {q : Roundable × Roundable}
+    (h : cpsiLargeImRat? im a b = some q) :
+    IsBracket q (partC im (Complex.digamma ⟨((AzRat.toRat a : ℚ) : ℝ), ((AzRat.toRat b : ℚ) : ℝ)⟩)) := by
+  set av : ℝ := ((AzRat.toRat a : ℚ) : ℝ) with hav
+  set bv : ℝ := ((AzRat.toRat b : ℚ) : ℝ) with hbv
+  unfold cpsiLargeImRat? at h
+  by_cases hc : im = true ∧ ((4 : ℕ) : AzRat) ≤ a ∧ ((5 : ℕ) : AzRat) * (b * b) ≤ a
+  swap
+  · rw [ite_eq_right hc] at h
+    exact absurd h (by simp)
+  rw [ite_eq_left hc] at h
+  obtain rfl := Option.some.inj h
+  obtain ⟨him, h4, h5⟩ := hc
+  subst him
+  have ha4 : (4 : ℝ) ≤ av := by
+    have := (ratLe_iff _ _).mp h4
+    rw [AzRat.toRat_natCast] at this
+    have : (((4 : ℕ) : ℚ) : ℝ) ≤ ((AzRat.toRat a : ℚ) : ℝ) := by exact_mod_cast this
+    push_cast at this
+    exact this
+  have h5b : 5 * bv ^ 2 ≤ av := by
+    have := (ratLe_iff _ _).mp h5
+    rw [AzRat.toRat_mul, AzRat.toRat_mul, AzRat.toRat_natCast] at this
+    have : ((((5 : ℕ) : ℚ) * (AzRat.toRat b * AzRat.toRat b) : ℚ) : ℝ) ≤ ((AzRat.toRat a : ℚ) : ℝ) := by exact_mod_cast this
+    push_cast at this
+    rw [sq]
+    exact this
+  have ha0 : 0 < av := by linarith
+  obtain ⟨k1, k2⟩ := CGamma.digamma_im_large ha4 hb0 h5b
+  refine ⟨_, _, fun p _ mode => ofAzRatRound_eq_roundVal _ p mode, fun p _ mode => ofAzRatRound_eq_roundVal _ p mode, ?_, ?_⟩
+  · simp only [partC, ↓reduceIte, AzRat.toRat_add, AzRat.toRat_div, AzRat.toRat_mul, AzRat.toRat_natCast]
+    push_cast
+    rw [← hav, ← hbv]
+    have : bv / (8 * (av * av)) < bv / (4 * av ^ 2) := by
+      apply div_lt_div_of_pos_left hb0 (by positivity)
+      nlinarith [sq_pos_of_pos ha0]
+    linarith only [k1, this]
+  · simp only [partC, ↓reduceIte, AzRat.toRat_add, AzRat.toRat_div, AzRat.toRat_mul, AzRat.toRat_natCast]
+    push_cast
+    rw [← hav, ← hbv]
+    have e : bv / av + bv / (2 * (av * av)) + bv / (5 * (av * av * av)) = bv / av + bv / (2 * av ^ 2) + bv / (5 * av ^ 3) := by
+      ring
+    rw [e]
+    exact k2
+
 /-- The bracket of the loop is valid. -/
 theorem cpsiRatApprox_spec {im : Bool} {n : AzInt} {d : AzNat} {b : AzRat} (hb0 : 0 < ((AzRat.toRat b : ℚ) : ℝ))
     {p : ℕ} {mode : RoundingMode} {w : ℕ} (hw : 64 ≤ w)
@@ -372,8 +515,10 @@ theorem cpsiRatApprox_spec {im : Bool} {n : AzInt} {d : AzNat} {b : AzRat} (hb0 
       (partC im (Complex.digamma ⟨((AzRat.toRat (AzRat.ofAzInts n d.toAzInt) : ℚ) : ℝ), ((AzRat.toRat b : ℚ) : ℝ)⟩)) := by
   refine firstBracket_spec (fun f hf q hq => ?_) h
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hf
-  rcases hf with rfl | rfl | rfl
+  rcases hf with rfl | rfl | rfl | rfl | rfl
   · exact cpsiTinyRat?_spec hb0 hw hq
+  · exact cpsiPoleRat?_spec hb0 hw hq
+  · exact cpsiLargeImRat?_spec hb0 hq
   · exact cpsiNearRat?_spec hb0 hw hq
   obtain ⟨box, hbox, rfl⟩ := Option.map_eq_some_iff.mp hq
   have hC := cpsiBoxRat_spec hbox

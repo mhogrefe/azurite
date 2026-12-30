@@ -343,6 +343,9 @@ def checkBigExponentFloatDigamma : String → Verdict :=
 def checkBigExponentFloatDigammaRational : String → Verdict :=
   withBigExponentFloatNames checkFloatDigammaRational
 
+def checkBigExponentFloatDigammaZero : String → Verdict :=
+  withBigExponentFloatNames checkFloatDigammaZero
+
 def checkBigExponentFloatReciprocalGamma : String → Verdict :=
   withBigExponentFloatNames checkFloatReciprocalGamma
 

@@ -449,4 +449,356 @@ theorem digamma_tiny {a b : ℝ} (hb : 0 < b) (ha : |a| ≤ 1 / 16) (hb1 : b ≤
       rw [show b * (256 / 225) * (1 / ((k : ℝ) + 1) ^ 2) = b / (225 / 256 * ((k : ℝ) + 1) ^ 2) by field_simp]
       exact div_le_div_of_nonneg_left hb.le (by positivity) hl
 
+/-! ### Next to a pole `−n` -/
+
+theorem sum_inv_sq_le (n : ℕ) : ∑ k ∈ range n, 1 / ((k : ℝ) + 1) ^ 2 ≤ 5 / 3 := by
+  have hZ : HasSum (fun k : ℕ => 1 / ((k : ℝ) + 1) ^ 2) (π ^ 2 / 6) := by
+    have h := (hasSum_nat_add_iff' 1).mpr hasSum_zeta_two
+    simp only [range_one, sum_singleton, Nat.cast_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, div_zero,
+      sub_zero] at h
+    refine h.congr_fun fun k => ?_
+    push_cast
+    rfl
+  have hπ4 := Real.pi_lt_d2
+  have hπ0 := Real.pi_pos
+  have : π ^ 2 / 6 ≤ (5 / 3 : ℝ) := by nlinarith
+  exact (sum_le_hasSum (range n) (fun k _ => by positivity) hZ).trans this
+
+/-- The recurrence downwards: `ψ(t − n) = ψ(t) + ∑_{m=1}^{n} 1/(m − t)` off the real axis. -/
+theorem digamma_sub_nat {t : ℂ} (ht : t.im ≠ 0) (n : ℕ) :
+    Complex.digamma (t - n) = Complex.digamma t + ∑ m ∈ range n, 1 / (((m : ℂ) + 1) - t) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have hp : t - ((n + 1 : ℕ) : ℂ) ∉ DLMF.gammaPoles := by
+      rintro ⟨m, hm⟩
+      have := congrArg Complex.im hm
+      simp at this
+      exact ht this.symm
+    have hrec := DLMF.dlmf_5_5_2 hp
+    have e : t - ((n + 1 : ℕ) : ℂ) + 1 = t - (n : ℂ) := by push_cast; ring
+    rw [e, ih] at hrec
+    rw [sum_range_succ, ← add_assoc, hrec]
+    have e2 : (1 : ℂ) / (((n : ℂ) + 1) - t) = -(1 / (t - ((n + 1 : ℕ) : ℂ))) := by
+      rw [← one_div_neg_eq_neg_one_div]
+      congr 1
+      push_cast
+      ring
+    rw [e2]
+    ring
+
+/-- **`ψ` next to the pole `−n`**: with `t = u + ib = z + n`, `Re ψ(z) = −u/|t|² + ψ(n + 1)` up to `7 (|u| + b)`, and `Im ψ(z)` is
+`b/|t|²` plus between `b` and `5b`. -/
+theorem digamma_pole (n : ℕ) {u b : ℝ} (hb : 0 < b) (hu : |u| ≤ 1 / 16) (hb1 : b ≤ 1 / 16) :
+    |(Complex.digamma ⟨u - n, b⟩).re + u / (u * u + b * b) - DLMF.psiR (n + 1)| ≤ 7 * (|u| + b) ∧
+      b / (u * u + b * b) + b ≤ (Complex.digamma ⟨u - n, b⟩).im ∧
+      (Complex.digamma ⟨u - n, b⟩).im ≤ b / (u * u + b * b) + 5 * b := by
+  obtain ⟨h1, h2, h3⟩ := digamma_tiny hb hu hb1
+  have hu' := abs_le.mp hu
+  have e : (⟨u - n, b⟩ : ℂ) = (⟨u, b⟩ : ℂ) - (n : ℂ) := by apply Complex.ext <;> simp
+  rw [e, digamma_sub_nat (by simpa using hb.ne') n]
+  have hterm : ∀ m : ℕ, (1 : ℂ) / (((m : ℂ) + 1) - (⟨u, b⟩ : ℂ)) =
+      ⟨((m : ℝ) + 1 - u) / (((m : ℝ) + 1 - u) ^ 2 + b ^ 2), b / (((m : ℝ) + 1 - u) ^ 2 + b ^ 2)⟩ := fun m => by
+    have e1 : ((m : ℂ) + 1) - (⟨u, b⟩ : ℂ) = ⟨(m : ℝ) + 1 - u, -b⟩ := by apply Complex.ext <;> simp
+    rw [e1, one_div]
+    apply Complex.ext
+    · simp [Complex.inv_re, Complex.normSq_mk, sq]
+    · simp [Complex.inv_im, Complex.normSq_mk, sq]
+  have hc1 : ∀ m : ℕ, (1 : ℝ) ≤ (m : ℝ) + 1 := fun m => by
+    have : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+    linarith
+  have hD : ∀ m : ℕ, 225 / 256 * ((m : ℝ) + 1) ^ 2 ≤ ((m : ℝ) + 1 - u) ^ 2 + b ^ 2 := fun m => by
+    have hc := hc1 m
+    have h4 : 15 / 16 * ((m : ℝ) + 1) ≤ (m : ℝ) + 1 - u := by linarith
+    have h5 : (15 / 16 * ((m : ℝ) + 1)) ^ 2 ≤ ((m : ℝ) + 1 - u) ^ 2 := pow_le_pow_left₀ (by positivity) h4 2
+    nlinarith [sq_nonneg b]
+  have hDpos : ∀ m : ℕ, 0 < ((m : ℝ) + 1 - u) ^ 2 + b ^ 2 := fun m => lt_of_lt_of_le (by have := hc1 m; positivity) (hD m)
+  -- the imaginary parts of the terms
+  have hI : ∀ m : ℕ, 0 ≤ b / (((m : ℝ) + 1 - u) ^ 2 + b ^ 2) ∧
+      b / (((m : ℝ) + 1 - u) ^ 2 + b ^ 2) ≤ 256 / 225 * b * (1 / ((m : ℝ) + 1) ^ 2) := fun m => by
+    have hc := hc1 m
+    refine ⟨div_nonneg hb.le (hDpos m).le, ?_⟩
+    rw [div_le_iff₀ (hDpos m)]
+    have h6 : (0 : ℝ) < ((m : ℝ) + 1) ^ 2 := by positivity
+    have h7 : 256 / 225 * b * (1 / ((m : ℝ) + 1) ^ 2) * (225 / 256 * ((m : ℝ) + 1) ^ 2) = b := by field_simp
+    calc b = 256 / 225 * b * (1 / ((m : ℝ) + 1) ^ 2) * (225 / 256 * ((m : ℝ) + 1) ^ 2) := h7.symm
+      _ ≤ 256 / 225 * b * (1 / ((m : ℝ) + 1) ^ 2) * (((m : ℝ) + 1 - u) ^ 2 + b ^ 2) :=
+        mul_le_mul_of_nonneg_left (hD m) (by positivity)
+  -- the real parts of the terms
+  have hR : ∀ m : ℕ, |((m : ℝ) + 1 - u) / (((m : ℝ) + 1 - u) ^ 2 + b ^ 2) - 1 / ((m : ℝ) + 1)|
+      ≤ 272 / 225 * (|u| + b) * (1 / ((m : ℝ) + 1) ^ 2) := fun m => by
+    have hc := hc1 m
+    set c : ℝ := (m : ℝ) + 1 with hcd
+    set D : ℝ := (c - u) ^ 2 + b ^ 2 with hDd
+    have hDp : 0 < D := hDpos m
+    have e3 : (c - u) / D - 1 / c = ((c - u) * u - b ^ 2) / (c * D) := by
+      field_simp
+      rw [hDd]
+      ring
+    rw [e3, abs_div, abs_of_pos (by positivity : 0 < c * D), div_le_iff₀ (by positivity)]
+    have h8 : |(c - u) * u - b ^ 2| ≤ 17 / 16 * c * (|u| + b) := by
+      have a1 : |(c - u) * u| ≤ 17 / 16 * c * |u| := by
+        rw [abs_mul, abs_of_nonneg (by linarith : 0 ≤ c - u)]
+        exact mul_le_mul_of_nonneg_right (by linarith) (abs_nonneg u)
+      have a2 : b ^ 2 ≤ 17 / 16 * c * b := by nlinarith
+      calc |(c - u) * u - b ^ 2| ≤ |(c - u) * u| + |b ^ 2| := abs_sub _ _
+        _ ≤ 17 / 16 * c * |u| + 17 / 16 * c * b := by rw [abs_of_nonneg (sq_nonneg b)]; linarith
+        _ = 17 / 16 * c * (|u| + b) := by ring
+    have h9 : 17 / 16 * c * (|u| + b) ≤ 272 / 225 * (|u| + b) * (1 / c ^ 2) * (c * (225 / 256 * c ^ 2)) := by
+      have : 272 / 225 * (|u| + b) * (1 / c ^ 2) * (c * (225 / 256 * c ^ 2)) = 17 / 16 * c * (|u| + b) := by field_simp; ring
+      rw [this]
+    have h10 : 272 / 225 * (|u| + b) * (1 / c ^ 2) * (c * (225 / 256 * c ^ 2)) ≤ 272 / 225 * (|u| + b) * (1 / c ^ 2) * (c * D) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (hD m) (by positivity)) (by positivity)
+    linarith
+  have hS := sum_inv_sq_le n
+  have hpsi : DLMF.psiR ((n : ℝ) + 1) = ∑ m ∈ range n, 1 / ((m : ℝ) + 1) - Real.eulerMascheroniConstant := by
+    rw [DLMF.psiR_nat_add_one, harmonic]
+    push_cast
+    simp only [one_div]
+  simp only [Complex.add_re, Complex.add_im, Complex.re_sum, Complex.im_sum, hterm]
+  refine ⟨?_, ?_, ?_⟩
+  · have hsum : |∑ m ∈ range n, (((m : ℝ) + 1 - u) / (((m : ℝ) + 1 - u) ^ 2 + b ^ 2) - 1 / ((m : ℝ) + 1))|
+        ≤ 272 / 225 * (|u| + b) * (5 / 3) := by
+      calc |∑ m ∈ range n, (((m : ℝ) + 1 - u) / (((m : ℝ) + 1 - u) ^ 2 + b ^ 2) - 1 / ((m : ℝ) + 1))|
+          ≤ ∑ m ∈ range n, |((m : ℝ) + 1 - u) / (((m : ℝ) + 1 - u) ^ 2 + b ^ 2) - 1 / ((m : ℝ) + 1)| := abs_sum_le_sum_abs _ _
+        _ ≤ ∑ m ∈ range n, 272 / 225 * (|u| + b) * (1 / ((m : ℝ) + 1) ^ 2) := sum_le_sum fun m _ => hR m
+        _ = 272 / 225 * (|u| + b) * ∑ m ∈ range n, 1 / ((m : ℝ) + 1) ^ 2 := by rw [mul_sum]
+        _ ≤ 272 / 225 * (|u| + b) * (5 / 3) := mul_le_mul_of_nonneg_left hS (by positivity)
+    rw [sum_sub_distrib] at hsum
+    rw [hpsi]
+    have k1 := abs_le.mp h1
+    have k2 := abs_le.mp hsum
+    have hp : 0 ≤ |u| + b := by positivity
+    rw [abs_le]
+    constructor <;> linarith
+  · have : 0 ≤ ∑ m ∈ range n, b / (((m : ℝ) + 1 - u) ^ 2 + b ^ 2) := sum_nonneg fun m _ => (hI m).1
+    linarith
+  · have : ∑ m ∈ range n, b / (((m : ℝ) + 1 - u) ^ 2 + b ^ 2) ≤ 256 / 225 * b * (5 / 3) := by
+      calc ∑ m ∈ range n, b / (((m : ℝ) + 1 - u) ^ 2 + b ^ 2) ≤ ∑ m ∈ range n, 256 / 225 * b * (1 / ((m : ℝ) + 1) ^ 2) :=
+            sum_le_sum fun m _ => (hI m).2
+        _ = 256 / 225 * b * ∑ m ∈ range n, 1 / ((m : ℝ) + 1) ^ 2 := by rw [mul_sum]
+        _ ≤ 256 / 225 * b * (5 / 3) := mul_le_mul_of_nonneg_left hS (by positivity)
+    linarith
+
+/-! ### A large real part -/
+
+/-- **The trigamma function on the positive axis**: `1/x + 1/(2x²) ≤ ψ′(x) ≤ 1/x + 1/(2x²) + 1/(6x³)`, by telescoping. -/
+theorem trigamma_bounds {x : ℝ} (hx : 0 < x) :
+    1 / x + 1 / (2 * x ^ 2) ≤ polygammaR 1 x ∧ polygammaR 1 x ≤ 1 / x + 1 / (2 * x ^ 2) + 1 / (6 * x ^ 3) := by
+  have hx' : ∀ m : ℕ, x ≠ -m := fun m h => by
+    have : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+    linarith
+  have hS : HasSum (fun k : ℕ => 1 / ((k : ℝ) + x) ^ 2) (polygammaR 1 x) := by
+    have h := hasSum_polygammaR (le_refl 1) hx'
+    refine h.congr_fun fun k => ?_
+    norm_num
+  have hpos : ∀ k : ℕ, 0 < (k : ℝ) + x := fun k => by
+    have : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+    linarith
+  have key1 : ∀ y : ℝ, 0 < y → (1 / y + 1 / (2 * y ^ 2)) - (1 / (y + 1) + 1 / (2 * (y + 1) ^ 2)) ≤ 1 / y ^ 2 := fun y hy => by
+    have e : 1 / y ^ 2 - ((1 / y + 1 / (2 * y ^ 2)) - (1 / (y + 1) + 1 / (2 * (y + 1) ^ 2))) = 1 / (2 * y ^ 2 * (y + 1) ^ 2) := by
+      field_simp
+      ring
+    have : 0 ≤ 1 / (2 * y ^ 2 * (y + 1) ^ 2) := by positivity
+    linarith
+  have key2 : ∀ y : ℝ, 0 < y → 1 / y ^ 2 ≤ (1 / y + 1 / (2 * y ^ 2) + 1 / (6 * y ^ 3))
+      - (1 / (y + 1) + 1 / (2 * (y + 1) ^ 2) + 1 / (6 * (y + 1) ^ 3)) := fun y hy => by
+    have e : (1 / y + 1 / (2 * y ^ 2) + 1 / (6 * y ^ 3)) - (1 / (y + 1) + 1 / (2 * (y + 1) ^ 2) + 1 / (6 * (y + 1) ^ 3))
+        - 1 / y ^ 2 = 1 / (6 * y ^ 3 * (y + 1) ^ 3) := by
+      field_simp
+      ring
+    have : 0 ≤ 1 / (6 * y ^ 3 * (y + 1) ^ 3) := by positivity
+    linarith
+  have tele : ∀ (f : ℝ → ℝ) (n : ℕ), ∑ k ∈ range n, (f ((k : ℝ) + x) - f ((k : ℝ) + x + 1)) = f x - f ((n : ℝ) + x) := fun f n => by
+    have := Finset.sum_range_sub' (fun i : ℕ => f ((i : ℝ) + x)) n
+    simp only [Nat.cast_add, Nat.cast_one, Nat.cast_zero, zero_add] at this
+    rw [← this]
+    refine sum_congr rfl fun k _ => ?_
+    congr 2
+    ring
+  have hpart : ∀ n : ℕ, ∑ k ∈ range n, 1 / ((k : ℝ) + x) ^ 2 ≤ polygammaR 1 x :=
+    fun n => sum_le_hasSum (range n) (fun k _ => by positivity) hS
+  constructor
+  · have hlow : ∀ n : ℕ, (1 / x + 1 / (2 * x ^ 2)) - (1 / ((n : ℝ) + x) + 1 / (2 * ((n : ℝ) + x) ^ 2)) ≤ polygammaR 1 x := fun n => by
+      rw [← tele (fun y => 1 / y + 1 / (2 * y ^ 2)) n]
+      exact (sum_le_sum fun k _ => key1 _ (hpos k)).trans (hpart n)
+    have ht : Filter.Tendsto (fun n : ℕ => 1 / ((n : ℝ) + x) + 1 / (2 * ((n : ℝ) + x) ^ 2)) Filter.atTop (nhds 0) := by
+      have h1 : Filter.Tendsto (fun n : ℕ => ((n : ℝ) + x)⁻¹) Filter.atTop (nhds 0) :=
+        tendsto_inv_atTop_zero.comp (Filter.tendsto_atTop_add_const_right _ x tendsto_natCast_atTop_atTop)
+      have h2 := h1.add ((h1.pow 2).const_mul (1 / 2 : ℝ))
+      simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero, add_zero] at h2
+      refine h2.congr fun n => ?_
+      have := (hpos n).ne'
+      field_simp
+    have := le_of_tendsto' (tendsto_const_nhds.sub ht) hlow
+    simpa using this
+  · refine le_of_tendsto' hS.tendsto_sum_nat fun n => ?_
+    have h1 : ∑ k ∈ range n, 1 / ((k : ℝ) + x) ^ 2 ≤ (1 / x + 1 / (2 * x ^ 2) + 1 / (6 * x ^ 3))
+        - (1 / ((n : ℝ) + x) + 1 / (2 * ((n : ℝ) + x) ^ 2) + 1 / (6 * ((n : ℝ) + x) ^ 3)) := by
+      rw [← tele (fun y => 1 / y + 1 / (2 * y ^ 2) + 1 / (6 * y ^ 3)) n]
+      exact sum_le_sum fun k _ => key2 _ (hpos k)
+    have h2 : 0 ≤ 1 / ((n : ℝ) + x) + 1 / (2 * ((n : ℝ) + x) ^ 2) + 1 / (6 * ((n : ℝ) + x) ^ 3) := by
+      have := hpos n
+      positivity
+    linarith
+
+/-- **The imaginary part of `ψ(a + ib)` for a large `a`**: between `b/a + b/(4a²)` and `b/a + b/(2a²) + b/(5a³)`, for `a ≥ 4` and
+`5b² ≤ a`. -/
+theorem digamma_im_large {a b : ℝ} (ha : 4 ≤ a) (hb : 0 < b) (hab : 5 * b ^ 2 ≤ a) :
+    b / a + b / (4 * a ^ 2) ≤ (Complex.digamma ⟨a, b⟩).im ∧
+      (Complex.digamma ⟨a, b⟩).im ≤ b / a + b / (2 * a ^ 2) + b / (5 * a ^ 3) := by
+  have ha0 : 0 < a := by linarith
+  have hDa : ∀ k : ℕ, a ≤ |(k : ℝ) + a| := fun k => by
+    have : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+    rw [abs_of_nonneg (by linarith)]
+    linarith
+  obtain ⟨k1, k2, -⟩ := digamma_near_axis hb ha0 hDa
+  obtain ⟨t1, t2⟩ := trigamma_bounds ha0
+  have hT0 : 0 ≤ polygammaR 1 a := le_trans (by positivity) t1
+  constructor
+  · have hr : b ^ 2 / a ^ 2 ≤ 1 / (5 * a) := by
+      rw [div_le_div_iff₀ (by positivity) (by positivity)]
+      nlinarith
+    have hr0 : 0 ≤ b ^ 2 / a ^ 2 := by positivity
+    have h1 : 0 ≤ 1 - b ^ 2 / a ^ 2 := by
+      have : 1 / (5 * a) ≤ 1 := by
+        rw [div_le_one (by positivity)]
+        linarith
+      linarith
+    have h2 : b * (1 / a + 1 / (2 * a ^ 2)) * (1 - b ^ 2 / a ^ 2) ≤ b * polygammaR 1 a * (1 - b ^ 2 / a ^ 2) :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left t1 hb.le) h1
+    have h3 : b / a + b / (4 * a ^ 2) ≤ b * (1 / a + 1 / (2 * a ^ 2)) * (1 - b ^ 2 / a ^ 2) := by
+      have h4 : (1 / a + 1 / (2 * a ^ 2)) * (b ^ 2 / a ^ 2) ≤ 1 / (4 * a ^ 2) := by
+        have h5 : (1 / a + 1 / (2 * a ^ 2)) * (b ^ 2 / a ^ 2) ≤ (1 / a + 1 / (2 * a ^ 2)) * (1 / (5 * a)) :=
+          mul_le_mul_of_nonneg_left hr (by positivity)
+        have h6 : (1 / a + 1 / (2 * a ^ 2)) * (1 / (5 * a)) ≤ 1 / (4 * a ^ 2) := by
+          have e : 1 / (4 * a ^ 2) - (1 / a + 1 / (2 * a ^ 2)) * (1 / (5 * a)) = (a - 2) / (20 * a ^ 3) := by
+            field_simp
+            ring
+          have : 0 ≤ (a - 2) / (20 * a ^ 3) := div_nonneg (by linarith) (by positivity)
+          linarith
+        linarith
+      have e : b * (1 / a + 1 / (2 * a ^ 2)) * (1 - b ^ 2 / a ^ 2) - (b / a + b / (4 * a ^ 2))
+          = b * (1 / (4 * a ^ 2) - (1 / a + 1 / (2 * a ^ 2)) * (b ^ 2 / a ^ 2)) := by
+        field_simp
+        ring
+      have : 0 ≤ b * (1 / (4 * a ^ 2) - (1 / a + 1 / (2 * a ^ 2)) * (b ^ 2 / a ^ 2)) := mul_nonneg hb.le (by linarith)
+      linarith
+    linarith
+  · have h1 : b * polygammaR 1 a ≤ b * (1 / a + 1 / (2 * a ^ 2) + 1 / (6 * a ^ 3)) := mul_le_mul_of_nonneg_left t2 hb.le
+    have h2 : b * (1 / a + 1 / (2 * a ^ 2) + 1 / (6 * a ^ 3)) ≤ b / a + b / (2 * a ^ 2) + b / (5 * a ^ 3) := by
+      have e : b / a + b / (2 * a ^ 2) + b / (5 * a ^ 3) - b * (1 / a + 1 / (2 * a ^ 2) + 1 / (6 * a ^ 3)) = b / (30 * a ^ 3) := by
+        field_simp
+        ring
+      have : 0 ≤ b / (30 * a ^ 3) := by positivity
+      linarith
+    linarith
+
+/-! ### The reflection formula for a large imaginary part -/
+
+/-- **The trigonometric factors of the reflection formula for `b ≥ V ≥ 64`**: up to `2^(−V)`, the factor of the real part is `0`
+and that of the imaginary part is `1`. -/
+theorem refl_factors_big (d : ℝ) {b : ℝ} {V : ℕ} (hV : 64 ≤ V) (hb : (V : ℝ) ≤ b) :
+    |π * (Real.sin (π * d) * Real.cos (π * d) / (Real.sin (π * d) ^ 2 + Real.sinh (π * b) ^ 2))| ≤ (1 / 2 : ℝ) ^ V ∧
+      |Real.sinh (π * b) * Real.cosh (π * b) / (Real.sin (π * d) ^ 2 + Real.sinh (π * b) ^ 2) - 1| ≤ (1 / 2 : ℝ) ^ V := by
+  set u : ℝ := (1 / 2 : ℝ) ^ V with hu
+  have hu0 : 0 < u := by positivity
+  have hu64 : u ≤ (1 / 2 : ℝ) ^ 64 := pow_le_pow_of_le_one (by norm_num) (by norm_num) hV
+  have hV0 : (0 : ℝ) ≤ V := Nat.cast_nonneg V
+  set E : ℝ := Real.exp (π * b) with hE
+  have hπ3 := Real.pi_gt_three
+  -- `E ≥ 2^(3V)`
+  have hE1 : (2 : ℝ) ^ (3 * V) ≤ E := by
+    have h1 : (2 : ℝ) ≤ Real.exp 1 := by
+      have := Real.add_one_le_exp (1 : ℝ)
+      linarith
+    have h2 : (2 : ℝ) ^ (3 * V) ≤ Real.exp 1 ^ (3 * V) := pow_le_pow_left₀ (by norm_num) h1 _
+    have h3 : Real.exp 1 ^ (3 * V) = Real.exp ((3 * V : ℕ) * 1) := (Real.exp_nat_mul 1 (3 * V)).symm
+    have h4 : Real.exp ((3 * V : ℕ) * 1) ≤ E := by
+      rw [hE]
+      apply Real.exp_le_exp.mpr
+      push_cast
+      nlinarith
+    linarith
+  have hEu : 1 / E ^ 2 ≤ u ^ 6 := by
+    have h1 : ((2 : ℝ) ^ (3 * V)) ^ 2 ≤ E ^ 2 := pow_le_pow_left₀ (by positivity) hE1 2
+    have h2 : u ^ 6 = 1 / ((2 : ℝ) ^ (3 * V)) ^ 2 := by
+      rw [hu, ← pow_mul, ← pow_mul, one_div_pow]
+      congr 2
+      ring
+    rw [h2]
+    exact one_div_le_one_div_of_le (by positivity) h1
+  have hE2 : (2 : ℝ) ≤ E := by
+    have : (2 : ℝ) ^ 1 ≤ (2 : ℝ) ^ (3 * V) := pow_le_pow_right₀ (by norm_num) (by omega)
+    linarith
+  have hE0 : 0 < E := by linarith
+  have hinv : Real.exp (-(π * b)) = E⁻¹ := by rw [Real.exp_neg]
+  have hEi : E⁻¹ ≤ 1 / 2 := by
+    rw [inv_le_comm₀ hE0 (by norm_num)]
+    norm_num
+    exact hE2
+  have hEi0 : 0 < E⁻¹ := inv_pos.mpr hE0
+  set S : ℝ := Real.sinh (π * b) with hS
+  set C : ℝ := Real.cosh (π * b) with hC
+  have eS : S = (E - E⁻¹) / 2 := by rw [hS, Real.sinh_eq, hinv]
+  have eC : C = (E + E⁻¹) / 2 := by rw [hC, Real.cosh_eq, hinv]
+  have hS4 : E / 4 ≤ S := by rw [eS]; linarith
+  have hS0 : 0 < S := by linarith
+  have hSq : E ^ 2 / 16 ≤ S ^ 2 := by
+    have := pow_le_pow_left₀ (by positivity : (0 : ℝ) ≤ E / 4) hS4 2
+    calc E ^ 2 / 16 = (E / 4) ^ 2 := by ring
+      _ ≤ S ^ 2 := this
+  set s : ℝ := Real.sin (π * d) with hs
+  set c : ℝ := Real.cos (π * d) with hc
+  have hs1 : s ^ 2 ≤ 1 := by rw [hs]; exact Real.sin_sq_le_one _
+  have hsc : |s * c| ≤ 1 := by
+    rw [abs_mul]
+    calc |s| * |c| ≤ 1 * 1 := mul_le_mul (Real.abs_sin_le_one _) (Real.abs_cos_le_one _) (abs_nonneg _) (by norm_num)
+      _ = 1 := by norm_num
+  set N : ℝ := s ^ 2 + S ^ 2 with hN
+  have hN0 : 0 < N := by positivity
+  have hNinv : 1 / N ≤ 16 * u ^ 6 := by
+    have h1 : E ^ 2 / 16 ≤ N := by rw [hN]; nlinarith [sq_nonneg s]
+    have h2 : 1 / N ≤ 1 / (E ^ 2 / 16) := one_div_le_one_div_of_le (by positivity) h1
+    have h3 : 1 / (E ^ 2 / 16) = 16 * (1 / E ^ 2) := by field_simp
+    rw [h3] at h2
+    nlinarith
+  have hu5 : 64 * u ^ 6 ≤ u := by
+    have h1 : u ^ 5 ≤ ((1 / 2 : ℝ) ^ 64) ^ 5 := pow_le_pow_left₀ hu0.le hu64 5
+    have h2 : ((1 / 2 : ℝ) ^ 64) ^ 5 ≤ 1 / 64 := by norm_num
+    have : u ^ 6 = u * u ^ 5 := by ring
+    nlinarith
+  constructor
+  · rw [abs_mul, abs_of_pos Real.pi_pos, abs_div, abs_of_pos hN0]
+    have h1 : |s * c| / N ≤ 1 / N := div_le_div_of_nonneg_right hsc hN0.le
+    have h2 : π * (|s * c| / N) ≤ 4 * (1 / N) := by
+      have := Real.pi_lt_four
+      have h3 : 0 ≤ |s * c| / N := by positivity
+      nlinarith
+    nlinarith
+  · have e : S * C / N - 1 = (S * C - S ^ 2 - s ^ 2) / N := by
+      rw [hN]
+      field_simp
+      ring
+    have e2 : S * C - S ^ 2 = (1 - E⁻¹ ^ 2) / 2 := by
+      rw [eS, eC]
+      field_simp
+      ring
+    have ht0 : 0 ≤ E⁻¹ ^ 2 := by positivity
+    have ht1 : E⁻¹ ^ 2 ≤ 1 := by nlinarith
+    have hs0 : 0 ≤ s ^ 2 := sq_nonneg s
+    have h1 : |S * C - S ^ 2 - s ^ 2| ≤ 1 := by
+      rw [e2, abs_le]
+      constructor <;> linarith
+    have h6 : 0 ≤ u ^ 6 := by positivity
+    have key : |(S * C - S ^ 2 - s ^ 2) / N| ≤ u := by
+      rw [abs_div, abs_of_pos hN0]
+      calc |S * C - S ^ 2 - s ^ 2| / N ≤ 1 / N := by
+            rw [div_le_div_iff_of_pos_right hN0]
+            exact h1
+        _ ≤ 16 * u ^ 6 := hNinv
+        _ ≤ u := by linarith
+    rw [e]
+    exact key
+
 end Azurite.CGamma

@@ -546,12 +546,12 @@ end FamRefl
 /-! ### Floats -/
 
 theorem pb_cpsiPrec (a b : AzBigExpFloat) : PB fun w => (cpsiPrec a b w : ℝ) := by
-  refine ((pb_cgamPrecOf (posExpNat (max (expOf a) (expOf b)))).add (PB.natCast.add (PB.const 8))).of_abs_le fun w => ?_
+  refine ((pb_cgamPrecOf 0).add (PB.natCast.add (PB.const 8))).of_abs_le fun w => ?_
   rw [abs_of_nonneg (Nat.cast_nonneg _), abs_of_nonneg (by positivity)]
-  have h : cpsiPrec a b w ≤ cgamPrecOf (posExpNat (max (expOf a) (expOf b))) w + (w + 8) := by
-    unfold cpsiPrec cgamPrec
+  have h : cpsiPrec a b w ≤ cgamPrecOf 0 w + (w + 8) := by
+    unfold cpsiPrec
     omega
-  have : (cpsiPrec a b w : ℝ) ≤ ((cgamPrecOf (posExpNat (max (expOf a) (expOf b))) w + (w + 8) : ℕ) : ℝ) := by exact_mod_cast h
+  have : (cpsiPrec a b w : ℝ) ≤ ((cgamPrecOf 0 w + (w + 8) : ℕ) : ℝ) := by exact_mod_cast h
   push_cast at this
   linarith
 
@@ -581,6 +581,25 @@ theorem cpsiBox_conv {a b : AzBigExpFloat} {av bv : ℝ} (ha : a.toVal = some (a
     have F : CoreFam (cpsiPrec a b) (fun w => sumEncl [one, -a] (cpsiPrec a b w)) (fun _ => ptEncl b) (1 - av) bv :=
       { hV := le_cpsiPrec a b, hVpb := pb_cpsiPrec a b, hx := by linarith, hb := hb0
         hX := ⟨4 * |1 - av|, by positivity, Eventually.of_forall fun w => (sumEncl_aencl hXl (hV0 w)).1⟩, hB := hBf }
+    have hbig : ∀ᶠ w in atTop, ¬ le (ofAzNat (AzNat.ofNat (cpsiPrec a b w))) b = true := by
+      filter_upwards [eventually_gt_atTop ⌈bv⌉₊] with w hw hc
+      have h1 := (le_eq_true_iff (toVal_ofAzNat_ofNat _) hb).mp hc
+      have h2 : (w : ℝ) + 64 ≤ (cpsiPrec a b w : ℝ) := by exact_mod_cast le_cpsiPrec a b w
+      have h3 : bv ≤ (⌈bv⌉₊ : ℝ) := Nat.le_ceil bv
+      have h4 : ((⌈bv⌉₊ : ℕ) : ℝ) < (w : ℝ) := by exact_mod_cast hw
+      linarith
+    by_cases hi : isInteger a = true
+    · obtain ⟨k, hk⟩ := (isInteger_iff_of_toVal ha).mp hi
+      obtain ⟨Q, ε, tε, h⟩ := F.psiBox_refl (k := k) (d := 0) (neg := false) (A := fun _ => ptEncl zero) (A' := fun _ => ptEncl halfF)
+        (by rw [hk]; ring) (by simp)
+        ⟨fun _ => 0, GS.zero, Eventually.of_forall fun w => ⟨0, 0, toVal_zero_real, toVal_zero_real, le_rfl, by simp, by simp, by simp⟩⟩
+        ⟨fun _ => 0, GS.zero, Eventually.of_forall fun w =>
+          ⟨1 / 2, 1 / 2, toVal_halfF, toVal_halfF, by norm_num, by simp, by simp, by simp⟩⟩
+      refine ⟨Q, ε, tε, ?_⟩
+      filter_upwards [h, hbig] with w hw hb'
+      unfold cpsiBox
+      rw [ite_eq_right hhalf, ite_eq_right hb', ite_eq_left hi]
+      exact hw
     obtain ⟨hD, hneg⟩ := cgamAbsD_spec ha
     have hd := cgamNearInt_spec ha
     have hA'l : ListV (halfF :: negL (cgamAbsD a)) (1 / 2 - |av - (cgamNearInt a).toInt|) :=
@@ -595,9 +614,9 @@ theorem cpsiBox_conv {a b : AzBigExpFloat} {av bv : ℝ} (ha : a.toVal = some (a
       ⟨_, gu.const_mul _, Eventually.of_forall fun w =>
         (sumEncl_aencl hA'l (hV0 w)).2 (by linarith)⟩
     refine ⟨Q, ε, tε, ?_⟩
-    filter_upwards [h] with w hw
+    filter_upwards [h, hbig] with w hw hb'
     unfold cpsiBox
-    rw [ite_eq_right hhalf]
+    rw [ite_eq_right hhalf, ite_eq_right hb', ite_eq_right hi]
     exact hw
 
 end Azurite.AzBigExpFloat

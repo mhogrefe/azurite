@@ -106,10 +106,44 @@ def cpsiTinyRat? (im : Bool) (a b : AzRat) (w : ℕ) : Option (Roundable × Roun
       | _, _ => none
   else none
 
+/-! ### Next to a pole `−n`, and a large real part -/
+
+/-- **The bracket of a part of `ψ(n/d + ib)` next to a pole `−m`**, for `u = n/d + m` and `b` below `2^(−17)` in absolute value: the
+exact rational ends `−u/|t|² + ψ(m + 1) ∓ 8 (|u| + b)` (at the ends of an enclosure of the real `ψ(m + 1)`) and `b/|t|² + b/2`,
+`b/|t|² + 5b`. -/
+def cpsiPoleRat? (im : Bool) (n : AzInt) (d : AzNat) (b : AzRat) (w : ℕ) : Option (Roundable × Roundable) :=
+  let a := AzRat.ofAzInts n d.toAzInt
+  let k := if halfQ < a - (n.ediv d.toAzInt).toAzRat then n.ediv d.toAzInt + 1 else n.ediv d.toAzInt
+  let u := a - k.toAzRat
+  if a < halfQ ∧ u.abs < tinyQ ∧ b < tinyQ then
+    if im then
+      some (fun P M => ofAzRatRound (b / (u * u + b * b) + b * halfQ) P M,
+        fun P M => ofAzRatRound (b / (u * u + b * b) + ((5 : ℕ) : AzRat) * b) P M)
+    else
+      match digammaRatEncl (1 - k.toAzRat) (gammaRatExp (1 - k.toAzRat)) true (w + 64) with
+      | some G =>
+        match G.1.toAzRat?, G.2.toAzRat? with
+        | some l, some h =>
+          some (fun P M => ofAzRatRound (-u / (u * u + b * b) + (l - ((8 : ℕ) : AzRat) * (u.abs + b))) P M,
+            fun P M => ofAzRatRound (-u / (u * u + b * b) + (h + ((8 : ℕ) : AzRat) * (u.abs + b))) P M)
+        | _, _ => none
+      | none => none
+  else none
+
+/-- **The bracket of `Im ψ(a + ib)` for `a ≥ 4` and `5b² ≤ a`**: the exact rational ends `b/a + b/(8a²)` and
+`b/a + b/(2a²) + b/(5a³)`. -/
+def cpsiLargeImRat? (im : Bool) (a b : AzRat) : Option (Roundable × Roundable) :=
+  if im = true ∧ ((4 : ℕ) : AzRat) ≤ a ∧ ((5 : ℕ) : AzRat) * (b * b) ≤ a then
+    some (fun P M => ofAzRatRound (b / a + b / (((8 : ℕ) : AzRat) * (a * a))) P M,
+      fun P M => ofAzRatRound (b / a + b / (((2 : ℕ) : AzRat) * (a * a)) + b / (((5 : ℕ) : AzRat) * (a * a * a))) P M)
+  else none
+
 /-- The bracket of a part of `ψ(n/d + ib)`, `b > 0`, for Ziv's loop: the first that decides the rounding among the one next to the
-pole at `0`, the one next to the real axis and that of the enclosure `cpsiBoxRat`. -/
+pole at `0`, the one next to a pole `−m`, the one of the imaginary part for a large real part, the one next to the real axis and
+that of the enclosure `cpsiBoxRat`. -/
 def cpsiRatApprox (im : Bool) (n : AzInt) (d : AzNat) (b : AzRat) (p : ℕ) (mode : RoundingMode) (w : ℕ) : Roundable × Roundable :=
-  firstBracket p mode [fun _ => cpsiTinyRat? im (AzRat.ofAzInts n d.toAzInt) b w, fun _ => cpsiNearRat? im n d b w,
+  firstBracket p mode [fun _ => cpsiTinyRat? im (AzRat.ofAzInts n d.toAzInt) b w, fun _ => cpsiPoleRat? im n d b w,
+    fun _ => cpsiLargeImRat? im (AzRat.ofAzInts n d.toAzInt) b, fun _ => cpsiNearRat? im n d b w,
     fun _ => (cpsiBoxRat n d b w).map fun q => listApprox [] (fun _ => CEncl.part im q) w]
 
 end Azurite.AzBigExpFloat
