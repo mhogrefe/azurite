@@ -37,9 +37,8 @@ import all Init.Data.BitVec.BasicAux
   whereas `Jₙ(1)` is recessive and has to be computed by backward recursion": Miller's algorithm
   (`dlmf_3_6_vi_miller`) and Olver's algorithm (`dlmf_3_6_vi_olver`) converge to `Jₙ(1)`.
 
-Not formalized: **3.6.13** (`Yₙ(1) ∼ (2/(πn))^{1/2}(2n/e)ⁿ`) — `Yₙ` is only defined
-(`BZ.besselY`, as a limit) and not yet developed; the dominance of `Yₙ(1)` is covered by
-`dlmf_3_6_vi_dominant` for any solution independent of `Jₙ(1)`.
+**3.6.13** (`Yₙ(1) ∼ −(2/(πn))^{1/2}(2n/e)ⁿ`; DLMF omits the minus sign) is in `Section6BesselY.lean`; the
+dominance of `Yₙ(1)` is also covered by `dlmf_3_6_vi_dominant` for any solution independent of `Jₙ(1)`.
 -/
 
 open Filter Topology Finset Asymptotics

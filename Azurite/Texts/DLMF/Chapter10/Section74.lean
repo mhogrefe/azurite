@@ -313,17 +313,14 @@ theorem besselIr_asymptotic (ν : ℝ) {x : ℝ} (hx : 0 < x) {ℓ : ℕ} (hℓ 
 /-! ### (iv) Miller's algorithm -/
 
 /-- Two solutions of `y_{n+1} = (2n/z)y_n ∓ y_{n−1}` with a constant nonzero cross product, `nw_n → 0`: then `g` dominates its past, and
-`w` is recessive. -/
-theorem miller_conditions {w g b : ℕ → ℂ} {z δ : ℂ} (hg : ∀ n, 1 ≤ n → ‖g (n + 1)‖ ≥ 2 * n / ‖z‖ * ‖g n‖ - ‖g (n - 1)‖) (hz : z ≠ 0) (hδ : δ ≠ 0)
-    (hcr : ∀ n, ‖w (n + 1) * g n - w n * g (n + 1)‖ = ‖δ‖) (hw : Tendsto (fun n : ℕ => (n : ℝ) * ‖w n‖) atTop (𝓝 0)) (hb : ∀ n, ‖b n‖ ≤ 2) :
+`w` is recessive. The weights `b` of the normalizing condition may grow, as long as `w_{N+1}∑_{k≤N}|b_k| → 0`. -/
+theorem miller_conditions_weights {w g b : ℕ → ℂ} {z δ : ℂ} (hg : ∀ n, 1 ≤ n → ‖g (n + 1)‖ ≥ 2 * n / ‖z‖ * ‖g n‖ - ‖g (n - 1)‖) (hz : z ≠ 0) (hδ : δ ≠ 0)
+    (hcr : ∀ n, ‖w (n + 1) * g n - w n * g (n + 1)‖ = ‖δ‖) (hw0 : Tendsto (fun n : ℕ => ‖w n‖) atTop (𝓝 0))
+    (hb : Tendsto (fun N : ℕ => ‖w (N + 1)‖ * ∑ k ∈ Finset.range (N + 1), ‖b k‖) atTop (𝓝 0)) :
     (∀ᶠ n in atTop, g n ≠ 0) ∧ Tendsto (fun n => w n / g n) atTop (𝓝 0) ∧
       Tendsto (fun N => w (N + 1) / g (N + 1) * ∑ k ∈ Finset.range (N + 1), b k * g k) atTop (𝓝 0) := by
   have hz' : 0 < ‖z‖ := norm_pos_iff.2 hz
   have hδ' : 0 < ‖δ‖ := norm_pos_iff.2 hδ
-  have hw0 : Tendsto (fun n => ‖w n‖) atTop (𝓝 0) := by
-    refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ hw
-    filter_upwards [eventually_ge_atTop 1] with n hn
-    exact le_mul_of_one_le_left (norm_nonneg _) (by exact_mod_cast hn)
   obtain ⟨n₀, hn₀⟩ := exists_nat_ge (3 / 2 * ‖z‖)
   have hstep (n : ℕ) (hn : n₀ + 1 ≤ n) : 3 * ‖g n‖ - ‖g (n - 1)‖ ≤ ‖g (n + 1)‖ := by
     refine le_trans ?_ (hg n (by omega))
@@ -404,19 +401,36 @@ theorem miller_conditions {w g b : ℕ → ℂ} {z δ : ℂ} (hg : ∀ n, 1 ≤ 
     filter_upwards [eventually_ge_atTop (m + 1)] with n hn
     rw [norm_div]
     exact div_le_div_of_nonneg_left (norm_nonneg _) hgm1 (hpos n hn)
-  · have hlim : Tendsto (fun N : ℕ => 2 * C * (((N + 1 : ℕ) : ℝ) * ‖w (N + 1)‖)) atTop (𝓝 0) := by
-      simpa using ((tendsto_add_atTop_iff_nat 1).2 hw).const_mul (2 * C)
+  · have hlim : Tendsto (fun N : ℕ => C * (‖w (N + 1)‖ * ∑ k ∈ Finset.range (N + 1), ‖b k‖)) atTop (𝓝 0) := by
+      simpa using hb.const_mul C
     refine squeeze_zero_norm' ?_ hlim
     filter_upwards [eventually_ge_atTop (m + 1)] with N hN
     have hgN : 0 < ‖g (N + 1)‖ := hgm1.trans_le (hpos _ (by omega))
-    have hsum : ‖∑ k ∈ Finset.range (N + 1), b k * g k‖ ≤ ((N + 1 : ℕ) : ℝ) * (2 * (C * ‖g (N + 1)‖)) := by
-      refine (norm_sum_le _ _).trans ?_
-      refine (Finset.sum_le_card_nsmul _ _ (2 * (C * ‖g (N + 1)‖)) fun k hk => ?_).trans (by rw [Finset.card_range, nsmul_eq_mul])
+    have hsum : ‖∑ k ∈ Finset.range (N + 1), b k * g k‖ ≤ (∑ k ∈ Finset.range (N + 1), ‖b k‖) * (C * ‖g (N + 1)‖) := by
+      rw [Finset.sum_mul]
+      refine norm_sum_le_of_le _ fun k hk => ?_
       rw [norm_mul]
-      exact mul_le_mul (hb k) (hC _ _ (by omega) (by have := Finset.mem_range.1 hk; omega)) (norm_nonneg _) (by norm_num)
+      exact mul_le_mul_of_nonneg_left (hC _ _ (by omega) (by have := Finset.mem_range.1 hk; omega)) (norm_nonneg _)
     rw [norm_mul, norm_div]
-    calc _ ≤ ‖w (N + 1)‖ / ‖g (N + 1)‖ * (((N + 1 : ℕ) : ℝ) * (2 * (C * ‖g (N + 1)‖))) := by gcongr
+    calc _ ≤ ‖w (N + 1)‖ / ‖g (N + 1)‖ * ((∑ k ∈ Finset.range (N + 1), ‖b k‖) * (C * ‖g (N + 1)‖)) := by gcongr
       _ = _ := by field_simp
+
+/-- The case of bounded weights. -/
+theorem miller_conditions {w g b : ℕ → ℂ} {z δ : ℂ} (hg : ∀ n, 1 ≤ n → ‖g (n + 1)‖ ≥ 2 * n / ‖z‖ * ‖g n‖ - ‖g (n - 1)‖) (hz : z ≠ 0) (hδ : δ ≠ 0)
+    (hcr : ∀ n, ‖w (n + 1) * g n - w n * g (n + 1)‖ = ‖δ‖) (hw : Tendsto (fun n : ℕ => (n : ℝ) * ‖w n‖) atTop (𝓝 0)) (hb : ∀ n, ‖b n‖ ≤ 2) :
+    (∀ᶠ n in atTop, g n ≠ 0) ∧ Tendsto (fun n => w n / g n) atTop (𝓝 0) ∧
+      Tendsto (fun N => w (N + 1) / g (N + 1) * ∑ k ∈ Finset.range (N + 1), b k * g k) atTop (𝓝 0) := by
+  refine miller_conditions_weights hg hz hδ hcr ?_ ?_
+  · refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ hw
+    filter_upwards [eventually_ge_atTop 1] with n hn
+    exact le_mul_of_one_le_left (norm_nonneg _) (by exact_mod_cast hn)
+  · have hlim : Tendsto (fun N : ℕ => 2 * (((N + 1 : ℕ) : ℝ) * ‖w (N + 1)‖)) atTop (𝓝 0) := by
+      simpa using ((tendsto_add_atTop_iff_nat 1).2 hw).const_mul 2
+    refine squeeze_zero (fun _ => by positivity) (fun N => ?_) hlim
+    have : ∑ k ∈ Finset.range (N + 1), ‖b k‖ ≤ ((N + 1 : ℕ) : ℝ) * 2 :=
+      (Finset.sum_le_card_nsmul _ _ 2 fun k _ => hb k).trans (by rw [Finset.card_range, nsmul_eq_mul])
+    calc _ ≤ ‖w (N + 1)‖ * (((N + 1 : ℕ) : ℝ) * 2) := by gcongr
+      _ = _ := by ring
 
 /-- `nJ_n(z) → 0`. -/
 theorem tendsto_natCast_mul_besselJ (z : ℂ) : Tendsto (fun n : ℕ => (n : ℝ) * ‖besselJ n z‖) atTop (𝓝 0) := by

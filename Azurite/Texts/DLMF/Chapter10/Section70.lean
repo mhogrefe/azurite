@@ -116,7 +116,7 @@ theorem kelvin_revert (a b c A : ℝ) : ∃ C T : ℝ, 0 < T ∧ ∀ s t : ℝ, 
   refine ⟨ht0, ?_⟩
   rw [hE, abs_neg, abs_mul, abs_of_pos (pow_pos hr0 5), le_div_iff₀ (pow_pos ht0 5)]
   calc r ^ 5 * |H (r, e)| * t ^ 5 = |H (r, e)| * V (r, e) ^ 5 := by rw [htV]; field_simp
-    _ ≤ |D| * (3 / 2) ^ 5 := 
+    _ ≤ |D| * (3 / 2) ^ 5 :=
         mul_le_mul (hDb.trans (le_abs_self D)) (by gcongr) (by positivity) (abs_nonneg D)
 
 /-! ### Zeros from a phase -/

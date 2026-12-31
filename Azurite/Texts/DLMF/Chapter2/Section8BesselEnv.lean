@@ -112,7 +112,7 @@ theorem eJ_eY_pos (hν : 0 ≤ ν) {x : ℝ} (hx : 0 < x) : 0 < eJ ν x ∧ 0 < 
   exact ⟨by positivity, neg_pos.2 (mul_neg_of_pos_of_neg (by positivity) hs)⟩
 
 theorem continuousOn_eJ_eY (hν : 0 ≤ ν) : ContinuousOn (eJ ν) (Ioi 0) ∧ ContinuousOn (eY ν) (Ioi 0) := by
-  have hφ : ContinuousOn (besselPh ν) (Ioi 0) := 
+  have hφ : ContinuousOn (besselPh ν) (Ioi 0) :=
     (continuous_id.min continuous_const).comp_continuousOn (continuousOn_besselTheta ν hν)
   have hM := continuousOn_const (c := √2) |>.mul (continuousOn_besselM ν)
   exact ⟨(hM.mul (Real.continuous_cos.comp_continuousOn hφ)).congr fun x hx => (eJ_eY_eq hν hx).1,

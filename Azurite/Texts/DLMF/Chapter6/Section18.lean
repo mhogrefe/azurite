@@ -24,7 +24,7 @@ Formalizations of <https://dlmf.nist.gov/6.18>.
 * §6.18(ii), Acton's recurrence: `actonA`, `actonB`, `actonC` (6.18.1), `acton_initial`
   (`f = B₀`, `g = A₀`, `C₀ = 1/z`), `dlmf_6_18_2` (the recurrences 6.18.2, `ℜz > 0`), by
   Laplace-transform integration by parts (`laplace_ibp`: `ℒ(q′) = z ℒ(q)`).  The convergence of
-  Miller's algorithm for 6.18.2 is not formalized (DLMF asserts only that it can be used).
+  Miller's algorithm for 6.18.2 (`z > 0`) is in `Section18ActonMiller.lean`.
 * §6.18(iii): `dlmf_6_18_iii` — Newton's rule (§3.8(ii)) from the 6.13.2 approximation
   `zeroAsymp α` converges quadratically to `c_k` and `s_k` for all large `k`:
   `|x_{j+1} − ζ| ≤ 3|x_j − ζ|²`, `x_j → ζ` (`newton_trig_zero`, `newton_iter_quadratic`).
