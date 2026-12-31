@@ -33,9 +33,7 @@ public import Azurite.Texts.DLMF.Chapter8.Section3
   `γ*` for `ℜa > 0`.
 * 8.4.13 uses DLMF's definition 8.19.1 of `E_p` (`genExpIntE`).
 
-**Deferred.** The second form of 8.4.15,
-`((−1)ⁿ/n!)(ψ(n + 1) − ln z) − z^{−n} ∑_{k≠n} (−z)ᵏ/(k!(k − n))`, waits for the series of §8.7. DLMF
-obtains it as the limit `a → −n` of 8.7.3.
+The second form of 8.4.15 (with `ψ(n + 1) − ln z`) is in `Section4Psi.lean`.
 -/
 
 open Complex Filter Topology Set MeasureTheory Finset

@@ -1417,6 +1417,7 @@ Theory of the distributions of Malachite's random generators (no computation).
 | `Texts/DLMF/Chapter2/Section7Late` | DLMF 2.7.12–2.7.13, 2.7.18: late coefficients `a_{s,j}` in inverse factorials with `Λ₁ = −i e^{(μ₂−μ₁)πi}C₁/(2π)`, `Λ₂ = iC₂/(2π)` (`RankOneData.dlmf_2_7_12_13_18`) … [details](module_map/texts.md#texts-538f) |
 | `Texts/DLMF/Chapter2/Section7Fabry` | DLMF §2.7(ii), Fabry's transformation 2.7.19 for the case `f₀² = 4g₀`: the transformed equation (`isODESolution_fabry`, `fabry_inverse`), its coefficients again of the form 2.7.7 (`RankOneData.fabry`, via `evenSpread`/`oddSpread`) … [details](module_map/texts.md#texts-539) |
 | `Texts/DLMF/Chapter2/Section7Frobenius` | DLMF §2.7(i), the Frobenius solutions 2.7.4: the majorant bound `‖aₛ‖ ρ^s ≤ K` for every `ρ < R` (from `\|Q(α+s)\| ≥ s² − C₁ s − C₂`), hence convergence on the whole ball … [details](module_map/texts.md#texts-540) |
+| `Texts/DLMF/Chapter2/Section7Log` | DLMF 2.7.6: the logarithmic Frobenius solution when `α₁ − α₂ ∈ ℕ` (`FrobeniusData.dlmf_2_7_6`); convergence for forced recurrences (`forced_radius`). |
 | `Texts/DLMF/Chapter2/Section7LGVolterra` | DLMF §2.7(iii), the Volterra equation behind the Liouville–Green theorem: ends of an open interval (`ioLowerEnd`, `ioUpperEnd`, finite or infinite) … [details](module_map/texts.md#texts-541) |
 | `Texts/DLMF/Chapter2/Section7NumSat` | DLMF §2.7(iv) Numerically Satisfactory Solutions: the solutions `e^{±z}`, `cosh z`, `sinh z` of `w″ = w` (2.7.35), both fundamental pairs (2.7.36–2.7.37, with `ℂ` simply connected in the sense of §1.13) … [details](module_map/texts.md#texts-542) |
 | `Texts/DLMF/Chapter2/Section7NumSatPair` | DLMF §2.7(iv), pairs with derivatives: `NumSat` (no severe cancellation in `A(w₁, w₁′) + B(w₂, w₂′)` for each `(A, B) ≠ 0`), criteria `numSat_of_det`, `numSat_of_directions`, change of the pair `NumSat.transform`. Used for Tables 10.2.1, 10.25.1. |
@@ -1514,6 +1515,7 @@ Theory of the distributions of Malachite's random generators (no computation).
 | `Texts/DLMF/Chapter3/Section9Levin` | DLMF §3.9(v): Levin's 3.9.13–3.9.14 and Weniger's 3.9.16–3.9.17 transformations, exactness on the kernel, the link with 2.11.32, logarithmic convergence 3.9.15, and the erratum (the special form does not accelerate `∑ 1/(j + 1)²`) |
 | `Texts/DLMF/Chapter3/Section10` | DLMF §3.10(i): continued fractions 3.10.1 and approximants 3.10.2, restated from §1.12 |
 | `Texts/DLMF/Chapter3/Section10Series` | DLMF §3.10(ii): series as continued fractions (3.10.4–3.10.5, erratum on series with zero terms), Stieltjes and Jacobi fractions with correspondence/association, the quotient-difference algorithm 3.10.8–3.10.10, the even contraction `J_n = S_{2n}` |
+| `Texts/DLMF/Chapter3/Section10Arctan` | DLMF §3.10(ii), the example `arctan z`: the regions of convergence of the two continued fractions. |
 | `Texts/DLMF/Chapter3/Section10QD` | DLMF §3.10(ii): correctness of the quotient-difference algorithm — the `S`-fraction with coefficients 3.10.10 corresponds to `∑ cₙ zⁿ` (nonvanishing `cₖ`, `e_j^k`), via explicit power-series tails and the rhombus rules |
 | `Texts/DLMF/Chapter3/Section10Eval` | DLMF §3.10(iii): backward recurrence 3.10.12 (`u₀ = Cₙ`), forward series recurrence 3.10.13–3.10.15 (partial sums = convergents), Steed's algorithm 3.10.16–3.10.17 |
 | `Texts/DLMF/Chapter3/Section11DFT` | DLMF §3.11(v) Example: discrete Fourier transform (orthogonality 3.11.37, inversion 3.11.39, 3.11.41–3.11.42) and the radix-2 FFT with exact operation counts `½n log₂ n` multiplications, `n log₂ n` additions |
@@ -1770,6 +1772,7 @@ Theory of the distributions of Malachite's random generators (no computation).
 | `Texts/DLMF/Chapter8/Section2Cont` | DLMF §8.2(ii): general values on the Riemann surface of `ln` (`incGammaLowerGen`, `incGammaUpperGen`), 8.2.8–8.2.11, `Γ(a, z)` entire in `a`, the continuation of `γ` (`incGammaLowerCont`, residues `(−1)ⁿ/n!`); §7.16 generalized error functions through `γ` |
 | `Texts/DLMF/Chapter8/Section3` | DLMF §8.3 (graphics): the captions — `Γ(a, 0) = Γ(a)` with `Γ(0.25)`, `Γ(2.5)` decimals (kernel-evaluated AzBigExpFloat enclosure), the `a = 1` functions, and the cut of `γ`, `Γ` along the negative axis |
 | `Texts/DLMF/Chapter8/Section4` | DLMF §8.4 (special values): 8.4.1–8.4.6 from Chapters 6–7, 8.4.7–8.4.10 for every `z` (`expPartialSum`, 8.4.11), the recurrence 8.8.2 (`incGammaUpper_add_one`), 8.4.14, the first form of 8.4.15, 8.4.12 through the continuation `incGammaStarCont` (entire in `a`), 8.4.13 with `genExpIntE` (8.19.1) |
+| `Texts/DLMF/Chapter8/Section4Psi` | DLMF 8.4.15, second form (with `ψ(n + 1) − ln z`), from 8.19.8. |
 | `Texts/DLMF/Chapter8/Section5` | DLMF §8.5 (confluent hypergeometric representations): the series `F(a, z) = ∑ (−z)ᵏ/(k!(a+k))` (`incGammaSeries`), `J_{a−1} = F` by Taylor series, Kummer's transformation for `b = 1 + a` (`exp_mul_incGammaSeries`), `γ = z^a F` for the continued `γ`; 8.5.1, 8.5.2 (Olver's `olverM`, every `a`), 8.5.4 (`whittakerM`); 8.5.3, 8.5.5 deferred (need `U`, `W`) |
 | `Texts/DLMF/Chapter8/Section6Bessel` | DLMF **8.6.2** (`J_a`), **8.6.6** (`K_a`), **8.7.4** (series of `I_{n+a}`): incomplete gamma functions through Bessel functions; `sum_antidiagonal_expPartialSum`. |
 | `Texts/DLMF/Chapter8/Section6` | DLMF §8.6 (integral representations of `γ`): 8.6.1 and 8.6.8 (the loop as the unit circle from `−1`, `loopIntegralUnit`) by termwise integration of the exponential series (`integral_loop_eq`), 8.6.3 by `s = e^{−t}`; deferrals (Bessel 8.6.2/8.6.6, 8.6.9, Mellin–Barnes) listed in the docstring |
@@ -2224,6 +2227,47 @@ Theory of the distributions of Malachite's random generators (no computation).
 | `Texts/DLMF/Chapter10/Section21ProdJ` | **DLMF 10.21.15** (product for `J_ν`). |
 | `Texts/DLMF/Chapter10/Section21ProdJd` | **DLMF 10.21.16** (product for `J′_ν`). |
 | `Texts/DLMF/Chapter10/Section19DebyeD` | DLMF 10.19.4: regrouping into `V_k` (`debyeVT_identity`), differentiating the LG representations, `dlmf_10_19_4_J`, `dlmf_10_19_4_Y`. |
+| `Texts/DLMF/Chapter11/Section2` | DLMF §11.2(i)–(ii): series of `𝐇_ν`, `𝐋_ν` (defined in `Chapter10/Section22Struve`, `Section43Struve`), `z^{−ν−1}𝐇_ν(z)`, `z^{−ν−1}𝐋_ν(z)` entire in `(ν, z)`, 11.2.3–11.2.4, `struveK`, `struveM`, Struve's equations 11.2.7–11.2.10. |
+| `Texts/DLMF/Chapter11/Section2Inf` | DLMF §11.2(iii) as `z → ∞`: triples (value, two derivatives) of `𝐊_ν`, `K_ν`, connection formulas `struveKL_connection`, `struveML_connection`, `NumSatInhomJ`, erratum. |
+| `Texts/DLMF/Chapter11/Section2Surface` | The Struve functions on the Riemann surface (`struveHL`, `struveLL`, `struveKL`, `struveML`), transfer of the equations from `\|ph z\| < π` (`isInhomSolution_surface`), general solutions 11.2.11–11.2.17, `NumSatInhom` and §11.2(iii) near `0`. |
+| `Texts/DLMF/Chapter11/Section3` | DLMF §11.3, facts shown by the figures: `𝐊_ν ≡ 0` at `ν = −½, −3/2, …`, behavior of `𝐇_ν`, `𝐋_ν` at `0`, `𝐇_ν > 0` for `ν > ½`, monotonicity of `𝐋_ν`, `𝐌_{−1}`, `𝐌_{−n−½}`, erratum to Figure 11.3.16. |
+| `Texts/DLMF/Chapter11/Section3KM` | DLMF §11.3 for `𝐊_ν(x)`, `𝐌_ν(x)`, `x > 0`: signs, monotonicity, limits at `0+` and `∞` (`tendsto_struve_scaled`). |
+| `Texts/DLMF/Chapter11/Section3More` | DLMF §11.3, further facts: `𝐇_ν` changes sign infinitely often for `ν < ½`, the unique minimum of `𝐊_ν` for `ν > 1`, `𝐌_{−2} < 0 < 𝐌_{−3}`, branch cuts (`struveH_cut`). |
+| `Texts/DLMF/Chapter11/Section4` | DLMF §11.4(i)–(iii), (v): half-integer orders 11.4.1–11.4.12, inequalities 11.4.13–11.4.15 (`struveTheta`, erratum), continuation, recurrences and derivatives 11.4.23–11.4.33. |
+| `Texts/DLMF/Chapter11/Section4Series` | DLMF §11.4(iv): `𝐇_ν` in series of Bessel functions, 11.4.18–11.4.22; `𝐇₀`, `𝐇₁` as integrals over `θ`. |
+| `Texts/DLMF/Chapter11/Section5` | DLMF §11.5(i): 11.5.1 (first form), 11.5.2, 11.5.4, and `𝐋_ν` with `sinh`; `𝐊_ν(z)` entire in `ν`. |
+| `Texts/DLMF/Chapter11/Section5MellinBarnes` | DLMF §11.5(ii): Mellin–Barnes integrals 11.5.8 and 11.5.9, from the integrand of 10.9.22–23 and `gammaQ t = Γ(1 − t)/Γ(3/2 − t)`. |
+| `Texts/DLMF/Chapter11/Section5Real` | DLMF §11.5(i), the rest: 11.5.1 (second form), 11.5.3, 11.5.5–11.5.7; 11.5.2 on the imaginary axis for `ℜν < ½`. |
+| `Texts/DLMF/Chapter11/Section6` | DLMF §11.6(i): 11.6.1 with its remainder for real variables, 11.6.2 (from `struveM_eq_struveK`). |
+| `Texts/DLMF/Chapter11/Section6Int` | DLMF 11.6.3, 11.6.4: `∫₀ᶻ𝐊₀`, `∫₀ᶻ𝐌₀` (`struveKF`, `struveMF`); `isBigO_of_deriv_sector`. |
+| `Texts/DLMF/Chapter11/Section6L` | DLMF 11.6.9; Laplace's method at an interior maximum for a complex large parameter (`laplace_side`). |
+| `Texts/DLMF/Chapter11/Section6Large` | DLMF 11.6.6–11.6.8: large order with `z/ν` fixed, by repeated integration by parts; coefficients `struveCk` from the polynomials `struveNP`. |
+| `Texts/DLMF/Chapter11/Section6Order` | DLMF §11.6(ii): 11.6.5, and 11.2.1, 11.2.2 as generalized asymptotic expansions for large order. |
+| `Texts/DLMF/Chapter11/Section7` | DLMF §11.7(i) (11.7.1–11.7.6) and 11.7.7. |
+| `Texts/DLMF/Chapter11/Section7Laplace` | DLMF §11.7(iii): Laplace transforms of `𝐇₀`, `𝐇₁`, `𝐋₀`, `𝐋₁`, 11.7.13–11.7.16, complex `a`. |
+| `Texts/DLMF/Chapter11/Section7Mellin` | DLMF 11.7.8–11.7.11: Mellin transform of `𝐇_ν` (`struveMellin`), improper and absolutely convergent forms. |
+| `Texts/DLMF/Chapter11/Section7Prod` | DLMF 11.7.12: integral of `t^{−μ−ν}𝐇_μ𝐇_ν` by Parseval's formula and continuation; decay of Poisson's integral, locally uniform in `ν`. |
+| `Texts/DLMF/Chapter11/Section9` | DLMF §11.9(i): Lommel functions `lommels`, `lommelS`, coefficients `lommelA`; 11.9.1–11.9.6; `𝐇_ν`, `𝐊_ν` as the case `μ = ν`. |
+| `Texts/DLMF/Chapter11/Section9Series` | DLMF §11.9(ii): 11.9.7, 11.9.8; rearrangement of a double series by diagonals (`hasSum_of_antidiagonal`). |
+| `Texts/DLMF/Chapter11/Section9Integral` | Integral for `S_{μ,ν}` along horizontal half-lines (`lommelI`); energy estimate for cylinder functions, uniform in `ν` (`cylinder_growth`). |
+| `Texts/DLMF/Chapter11/Section9Asymp` | `S_{μ,ν}` for all `μ, ν` (limiting forms of 11.9.5, entire in each parameter); §11.9(iii): 11.9.9 and the exact terminating cases. |
+| `Texts/DLMF/Chapter11/Section10` | DLMF §11.10: Anger function `angerJ`, Weber function `weberEc` (complex); entire in `(ν, z)`; 11.10.1–11.10.7, 11.10.12–11.10.14, 11.10.25, 11.10.32–11.10.37. |
+| `Texts/DLMF/Chapter11/Section10Series` | DLMF §11.10: power series 11.10.8–11.10.11; Lommel, Struve and Bessel functions, 11.10.17, 11.10.18, 11.10.22–11.10.24, 11.10.26–11.10.29. |
+| `Texts/DLMF/Chapter11/Section10A` | DLMF §11.10: `𝐀_ν` (`angerA`, 11.10.4) and its continuation to `\|ph z\| < π` (`angerAc`); 11.10.15, 11.10.16. |
+| `Texts/DLMF/Chapter11/Section10Fresnel` | DLMF 11.10.19–11.10.21: orders `±½` and Fresnel integrals. |
+| `Texts/DLMF/Chapter11/Section10Prod` | DLMF §11.10(viii): 11.10.30, 11.10.31, series of products of Bessel functions. |
+| `Texts/DLMF/Chapter11/Section11` | DLMF §11.11(i): 11.11.1–11.11.4, large `\|z\|`. |
+| `Texts/DLMF/Chapter11/Section11Order` | DLMF §11.11(ii): 11.11.5–11.11.7, large `\|ν\|`, fixed `z`. |
+| `Texts/DLMF/Chapter11/Section11Coeff` | DLMF 11.11.9, 11.11.9_5: the coefficients `a_k(λ)` (`angAk`) by two commuting derivations of `ℂ[X, u]`. |
+| `Texts/DLMF/Chapter11/Section11PL` | Expansions in a sector from one ray and a bound on another (`IsLogExp.extend`; Phragmén–Lindelöf). |
+| `Texts/DLMF/Chapter11/Section11Contour` | `𝐀_ν(e^w)` on the log surface (`angerAL`): deformation of the path, analyticity in `(ν, w)`, growth. |
+| `Texts/DLMF/Chapter11/Section11Large` | `𝐀_{±ν}(λν)`: integration by parts for real `ν`; bounds on single rays by polygonal paths. |
+| `Texts/DLMF/Chapter11/Section11LargeMain` | DLMF 11.11.8 (corrected sector for `λ < 1`), 11.11.10, 11.11.12, 11.11.14. |
+| `Texts/DLMF/Chapter11/Section11Laplace` | DLMF 11.11.11, 11.11.13, 11.11.13_5, 11.11.15: `𝐀_{−ν}(λν)`, `0 < λ < 1`. |
+| `Texts/DLMF/Chapter11/Section11TransReal` | `𝐀_{−ν}(ν)`, `𝐀_{−ν}′(ν)`: expansions for real `ν` by Laplace's method. |
+| `Texts/DLMF/Chapter11/Section11TransSector` | The same for `\|ph ν\| ≤ 2π − δ`. |
+| `Texts/DLMF/Chapter11/Section11Trans` | DLMF 11.11.16–11.11.19; 11.11.17 uniformly in `a` by the differential equation in `a`; derivative and differential equation of `𝐀_ν(e^w)`. |
+| `Texts/DLMF/Chapter11/Section13` | DLMF §11.13: bounds with computable constants for `𝐇_ν`, `𝐋_ν` (series tails), `S_{μ,ν}`, `𝐊_ν`, `𝐀_ν` (`lommelBd`). |
 | `Texts/DLMF/Chapter6/Section2Aux` | DLMF §6.2(iii): the auxiliary functions `f` (`auxF`), `g` (`auxG`) (6.2.17–6.2.18), `Si`, `Ci` in terms of them (6.2.19–6.2.20), `f′ = −g`, `g′ = f − 1/z` (6.2.21); `hasDerivAt_Ci`, `hasDerivAt_si`. |
 | `Texts/DLMF/Chapter5/Section11BoydMain` | DLMF 5.11.11 for `K ≥ 3` (`min(sec(ph z), 2K^{1/2})` form, and the `2K^{1/2}` branch up to the imaginary axis). |
 | `Texts/DLMF/Chapter5/Section11Shift` | DLMF 5.11.7–5.11.8: `Γ(az + b) ∼ √(2π)e^{−az}(az)^{az+b−½}`; `Ln Γ(z + h)` expansion with Bernoulli-polynomial coefficients; general `HasPowExpansion.subst_comp`, `hasPowExpansion_log_one_add`. |

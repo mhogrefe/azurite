@@ -923,7 +923,7 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | 2.7.3 | `indicial fc gc α = α(α−1) + f₀ α + g₀`, `exists_indices` (`Q(α) = (α−α₁)(α−α₂)`), `indicial_eq_zero_iff`, `indicial_add_ne_zero_iff` (`Q(α₁+s) ≠ 0` for all `s ≥ 1` iff `α₁ − α₂ ∉ {−1, −2, …}`), `indicial_add_ne_zero_of_sub_not_int` (`Section7.lean`, `Section7Frobenius.lean`) | `Complex.cpow_nat_inv_pow` |
 | 2.7.4 | `frobSolution fc gc α z₀ z = (z−z₀)^α ∑ aₛ (z−z₀)^s` (principal branch); `FrobeniusData.dlmf_2_7_4`: for any index `α` with `Q(α) = 0`, `Q(α+s) ≠ 0` (`s ≥ 1`) it solves 2.7.1 on the slit ball `slitBall z₀ R = {\|z−z₀\| < R, z−z₀ ∉ (−∞,0]}`; `FrobeniusData.dlmf_2_7_4_independent` (linear independence of `w₁, w₂` on the slit ball when `α₁ − α₂ ∉ ℤ`, via the Wronskian `w₁w₂′ − w₂w₁′ = (z−z₀)^{α₁+α₂−1} V(z)`, `V(z₀) = α₂ − α₁`); `FrobeniusData.dlmf_2_7_4_pair` (both solutions + independence). Convergence: `FrobeniusData.frobCoeff_bound` (`‖aₛ‖ ρ^s ≤ K` for every `ρ < R`, by strong induction with the majorant `\|Q(α+s)\| ≥ s² − C₁ s − C₂` (`norm_indicial_add_ge`) and a geometric tail), `FrobeniusData.hasRadiusGE_frobCoeff`, `FrobeniusData.summable_frobCoeff` (radius of convergence at least the distance `R` to the next singularity). Power-series toolkit `HasRadiusGE`, `shiftDeriv`, `powerSeriesSum`, `HasRadiusGE.hasDerivAt` (termwise derivative), `HasRadiusGE.hasSum_natCast_mul(_sub_one)` (`(z−z₀)u′`, `(z−z₀)²u″`), `hasSum_mul_powerSeriesSum` (Cauchy product) (`Section7Series.lean`, `Section7Frobenius.lean`) | `hasDerivAt_tsum_of_isPreconnected`, `HasDerivAt.cpow_const`, `Complex.cpow_sub`, `tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm`, `Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk`, `summable_norm_pow_mul_geometric_of_norm_lt_one`, `geom_sum_Ico_le_of_lt_one`, `Finset.sum_range_reflect`, `HasDerivAt.unique` |
 | 2.7.5 | `frobCoeff fc gc α` (`a₀ = 1`, well-founded recursion over `Fin (s+1)`), `frobCoeff_zero`, `frobCoeff_succ` (`Q(α+s) aₛ = −∑_{r<s} ((α+r) f_{s−r} + g_{s−r}) aᵣ`, `s ≥ 1`); as a power-series identity: `FrobeniusData.series_ode` / `FrobeniusData.frobU_ode` (`(z−z₀)² u″ + (2α + F)(z−z₀) u′ + (α(α−1) + αF + G) u = 0` for `u = ∑ aₛ (z−z₀)^s`, `F = ∑ fₛ (z−z₀)^s`, `G = ∑ gₛ (z−z₀)^s`, by comparing coefficients of the Cauchy products) (`Section7.lean`, `Section7Frobenius.lean`) | `Finset.sum_range_succ`, `hasSum_nat_add_iff'`, `HasSum.unique` |
-| 2.7.6 | DEFERRED: the second solution `w₂ = (z−z₀)^{α₂} ∑_{s ≠ α₁−α₂} bₛ (z−z₀)^s + c w₁ ln(z−z₀)` when `α₁ − α₂ ∈ ℕ` | |
+| 2.7.6 | **`FrobeniusData.dlmf_2_7_6`** (`Section7Log.lean`, 2026-12-31): `frobLogSolution` solves 2.7.1 on the slit ball, `bₙ = 0`, normalization as stated, the series converges for `\|z − z₀\| < R`, independence; coefficients `frobLogCoeff`, `frobLogC`, recurrence `frobLogCoeff_rec` ("equating coefficients"); `FrobeniusData.forced_radius`, `forced_ode` | |
 | §2.7(i) point at infinity | `infinityF f ζ = 2/ζ − f(1/ζ)/ζ²`, `infinityG g ζ = g(1/ζ)/ζ⁴`, `isODESolution_comp_inv` (`W(ζ) = w(1/ζ)` solves `W″ + infinityF W′ + infinityG W = 0` on `{ζ ≠ 0, 1/ζ ∈ D}`; `z = ∞` is classified as `ζ = 0` for this equation) (`Section7.lean`) | `hasDerivAt_inv`, `HasDerivAt.inv`, `continuousOn_inv₀` |
 | §2.7(ii) rank | `PoleOrderCond f g z₀ ℓ` (`(z−z₀)^ℓ f`, `(z−z₀)^{2ℓ} g` extend analytically to `z₀`), `PoleOrderCond.mono`, `HasRank f g z₀ r` (`ℓ = r + 1` least), `HasRank.least`, `HasRank.unique`, `HasRank.not_ordinary`, `HasRank.isRegularSingularity` (rank 0 ⇒ regular singularity), `HasRank.isIrregularSingularity` (rank ≥ 1 ⇒ irregular), `IsRegularSingularity.hasRank_zero_or` ("a regular singularity has rank 0", up to removable singularities of both `f` and `g`), `PoleOrderCond.isOrdinaryPoint` (`Section7Rank.lean`) | `AnalyticAt.congr`, `nhdsNE_sup_pure`, `tendsto_nhds_unique` |
 | 2.7.7 | `RankOneData f g a fc gc` (`a > 0`; `f(z) = ∑ fₛ z^{−s}`, `g(z) = ∑ gₛ z^{−s}` for `\|z\| > a`, the power series in `1/z` having radius of convergence at least `1/a`), `RankOneData.dlmf_2_7_7` (absolutely convergent series form); the point at infinity has rank 1 iff one of `f₀, g₀, g₁` is nonzero (`RankOneData.hasRank_one_iff`, via `poleOrderCond_two` and `hasRegularCoefficients_iff`: `∞` satisfies the regular-singularity condition iff `f₀ = g₀ = g₁ = 0`), `RankOneData.isIrregularSingularity` (`Section7Rank.lean`) | `DifferentiableOn.analyticAt`, `Summable.tsum_eq_zero_add` |
@@ -1001,7 +1001,7 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | 2.9.10 | `dlmf_2_9_10`: `T(s, 0) = T(s, 1) = 0`; `T(s, 2) = 0 ↔ g₀κ² = 2f₀f₁ − 4g₁`; then (`κ ≠ 0`) `T(0, 3) = 0 ↔ 4g₀α = g₀ + 2g₁`; `sqT_three_eq` (`T(s, 3) = −κg₀s/2`), `kappa_ne_zero` (`Section9Sqrt.lean`) | |
 | 2.9.11 | `coincPoly`, `dlmf_2_9_11` (factorization `2g₀(α − α₁)(α − α₂)`), `coinc_T_one`, `coinc_T_two` (`T(s, 2) = P(α − s)/2`) (`Section9Coincident.lean`) | `IsAlgClosed.exists_eq_mul_self` |
 | 2.9.12 | `coincCoeff`, `dlmf_2_9_12` (formal solutions for a root `α` with `P(α − m) ≠ 0`, `m ≥ 1`), `dlmf_2_9_12_coeff` (the coefficients satisfy 2.9.7), `dlmf_2_9_12_pair` (`α₂ − α₁ ∉ ℤ`: both roots), `dlmf_2_9_12_first` (`α₂ − α₁ ∈ ℕ`: `j = 1`); the parenthetical remark corrected in `dlmf_2_9_ii_coeff` (errata). DEFERRED: existence of `w_j` (`Section9Coincident.lean`) | |
-| 2.9.13 | DEFERRED: logarithmic solutions when `α₂ − α₁ = 0, 1, 2, …` (compare the deferred 2.7.6) | |
+| 2.9.13 | DEFERRED: logarithmic solutions when `α₂ − α₁ = 0, 1, 2, …` (formal analogue of 2.7.6, not done; needs series in `1/n` with a factor `ln n`) | |
 | 2.9.14 | Not formalized: pointer to Wong and Li (1992a) for `w(n+2) + n^P f(n) w(n+1) + n^Q g(n) w(n) = 0` | |
 | §2.9(iii) Other Approximations | Not formalized: no numbered equations. Bibliographic survey (Liouville–Green analogues with error bounds: Spigler and Vianello 1992, 1997, Spigler et al. 1999; turning points and uniform expansions: Wang and Wong 2003, 2005; arbitrary order: Wimp 1984; orthogonal polynomials: Wang and Wong 2012, Wong 2014, Dai et al. 2014) | |
 
@@ -1947,7 +1947,7 @@ Numerical claims are computed by `AzBigExpFloat` (interval evaluation with direc
 |---|---|---|
 | "Every convergent, asymptotic, or formal series (3.10.3) can be converted into a continued fraction … with 3.10.4" | **Erratum**: false if some `uₙ = 0` (`n ≥ 1`): `dlmf_3_10_ii_erratum` (via 1.12.7) | |
 | 3.10.3–3.10.5 | `eulerA`, `eulerB`, `eulerA_ne_zero`, `dlmf_3_10_4` (`Bₙ = 1`, `Aₙ = u₀ + ⋯ + uₙ`) | |
-| arctan example (4.24.3, 4.25.4) | Not formalized (Chapter 4 not yet available) | |
+| arctan example (4.24.3, 4.25.4) | **`dlmf_3_10_ii_arctan`** (`Section10Arctan.lean`, 2026-12-31): the fraction from the series converges iff `\|z\| ≤ 1`, `z ≠ ±i` (`z ≠ 0`); 4.25.4 off the cuts | |
 | 3.10.6 (`S`-fraction) | `sfA`, `sfB`, `sNum`, `sDen`, `sDen_coeff_zero`; `pcfP`, `pcfQ` (1.12.5–1.12.6 over a commutative ring), `pcfP_eq_cfP`, `pcfQ_eq_cfQ` | |
 | 3.10.7 (correspondence) | `SCorresponds` | `PowerSeries`, `PowerSeries.inv` |
 | 3.10.8–3.10.10 (QD algorithm) | `qdTable`, `qdE`, `qdQ`, `dlmf_3_10_8`, `dlmf_3_10_9`, `qdCoeff`, `dlmf_3_10_10` | |
@@ -4138,7 +4138,7 @@ Method:
 | "There is a cut along the negative real axis" | `dlmf_8_3_cut_lower`, `dlmf_8_3_cut_upper` (real `a > 0`, `a ∉ ℤ`, every `x < 0`) | one-sided limits `\|x\|^a e^{±πia} J_{a−1}(x)` (`tendsto_incGammaLower_cut`), `J > 0` (`incGammaJ_ofReal_ne_zero`) |
 | Monotonicity properties in the four quadrants (Erdélyi et al. §9.6) | not formalized (reference) | |
 
-### §8.4 Special Values (`Azurite/Texts/DLMF/Chapter8/Section4.lean`) — COMPLETE 2026-12-13 except the second form of 8.4.15 (DEFERRED to §8.7)
+### §8.4 Special Values (`Azurite/Texts/DLMF/Chapter8/Section4.lean`) — COMPLETE (2026-12-13; second form of 8.4.15 2026-12-31)
 
 Method:
 - **8.4.7–8.4.10:** for every `z`, by the FTC with `(e^{−w} eₙ(w))′ = −e^{−w} wⁿ/n!`, along `[0, z]` for `γ` and along the ray for `Γ`.
@@ -4157,7 +4157,7 @@ Method:
 | 8.4.12 | `incGammaStarCont`, `incGammaStarCont_eq`, `differentiable_incGammaStarCont`, `dlmf_8_4_12` | |
 | 8.4.13 | `genExpIntE` (DLMF 8.19.1), `dlmf_8_4_13` (`z ≠ 0`) | |
 | 8.4.14 | `dlmf_8_4_14` (`ℜz > 0`) | `incGammaUpper_add_one` (8.8.2) |
-| 8.4.15 | `dlmf_8_4_15` (first form, `z ∉ (−∞, 0]`) | second form (`ψ(n + 1) − ln z` and the series) DEFERRED to §8.7: DLMF obtains it as the limit `a → −n` of 8.7.3 |
+| 8.4.15 | `dlmf_8_4_15` (first form, `z ∉ (−∞, 0]`) | second form **`dlmf_8_4_15_psi`** (`Section4Psi.lean`), from 8.19.8 |
 
 ### §8.5 Confluent Hypergeometric Representations (`Azurite/Texts/DLMF/Chapter8/Section5.lean`) — DONE 2026-12-13 except 8.5.3, 8.5.5 (DEFERRED: Kummer `U`, Whittaker `W`)
 
@@ -4621,7 +4621,7 @@ counterexample. `T` (8.12.8) afterwards.
   integral 8.19.3 at `z = 0` and the limit of `E_p(z)` as `z → 0` in `ℜz > 0`.
 - 8.19.7 and 8.19.8 by induction on `n` with the recurrence 8.19.12 (base cases `E₁` and 6.6.2). For
   8.19.8 the recurrence on the series is a termwise identity (`genExpTerm_step`). This also gives
-  the second form of 8.4.15 (deferred in §8.4).
+  the second form of 8.4.15 (`dlmf_8_4_15_psi`, `Section4Psi.lean`).
 - 8.19.4: 8.6.4 gives `E_p(z) = (e^{−z}/Γ(p))∫_0^∞ t^{p−1}e^{−t}/(z + t) dt` for `|ph z| < π`
   (`genExpIntE_stieltjes`); for `z > 0` substitute `t = zs`, then the identity theorem on `ℜz > 0`.
 - 8.19.18: the Riemann-surface `E_p` is `genExpInt` of §2.11(ii) (`Chapter2/Section11Expint.lean`,
@@ -6336,4 +6336,200 @@ Source: dlmf.nist.gov/10.74 (V1.2.9), fetched 2026-12-30. No numbered equations.
 | (vi) zeros | §10.21, §10.68–10.70 | index from the phase, see the plan |
 | (vii), (viii) | — | references only |
 
-Next: §10.75 (tables, references), then Chapter 11.
+Chapter 10 is complete (user, 2026-12-30); §10.75 has only references to tables.
+
+## Chapter 11: Struve and Related Functions
+
+§11.1 is notation only.
+
+### §11.2 Definitions (`Azurite/Texts/DLMF/Chapter11/Section2.lean`, `Section2Surface.lean`) — DONE 2026-12-31 (§11.2(iii) as `z → ∞` with §11.6, `Section2Inf.lean`)
+
+| Item | Lean | Notes |
+|---|---|---|
+| 11.2.1 | `struveH` (`Chapter10/Section22Struve`), **`dlmf_11_2_1`** | absolute convergence for every `z`; `struveC_entire` |
+| 11.2.2 | `struveL` (`Chapter10/Section43Struve`), **`dlmf_11_2_2`** (series), **`dlmf_11_2_2_struveH`** (`−ie^{−πiν/2}𝐇_ν(iz)`, principal values, `ph z ≤ ½π`), **`struveLL_eq_HL`** (every `ph z`) | |
+| "`z^{−ν−1}𝐇_ν(z)` and `z^{−ν−1}𝐋_ν(z)` are entire functions of `z` and `ν`" | **`dlmf_11_2_i_entire`** (`struveHE`, `struveLE` differentiable on `ℂ²`) | `hasFDerivAt_tsum_of_isPreconnected`; `1/Γ` and its derivative bounded on balls (`exists_norm_inv_Gamma_le_ball`, Cauchy) |
+| 11.2.3, 11.2.4 | **`dlmf_11_2_3`**, **`dlmf_11_2_4`** (`HasSum`) | `Γ(n + 3/2) = √π(2n+1)!!/2^{n+1}` |
+| 11.2.5, 11.2.6 | `struveK`, `struveM` (principal values), `struveKL`, `struveML` (surface) | |
+| 11.2.7, 11.2.8 | **`dlmf_11_2_7`** (`\|ph z\| < π`), **`isSurfaceStruve_all`** (every `ph z`) | `hasDerivAt_struveH_sub`, `hasDerivAt_struveH_pred` |
+| 11.2.9, 11.2.10 | **`dlmf_11_2_9`**, **`isSurfaceStruve_all`** | |
+| 11.2.11, 11.2.12 (general solution on `0 < x < ∞`) | **`dlmf_11_2_11`** (every twice differentiable solution on `(0, ∞)`, any `ν`) | constancy of `x(hY′ − h′Y)`, `x(Jh′ − J′h)` |
+| 11.2.13–11.2.17 (general solutions) | **`dlmf_11_2_13`**, **`dlmf_11_2_16`** (iff, on the surface, any `ν`) | `surface_general` (1.13.9), Wronskians `wronskian_surface` |
+| (iii) "numerically satisfactory", `z → 0`: 11.2.11, 11.2.13, 11.2.14, 11.2.16 | **`dlmf_11_2_iii_zero`** (`ℜν ≥ 0`, every sector) | `NumSatInhom`: for fixed `A`, `B`, `w₀ + Aw₁ + Bw₂` with derivatives keeps a fixed proportion of the size of its three terms |
+| (iii) `z → ∞`: 11.2.12, 11.2.15, 11.2.17 (`Section2Inf.lean`, with §11.6) | **`dlmf_11_2_iii_inf_real`**, **`dlmf_11_2_iii_inf`** (`\|ph z\| ≤ π − δ`, `≤ ½π − δ`), **`dlmf_11_2_iii_inf_closed`** (closed sectors, `ℜν ≥ ½`), **`dlmf_11_2_iii_inf_fails`** (closed sectors, `0 ≤ ℜν < ½`: false, errata) | `NumSatInhomJ`: value and two derivatives, since for `ℜν = ½` the pair (value, first derivative) can vanish; triples tend to `(1,0,0)`, `(1,∓1,1)` up to factors |
+
+### §11.3 Graphics (`Azurite/Texts/DLMF/Chapter11/Section3.lean`, `Section3KM.lean`) — DONE 2026-12-31 (facts read from the figures)
+
+The integrals 11.5.1 (first form), 11.5.2 and 11.5.4 were proved first (`Section5.lean`), since the facts for `𝐊_ν`, `𝐌_ν` rest on them.
+
+| Figures | Lean | Notes |
+|---|---|---|
+| 11.3.4, caption: `𝐊_ν ≡ 0` for `ν = −½, −3/2, …` | **`struveK_neg_half_odd`** (every `z ≠ 0`) | `𝐇_{−n−½} = (−1)ⁿJ_{n+½}`, `𝐋_{−n−½} = I_{n+½}` (`struve_neg_half_odd`, 11.4.3, 11.4.4) |
+| 11.3.2, 11.3.4, 11.3.6: sign, decrease, limits of `𝐊_ν(x)` | **`struveKr_sign`** (sign of `Γ(ν + ½)`), `struveKr_pos`, **`struveKr_strictAntiOn`** (`\|𝐊_ν\|`, `ν ≤ 1`), **`tendsto_struveKr_zero`** (`\|𝐊_ν\| → ∞` at `0+`), **`tendsto_struveKr_atTop`** (`0`, `2/π`, `∞` for `ν <, =, > 1`) | 11.5.2; `tendsto_struve_scaled`: leading term of 11.6.1 for real `ν`, `x` |
+| 11.3.14, 11.3.18: `𝐌_ν(x)`, `ν > −½` | **`struveMr_neg`**, **`struveMr_mono`** (increasing for `ν ≤ 0`, decreasing for `ν ≥ 1`), `tendsto_struveKr_atTop`, `struveM_nat_zero` (`𝐌_0(0) = −1`) | 11.5.4 |
+| 11.3.16: `𝐌_ν(x)`, `ν = −½, −1, −3/2` | **`struveMr_neg_half_odd`** (`(−1)^{n+1}(2/π)K_{n+½}`), **`struveMr_neg_one`** (`2/π + 𝐌_1`), **`dlmf_figure_11_3_16_erratum`** | the labels `−.5` and `−1` are interchanged in the figure (errata) |
+| 11.3.1, 11.3.3, 11.3.13, 11.3.15 at `x = 0` | **`tendsto_struve_zero_scaled`**, **`struveHr_zero`**, **`struveLr_zero`** | `0`; `2/π` for `ν = −1`; `±∞` for `ν < −1` |
+| 11.3.1, 11.3.5, 11.3.9: `𝐇_ν` | **`struveHr_pos`** (`ν > ½`), **`struveH_half_ofReal`**, **`struveH_half_eq_zero_iff`** (`𝐇_{1/2}` vanishes exactly at `2πn`) | 11.5.1, integration by parts |
+| 11.3.13, 11.3.15, 11.3.17: `𝐋_ν` | **`struveLr_pos`** (`ν ≥ −3/2`), **`struveLr_strictMonoOn`**, **`tendsto_struveLr_atTop`** (`ν ≥ −1` or `−5/2 ≤ ν ≤ −3/2`) | termwise |
+| 11.3.7, 11.3.8, 11.3.11, 11.3.12 | **`struveH_nat_neg`**, **`struveH_conj`**, **`struveK_nat_not_continuousAt_cut`** | |
+| 11.3.1, 11.3.3: sign changes of `𝐇_ν` | **`struveHr_frequently`** (`Section3More.lean`, 2026-12-31) | all real `ν < ½`; also infinitely many zeros |
+| 11.3.2, 11.3.6: minimum of `𝐊_ν`, `ν > 1` | **`struveKr_unique_min`**, `struveKr_exp_strictConvexOn` | `𝐊_ν(eᵘ)` is strictly convex, `ν > ½` |
+| 11.3.16: signs of `𝐌_{−2}`, `𝐌_{−3}` | **`struveMr_neg_two`**, **`struveMr_neg_three`**, `struveMr_rec`, `struveMr_neg_int_eq` | |
+| 11.3.9, 11.3.10, 11.3.19, 11.3.20: cuts | **`struveH_cut`**, **`struve_not_continuousAt_cut`** (`ν ∉ ℤ`), **`struve_half_not_continuousAt_cut`** | |
+| Not done | `𝐋_ν(x)` decreasing in `ν` (11.3.13; numerically only for `ν ≥ 0`), the minimum of `𝐋_{−3}` | no proof idea for the first |
+
+### §11.4 Basic Properties (`Azurite/Texts/DLMF/Chapter11/Section4.lean`, `Section4Series.lean`) — DONE 2026-12-31
+
+Source: dlmf.nist.gov/11.4 (V1.2.9). `(2/(πz))^½` and `(z/(2π))^½` are principal values.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 11.4.1, 11.4.2 | **`dlmf_11_4_1`**, **`dlmf_11_4_2`** (`\|ph z\| < π`) | the first `n + 1` terms of `J_{−n−½}`, `I_{−n−½}`; the rest is `±𝐇_{n+½}`, `𝐋_{n+½}` (`besselC_neg_half_odd`) |
+| 11.4.3, 11.4.4 | **`dlmf_11_4_3`** (every `z ≠ 0`) | proved in §11.3 |
+| 11.4.5–11.4.12 | **`dlmf_11_4_5`** (5, 7), **`dlmf_11_4_6`** (6, 8), **`dlmf_11_4_9`** (9, 11), **`dlmf_11_4_10`** (10, 12) | 10.16.1, 10.39.1 and the recurrences |
+| 11.4.13 | **`dlmf_11_4_13`** | §11.3 facts |
+| 11.4.14, 11.4.15 | **`dlmf_11_4_14`** (`struveTheta`), **`dlmf_11_4_15`** (`z ≠ 0`), `norm_struveTheta_lt` | the minimum is over all `\|ν + 3/2 + j\|`; **`dlmf_11_4_15_erratum`**: false with the printed list, which skips `\|ν + 7/2\|` (errata) |
+| 11.4.16, 11.4.17 | **`dlmf_11_4_16`** | on the surface of `ln z` |
+| 11.4.18 | **`dlmf_11_4_18`** (`HasSum`) | also excludes `ν = −½, −3/2, …`, where the right-hand side is undefined; `sum_gegFin_alt_inv` |
+| 11.4.19, 11.4.20 | **`dlmf_11_4_19`**, **`dlmf_11_4_20`** (`HasSum`) | one double series, `hasSum_struve_shift`; 11.4.20 excludes `ν = −½, −3/2, …`, as above |
+| 11.4.21, 11.4.22 | **`dlmf_11_4_21_a`**, **`dlmf_11_4_22_a`** (every `z`), **`dlmf_11_4_21_b`**, **`dlmf_11_4_22_b`** (`z ≠ 0`) | second forms by `struveH_zero_eq_integral`, `struveH_one_eq_integral` and 10.9.26 |
+| 11.4.23–11.4.26 | **`dlmf_11_4_23`** … **`dlmf_11_4_26`** | |
+| 11.4.27–11.4.30 | **`dlmf_11_4_27`** (27, 29), **`dlmf_11_4_28`** (28, 30) | |
+| 11.4.31 | **`dlmf_11_4_31`** (`𝐇` and `𝐋`) | `zdOp` of §10.6 |
+| 11.4.32, 11.4.33 | **`dlmf_11_4_32`**, **`dlmf_11_4_33`** (every `z ∈ ℂ`) | `hasDerivAt_of_slitPlane` |
+| (vi), (vii) | — | references only (Apelblat, Brychkov–Geddes, Steinig, MacLeod); no formulas on the page |
+
+### §11.5 Integral Representations (`Azurite/Texts/DLMF/Chapter11/Section5.lean`, `Section5Real.lean`, `Section5MellinBarnes.lean`) — DONE 2026-12-31
+
+Source: dlmf.nist.gov/11.5 (V1.2.9).
+
+| Item | Lean | Notes |
+|---|---|---|
+| 11.5.1 | **`dlmf_11_5_1`** (`t`), **`dlmf_11_5_1_theta`** (`θ`), `z ≠ 0` | termwise; `t = cos θ` (`integral_poisson_cos_subst`) |
+| 11.5.2 | **`dlmf_11_5_2`** (`ℜz > 0`, every `ν`), **`tendsto_struveK_boundary`** (also `ℜz = 0`, `z ≠ 0`, for `ℜν < ½`, improper) | contour rotation, continuation in `ν`; integration by parts |
+| 11.5.3 | **`dlmf_11_5_3`** | `t = sinh u` |
+| 11.5.4 | **`dlmf_11_5_4`** | |
+| 11.5.5 | **`dlmf_11_5_5`** (every `z ∈ ℂ`) | |
+| 11.5.6 | **`dlmf_11_5_6`** | also with `t`: `struveL_poisson` |
+| 11.5.7 | **`dlmf_11_5_7`** | improper integral (absolutely convergent only for `ℜν < 0`); `besselI_neg_sub_struveL_surface`: `2i(I_{−ν} − 𝐋_ν)(z) = e^{iπν/2}𝐊_ν(ze^{−πi/2}) − e^{−iπν/2}𝐊_ν(ze^{πi/2})` for every `ν` and `ph z` |
+| (ii), loop versions of 11.5.1, 11.5.2, 11.5.4, 11.5.7 | — | reference only (Babister) |
+| 11.5.8 | **`dlmf_11_5_8`** | path `ℜs = −a`, `0 < a < 1`, `2a < 1 + ℜν` (possible iff `ℜν > −1`), with absolute convergence |
+| 11.5.9 | **`dlmf_11_5_9`** | rectangular loop, `(−¼z²)^s` principal, with absolute convergence |
+| (iii) Compendia | — | references only |
+
+### §11.6 Asymptotic Expansions (`Azurite/Texts/DLMF/Chapter11/Section6.lean`, `Section6Int.lean`, `Section6Order.lean`, `Section6Large.lean`, `Section6L.lean`) — DONE 2026-12-31
+
+Source: dlmf.nist.gov/11.6 (V1.2.9). Expansions are stated with explicit constants: for each number of terms, `∃ C R`, a bound for `|z| ≥ R` (or `|ν| ≥ R`) in the closed sector.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 11.6.1 | **`dlmf_11_6_1`** (every `ν`, `\|ph z\| ≤ π − δ`, remainder `O(z^{ν−2m−1})`) | Watson's lemma in the enlarged sector (`expansion_of_eq_laplace`) for 11.5.2 |
+| — remainder for `ν` real, `z > 0`, `m + ½ − ν ≥ 0` | **`dlmf_11_6_1_remainder`** (`R_m = θT_m`, `0 < θ ≤ 1`, `θ < 1` if `m + ½ − ν > 0`) | binomial remainder as iterated integrals (`binRho`); "numerically less" fails for `m = ν − ½` (errata) |
+| 11.6.2 | **`dlmf_11_6_2`** (every `ν`, `\|ph z\| ≤ ½π − δ`) | `struveM_eq_struveK`: `𝐊_ν(∓iz)` and an exponentially small `K_ν(z)` |
+| re-expansions of the remainders | — | reference only (Dingle) |
+| expansions of `𝐇_ν`, `𝐋_ν` | — | prose: combine with 10.17.4, 10.40.1 |
+| 11.6.3, 11.6.4 | **`dlmf_11_6_3`**, **`dlmf_11_6_4`** (remainder `O(z^{−2m−2})`) | integrate the remainder of 11.6.1 (`isBigO_of_deriv_sector`); constant by Fubini and `Ein` (`tendsto_struveKF`) |
+| 11.6.5 | **`dlmf_11_6_5`** (`z ≠ 0`) | the power is `exp(ν(1 + ln(½z) − ln ν))`, principal for `z > 0` (`struveOrderLead_ofReal`) |
+| "generalized asymptotic expansions" | **`dlmf_11_6_5_generalized`** | §2.1(v); remainder `≤ e^{¼\|z\|²}` times the first neglected term |
+| 11.6.6, 11.6.7 | **`dlmf_11_6_6`** (`λ > 1`), **`dlmf_11_6_7`** (`λ > 0`) | repeated integration by parts; no inverse function |
+| 11.6.8 | **`dlmf_11_6_8`**; `struveCk λ k` for every `k` | `c_k(λ) = N_k(0)/(k!λ^{2k})`, `N_{k+1} = (N_k′s + tN_k)w − (2k+1)N_k s w′`, `s = 1 + t²`, `w = λs − 2t` |
+| 11.6.9 | **`dlmf_11_6_9`** (`= 1 + O(ν^{−½})`) | Laplace's method at the interior maximum of `λt + ln(1 − t²)`, complex `ν` |
+
+### §11.7 Integrals and Sums (`Azurite/Texts/DLMF/Chapter11/Section7.lean`, `Section7Mellin.lean`, `Section7Prod.lean`, `Section7Laplace.lean`) — DONE 2026-12-31
+
+Source: dlmf.nist.gov/11.7 (V1.2.9).
+
+| Item | Lean | Notes |
+|---|---|---|
+| 11.7.1–11.7.4 | **`dlmf_11_7_1`** (1, 3), **`dlmf_11_7_2`** (2, 4) | 11.4.27–11.4.30 |
+| 11.7.5, 11.7.6 | `struveIntF`, **`dlmf_11_7_6`** (`\|ph z\| < π`, with `2^{−ν−1}z^{2ν+2}`), **`dlmf_11_7_6_printed`** (`(½z²)^{ν+1}` principal, `−½π < ph z ≤ ½π`) | along the segment |
+| 11.7.7 | **`dlmf_11_7_7`** (`z ≠ 0`) | termwise, 5.12.2 |
+| 11.7.8 | **`dlmf_11_7_8`** | absolutely convergent |
+| 11.7.9 | **`dlmf_11_7_9`** | `lim ∫₀^T` |
+| 11.7.10 | **`dlmf_11_7_10`** | `lim ∫₀^T` for `ℜν > −3/2`; absolutely convergent for `ℜν > −½` |
+| 11.7.11 | **`dlmf_11_7_11`** (`μ ≠ 0`), `tendsto_struve_mellin` (every `\|ℜμ\| < 1`), `integral_struve_mellin` (absolutely convergent, `ℜν > ℜμ − ½`) | Poisson's integral and 5.9.7 for `ℜν > −½`, then integration by parts; right-hand side undefined at `μ = 0` (errata) |
+| 11.7.12 | **`dlmf_11_7_12`** (with absolute convergence) | sine-transform Parseval (1.14.14) for `ℜμ, ℜν > 0`; continuation with `exists_poisson_decay` |
+| 11.7.13–11.7.16 | **`dlmf_11_7_13`** … **`dlmf_11_7_16`** (`ℜa > 0`, `ℜa > 1`; principal values, `arcsinD`, `arctanD`) | real `a` by Fubini, then `eq_of_eq_real`; 1.14.27 for `𝐇₁`, `𝐋₁` |
+| (iv), (v) | — | references only (Apelblat; compendia; sums: Hansen) |
+
+### §11.8 Analogs to Kelvin Functions — nothing to formalize (one reference, McLachlan and Meyers)
+
+### §11.9 Lommel Functions (`Azurite/Texts/DLMF/Chapter11/Section9.lean`, `Section9Series.lean`, `Section9Integral.lean`, `Section9Asymp.lean`) — DONE 2026-12-31
+
+Source: dlmf.nist.gov/11.9 (V1.2.9). `LommelReg μ ν` is `μ ± ν ≠ −1, −3, −5, …`.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 11.9.1 | **`dlmf_11_9_1`** (`s`, `S`, regular), **`dlmf_11_9_1_S`** (`S`, all `μ, ν`) | `\|ph z\| < π` |
+| 11.9.2 | **`dlmf_11_9_2`**, `dlmf_11_9_2_S` (with `S`, all `μ, ν`) | general solution, both directions |
+| 11.9.3 | `lommels`, **`dlmf_11_9_3`** | absolute convergence |
+| 11.9.4 | `lommelA`, **`dlmf_11_9_4`** | Pochhammer form |
+| 11.9.5 | `lommelS`, **`dlmf_11_9_5`**; limiting form `tendsto_lommelS` (jointly), `tendsto_lommelS_mu`, `tendsto_lommelS_nu` | `lommelS_eq_lommelI` (`ℜμ < −½`), continued by `lommelS_eq_sub`; `continuous_lommelS`, entire in `μ` and in `ν` |
+| 11.9.6 | **`dlmf_11_9_6_s`**, **`dlmf_11_9_6_S`** | no restriction |
+| 11.9.7 | **`dlmf_11_9_7`** (`μ ≠ −1, −2, …`, `μ ± ν ≠ −1, −3, …`) | conditions on the page: errata |
+| 11.9.8 | **`dlmf_11_9_8`** (`μ ± ν ≠ −1, −3, …`) | |
+| 11.9.9 | **`dlmf_11_9_9`** (remainder after `m` terms `O(z^{μ−1−2m})` for `\|z\| ≥ 1`), **`dlmf_11_9_9_exact`** | `n` steps of the recurrence and the bound `S = O(z^μ)`, `ℜμ < −½` |
+| `𝐇_ν`, `𝐊_ν` | `struveH_eq_lommels`, `struveK_eq_lommelS` | the case `μ = ν`; not on the page |
+| rest of (iii), (iv) | — | references only (Olver, Nemes, Watson, …) |
+
+### §11.10 Anger–Weber Functions (`Azurite/Texts/DLMF/Chapter11/Section10.lean`, `Section10Series.lean`, `Section10A.lean`, `Section10Fresnel.lean`, `Section10Prod.lean`) — DONE 2026-12-31
+
+Source: dlmf.nist.gov/11.10 (V1.2.9).
+
+| Item | Lean | Notes |
+|---|---|---|
+| 11.10.1, 11.10.2 | `angerJ`, `weberEc`; `differentiable_angerJ`, `differentiable_weberEc` | entire in `(ν, z) ∈ ℂ²`; `weberEc_ofReal` (`weberE`, §3.6(vi)) |
+| 11.10.3 | **`dlmf_11_10_3`** | |
+| 11.10.4 | `angerA`, **`dlmf_11_10_4`**; `continuousOn_angerA` (`ℜν > 0`, `ℜz ≥ 0`), `angerA_eq_angerAc`, `angerA_eq_angerAc_of_re_pos` | continuation `angerAc = (S_{0,ν} − νS_{−1,ν})/π` on `\|ph z\| < π` |
+| 11.10.5–11.10.7 | **`dlmf_11_10_6`**, **`dlmf_11_10_7`** | `z ≠ 0` |
+| 11.10.8–11.10.11 | `angerS1`, `angerS2`, **`dlmf_11_10_8`** … **`dlmf_11_10_11`** | 5.12.6; absolute convergence |
+| (iv) Figures 11.10.1–11.10.4 | `angerJ_sq_add_weberE_sq_le` | `𝐉_ν(x)² + 𝐄_ν(x)² ≤ 1`, real `ν, x` |
+| 11.10.12–11.10.14 | **`dlmf_11_10_12`** … **`dlmf_11_10_14`** | |
+| 11.10.15, 11.10.16 | **`dlmf_11_10_15`**, **`dlmf_11_10_16`** (`ℜz > 0`), `dlmf_11_10_15_slit`, `dlmf_11_10_16_slit` (`\|ph z\| < π`) | 10.9.6, 10.9.7 |
+| 11.10.17, 11.10.18 | **`dlmf_11_10_17`**, **`dlmf_11_10_18`** | `ν ∉ ℤ` |
+| 11.10.19–11.10.21 | `angerFresnelP`, `angerFresnelM`, **`dlmf_11_10_19`**, **`dlmf_11_10_20`** | `z ≠ 0`, principal values; by 11.10.36 |
+| 11.10.22–11.10.24 | **`dlmf_11_10_22`**, **`dlmf_11_10_23`** (`z ≠ 0`), **`dlmf_11_10_24`** | also `n = 0` |
+| 11.10.25–11.10.29 | **`dlmf_11_10_25`** (`ν ≠ 0`; `dlmf_11_10_25_zero`) … **`dlmf_11_10_29`** | |
+| 11.10.30, 11.10.31 | **`dlmf_11_10_30`**, **`dlmf_11_10_31`** | `z ≠ 0`; `hasSum_angerS1_prod`, `hasSum_angerS2_prod` |
+| 11.10.32–11.10.37 | **`dlmf_11_10_32`** … **`dlmf_11_10_37`** | |
+| (x) | — | references only |
+
+### §11.11 Asymptotic Expansions of Anger–Weber Functions (`Azurite/Texts/DLMF/Chapter11/Section11*.lean`) — DONE 2026-12-31
+
+Source: dlmf.nist.gov/11.11 (V1.2.9). `𝐀_ν` is `angerAc` on `\|ph z\| < π`, `angerAL ν w = 𝐀_ν(e^w)` on the log surface.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 11.11.1 | `angerF`, `angerG`, **`dlmf_11_11_1`** | |
+| 11.11.2–11.11.4 | **`dlmf_11_11_2`**, **`dlmf_11_11_3`**, **`dlmf_11_11_4`** | from 11.9.9; remainder after `m` terms of both sums `O(z^{−2m−1})` |
+| 11.11.5, 11.11.6 | **`dlmf_11_11_5`**, **`dlmf_11_11_6`** | `\|ν − n\| ≥ d` for all integers `n` |
+| 11.11.7 | **`dlmf_11_11_7`** (first formula for `z ≠ 0`), `dlmf_11_11_7_bound` | |
+| 11.11.8 | **`dlmf_11_11_8`** | `λ ≥ 1`: `\|ph ν\| ≤ π − δ`; `λ < 1`: corrected sector (errata) |
+| 11.11.9, 11.11.9_5 | `angAk`, **`dlmf_11_11_9`**, **`dlmf_11_11_9_5`** | |
+| 11.11.10, 11.11.14 | **`dlmf_11_11_10`**, **`dlmf_11_11_14`** | |
+| 11.11.11, 11.11.15 | **`dlmf_11_11_11`**, **`dlmf_11_11_15`** | real `ν` from 10.19.3, then interpolation |
+| 11.11.12, 11.11.13, 11.11.13_5 | `angMu`, `angBk`, **`dlmf_11_11_13`**, **`dlmf_11_11_13_5`** | `b_k` defined by 11.11.13_5 |
+| 11.11.16, 11.11.17 | **`dlmf_11_11_16`**, **`dlmf_11_11_17`** (`\|ph ν\| ≤ 2π − δ`, log surface, uniform in `\|a\| ≤ M`), `dlmf_11_11_17_principal` | |
+| 11.11.18, 11.11.19 | **`dlmf_11_11_18`**, **`dlmf_11_11_19`** | with errors `O(ν^{−1})` |
+| rest | — | error bounds, exponentially improved and uniform expansions: references only (Meijer, Nemes, Olver) |
+
+### §11.12 Physical Applications — nothing to formalize (references only)
+
+### §11.13 Methods of Computation (`Azurite/Texts/DLMF/Chapter11/Section13.lean`) — DONE 2026-12-31
+
+Source: dlmf.nist.gov/11.13 (V1.2.9). No numbered equations. Formalized: error bounds with computable constants that earlier sections do not have. Plan for the
+implementation: `docs/azfloat_plan.md`, "Planned: the functions of DLMF Chapter 11".
+
+| Item | Lean | Notes |
+|---|---|---|
+| (ii) series | **`struveH_series_tail`**, **`struveL_series_tail`**, **`struveHr_series_tail`** | complex `ν`, `z`; the last: partial sums bracket `𝐇_ν(x)`, real `ν > −3/2` |
+| (ii) asymptotic expansions | **`lommelS_le`** (`lommelBd`, `lommelBd_ofReal`), **`lommelS_remainder_le`** (11.9.9), **`struveK_remainder_le`** (11.6.1), **`angerAc_remainder_le`** (11.11.4) | explicit constants, complex parameters, `\|ph z\| < π` |
+| `𝐌_ν` | — | explicit version of 11.6.2 open (S2 in the design note) |
+| (iii)–(v) | — | advice only; stability statements of (iv) not formalized |
+
+### §§11.14–11.16 Tables, Approximations, Software — nothing to formalize (references only), 2026-12-31
+
+No table, coefficient or formula is printed there. Certified tables of our own would come from the future `AzFloat` implementations
+(`docs/azfloat_plan.md`, "Planned: the functions of DLMF Chapter 11").
+
+**Chapter 11 complete (2026-12-31).** Next: Chapter 12 (parabolic cylinder functions).

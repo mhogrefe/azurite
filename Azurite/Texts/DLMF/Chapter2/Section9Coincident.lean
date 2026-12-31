@@ -32,7 +32,7 @@ The roots of 2.9.5 coincide (`f₀² = 4g₀`, `ρ = −f₀/2`) and `2g₁ = f�
   `ρ(f₀ + 2ρ)s` of `aₛ` vanishes, but the coefficient of `a_{s−1}` is `P(α − s + 1)/2`, nonzero for
   `s ≥ 2`; 2.9.7 at `s` determines `a_{s−1}` (see `docs/dlmf_errata.md`).
 
-Not formalized: 2.9.13 (logarithmic solutions when `α₂ − α₁ ∈ ℕ`, cf. the deferred 2.7.6); the
+Not formalized: 2.9.13 (logarithmic solutions when `α₂ − α₁ ∈ ℕ`, cf. 2.7.6); the
 existence of the solutions `w_j` (Wong and Li 1992b); 2.9.14 (Wong and Li 1992a).
 -/
 

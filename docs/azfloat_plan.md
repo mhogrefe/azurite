@@ -11068,3 +11068,85 @@ Proposed: NaN for NaN; `J_0(0) = I_0(0) = 1` exactly, `J_n(0) = I_n(0) = 0`, `n 
 1. `J_n`, `I_n`: series, Hankel region (T1, T3). 2. `Y_n`, `K_n` (T2). 3. Spherical functions (T5). 4. Large `n` (T4), after timings.
 5. Rational and float orders. 6. Zeros (T6). 7. Kelvin functions (T7). 8. Complex arguments. Wrappers for bounded `AzFloat` with each step; pause before
 timings.
+
+## Planned: the functions of DLMF Chapter 11 (design note, 2026-12-31, NOT STARTED)
+
+DLMF §11.13 names the same methods as §10.74 (series, asymptotic expansions, quadrature, differential and difference equations) and gives no formulas.
+Its two concrete remarks: `𝐇_ν`, `𝐋_ν` should be obtained from `𝐊_ν`, `𝐌_ν` for large `x` (11.2.5, 11.2.6), and Lommel and Anger–Weber functions are "similar".
+House pattern and conventions as in the note on Chapter 10, which this one presupposes.
+
+### Dependencies
+
+- `𝐇_n`, `𝐋_n`, integer `n`, by the series: **only `π`**. `𝐇_n(x) = (2/π)·x^{n+1}/(2n+1)!!·∑`, term ratio `∓x²/((2k+3)(2k+2n+3))`: exact with `AzNat/HypSplit`. This does
+  not wait for Chapter 10.
+- Large `x`: `𝐇_ν = 𝐊_ν + Y_ν`, `𝐋_ν = 𝐌_ν + I_ν` need the Hankel regions of `Y_ν`, `I_ν` (Chapter 10, step 1 and `Y_n`).
+- `𝐊_n` for small `x` needs the series of `Y_n` (log term, `γ`, harmonic numbers: T2 there). `𝐌_n` for small `x` needs `I_n` only.
+
+### What can be used in a bracket
+
+| Method | Lean | Range |
+|---|---|---|
+| series, tail | `struveH_series_tail`, `struveL_series_tail` (complex `ν`, `z`), `struveHr_series_tail` (partial sums bracket `𝐇_ν(x)`, real `ν > −3/2`), `Chapter11/Section13` | everywhere |
+| `𝐊_ν`, large `x` | `dlmf_11_6_1_remainder` (`Chapter11/Section6`): `θ` times the first neglected term, `0 < θ ≤ 1` | real `ν`, `x > 0`, `m ≥ ν − ½` |
+| `𝐌_ν`, large `x` | **existential only** (`dlmf_11_6_2`) (S2) | |
+| all of them, large `z` | `lommelS_remainder_le`, `struveK_remainder_le`, `angerAc_remainder_le` (`Chapter11/Section13`), from `\|S_{μ,ν}(z)\| ≤ lommelBd μ ν z`, `ℜμ < −½`; for real `x > 0`, `μ`: `lommelBd = e^{\|ν²−¼\|/(2x)}x^μ/(−μ − ½)` | complex `μ`, `ν`, `z`; `𝐊_ν` is `μ = ν`, `𝐀_ν` is `μ = 0, −1` |
+| `ν = n + ½` | closed forms 11.4.1–11.4.3, 11.4.5–11.4.12 | everywhere |
+| `𝐄_n`, `𝐉_n`, integer `n` | `dlmf_11_10_22`, `dlmf_11_10_23` (`𝐇_n` and a polynomial in `x^{±1}`), `dlmf_11_10_29` (`J_n`) | everywhere |
+| `𝐉_ν`, `𝐄_ν`, other `ν` | 11.10.8–11.10.11 (series), 11.10.15–16 + S3 (large `x`) | |
+| Lommel `s_{μ,ν}` | 11.9.3 (rational coefficients for rational `μ`, `ν`) | everywhere |
+
+Not usable (existential constants): 11.6(ii)–(iii), §11.11, i.e. everything for large order.
+
+### Regions, measured (mpmath, 2026-12-31)
+
+`w` = working precision, `x/ln 2 ≈ 1.443x`. Bits, relative to the result:
+
+| `ν`, `x` | best accuracy of 11.6.1 for `𝐊_ν` (at term) | cancellation in the series of `𝐇_ν` | cancellation in `𝐋_ν − I_ν` for `𝐌_ν` |
+|---|---|---|---|
+| 0, 50 | 71 (25) | 68 | 74 |
+| 0, 200 | 288 (100) | 284 | 292 |
+| 5, 50 | 89 (28) | 52 | 56 |
+| 20, 50 | 100 (37) | 31 | 34 |
+| 50, 50 | 59 (60) | 16 | 19 |
+| 50, 200 | 400 (128) | 157 | 161 |
+
+- The expansion of `𝐊_ν` gives about `1.44x` bits, **half** of what Hankel's expansion gives for `J`, `Y` (`2.885x`). So the switch is at `x ≈ w/1.44`, and at that point the
+  series of `𝐇_ν` needs up to about `w` guard bits: twice the precision, no gap.
+- `𝐋_ν`: no cancellation at any `x`. For large `x`, `𝐌_ν/𝐋_ν = O(e^{−x})`: only `w − 1.44x` bits of `𝐌_ν` are needed, none beyond `x ≈ w/1.44`, where a crude bound suffices.
+  Hence `𝐋_ν` needs S2 only for speed.
+- `𝐊_ν` as `𝐇_ν − Y_ν`: at most a few bits more than the cancellation inside the two series.
+- `𝐌_ν` as `𝐋_ν − I_ν`: one series with coefficients `1/(Γ(k+3/2)Γ(k+n+3/2))` minus another; about `1.44x` guard bits.
+- Unlike `J_n`, larger `n` is harmless for `x` large against `n`: the terms of 11.6.1 beyond `m ≥ n − ½` alternate and the first ones do not cancel.
+  Large `n` with `x < n`: series.
+
+### Methods not planned
+
+- **Quadrature (§11.13(iii))**, **differential equations (iv)**: reasons as for Chapter 10. The stability remarks of (iv) (no stable direction for `𝐌_ν`) do not concern us.
+- **Difference equations (v)**: 11.4.23, 11.4.25 only for columns `𝐇_0, …, 𝐇_n`; the inhomogeneous case is Olver's algorithm (3.6(v), example 3.6(vi): `𝐄_n(1)`).
+
+### Theory still to write
+
+| Item | Content | Size |
+|---|---|---|
+| S1 (DONE 2026-12-31) | tail of 11.2.1, 11.2.2: ratio bound; for real `ν > −3/2` consecutive partial sums bracket `𝐇_ν(x)` | small |
+| S2 | `𝐌_ν(x)`, `ν > −½`: 11.6.2 with explicit constants, from 11.5.4 (`(1 − t²)^{ν−½}` expanded on `[0, 1]`, tails `O(e^{−x})`) | medium |
+| S3 (DONE 2026-12-31) | the bound of `S_{μ,ν}` with its constant, and from it explicit remainders of 11.9.9, 11.6.1 (every `m`), 11.11.2–4 | small |
+| S4 | binary splitting = partial sum for the new ratios (instances of `HypSpec`) | small |
+| S5 | non-dyadicity at `ν = n + ½` and rational `x > 0`: `𝐊_{n+½}(x)` is a nonzero rational times `1/√(πx)`, from the transcendence of `π`; `𝐇_{n+½}`, `𝐋_{n+½}`, `𝐌_{n+½}` from the vendored Schanuel theorem | small to medium |
+
+### Fuel
+
+Integer orders need fuel at every `x ≠ 0` (`docs/open_problems.md`, 1.21): `𝐇_n(x)` is `1/π` times the value of a series with rational coefficients. Fuel-free: S5; `𝐄_n(0)`.
+
+### Special values (to be confirmed by the user before step 1; deferred by the user 2026-12-31)
+
+Proposed, `x` real: NaN for NaN. `𝐇_n(−x) = (−1)^{n+1}𝐇_n(x)`, the same for `𝐋_n`; NaN for `x < 0` with non-integer `ν`, and for `𝐊`, `𝐌` with `x < 0`.
+`𝐇_n(0) = 𝐋_n(0) = 0` for `n ≥ 0`, `𝐇_{−1}(0) = 𝐋_{−1}(0) = 2/π` (correctly rounded), infinite for `n ≤ −2`. `𝐊_n(+0) = +∞`; `𝐌_0(0) = −1`, `𝐌_n(0) = 0`, `n ≥ 1`.
+At `+∞`: `𝐋_n → +∞`; `𝐇_n` and `𝐊_n → 0, 2/π, +∞` for `n < 1`, `n = 1`, `n > 1`; `𝐌_n` the negatives of these.
+
+### Order
+
+1. `𝐇_n`, `𝐋_n` by series (S1, S4): independent of Chapter 10, correct for all `x`, slow for large `x`. 2. `𝐄_n` (exact combination with 1). 3. After `Y_n`, `I_n` exist:
+large `x` for `𝐇_n`, `𝐋_n`; `𝐊_n`, `𝐌_n` (S2). 4. Rational and float orders; half odd integers in closed form (S5). 5. `𝐉_ν`, `𝐄_ν`, `𝐀_ν`, Lommel functions (S3): these are
+wanted eventually (user, 2026-12-31). 6. Complex arguments (S3 covers the large-`z` side for `|ph z| < π`, with a constant that grows near the negative axis).
+Pause before timings.

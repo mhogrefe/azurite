@@ -34,7 +34,7 @@ For data 2.7.2 (`FrobeniusData f g z₀ R fc gc`) and an index `α` with `Q(α) 
   (`FrobeniusData.dlmf_2_7_4_independent`, via the Wronskian), and both exist
   (`FrobeniusData.dlmf_2_7_4_pair`).
 
-The case `α₁ − α₂ ∈ ℕ` (2.7.6, logarithmic solution) is not formalized here.
+The case `α₁ − α₂ ∈ ℕ` (2.7.6, logarithmic solution) is in `Section7Log.lean`.
 -/
 
 open Filter Topology Set Complex Metric Finset
