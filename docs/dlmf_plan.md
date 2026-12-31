@@ -975,12 +975,12 @@ cross product `⨯₃`; the Euclidean magnitude is `vnorm` (Lean's norm on `Fin 
 | 2.8.20–2.8.21 | `envAi`, `envBi`, `envAi_envBi_continuous` ("these envelopes are continuous", given `Ai(c) = Bi(c) ≥ 0`), `abs_le_envAi` (`\|Ai\| ≤ envAi`, `\|Bi\| ≤ envBi` for `x ≤ c`) (`Section8CaseII.lean`) | `Continuous.if_le` |
 | 2.8.22–2.8.23 | **`dlmf_2_8_15_22`**, **`dlmf_2_8_16_23`** (also `CaseIIData.dlmf_2_8_22`, `dlmf_2_8_23`): error `env Ai(u^{2/3}ξ)·C/u^{2n−1}` (`env Bi`), `c = airyC` of 2.8.19; differentiable in `ξ`: the derivative error is `C u^{2/3}/u^{2n−1}` times the derivative envelope `envAiD = \|Ai′\| + \|Bi′\| env Ai/env Bi` (`envBiD = \|Bi′\| + \|Ai′\| env Bi/env Ai`; Olver's `N/E`, `NE`; DLMF names no derivative envelope) ; `CaseIIData.dlmf_2_8_23_lower`: the same `W_{n,2}` also has error `≤ C′𝒱_{α₁,ξ}(\|v\|^{1/2}B_{n−1})·env Bi(u^{2/3}ξ)` (the Volterra bound integrated from `α₁`), which vanishes as `ξ → α₁` (used to identify `Y_ν` in 10.20.5) (`Section8CaseIIError.lean`) | |
 | 2.8.24 | The equation `d²W/dξ² = (u²/(4ξ) + (ν² − 1)/(4ξ²) + ψ(ξ)/ξ) W` on `(α₁, α₂) ∋ 0` (in the residual form of `CaseIIIData.dlmf_2_8_25_formal`) (`Section8CaseIII.lean`) | |
-| 2.8.25–2.8.26, 2.8.29–2.8.30 | `IsCaseIIIPair` (`a′ = ((ν+1)/(2ξ))a + (u/(2ξ))b`, `b′ = (u/2)a + ((1−ν)/(2ξ))b`); `besselPair_pos` (`ξ^{1/2}𝓕_ν(uξ^{1/2})`, `ξ𝓕_{ν+1}(uξ^{1/2})` for `(I_ν, I_{ν+1})`, `(K_ν, −K_{ν+1})`, from the recurrences 10.29.2), `besselPair_neg` (`\|ξ\|^{1/2}𝓕_ν(u\|ξ\|^{1/2})`, `−\|ξ\|𝓕_{ν+1}(u\|ξ\|^{1/2})` for `(J_ν, J_{ν+1})`, `(Y_ν, Y_{ν+1})`, from 10.6.2); `CaseIIIData.dlmf_2_8_25_formal`: the truncated expansion `a∑_{s<n}A_s/u^{2s} + b∑_{s<n−1}B_s/u^{2s+1}` satisfies 2.8.24 up to the single residual `a·u^{2−2n}(A″_{n−1} + (ν+1)A′_{n−1}/ξ − ψA_{n−1}/ξ)` (coefficient identities `CaseIIIData.coeff_a`, `coeff_b`); hypotheses `CaseIIIData`. DEFERRED: the existence of solutions `W_{n,j}` with the error terms (Olver 1997b, Ch. 12), which need DLMF Ch. 10 Bessel theory (Azurite has no Bessel functions) (`Section8CaseIII.lean`) | |
+| 2.8.25–2.8.26, 2.8.29–2.8.30 | `IsCaseIIIPair` (`a′ = ((ν+1)/(2ξ))a + (u/(2ξ))b`, `b′ = (u/2)a + ((1−ν)/(2ξ))b`); `besselPair_pos` (`ξ^{1/2}𝓕_ν(uξ^{1/2})`, `ξ𝓕_{ν+1}(uξ^{1/2})` for `(I_ν, I_{ν+1})`, `(K_ν, −K_{ν+1})`, from the recurrences 10.29.2), `besselPair_neg` (`\|ξ\|^{1/2}𝓕_ν(u\|ξ\|^{1/2})`, `−\|ξ\|𝓕_{ν+1}(u\|ξ\|^{1/2})` for `(J_ν, J_{ν+1})`, `(Y_ν, Y_{ν+1})`, from 10.6.2); `CaseIIIData.dlmf_2_8_25_formal`: the truncated expansion `a∑_{s<n}A_s/u^{2s} + b∑_{s<n−1}B_s/u^{2s+1}` satisfies 2.8.24 up to the single residual `a·u^{2−2n}(A″_{n−1} + (ν+1)A′_{n−1}/ξ − ψA_{n−1}/ξ)` (coefficient identities `CaseIIIData.coeff_a`, `coeff_b`); hypotheses `CaseIIIData`. Solutions with error terms: **`dlmf_2_8_25`**, **`dlmf_2_8_26`** (`ξ > 0`), **`dlmf_2_8_29_35`**, **`dlmf_2_8_30_36`** (`ξ < 0`), DLMF's hypotheses, `C^∞` solutions for every `u ≥ 1`, uniform and differentiable (`Section8CaseIIIError.lean`, 2026-12-30) (`Section8CaseIII.lean`) | |
 | 2.8.27, 2.8.31 | `caseIIIBOf` (`B = −A′ + 2∫_0^1 g(ξσ²) dσ`, `g = ψA − (ν + ½)A′`, `C^∞` through the pole), `dlmf_2_8_27` (`ξ > 0`), `dlmf_2_8_31` (`ξ < 0`), both from `dlmf_2_8_17_pos` / `dlmf_2_8_17_neg` (`Section8CaseIII.lean`) | |
 | 2.8.28 | `caseIIIA`, `caseIIIB`, `dlmf_2_8_28` (all `A_s`, `B_s` are `C^∞`; `ξB_s′ + ½B_s = ψA_s − (ν+1)A_s′ − ξA_s″`; `A_{s+1}′ = (ν−1)B_s′ − ξB_s″ + ψB_s`; constants of integration arbitrary) (`Section8CaseIII.lean`) | |
-| 2.8.32 | DEFERRED: `X_ν`, the smallest positive root of `J_ν(x) + Y_ν(x) = 0` (needs Bessel functions); used as a hypothesis | |
+| 2.8.32 | **`dlmf_2_8_32`**: `X_ν` (`besselX`) is the smallest positive root of `J_ν + Y_ν`, and `θ_ν(X_ν) = −¼π` (`Section8BesselEnv.lean`, 2026-12-30) | |
 | 2.8.33–2.8.34 | `envJ`, `envY`, `envJ_envY_continuous` (continuous given `J(X) + Y(X) = 0`, `J(X) ≥ 0`) (`Section8CaseIII.lean`) | `Continuous.if_le` |
-| 2.8.35–2.8.36 | DEFERRED with 2.8.25–2.8.30 | |
+| 2.8.35–2.8.36 | **`dlmf_2_8_29_35`**, **`dlmf_2_8_30_36`** (`Section8CaseIIIError.lean`); the envelopes as `√2M_ν cos φ`, `−√2M_ν sin φ`, `φ = min(θ_ν, −¼π)` (`eJ_eY_eq`), `t env J_ν(t) env Y_ν(t) ≤ L` (`exists_eJ_mul_eY_le`) | |
 | §2.8(v) Multiple and Fractional Turning Points | Not formalized: no numbered equations. Descriptive survey (multiple turning point: `f` has a zero of multiplicity `λ = 2, 3, 4, …`, `g` analytic; fractional: `(z−z₀)^{−λ} f` and `g` analytic, `λ > −2`); uniform approximations by Bessel functions of order `1/(λ+2)`, approximations but not expansions for `λ ≠ 0, ±1`; results and error bounds in Olver (1977c), connection formulas in Olver (1977a, 1977b, 1978) | |
 | §2.8(vi) Coalescing Transition Points | Not formalized: no numbered equations. Bibliographic survey (coalescing turning points: parabolic cylinder functions; turning point and double pole: Bessel functions of variable order; turning point and simple pole: Whittaker functions) with cross-references to later chapters | |
 
@@ -6166,4 +6166,174 @@ Source: dlmf.nist.gov/10.60 (V1.2.9), fetched 2026-12-28. No errata; all fourtee
 | 10.60.14 | **`dlmf_10_60_14`** | `∂²/∂u∂v` of 10.60.2 |
 | §10.60(iv) | — | references only |
 
-Next: §10.61.
+### §10.61 Kelvin Functions: Definitions and Basic Properties (`Azurite/Texts/DLMF/Chapter10/Section61.lean`) — COMPLETE 2026-12-30
+
+Source: dlmf.nist.gov/10.61, fetched 2026-12-30. No errata.
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| definitions | `kelvinBer`, `kelvinBei`, `kelvinKer`, `kelvinKei`; `kelvinJ`, `kelvinK` (`ber + i bei`, `ker + i kei`) | real `ν`, `x`; principal powers |
+| 10.61.1 | **`dlmf_10_61_1`** | `x ≥ 0`, all four forms (log surface: `kelvin_L`) |
+| 10.61.2 | **`dlmf_10_61_2`** | `x > 0` |
+| 10.61.3 | **`dlmf_10_61_3`** | `x > 0`; `KelvinJet`, `kelvinJet_of_modBessel` |
+| 10.61.4 | **`dlmf_10_61_4`** | `x > 0`, all eight functions; `KelvinJet.ode4` |
+| 10.61.5 | **`dlmf_10_61_5`** | every real `x` |
+| 10.61.6, 10.61.7 | **`dlmf_10_61_6`**, **`dlmf_10_61_7`** | from 10.27.2, 10.27.3 (`kelvinJ_neg`, `kelvinK_neg`) |
+| 10.61.8 | **`dlmf_10_61_8`** | `ber`, `bei` for every real `x`; `ker`, `kei` for `x > 0` |
+| 10.61.9–10.61.12 | **`dlmf_10_61_9`** … **`dlmf_10_61_12`** | from 10.39.1, 10.39.2 (DLMF: terminating forms of 10.67.1–4) |
+
+### §10.62 Graphs (`Azurite/Texts/DLMF/Chapter10/Section62.lean`) — COMPLETE 2026-12-30
+
+Source: dlmf.nist.gov/10.62 (V1.2.9), fetched 2026-12-30. Four figures (order `0`), no equations; formalized is what they display.
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| moduli (10.68.1, 10.68.2) | `kelvinM`, `kelvinN`; `kelvin_envelope` | real order |
+| Figure 10.62.1 (`ber`, `bei`, derivatives) | **`dlmf_figure_10_62_1_zero`**, `kelvin_first_arc`, **`kelvin_ber_bei_interlace`**, **`kelvin_ber_bei_zeros`** | `x(ber bei′ − bei ber′)` has derivative `xM²` |
+| Figure 10.62.2 (`ker`, `kei`, derivatives) | **`dlmf_figure_10_62_2_zero`**, **`dlmf_figure_10_62_2_deriv_zero`**, **`kelvin_ker_kei_interlace`**, **`kelvin_ker_kei_zeros`** | the last two for every real `ν` |
+| Figure 10.62.3 (`e^{−x/√2}M`) | **`kelvinM_strictMonoOn`**, `kelvinM_scaled_le` (`≤ 1`), `tendsto_kelvin_scaled` (`→ 0`) | Not proved: that `e^{−x/√2}M(x)` is decreasing (numerically true) |
+| Figure 10.62.4 (`e^{x/√2}N`) | **`kelvinN_scaled_strictAntiOn`**, `kelvinN_strictAntiOn`, `tendsto_kelvin_scaled` | every real `ν`; `N_ν² = ½∫e^{−xs/2}K_ν(x/s)ds/s` (`kelvinN_sq`) and `e^yK_ν(y)` decreasing |
+
+### §10.63 Recurrence Relations and Derivatives (`Azurite/Texts/DLMF/Chapter10/Section63.lean`) — COMPLETE 2026-12-30
+
+Source: dlmf.nist.gov/10.63 (V1.2.9), fetched 2026-12-30. No errata (DLMF's own entry for §10.63(ii) concerns only the notation for conjugates).
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| 10.63.1 | `kelvinPairs` | the four ordered pairs |
+| 10.63.2 | **`dlmf_10_63_2`** | `x > 0`; from `kelvinJ_rec`, `kelvinK_rec` (`W_{ν−1} + W_{ν+1} = −(ν√2/x)(1+i)W_ν`, `W_ν′ = ((1−i)/√2)W_{ν+1} + (ν/x)W_ν`) |
+| 10.63.3, 10.63.4 | **`dlmf_10_63_3`** (`x ≥ 0`), **`dlmf_10_63_4`** (`x > 0`) | |
+| 10.63.5 | `kelvinCrossP`, `kelvinCrossQ`, `kelvinCrossR`, `kelvinCrossS` | for any pair `f, g` |
+| 10.63.6, 10.63.7 | **`dlmf_10_63_6`** (`x > 0`), **`dlmf_10_63_7`** | all four pairs (DLMF: `ber, bei` and `ker, kei`) |
+
+### §10.64 Integral Representations (`Azurite/Texts/DLMF/Chapter10/Section64.lean`) — COMPLETE 2026-12-30
+
+Source: dlmf.nist.gov/10.64 (V1.2.9), fetched 2026-12-30. No errata.
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| 10.64.1, 10.64.2 | **`dlmf_10_64_1`**, **`dlmf_10_64_2`** | every integer `n`, real `x`; 10.9.2 at `z = x(1 − i)` |
+| real order (mentioned, not stated by DLMF) | `kelvin_schlafli` | `x > 0`; 10.9.6 at `z = x(1 − i)`; also checked with mpmath |
+| `ν`-derivatives | — | references only |
+
+### §10.65 Power Series (`Azurite/Texts/DLMF/Chapter10/Section65.lean`) — COMPLETE 2026-12-30
+
+Source: dlmf.nist.gov/10.65 (V1.2.9), fetched 2026-12-30. No errata. `ψ` on the reals is `psiR`.
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| 10.65.1 | **`dlmf_10_65_1`** | `x ≥ 0`, real `ν` (also negative integers); `kelvinJ_eq_pseries`, `kelvinJ_series` |
+| 10.65.2 | **`dlmf_10_65_2`** | every real `x` |
+| 10.65.3, 10.65.4 | **`dlmf_10_65_3`**, **`dlmf_10_65_4`** | `x > 0`; from 10.31.1 (`kelvinK_nat_series`) |
+| 10.65.5 | **`dlmf_10_65_5`** | `x > 0`; `tsum_cos_half_pi` |
+| 10.65.6 | **`dlmf_10_65_6`** | `x ≥ 0`, real `ν`; own proof: `altConv_rec`, `altConv_even`, then `pseries_mul_conj` |
+| 10.65.7–10.65.9 | **`dlmf_10_65_7`**, **`dlmf_10_65_8`**, **`dlmf_10_65_9`** | `x > 0`, real `ν`; from 10.65.6, `p′ = 2r` and 10.63.6 |
+| §10.65(iv) | — | references only |
+
+### §10.66 Expansions in Series of Bessel Functions (`Azurite/Texts/DLMF/Chapter10/Section66.lean`) — COMPLETE 2026-12-30
+
+Source: dlmf.nist.gov/10.66 (V1.2.9), fetched 2026-12-30. No errata. Convergence is part of the statements (`HasSum`).
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| 10.66.1 | **`dlmf_10_66_1`** | `x ≥ 0`, real `ν`; 10.23.1 at `λ = e^{3πi/4}`, 10.44.1 at `λ = e^{πi/4}` |
+| 10.66.2 | **`dlmf_10_66_2`** | every integer `n`, real `x`; 10.23.2 with `u = −x`, `v = −ix` (`hasSum_kelvinJ_int`) |
+
+### §10.67 Asymptotic Expansions for Large Argument (`Azurite/Texts/DLMF/Chapter10/Section67.lean`) — COMPLETE 2026-12-30
+
+Source: dlmf.nist.gov/10.67 (V1.2.9), fetched 2026-12-30. No errata; the 40 coefficients of 10.67.9–16 are verified in the proof.
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| 10.67.1, 10.67.2, 10.67.5, 10.67.6 | **`dlmf_10_67_1`**, **`_2`**, **`_5`**, **`_6`** | real `ν`, every truncation `n`, remainder `O(x^{−n})`; from 10.40.2, 10.40.4 (`besselK_ray_expansion`, `kelvin_expansion`) |
+| 10.67.3, 10.67.4, 10.67.7, 10.67.8 | **`dlmf_10_67_3`**, **`_4`**, **`_7`**, **`_8`** | the terms in `ker_ν`, `kei_ν` (and derivatives) exact, by 10.34.3 (`kelvinPhi_eq_ray`) |
+| "can be neglected" | **`kelvin_small`** | these terms are `O(x^{−n})` relative to `e^{x/√2}/√(2πx)`, every `n` |
+| 10.67.9–10.67.12 | **`dlmf_10_67_9`** … **`dlmf_10_67_12`** | the five printed terms, remainder `O(x^{−5})`; `conj_mul_expansion`, `kelvinS_conv` |
+| 10.67.13–10.67.16 | **`dlmf_10_67_13`** … **`dlmf_10_67_16`** | the same polynomials at `−1/x` |
+
+### §10.68 Modulus and Phase Functions (`Azurite/Texts/DLMF/Chapter10/Section68Phase.lean`, `Section68.lean`, `Section68Branch.lean`) — COMPLETE 2026-12-30
+
+Source: dlmf.nist.gov/10.68 (V1.2.9), fetched 2026-12-30. One imprecision (`docs/dlmf_errata.md`): `M_ν(x) > 0` and the continuity of
+`θ_ν(x)` fail for some non-integer `ν < −1`. The coefficients of 10.68.16–21 are verified in the proofs.
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| 10.68.1–10.68.7 | **`dlmf_10_68_1`** … **`dlmf_10_68_7`** | `θ_ν`, `φ_ν` (`kelvinTheta`, `kelvinPhaseN`) are the continuous phases on `[x, ∞)` with the branch of 10.68.18, 10.68.21; uniqueness `phaseOf_eq` |
+| `M_ν(x) > 0`, `N_ν(x) > 0` | `kelvinJ_ne_zero`, `kelvinJ_int_ne_zero`, `kelvinK_ne_zero` | `M`: `ν ≥ −1` or `ν` an integer; `N`: every real `ν` |
+| continuity in `x` and `ν` | **`continuousOn_kelvinTheta₂`**, `continuousOn_kelvinTheta_Ici`, **`continuousOn_kelvinPhaseN₂`** | jointly in `(ν, x)`; `θ`: for `ν` such that `ber_ν + i bei_ν` has no positive zeros |
+| 10.68.8–10.68.14 | **`dlmf_10_68_8`** … **`dlmf_10_68_14`** | every real `ν`, `x > 0`; `_11` assumes `M_ν(x) ≠ 0`; `_12`, `_14` assume that `ber_ν + i bei_ν` has no zeros on `[x, ∞)` |
+| 10.68.15, and 10.68.8–14 for `ker`, `kei`, `N`, `φ` | **`dlmf_10_68_15`**, **`dlmf_10_68_8_9_ker`** … **`dlmf_10_68_14_ker`** | every real `ν`; `KelvinFamily`: one proof for both families |
+| 10.68.16, 10.68.19 | **`dlmf_10_68_16`**, **`dlmf_10_68_19`** | remainder `O(x^{−4})` |
+| 10.68.17, 10.68.18, 10.68.20, 10.68.21 | **`dlmf_10_68_17`**, **`_18`**, **`_20`**, **`_21`** | remainder `O(x^{−5})`; the `x^{−4}` terms of `θ`, `φ` are `0` |
+| §10.68(iv), `φ_1(0) = −¾π` | **`dlmf_10_68_iv`** | DLMF: "numerical tabulations show"; proved, with `φ_ν(0+) = −¾νπ` (`ν ≥ 0`), `θ_ν(0+) = ¾νπ` (`ν > −1`) (`tendsto_kelvinPhaseN_zero`, `tendsto_kelvinTheta_zero`) |
+
+### §10.69 Uniform Asymptotic Expansions for Large Order (`Azurite/Texts/DLMF/Chapter10/Section69.lean`) — COMPLETE 2026-12-30
+
+Source: dlmf.nist.gov/10.69 (V1.2.9), fetched 2026-12-30. One imprecision, in the closing remark (`docs/dlmf_errata.md`).
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| 10.69.1 | `kelvinXi` | `ξ² = 1 + ix²`, `ℜξ ≥ 1`, `ℑξ ≥ 0` (`kelvinXi_facts`) |
+| 10.69.2–10.69.5 | **`dlmf_10_69_2`** … **`dlmf_10_69_5`** | `ν → ∞`, every truncation, remainder `O(ν^{−N−1})` uniformly for `0 < x < ∞`, principal values; 10.41.3–10.41.6 at `z = xe^{πi/4}` (`kelvin_transfer`) |
+| "the same kind of double asymptotic property" | **`dlmf_10_69_2_large`** … **`dlmf_10_69_5_large`** | `ν > 0` fixed, `x → ∞`, remainder `O(x^{−ℓ})`; 10.41.12, 10.41.13 and their derivative versions |
+| "exponentially-small contributions" | **`kelvin_small_uniform`**, **`kelvinPhi_uniform`**, **`kelvin_not_small`** | relative size `e^{−2νℜη}`: at most `Ce^{−νx/5}` for `x ≥ 1`, at least `¼e^{ν/2}` for `x ≤ ½`. The gain in accuracy itself (beyond all orders, with optimal truncation) is not formalized; checked numerically |
+
+### §10.70 Zeros (`Azurite/Texts/DLMF/Chapter10/Section70.lean`) — COMPLETE 2026-12-30
+
+Source: dlmf.nist.gov/10.70 (V1.2.9), fetched 2026-12-30. No errata.
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| 10.70.1 | `kelvinZeroF` | the four printed terms; the coefficients are verified by the reversion of 10.68.18, 10.68.21 (`kelvin_revert`). The next six terms (MacLeod 2002a) are a reference only |
+| 10.70.2 | **`dlmf_10_70_2_ber`**, **`_bei`**, **`_ker`**, **`_kei`** | every real `ν`: all large zeros, in increasing order, for consecutive `m`, error `O(t^{−5})` |
+| `ν = 0`: the `m`-th zero | **`dlmf_10_70_nu_zero`** | DLMF: "numerical tabulations indicate"; proved, from the monotonicity of `θ_0`, `φ_0` and `θ_0(0+) = φ_0(0+) = 0` |
+| — (not in DLMF) | **`kelvin_zeros_ber`**, **`_bei`**, **`_ker`**, **`_kei`** | `ν ≥ 0`: the positive zeros in increasing order correspond to the integers `m > ¾ν + ½` (`ber_ν`, `ker_ν`), `m > ¾ν` (`bei_ν`, `kei_ν`) |
+
+### §10.71 Integrals (`Azurite/Texts/DLMF/Chapter10/Section71.lean`) — COMPLETE 2026-12-30
+
+Source: dlmf.nist.gov/10.71 (V1.2.9), fetched 2026-12-30. No errata.
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| 10.71.1–10.71.7 | **`dlmf_10_71_1`** … **`dlmf_10_71_7`** | real `ν`, `x > 0`, any pairs of 10.63.1 (`kelvinPairs`), equal or not; `∫ φ dx = Φ` is `HasDerivAt Φ φ`; DLMF's second forms are part of the statements |
+| 10.71.8 | **`dlmf_10_71_8`** | `M_ν` and `N_ν` |
+| §10.71(ii), (iii) | — | references only |
+
+### §10.72 Mathematical Applications (`Azurite/Texts/DLMF/Chapter10/Section72.lean`) — COMPLETE 2026-12-30
+
+Source: dlmf.nist.gov/10.72 (V1.2.9), fetched 2026-12-30. A survey with one equation, 10.72.1 (= 2.8.1, `IsParamSolution`). No errata.
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| §10.72(i), simple turning points | §2.8(iii): `dlmf_2_8_15_22`, `dlmf_2_8_16_23`; **`dlmf_10_72_i_airy`** | `Ai(u^{2/3}x)` as a function of order `1/3` |
+| §10.72(i), multiple and fractional turning points | **`dlmf_10_72_model`**, **`dlmf_10_72_model_cyl`**, **`dlmf_10_72_i`**, `dlmf_10_72_wronskian`; **`exists_transition_variable`**, **`dlmf_10_72_i_transition`** | order `1/(λ+2)`, and `(1+4ρ)^{1/2}/(λ+2)` for a double pole of `g`; change of variables with `ξ^λξ′² = f`. The uniform approximations are not formalized (DLMF: references only) |
+| §10.72(ii), simple poles | **`dlmf_10_72_ii`**; §2.8(iv): `dlmf_2_8_25`, `dlmf_2_8_26`, `dlmf_2_8_29_35`, `dlmf_2_8_30_36` | the uniform expansions, real variables |
+| §10.72(iii), double pole and movable turning point | **`dlmf_10_72_iii`** | the model `f = (z − α)/z²`: order `(1 + 4ρ − 4u²α)^{1/2}`. The approximations are not formalized (references only) |
+
+### §10.73 Physical Applications (`Azurite/Texts/DLMF/Chapter10/Section73.lean`) — COMPLETE 2026-12-30
+
+Source: dlmf.nist.gov/10.73 (V1.2.9), fetched 2026-12-30. One imprecision (time dependence in 10.73.2, `docs/dlmf_errata.md`). The formulas for `∇²` in 10.73.1 and 10.73.4 are 1.5.15 and 1.5.17.
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| 10.73.1, solutions `e^{±inφ}e^{±κz}J_n(κr)` | **`dlmf_10_73_1`** (Cartesian, on all of `ℝ³`), **`dlmf_10_73_1_cyl`** (`r > 0`, any `𝒞_μ`) | `J_n(κr)e^{±inφ} = (½κ(x ± iy))ⁿΦ_n(−¼κ²r²)` (`cylMode_polar`) |
+| Helmholtz's equation, 10.73.2 | **`dlmf_10_73_helmholtz`**, **`dlmf_10_73_2`** | time dependence `e^{±ickt}` |
+| 10.73.3 | **`dlmf_10_73_3`** (`J_n`, `I_n`, on the whole plane), **`dlmf_10_73_3_cyl`** (`r > 0`: `J, Y, I, K`) | `λω = κ²` |
+| 10.73.4 | **`dlmf_10_73_4`** | `𝗃_ℓ, 𝗒_ℓ, 𝗁⁽¹⁾_ℓ, 𝗁⁽²⁾_ℓ` times any eigenfunction of the angular part; `Y_{ℓ,m}` itself waits for §14.30, except the multiples `sin^ℓθ e^{±iℓφ}` of `Y_{ℓ,±ℓ}` (`sectoral_angular`) |
+| §10.73(iii) | **`dlmf_10_73_iii`** | `∇²E = im²E` for `E = ber(mr) + i bei(mr)`; DLMF only names the application |
+| §10.73(iv), (v) | — | references only |
+
+### §10.74 Methods of Computation (`Azurite/Texts/DLMF/Chapter10/Section74.lean`) — DONE 2026-12-30
+
+Source: dlmf.nist.gov/10.74 (V1.2.9), fetched 2026-12-30. No numbered equations. Formalized: what an implementation needs and earlier sections do not have. Plan for the implementation: `docs/azfloat_plan.md`, "Planned: the functions of DLMF Chapter 10".
+
+| Item | Lean | Notes |
+| --- | --- | --- |
+| (i) power series | **`besselJ_series_tail`**, **`besselI_series_tail`**, **`besselJr_series_tail`**, **`digammaSeries_tail`** | tails of 10.2.2, 10.25.2 and of the `ψ`-series in 10.8.1, 10.31.1 |
+| (i) asymptotic expansions | §10.17(iii), §10.40(ii); **`besselIr_asymptotic`** | explicit bound for `I_ν(x)`; expansions for large order have only existential constants |
+| (ii), (iii), (v) | — | no formal content beyond §§10.2–10.33 |
+| (iv) "Olver's algorithm … in conjunction with (10.12.4)" | **`dlmf_10_74_iv_J`**, **`dlmf_10_74_iv_I`**, `besselJ_isRecessive`, `besselI_isRecessive` | Miller's algorithm (§3.6(iii)) for all complex `z ≠ 0`; the normalization 10.23.15 for non-integer orders is not done |
+| (vi) zeros | §10.21, §10.68–10.70 | index from the phase, see the plan |
+| (vii), (viii) | — | references only |
+
+Next: §10.75 (tables, references), then Chapter 11.

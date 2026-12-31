@@ -10942,3 +10942,129 @@ crossover (where the optimal asymptotic remainder `≈ e^{−2ζ}` reaches `2^{�
 6. Bounded `AzFloat` wrappers.
 7. Timings (pause for the user first).
 8. Step 7 (complex) after `AzComplexBigExpFloat` grows `exp`/`cpow`/`sin`/`cos`.
+
+## Planned: the functions of DLMF Chapter 10 (design note, 2026-12-30, NOT STARTED)
+
+DLMF §10.74 lists the methods: power series, asymptotic expansions, integration of the differential equation, quadrature, recurrence
+relations, continued fractions, Newton or Halley iteration for zeros. This note says which of them fit the house pattern
+(`…Bracket` + Ziv loop + `Equiv/…` + `ZivSpec`), and which bounds with **computable constants** exist in Lean. A theorem of the form
+"there are `C`, `X` such that …" is of no use for a bracket.
+
+### What can be used in a bracket
+
+| Method | Lean | Range |
+|---|---|---|
+| power series, `J_ν`, `I_ν` | `besselJ_series_tail`, `besselI_series_tail` (complex `ν`, `z`), `besselJr_series_tail` (consecutive partial sums bracket `J_ν(x)`), all `Chapter10/Section74` | everywhere |
+| power series, `Y_n`, `K_n` (10.8.1, 10.31.1) | `digammaSeries_tail` (`Section74`), with `ψ(k+1) + ψ(n+k+1) = H_k + H_{n+k} − 2γ` | everywhere |
+| Hankel expansion, `J_ν`, `Y_ν` | `besselJ_eq_PQ`, `besselY_eq_PQ` with `dlmf_10_17_iii_even`, `dlmf_10_17_iii_odd` (`Section17Real`): the remainder is `θ` times the first neglected term, `0 ≤ θ ≤ 1` | real `ν > −½`, `x > 0`, `ℓ` large enough against `ν` |
+| `K_ν` | `dlmf_10_40_ii` (`Section40Real`), same form | real `ν`, `x > 0` |
+| `I_ν` | `besselIr_asymptotic` (`Section74`): explicit, `χ(ℓ) ≤ ℓ + 1` by `olverChi_le_add_one` | real `ν`, `x > 0`, `ℓ ≥ 1` |
+| complex `z` | `dlmf_10_17_14` + `dlmf_10_17_15_row1/2/3`, `dlmf_10_40_11` + `dlmf_10_40_12` | complex `ν`, `z` |
+| spherical Bessel functions | §10.49: finite sums, no error term | everywhere |
+| recurrence relations | 10.6.1, 10.29.1 (exact); Miller's algorithm converges: `dlmf_10_74_iv_J`, `dlmf_10_74_iv_I` | integer orders |
+
+**Not usable as they stand:** the expansions for large order. The constants in §10.19 (Debye), §10.20 (Airy type) and §10.41 (uniform,
+modified functions; also 10.41.12–13) are existential, and so are those of the Kelvin expansions of §10.67–10.69. For Kelvin functions
+explicit constants follow easily (T7); for large order they are real work (T9).
+
+### Methods not planned
+
+- **Integration of the differential equation (§10.74(ii)).** As for the Airy functions: it needs a validated ODE solver.
+- **Quadrature (iii).** Its error bounds are weaker than those of the series and expansions.
+- **Continued fractions (v)** give only ratios (`dlmf_10_10_1`, `dlmf_10_10_2`, `dlmf_10_33_1`, `dlmf_10_33_2`), and the theorems are convergence
+  statements without a rate. The ratios are the same as those from Miller's algorithm.
+
+### Step 1: `J_n`, `Y_n`, `I_n`, `K_n`, integer order `n`, real `x`
+
+`w` is the working precision. The number of bits which the Hankel expansion can give is about `2x/ln 2 ≈ 2.885x` (smallest term near
+`ℓ = 2x`, measured with mpmath at `n = 0`: 60.7 bits at `x = 20`, 581.7 at `x = 200`).
+
+- **Series region.** For a dyadic `x` the sums are formed exactly by binary splitting (`AzNat/HypSplit`), term ratio
+  `∓x²/(4(k+1)(n+k+1))`; the prefactor `(x/2)ⁿ/n!` is rational.
+  - Cancellation: none for `I_n`; at most about `x/ln 2` bits for `J_n` (measured: 68 bits at `n = 0`, `x = 50`; less for larger `n`);
+    at most about `2x/ln 2` bits for `K_n`. With `x < w/2.885` this is at most `w/2`, resp. `w`, guard bits.
+  - `Y_n`, `K_n` need `ln(x/2)`, `γ`, `π` and a second sum with `H_k + H_{n+k}`. The harmonic numbers can be carried in the binary splitting
+    (T2). For negative `n`: `J_{−n} = (−1)ⁿJ_n`, `K_{−n} = K_n`.
+- **Hankel region.** Ingredients: `sin`, `cos` of `x − (½n + ¼)π`, `exp`, `√`, `π`; the coefficients `a_k(n)` are rational, with a two-term
+  recurrence, so the sums can again be formed exactly. `ω = x − (½n + ¼)π` reduces to `sinCos x` and signs with `√2`; no reduction of an
+  enclosure is needed.
+  - The sum itself cancels when `x` is not large against `n²`: for `n = 50`, `x = 50` the largest term has 30 bits and only 114 of the
+    144 bits are attainable; for `n = 50`, `x = 20` the expansion is useless.
+- **The gap: large `n` and `x` larger than about `w/2.885` but smaller than about `n²`.** The series still works, with up to `x/ln 2` guard
+  bits. The alternative costs `O(n)` operations at precision `w + O(log n)`:
+  - `x > n`: `J`, `Y` by forward recurrence from the orders `0`, `1` (Hankel region); it is stable there;
+  - `x < n`: `Y_n`, `K_n` forward; `J_n`, `I_n` backward (Miller, normalized by 10.12.4 or 10.35.5, or by one known value).
+  - `J_n = R·J_0 + S·J_1` with exact rational `R`, `S` (Lommel polynomials) is exact but cancels for `n > x`.
+  - Which one is faster must be measured. For very large `n` only expansions for large order remain (T9).
+- **Columns.** `J_0, …, J_n` together (`besselJSeq`): Miller's algorithm, `O(n)`. This is the use case of the section "Future: Olver's algorithm".
+  For a certified version the exact formula of `millerZ` gives the error: the computed column before normalization is a multiple of
+  `J_k − (J_{N+1}/Y_{N+1})Y_k`.
+- **Zeros of `J_n`, `Y_n` near `x`:** only the relative precision suffers; the Ziv loop raises `w`.
+
+### Step 2: other orders
+
+- **Rational or float order `ν`.** `J_ν`, `I_ν`: the same series with the prefactor `(x/2)^ν/Γ(ν + 1)` (`powRat`, `gammaRat`, `1/Γ` exist); `x > 0` only.
+  Hankel region: the same theorems (`ν > −½`; other `ν` by the recurrence relations or 10.4.6).
+- `Y_ν`, `K_ν` for non-integer `ν` near an integer: 10.2.3 and 10.27.4 divide by `sin(νπ)` and lose about `−lg|ν − n|` bits. The distance is known exactly, so the
+  guard bits can be chosen in advance.
+- **Half odd integers**: closed forms (§10.49), so the exact finite sum should be used, not the series.
+- `H^{(1)}_ν`, `H^{(2)}_ν` of real arguments: the pair `(J_ν, Y_ν)`, one complex result.
+- Derivatives: 10.6.2, 10.29.2 (two evaluations).
+
+### Step 3: spherical Bessel functions, Kelvin functions
+
+- `𝗃_n`, `𝗒_n`, `𝗂⁽¹⁾_n`, `𝗂⁽²⁾_n`, `𝗄_n`: `sin x`, `cos x` or `e^{±x}` times exact rational functions. For small `x` the closed form of `𝗃_n`, `𝗂⁽¹⁾_n` cancels
+  (they are of order `xⁿ`); use the series there.
+- `ber_n`, `bei_n`: real and imaginary part of the series at `z² = ∓ix²`, exact over Gaussian rationals; `ker_n`, `kei_n` as `K_n`. For large `x`:
+  10.67.1–8 with explicit constants (T7).
+
+### Step 4: zeros
+
+- `j_{ν,m}`, `y_{ν,m}` are the points where `θ_ν = (m − ½)π`, `(m − 1)π` (`dlmf_10_21_i_J`, `dlmf_10_21_i_Y`).
+- **Certified index without the deferred remainder claims of §10.18(iii).** If `P > 0` on `[x, ∞)` then `θ_ν(x) = x − (½ν + ¼)π + arctan(Q/P)`, because the
+  right side is a continuous phase with the right limit at `∞` (the argument of `isPhaseAt_arg`, `Section68Phase`). `P > 0` follows from
+  `dlmf_10_17_iii_even`, and `P`, `Q` have brackets. For small `x`: count sign changes using the interlacing 10.21.2–3.
+- Start from McMahon's expansions (10.21.19) or 10.21.41; then interval Newton as for `psiZero`. DLMF's advice, "to ensure that no zeros are
+  overlooked … the phase principle", is exactly this index.
+- Zeros of the Kelvin functions: `kelvin_zeros_ber`, … give the index (`ν ≥ 0`).
+
+### Step 5: complex arguments
+
+The brackets for complex `z` are in the table; `AzComplexBigExpFloat` has `exp`, `ln`, powers and `Γ`. The new difficulty is the choice of the
+sector in 10.17.15 and 10.40.12, and the Stokes phenomenon near the negative axis. DLMF's remark on §10.69 is a warning: the exponentially
+small terms must be included only where they belong (`docs/dlmf_errata.md`).
+
+### Fuel and the `ZivSpec` sets
+
+See `docs/open_problems.md`, 1.20 and 2.8.
+
+- `𝗃_n(x)`, `𝗒_n(x)`, `𝗂_n(x)`, `𝗄_n(x)` at rational `x ≠ 0`: fuel-free, by Lindemann–Weierstrass (a short proof, T5). `J_{n+½}(x)` etc. contain `√(2/(πx))` in addition:
+  from the vendored Schanuel theorem.
+- `J_n(x)`, `I_n(x)`, the ratios `J_{ν+1}/J_ν`, and the zeros `j_{ν,m}` for rational `ν`: transcendental by Siegel's theorem, **not formalized** (2.8). This is the
+  most useful theorem to formalize for this chapter.
+- `Y_n(x)`, `K_n(x)`, and `J_ν(x)` for other rational `ν`: open to our knowledge; fuel.
+
+### Special values (to be confirmed by the user before step 1)
+
+Proposed: NaN for NaN; `J_0(0) = I_0(0) = 1` exactly, `J_n(0) = I_n(0) = 0`, `n ≠ 0`; `Y_n(+0) = −∞`, `K_n(+0) = +∞`; `J_n(±∞) = Y_n(+∞) = K_n(+∞) = 0`,
+`I_n(+∞) = +∞`; `x < 0`: parity for `J_n`, `I_n`, NaN for `Y_n`, `K_n` and for non-integer orders.
+
+### Theory still to write
+
+| Item | Content |
+|---|---|
+| T1 | implementation equivalences of the series: binary splitting = partial sum |
+| T2 | binary splitting with harmonic numbers for `∑ (H_k + H_{n+k})u^k/(k!(n+k)!)`, and its equivalence |
+| T3 | rational recurrence for `a_k(ν)`; `P`, `Q` brackets from `dlmf_10_17_iii_even/odd` for an implementation |
+| T4 | propagation of enclosures through the recurrence relations (both directions), and an explicit error bound for Miller's algorithm |
+| T5 | non-dyadicity of the spherical Bessel functions at rational arguments |
+| T6 | the index certificate for zeros: `P > 0` on `[x, ∞)` gives `θ_ν(x)` |
+| T7 | explicit constants for the Kelvin expansions, from `dlmf_10_40_11`, `dlmf_10_40_12` at `ph z = ¼π`, `−¾π` |
+| T8 | Siegel's theorem for the Bessel functions (large; optional) |
+| T9 | explicit constants for one expansion for large order (large; only if timings ask for it). First candidate: 10.41.4 (`K_ν`), whose proof has no matching of constants |
+
+### Order
+
+1. `J_n`, `I_n`: series, Hankel region (T1, T3). 2. `Y_n`, `K_n` (T2). 3. Spherical functions (T5). 4. Large `n` (T4), after timings.
+5. Rational and float orders. 6. Zeros (T6). 7. Kelvin functions (T7). 8. Complex arguments. Wrappers for bounded `AzFloat` with each step; pause before
+timings.

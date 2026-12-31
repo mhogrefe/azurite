@@ -212,6 +212,24 @@ def checkBigExponentFloatBetaRational : String → Verdict :=
 def checkBigExponentFloatBetaFloatRational : String → Verdict :=
   withBigExponentFloatNames checkFloatBetaFloatRational
 
+def checkBigExponentFloatLnBeta : String → Verdict :=
+  withBigExponentFloatNames checkFloatLnBeta
+
+def checkBigExponentFloatLnBetaRational : String → Verdict :=
+  withBigExponentFloatNames checkFloatLnBetaRational
+
+def checkBigExponentFloatLnBetaFloatRational : String → Verdict :=
+  withBigExponentFloatNames checkFloatLnBetaFloatRational
+
+def checkBigExponentFloatLnAbsBeta : String → Verdict :=
+  withBigExponentFloatNames checkFloatLnAbsBeta
+
+def checkBigExponentFloatLnAbsBetaRational : String → Verdict :=
+  withBigExponentFloatNames checkFloatLnAbsBetaRational
+
+def checkBigExponentFloatLnAbsBetaFloatRational : String → Verdict :=
+  withBigExponentFloatNames checkFloatLnAbsBetaFloatRational
+
 def checkBigExponentFloatHypot : String → Verdict := withBigExponentFloatNames checkFloatHypot
 
 def checkBigExponentFloatHypotFloatRational : String → Verdict :=

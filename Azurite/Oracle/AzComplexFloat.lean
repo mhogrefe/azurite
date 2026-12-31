@@ -13,6 +13,7 @@ import Azurite.AzComplexBigExpFloat.SinhCosh
 import Azurite.AzComplexFloat.Agm
 import Azurite.AzComplexFloat.Arith
 import Azurite.AzComplexFloat.Beta
+import Azurite.AzComplexFloat.LnBeta
 import Azurite.AzComplexFloat.Cis
 import Azurite.AzComplexFloat.Compound
 import Azurite.AzComplexFloat.Digamma
@@ -744,6 +745,20 @@ def complexFloatExponentialTable : List (ComplexOp complexFloatKind) := [
   complexRatOp ["beta_complex_float_gaussian_rational"] AzComplexFloat.betaFloatGaussianRatPrecRound,
   complexOp ["beta_gaussian_rational"] [.gaussianRational, .gaussianRational] fun
     | [.gaussianRational z, .gaussianRational w] => some (AzComplexFloat.betaGaussianRatPrecRound z w) | _ => none,
+  binaryOpC ["ln_beta"] AzComplexFloat.lnBetaPrecRound,
+  complexRatOp ["ln_beta_complex_float_gaussian_rational"]
+    AzComplexFloat.lnBetaFloatGaussianRatPrecRound,
+  complexOp ["ln_beta_gaussian_rational"] [.gaussianRational, .gaussianRational] fun
+    | [.gaussianRational z, .gaussianRational w] => some (AzComplexFloat.lnBetaGaussianRatPrecRound z w)
+    | _ => none,
+  realOp ["ln_abs_beta"] [.complex, .complex] fun
+    | [.complex z, .complex w] => some (AzComplexFloat.lnAbsBetaPrecRound z w) | _ => none,
+  realOp ["ln_abs_beta_complex_float_gaussian_rational"] [.complex, .gaussianRational] fun
+    | [.complex z, .gaussianRational w] => some (AzComplexFloat.lnAbsBetaFloatGaussianRatPrecRound z w)
+    | _ => none,
+  realOp ["ln_abs_beta_gaussian_rational"] [.gaussianRational, .gaussianRational] fun
+    | [.gaussianRational z, .gaussianRational w] => some (AzComplexFloat.lnAbsBetaGaussianRatPrecRound z w)
+    | _ => none,
   unaryOp ["digamma"] AzComplexFloat.digammaPrecRound,
   ratOp ["digamma_gaussian_rational"] AzComplexFloat.digammaGaussianRatPrecRound,
   unaryOp ["gudermannian"] AzComplexFloat.gdPrecRound,
@@ -1046,6 +1061,20 @@ def complexBigExponentFloatExponentialTable : List (ComplexOp complexBigExponent
   complexRatOp ["beta_complex_big_exponent_float_gaussian_rational"] AzComplexBigExpFloat.betaFloatGaussianRatPrecRound,
   complexOp ["beta_gaussian_rational"] [.gaussianRational, .gaussianRational] fun
     | [.gaussianRational z, .gaussianRational w] => some (AzComplexBigExpFloat.betaGaussianRatPrecRound z w) | _ => none,
+  binaryOpC ["ln_beta"] AzComplexBigExpFloat.lnBetaPrecRound,
+  complexRatOp ["ln_beta_complex_big_exponent_float_gaussian_rational"]
+    AzComplexBigExpFloat.lnBetaFloatGaussianRatPrecRound,
+  complexOp ["ln_beta_gaussian_rational"] [.gaussianRational, .gaussianRational] fun
+    | [.gaussianRational z, .gaussianRational w] => some (AzComplexBigExpFloat.lnBetaGaussianRatPrecRound z w)
+    | _ => none,
+  realOp ["ln_abs_beta"] [.complex, .complex] fun
+    | [.complex z, .complex w] => some (AzComplexBigExpFloat.lnAbsBetaPrecRound z w) | _ => none,
+  realOp ["ln_abs_beta_complex_big_exponent_float_gaussian_rational"] [.complex, .gaussianRational] fun
+    | [.complex z, .gaussianRational w] => some (AzComplexBigExpFloat.lnAbsBetaFloatGaussianRatPrecRound z w)
+    | _ => none,
+  realOp ["ln_abs_beta_gaussian_rational"] [.gaussianRational, .gaussianRational] fun
+    | [.gaussianRational z, .gaussianRational w] => some (AzComplexBigExpFloat.lnAbsBetaGaussianRatPrecRound z w)
+    | _ => none,
   unaryOp ["digamma"] AzComplexBigExpFloat.digammaPrecRound,
   ratOp ["digamma_gaussian_rational"] AzComplexBigExpFloat.digammaGaussianRatPrecRound,
   unaryOp ["gudermannian"] AzComplexBigExpFloat.gdPrecRound,

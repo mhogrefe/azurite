@@ -49,6 +49,8 @@ import Azurite.AzBigExpFloat.SqrtRat
 import Azurite.AzBigExpFloat.Agm
 import Azurite.AzBigExpFloat.BetaFloatRat
 import Azurite.AzBigExpFloat.BetaRat
+import Azurite.AzBigExpFloat.LnBeta
+import Azurite.AzBigExpFloat.LnBetaRat
 import Azurite.AzBigExpFloat.Ln
 import Azurite.AzBigExpFloat.LambertW
 import Azurite.AzBigExpFloat.TreeT
@@ -284,6 +286,13 @@ class FloatDialect where
   betaFloatRatPrecRound (x : F) (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
   betaPrecRound (x y : F) (p : Nat) (mode : RoundingMode) : F × Ordering
   betaRatPrecRound (q₁ q₂ : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
+  lnAbsBetaFloatRatPrecRound (x : F) (q : AzRat) (p : Nat) (mode : RoundingMode) :
+    (F × Ordering) × Bool
+  lnAbsBetaPrecRound (x y : F) (p : Nat) (mode : RoundingMode) : (F × Ordering) × Bool
+  lnAbsBetaRatPrecRound (q₁ q₂ : AzRat) (p : Nat) (mode : RoundingMode) : (F × Ordering) × Bool
+  lnBetaFloatRatPrecRound (x : F) (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
+  lnBetaPrecRound (x y : F) (p : Nat) (mode : RoundingMode) : F × Ordering
+  lnBetaRatPrecRound (q₁ q₂ : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
   agmPrecRound (x y : F) (p : Nat) (mode : RoundingMode) : F × Ordering
   agmRatPrecRound (q₁ q₂ : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
   asecPiPrecRound (x : F) (p : Nat) (mode : RoundingMode) : F × Ordering
@@ -571,6 +580,12 @@ instance (priority := low) floatDialect : FloatDialect where
   betaFloatRatPrecRound := AzFloat.betaFloatRatPrecRound
   betaPrecRound := AzFloat.betaPrecRound
   betaRatPrecRound := AzFloat.betaRatPrecRound
+  lnAbsBetaFloatRatPrecRound := AzFloat.lnAbsBetaFloatRatPrecRound
+  lnAbsBetaPrecRound := AzFloat.lnAbsBetaPrecRound
+  lnAbsBetaRatPrecRound := AzFloat.lnAbsBetaRatPrecRound
+  lnBetaFloatRatPrecRound := AzFloat.lnBetaFloatRatPrecRound
+  lnBetaPrecRound := AzFloat.lnBetaPrecRound
+  lnBetaRatPrecRound := AzFloat.lnBetaRatPrecRound
   agmPrecRound := AzFloat.agmPrecRound
   agmRatPrecRound := AzFloat.agmRatPrecRound
   asecPiPrecRound := AzFloat.asecPiPrecRound
@@ -895,6 +910,12 @@ def exactPrecision (x y : AzBigExpFloat) : Nat :=
   betaFloatRatPrecRound := AzBigExpFloat.betaFloatRatPrecRound
   betaPrecRound := AzBigExpFloat.betaPrecRound
   betaRatPrecRound := AzBigExpFloat.betaRatPrecRound
+  lnAbsBetaFloatRatPrecRound := AzBigExpFloat.lnAbsBetaFloatRatPrecRound
+  lnAbsBetaPrecRound := AzBigExpFloat.lnAbsBetaPrecRound
+  lnAbsBetaRatPrecRound := AzBigExpFloat.lnAbsBetaRatPrecRound
+  lnBetaFloatRatPrecRound := AzBigExpFloat.lnBetaFloatRatPrecRound
+  lnBetaPrecRound := AzBigExpFloat.lnBetaPrecRound
+  lnBetaRatPrecRound := AzBigExpFloat.lnBetaRatPrecRound
   agmPrecRound := AzBigExpFloat.agmPrecRound
   agmRatPrecRound := AzBigExpFloat.agmRatPrecRound
   asecPiPrecRound := AzBigExpFloat.asecPiPrecRound
@@ -2205,6 +2226,74 @@ def checkFloatBetaFloatRational : String → Verdict :=
 against `AzFloat.betaRatPrecRound`. -/
 def checkFloatBetaRational : String → Verdict :=
   checkFloatRationalPairWith "beta_rational_prec" FloatDialect.betaRatPrecRound
+
+/-- `Float`'s `ln_beta` family, against `AzFloat.lnBetaPrecRound`. -/
+def checkFloatLnBeta : String → Verdict :=
+  checkFloatAgmWith "ln_beta" parseFloat maxPrec FloatDialect.lnBetaPrecRound (plain := "ln_beta")
+
+/-- `Float`'s `ln_beta_float_rational` family and `ln_beta` with a `Rational`, against
+`AzFloat.lnBetaFloatRatPrecRound`; the default precision is `x`'s. -/
+def checkFloatLnBetaFloatRational : String → Verdict :=
+  checkFloatAgmWith "ln_beta_float_rational" parseAzRat (fun x _ => precOf x)
+    FloatDialect.lnBetaFloatRatPrecRound (plain := "ln_beta")
+
+/-- `Float::ln_beta_rational_prec[_round][_val_ref|_ref_val|_ref_ref](x, y, p[, rm]) = (r, o)`,
+against `AzFloat.lnBetaRatPrecRound`. -/
+def checkFloatLnBetaRational : String → Verdict :=
+  checkFloatRationalPairWith "ln_beta_rational_prec" FloatDialect.lnBetaRatPrecRound
+
+/-- The line without the sign that it prints, which is its only `true` or `false`, and the sign:
+`(r, s, o)` becomes `(r, o)`, `(r, s)` becomes `r`, and for the assignments, `(s, o)` becomes `o` and
+` = s;` becomes `;`. -/
+def withoutSign (line : String) : Option (String × Bool) :=
+  [true, false].findSome? fun s =>
+    match line.splitOn s!"{s}" with
+    | [a, b] =>
+      let drop (n : Nat) (t : String) := dropRightChars t n
+      if a.endsWith ", " && b.startsWith ", " then some (a ++ dropChars b 2, s)
+      else if a.endsWith "= (" && b.startsWith ", " then
+        match (dropChars b 2).splitOn ");" with
+        | [o, rest] => some (drop 1 a ++ o ++ ";" ++ rest, s)
+        | _ => none
+      else if a.endsWith " = " && b.startsWith ";" then some (drop 3 a ++ b, s)
+      else if a.endsWith ", " && b == ")" then
+        match a.splitOn " = (" with
+        | [l, r] => some (l ++ " = " ++ drop 2 r, s)
+        | _ => none
+      else none
+    | _ => none
+
+/-- Checks a line that prints a sign with `check`, which reads the line without it. If Azurite's sign
+is a different one, `f` returns a result that disagrees with every line. -/
+def checkSigned {α β : Type} (check : (α → β → Nat → RoundingMode → Fl × Ordering) → String → Verdict)
+    (f : α → β → Nat → RoundingMode → (Fl × Ordering) × Bool) (line : String) : Verdict := do
+  let some (line, printed) := withoutSign line | fail "the sign is not printed"
+  let marked := fun x y p mode =>
+    let (r, s) := f x y p mode
+    if s == printed then r else (r.1, if r.2 == .eq then .lt else r.2.swap)
+  match check marked line with
+  | .ok v => .ok v
+  | e =>
+    match check (fun x y p mode => (f x y p mode).1) line with
+    | .ok _ => disagree s!"Azurite computed the sign {!printed}, Malachite printed {printed}"
+    | _ => e
+
+/-- `Float`'s `ln_abs_beta` family, against `AzFloat.lnAbsBetaPrecRound`, with the sign. -/
+def checkFloatLnAbsBeta : String → Verdict :=
+  checkSigned (fun f => checkFloatAgmWith "ln_abs_beta" parseFloat maxPrec f (plain := "ln_abs_beta"))
+    FloatDialect.lnAbsBetaPrecRound
+
+/-- `Float`'s `ln_abs_beta_float_rational` family and `ln_abs_beta` with a `Rational`, against
+`AzFloat.lnAbsBetaFloatRatPrecRound`, with the sign. -/
+def checkFloatLnAbsBetaFloatRational : String → Verdict :=
+  checkSigned (fun f => checkFloatAgmWith "ln_abs_beta_float_rational" parseAzRat
+    (fun x _ => precOf x) f (plain := "ln_abs_beta")) FloatDialect.lnAbsBetaFloatRatPrecRound
+
+/-- `Float`'s `ln_abs_beta_rational_prec` family, against `AzFloat.lnAbsBetaRatPrecRound`, with the
+sign. -/
+def checkFloatLnAbsBetaRational : String → Verdict :=
+  checkSigned (checkFloatRationalPairWith "ln_abs_beta_rational_prec")
+    FloatDialect.lnAbsBetaRatPrecRound
 
 /-! ### The hypotenuse -/
 

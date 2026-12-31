@@ -35,8 +35,8 @@ For `d²W/dξ² = (u²/(4ξ) + (ν² − 1)/(4ξ²) + ψ(ξ)/ξ) W` (2.8.24) on 
 * 2.8.33–2.8.34 (`envJ`, `envY`, `envJ_envY_continuous`): the envelopes are continuous, given
   `J_ν(X) + Y_ν(X) = 0` (2.8.32) with `J_ν(X) ≥ 0`.
 
-Not formalized: the error terms of 2.8.25–2.8.26, 2.8.29–2.8.30, 2.8.35–2.8.36 (Olver, Ch. 12),
-which need the theory of Bessel functions (DLMF Ch. 10), and the existence of `X_ν` (2.8.32).
+The solutions with the error terms of 2.8.25–2.8.26, 2.8.29–2.8.30, 2.8.35–2.8.36 are in `Section8CaseIIIError`, `X_ν` (2.8.32) and
+the properties of the envelopes in `Section8BesselEnv`; both use the theory of Bessel functions of Chapter 10.
 -/
 
 open Filter Topology Set MeasureTheory intervalIntegral
