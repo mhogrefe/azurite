@@ -125,3 +125,16 @@ private def tiny (n : Nat) (s : String) : Bool :=
 #guard D (polygammaRatPrecRoundFuel 0 4 (Q "1/6") 53 .Nearest) == ("-186635.71324994706", .lt)
 #guard D (polygammaRatPrecRoundFuel 3 1 (Q "1/3") 53 .Nearest) == ("10.095597125427094", .gt)
 #guard polygammaRatPrecRoundFuel (lnGammaFuel 53) 2 (Q "1/3") 53 .Nearest == P 2 "1/3" 53
+
+/-! Next to a pole, as for floats -/
+
+/-- `k + c/2^8000`. -/
+private def near (k c : Int) : String := toString (k * 2 ^ 8000 + c) ++ "/" ++ toString ((2 : Int) ^ 8000)
+/-- A result times `2^j`. -/
+private def DS (r : AzBigExpFloat × Ordering) (j : Int) : String × Ordering := D (r.1 <<< AzInt.ofInt j, r.2)
+
+#guard DS (P 1 (near (-3) 1) 53) (-16000) == ("1.0", .lt)
+#guard DS (P 2 (near (-3) 1) 53) (-24000) == ("-2.0", .gt)
+-- `ψ″(−3 + ε/3) ≈ −54/ε³`, `ψ′(ε/3) ≈ 9/ε²`
+#guard DS (P 2 (toString (1 - 9 * (2 : Int) ^ 8000) ++ "/" ++ toString (3 * (2 : Int) ^ 8000)) 53) (-24000) == ("-54.0", .gt)
+#guard DS (P 1 ("1/" ++ toString (3 * (2 : Int) ^ 8000)) 53) (-16000) == ("9.0", .lt)

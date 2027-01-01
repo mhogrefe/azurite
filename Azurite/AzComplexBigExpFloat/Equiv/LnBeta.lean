@@ -255,10 +255,8 @@ theorem lnBetaPart_cases (im : Bool) (a b : AzComplexBigExpFloat) (p : ℕ) [NeZ
   have hpb : (b.im.isZero && isPoleF b.re) = true ↔ CSpec.IsPole ⟨u, v⟩ := by
     rw [Bool.and_eq_true, isZero_iff_coe hv, isPoleF_iff hu]
     rfl
-  have hsr := toVal_exactAdd_coe hx hu
-  have hsi := toVal_exactAdd_coe hy hv
-  have hps : ((exactAdd a.im b.im).isZero && isPoleF (exactAdd a.re b.re)) = true ↔ CSpec.IsPole (⟨x, y⟩ + ⟨u, v⟩) := by
-    rw [Bool.and_eq_true, isZero_iff_coe hsi, isPoleF_iff hsr]
+  have hps : (isZeroSum [a.im, b.im] && isPoleSum a.re b.re) = true ↔ CSpec.IsPole (⟨x, y⟩ + ⟨u, v⟩) := by
+    rw [Bool.and_eq_true, isZeroSum_iff (listV_pair hy hv), isPoleSum_iff hx hu]
     rfl
   by_cases hpole : ((a.im.isZero && isPoleF a.re) || (b.im.isZero && isPoleF b.re)) = true
   · left
@@ -273,7 +271,7 @@ theorem lnBetaPart_cases (im : Bool) (a b : AzComplexBigExpFloat) (p : ℕ) [NeZ
     rw [e, e2]
     cases im <;> rfl
   have hnp : ¬(CSpec.IsPole ⟨x, y⟩ ∨ CSpec.IsPole ⟨u, v⟩) := fun hc => hpole (by rw [Bool.or_eq_true, hpa, hpb]; exact hc)
-  by_cases hsum : ((exactAdd a.im b.im).isZero && isPoleF (exactAdd a.re b.re)) = true
+  by_cases hsum : (isZeroSum [a.im, b.im] && isPoleSum a.re b.re) = true
   · left
     intro fuel
     have e : lnBetaPart im fuel a b p mode = if im = true then (AzBigExpFloat.nan, Ordering.eq) else (.infinity false, .eq) := by
@@ -296,7 +294,7 @@ theorem lnBetaPart_cases (im : Bool) (a b : AzComplexBigExpFloat) (p : ℕ) [NeZ
   have c1 : y = 0 → 0 < x ∨ (x < 0 ∧ ∀ k : ℤ, x ≠ k) := fun h0 => nonpole_cases fun hc => hnp.1 ⟨h0, hc⟩
   have c2 : v = 0 → 0 < u ∨ (u < 0 ∧ ∀ k : ℤ, u ≠ k) := fun h0 => nonpole_cases fun hc => hnp.2 ⟨h0, hc⟩
   have c3 : y + v = 0 → 0 < x + u ∨ (x + u < 0 ∧ ∀ k : ℤ, x + u ≠ k) := fun h0 => nonpole_cases fun hc => hsum (by
-    rw [Bool.and_eq_true, isZero_iff_coe hsi, isPoleF_iff hsr]
+    rw [Bool.and_eq_true, isZeroSum_iff (listV_pair hy hv), isPoleSum_iff hx hu]
     exact ⟨h0, hc⟩)
   by_cases haxis : (a.im.isZero && b.im.isZero) = true
   · have haxis' := haxis
@@ -320,21 +318,21 @@ theorem lnBetaPart_cases (im : Bool) (a b : AzComplexBigExpFloat) (p : ℕ) [NeZ
     · left
       intro fuel
       have e : lnBetaPart true fuel a b p mode
-          = piIntPrecRound (axisK a.re + axisK b.re - axisK (exactAdd a.re b.re)) p mode := by
+          = piIntPrecRound (axisK a.re + axisK b.re - axisKSum a.re b.re) p mode := by
         unfold lnBetaPart
         rw [hfin0, ite_eq_right (by simp), ite_eq_right hpole, ite_eq_right hsum, ite_eq_left haxis, ite_eq_left rfl]
-      rw [e, hpart, piIntPrecRound_eq, AzInt.toInt_sub, AzInt.toInt_add, axisK_spec hx k1, axisK_spec hu k2, axisK_spec hsr k3, hLr]
+      rw [e, hpart, piIntPrecRound_eq, AzInt.toInt_sub, AzInt.toInt_add, axisK_spec hx k1, axisK_spec hu k2, (show _ = axisKv (x + u) from axisKSum_spec hx hu k3), hLr]
       rfl
   have hnr : ¬(y = 0 ∧ v = 0) := fun hc => haxis (by
     rw [Bool.and_eq_true, isZero_iff_coe hy, isZero_iff_coe hv]
     exact hc)
-  by_cases hconj : (im && (exactAdd a.im b.im).isZero && !lt a.re b.re && !lt b.re a.re) = true
+  by_cases hconj : (im && isZeroSum [a.im, b.im] && !lt a.re b.re && !lt b.re a.re) = true
   · left
     intro fuel
-    have e : lnBetaPart im fuel a b p mode = piIntPrecRound (-axisK (exactAdd a.re b.re)) p mode := by
+    have e : lnBetaPart im fuel a b p mode = piIntPrecRound (-axisKSum a.re b.re) p mode := by
       unfold lnBetaPart
       rw [hfin0, ite_eq_right (by simp), ite_eq_right hpole, ite_eq_right hsum, ite_eq_right haxis, ite_eq_left hconj]
-    rw [Bool.and_eq_true, Bool.and_eq_true, Bool.and_eq_true, isZero_iff_coe hsi, Bool.not_eq_true', Bool.not_eq_true'] at hconj
+    rw [Bool.and_eq_true, Bool.and_eq_true, Bool.and_eq_true, isZeroSum_iff (listV_pair hy hv), Bool.not_eq_true', Bool.not_eq_true'] at hconj
     obtain ⟨⟨⟨him, hs0⟩, hl1⟩, hl2⟩ := hconj
     subst him
     have hxu : u = x := by
@@ -352,7 +350,7 @@ theorem lnBetaPart_cases (im : Bool) (a b : AzComplexBigExpFloat) (p : ℕ) [NeZ
       rw [hL, hvy, hxu]
       rw [hxu] at k3
       simpa [partC] using lnBetaC_conj_im hy0 k3
-    rw [e, hpart, piIntPrecRound_eq, AzInt.toInt_neg, axisK_spec hsr k3, hLi]
+    rw [e, hpart, piIntPrecRound_eq, AzInt.toInt_neg, (show _ = axisKv (x + u) from axisKSum_spec hx hu k3), hLi]
   by_cases hunit : (!im && lnBetaUnit a.re a.im b.re b.im) = true
   · left
     intro fuel
@@ -366,12 +364,26 @@ theorem lnBetaPart_cases (im : Bool) (a b : AzComplexBigExpFloat) (p : ℕ) [NeZ
     have e2 : partC false L = 0 := by
       simpa [partC] using lnBetaUnit_spec hx hy hu hv hnr hun
     rw [e, hpart, e2, EReal.coe_zero, roundVal_zero]
+  cases hG : lnBetaGap? im a.re a.im b.re b.im p mode with
+  | some r =>
+    left
+    intro fuel
+    have e : lnBetaPart im fuel a b p mode = r := by
+      unfold lnBetaPart
+      rw [hfin0, ite_eq_right (by simp), ite_eq_right hpole, ite_eq_right hsum, ite_eq_right haxis, ite_eq_right hconj,
+        ite_eq_right hunit, hG, tryOr_some]
+    rw [e, hpart]
+    unfold lnBetaGap? at hG
+    split at hG
+    · exact boxAttempt_eq (fun w q hw hq => clbetaSum_spec hx hy hu hv c1 c2 c3 hw hq) hG
+    · cases hG
+  | none =>
   right
   right
   refine ⟨L, hpart, fun fuel => ?_, fun w q hw hq => clbetaBox_spec hx hy hu hv c1 c2 c3 hw hq, clbetaBox_conv hx hy hu hv c1 c2 c3⟩
   unfold lnBetaPart
   rw [hfin0, ite_eq_right (by simp), ite_eq_right hpole, ite_eq_right hsum, ite_eq_right haxis, ite_eq_right hconj,
-    ite_eq_right hunit]
+    ite_eq_right hunit, hG, tryOr_none]
 
 /-- **A part of `ln B(a, b)` is the correctly rounded part of `CSpec.lnBeta`, or `NaN` if the fuel runs out.** -/
 theorem lnBetaPart_eq_or (im : Bool) (fuel : ℕ) (a b : AzComplexBigExpFloat) (p : ℕ) [NeZero p] (mode : RoundingMode) :

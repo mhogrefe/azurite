@@ -219,7 +219,7 @@ theorem angLap_real {lam : ℝ} (h0 : 0 < lam) (h1 : lam < 1) : IsLogExp (angLap
         push_cast at h4 ⊢
         linear_combination h4
       have hhalf : cexp (L / 2) = ((√ν : ℝ) : ℂ) := by
-        
+
         have e : L / 2 = ((L.re * (1 / 2) : ℝ) : ℂ) := by conv_lhs => rw [hLr]
                                                           push_cast; ring
         rw [e, Real.sqrt_eq_rpow, hν, ← Real.exp_mul, ofReal_exp]

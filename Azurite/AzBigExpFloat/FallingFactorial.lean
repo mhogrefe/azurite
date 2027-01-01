@@ -29,23 +29,18 @@ number `n`, rounded to precision `p` in `mode`, with the comparison against the 
   for cheap products, the loop at a cost independent of `n`.
 * **Special values**: `1` for `n = 0` at every `x` but `NaN`; for `n ≥ 1`, `+∞` at `+∞` and
   `(−1)ⁿ ∞` at `−∞`.
-* **Contract** (`Equiv/FallingFactorial.lean`): `fallingFactorialPrecRound_eq_or`,
-  `fallingFactorialRatPrecRound_eq_or` — correctly rounded, or `(nan, .eq)` when the fuel
-  runs out.
+* **Contract** (`Equiv/FallingFactorial.lean`): `fallingFactorialPrecRound_eq`,
+  `fallingFactorialRatPrecRound_eq` — correctly rounded.
 -/
 
 namespace Azurite.AzBigExpFloat
-
-/-- The result `r` of rounding `v` in the mode `−mode`, as the result of rounding `−v` in
-`mode`. -/
-def negRounded (r : AzBigExpFloat × Ordering) : AzBigExpFloat × Ordering := (-r.1, r.2.swap)
 
 /-- The falling factorial of a finite `x` (zero included) for `n ≥ 1`, with the fuel of the
 Ziv loop explicit. -/
 def fallingRealFuel (fuel : Nat) (x : AzBigExpFloat) (n p : Nat) (mode : RoundingMode) :
     AzBigExpFloat × Ordering :=
   if n % 2 = 0 then pochRealFuel fuel (-x) n p mode
-  else negRounded (pochRealFuel fuel (-x) n p (-mode))
+  else negResult (pochRealFuel fuel (-x) n p (-mode))
 
 /-- `x (x − 1) ⋯ (x − n + 1)` rounded to precision `p` with `mode`, and the comparison with
 the exact value (`(nan, .eq)` for `p = 0` unless the value is `0` or infinite, or if the fuel
@@ -78,7 +73,7 @@ the fuel runs out), with the fuel of the Ziv loop explicit. -/
 def fallingFactorialRatPrecRoundFuel (fuel : Nat) (q : AzRat) (n p : Nat)
     (mode : RoundingMode) : AzBigExpFloat × Ordering :=
   if n % 2 = 0 then pochhammerRatPrecRoundFuel fuel (-q) n p mode
-  else negRounded (pochhammerRatPrecRoundFuel fuel (-q) n p (-mode))
+  else negResult (pochhammerRatPrecRoundFuel fuel (-q) n p (-mode))
 
 /-- `q (q − 1) ⋯ (q − n + 1)` rounded to precision `p` with `mode`, and the comparison with
 the exact value: `fallingFactorialRatPrecRoundFuel` at the fuel `gammaFuel p`.  The

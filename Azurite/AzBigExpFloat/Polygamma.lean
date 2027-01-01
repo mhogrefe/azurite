@@ -10,6 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.AzBigExpFloat.PolygammaBracket
+public import Azurite.AzBigExpFloat.PolygammaNear
 public import Azurite.AzBigExpFloat.Equiv.PolygammaCertificate
 public import Azurite.AzBigExpFloat.Digamma
 
@@ -105,7 +106,8 @@ def polygammaLimPrecRoundFuel (fuel : Nat) (n : Nat) (x : AzBigExpFloat) (p : Na
         (if n % 2 = 1 then (infinity true, .eq) else (nan, .eq))
       else if hp : p = 0 then (nan, .eq)
       else
-        match polygammaTiny? n (finite s e q m hv) s e p mode with
+        match orTry (polygammaTiny? n (finite s e q m hv) s e p mode)
+            fun _ => polygammaNear? n (finite s e q m hv) p mode with
         | some r => r
         | none =>
           if hc : polygammaSpecial n (finite s e q m hv) = true then

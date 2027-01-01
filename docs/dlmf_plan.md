@@ -4020,7 +4020,7 @@ Method:
 | 7.17.2_5 | `inverfCoeff` (definition by the recursion), `dlmf_7_17_2_5` | `inverfD_eq` (`eq_zero_of_hasSum_zero`), `inverfC_rec`, `inverfCoeff_eq` |
 | 7.17.3–7.17.6 | `dlmf_7_17_3` (`x → 0+`, remainder `461u^{9/2}(1+\|v\|)⁴`), `inverfcU`, `inverfcV`, `inverfcA2`–`inverfcA4`; asymptotic nature `tendsto_inverfcU_mul` (`u(1+\|v\|) → 0`) | `inverfc_core`, `S_expansion`, `neg_log_erfc_growth`, `locate_of_neg_log_erfc` |
 
-### §7.18 Repeated Integrals of the Complementary Error Function (`Azurite/Texts/DLMF/Chapter7/Section18.lean`, `Section18CF.lean`) — DONE 2026-12-13 except 7.18.10–7.18.11 (DEFERRED: Kummer `U` and parabolic cylinder `U` undefined)
+### §7.18 Repeated Integrals of the Complementary Error Function (`Azurite/Texts/DLMF/Chapter7/Section18.lean`, `Section18CF.lean`) — DONE 2026-12-13 (7.18.10–7.18.11 on 2026-12-31, in §12.7)
 
 Method:
 - **Definition:** `ierfc n z` (integer index, junk below `−1`). For `n ≥ 0` it is `(2/√π)∫₀^∞ sⁿ/n! e^{−(z+s)²} ds`, which is 7.18.2 along the ray `t = z + s`.
@@ -4049,7 +4049,8 @@ Method:
 | 7.18.7 | `dlmf_7_18_7`, `ierfc_rec` | |
 | 7.18.8 | `dlmf_7_18_8` (`i⁻ⁿ` as `I ^ (−n)`), `ierfc_hermite` (`(−i)ⁿ` form) | |
 | 7.18.9 | `dlmf_7_18_9` (`n ≥ 0`), `dlmf_7_18_9_neg_one` | `iteratedDeriv_ierfcExp`, `ierfcExp_coeff_even`/`_odd` |
-| 7.18.10, 7.18.11 | DEFERRED | Kummer `U` (Ch. 13) and parabolic cylinder `U` (Ch. 12) undefined |
+| 7.18.10 | **`dlmf_7_18_10`** (`−½π < ph z ≤ ½π` or `z = 0`) | in `Chapter12/Section7Kummer.lean`, from 7.18.11 and 12.7.14 |
+| 7.18.11 | **`dlmf_7_18_11`** (every `z`) | in `Chapter12/Section7.lean` |
 | 7.18.12 | `hhFn`, `dlmf_7_18_12` | |
 | 7.18.13 | `dlmf_7_18_13`, `ierfcCFa`, `ierfc_ne_zero` | `hsCF_tendsto`, `cfZ_tendsto_inner`, `hsCF_exact` |
 | 7.18.14 | `dlmf_7_18_14`, `ierfcAsymp` | `ierfc_asymp_bound`, `ierfcAC_rec` |
@@ -5411,7 +5412,7 @@ Proof sources (Watson 1922 = 1944 pagination; scan at archive.org `treatiseonthe
 | 10.16.1 | **`dlmf_10_16_1`** (`z ∉ (−∞, 0]`) | series (`besselE_half_eq`, `besselE_neg_half_eq`); `(2/(πz))^{1/2} = √(2/π)/z^{1/2}` needs `ph z ≠ π` (`two_div_pi_cpow_half`); `Y_{±1/2}` from 10.2.3 |
 | 10.16.2 | **`dlmf_10_16_2`** (`z ∉ (−∞, 0]`) | from 10.16.1 |
 | Airy functions | pointer to §9.6(i)–(ii) (deferred with §9.6) | |
-| 10.16.3, 10.16.4 | DEFERRED | parabolic cylinder `W(a, x)` (§12.14) undefined |
+| 10.16.3, 10.16.4 | **`dlmf_10_16_3`**, **`dlmf_10_16_4`** (`Chapter12/Section14Bessel.lean`) | `z > 0`, done with §12.14 |
 | 10.16.5 | **`dlmf_10_16_5`** (`2ν ≠ −1, −2, …`, both signs) | `M(ν+½, 2ν+1, ·)` is undefined for `2ν + 1 ∈ {0, −1, …}`. Kummer's second transformation `Γ(ν+1)E_ν(z) = e^{−iz}M(ν+½, 2ν+1, 2iz)` (`gamma_mul_besselE_eq`) by uniqueness for `zy″ + py′ + zy = 0` among entire functions with `y(0) = 0` (`eq_zero_of_ode`: differentiate `n` times, all Taylor coefficients vanish since `p + n ≠ 0`); Kummer's equation 13.2.1 for the series (`kummer_pseries_ode`, `kmC`, `kmC_entire` by the ratio test) |
 | 10.16.6 | DEFERRED | Kummer's `U` (13.2.6), with 6.11.2, 7.11.5, 8.5.3 |
 | 10.16.7 | **`dlmf_10_16_7`** (`2ν ≠ −1, −2, …`, `z ≠ 0`; upper sign `ph z ≤ ½π`, lower sign `ph z > −½π`) | `M_{0,ν}` = `whittakerM` (13.14.2, from §8.5); the stated ranges are exactly where `(±2iz)^{s} = (±i)^{s}(2z)^{s}` for principal powers (DLMF: "principal branches correspond at least when `|ph z| ≤ ½π`") |
@@ -5846,7 +5847,7 @@ Source: dlmf.nist.gov/10.38 (V1.2.9). All formulas checked numerically.
 | 10.38.7 | **`dlmf_10_38_7`** (both signs) | 10.38.2 at `ν = ±½` |
 | Brychkov–Geddes (2005) | pointer, not formalized | |
 
-### §10.39 Relations to Other Functions (`Azurite/Texts/DLMF/Chapter10/Section39.lean`) — DONE 2026-12-25 (gate241) except 10.39.3, 10.39.4, 10.39.6, 10.39.8 (DEFERRED)
+### §10.39 Relations to Other Functions (`Azurite/Texts/DLMF/Chapter10/Section39.lean`) — DONE 2026-12-25 (gate241) except 10.39.6, 10.39.8 (DEFERRED)
 
 Source: dlmf.nist.gov/10.39 (V1.2.9). From `I_ν(z) = (½z)^ν E_ν(iz)` and §10.16. Checked numerically.
 
@@ -5854,7 +5855,7 @@ Source: dlmf.nist.gov/10.39 (V1.2.9). From `I_ν(z) = (½z)^ν E_ν(iz)` and §1
 | --- | --- | --- |
 | 10.39.1, 10.39.2 | **`dlmf_10_39_1`**, **`dlmf_10_39_2`** (`z ∉ (−∞, 0]`) | 10.39.2 from 10.27.2 |
 | Airy functions | pointer to §9.6(i)–(ii) | |
-| 10.39.3, 10.39.4 | DEFERRED (Ch. 12) | parabolic cylinder `U(a, z)` (§12.2) undefined |
+| 10.39.3, 10.39.4 | **`dlmf_10_39_3_4`** (`z ≠ 0`, principal values) | in `Chapter12/Section7Bessel.lean` |
 | 10.39.5 | **`dlmf_10_39_5`** (`2ν ≠ −1, −2, …`, both signs, all `z`) | `gamma_mul_besselE_eq` at `±iz` |
 | 10.39.6 | DEFERRED (Ch. 13) | Kummer's `U`, with 10.16.6, 9.6.21–22 |
 | 10.39.7 | **`dlmf_10_39_7`** (`2ν ≠ −1, −2, …`, `z ≠ 0`) | no restriction on `ph z` |
@@ -6533,3 +6534,257 @@ No table, coefficient or formula is printed there. Certified tables of our own w
 (`docs/azfloat_plan.md`, "Planned: the functions of DLMF Chapter 11").
 
 **Chapter 11 complete (2026-12-31).** Next: Chapter 12 (parabolic cylinder functions).
+
+## Chapter 12 — Parabolic Cylinder Functions
+
+§12.1 is notation (`D_ν(z) = U(−ν − ½, z)` is 12.2.5).
+
+### §12.2 Differential Equations (`Azurite/Texts/DLMF/Chapter12/Section2.lean`, `Section2Connection.lean`, `Section2Phase.lean`) — DONE 2026-12-31 except numerically satisfactory pairs at infinity
+
+Source: dlmf.nist.gov/12.2 (V1.2.9). DLMF gives no other definition of `U`, `V` here; they are defined by their values at `0` (12.2.6–12.2.9, i.e. 12.4.1–12.4.2).
+All formulas were checked numerically first (mpmath, real and complex `a`, both signs); no errata.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 12.2.1, "transformable into the others" | **`dlmf_12_2_1`**, **`dlmf_12_2_2_3`**, **`dlmf_12_2_4`**, `isEntireSol_affine` | 12.2.1 needs `a ≠ 0` (for `a = 0` it is Airy's equation or has constant coefficients) |
+| 12.2.2–12.2.4 | `IsWeber`, `IsWeberW`, `IsWeberD`; `IsPCFOn` (with the derivative) | |
+| 12.2.5, standard solutions | `whittakerD`, **`dlmf_12_2_i_solutions`** | `W(a, ±x)`: `isWeberW_pcfW` (§12.14) |
+| "All solutions are entire functions of `z` and … `a` or `ν`" | **`dlmf_12_2_i_entire`**, `IsPCFOn.eq_comb` (local solutions are restrictions of entire ones), `pcf_unique` | |
+| Numerically satisfactory pairs | **`dlmf_12_2_i_pair_real`**, **`dlmf_12_2_i_pair_complex`** (`Section9Growth.lean`, §12.9) | on the boundary rays of the half-planes: see §12.9; `W(a, ±x)`: **`dlmf_12_14_i_pair`** (§12.14) |
+| 12.2.6–12.2.9 | **`dlmf_12_2_6`** … **`dlmf_12_2_9`** | by definition |
+| 12.2.10–12.2.12 | **`dlmf_12_2_10`** … **`dlmf_12_2_12`** | `IsPCFOn.wronskian_const` |
+| 12.2.13, 12.2.14 | **`dlmf_12_2_13`**, **`dlmf_12_2_14`** | |
+| 12.2.15–12.2.20 | **`dlmf_12_2_15`** … **`dlmf_12_2_20`**, `pcfU_neg_mul_I` | upper/lower sign: `σ = ±1`; 12.2.17 needs `½ + a`, 12.2.18 `½ − a` off the poles of `Γ` |
+| 12.2.21–12.2.23 | `pcfUbar`, `pcfF`, `pcfG`, `pcfTheta`, `pcfPsi`; **`dlmf_12_2_22`**, **`dlmf_12_2_23`** (`a < ½`, every real `x`), `pcfF_pos`, `pcfTheta_strictMono`, `pcfPsi_strictMonoOn` | DLMF leaves the multiple of `2π` open; chosen: `θ(a, 0) = π(½a + ¼)`, `ψ(a, 0) = π(½a − ¼)` (`pcfZ_zero`) |
+| "asymptotically have the same envelope …" (large `\|a\|`) | **`pcfF_envelope`** (`Section10Relations.lean`): `F = 2g(μ)(1 − t²)^{−¼}(1 + O(μ^{−2}))`, uniformly for `\|t\| ≤ 1 − δ` | done with §12.10 |
+
+The deferred 7.18.11, 10.39.3–10.39.4 were done with §12.7.
+
+### §12.3 Graphics (`Azurite/Texts/DLMF/Chapter12/Section3.lean`, `Section3Modulus.lean`) — DONE 2026-12-31 (facts read from the figures)
+
+Source: dlmf.nist.gov/12.3 (V1.2.9); the page has only figures. 12.5.1 and 12.8.2–12.8.3 were proved first (`Section5.lean`), and 12.12.4 for real `x`.
+
+| Figures | Lean | Notes |
+|---|---|---|
+| 12.3.1–12.3.4, right ends | **`tendsto_pcfUr_atTop`** (`U, U′ → 0`), **`tendsto_pcfVr_atTop`** (`V → ∞`), `pcfUr_decay` (`O(e^{−cx²})`, `c < ¼`), `pcfUr_eventually` | every real `a`; downward induction on `a` with 12.8.1; `V` by the Wronskian |
+| 12.3.1–12.3.4, left ends | **`pcfUr_atBot`** (sign of `Γ(½ + a)`; `0` for `a = −½, −3/2, …`), **`pcfVr_atBot`** (sign of `sin(πa)`; `0` for `a ∈ ℤ`) | 12.2.15, 12.2.16 |
+| 12.3.1 | **`pcfUr_pos`** (`a > −½`), **`pcfUr_strictAnti`** (`a ≥ 0`), **`pcfUr_ratio_strictAnti`** (two curves meet at most once), **`pcfUr_lt_of_lt`** (`x ≥ 0`, `½ ≤ a < b`) | |
+| 12.3.2 | **`pcfVr_pos`**, **`pcfVr_strictMonoOn`** (`x ≥ 0`, `a ≥ 0`), **`pcfVr_nat`** (`a = 0, 1, 2, …`) | parity for `a = ½, 7/2`: 12.2.14 |
+| 12.3.3, 12.3.4, 12.3.10 | **`pcfU_neg_half`**, **`pcfU_neg_seven_half`** (zeros `0, ±√3`), **`pcfVr_neg_half`** | |
+| 12.3.5, 12.3.6 | **`pcfF_even`**, **`pcfUbar_swap`** (`U(−8, −x) = Ū(−8, x)`), **`pcfF_sq_eq_integral`** (12.12.4), **`pcfF_strictMonoOn`**, **`pcfG_strictAntiOn`**, **`pcfG_strictMonoOn`** (`G′ = 0` at the turning point) | `pcf_third_order_unique` |
+| 12.3.9, 12.3.10, symmetry in the real axis | `pcf_conj` (§12.2) | |
+| Not done | number of real zeros for `a < −½` (12.3.3, 12.3.4), the zeros of `U(3.5, z)` near the negative axis (12.3.9): §12.11 | growth in complex directions: done in `Section9Growth.lean` |
+
+### §12.4 Power-Series Expansions (`Azurite/Texts/DLMF/Chapter12/Section4.lean`) — COMPLETE 2026-12-31
+
+Source: dlmf.nist.gov/12.4 (V1.2.9). No errata.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 12.4.1, 12.4.2 | **`dlmf_12_4_1`**, **`dlmf_12_4_2`** | by definition of `pcfU`, `pcfV` |
+| "even and odd solutions of (12.2.2)" | **`dlmf_12_4_parity`** | |
+| 12.4.3, 12.4.4 | **`dlmf_12_4_3`**, **`dlmf_12_4_4`** | Kummer series, `kmC_half_eq`, `kmC_three_half_eq` |
+| 12.4.5, 12.4.6 | **`dlmf_12_4_5`**, **`dlmf_12_4_6`** | `u₁(a, z) = u₁(−a, iz)`, `u₂(a, z) = −iu₂(−a, iz)` (`pcu_mul_I`) |
+| "converge for all values of `z`" | `HasSum` in 12.4.3–12.4.6 | |
+
+### §12.5 Integral Representations (`Azurite/Texts/DLMF/Chapter12/Section5.lean`, `Section5Real.lean`, `Section5Contour.lean`, `Section5MellinBarnes.lean`) — COMPLETE 2026-12-31
+
+Source: dlmf.nist.gov/12.5 (V1.2.9). 12.5.1–12.5.7 checked numerically first (mpmath). No errata.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 12.5.1 | **`dlmf_12_5_1`** | `pcfJ`: the integral solves 12.2.2, values at `0` |
+| 12.5.2 | **`dlmf_12_5_2`** | `integral_subordinator` (10.32.10 for `K_½`) in 12.5.1, Fubini for `x > 0`, identity theorem |
+| 12.5.3 | **`dlmf_12_5_3`** (`ℜa > −3/2`) | same derivative by 12.8.2 and 12.5.2 for `a + 1`; limit `z → 0+` |
+| 12.5.4 | **`dlmf_12_5_4`** | 12.2.18, 12.5.1 |
+| 12.5.5 | **`dlmf_12_5_5`**, `pcfLoop_eq` (every `a`, with `1/Γ(½ − a)`) | loop with circle of any radius `δ > 0`; collapse for `ℜa > −½`, entire in `a` |
+| 12.5.6 | **`dlmf_12_5_6`** (every `a`, `c > 0`, absolutely convergent) | `t^{−a−½}` as a Laplace integral, Gaussian integral; entire in `a` |
+| 12.5.7 | **`dlmf_12_5_7`** (every `a`, `c > 0`) | the lines are those of 12.5.6 for `U(−a, ∓iz)`; 12.2.20 |
+| 12.5.8 | **`dlmf_12_5_8`**, `dlmf_12_5_8_line` (`ℜa > −½`) | contour as in 10.32.14: line `ℜt = c` and circles; exists for every `a ≠ −½, −3/2, …` (`exists_pcf_contour`); induction on the number of circles (`pcfMB_real`), then `\|ph z\| < ¾π` |
+| 12.5.9 | **`dlmf_12_5_9`** | 12.5.8 for `U(−a, ±iz)`, 12.2.20 |
+| §12.5(iv) Compendia | — | references only |
+
+### §12.6 Continued Fraction — reference only
+
+### §12.7 Relations to Other Functions (`Azurite/Texts/DLMF/Chapter12/Section7.lean`, `Section7Bessel.lean`, `Section7Kummer.lean`) — COMPLETE 2026-12-31
+
+Source: dlmf.nist.gov/12.7 (V1.2.9). All formulas checked numerically first (mpmath). No errata.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 12.7.1, 12.7.2 | **`dlmf_12_7_1`**, **`dlmf_12_7_2`** | `Heₙ` is Mathlib's `Polynomial.hermite`, `Hₙ` is `physHermite`; `aeval_hermite_eq`; induction with 12.8.3 |
+| 12.7.3 | **`dlmf_12_7_3`** | 12.2.20 with `1/Γ(−n) = 0` |
+| 12.7.4, 12.7.5 | **`dlmf_12_7_4`**, **`dlmf_12_7_5`** | same equation, same values at `0` |
+| 12.7.6 | **`dlmf_12_7_6`** | 12.8.2 |
+| 12.7.7 | **`dlmf_12_7_7`** (`n ≥ −1`) | 12.8.1 (`pcfU_three_term`) and 7.18.7 |
+| 12.7.8–12.7.11 | **`dlmf_12_7_8`** … **`dlmf_12_7_11`** (`−½π < ph z ≤ ½π`, `z ≠ 0`); every `ph z`: **`dlmf_12_7_10_L`**, **`dlmf_12_7_8_to_11_L`** | 12.7.10 from the series (`pcu_zero_eq_besselE`), the others by 12.8.1, 12.8.3 and `besselKL_deriv` |
+| "corresponding results" (Miller) | **`pcfV_zero`** (`V(0, z)` by `I_{±¼}`), `pcfV_zero_L` | the other values of `a` are references only; they follow by 12.8.1 |
+| 12.7.12, 12.7.13 | **`dlmf_12_7_12`**, **`dlmf_12_7_13`** | second forms: `pcu_mul_I` |
+| 12.7.14 | **`dlmf_12_7_14`** (first form, `−½π < ph z ≤ ½π` or `z = 0`), **`dlmf_12_7_14'`** (the others, `z ≠ 0`); every `ph z`: **`dlmf_12_7_14_L`** | `kummerU` is 13.2.42 for `b ∉ ℤ`, the limit in `b` for `b ∈ ℤ`; `whittakerW` is 13.14.3 |
+| "`z` cannot be replaced simply by `−z`" | **`dlmf_12_7_14_not_neg`** | principal values fail at `−x`, every `x > 0`, `a ≥ 0` |
+
+For §13.2: `kummerU` for `b ∈ ℤ` (existence of the limit) and the characterization 13.2.6 are to be proved there; then 10.16.6, 10.16.8, 10.39.6, 10.39.8.
+
+### §12.8 Recurrence Relations and Derivatives (`Azurite/Texts/DLMF/Chapter12/Section8.lean`) — COMPLETE 2026-12-31
+
+Source: dlmf.nist.gov/12.8 (V1.2.9). 12.8.5–12.8.12 checked numerically first (mpmath). No errata.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 12.8.1–12.8.4 | **`dlmf_12_8_1`** … **`dlmf_12_8_4`** | from `pcfU_raise`, `pcfU_lower` (§12.5) |
+| "also satisfied by `Ū(a, x)`" | **`dlmf_12_8_i_Ubar`** | `a ≠ ½` where `Ū(a − 1, x)` occurs, `a ≠ −½` where `Ū(a + 1, x)` occurs (`Ū(½, x)` is undefined) |
+| 12.8.5–12.8.8 | **`dlmf_12_8_5`** … **`dlmf_12_8_8`** | `IsPCFOn.shift`, values at `0` (`pcfV_raise`, `pcfV_lower`) |
+| 12.8.9–12.8.12 | **`dlmf_12_8_9`** … **`dlmf_12_8_12`** (every complex `a`) | induction on `m`, `iteratedDeriv_eq_of_step` |
+
+### §12.9 Asymptotic Expansions for Large Variable (`Azurite/Texts/DLMF/Chapter12/Section9.lean`, `Section9Sectors.lean`, `Section9Growth.lean`) — DONE 2026-12-31 except the re-expansions of §12.9(ii)
+
+Source: dlmf.nist.gov/12.9 (V1.2.9). 12.9.1, 12.9.3, 12.9.4 checked numerically first (mpmath). No errata in §12.9.
+
+`z = eʷ`, so `ph z = ℑw` can exceed `π`; `~` is stated as: for every `N`, partial sum of `N` terms plus an error `≤ C|z|^{−2N}`, uniformly in the sector, `|z| ≥ 1`.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 12.9.1 | **`dlmf_12_9_1`**, `dlmf_12_9_1_L`, `exists_pcfUN_bound` | 12.5.1 with the path turned by `θ`, `\|θ\| < ¼π` (`pcfJ_rotate`), Taylor remainder; every `a` by 12.8.1 |
+| 12.9.2 | **`dlmf_12_9_2`**, `dlmf_12_9_2_L` | 12.9.4, the second term is `O(z^{−2N})` relative to the first |
+| 12.9.3, 12.9.4 | **`dlmf_12_9_3`**, **`dlmf_12_9_4`** | 12.2.19, 12.2.20; one error term for each series |
+| `U(a, −z)`, `V(a, −z)` | **`dlmf_12_9_neg`** (`\|ph z\| ≤ ¼π − δ`) | 12.2.15, 12.2.16; `a ≠ −½, −3/2, …` for `U`, `a ∉ ℤ` for `V` |
+| §12.9(ii), bounds | **`pcfUN_sub_le`** (`ℜa > −½`, `\|ph z\| < ¾π`), **`dlmf_12_9_ii`** (real `a > −½`, `\|ph z\| ≤ ¼π`: at most the first neglected term) | direct, without §13.7(ii) |
+| §12.9(ii), re-expansions | DEFERRED to §13.7(iii) | reference only in DLMF |
+| growth (§12.3) | **`tendsto_pcfU_zero`**, **`tendsto_norm_pcfU_atTop`**, **`tendsto_norm_pcfV_atTop`**, **`tendsto_norm_pcf_neg_atTop`** | |
+| satisfactory pairs (§12.2(i)) | **`dlmf_12_2_i_pair_real`**, **`dlmf_12_2_i_pair_complex`** (closed subsectors of the half-planes), **`not_numSat_boundary`** | vectors `(w, 2w′/z)`. DLMF includes the boundary rays; there the pair fails `NumSat` for `ℜa > 0` (`j = 1`, `ph z = ¾π`): cancellation by the factor `\|z\|^{−2ℜa}` |
+
+### §12.10 Uniform Asymptotic Expansions for Large Parameter (`Azurite/Texts/DLMF/Chapter12/Section10*.lean`, 20 files) — DONE 2026-12-31 except the radius of convergence of 12.10.41 and the exact degrees of `uₛ`, `vₛ`
+
+Source: dlmf.nist.gov/12.10 (V1.2.9). The formulas were checked numerically first (mpmath). One erratum (§12.10(vi), see `docs/dlmf_errata.md`).
+Method: 12.10.2 with `c = ±1` in the variables `ξ`, `p = t/(t² − 1)^{½}`; the exact solution is compared with the truncated expansion along horizontal half-lines from `∞`, for complex `t`
+(`lg_compare`, no integral equation). This gives `U` and `ΓV ∓ iU` in the closed upper half-plane, hence all expansions in elementary functions. For the Airy expansions `𝒜`, `ℬ`, `𝒞`, `𝒟` are
+defined exactly by the Wronskian inversion of 12.10.35–12.10.38; they are entire in `μ`-fixed `t` near `1` and real on the real axis, so the estimates on a circle around `t = 1` pass to the disk by the maximum principle.
+Every "∼" is an inequality with a constant uniform in `t`, for every order `n`.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 12.10.1, 12.10.2 | **`dlmf_12_10_2`** | both signs (`σ = ±1`) |
+| 12.10.3–12.10.6 | **`dlmf_12_10_3_4`**, **`dlmf_12_10_5_6`** | `t ≥ 1 + δ` |
+| 12.10.7, 12.10.8 | `pcfξ`, `pcfcA`, `pcfcB` | |
+| degrees of `uₛ`, `vₛ` | `pcfuP_degree` | `≤ 3s`, and `≤ 3s − 2` for even `s ≥ 2`. DEFERRED: equality for every `s` (for `uₛ` checked by exact computation for `s ≤ 30`) |
+| 12.10.9–12.10.13 | **`dlmf_12_10_9`** … **`dlmf_12_10_13`** | |
+| 12.10.14–12.10.17 | **`dlmf_12_10_14`**, `pcfh`, **`dlmf_12_10_16`**, **`dlmf_12_10_17`** | `g = h·½(1 + Γ(½ + ½μ²)/(√(2π)e^{−½μ²}(½μ²)^{½μ²}))` exactly (`pcfg`) |
+| §12.10(iii), (viii) | from 12.2.15, 12.2.16 (`dlmf_12_2_15`, `dlmf_12_2_16`) by substitution | no separate statement, as in DLMF |
+| 12.10.18–12.10.24 | **`dlmf_12_10_18_21`**, `pcfκ`, `pcfχ`, `pcfη`, `pcfcAt`, `pcfcBt` | `\|t\| ≤ 1 − δ` |
+| 12.10.25–12.10.30 | **`dlmf_12_10_25_29`**, `pcfξb`, `pcfubP`, `pcfvbP`, **`dlmf_12_10_28`** | all real `t` |
+| 12.10.31–12.10.34 | **`dlmf_12_10_31`**, `pcfτ`, **`dlmf_12_10_33`**, **`dlmf_12_10_34`**, `pcfTA_structure`, `exists_pcfTA_le` | error `O((μt)^{−2n})` for `μt ≥ M`: the double asymptotic property |
+| size of `𝒜ₛ(t)` (vi) | **`exists_pcfcA_le`**, **`pcfcA_erratum`** | ERRATUM: even and odd interchanged |
+| 12.10.35–12.10.38 | **`dlmf_12_10_35_37`**, **`dlmf_12_10_36_38`** | `t ≥ −1 + δ`; the same error terms for `U` and `V`; the error of `∑Cₛμ^{−4s}` is `O((1 + \|ζ\|^{½})μ^{−4n})`, since `Cₛ` can grow like `ζ^{½}` |
+| 12.10.39, 12.10.40 | `pcfζ`, `pcfφ`, `pcfζc`, `pcfφc` (holomorphic at `t = 1`), `hasDerivAt_pcfζ` (`dζ/dt = φ^{−2}`) | |
+| 12.10.41 | **`dlmf_12_10_41`** | all five printed coefficients, error `O(w⁶)` as `t → 1`. DEFERRED: convergence for `\|ζ\| < (¾π)^{⅔}` |
+| 12.10.42, 12.10.43, 12.10.46 | `pcfAfm`, `pcfBfm`, `pcfCfm`, `pcfDfm`, `pcfα`, `pcfβ` | for `t ≠ 1`; `pcfAs'` … `pcfDs'` include the limit at `t = 1` |
+| 12.10.44, 12.10.45 | **`dlmf_12_10_44`**, **`dlmf_12_10_45`** | `t ≠ 1`; `d/dζ` as `φ² d/dt` |
+| "Modified Expansions" of (vii) | not stated | DLMF gives no formula, only a reference to Temme (2000) |
+
+### §12.11 Zeros (`Azurite/Texts/DLMF/Chapter12/Section11*.lean`, 14 files; `Chapter9/AiryZeroOne.lean`) — DONE 2026-12-31
+
+Source: dlmf.nist.gov/12.11 (V1.2.9). Checked numerically first (mpmath): 12.11.2 is wrong (erratum), 12.11.9 agrees.
+
+| Item | Lean | Notes |
+|---|---|---|
+| (i), `a ≥ −½`: no real zeros | **`dlmf_12_11_i_ge`** | `U(a, x) > 0` |
+| (i), `−3/2 < a < −½`: no positive zeros | **`dlmf_12_11_i_none`** | also `a = −3/2` |
+| (i), `−2n − 3/2 < a < −2n + ½`: `n` positive zeros | **`dlmf_12_11_i_count`** | also `a = −2n − 3/2`, and `n = 0`. Phase 12.2.22: positive zeros are `θ = ½π − jπ`; `θ(a, x) → ½π` by continuity in `a` from `a = −½` (`pcfTheta_mem`) |
+| (i), `a = −n − ½`: `n` zeros in `[−2√(−a), 2√(−a)]` | **`dlmf_12_11_i_hermite`** | in the open interval |
+| (i), `V` | **`dlmf_12_11_i_V`** | |
+| 12.11.1–12.11.3 | **`dlmf_12_11_1`**, `pczτ`, `pczLam` | zeros `z_s` for `s ≥ s₀` with the error `O(λ³τ^{−3})`; every zero of large modulus is a `z_s` or `conj z_s`. ERRATUM in 12.11.2 (**`dlmf_12_11_2_erratum`**) |
+| approach to the ray `ph z = ¾π`, conjugate string | **`dlmf_12_11_ii_ray`**, `dlmf_12_11_1` | |
+| `a = ½`: zeros of `erfc(z/√2)`; `z_{½,s}` is the `s`th zero | **`dlmf_12_11_ii_half`** | DLMF: "numerical calculations show"; proved from the exact index in 7.13.3 |
+| 12.11.4–12.11.6 | **`dlmf_12_11_4`**, `pcft`, `pczP1` | all orders; `u_{a,s}` is the `s`th real zero in descending order (`IsNthZeroDesc`; exists and is unique for large `μ`); `p_k` independent of `s`, `C^∞` at `ζ = 0` |
+| 12.11.7, 12.11.8 | **`dlmf_12_11_7`** | all orders; `ζ^{2k}q_k(ζ)` is `C^∞` at `0`; for fixed `s` the terms are of the order `μ^{−4k/3}`, and so is the error; also `q₁ = −φ²C₀/ζ` (not in DLMF) |
+| 12.11.9 | **`dlmf_12_11_9`** | error `O(μ^{−8})`; the coefficients are explicit polynomials in `2^{−⅓}a₁` (`pczC`) and round to the printed ones |
+| zeros of `V`, `V′` for large negative `a` | not stated | DLMF: "can be approximated by reversion", no formula |
+
+### §12.12 Integrals (`Azurite/Texts/DLMF/Chapter12/Section12.lean`, `Section12Two.lean`, `Section12Three.lean`, `Section12Nicholson.lean`) — DONE 2026-12-31
+
+Source: dlmf.nist.gov/12.12 (V1.2.9). Checked numerically first (mpmath, real and complex parameters). No errata.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 12.12.1 | **`dlmf_12_12_1`** | `ℜμ > 0`, every `a`. `ℜa > −½`: 12.5.1, Fubini and the Beta integral 5.12.3; then `(e^{−¼t²}U(a, t))′ = −e^{−¼t²}U(a − 1, t)` and continuation in `μ` |
+| 12.12.2 | **`dlmf_12_12_2`** | `ℜa < −½`. `−3/2 < ℜa < −½`: `½∫₀^∞x^{a+½}(2x + 2)/(x² + 2x + 2)dx`; then continuation in `a` |
+| 12.12.3 | **`dlmf_12_12_3`** | `ℜa < ½`, `x > 0`. The integral times `x^{a+3/2}e^{−¼x²}` solves 12.2.2 with `−a` and is recessive; the constant from 12.12.1 |
+| 12.12.4 | **`dlmf_12_12_4`** | `ℜa < ½`, every complex `z`; continuation of `pcfF_sq_eq_integral` (§12.3), first in `z`, then in `a` |
+| "When `z (= x)` is real the left-hand side equals `(F(a, x))²`" | **`dlmf_12_12_4_real`** | `a` real |
+| §§13.10, 13.23 with 12.7.14; compendia | not stated | references only |
+
+All integrals are stated with integrability.
+
+### §12.13 Sums (`Azurite/Texts/DLMF/Chapter12/Section13.lean`, `Section13Add.lean`, `Section13Boundary.lean`) — DONE 2026-12-31
+
+Source: dlmf.nist.gov/12.13 (V1.2.9). Checked numerically first (mpmath): 12.13.1–12.13.4 and 12.13.6 (in the corrected form of V1.2.9) agree; 12.13.5 is wrong (two errata).
+
+| Item | Lean | Notes |
+|---|---|---|
+| 12.13.1–12.13.4 | **`dlmf_12_13_1`** … **`dlmf_12_13_4`** | Taylor series, 12.8.9–12.8.12; all complex `a`, `x`, `y` |
+| 12.13.5 | **`dlmf_12_13_5`** | with the missing factor `(cos t)^{−a−½}`; `\|t\| < ¼π`, all complex `a`, `x`, `y`. `ℜa > −½` by 12.5.1 and the generating function of `U(−m − ½, y)`; other `a` by the recurrence 12.8.1, which both sides satisfy |
+| 12.13.5, `t = ¼π` | **`dlmf_12_13_5_boundary`** | `ℜa ≤ −½`, `x ≥ 0`, `y` real; convergence of the partial sums. The terms are `O(1/m)`: Littlewood's theorem 1.15.54–1.15.55 |
+| errata of 12.13.5 | **`dlmf_12_13_5_erratum`**, **`dlmf_12_13_5_diverges`** | |
+| 12.13.6 | **`dlmf_12_13_6`** | the three parts satisfy the recurrence of `U(n + ½, z)` |
+| (ii) other series | not stated | references only |
+
+### §12.14 The function `W(a, x)` (`Azurite/Texts/DLMF/Chapter12/Section14*.lean`) — DONE 2026-12-31
+
+Source: dlmf.nist.gov/12.14 (V1.2.9). Checked numerically first (mpmath): all formulas agree; no errata.
+
+`pcfZW a z = √2e^{¼πa}e^{iρ}U(ia, ze^{−πi/4})` is `k^{−½}W(a, z) + ik^{½}W(a, −z)`, so every statement about `W(a, ±x)` is the real or imaginary part of one about `U(ia, ·)`. For the uniform
+expansions the comparison lemmas of §12.10 (`Section10LG`, `Bound`, `Olver`, `Series`) were generalized from `c² = 1` to a pair `bc = 1`, `|c| = 1`; §12.14 uses `c = ±i`.
+
+| Item | Lean | Notes |
+|---|---|---|
+| 12.14.1, 12.14.2 | `pcfWz`, `pcfWr`, **`dlmf_12_14_1_2`** | definition by the values at `0`; entire in `z`, `a` real |
+| (i) numerically satisfactory pair | **`dlmf_12_14_i_pair`** | `x → ±∞`, vectors `(w, 2w′/x)` |
+| 12.14.3 | **`dlmf_12_14_3`** | |
+| (iii) graphs | **`pcfW_neg_pos`**, **`pcfW_amplitudes`**, **`pcfW_zeros`**, `hasDerivAt_pcfFt`, `tendsto_pcfFt` | `W(a, −x)` positive, increasing, convex on `[0, 2√a]`; amplitudes of `w` decrease and of `w′` increase beyond the turning point; infinitely many zeros |
+| 12.14.4, 12.14.4_5, 12.14.6 | **`dlmf_12_14_4`**, `pcfZW_eq` | values at `0` by duplication and reflection of `Γ`, sign by continuity in `a` |
+| 12.14.5 | `pcfk`, **`dlmf_12_14_5`** | |
+| 12.14.7 | `pcfφ₂`, **`dlmf_12_14_7`** | with uniqueness of the continuous branch |
+| 12.14.8–12.14.12 | **`dlmf_12_14_8`**, **`dlmf_12_14_9_10`**, `pcwα`, `pcwβ` | series for all complex `z` |
+| (vi) integral representations | not stated | "follow from §12.5(ii)", by `dlmf_12_14_4` |
+| 12.14.13, 12.14.14 | **`dlmf_12_14_13`**, **`dlmf_12_14_14`** | |
+| 12.14.15, 12.14.16 | **`dlmf_12_14_15_16`** | complex `a`, `z` |
+| 12.14.17–12.14.19 | **`dlmf_12_14_17`**, `pcfω` | identities for the exact `s₁ + is₂` (`pcfS`) |
+| 12.14.20–12.14.23 | **`dlmf_12_14_20_21`**, **`dlmf_12_14_22`**, **`dlmf_12_14_23`** | errors `O(x^{−2N})`, `x ≥ 1` |
+| 12.14.24 | `hasDerivAt_pcfLG` | 12.10.2 with `c = ±i` |
+| 12.14.25–12.14.27 | **`dlmf_12_14_25_26`**, `pcfσ` | `t ≥ 1 + δ`, with the derivatives |
+| 12.14.28 | `pcfl`, **`dlmf_12_14_28`** | `l(μ)` is complex, `\|l̄/l − 1\| ≤ 2e^{−πμ²}` (`pcfl_conj_bound`); the expansions are stated with `l(μ)` itself |
+| 12.14.29, 12.14.30 | **`dlmf_12_14_29`**, **`dlmf_12_14_30`** | `∑lₛwˢ` is the square root of `½(1 + ∑(−4)ᵐγ₂ₘwᵐ)` |
+| 12.14.31 | **`dlmf_12_14_31`** | `\|t\| ≤ 1 − δ`, with the derivative |
+| 12.14.32, 12.14.33 | **`dlmf_12_14_32_33`** | `t ≥ −1 + δ`, including `t = 1` |
+| 12.14.34–12.14.36 | **`dlmf_12_14_34_35`**, `pcfσb` | all real `t` |
+| 12.14.37, 12.14.38 | **`dlmf_12_14_37`**, **`dlmf_12_14_38`**, **`dlmf_12_14_38'`** | every real `a`, `x`. In 12.14.38 `W′(a, −x)` is `d/dx W(a, −x)`, as in 12.14.14; with the other reading the phase changes its sign |
+| derivatives of 12.14.32, 12.14.33; (xi) zeros | not stated | references to Olver (1959) only |
+
+### §12.15 Generalized parabolic cylinder functions (`Azurite/Texts/DLMF/Chapter12/Section15.lean`, `Section15Large.lean`) — DONE 2026-12-31
+
+Source: dlmf.nist.gov/12.15: one equation, the remark that it contains 12.2.4, and a reference to M. Faierman (1992), *Asymptotic Anal.* 5(6), 517–531, for "power series and asymptotic
+expansions of a solution". The paper was not found; everything below is derived from the equation, so neither the normalization nor the form of the expansions is claimed to be Faierman's.
+Real `λ > 0`, `κ = ν + 1/λ`. The series and the two asymptotic forms were checked numerically (mpmath).
+
+| Item | Lean | Notes |
+|---|---|---|
+| 12.15.1 | `IsGW`, **`dlmf_12_15_1_series`** | `w_s = z^s∑c_{jk}z^{2j+k(λ+2)}`, `s = 0, 1`, `e(e − 1)c_{jk} = −κc_{j−1,k} + λ^{−2}c_{j,k−1}`; plane cut along `(−∞, 0]`, complex `ν`; Wronskian `1` |
+| general solution | **`dlmf_12_15_1_general`** | connected open subsets of the cut plane |
+| `λ = 2` is 12.2.4 | **`dlmf_12_15_1_two`** | the series are `u₁`, `u₂` at `a = −ν − ½` |
+| `λ = 1`; `ν = −1/λ` | **`dlmf_12_15_1_one`**, **`dlmf_12_15_1_bessel`** | not in DLMF: Airy functions of `z − ν − 1`; cylinder functions of order `1/(λ + 2)` (10.13.3) |
+| asymptotic form | **`dlmf_12_15_1_asymptotic`**, **`dlmf_12_15_1_asymptotic_explicit`** | 2.7.22. `f^{−¼}exp(−∫f^{½})(1 + O(x^{−½λ−1}))`; for `λ > 2` `x^{−¼λ}exp(−2x^{½λ+1}/(λ(λ+2)))(1 + O(x^{1−½λ}))` |
+| the recessive solution | **`dlmf_12_15_1_recessive_unique`**, **`dlmf_12_15_1_recessive_sign`**, **`dlmf_12_15_1_recessive_two`**, **`dlmf_12_15_1_recessive_one`** | unique up to a factor; no zeros and decreasing modulus beyond the turning point; multiples of `D_ν(x)` (`λ = 2`) and `Ai(x − ν − 1)` (`λ = 1`) |
+| not stated | | higher terms of the expansion; the connection coefficients from `w₀`, `w₁` to the recessive solution; eigenvalue problems (the paper's application) |
+
+### §§12.16–12.21 — looked over 2027-01-01, nothing formalized
+
+Source: dlmf.nist.gov/12.16 – 12.21 (V1.2.9).
+
+| DLMF | Status |
+|---|---|
+| §12.16 Mathematical applications | prose and references, no equations |
+| §12.17 Physical applications, 12.17.1–12.17.5 | not formalized (user, 2027-01-01). Separation of the Helmholtz equation in parabolic cylinder coordinates; the step from 12.17.5 to 12.2.2, 12.2.3 is `dlmf_12_2_1` |
+| §12.18 Methods of computation | prose; design note in `docs/azfloat_plan.md`, "Planned: the functions of DLMF Chapter 12" |
+| §12.19 Tables, §12.20 Approximations, §12.21 Software | references only |
+
+Chapter 12 is complete apart from the items marked DEFERRED above.

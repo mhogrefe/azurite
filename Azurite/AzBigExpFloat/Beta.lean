@@ -10,6 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.AzBigExpFloat.BetaBracket
+public import Azurite.AzBigExpFloat.BetaNear
 public import Azurite.AzBigExpFloat.Equiv.BetaCertificate
 public import Azurite.AzBigExpFloat.RoundToInteger
 public import Azurite.AzBigExpFloat.Conversion
@@ -42,8 +43,10 @@ the larger of the two precisions.
   positive integer `n ≤ 64` and a short `a` is the rational number
   `(n − 1)! / (a (a + 1) ⋯ (a + n − 1))`, rounded directly (`betaSmallInt?`).
 * **Rounding.**  Ziv's loop on `betaCore` (`AzBigExpFloat/BetaBracket.lean`), whose bracket
-  converges (`Equiv/BetaWidth.lean`).  For a tiny `a`, `B(a, b) = 1/a − (ψ(b) + γ) + O(a)`
-  needs about `|e|` bits beyond the precision when `1/a` is a float.
+  converges (`Equiv/BetaWidth.lean`).
+* **Next to an integer** `a` or `b`, `B` is close to an elementary function that is often a short
+  number (`1/a − (ψ(b) + γ) + O(a)` for a tiny `a`); one test that knows the side answers, at a cost
+  that does not grow with the distance (`betaNear?`, `AzBigExpFloat/BetaNear.lean`).
 * **No fuel.**  Every loop is backed by a certified one (`betaApprox_cert`,
   `Equiv/BetaCertificate.lean`), so `betaPrecRound` is correctly rounded at every argument
   (`betaPrecRound_eq`):
@@ -79,6 +82,15 @@ def betaIntModerate (a : AzBigExpFloat) (p : Nat) : Bool :=
   | finite _ e q _ _ => decide (q + e.abs.toNat ≤ 2 * p + 1024)
   | _ => false
 
+/-- `B(a, n)` for a positive integer `b = n ≤ 64` as one rounded division, when `g` holds. -/
+def betaIntIf? (g : Bool) (a b : AzBigExpFloat) (p : Nat) (mode : RoundingMode) :
+    Option (AzBigExpFloat × Ordering) :=
+  if isInteger b && lt zero b && le b (ofAzNat (AzNat.ofNat 64)) && g then
+    a.toAzRat?.map fun q =>
+      let n := (truncToAzInt b).abs.toNat
+      betaIntQuot (AzInt.mkNorm q.sign q.num) q.den.toAzInt n p mode
+  else none
+
 /-- **`B(a, n)` for a positive integer `n ≤ 64`** and a short `a`: the rational number
 `(n − 1)! / (a (a + 1) ⋯ (a + n − 1))`, rounded directly — no `Γ`, and no doubt left when the
 value is a float.  With `a = N/D`, `D` a power of two, it is `betaIntQuot N D n`: the product
@@ -86,11 +98,13 @@ is taken on integers.  `none` when `b` is not such an
 integer or `a` is not short. -/
 def betaSmallInt? (a b : AzBigExpFloat) (p : Nat) (mode : RoundingMode) :
     Option (AzBigExpFloat × Ordering) :=
-  if isInteger b && lt zero b && le b (ofAzNat (AzNat.ofNat 64)) && betaIntModerate a p then
-    a.toAzRat?.map fun q =>
-      let n := (truncToAzInt b).abs.toNat
-      betaIntQuot (AzInt.mkNorm q.sign q.num) q.den.toAzInt n p mode
-  else none
+  betaIntIf? (betaIntModerate a p) a b p mode
+
+/-- The same for a long `a` next to an integer, where Ziv's loop can need as many bits as `a` has (up to
+`2^20` bits). -/
+def betaLongInt? (a b : AzBigExpFloat) (p : Nat) (mode : RoundingMode) :
+    Option (AzBigExpFloat × Ordering) :=
+  betaIntIf? ((nearSplit? a p).isSome && betaIntModerate a (2 ^ 19)) a b p mode
 
 /-- `B(a, b)` for finite `a`, `b` (zero included), with the fuel of the Ziv loop explicit.
 The loop is backed by a certified one (`betaApprox_cert`), so the result does not depend on the
@@ -114,9 +128,13 @@ def betaRealFuel (fuel : Nat) (a b : AzBigExpFloat) (p : Nat) (mode : RoundingMo
         | none =>
           if hs : sumIsNonposInt a b = true then (zero, .eq)
           else
-            haveI : NeZero p := ⟨hp⟩
-            zivLoopBacked (betaApprox a b) p mode fuel (max 64 (p + 32))
-              (betaApprox_cert hf hn hz hb ha h4 hs p mode _ (by omega))
+            match orTry (betaNear? a b p mode) fun _ =>
+                orTry (betaLongInt? a b p mode) fun _ => betaLongInt? b a p mode with
+            | some r => r
+            | none =>
+              haveI : NeZero p := ⟨hp⟩
+              zivLoopBacked (betaApprox a b) p mode fuel (max 64 (p + 32))
+                (betaApprox_cert hf hn hz hb ha h4 hs p mode _ (by omega))
   else (nan, .eq)
 
 /-- `B(a, b)` for finite `a`, `b` (zero included). -/

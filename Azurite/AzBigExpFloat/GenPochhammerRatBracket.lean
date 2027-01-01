@@ -9,7 +9,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 module
 
-public import Azurite.AzBigExpFloat.GenPochhammer
+public import Azurite.AzBigExpFloat.GenPochhammerBracket
 public import Azurite.AzBigExpFloat.PochhammerRatBracket
 public import Azurite.AzBigExpFloat.BetaRatBracket
 public import Azurite.AzBigExpFloat.GammaRatBracket
@@ -24,8 +24,8 @@ import all Init.Data.BitVec.BasicAux
 
 The pieces of `genPochhammerRatPrecRound` (`AzBigExpFloat/GenPochhammerRat.lean`) that its Ziv
 certificate (`Equiv/GenPochhammerRatCertificate.lean`) is about: the pole test and the
-bracket of the reciprocal branch, the bracket of the quotient, and `recipPochRatSpecial`, the
-test for the arguments at which `1/((x − n)ₙ)` is known not to be dyadic.
+bracket of the reciprocal branch, the bracket of the quotient, and the test for the arguments at
+which the value is known to be irrational (`genPochRatKnown`).
 -/
 
 namespace Azurite.AzBigExpFloat
@@ -48,9 +48,14 @@ def genPochRatApprox (x s : AzRat) (w : Nat) : Roundable × Roundable :=
     (gammaQuotEnclOf (lnGammaRatEncl x) (lnGammaRatEncl s) (gammaRatExp x) (gammaRatExp s)
       (gammaRatFrac x) (gammaRatFrac s) w) w
 
-/-- Is the denominator of `x` not a power of two, and `n ≥ 4`?  Then `1/((x − n)ₙ)` is not
-dyadic (`not_isDyadic_inv_prod_rat`): one of the first four numerators has an odd prime
-factor.  (For `n = 3` it can be: `1/((−2/3)(1/3)(4/3)) = −27/8`.) -/
-def recipPochRatSpecial (x : AzRat) (n : Nat) : Bool := pochRatSpecial x && decide (4 ≤ n)
+/-- Is `x` one of `0, −1, −2, …`? -/
+def isNonposIntRat (x : AzRat) : Bool :=
+  decide (x.den = 1) && (decide (x.num = 0) || !x.sign)
+
+/-- Is `y` not an integer, but `x` or `s = x + y` one, away from the poles?  Then `Γ(s)/Γ(x)` is
+irrational, as in `genPochKnown`. -/
+def genPochRatKnown (x y s : AzRat) : Bool :=
+  decide (y.den ≠ 1) && !isNonposIntRat x && !isNonposIntRat s
+    && (decide (x.den = 1) || decide (s.den = 1))
 
 end Azurite.AzBigExpFloat

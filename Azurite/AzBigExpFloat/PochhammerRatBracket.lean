@@ -66,7 +66,11 @@ def pochRatApprox (q : AzRat) (n w : Nat) : Roundable × Roundable :=
 
 /-- Is the denominator of `q` not a power of two?  Then `(q)ₙ`, a reduced fraction with the
 denominator `denⁿ`, is not dyadic for `n ≥ 1` (`not_isDyadic_prod_rat`), so it is no rounding
-boundary and Ziv's loop terminates on it (`pochRatApprox_cert`). -/
+boundary. -/
 def pochRatSpecial (q : AzRat) : Bool := !q.den.isPowerOfTwo
+
+/-- The float of a rational whose denominator is a power of two. -/
+def dyadicFloat (q : AzRat) : AzBigExpFloat :=
+  ofAzInt (AzInt.mkNorm q.sign q.num) <<< AzInt.ofInt (-((q.den.size - 1 : Nat) : Int))
 
 end Azurite.AzBigExpFloat

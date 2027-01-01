@@ -46,8 +46,15 @@ namespace Azurite.AzComplexBigExpFloat
 open AzBigExpFloat
 
 /-- **A part of `1/Γ(a + ib)` for finite `a` and `b > 0`**: Ziv's loop on `crgamApprox`. -/
-def reciprocalGammaUpper (im : Bool) (fuel : ℕ) (a b : AzBigExpFloat) (p : ℕ) (mode : RoundingMode) : AzBigExpFloat × Ordering :=
+def reciprocalGammaUpperLoop (im : Bool) (fuel : ℕ) (a b : AzBigExpFloat) (p : ℕ) (mode : RoundingMode) : AzBigExpFloat × Ordering :=
   zivLoop (crgamApprox im a b p mode) p mode fuel (p + zivGuardBits)
+
+/-- **A part of `1/Γ(a + ib)`**, `b > 0`: by Taylor polynomials next to an integer (`GammaTaylor.lean`), else `reciprocalGammaUpperLoop`. -/
+def reciprocalGammaUpper (im : Bool) (fuel : ℕ) (a b : AzBigExpFloat) (p : ℕ) (mode : RoundingMode) :
+    AzBigExpFloat × Ordering :=
+  match gamTay? true im a b p mode with
+  | some r => r
+  | none => reciprocalGammaUpperLoop im fuel a b p mode
 
 /-- The imaginary part of `1/Γ` on the real axis: `0` where the real function is defined. -/
 def reciprocalGammaAxisIm (a : AzBigExpFloat) : AzBigExpFloat × Ordering :=

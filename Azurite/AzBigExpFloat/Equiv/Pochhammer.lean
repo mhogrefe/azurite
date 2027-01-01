@@ -10,7 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.AzBigExpFloat.Pochhammer
-public import Azurite.AzBigExpFloat.Equiv.Beta
+public import Azurite.AzBigExpFloat.Equiv.PochhammerNear
 public import Azurite.Texts.BrentZimmermann.Chapter4.ArgumentReduction
 public import Mathlib.RingTheory.Polynomial.Pochhammer
 
@@ -21,12 +21,12 @@ public import Mathlib.RingTheory.Polynomial.Pochhammer
 
 `Spec.pochhammer n : EReal → Option EReal` is `(a)ₙ` on the extended reals — Mathlib's
 `(ascPochhammer ℝ n).eval a`, as in `Texts/DLMF/Chapter5/Section2.lean` — and
-`pochhammerPrecRound_eq_or` says that `pochhammerPrecRound x n p mode` is its correct rounding,
-or `(nan, .eq)` when the fuel of the Ziv loop runs out.
+`pochhammerPrecRound_eq` says that `pochhammerPrecRound x n p mode` is its correct rounding.
 
 The steps: `ascPochhammer_eval_eq_prod`, `prod_add_eq_split` (the splitting at `k` negative
 factors, an identity for every `k ≤ n`), `lnGammaDiff_spec`, `risingPiece_spec`,
-`pochCore_spec`; `pochHasZero_spec`, `pochExact?_eq`.
+`pochCore_spec`; `pochHasZero_spec`, `pochExact?_eq`, `pochExactAll_eq`, and `pochNear?_eq` of
+`Equiv/PochhammerNear.lean`.
 -/
 
 namespace Azurite.AzBigExpFloat
@@ -260,22 +260,6 @@ theorem pochhammer_coe {n : ℕ} (hn : n ≠ 0) (xv : ℝ) :
 
 end Spec
 
-/-- `pochRealFuel` is the correct rounding of `(x)ₙ`, or it is the loop with fuel. -/
-theorem pochRealFuel_eq_or_loop (fuel : ℕ) {x : AzBigExpFloat} {xv : ℝ}
-    (hx : x.toVal = some (xv : EReal)) (n p : ℕ) [NeZero p] (mode : RoundingMode) :
-    pochRealFuel fuel x n p mode
-        = roundVal p mode (some ((∏ j ∈ range n, (xv + j) : ℝ) : EReal)) ∨
-      (pochHasZero x n = false ∧ pochRealFuel fuel x n p mode
-        = zivLoop (pochApprox x n) p mode fuel (max 64 (p + 32))) := by
-  unfold pochRealFuel
-  by_cases hz : pochHasZero x n = true
-  · left
-    rw [ite_eq_left hz, pochHasZero_spec hx hz, EReal.coe_zero, roundVal_zero]
-  rw [ite_eq_right hz, ite_eq_right (NeZero.ne p)]
-  split
-  · next r hr => left; exact pochExact?_eq hx p mode hr
-  · exact Or.inr ⟨by simpa using hz, rfl⟩
-
 /-- The loop of `(x)ₙ` is correct when it does not give up. -/
 theorem pochLoop_eq_of_ne_nan {x : AzBigExpFloat} {xv : ℝ} (hx : x.toVal = some (xv : EReal))
     (n p : ℕ) [NeZero p] (mode : RoundingMode) (fuel : ℕ)
@@ -286,36 +270,58 @@ theorem pochLoop_eq_of_ne_nan {x : AzBigExpFloat} {xv : ℝ} (hx : x.toVal = som
     (fun w hw => gammaApproxOf_valid_or_none (fun _ _ hc => pochCore_spec hx hw hc) w p mode)
     _ _ (le_max_left _ _) h
 
-/-- `pochRealFuel` is the correct rounding of `(x)ₙ`, or the fuel ran out. -/
-theorem pochRealFuel_eq_or (fuel : ℕ) {x : AzBigExpFloat} {xv : ℝ} (hx : x.toVal = some (xv : EReal))
+/-- The exact product is correct. -/
+theorem pochExactAll_eq {x : AzBigExpFloat} {xv : ℝ} (hx : x.toVal = some (xv : EReal)) (n p : ℕ)
+    [NeZero p] (mode : RoundingMode) :
+    pochExactAll x n p mode = roundVal p mode (some ((∏ j ∈ range n, (xv + j) : ℝ) : EReal)) := by
+  unfold pochExactAll
+  obtain ⟨q, hq⟩ := Option.isSome_iff_exists.mp ((isSome_toAzRat? x).trans (isFinite_of_toVal_coe hx))
+  rw [hq]
+  have hav := toVal_of_toAzRat? x q hq
+  rw [hx, Option.some.injEq, EReal.coe_eq_coe_iff] at hav
+  exact pochIntQuot_eq (by rw [AzRat.toInt_toAzInt']; exact_mod_cast den_pos_real q)
+    (by rw [hav]; exact mkNorm_div_den_eq q) n p mode
+
+/-- **`pochRealFuel` is the correct rounding of `(x)ₙ`**, at every fuel. -/
+theorem pochRealFuel_eq (fuel : ℕ) {x : AzBigExpFloat} {xv : ℝ} (hx : x.toVal = some (xv : EReal))
     (n p : ℕ) [NeZero p] (mode : RoundingMode) :
     pochRealFuel fuel x n p mode
-        = roundVal p mode (some ((∏ j ∈ range n, (xv + j) : ℝ) : EReal)) ∨
-      pochRealFuel fuel x n p mode = (nan, .eq) := by
-  rcases pochRealFuel_eq_or_loop fuel hx n p mode with h | ⟨-, h⟩
-  · exact Or.inl h
-  · rw [h]
-    rcases eq_or_ne (zivLoop (pochApprox x n) p mode fuel (max 64 (p + 32)))
-      (nan, .eq) with hzv | hzv
-    · exact Or.inr hzv
-    · exact Or.inl (pochLoop_eq_of_ne_nan hx n p mode fuel hzv)
+      = roundVal p mode (some ((∏ j ∈ range n, (xv + j) : ℝ) : EReal)) := by
+  unfold pochRealFuel
+  by_cases hz : pochHasZero x n = true
+  · rw [ite_eq_left hz, pochHasZero_spec hx hz, EReal.coe_zero, roundVal_zero]
+  rw [ite_eq_right hz, ite_eq_right (NeZero.ne p)]
+  by_cases h1 : n = 1
+  · rw [ite_eq_left h1, h1, prod_range_one, Nat.cast_zero, add_zero]
+    exact setPrecRound_eq_roundVal hx p mode
+  rw [ite_eq_right h1]
+  split
+  · next r hr => exact pochExact?_eq hx p mode hr
+  · split
+    · next r hr =>
+      have h := eq_some_of_guardedBy hr
+      by_cases h2 : 2 ≤ n
+      · exact (pochNear?_eq hx (by omega) (fun _ => h2) h).trans (by simp [pochNearVal])
+      · rw [guardedBy, ite_eq_right (by simpa using h2)] at hr
+        cases hr
+    · refine nanOrElse_eq ?_ (pochExactAll_eq hx n p mode)
+      generalize pochLoopFuel (pochFloatBits x) n fuel (max 64 (p + 32)) = f
+      rcases eq_or_ne (zivLoop (pochApprox x n) p mode f (max 64 (p + 32))) (nan, .eq) with
+        hzv | hzv
+      · exact Or.inr hzv
+      · exact Or.inl (pochLoop_eq_of_ne_nan hx n p mode f hzv)
 
-/-- **Pochhammer's symbol is correctly rounded, or it is the loop with fuel** at a finite
-argument without a vanishing factor, `n ≥ 1`. -/
-theorem pochhammerPrecRoundFuel_eq_or_loop (fuel : ℕ) (x : AzBigExpFloat) (n p : ℕ) [NeZero p]
+/-- **Pochhammer's symbol is correctly rounded**, at every fuel. -/
+theorem pochhammerPrecRoundFuel_eq (fuel : ℕ) (x : AzBigExpFloat) (n p : ℕ) [NeZero p]
     (mode : RoundingMode) :
-    pochhammerPrecRoundFuel fuel x n p mode = liftVal (Spec.pochhammer n) x p mode ∨
-      (∃ xv : ℝ, x.toVal = some (xv : EReal) ∧ n ≠ 0 ∧ pochHasZero x n = false ∧
-        pochhammerPrecRoundFuel fuel x n p mode
-          = zivLoop (pochApprox x n) p mode fuel (max 64 (p + 32))) := by
+    pochhammerPrecRoundFuel fuel x n p mode = liftVal (Spec.pochhammer n) x p mode := by
   have hp := NeZero.ne p
   have hone : setPrecRound one p mode = roundVal p mode (some (1 : EReal)) := by
     rw [setPrecRound_eq_roundVal toVal_one', EReal.coe_one]
   unfold liftVal
   cases x with
-  | nan => left; rfl
+  | nan => rfl
   | infinity s =>
-    left
     by_cases hn : n = 0
     · subst hn
       simp only [pochhammerPrecRoundFuel, ↓reduceIte, toVal_infinity, Option.bind_some,
@@ -328,47 +334,24 @@ theorem pochhammerPrecRoundFuel_eq_or_loop (fuel : ℕ) (x : AzBigExpFloat) (n p
       · simp [Spec.pochhammer, hn]
   | zero =>
     by_cases hn : n = 0
-    · left
-      subst hn
+    · subst hn
       simp only [pochhammerPrecRoundFuel, ↓reduceIte, toVal_zero, Option.bind_some,
         Spec.pochhammer_zero, ite_eq_right hp, hone]
     · simp only [pochhammerPrecRoundFuel, ite_eq_right hn, toVal_zero, Option.bind_some]
       rw [← EReal.coe_zero, Spec.pochhammer_coe hn]
-      rcases pochRealFuel_eq_or_loop fuel toVal_zero' n p mode with h | ⟨hz, h⟩
-      · exact Or.inl h
-      · exact Or.inr ⟨0, rfl, hn, hz, h⟩
+      exact pochRealFuel_eq fuel toVal_zero' n p mode
   | finite s e q m hv =>
     by_cases hn : n = 0
-    · left
-      subst hn
+    · subst hn
       simp only [pochhammerPrecRoundFuel, ↓reduceIte, toVal_finite, Option.bind_some,
         Spec.pochhammer_zero, ite_eq_right hp, hone]
     · simp only [pochhammerPrecRoundFuel, ite_eq_right hn, toVal_finite, Option.bind_some]
       rw [Spec.pochhammer_coe hn]
-      rcases pochRealFuel_eq_or_loop fuel (toVal_finite s e q m hv) n p mode with h | ⟨hz, h⟩
-      · exact Or.inl h
-      · exact Or.inr ⟨_, rfl, hn, hz, h⟩
+      exact pochRealFuel_eq fuel (toVal_finite s e q m hv) n p mode
 
-/-- **Pochhammer's symbol is correctly rounded, or the fuel ran out**, at every fuel. -/
-theorem pochhammerPrecRoundFuel_eq_or (fuel : ℕ) (x : AzBigExpFloat) (n p : ℕ) [NeZero p]
-    (mode : RoundingMode) :
-    pochhammerPrecRoundFuel fuel x n p mode = liftVal (Spec.pochhammer n) x p mode ∨
-      pochhammerPrecRoundFuel fuel x n p mode = (nan, .eq) := by
-  rcases pochhammerPrecRoundFuel_eq_or_loop fuel x n p mode with h | ⟨xv, hx, hn, -, h⟩
-  · exact Or.inl h
-  · rw [h]
-    rcases eq_or_ne (zivLoop (pochApprox x n) p mode fuel (max 64 (p + 32)))
-      (nan, .eq) with hzv | hzv
-    · exact Or.inr hzv
-    · left
-      unfold liftVal
-      rw [hx, Option.bind_some, Spec.pochhammer_coe hn]
-      exact pochLoop_eq_of_ne_nan hx n p mode fuel hzv
-
-/-- **Pochhammer's symbol is correctly rounded, or the fuel ran out.** -/
-theorem pochhammerPrecRound_eq_or (x : AzBigExpFloat) (n p : ℕ) [NeZero p] (mode : RoundingMode) :
-    pochhammerPrecRound x n p mode = liftVal (Spec.pochhammer n) x p mode ∨
-      pochhammerPrecRound x n p mode = (nan, .eq) :=
-  pochhammerPrecRoundFuel_eq_or (gammaFuel p) x n p mode
+/-- **Pochhammer's symbol is correctly rounded.** -/
+theorem pochhammerPrecRound_eq (x : AzBigExpFloat) (n p : ℕ) [NeZero p] (mode : RoundingMode) :
+    pochhammerPrecRound x n p mode = liftVal (Spec.pochhammer n) x p mode :=
+  pochhammerPrecRoundFuel_eq (gammaFuel p) x n p mode
 
 end Azurite.AzBigExpFloat

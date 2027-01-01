@@ -50,6 +50,14 @@ import Azurite.AzBigExpFloat.Agm
 import Azurite.AzBigExpFloat.BetaFloatRat
 import Azurite.AzBigExpFloat.BetaRat
 import Azurite.AzBigExpFloat.LnBeta
+import Azurite.AzBigExpFloat.Pochhammer
+import Azurite.AzBigExpFloat.PochhammerRat
+import Azurite.AzBigExpFloat.Factorial
+import Azurite.AzBigExpFloat.FallingFactorial
+import Azurite.AzBigExpFloat.GenPochhammer
+import Azurite.AzBigExpFloat.GenPochhammerRat
+import Azurite.AzBigExpFloat.Polygamma
+import Azurite.AzBigExpFloat.PolygammaRat
 import Azurite.AzBigExpFloat.LnBetaRat
 import Azurite.AzBigExpFloat.Ln
 import Azurite.AzBigExpFloat.LambertW
@@ -293,6 +301,17 @@ class FloatDialect where
   lnBetaFloatRatPrecRound (x : F) (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
   lnBetaPrecRound (x y : F) (p : Nat) (mode : RoundingMode) : F × Ordering
   lnBetaRatPrecRound (q₁ q₂ : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
+  pochhammerPrecRound (x : F) (n p : Nat) (mode : RoundingMode) : F × Ordering
+  pochhammerRatPrecRound (q : AzRat) (n p : Nat) (mode : RoundingMode) : F × Ordering
+  fallingFactorialPrecRound (x : F) (n p : Nat) (mode : RoundingMode) : F × Ordering
+  fallingFactorialRatPrecRound (q : AzRat) (n p : Nat) (mode : RoundingMode) : F × Ordering
+  factorialPrecRound (n : AzNat) (p : Nat) (mode : RoundingMode) : F × Ordering
+  genPochhammerPrecRound (x y : F) (p : Nat) (mode : RoundingMode) : F × Ordering
+  genPochhammerRatPrecRound (x y : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
+  polygammaPrecRound (n : Nat) (x : F) (p : Nat) (mode : RoundingMode) : F × Ordering
+  polygammaRatPrecRound (n : Nat) (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
+  trigammaPrecRound (x : F) (p : Nat) (mode : RoundingMode) : F × Ordering
+  trigammaRatPrecRound (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
   agmPrecRound (x y : F) (p : Nat) (mode : RoundingMode) : F × Ordering
   agmRatPrecRound (q₁ q₂ : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
   asecPiPrecRound (x : F) (p : Nat) (mode : RoundingMode) : F × Ordering
@@ -586,6 +605,17 @@ instance (priority := low) floatDialect : FloatDialect where
   lnBetaFloatRatPrecRound := AzFloat.lnBetaFloatRatPrecRound
   lnBetaPrecRound := AzFloat.lnBetaPrecRound
   lnBetaRatPrecRound := AzFloat.lnBetaRatPrecRound
+  pochhammerPrecRound := AzFloat.pochhammerPrecRound
+  pochhammerRatPrecRound := AzFloat.pochhammerRatPrecRound
+  fallingFactorialPrecRound := AzFloat.fallingFactorialPrecRound
+  fallingFactorialRatPrecRound := AzFloat.fallingFactorialRatPrecRound
+  factorialPrecRound := AzFloat.factorialPrecRound
+  genPochhammerPrecRound := AzFloat.genPochhammerPrecRound
+  genPochhammerRatPrecRound := AzFloat.genPochhammerRatPrecRound
+  polygammaPrecRound := AzFloat.polygammaPrecRound
+  polygammaRatPrecRound := AzFloat.polygammaRatPrecRound
+  trigammaPrecRound := AzFloat.trigammaPrecRound
+  trigammaRatPrecRound := AzFloat.trigammaRatPrecRound
   agmPrecRound := AzFloat.agmPrecRound
   agmRatPrecRound := AzFloat.agmRatPrecRound
   asecPiPrecRound := AzFloat.asecPiPrecRound
@@ -916,6 +946,17 @@ def exactPrecision (x y : AzBigExpFloat) : Nat :=
   lnBetaFloatRatPrecRound := AzBigExpFloat.lnBetaFloatRatPrecRound
   lnBetaPrecRound := AzBigExpFloat.lnBetaPrecRound
   lnBetaRatPrecRound := AzBigExpFloat.lnBetaRatPrecRound
+  pochhammerPrecRound := AzBigExpFloat.pochhammerPrecRound
+  pochhammerRatPrecRound := AzBigExpFloat.pochhammerRatPrecRound
+  fallingFactorialPrecRound := AzBigExpFloat.fallingFactorialPrecRound
+  fallingFactorialRatPrecRound := AzBigExpFloat.fallingFactorialRatPrecRound
+  factorialPrecRound := AzBigExpFloat.factorialPrecRound
+  genPochhammerPrecRound := AzBigExpFloat.genPochhammerPrecRound
+  genPochhammerRatPrecRound := AzBigExpFloat.genPochhammerRatPrecRound
+  polygammaPrecRound := AzBigExpFloat.polygammaPrecRound
+  polygammaRatPrecRound := AzBigExpFloat.polygammaRatPrecRound
+  trigammaPrecRound := AzBigExpFloat.trigammaPrecRound
+  trigammaRatPrecRound := AzBigExpFloat.trigammaRatPrecRound
   agmPrecRound := AzBigExpFloat.agmPrecRound
   agmRatPrecRound := AzBigExpFloat.agmRatPrecRound
   asecPiPrecRound := AzBigExpFloat.asecPiPrecRound
@@ -2184,11 +2225,11 @@ def checkFloatAgmFloatRational : String → Verdict :=
   checkFloatAgmWith "agm_float_rational" parseAzRat (fun x _ => precOf x)
     FloatDialect.agmFloatRatPrecRound
 
-/-- A function of two `Rational`s returning a float, in Malachite's shapes
-`{pre}[_round][_val_ref|_ref_val|_ref_ref](x, y, p[, rm]) = (r, o)`, where `pre` ends in
-`_prec`, against `f`. -/
-def checkFloatRationalPairWith (pre : String)
-    (f : AzRat → AzRat → Nat → RoundingMode → Fl × Ordering) (line : String) : Verdict := do
+/-- A function of a `Rational` and another argument, read by `parseY`, returning a float, in
+Malachite's shapes `{pre}[_round][_val_ref|_ref_val|_ref_ref](x, y, p[, rm]) = (r, o)`, where `pre`
+ends in `_prec`, against `f`. -/
+def checkFloatRationalAndWith {α : Type} (pre : String) (parseY : String → Option α)
+    (f : AzRat → α → Nat → RoundingMode → Fl × Ordering) (line : String) : Verdict := do
   let (lhs, rhs) ← expect s!"a `{pre}(…) = (r, o)` line" (splitEquals line)
   if !lhs.startsWith pre then fail s!"not a {pre} line"
   let method := (lhs.splitOn "(").headD ""
@@ -2199,13 +2240,18 @@ def checkFloatRationalPairWith (pre : String)
     | [x, y, p], false => pure (x, y, p, none)
     | _, _ => fail s!"{method}: wrong number of arguments"
   let x ← expect "x" (parseAzRat (stripRef x))
-  let y ← expect "y" (parseAzRat (stripRef y))
+  let y ← expect "y" (parseY (stripRef y))
   let p ← expect "precision" (parseNat p)
   let rm ← match rm with
     | some rm => expect "rounding mode" (parseRounding rm)
     | none => pure (.mode .Nearest)
   let computed ← roundedResult method (f x y p) rm
   expectFloatPair method computed (← parseFloatPair rhs)
+
+/-- `checkFloatRationalAndWith` for a function of two `Rational`s. -/
+def checkFloatRationalPairWith (pre : String)
+    (f : AzRat → AzRat → Nat → RoundingMode → Fl × Ordering) : String → Verdict :=
+  checkFloatRationalAndWith pre parseAzRat f
 
 /-- `Float::agm_rational_prec[_round][_val_ref|_ref_val|_ref_ref](x, y, p[, rm]) = (r, o)`, against
 `AzFloat.agmRatPrecRound`. -/
@@ -2241,6 +2287,53 @@ def checkFloatLnBetaFloatRational : String → Verdict :=
 against `AzFloat.lnBetaRatPrecRound`. -/
 def checkFloatLnBetaRational : String → Verdict :=
   checkFloatRationalPairWith "ln_beta_rational_prec" FloatDialect.lnBetaRatPrecRound
+
+/-- `Float`'s `pochhammer` family, against `AzFloat.pochhammerPrecRound`; the default precision is
+`x`'s. -/
+def checkFloatPochhammer : String → Verdict :=
+  checkFloatAgmWith "pochhammer" parseNat (fun x _ => precOf x) FloatDialect.pochhammerPrecRound
+    (plain := "pochhammer")
+
+/-- `Float::pochhammer_rational_prec[_round][_val_ref|_ref_val|_ref_ref](q, n, p[, rm]) = (r, o)`,
+against `AzFloat.pochhammerRatPrecRound`. -/
+def checkFloatPochhammerRational : String → Verdict :=
+  checkFloatRationalAndWith (typed "pochhammer_rational_prec") parseNat
+    FloatDialect.pochhammerRatPrecRound
+
+/-- `Float`'s `falling_factorial` family, against `AzFloat.fallingFactorialPrecRound`; the default
+precision is `x`'s. -/
+def checkFloatFallingFactorial : String → Verdict :=
+  checkFloatAgmWith "falling_factorial" parseNat (fun x _ => precOf x)
+    FloatDialect.fallingFactorialPrecRound (plain := "falling_factorial")
+
+/-- `Float::falling_factorial_rational_prec[_round][_val_ref|_ref_val|_ref_ref](q, n, p[, rm]) =
+(r, o)`, against `AzFloat.fallingFactorialRatPrecRound`. -/
+def checkFloatFallingFactorialRational : String → Verdict :=
+  checkFloatRationalAndWith (typed "falling_factorial_rational_prec") parseNat
+    FloatDialect.fallingFactorialRatPrecRound
+
+/-- `Float`'s `generalized_pochhammer` family, against `AzFloat.genPochhammerPrecRound`. -/
+def checkFloatGeneralizedPochhammer : String → Verdict :=
+  checkFloatAgmWith "generalized_pochhammer" parseFloat maxPrec FloatDialect.genPochhammerPrecRound
+    (plain := "generalized_pochhammer")
+
+/-- `Float::generalized_pochhammer_rational_prec[_round][_val_ref|_ref_val|_ref_ref](x, y, p[, rm]) =
+(r, o)`, against `AzFloat.genPochhammerRatPrecRound`. -/
+def checkFloatGeneralizedPochhammerRational : String → Verdict :=
+  checkFloatRationalPairWith "generalized_pochhammer_rational_prec"
+    FloatDialect.genPochhammerRatPrecRound
+
+/-- `Float`'s `polygamma` family, against `AzFloat.polygammaPrecRound`; the default precision is
+`x`'s. -/
+def checkFloatPolygamma : String → Verdict :=
+  checkFloatAgmWith "polygamma" parseNat (fun x _ => precOf x)
+    (fun x n => FloatDialect.polygammaPrecRound n x) (plain := "polygamma")
+
+/-- `Float::polygamma_rational_prec[_round][_val_ref|_ref_val|_ref_ref](q, n, p[, rm]) = (r, o)`,
+against `AzFloat.polygammaRatPrecRound`. -/
+def checkFloatPolygammaRational : String → Verdict :=
+  checkFloatRationalAndWith (typed "polygamma_rational_prec") parseNat
+    (fun q n => FloatDialect.polygammaRatPrecRound n q)
 
 /-- The line without the sign that it prints, which is its only `true` or `false`, and the sign:
 `(r, s, o)` becomes `(r, o)`, `(r, s)` becomes `r`, and for the assignments, `(s, o)` becomes `o` and
@@ -3235,6 +3328,15 @@ def checkFloatDigamma : String → Verdict :=
 def checkFloatDigammaRational : String → Verdict :=
   checkFloatOfRational "digamma_rational" FloatDialect.digammaRatPrecRound
 
+/-- `Float`'s `trigamma` family, against `AzFloat.trigammaPrecRound`. -/
+def checkFloatTrigamma : String → Verdict :=
+  checkFloatUnaryWith "trigamma" FloatDialect.trigammaPrecRound
+
+/-- `Float::trigamma_rational_prec[_round][_ref](q, p[, rm]) = (r, o)`, against
+`AzFloat.trigammaRatPrecRound`. -/
+def checkFloatTrigammaRational : String → Verdict :=
+  checkFloatOfRational "trigamma_rational" FloatDialect.trigammaRatPrecRound
+
 /-- `name_prec_round[_ref](n, p, rm) = (z, o)` or `name_prec[_ref](n, p) = (z, o)`, possibly after
 `Float::`, and with an `&` before `n` in the `_ref` forms: a sequence of numbers with the index `n`,
 against `f n p`. -/
@@ -3265,6 +3367,10 @@ def checkFloatDigammaZero : String → Verdict :=
 /-- The local extrema of the gamma function, against `AzFloat.gammaExtremumPrecRound`. -/
 def checkFloatGammaExtremum : String → Verdict :=
   checkFloatSequence "gamma_extremum" FloatDialect.gammaExtremumPrecRound
+
+/-- Factorials, against `AzFloat.factorialPrecRound`. -/
+def checkFloatFactorial : String → Verdict :=
+  checkFloatSequence "factorial" (fun n => FloatDialect.factorialPrecRound (AzNat.ofNat n))
 
 /-- `Float`'s `reciprocal_gamma` family, against `AzFloat.reciprocalGammaPrecRound`. -/
 def checkFloatReciprocalGamma : String → Verdict :=

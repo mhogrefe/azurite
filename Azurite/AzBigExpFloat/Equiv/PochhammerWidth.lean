@@ -526,80 +526,81 @@ theorem pochApprox_bracketConv {x : AzBigExpFloat} {xv : ℝ} (hx : x.toVal = so
 
 theorem isDyadic_one : IsDyadic 1 := by simpa using isDyadic_natCast 1
 
-/-- **The specification of Pochhammer's symbol** (`ZivSpec`): sound at every fuel; complete
-in the limit of the fuel wherever the value is no rounding boundary; correct at every fuel
-for `n = 0`, at the arguments that are not finite, and where a factor vanishes.  (The value
-at a float is always dyadic, so there are no arguments known to be free of boundaries.) -/
+theorem IsDyadic.mul {a b : ℝ} (ha : IsDyadic a) (hb : IsDyadic b) : IsDyadic (a * b) := by
+  obtain ⟨m, k, rfl⟩ := ha
+  obtain ⟨n, l, rfl⟩ := hb
+  refine ⟨m * n, k + l, ?_⟩
+  rw [zpow_add₀ (by norm_num : (2 : ℝ) ≠ 0)]
+  push_cast
+  ring
+
+theorem two_zpow_eq_natCast {k : ℤ} (hk : 0 ≤ k) :
+    (2 : ℝ) ^ k = (((2 : ℤ) ^ k.toNat : ℤ) : ℝ) := by
+  conv_lhs => rw [← Int.toNat_of_nonneg hk]
+  rw [zpow_natCast]
+  push_cast
+  rfl
+
+theorem IsDyadic.add {a b : ℝ} (ha : IsDyadic a) (hb : IsDyadic b) : IsDyadic (a + b) := by
+  obtain ⟨m, k, rfl⟩ := ha
+  obtain ⟨n, l, rfl⟩ := hb
+  refine ⟨m * 2 ^ (k - min k l).toNat + n * 2 ^ (l - min k l).toNat, min k l, ?_⟩
+  have h2 : (2 : ℝ) ≠ 0 := by norm_num
+  have e1 : (2 : ℝ) ^ k = (2 : ℝ) ^ (k - min k l) * (2 : ℝ) ^ min k l := by
+    rw [← zpow_add₀ h2, sub_add_cancel]
+  have e2 : (2 : ℝ) ^ l = (2 : ℝ) ^ (l - min k l) * (2 : ℝ) ^ min k l := by
+    rw [← zpow_add₀ h2, sub_add_cancel]
+  rw [e1, e2, two_zpow_eq_natCast (sub_nonneg.mpr (min_le_left k l)),
+    two_zpow_eq_natCast (sub_nonneg.mpr (min_le_right k l))]
+  push_cast
+  ring
+
+theorem IsDyadic.pow {a : ℝ} (ha : IsDyadic a) : ∀ n : ℕ, IsDyadic (a ^ n)
+  | 0 => by simpa using isDyadic_one
+  | n + 1 => by
+    rw [pow_succ]
+    exact (IsDyadic.pow ha n).mul ha
+
+theorem isDyadic_sum_range {f : ℕ → ℝ} (hf : ∀ i, IsDyadic (f i)) :
+    ∀ n : ℕ, IsDyadic (∑ i ∈ range n, f i)
+  | 0 => by simpa using isDyadic_zero
+  | n + 1 => by
+    rw [sum_range_succ]
+    exact (isDyadic_sum_range hf n).add (hf n)
+
+theorem isDyadic_prod_range {f : ℕ → ℝ} (hf : ∀ i, IsDyadic (f i)) :
+    ∀ n : ℕ, IsDyadic (∏ i ∈ range n, f i)
+  | 0 => by simpa using isDyadic_one
+  | n + 1 => by
+    rw [prod_range_succ]
+    exact (isDyadic_prod_range hf n).mul (hf n)
+
+/-- **The specification of Pochhammer's symbol** (`ZivSpec`): every value at a float is dyadic,
+and the function is correct there at every fuel. -/
 theorem pochhammerPrecRoundFuel_zivSpec :
     ZivSpec (fun xn : AzBigExpFloat × ℕ => xn.1.toVal.bind (Spec.pochhammer xn.2))
-      (fun fuel xn p mode => pochhammerPrecRoundFuel fuel xn.1 xn.2 p mode)
-      {xn | xn.2 = 0 ∨ xn.1.isFinite = false ∨ pochHasZero xn.1 xn.2 = true} ∅ where
-  sound := fun fuel xn p _ mode => pochhammerPrecRoundFuel_eq_or fuel xn.1 xn.2 p mode
-  complete := fun xn p _ mode hB => by
-    by_cases hgen : ∃ xv : ℝ, xn.1.toVal = some (xv : EReal) ∧ xn.2 ≠ 0 ∧
-        pochHasZero xn.1 xn.2 = false
-    · obtain ⟨xv, hx, hn, hz⟩ := hgen
-      have hval : xn.1.toVal.bind (Spec.pochhammer xn.2)
-          = some ((∏ j ∈ range xn.2, (xv + j) : ℝ) : EReal) := by
-        rw [hx, Option.bind_some, Spec.pochhammer_coe hn]
-      have hB' := hB _ hval
-      obtain ⟨F, hF⟩ := zivLoop_eventually_eq p mode (pochApprox xn.1 xn.2)
-        (pochApprox_bracketConv hx hz) (ne_zero_of_not_mem_floatSet hB') hB'
-        (max 64 (p + 32)) (Nat.lt_of_lt_of_le (by norm_num) (le_max_left 64 _))
-        (fun w hw => (gammaApproxOf_valid_or_none
-          (fun _ _ hc => pochCore_spec hx (le_trans (le_max_left _ _) hw) hc) w p mode).imp_left
-            fun ⟨lv, hv', h1, h2, h3, h4, _⟩ => ⟨lv, hv', h1, h2, h3, h4⟩)
-      refine ⟨F, fun fuel hfuel => ?_⟩
-      rcases pochhammerPrecRoundFuel_eq_or_loop fuel xn.1 xn.2 p mode with h | ⟨-, -, -, -, h⟩
-      · exact h
-      · show pochhammerPrecRoundFuel fuel xn.1 xn.2 p mode = _
-        rw [h, hval]
-        exact hF fuel hfuel
-    · refine ⟨0, fun fuel _ => ?_⟩
-      rcases pochhammerPrecRoundFuel_eq_or_loop fuel xn.1 xn.2 p mode with
-        h | ⟨xv, hx, hn, hz, -⟩
-      · exact h
-      · exact absurd ⟨xv, hx, hn, hz⟩ hgen
-  dyadic := fun xn hxn v hv => by
-    by_cases hn : xn.2 = 0
-    · cases hx : xn.1.toVal with
-      | none => rw [hx] at hv; exact absurd hv (by simp)
-      | some a =>
-        rw [hx, Option.bind_some, hn, Spec.pochhammer_zero, Option.some.injEq] at hv
+      (fun fuel xn p mode => pochhammerPrecRoundFuel fuel xn.1 xn.2 p mode) Set.univ ∅ where
+  sound := fun fuel xn p _ mode => Or.inl (pochhammerPrecRoundFuel_eq fuel xn.1 xn.2 p mode)
+  complete := fun xn p _ mode _ => ⟨0, fun fuel _ => pochhammerPrecRoundFuel_eq fuel xn.1 xn.2 p mode⟩
+  dyadic := fun xn _ v hv => by
+    cases hx : xn.1.toVal with
+    | none => rw [hx] at hv; exact absurd hv (by simp)
+    | some a =>
+      rw [hx, Option.bind_some] at hv
+      by_cases hn : xn.2 = 0
+      · rw [hn, Spec.pochhammer_zero, Option.some.injEq] at hv
         have : v = 1 := by exact_mod_cast hv.symm
         rw [this]
         exact isDyadic_one
-    · by_cases hfin : xn.1.isFinite = true
-      · have hxv := toVal_of_isFinite hfin
-        rw [hxv, Option.bind_some, Spec.pochhammer_coe hn, Option.some.injEq,
-          EReal.coe_eq_coe_iff] at hv
-        rcases hxn with h | h | h
-        · exact absurd h hn
-        · rw [hfin] at h
-          cases h
-        · rw [pochHasZero_spec hxv h] at hv
-          rw [← hv]
-          exact isDyadic_zero
-      · exfalso
-        cases hxx : xn.1 with
-        | nan => rw [hxx] at hv; simp at hv
-        | infinity s =>
-          rw [hxx, toVal_infinity, Option.bind_some] at hv
-          cases s <;> by_cases he : xn.2 % 2 = 0 <;> simp [Spec.pochhammer, hn, he] at hv
-        | zero => exact hfin (by rw [hxx]; rfl)
-        | finite s e q m hv' => exact hfin (by rw [hxx]; rfl)
+      induction a using EReal.rec with
+      | bot => by_cases he : xn.2 % 2 = 0 <;> simp [Spec.pochhammer, hn, he] at hv
+      | coe a =>
+        rw [Spec.pochhammer_coe hn, Option.some.injEq, EReal.coe_eq_coe_iff] at hv
+        rw [← hv]
+        exact isDyadic_prod_range (fun j => (isDyadic_of_toVal hx).add (isDyadic_natCast j)) _
+      | top => simp [Spec.pochhammer, hn] at hv
   nondyadic := fun xn h => absurd h (Set.notMem_empty _)
-  correct := fun xn hxn fuel p _ mode => by
-    rcases pochhammerPrecRoundFuel_eq_or_loop fuel xn.1 xn.2 p mode with h | ⟨xv, hx, hn, hz, -⟩
-    · exact h
-    · exfalso
-      rcases hxn with (h | h | h) | h
-      · exact hn h
-      · rw [isFinite_of_toVal_coe hx] at h
-        cases h
-      · rw [hz] at h
-        cases h
-      · exact absurd h (Set.notMem_empty _)
+  correct := fun xn _ fuel p _ mode => pochhammerPrecRoundFuel_eq fuel xn.1 xn.2 p mode
 
 /-! ### Exact, or a convergent loop
 
@@ -742,30 +743,5 @@ theorem CoreConv.recip {c : ℕ → Option (Bool × Encl)} {v : ℝ} (h : CoreCo
   · rw [hval]
     rw [hqA] at hA' ⊢
     exact hA'
-
-/-- **`pochRealFuel` is exact or a convergent loop.** -/
-theorem pochRealFuel_zivCases {x : AzBigExpFloat} {xv : ℝ} (hx : x.toVal = some (xv : EReal))
-    (n p : ℕ) [NeZero p] (mode : RoundingMode) :
-    ZivCases (fun fuel => pochRealFuel fuel x n p mode)
-      (some ((∏ j ∈ range n, (xv + j) : ℝ) : EReal)) p mode := by
-  by_cases hz : pochHasZero x n = true
-  · refine Or.inl fun fuel => ?_
-    show pochRealFuel fuel x n p mode = _
-    unfold pochRealFuel
-    rw [ite_eq_left hz, pochHasZero_spec hx hz, EReal.coe_zero, roundVal_zero]
-  cases hr : pochExact? x n p mode with
-  | some r =>
-    refine Or.inl fun fuel => ?_
-    show pochRealFuel fuel x n p mode = _
-    unfold pochRealFuel
-    rw [ite_eq_right hz, ite_eq_right (NeZero.ne p), hr]
-    exact pochExact?_eq hx p mode hr
-  | none =>
-    refine (ZivCases.of_core (pochCore_coreConv hx (by simpa using hz))
-      (fun w hw neg b hc => pochCore_spec hx hw hc) p mode).congr fun fuel => ?_
-    show pochRealFuel fuel x n p mode = _
-    unfold pochRealFuel
-    rw [ite_eq_right hz, ite_eq_right (NeZero.ne p), hr]
-    rfl
 
 end Azurite.AzBigExpFloat

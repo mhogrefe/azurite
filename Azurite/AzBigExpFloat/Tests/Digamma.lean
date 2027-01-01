@@ -154,3 +154,16 @@ private def M (m e : Int) : AzBigExpFloat := (ofAzInt (AzInt.ofInt m)) <<< AzInt
 #guard D (digammaPrecRoundFuel 3 (X "-2.5" 53) 53 .Nearest) == ("1.103156640645243", .lt)
 #guard D (digammaPrecRoundFuel 0 (X "0" 53) 53 .Nearest) == ("NaN", .eq)
 #guard digammaPrecRoundFuel (lnGammaFuel 53) (X "0.3" 53) 53 .Nearest == W "0.3" 53
+
+/-! Next to a pole: `ψ(d − n) ≈ −1/d` -/
+
+/-- `k + c · 2^(−20000)`. -/
+private def near (k c : Int) : AzBigExpFloat := ofAzInt (AzInt.ofInt (k * 2 ^ 20000 + c)) <<< AzInt.ofInt (-20000)
+/-- A result times `2^j`. -/
+private def DS (r : AzBigExpFloat × Ordering) (j : Int) : String × Ordering := D (r.1 <<< AzInt.ofInt j, r.2)
+
+#guard DS (digammaPrecRound (near (-3) 1) 53 .Nearest) (-20000) == ("-1.0", .lt)
+#guard DS (digammaPrecRound (near (-3) 1) 53 .Ceiling) (-20000) == ("-0.9999999999999999", .gt)
+#guard DS (digammaPrecRound (near (-3) (-1)) 53 .Nearest) (-20000) == ("1.0", .lt)
+#guard DS (digammaPrecRound (near (-1) 3) 53 .Nearest) (-20000) == ("-0.3333333333333333", .gt)
+#guard DS (digammaPrecRound (near (-1000000007) 1) 53 .Nearest) (-20000) == ("-1.0", .lt)

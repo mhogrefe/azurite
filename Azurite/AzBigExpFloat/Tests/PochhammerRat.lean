@@ -126,3 +126,11 @@ private def exact (q : String) (n p : Nat) (m : RoundingMode) : AzBigExpFloat ×
   == ("8.603289796878314e372", .lt)
 #guard D (pochhammerRatPrecRoundFuel 0 (Q "1/4") 200 53 .Nearest)
   == ("4.088193167323894e372", .gt)
+
+-- a long `q` next to a small integer: `(1 + 2^(−k))₂` and `(1 + 2^(−k)/3)₂ = 2 + 2^(−k) + …`
+#guard D (pochhammerRatPrecRoundFuel 0 (Q (toString (2 ^ 20000 + 1) ++ "/" ++ toString (2 ^ 20000)))
+  2 53 .Nearest) == ("2.0", .lt)
+#guard D (pochhammerRatPrecRound (Q (toString (3 * 2 ^ 20000 + 1) ++ "/" ++ toString (3 * 2 ^ 20000)))
+  2 53 .Nearest) == ("2.0", .lt)
+#guard D (pochhammerRatPrecRound (Q (toString (3 * 2 ^ 20000 + 1) ++ "/" ++ toString (3 * 2 ^ 20000)))
+  2 53 .Up) == ("2.0000000000000004", .gt)

@@ -212,21 +212,15 @@ theorem factorialPrecRound_eq_or (n : AzNat) (p : ℕ) [NeZero p] (mode : Roundi
   · exact Or.inl (by rw [factorialPrecRound, h])
   · exact Or.inr (by rw [factorialPrecRound, h]; rfl)
 
-theorem fallingFactorialPrecRound_eq_or (x : AzFloat) (n p : ℕ) [NeZero p] (mode : RoundingMode) :
+theorem fallingFactorialPrecRound_eq (x : AzFloat) (n p : ℕ) [NeZero p] (mode : RoundingMode) :
     fallingFactorialPrecRound x n p mode = fitRange (liftVal (Spec.fallingFactorial n)
-        x.big p mode) p mode (if x.isZero then x.signBit == ((n - 1) % 2 == 0) else true) ∨
-      fallingFactorialPrecRound x n p mode = (nan, .eq) := by
-  rcases AzBigExpFloat.fallingFactorialPrecRound_eq_or x.big n p mode with h | h
-  · exact Or.inl (by rw [fallingFactorialPrecRound, h])
-  · exact Or.inr (by rw [fallingFactorialPrecRound, h]; rfl)
+        x.big p mode) p mode (if x.isZero then x.signBit == ((n - 1) % 2 == 0) else true) := by
+  rw [fallingFactorialPrecRound, AzBigExpFloat.fallingFactorialPrecRound_eq]
 
-theorem fallingFactorialRatPrecRound_eq_or (q : AzRat) (n p : ℕ) [NeZero p] (mode : RoundingMode) :
+theorem fallingFactorialRatPrecRound_eq (q : AzRat) (n p : ℕ) [NeZero p] (mode : RoundingMode) :
     fallingFactorialRatPrecRound q n p mode = fitRange (roundVal p mode (Spec.fallingFactorial n
-        (((AzRat.toRat q : ℚ) : ℝ) : EReal))) p mode true ∨
-      fallingFactorialRatPrecRound q n p mode = (nan, .eq) := by
-  rcases AzBigExpFloat.fallingFactorialRatPrecRound_eq_or q n p mode with h | h
-  · exact Or.inl (by rw [fallingFactorialRatPrecRound, h])
-  · exact Or.inr (by rw [fallingFactorialRatPrecRound, h]; rfl)
+        (((AzRat.toRat q : ℚ) : ℝ) : EReal))) p mode true := by
+  rw [fallingFactorialRatPrecRound, AzBigExpFloat.fallingFactorialRatPrecRound_eq]
 
 theorem gammaExtremumPrecRound_eq_or (n p : ℕ) [NeZero p] (mode : RoundingMode) :
     gammaExtremumPrecRound n p mode = fitRange (roundVal p mode (some ((Real.Gamma (psiZeroAt n)
@@ -271,6 +265,15 @@ theorem genPochhammerPrecRound_eq_or (x y : AzFloat) (p : ℕ) [NeZero p] (mode 
   · exact Or.inl (by rw [genPochhammerPrecRound, h])
   · exact Or.inr (by rw [genPochhammerPrecRound, h]; rfl)
 
+/-- No fuel where `x`, `y` or `x + y` is an integer. -/
+theorem genPochhammerPrecRound_eq_of_int {x y : AzFloat} {xv yv : ℝ}
+    (hx : x.big.toVal = some (xv : EReal)) (hy : y.big.toVal = some (yv : EReal))
+    (h : (∃ k : ℤ, xv = k) ∨ (∃ k : ℤ, yv = k) ∨ ∃ k : ℤ, xv + yv = k) (p : ℕ) [NeZero p]
+    (mode : RoundingMode) :
+    genPochhammerPrecRound x y p mode = fitRange (liftVal₂ Spec.genPochhammer x.big y.big p mode)
+        p mode (if x.isZero then x.signBit == AzBigExpFloat.gammaSign y.big else true) := by
+  rw [genPochhammerPrecRound, AzBigExpFloat.genPochhammerPrecRound_eq_of_int hx hy h]
+
 theorem genPochhammerRatPrecRound_eq_or (x y : AzRat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
     genPochhammerRatPrecRound x y p mode = fitRange (roundVal p mode (Spec.genPochhammerReal
         ((AzRat.toRat x : ℚ) : ℝ) ((AzRat.toRat y : ℚ) : ℝ))) p mode true ∨
@@ -278,6 +281,13 @@ theorem genPochhammerRatPrecRound_eq_or (x y : AzRat) (p : ℕ) [NeZero p] (mode
   rcases AzBigExpFloat.genPochhammerRatPrecRound_eq_or x y p mode with h | h
   · exact Or.inl (by rw [genPochhammerRatPrecRound, h])
   · exact Or.inr (by rw [genPochhammerRatPrecRound, h]; rfl)
+
+/-- No fuel where `x`, `y` or `x + y` is an integer. -/
+theorem genPochhammerRatPrecRound_eq_of_int {x y : AzRat}
+    (h : x.den = 1 ∨ y.den = 1 ∨ (x + y).den = 1) (p : ℕ) [NeZero p] (mode : RoundingMode) :
+    genPochhammerRatPrecRound x y p mode = fitRange (roundVal p mode (Spec.genPochhammerReal
+        ((AzRat.toRat x : ℚ) : ℝ) ((AzRat.toRat y : ℚ) : ℝ))) p mode true := by
+  rw [genPochhammerRatPrecRound, AzBigExpFloat.genPochhammerRatPrecRound_eq_of_int h]
 
 theorem lambertW0PrecRound_eq (x : AzFloat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
     lambertW0PrecRound x p mode
@@ -574,21 +584,15 @@ theorem lnQGammaRatPrecRound_eq_or (q x : AzRat) (p : ℕ) [NeZero p] (mode : Ro
   · exact Or.inl (by rw [lnQGammaRatPrecRound, h])
   · exact Or.inr (by rw [lnQGammaRatPrecRound, h]; rfl)
 
-theorem pochhammerPrecRound_eq_or (x : AzFloat) (n p : ℕ) [NeZero p] (mode : RoundingMode) :
+theorem pochhammerPrecRound_eq (x : AzFloat) (n p : ℕ) [NeZero p] (mode : RoundingMode) :
     pochhammerPrecRound x n p mode = fitRange (liftVal (Spec.pochhammer n) x.big p mode)
-        p mode (if x.isZero then x.signBit else true) ∨
-      pochhammerPrecRound x n p mode = (nan, .eq) := by
-  rcases AzBigExpFloat.pochhammerPrecRound_eq_or x.big n p mode with h | h
-  · exact Or.inl (by rw [pochhammerPrecRound, h])
-  · exact Or.inr (by rw [pochhammerPrecRound, h]; rfl)
+        p mode (if x.isZero then x.signBit else true) := by
+  rw [pochhammerPrecRound, AzBigExpFloat.pochhammerPrecRound_eq]
 
-theorem pochhammerRatPrecRound_eq_or (q : AzRat) (n p : ℕ) [NeZero p] (mode : RoundingMode) :
+theorem pochhammerRatPrecRound_eq (q : AzRat) (n p : ℕ) [NeZero p] (mode : RoundingMode) :
     pochhammerRatPrecRound q n p mode = fitRange (roundVal p mode (Spec.pochhammer n (((AzRat.toRat
-        q : ℚ) : ℝ) : EReal))) p mode true ∨
-      pochhammerRatPrecRound q n p mode = (nan, .eq) := by
-  rcases AzBigExpFloat.pochhammerRatPrecRound_eq_or q n p mode with h | h
-  · exact Or.inl (by rw [pochhammerRatPrecRound, h])
-  · exact Or.inr (by rw [pochhammerRatPrecRound, h]; rfl)
+        q : ℚ) : ℝ) : EReal))) p mode true := by
+  rw [pochhammerRatPrecRound, AzBigExpFloat.pochhammerRatPrecRound_eq]
 
 theorem polygammaRatPrecRound_eq_or (n : ℕ) (q : AzRat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
     polygammaRatPrecRound n q p mode = fitRange (roundVal p mode (Spec.polygamma n (((AzRat.toRat q

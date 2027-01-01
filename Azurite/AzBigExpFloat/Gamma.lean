@@ -10,6 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.AzBigExpFloat.GammaBracket
+public import Azurite.AzBigExpFloat.GammaNear
 public import Azurite.AzBigExpFloat.Ziv
 public import Azurite.AzBigExpFloat.Div
 public import Azurite.AzBigExpFloat.RoundToInteger
@@ -40,6 +41,8 @@ public import Azurite.AzBigExpFloat.Equiv.GammaCertificate
   the loop up to there.)
 * **Tiny arguments.**  `Γ(x) ≈ 1/x` and `1/Γ(x) ≈ x` are rounded by `gammaTiny?` and
   `reciprocalGammaTiny?` at a cost independent of the exponent.
+* **Next to an integer** `k ≠ 0`, `Γ(k + d) ≈ (k − 1)!` or `±1/(n! d)`, and the reciprocals: one test
+  that knows the side (`gammaNear?`, `AzBigExpFloat/GammaNear.lean`), at a cost independent of `d`.
 * **Everything else.**  Ziv's loop on `gammaApprox` (`AzBigExpFloat/GammaBracket.lean`: the
   exponential of the bracket of `ln Γ`, and the reflection formula for `x < 0`), from
   `max 64 (p + 32)` bits.
@@ -94,7 +97,8 @@ def gammaPrecRoundFuel (fuel : Nat) (x : AzBigExpFloat) (p : Nat) (mode : Roundi
     else if hp : p = 0 then (nan, .eq)
     else
       haveI : NeZero p := ⟨hp⟩
-      match gammaTiny? (finite s e q m hv) e q p mode with
+      match orTry (gammaTiny? (finite s e q m hv) e q p mode)
+          fun _ => gammaNear? false (finite s e q m hv) p mode with
       | some r => r
       | none =>
         if hsm : gammaSmallInt (finite s e q m hv) (gammaIntBound p) = true then
@@ -144,7 +148,8 @@ def reciprocalGammaPrecRoundFuel (fuel : Nat) (x : AzBigExpFloat) (p : Nat) (mod
     else if hp : p = 0 then (nan, .eq)
     else
       haveI : NeZero p := ⟨hp⟩
-      match reciprocalGammaTiny? (finite s e q m hv) e q p mode with
+      match orTry (reciprocalGammaTiny? (finite s e q m hv) e q p mode)
+          fun _ => gammaNear? true (finite s e q m hv) p mode with
       | some r => r
       | none =>
         if hsm : gammaSmallInt (finite s e q m hv) (gammaIntBound p) = true then

@@ -9065,7 +9065,7 @@ User request.  `fallingFactorialPrecRound x n p mode`, `fallingFactorial x n` fo
 `Tests/FallingFactorial.lean`).
 
 * `x (x − 1) ⋯ (x − n + 1) = (−1)ⁿ (−x)ₙ`: Pochhammer's symbol at `−x` for an even `n`, its
-  negation in the opposite rounding mode for an odd `n` (`negRounded`, `roundVal_neg`).
+  negation in the opposite rounding mode for an odd `n` (`negResult`, `roundVal_neg`).
   Nothing new is computed: the exact zero (`x` an integer with `0 ≤ x < n`), the exact path
   and the loop are those of 5c/5d.
 * Specification: Mathlib's `(descPochhammer ℝ n).eval x` (`Spec.fallingFactorial n`); `1` for
@@ -9728,6 +9728,7 @@ quiet machine; ms per call at 53 / 200 / 1000 bits.
   the first steps need only a few bits of `ψ`.
 
 **17. No fuel for the rational Pochhammer functions at non-dyadic values (2026-11-19).**
+(Superseded 2026-12-31: see "The Pochhammer family revisited" at the end of this file.)
 * `Equiv/PochhammerDyadic.lean` (number theory, on `ℚ`): for `q = a/d` in lowest terms with
   `d` not a power of two, `not_isDyadic_prod_rat` — `(q)ₙ = ∏ (a + j d)/dⁿ` has a negative
   valuation at an odd prime of `d` (`n ≥ 1`) — and `not_isDyadic_inv_prod_rat` — `1/(q)ₙ`
@@ -11150,3 +11151,182 @@ At `+∞`: `𝐋_n → +∞`; `𝐇_n` and `𝐊_n → 0, 2/π, +∞` for `n < 1
 large `x` for `𝐇_n`, `𝐋_n`; `𝐊_n`, `𝐌_n` (S2). 4. Rational and float orders; half odd integers in closed form (S5). 5. `𝐉_ν`, `𝐄_ν`, `𝐀_ν`, Lommel functions (S3): these are
 wanted eventually (user, 2026-12-31). 6. Complex arguments (S3 covers the large-`z` side for `|ph z| < π`, with a constant that grows near the negative axis).
 Pause before timings.
+
+## Planned: the functions of DLMF Chapter 12 (design note, 2027-01-01, NOT STARTED)
+
+DLMF §12.18 is one paragraph: the functions are confluent hypergeometric functions, so the methods of §13.29 apply (series, recursion, integrals, differential equations, asymptotic expansions, series of
+Bessel functions). It cites Temme (2000) and the papers of Gil, Segura and Temme (2004, 2006, 2011). Our algorithms come from the formulas of the chapter, not from that software. §12.21 knows of no research software for
+complex arguments. House pattern as in the notes on Chapters 10 and 11.
+
+### Functions
+
+`U(a, x)`, `V(a, x)`, `W(a, x)`, real `a`, `x`, and their derivatives; `D_ν(x) = U(−½ − ν, x)` as a wrapper. `erf`, `erfc` and Dawson's integral are the cases `a = ±½` (12.7.4, 12.7.5); we do not have them yet, and they need the
+same two methods with one parameter less (see the plan for Chapter 7).
+
+### Dependencies
+
+- `U`, `V`: `exp`, `√`, `π`, `2^y`, the real `1/Γ` (`reciprocalGammaRat`, all there). **Nothing from Chapters 10 or 11.** The entire `1/Γ` in 12.2.6–12.2.9 has no poles, so no value of `a` is exceptional.
+- `W`: `W(a, 0)`, `W′(a, 0)` need `|Γ(¼ + ½ia)/Γ(¾ + ½ia)|` (12.14.1, 12.14.2): the complex `ln Γ`, also there.
+
+### What can be used in a bracket
+
+| Method | Lean | Range |
+|---|---|---|
+| series of `U`, `V` | `dlmf_12_4_1`, `dlmf_12_4_2`: `u₁`, `u₂` are `e^{−¼x²}M(·, ½ or 3/2, ½x²)`; **no tail bound yet** (P1) | everywhere |
+| series of `W` | `dlmf_12_14_8` with `dlmf_12_14_15_16`: `M(¼ − ½ia, ½, ½ix²)` | everywhere |
+| `U`, large `x > 0` | `dlmf_12_9_ii`: at most the first neglected term | real `a > −½`, every `N` |
+| `U`, complex `a`, `z` | `pcfUN_sub_le`, explicit | `ℜa > −½`, `\|ph z\| < ¾π` |
+| `U`, `a ≤ −½`, large `x` | existential only (`dlmf_12_9_1`) (P2) | |
+| `W`, large `x` | `pcfUN_sub_le` at `ph z = ∓¼π`, `ℜ(ia) = 0`, with `θ → ±¼π`: explicit; `dlmf_12_14_17` itself is existential (P4) | real `a` |
+| `V`, large `x` | existential only (`dlmf_12_9_2`) (P3) | |
+| recurrences, derivatives | `dlmf_12_8_1` – `dlmf_12_8_8` | everywhere |
+| `x < 0` | series, or `dlmf_12_2_15`, `dlmf_12_2_16` | everywhere |
+| half odd integers | `dlmf_12_7_1` – `dlmf_12_7_3`: Hermite polynomials | everywhere |
+
+Not usable (existential constants): §12.10, §12.14(ix), i.e. everything uniform in large `|a|`.
+
+### Regions, measured (mpmath, 2027-01-01)
+
+`x²/(2 ln 2) ≈ 0.72x²`; `w` = working precision. Digits grow with the *square* of `x`, so the switch comes early: about `x = 1.18√w`, that is 13 at 128 bits and 38 at 1024.
+
+Bits lost in the series (largest term against the result):
+
+| | `x = 5` | 10 | 20 | `−5` | `−20` |
+|---|---|---|---|---|---|
+| `U`, `a = 0.3` | 16 | 70 | 286 | 0 | 0 |
+| `U`, `a = −10.3` | 5 | 20 | 213 | 6 | 0 |
+| `U`, `a = −60.3` | 35 | 43 | 46 | 35 | 0 |
+| `U`, `a = 200.3` | 200 | 411 | 874 | 0 | 0 |
+| `V`, `a ≥ 0.3` | 0 | 0 | 0 | 0 | 0 |
+| `V`, `a = −60.3` | 35 | 47 | 0 | 38 | 0 |
+| `W`, `a = 0.3` | 14 | 68 | 284 | 19 | 281 |
+| `W`, `a = 60.3` | 108 | 227 | 483 | 0 | 211 |
+
+Best accuracy of the asymptotic expansion of `U` (bits): `a = 0`: 20, 293, 1809 at `x = 5, 20, 50`; `a = −10.25`: 51, 362, 1905; `a = 30`: none at 5, 139 at 20, 1575 at 50; `a = 200`: none below about 30, 805 at 50. That of `W`:
+75, 292, 1809 at `x = 10, 20, 50` for `a = 0.3`; 0, 163, 1674 for `a = 60.3`.
+
+- **`V(a, x)` and `U(a, −x)` for `x > 0`, `a > −½`: all terms have one sign.** The series gives them at every `x` without guard bits; large `x` only costs terms (about `x²`). An expansion is needed for speed only.
+- `U(a, x)`, `x > 0`, moderate `a`: at the switch the series needs up to `w` guard bits, twice the precision, and there is no gap, as for Struve. The loss is a cancellation of `U(a, 0)u₁` against `U′(a, 0)u₂`, so it can be predicted.
+- **Large `a > 0` is the bad case of `U`**: the loss grows like `x√a` and the expansion starts late. The series stays correct. Remedies, after timings: recurrence 12.8.1 from a smaller `a`? No: `U` is the recessive solution as `a → +∞`, so that is
+  Miller's algorithm (T4 of Chapter 10); or 12.10.3 with explicit constants.
+- Large `−a`: the loss is moderate (oscillation for `x < 2√(−a)`).
+- `W` has no good direction for small `a`: a loss of `0.72x²` on both sides, then 12.14.17.
+
+### Method for the series
+
+For a rational `a` and `x` the term ratio `(c + k)/((b + k)(k + 1))·½x²` is rational: exact with `AzNat/HypSplit`, two sums (`u₁`, `u₂`) with the same factors. For `W` the same over the Gaussian rationals, one new engine; or the
+real three-term recurrence of 12.14.11, 12.14.12, which splits into 2×2 matrices and is slower. A full-precision float `x` makes the numbers in the splitting long; then the plain loop in fixed point, as for `exp`.
+`e^{−¼x²}` and the gamma factors multiply outside.
+
+### Exact values
+
+- `U(−n − ½, x) = e^{−¼x²}Heₙ(x)`: compute it this way, with the exact `Heₙ(x)`. It is `0` at the rational zeros of `Heₙ`, which are integers: `U(−5/2, ±1) = 0`. Ziv's loop alone would not end there.
+- `x = 0`: `U(−½, 0) = 1`, `U(−2m − ½, 0) = (−1)ᵐ(2m − 1)!!`, `U(−2m − 3/2, 0) = 0`, `U′(−2m − ½, 0) = 0`; `V(a, 0) = 0` at `a = 2m + 3/2` and `a = −2m − ½`,
+  `V′(a, 0) = 0` at `a = 2m + ½` and `a = −2m − 3/2`.
+- `V(n + ½, x) = √(2/π)e^{¼x²}qₙ(x)`, `qₙ` the Hermite polynomial with positive signs.
+- Near paths: `x` tiny, where the value is next to that at `0`, and `a` next to a half odd integer. At `x = 1`, `a = −5/2 + ε` the value is tiny, of size `ε`: guard bits by `ε`, or an expansion in `a`.
+
+### Methods not planned
+
+- **Quadrature** (12.5.1, 12.5.6; Gil et al. 2004) and **differential equations** (Taylor steps): reasons as for Chapter 10.
+- **Series of Bessel functions**: would need `I_ν` of many orders; no gain over the series above.
+- Chebyshev expansions (§12.20): fixed precision only.
+
+### Theory still to write
+
+| Item | Content | Size |
+|---|---|---|
+| P1 | tail of `M(c, b, z)` by the ratio bound, complex `c`, `z`; brackets of `u₁`, `u₂`. Serves Chapter 13 as well | small |
+| P2 | 12.9.1 with explicit constants for `a ≤ −½`: by 12.8.1 from two values `a + n`, `a + n + 1` (no new theory), or directly for `2N ≥ −a − ½` | small to medium |
+| P3 | 12.9.2 (`V`) with explicit constants, from 12.2.20 and `pcfUN_sub_le` at `ph z = ½π`. There `cos(·) ≥ 2^{−½}` at best, so each term of the expansion costs a bit: accuracy about `0.2x²` bits in place of `0.72x²`, unless the bound is refined. Speed only | small to medium |
+| P4 | 12.14.17 (`W`) with explicit constants: the limit `θ → ±¼π` in `pcfUN_sub_le` gives `Γ(½ + 2N)/(\|Γ(½ + ia)\| 2ᴺN! x^{2N})`, no loss for small `a`; then real and imaginary parts | small |
+| P5 | binary splitting over `AzGaussianInt` and its equivalence | small to medium |
+| P6 | `Heₙ` at a rational, exact, and its rational zeros | small |
+| P7 | no fuel at half odd integers, below | small |
+| P8 | index of the zeros: `pcfTheta` and `dlmf_12_11_i_count` count them; then interval Newton, as in step 4 of Chapter 10 | medium |
+| P9 | explicit constants for one expansion uniform in `a` (large; only if timings ask for it) | large |
+
+### Fuel
+
+`docs/open_problems.md`, 1.22. Fuel-free: `U(−n − ½, r)`, rational `r ≠ 0`, by Lindemann–Weierstrass; `V(n + ½, r)` by the vendored Schanuel theorem (`π`, `e^{½r²}`). Otherwise fuel, including `U(½, r)`, i.e. `erfc`.
+
+### Special values (to be confirmed by the user before step 1)
+
+Proposed: NaN for NaN and for `a = ±∞`. All three functions are entire in `x`, so there is no domain question for finite arguments. `U(a, +∞) = 0`; `V(a, +∞) = +∞`, also where `V(a, ·)` has zeros. `U(a, −∞)`: by 12.2.15 `+∞` or `−∞`
+with the sign of `1/Γ(½ + a)`, and `0` at `a = −n − ½`. `V(a, −∞)`: the sign of `sin πa`, by 12.2.16; at an integer `a` the leading term vanishes and the limit is `0`. `W(a, ±∞) = 0` (oscillation with amplitude `|x|^{−½}`).
+
+### Order
+
+1. `erf`, `erfc`, Dawson: P1 for one parameter, the bound of `dlmf_12_9_ii` at `a = ½`. 2. `U` at rational `a`, `x` for `a > −½`, `U(a, −x)`, `V` (P1). 3. Half odd integers (P6, P7). 4. `a ≤ −½` (P2), derivatives. 5. Floats, near paths.
+6. `W` (P5, P4). 7. Speed for large `x` (P3) and large `a`, after timings. 8. Zeros (P8). 9. Complex arguments: the series and `pcfUN_sub_le` are already stated for them. Wrappers for bounded `AzFloat` with each step; pause before timings.
+
+## The Pochhammer family revisited (2026-12-31)
+
+An exception to the pause of AzFloat work, at the user's request, after two notes from Malachite (its
+`azurite-pochhammer-note.md` and `azurite-generalized-pochhammer-note.md`).
+
+**The problem.** Ziv's loop on two values of `ln Γ` needs about as many bits as the exponents are large where the value is
+close to a simple one. Before (interpreted, 20 bits): `x = 4^k`, `y = 1/2` 3.9 s at `k = 1000`, 51 s at `k = 4000`; `x = y = 2^(−k)` 1.3 s and 46 s.
+
+**Near paths** (`PochhammerNear`, `GenPochhammerNear`): huge `x`, tiny `x`, tiny `y`, `x` and `y` both tiny. Each is an `Option` in front
+of the loop, needs only a proof of soundness, and costs the same at the exponent `10^30` as at `1000`.
+
+**No fuel.**
+* `pochhammer`, `pochhammerRat`, `fallingFactorial`, `fallingFactorialRat`: everywhere. `Γ(x + y)/Γ(x)`, floats and rationals: where `x`, `y` or `x + y` is an
+  integer. For an integer `y` the value is rational, and the exact quotient stands behind the loop; for a positive integer `x` or `x + y` it is irrational.
+* `pochLoopFuel`: the loop stops where the exact product is the cheaper one. Without it `1/(x − 1)` at `x = 1 + 2^(−K)`, a power of two, used up the whole fuel
+  before the exact quotient was formed.
+* The certificates `pochRatApprox_cert` and `recipPochRatApprox_cert` and the test `recipPochRatSpecial` are gone: the exact quotient replaces them.
+
+**A difference from the notes.** The cancellation-free form of `ln Γ(x + y) − ln Γ(x)` was not adopted: the path for a huge `x` covers its range except for `|y|`
+between about `√x` and `x`, where the cancellation is at most about half of the digits of `ln Γ`.
+
+**Tests.** 280 random arguments in all the regimes, at 12 and 53 bits in three modes, agree with mpmath; the guards have the exponents `±10^30`.
+
+**Left.**
+* (Done, same day.) A tiny negative `x` with an ordinary `y`, and any argument next to a pole: the sine of the reflection formula was taken finer by the lost bits (`sinLostBits`), 1.3 s
+  interpreted at `2^(−16000)`. `gammaSinOfFrac`, shared by `Γ`, `1/Γ`, `ln Γ`, Beta and the quotients, now uses `sinOfEnclNear`: `y − y³/4 < sin y ≤ y` (`sinOfEnclSmall`) once `y²` is
+  below `2^(−w−16)`. Below 50 ms at `2^(−10^30)`. The width bound is unchanged (`sinOfEnclNear_width`), and with it the certificates. `digammaCot` (sine and cosine) still takes the lost bits.
+* `x < 0` tiny with `|x|` within a factor of about `2^8` of `y²`: `|x/y|` and `|y|` nearly cancel, and the loop remains.
+* Rational arguments with other denominators have no near paths; their size is then at least the exponent.
+* Untimed in compiled code.
+
+### The `Γ` family next to an integer (2026-12-31)
+
+Where `Γ`, `1/Γ`, `ψ` or `ψ⁽ᵐ⁾` is next to a short number, the loop needed about as many bits as the distance `d` to the integer is small: `1/Γ ≈ ±n! d` at every pole, `ψ ≈ −1/d` and the low
+polygammas at a power of two `d`, `Γ` at `−1`, `−2` and at the positive integers. Now `GammaNear`, `PolygammaNear` (the test of `NearRound`, moved out of `PochhammerNear`).
+Interpreted, `d = 2^(−800)`, 53 bits, on a busy machine: `Γ`, `1/Γ` 1.6–2.4 s → at most 12 ms; `ψ` 1.4 s → 2 ms; `ψ′` 11 s → 2 ms; `ψ″` 16 s → 3 ms; at `2^(−16000)` `ψ` 4 ms, `ψ″` 8 ms.
+
+### Beta next to integer arguments (2026-12-31)
+
+`BetaNear`, for floats and rationals (`betaFloatRat` inherits it). With one argument next to an integer the correction is of first order, `d(θ₁ − θ₂)`, and the side is that of a difference of two
+values of `ψ`, taken once at 64 bits; with both, the first-order terms cancel and `½ ≤ ξ ≤ 3` in `e^(−xyξ)`. Interpreted, on a busy machine, `ε = 2^(−500)`, 53 bits: `B(ε, ½)` 842 → 36 ms,
+`B(−1 + ε, ½)` 872 → 41 ms, `B(1 + ε, 2 + ε)` 763 → 3 ms, `B(ε, ε)` 3961 → 1 ms; `B(2^(−10^30), ½)` 39 ms. `B(−1 + ε, 3)`, where the two values of `ψ` are equal, by the exact quotient:
+20.7 s → 33 ms at `2^(−1200)`.
+
+**Rationals: the leading term must be exact.** The first version enclosed `d` and `b` and formed the leading term from the enclosures. With `b = 1/3`, `B(1 + ε, b) ≈ 3`, or with `d = ε/3`,
+`1/d = 3/ε`, the leading term is a short number that the enclosures never show exactly, and the loop ran anyway. The `…Of` functions now take the leading term as an argument, for rationals formed
+exactly and rounded once (`ratNearEncl`, `gammaRatLead`, `betaRatLead`, `betaRatLead2`). This concerned `Γ`, `1/Γ`, `ψ`, `ψ⁽ᵐ⁾` of a rational as well, and, at `0`, the older `polygammaRatTiny?`
+(`polygammaNearOf` now covers the pole at `0`).
+
+**Competing corrections (2027-01-01).** The leading term can itself be as close to a short number as the correction is small, on the other side: `B(2 + 3u, 1 − u) = ½(1 − 2u² + …)(1 + 3ξu² + …)`, 18–28 s at
+`u = 2^(−260)`. Then the size of the correction decides, not its side: `nearExp?`, with `ξ = π²/6` up to `4(|x| + |y|)` (`psiR_slope`) and the enclosure of the difference of the values of `ψ`.
+15 ms at `2^(−260)`, 0.9 s at `2^(−16000)`.
+
+**Left.** Cases where the two values of `ψ` are equal or too close for 64 bits and no argument is an integer (none known that matter). Polygammas of high order at a moderate distance from a pole.
+
+**The complex functions next to integers (fixed 2027-01-01, interpreted times on a busy machine, both parts at 53 bits, distance `2^(−300)`).**
+* `ψ`: at most 0.13 s everywhere tried (`DigammaNear` covered the poles in every direction already).
+* `Γ`, `1/Γ` (`GammaTaylor`, tried before the loops, floats and Gaussian rationals): `Γ(k + x)` is an exact rational function of `x` times `Γ(1 + x)`, whose Maclaurin polynomial of degree `2` has a proven
+  remainder (`CGamma.gamma_expansion`; the one of the imaginary part is proportional to `Im x`). `Γ(−1 + ε(1 + i))` 6.9 → 0.25 s, `1/Γ(−3 + ε(1 + i))` 7.1 → 0.29 s, `Γ(3 + ε(1 + i))` 1.3 → 0.08 s.
+* `B` (`BetaTaylor`): both arguments next to integers through `1 − ζ(2)xy + ζ(3)xy(x + y)`, one of them through `1 + (ψ(1) − ψ(c))x + …`. `B(ε(1 + i), ½)` 14 → 0.7 s, `B(ε(1 + i), ½ + i)` 8 → 0.7 s,
+  `B(1 + iε, ½)` 10.5 → 0.14 s, `B(iε, iε)` 32 → under 2 s. The cubic term decides where both distances are imaginary.
+* `B`, `ln B` with exponents far apart, like `2^(−10^30)` (`BetaGap`, `SumGamma`): forming `a + b` ran out of memory. Now `a + b` stays a list of terms: `1/Γ` and `ln Γ` are enclosed at such a sum (`crgamSum`, `clgamSum`), the tests
+  for zeros and poles are exact without forming it (`isZeroSum`, `isPoleSum`, `axisKSum`), an integer argument up to 16 (64 on an axis) is rounded from the exact rational value, and next to integers the parts are quotients of exact
+  sums plus the enclosure of a correction (`gapOne?`, `gapBoth?`). All cases tried take 0.01–0.9 s. At ordinary exponents 207 results of these paths agreed with the older ones.
+* `ln Γ`, `ln B`: at most about 1 s where tried, except `ln B` next to `(1, 1)`, where the value itself is tiny (11 s).
+* The real `B` of two tiny arguments (`betaPoles?` in `BetaNear`): between `1/x + 1/y − 4(x + y)` and `1/x + 1/y − (x + y)/4`, as quotients of exact sums, from `B(x, y) = (1/x + 1/y) e^(−xyξ)`. `B(2^(−10^30), 2^(−3·10^29))` did
+  not end before.
+
+**Left.** `ln B` next to `(1, 1)`. With exponents near `−10^30`: the complex `B` of a tiny argument and a complex one that has a tiny part itself, like
+`2^(−10^30)(1 + i)` and `½ + 2^(−10^30)i` (needs the second-order term for a complex `c`).

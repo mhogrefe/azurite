@@ -121,12 +121,19 @@ private def recip (x : String) (n p : Nat) (m : RoundingMode) : AzBigExpFloat ×
 #guard genPochhammerRatPrecRoundFuel (gammaFuel 53) (Q "1/3") (Q "5/2") 53 .Nearest
   == P "1/3" "5/2" 53
 
--- no fuel for an integer `y` when the denominator of `x` is not a power of two (and `n ≥ 4`
--- for `y < 0`: `1/((−2/3)(1/3)(4/3)) = −27/8` is dyadic)
-#guard !recipPochRatSpecial (Q "7/3") 3 && recipPochRatSpecial (Q "7/3") 4
-#guard !recipPochRatSpecial (Q "7/4") 200
+-- no fuel for an integer `y` (`1/((−2/3)(1/3)(4/3)) = −27/8`)
 #guard D (genPochhammerRatPrecRoundFuel 0 (Q "7/3") (Q "-3") 53 .Nearest) == ("-3.375", .eq)
 #guard D (genPochhammerRatPrecRoundFuel 0 (Q "901/3") (Q "-200") 53 .Nearest)
   == ("6.338106190823902e-457", .lt)
 #guard D (genPochhammerRatPrecRoundFuel 0 (Q "1/3") (Q "200") 53 .Nearest)
   == ("8.603289796878314e372", .lt)
+
+-- two dyadic arguments: the function for floats
+#guard D (P ("1/" ++ toString (2 ^ 8000)) ("1/" ++ toString (2 ^ 8000)) 53) == ("0.5", .gt)
+#guard D (P "3" ("1/" ++ toString (2 ^ 8000)) 53) == ("1.0", .lt)
+-- next to a pole, an integer `y`: the exact quotient
+#guard (P (toString (3 * 2 ^ 20000 + 1) ++ "/" ++ toString (3 * 2 ^ 20000)) "-4" 53).2 == .gt
+-- the fuel does not matter where `x`, `y` or `x + y` is an integer
+#guard D (genPochhammerRatPrecRoundFuel 0 (Q "1/3") (Q "2/3") 53 .Nearest)
+  == ("0.3732821739073952", .lt)
+#guard genPochRatKnown (Q "1/3") (Q "2/3") (Q "1") && !genPochRatKnown (Q "1/3") (Q "1/3") (Q "2/3")

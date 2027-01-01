@@ -49,6 +49,12 @@ namespace Azurite.AzBigExpFloat
 def betaRatIntQuot (a b : AzRat) (p : Nat) (mode : RoundingMode) : AzBigExpFloat × Ordering :=
   betaIntQuot (AzInt.mkNorm a.sign a.num) a.den.toAzInt b.num.toNat p mode
 
+/-- `betaRatIntQuot` for a long `a` next to an integer, where Ziv's loop can need as many bits as `a` has
+(up to `2^20` bits). -/
+def betaRatLongInt? (a b : AzRat) (p : Nat) (mode : RoundingMode) : Option (AzBigExpFloat × Ordering) :=
+  if b.den = 1 ∧ b.sign = true ∧ b.num ≠ 0 ∧ b.num ≤ AzNat.ofNat 64 ∧ a.num.size + a.den.size ≤ 2 ^ 20
+      ∧ (ratSplit? a p).isSome = true then some (betaRatIntQuot a b p mode) else none
+
 /-- **`B(a, b)` rounded to precision `p` with `mode`, with the fuel of the Ziv loop
 explicit**, and the comparison with the exact value.  The loop is backed by a certified one
 (`betaRatApprox_cert`), so the result does not depend on the fuel: `betaRatLimPrecRoundFuel_eq`
@@ -62,9 +68,13 @@ def betaRatLimPrecRoundFuel (fuel : Nat) (a b : AzRat) (p : Nat) (mode : Roundin
   else if h2 : betaRatIsSmallInt b a p = true then betaRatIntQuot b a p mode
   else if hs : (a + b).den = 1 ∧ ((a + b).num = 0 ∨ (a + b).sign = false) then (zero, .eq)
   else
-    haveI : NeZero p := ⟨hp⟩
-    zivLoopBacked (betaRatApprox a b (a + b)) p mode fuel (max 64 (p + 32))
-      (betaRatApprox_cert hn hz h1 h2 hs mode _ (by omega))
+    match orTry (betaRatNear? a b p mode) fun _ =>
+        orTry (betaRatLongInt? a b p mode) fun _ => betaRatLongInt? b a p mode with
+    | some r => r
+    | none =>
+      haveI : NeZero p := ⟨hp⟩
+      zivLoopBacked (betaRatApprox a b (a + b)) p mode fuel (max 64 (p + 32))
+        (betaRatApprox_cert hn hz h1 h2 hs mode _ (by omega))
 
 /-- `B(a, b)` rounded to precision `p` with `mode`, and the comparison with the exact value
 (`(nan, .eq)` at a negative integer, and for `p = 0` unless the value is `+∞`):

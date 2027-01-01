@@ -826,10 +826,6 @@ theorem qBeta_zivSpec_sides {α : Type*} {qe xe ye : α → Option EReal}
 
 /-! ### The arguments -/
 
-theorem toVal_neg_coe {a : AzBigExpFloat} {av : ℝ} (ha : a.toVal = some (av : EReal)) :
-    (-a).toVal = some ((-av : ℝ) : EReal) := by
-  rw [toVal_neg, ha, Option.map_some, EReal.coe_neg]
-
 /-- The sum of two floats as an argument. -/
 theorem qArgSumFloat_spec {a b : AzBigExpFloat} {av bv : ℝ} (ha : a.toVal = some (av : EReal))
     (hb : b.toVal = some (bv : EReal)) : QSumSpec (qArgSumFloat a b) (av + bv) where

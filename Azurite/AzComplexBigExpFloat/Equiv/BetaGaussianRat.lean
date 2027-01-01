@@ -12,8 +12,11 @@ module
 public import Azurite.AzComplexBigExpFloat.BetaGaussianRat
 public import Azurite.AzComplexBigExpFloat.Equiv.Beta
 public import Azurite.AzComplexBigExpFloat.Equiv.ReciprocalGammaGaussianRat
+public import Azurite.AzComplexBigExpFloat.Equiv.DigammaGaussianRat
 public import Azurite.AzBigExpFloat.Equiv.BetaRat
 public import Azurite.AzBigExpFloat.Equiv.GammaRatBracket
+public import Azurite.AzBigExpFloat.Equiv.DigammaRat
+public import Azurite.AzBigExpFloat.Equiv.PolygammaRatCertificate
 
 @[expose] public section
 
@@ -241,6 +244,93 @@ open AzBigExpFloat Filter Topology
 
 /-! ### Two Gaussian rationals -/
 
+/-! ### An argument next to an integer -/
+
+/-- The real number of a rational. -/
+local notation "⟪" q "⟫" => ((AzRat.toRat q : ℚ) : ℝ)
+
+theorem ratEncl_isEncl (q : AzRat) {V : ℕ} (hV : 64 ≤ V) : IsEncl (ratEncl q V) ⟪q⟫ := (ratEncl_aencl q (by omega)).1.isEncl
+
+theorem splitQ_spec {q : AzRat} {s : AzInt × AzRat} (h : splitQ q = some s) : ⟪q⟫ = s.1.toInt + ⟪s.2⟫ := by
+  unfold splitQ at h
+  split_ifs at h
+  rw [Option.some.injEq] at h
+  subst h
+  rw [AzRat.toRat_sub, AzRat.toRat_toAzRat_int]; push_cast; ring
+
+theorem psiQ_spec (c : AzGaussianRat) : PsiSpec (psiQ c) ⟨⟪c.re⟫, ⟪c.im⟫⟩ := by
+  intro h0 W hW G g h
+  unfold psiQ at h
+  split_ifs at h with hz hp
+  · have hy0 : ⟪c.im⟫ = 0 := (zeroQ_iff _).mp hz
+    rw [hy0] at h0 ⊢
+    have hpos : decide (0 < c.re) = true → 0 < ⟪c.re⟫ := fun h => (ratPos_iff _).mp (of_decide_eq_true h)
+    have hneg : decide (0 < c.re) = false → ⟪c.re⟫ < 0 ∧ ∀ n : ℤ, ⟪c.re⟫ ≠ n := fun hc => real_nonpole h0 (not_lt.mp fun hcon =>
+      of_decide_eq_false hc ((ratPos_iff _).mpr hcon))
+    split at h
+    · next G' G₁ hG hG₁ =>
+      simp only [Option.some.injEq, Prod.mk.injEq] at h
+      obtain ⟨rfl, rfl⟩ := h
+      have e : Complex.digamma ⟨⟪c.re⟫, 0⟩ = ((DLMF.psiR ⟪c.re⟫ : ℝ) : ℂ) := DLMF.digamma_ofReal ⟪c.re⟫
+      refine ⟨⟨?_, ?_⟩, fun G₂ h2 => ⟨rfl, ?_⟩⟩
+      · rw [e, Complex.ofReal_re]; exact digammaRatEncl_spec _ hpos hneg _ hW hG
+      · rw [e, Complex.ofReal_im]; exact ptEncl_spec toVal_zero_real
+      · rw [Option.some.injEq] at h2; subst h2
+        exact polygammaRatEncl_spec le_rfl _ hpos hneg hW hG₁
+    · cases h
+  · obtain ⟨q, hq, h⟩ := Option.map_eq_some_iff.mp h
+    rw [Prod.mk.injEq] at h
+    obtain ⟨rfl, rfl⟩ := h
+    exact ⟨cpsiBoxRat_spec hq, fun _ h => by cases h⟩
+  · obtain ⟨q, hq, h⟩ := Option.map_eq_some_iff.mp h
+    rw [Prod.mk.injEq] at h
+    obtain ⟨rfl, rfl⟩ := h
+    refine ⟨?_, fun _ h => by cases h⟩
+    rw [digamma_conj_mk, ← toRat_neg_cast]
+    exact conjC_isC (cpsiBoxRat_spec hq)
+
+theorem oneTryQ_eq {im : Bool} {a b : AzGaussianRat} (hb0 : ∀ j : ℕ, (⟨⟪b.re⟫, ⟪b.im⟫⟩ : ℂ) + j ≠ 0) {s : AzInt × AzRat}
+    (hs : splitQ a.re = some s) {p : ℕ} [NeZero p] {mode : RoundingMode} {r : AzBigExpFloat × Ordering} (h : oneTryQ im s a.im b p mode = some r) :
+    r = roundVal p mode (some ((partC im (Complex.Gamma ⟨⟪a.re⟫, ⟪a.im⟫⟩ * Complex.Gamma ⟨⟪b.re⟫, ⟪b.im⟫⟩ /
+      Complex.Gamma (⟨⟪a.re⟫, ⟪a.im⟫⟩ + ⟨⟪b.re⟫, ⟪b.im⟫⟩)) : ℝ) : EReal)) := by
+  have e := splitQ_spec hs
+  have hP := psiQ_spec (.ofParts (b.re + s.1.toAzRat) b.im)
+  rw [AzGaussianRat.re_ofParts, AzGaussianRat.im_ofParts] at hP
+  have hc : ⟪b.re + s.1.toAzRat⟫ = ⟪b.re⟫ + s.1.toInt := by rw [AzRat.toRat_add, AzRat.toRat_toAzRat_int]; push_cast; ring
+  refine oneTry_eq (A := nearArgQ s a.im) (x := ⟨⟪s.2⟫, ⟪a.im⟫⟩) (c := ⟨⟪b.re + s.1.toAzRat⟫, ⟪b.im⟫⟩) ?_ (fun V hV => ⟨ratEncl_isEncl _ hV, ratEncl_isEncl _ hV⟩)
+    ?_ hb0 (fun V hV => ⟨ratEncl_isEncl _ hV, ratEncl_isEncl _ hV⟩) (fun V hV => ⟨ratEncl_isEncl _ hV, ratEncl_isEncl _ hV⟩) ?_ hP h
+  · exact Complex.ext (by simpa [nearArgQ] using e) (by simp [nearArgQ])
+  · exact Complex.ext (by simpa [nearArgQ] using hc) (by simp [nearArgQ])
+  · intro f hf
+    obtain ⟨t, ht, rfl⟩ := Option.map_eq_some_iff.mp hf
+    exact ⟨t.1.toInt + s.1.toInt, ⟪t.2⟫, by rw [hc, splitQ_spec ht]; push_cast; ring, ratEncl_isEncl _ le_rfl⟩
+
+theorem betaTayQ?_eq {im : Bool} {a b : AzGaussianRat} (ha0 : ∀ j : ℕ, (⟨⟪a.re⟫, ⟪a.im⟫⟩ : ℂ) + j ≠ 0)
+    (hb0 : ∀ j : ℕ, (⟨⟪b.re⟫, ⟪b.im⟫⟩ : ℂ) + j ≠ 0) {p : ℕ} [NeZero p] {mode : RoundingMode} {r : AzBigExpFloat × Ordering}
+    (h : betaTayQ? im a b p mode = some r) :
+    r = roundVal p mode (some ((partC im (Complex.Gamma ⟨⟪a.re⟫, ⟪a.im⟫⟩ * Complex.Gamma ⟨⟪b.re⟫, ⟪b.im⟫⟩ /
+      Complex.Gamma (⟨⟪a.re⟫, ⟪a.im⟫⟩ + ⟨⟪b.re⟫, ⟪b.im⟫⟩)) : ℝ) : EReal)) := by
+  unfold betaTayQ? at h
+  refine orTry_eq (fun r h => ?_) (fun r h => orTry_eq (fun r h => ?_) (fun r h => ?_) h) h
+  · split at h
+    · next s t hs ht =>
+      have e := splitQ_spec hs
+      have e' := splitQ_spec ht
+      refine bothTry_eq (A := nearArgQ s a.im) (B := nearArgQ t b.im) (x := ⟨⟪s.2⟫, ⟪a.im⟫⟩) (y := ⟨⟪t.2⟫, ⟪b.im⟫⟩) ?_
+        (fun V hV => ⟨ratEncl_isEncl _ hV, ratEncl_isEncl _ hV⟩) ?_ (fun V hV => ⟨ratEncl_isEncl _ hV, ratEncl_isEncl _ hV⟩) (fun V hV => ?_) h
+      · exact Complex.ext (by simpa [nearArgQ] using e) (by simp [nearArgQ])
+      · exact Complex.ext (by simpa [nearArgQ] using e') (by simp [nearArgQ])
+      · have h1 := ratEncl_isEncl (s.2 + t.2) hV
+        have h2 := ratEncl_isEncl (a.im + b.im) hV
+        rw [AzRat.toRat_add, Rat.cast_add] at h1 h2
+        exact ⟨h1, h2⟩
+    · cases h
+  · obtain ⟨s, hs, h⟩ := Option.bind_eq_some_iff.mp h
+    exact oneTryQ_eq hb0 hs h
+  · obtain ⟨t, ht, h⟩ := Option.bind_eq_some_iff.mp h
+    have := oneTryQ_eq ha0 ht h
+    rwa [mul_comm (Complex.Gamma ⟨⟪b.re⟫, ⟪b.im⟫⟩), add_comm (⟨⟪b.re⟫, ⟪b.im⟫⟩ : ℂ)] at this
+
 /-- **A part of `B(a, b)`** for Gaussian rationals is exact, or that of the real function, or that of the loop on enclosures that hold
 the value and converge to it. -/
 theorem betaGaussianRatPart_cases (im : Bool) (a b : AzGaussianRat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
@@ -376,6 +466,18 @@ theorem betaGaussianRatPart_cases (im : Bool) (a b : AzGaussianRat) (p : ℕ) [N
       rw [ite_eq_right hpole, ite_eq_right haxis, ite_eq_right hsum, ite_eq_right hZ, hE]
     rw [e, hpart, ofAzRatRound_eq_roundVal, betaExactQ?_spec hnr hE]
   | none =>
+  cases hT : betaTayQ? im a b p mode with
+  | some r =>
+    left
+    intro fuel
+    have e : betaGaussianRatPart im fuel a b p mode = r := by
+      unfold betaGaussianRatPart
+      rw [ite_eq_right hpole, ite_eq_right haxis, ite_eq_right hsum, ite_eq_right hZ, hE]
+      dsimp only
+      rw [hT]
+    rw [e, hpart]
+    exact betaTayQ?_eq (add_nat_ne_of_cases c1) (add_nat_ne_of_cases c2) hT
+  | none =>
     have hB : ∀ w q, 64 ≤ w → cbetaBoxRat a b w = some q → IsC q β := fun w q hw hq =>
       cbetaBoxRat_spec (fun h => ne_of (c1 h)) (fun h => ne_of (c2 h)) (fun h => ne_of (c3 h)) hw hq
     by_cases hI : betaIntArgQ a.re a.im b.re b.im = true
@@ -384,6 +486,8 @@ theorem betaGaussianRatPart_cases (im : Bool) (a b : AzGaussianRat) (p : ℕ) [N
       unfold betaGaussianRatPart
       rw [ite_eq_right hpole, ite_eq_right haxis, ite_eq_right hsum, ite_eq_right hZ, hE, hpart]
       dsimp only
+      rw [hT]
+      dsimp only
       rw [ite_eq_left hI]
       exact nanOrElse_eq (boxLoop_eq_or im _ hB p mode) (betaIntRoundQ_eq hnr hI p mode)
     right
@@ -391,6 +495,8 @@ theorem betaGaussianRatPart_cases (im : Bool) (a b : AzGaussianRat) (p : ℕ) [N
     refine ⟨⟨β, hpart, fun fuel => ?_, hB, cbetaBoxRat_conv c1 c2 c3⟩, Bool.eq_false_iff.mpr hI, Bool.eq_false_iff.mpr haxis⟩
     unfold betaGaussianRatPart
     rw [ite_eq_right hpole, ite_eq_right haxis, ite_eq_right hsum, ite_eq_right hZ, hE]
+    dsimp only
+    rw [hT]
     dsimp only
     rw [ite_eq_right hI]
 

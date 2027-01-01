@@ -92,7 +92,7 @@ def digammaRatLimPrecRoundFuel (fuel : Nat) (q : AzRat) (p : Nat) (mode : Roundi
   else if p = 0 then (nan, .eq)
   else
     let e := gammaRatExp q
-    match digammaRatTiny? q e p mode with
+    match orTry (digammaRatTiny? q e p mode) fun _ => digammaRatNear? q p mode with
     | some r => r
     | none => zivLoop (digammaRatApprox q e q.sign) p mode fuel (digammaRatStart q e p)
 

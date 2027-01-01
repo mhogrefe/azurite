@@ -9,7 +9,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 module
 
-public import Azurite.AzComplexBigExpFloat.GammaNear
+public import Azurite.AzComplexBigExpFloat.GammaTaylor
 public import Azurite.AzComplexBigExpFloat.SinCos
 public import Azurite.AzBigExpFloat.Gamma
 
@@ -49,10 +49,17 @@ open AzBigExpFloat
 
 /-- **A part of `Γ(a + ib)` for finite `a` and `b > 0`**: the real part next to a positive integer by one test (`cgamIntRe?`), else
 Ziv's loop on `cgamApprox`. -/
-def gammaUpper (im : Bool) (fuel : ℕ) (a b : AzBigExpFloat) (p : ℕ) (mode : RoundingMode) : AzBigExpFloat × Ordering :=
+def gammaUpperLoop (im : Bool) (fuel : ℕ) (a b : AzBigExpFloat) (p : ℕ) (mode : RoundingMode) : AzBigExpFloat × Ordering :=
   match (if im then none else cgamIntRe? a b p mode) with
   | some r => r
   | none => zivLoop (cgamApprox im a b p mode) p mode fuel (p + zivGuardBits)
+
+/-- **A part of `Γ(a + ib)`**, `b > 0`: by Taylor polynomials next to an integer (`GammaTaylor.lean`), else `gammaUpperLoop`. -/
+def gammaUpper (im : Bool) (fuel : ℕ) (a b : AzBigExpFloat) (p : ℕ) (mode : RoundingMode) :
+    AzBigExpFloat × Ordering :=
+  match gamTay? false im a b p mode with
+  | some r => r
+  | none => gammaUpperLoop im fuel a b p mode
 
 /-- The imaginary part of `Γ` on the real axis: `0` where the real function is defined. -/
 def gammaAxisIm (a : AzBigExpFloat) : AzBigExpFloat × Ordering :=

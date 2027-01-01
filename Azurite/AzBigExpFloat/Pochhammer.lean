@@ -9,7 +9,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 module
 
-public import Azurite.AzBigExpFloat.Beta
+public import Azurite.AzBigExpFloat.PochhammerNear
 import all Init.Data.UInt.Log2
 import all Init.Data.Fin.Log2
 import all Init.Data.BitVec.BasicAux
@@ -42,10 +42,13 @@ It is a polynomial in `x`: there are no poles.
   (`stirlingShifted`, `AzBigExpFloat/BetaBracket.lean`): no reflection formula, no sine, no
   logarithm of the products, one exponential.  The pieces answer only when their arguments
   are positive, so a wrong `k` could only make the loop give up.
-* **Contract** (`Equiv/Pochhammer.lean`): `pochhammerPrecRound_eq_or` — correctly rounded, or
-  `(nan, .eq)` when the fuel runs out.  The value is a dyadic rational, which the loop cannot
-  round when it is a float of the target precision or a boundary; the exact path takes those
-  cases for `n ≤ 128` and for cheap products.
+* **A huge or a tiny `x`** (`pochNear?`, `AzBigExpFloat/PochhammerNear.lean`): `(x)ₙ` is then extremely
+  close to `xⁿ` or to `x (n − 1)!`, and one rounding test that knows the side answers.
+* **No fuel**: the value is a dyadic rational, which the loop cannot round when it is a float
+  of the target precision or a boundary.  Should the loop give up, the exact product takes
+  over (`pochExactAll`).  That needs a value with at most `p + 1` bits, hence a small `n`: a product of
+  `n` factors has an odd part of more than `p + 1` bits for `n > p + 64`.
+* **Contract** (`Equiv/Pochhammer.lean`): `pochhammerPrecRound_eq` — correctly rounded.
 -/
 
 namespace Azurite.AzBigExpFloat
@@ -65,6 +68,14 @@ balanced product and the division cost about `3·10⁻⁵ (n ℓ)^{3/2}` ms, the
 as `ln Γ` at `p` bits: 0.6 / 1.4 / 15 ms at 53 / 200 / 1000 bits (measured 2026-11-18). -/
 def pochExactCheap (B n p : Nat) : Bool := decide (n * ((B + n.log2) / 64 + 1) ≤ 3 * p + 512)
 
+/-- The fuel of a loop that an exact product of `n` factors of `B` bits stands behind: the number
+of doublings of the working precision `w`, at most `fuel`, before the product is the cheaper one
+(`pochExactCheap`).  Next to a zero or a pole the value can be within `2^(−B)` of a rounding
+boundary, or on one, and the loop would go on to `B` bits. -/
+def pochLoopFuel (B n : Nat) : Nat → Nat → Nat
+  | 0, _ => 0
+  | fuel + 1, w => if pochExactCheap B n (2 * w) then 0 else pochLoopFuel B n fuel (2 * w) + 1
+
 /-- The bits of a float as a fraction: its precision and the size of its exponent. -/
 def pochFloatBits (x : AzBigExpFloat) : Nat :=
   match x with
@@ -78,6 +89,12 @@ def pochExact? (x : AzBigExpFloat) (n p : Nat) (mode : RoundingMode) : Option (A
   if (decide (n ≤ 128) && betaIntModerate x p) || pochExactCheap (pochFloatBits x) n p then
     x.toAzRat?.map fun q => pochIntQuot (AzInt.mkNorm q.sign q.num) q.den.toAzInt n p mode
   else none
+
+/-- The exact value `∏ (N + j D) / Dⁿ`, by one correctly rounded division. -/
+def pochExactAll (x : AzBigExpFloat) (n p : Nat) (mode : RoundingMode) : AzBigExpFloat × Ordering :=
+  match x.toAzRat? with
+  | some q => pochIntQuot (AzInt.mkNorm q.sign q.num) q.den.toAzInt n p mode
+  | none => (nan, .eq)
 
 /-- The number of negative factors of `(x)ₙ` for an `x` without a vanishing factor: `0` for
 `x ≥ 0`, `n` for `x ≤ −n`, and `⌈−x⌉` in between. -/
@@ -129,20 +146,27 @@ def pochCore (x : AzBigExpFloat) (n w : Nat) : Option (Bool × Encl) :=
 def pochApprox (x : AzBigExpFloat) (n w : Nat) : Roundable × Roundable :=
   gammaApproxOf (pochCore x n w) w
 
-/-- `(x)ₙ` for a finite `x` (zero included) and `n ≥ 1`, with the fuel of the Ziv loop
-explicit. -/
+/-- `(x)ₙ` for a finite `x` (zero included), with the fuel of the Ziv loop explicit; the result
+does not depend on it (`pochRealFuel_eq`). -/
 def pochRealFuel (fuel : Nat) (x : AzBigExpFloat) (n p : Nat) (mode : RoundingMode) :
     AzBigExpFloat × Ordering :=
   if pochHasZero x n then (zero, .eq)
   else if p = 0 then (nan, .eq)
+  else if n = 1 then setPrecRound x p mode
   else
     match pochExact? x n p mode with
     | some r => r
-    | none => zivLoop (pochApprox x n) p mode fuel (max 64 (p + 32))
+    | none =>
+      match guardedBy (decide (2 ≤ n)) (fun _ => pochNear? false x n p mode) with
+      | some r => r
+      | none =>
+        nanOrElse (zivLoop (pochApprox x n) p mode
+            (pochLoopFuel (pochFloatBits x) n fuel (max 64 (p + 32))) (max 64 (p + 32)))
+          fun _ => pochExactAll x n p mode
 
 /-- `(x)ₙ` rounded to precision `p` with `mode`, and the comparison with the exact value
-(`(nan, .eq)` for `p = 0` unless the value is `0` or infinite, or if the fuel runs out), with
-the fuel of the Ziv loop explicit. -/
+(`(nan, .eq)` for `p = 0` unless the value is `0` or infinite), with the fuel of the Ziv loop
+explicit. -/
 def pochhammerPrecRoundFuel (fuel : Nat) (x : AzBigExpFloat) (n p : Nat) (mode : RoundingMode) :
     AzBigExpFloat × Ordering :=
   match x with

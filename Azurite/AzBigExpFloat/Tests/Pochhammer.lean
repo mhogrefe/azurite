@@ -130,3 +130,24 @@ private def ref (m : RoundingMode) : AzBigExpFloat :=
   == ("6.457145019614471e372", .lt)
 #guard D (pochhammerPrecRoundFuel 0 (X "-2" 53) 5 53 .Nearest) == ("0.0", .eq)
 #guard pochhammerPrecRoundFuel (gammaFuel 53) (X "0.3" 53) 200 53 .Nearest == P "0.3" 200 53
+
+/-! Huge and tiny arguments: `(x)ₙ` next to `xⁿ` and to `(n − 1)! x` -/
+
+/-- `n · 2^k`. -/
+private def F (n k : Int) : AzBigExpFloat := ofAzInt (AzInt.ofInt n) <<< AzInt.ofInt k
+/-- The same after a multiplication by `2^k`. -/
+private def DS (r : AzBigExpFloat × Ordering) (k : Int) : String × Ordering := D (r.1 <<< AzInt.ofInt k, r.2)
+private def L : Int := 10 ^ 30
+
+#guard DS (pochhammerPrecRound (F 1 L) 3 53 .Nearest) (-3 * L) == ("1.0", .lt)
+#guard DS (pochhammerPrecRound (F 1 L) 3 53 .Ceiling) (-3 * L) == ("1.0000000000000002", .gt)
+#guard DS (pochhammerPrecRound (F (-1) L) 3 53 .Floor) (-3 * L) == ("-1.0", .lt)
+#guard DS (pochhammerPrecRound (F (-1) L) 3 53 .Ceiling) (-3 * L) == ("-0.9999999999999999", .gt)
+#guard DS (pochhammerPrecRound (F 1 (-L)) 3 53 .Nearest) L == ("2.0", .lt)
+#guard DS (pochhammerPrecRound (F 1 (-L)) 3 53 .Ceiling) L == ("2.0000000000000004", .gt)
+#guard DS (pochhammerPrecRound (F (-1) (-L)) 3 53 .Floor) L == ("-2.0", .lt)
+-- a long `x` next to a small integer: `(1 + 2^(−40000))₂ = 2 + 3·2^(−40000) + …`
+#guard D (pochhammerPrecRound (F (2 ^ 40000 + 1) (-40000)) 2 53 .Nearest) == ("2.0", .lt)
+#guard D (pochhammerPrecRound (F (2 ^ 40000 + 1) (-40000)) 2 53 .Up) == ("2.0000000000000004", .gt)
+-- the result does not depend on the fuel
+#guard D (pochhammerPrecRoundFuel 0 (F (2 ^ 40000 + 1) (-40000)) 2 53 .Nearest) == ("2.0", .lt)

@@ -11,6 +11,7 @@ module
 
 public import Azurite.AzBigExpFloat.Polygamma
 public import Azurite.AzBigExpFloat.Equiv.PolygammaBracket
+public import Azurite.AzBigExpFloat.Equiv.PolygammaNear
 public import Azurite.AzBigExpFloat.Equiv.Digamma
 public import Azurite.AzBigExpFloat.Equiv.NegRound
 public import Azurite.AzBigExpFloat.Equiv.NanIf
@@ -255,7 +256,10 @@ theorem polygammaLimPrecRoundFuel_eq_or_loop (fuel : ℕ) {n : ℕ} (hn : n ≠ 
         | false => exact hneg rfl k hk
       rw [Spec.polygamma_coe hn hx0 hnp]
       split
-      · next r hT => left; exact polygammaTiny?_eq hn1 hv p mode hT
+      · next r hT =>
+          left
+          exact orTry_eq (fun _ h => polygammaTiny?_eq hn1 hv p mode h)
+            (fun _ h => polygammaNear?_eq hn1 (toVal_finite s e q m hv) h) hT
       · by_cases hc : polygammaSpecial n (finite s e q m hv) = true
         · left
           rw [dite_eq_left hc]

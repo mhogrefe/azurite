@@ -140,7 +140,7 @@ def gammaRatPrecRoundFuel (fuel : Nat) (q : AzRat) (p : Nat) (mode : RoundingMod
         (gammaRatApprox_cert_int false h0 hpole hsm hI _ mode _ (by omega))
     else
       let e := gammaRatExp q
-      match gammaRatTiny? q e p mode with
+      match orTry (gammaRatTiny? q e p mode) fun _ => gammaRatNear? false q p mode with
       | some r => r
       | none =>
         zivLoopBacked (gammaRatApprox false q e q.sign) p mode fuel (gammaRatStart q e p)
@@ -177,7 +177,7 @@ def reciprocalGammaRatPrecRoundFuel (fuel : Nat) (q : AzRat) (p : Nat) (mode : R
         (gammaRatApprox_cert_int true h0 hpole hsm hI _ mode _ (by omega))
     else
       let e := gammaRatExp q
-      match reciprocalGammaRatTiny? q e p mode with
+      match orTry (reciprocalGammaRatTiny? q e p mode) fun _ => gammaRatNear? true q p mode with
       | some r => r
       | none =>
         zivLoopBacked (gammaRatApprox true q e q.sign) p mode fuel (gammaRatStart q e p)

@@ -31,15 +31,12 @@ namespace Azurite.AzBigExpFloat
 
 open Real
 
-/-- **The exact path answers with the rounding of `B(a, b)`.** -/
-theorem betaRatIntQuot_eq {a b : AzRat} (ha0 : a.num ≠ 0) (hnp : betaRatPole a ≠ true)
-    (p : ℕ) [NeZero p] (mode : RoundingMode) (h : betaRatIsSmallInt a b p = true) :
+/-- **The exact path answers with the rounding of `B(a, b)`**, for a positive integer `b`. -/
+theorem betaRatIntQuot_eq_of_int {a b : AzRat} (ha0 : a.num ≠ 0) (hnp : betaRatPole a ≠ true)
+    (p : ℕ) [NeZero p] (mode : RoundingMode) (hd : b.den = 1) (hs : b.sign = true) (hb0 : b.num ≠ 0) :
     betaRatIntQuot a b p mode = roundVal p mode (some ((Real.Gamma ((AzRat.toRat a : ℚ) : ℝ)
       * Real.Gamma ((AzRat.toRat b : ℚ) : ℝ)
       / Real.Gamma (((AzRat.toRat a : ℚ) : ℝ) + ((AzRat.toRat b : ℚ) : ℝ)) : ℝ) : EReal)) := by
-  unfold betaRatIsSmallInt at h
-  rw [decide_eq_true_eq] at h
-  obtain ⟨hd, hs, hb0, -, -⟩ := h
   unfold betaRatIntQuot
   have hbv : ((AzRat.toRat b : ℚ) : ℝ) = (b.num.toNat : ℕ) := by
     rw [coe_toRat_eq_mkNorm_of_den_one b hd, AzNat.toInt_mkNorm, hs]
@@ -57,6 +54,27 @@ theorem betaRatIntQuot_eq {a b : AzRat} (ha0 : a.num ≠ 0) (hnp : betaRatPole a
   rw [hbv]
   exact betaIntQuot_eq (by rw [AzRat.toInt_toAzInt']; exact_mod_cast hden) hN
     (ne_neg_nat_of_not_pole hx0 (fun hp => hnp ((betaRatPole_iff a).mpr hp))) hn1 p mode
+
+theorem betaRatIntQuot_eq {a b : AzRat} (ha0 : a.num ≠ 0) (hnp : betaRatPole a ≠ true)
+    (p : ℕ) [NeZero p] (mode : RoundingMode) (h : betaRatIsSmallInt a b p = true) :
+    betaRatIntQuot a b p mode = roundVal p mode (some ((Real.Gamma ((AzRat.toRat a : ℚ) : ℝ)
+      * Real.Gamma ((AzRat.toRat b : ℚ) : ℝ)
+      / Real.Gamma (((AzRat.toRat a : ℚ) : ℝ) + ((AzRat.toRat b : ℚ) : ℝ)) : ℝ) : EReal)) := by
+  unfold betaRatIsSmallInt at h
+  rw [decide_eq_true_eq] at h
+  exact betaRatIntQuot_eq_of_int ha0 hnp p mode h.1 h.2.1 h.2.2.1
+
+theorem betaRatLongInt?_eq {a b : AzRat} (ha0 : a.num ≠ 0) (hnp : betaRatPole a ≠ true)
+    (p : ℕ) [NeZero p] (mode : RoundingMode) {r : AzBigExpFloat × Ordering} (h : betaRatLongInt? a b p mode = some r) :
+    r = roundVal p mode (some ((Real.Gamma ((AzRat.toRat a : ℚ) : ℝ)
+      * Real.Gamma ((AzRat.toRat b : ℚ) : ℝ)
+      / Real.Gamma (((AzRat.toRat a : ℚ) : ℝ) + ((AzRat.toRat b : ℚ) : ℝ)) : ℝ) : EReal)) := by
+  unfold betaRatLongInt? at h
+  split at h
+  · rename_i hc
+    rw [Option.some.injEq] at h
+    rw [← h]; exact betaRatIntQuot_eq_of_int ha0 hnp p mode hc.1 hc.2.1 hc.2.2.1
+  · cases h
 
 /-- The bracket of `B(a, b)` for rationals is valid, or rejected. -/
 theorem betaRatApprox_valid_or_none (a b : AzRat) {w : ℕ} (hw : 64 ≤ w) (p : ℕ) [NeZero p]
@@ -126,6 +144,14 @@ theorem betaRatLimPrecRoundFuel_eq (fuel : ℕ) (a b : AzRat) (p : ℕ) [NeZero 
     rw [hsum] at hle hk
     rw [gamma_eq_zero_of_nonpos_int hle hk, div_zero, EReal.coe_zero, roundVal_zero]
   rw [dite_eq_right hs]
+  split
+  · next r hr =>
+    refine orTry_eq (fun _ h => betaRatNear?_eq
+      (ne_neg_nat_of_not_nonpos_int fun h => hpole (Or.inl ⟨lt_of_le_of_ne h.1 fun h' => hzero (Or.inl h'), h.2⟩))
+      (ne_neg_nat_of_not_nonpos_int fun h => hpole (Or.inr ⟨lt_of_le_of_ne h.1 fun h' => hzero (Or.inr h'), h.2⟩))
+      (ne_neg_nat_of_not_nonpos_int fun h => hs ((nonpos_int_iff (a + b)).mpr (by rw [hsum]; exact h))) h)
+      (fun _ h => orTry_eq (fun _ h => betaRatLongInt?_eq ha0 hpa p mode h) (fun _ h => ?_) h) hr
+    rw [betaRatLongInt?_eq hb0 hpb p mode h, mul_comm (Real.Gamma _), add_comm]
   exact zivLoopBacked_eq p mode (betaRatApprox a b (a + b))
     (betaRat_not_mem_floatSet hpole' hzero' h1 h2 hs) 64
     (fun w hw => (betaRatApprox_valid_or_none a b hw p mode).imp_left

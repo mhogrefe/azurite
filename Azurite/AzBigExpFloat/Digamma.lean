@@ -10,6 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.AzBigExpFloat.DigammaBracket
+public import Azurite.AzBigExpFloat.GammaNear
 public import Azurite.AzBigExpFloat.LnGamma
 
 @[expose] public section
@@ -21,7 +22,8 @@ public import Azurite.AzBigExpFloat.LnGamma
 the comparison against the exact value; `digamma x` rounds to nearest at the precision of `x`.
 
 * **Special values.**  `ψ(+∞) = +∞`; `NaN` at the poles `0, −1, −2, …`, at `−∞` and at `NaN`.
-* **Rounding.**  A tiny argument goes through `digammaTiny?`; otherwise Ziv's loop on
+* **Rounding.**  A tiny argument goes through `digammaTiny?`, one next to another pole through
+  `digammaNear?` (`AzBigExpFloat/GammaNear.lean`: `ψ(d − n) ≈ −1/d`, on a known side); otherwise Ziv's loop on
   `digammaEncl` (`AzBigExpFloat/DigammaBracket.lean`): the shifted asymptotic series for `x > 0`,
   the reflection formula for `x < 0`.
 * **Fuel.**  The loop has fuel (`lnGammaFuel p`, the common `zivDefaultFuel`): a termination
@@ -62,7 +64,8 @@ def digammaLimPrecRoundFuel (fuel : Nat) (x : AzBigExpFloat) (p : Nat) (mode : R
     if !s && isInteger (finite s e q m hv) then (nan, .eq)
     else if p = 0 then (nan, .eq)
     else
-      match digammaTiny? (finite s e q m hv) e q p mode with
+      match orTry (digammaTiny? (finite s e q m hv) e q p mode)
+          fun _ => digammaNear? (finite s e q m hv) p mode with
       | some r => r
       | none =>
         zivLoop (digammaApprox (finite s e q m hv) e s) p mode fuel (digammaStart e p)

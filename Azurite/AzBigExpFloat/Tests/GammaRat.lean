@@ -152,3 +152,19 @@ private def t200' : String := "1606938044258990275541962092341162602522202993782
 #guard D (reciprocalGammaRatPrecRoundFuel 0 (Q "3000") 53 .Nearest)
   == ("7.230031346317684e-9128", .lt)
 #guard G "7/5" 53 == gammaRatPrecRoundFuel (gammaFuel 53) (Q "7/5") 53 .Nearest
+
+/-! Next to an integer, as for floats -/
+
+/-- `k + c/2^8000`. -/
+private def near (k c : Int) : String := toString (k * 2 ^ 8000 + c) ++ "/" ++ toString ((2 : Int) ^ 8000)
+/-- A result times `2^j`. -/
+private def DS (r : AzBigExpFloat × Ordering) (j : Int) : String × Ordering := D (r.1 <<< AzInt.ofInt j, r.2)
+
+#guard DS (G (near (-1) 1) 53) (-8000) == ("-1.0", .gt)
+#guard DS (R (near (-5) 1) 53) 8000 == ("-1.2e2", .lt)
+#guard D (G (near 5 1) 53) == ("24.0", .lt)
+-- a distance that is not dyadic, with a short leading term: `Γ(−1 + ε/3) ≈ −3/ε`, `1/Γ(−3 + ε/3) ≈ −2ε`
+#guard DS (gammaRatPrecRound (Q (toString (1 - 3 * (2 : Int) ^ 8000) ++ "/" ++ toString (3 * (2 : Int) ^ 8000))) 53 .Nearest) (-8000)
+  == ("-3.0", .gt)
+#guard DS (reciprocalGammaRatPrecRound (Q (toString (1 - 9 * (2 : Int) ^ 8000) ++ "/" ++ toString (3 * (2 : Int) ^ 8000))) 53 .Nearest) 8000
+  == ("-2.0", .lt)

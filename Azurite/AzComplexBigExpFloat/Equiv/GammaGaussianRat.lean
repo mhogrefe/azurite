@@ -239,19 +239,35 @@ open AzBigExpFloat
 
 /-! ### The loop -/
 
+theorem gamTayRat?_eq {recip im : Bool} {n : AzInt} {d : AzNat} {b : AzRat} {p : ℕ} [NeZero p] {mode : RoundingMode}
+    {r : AzBigExpFloat × Ordering} (h : gamTayRat? recip im n d b p mode = some r) :
+    r = roundVal p mode (some ((partC im (if recip then (Complex.Gamma ⟨((AzRat.toRat (AzRat.ofAzInts n d.toAzInt) : ℚ) : ℝ), ((AzRat.toRat b : ℚ) : ℝ)⟩)⁻¹
+      else Complex.Gamma ⟨((AzRat.toRat (AzRat.ofAzInts n d.toAzInt) : ℚ) : ℝ), ((AzRat.toRat b : ℚ) : ℝ)⟩) : ℝ) : EReal)) := by
+  unfold gamTayRat? at h
+  dsimp only at h
+  split_ifs at h
+  set a := AzRat.ofAzInts n d.toAzInt
+  set k := (a.round .Nearest).1
+  have := gamTayOf_eq (x := ⟨((AzRat.toRat (a - k.toAzRat) : ℚ) : ℝ), ((AzRat.toRat b : ℚ) : ℝ)⟩)
+    (fun V hV => ⟨(ratEncl_aencl _ (by omega)).1.isEncl, (ratEncl_aencl _ (by omega)).1.isEncl⟩) h
+  have e2 : ((k.toInt : ℤ) : ℂ) + ⟨((AzRat.toRat (a - k.toAzRat) : ℚ) : ℝ), ((AzRat.toRat b : ℚ) : ℝ)⟩
+      = ⟨((AzRat.toRat a : ℚ) : ℝ), ((AzRat.toRat b : ℚ) : ℝ)⟩ := by
+    apply Complex.ext <;> simp [AzRat.toRat_sub, AzRat.toRat_toAzRat_int]
+  rwa [e2] at this
+
 /-- **A part of `Γ(n/d + ib)`, `b > 0`, is correctly rounded, or `NaN` if the fuel runs out.** -/
-theorem gammaRatUpper_eq_or (im : Bool) (fuel : ℕ) (n : AzInt) (d : AzNat) (b : AzRat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
-    gammaRatUpper im fuel n d b p mode = roundVal p mode
+theorem gammaRatUpperLoop_eq_or (im : Bool) (fuel : ℕ) (n : AzInt) (d : AzNat) (b : AzRat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
+    gammaRatUpperLoop im fuel n d b p mode = roundVal p mode
         (some ((partC im (Complex.Gamma ⟨((AzRat.toRat (AzRat.ofAzInts n d.toAzInt) : ℚ) : ℝ), ((AzRat.toRat b : ℚ) : ℝ)⟩) : ℝ) : EReal)) ∨
-      gammaRatUpper im fuel n d b p mode = (AzBigExpFloat.nan, Ordering.eq) :=
+      gammaRatUpperLoop im fuel n d b p mode = (AzBigExpFloat.nan, Ordering.eq) :=
   zivLoop_sound p mode (w₀ := 64) (fun _ hw hs => cgamRatApprox_spec hw hs) fuel (p + zivGuardBits) (by unfold zivGuardBits; omega)
 
 /-- **Enough fuel gives the correctly rounded part of `Γ(n/d + ib)`**, `b > 0`, unless the exact part is a rounding boundary. -/
-theorem gammaRatUpper_complete (im : Bool) (n : AzInt) (d : AzNat) {b : AzRat} (hb0 : 0 < ((AzRat.toRat b : ℚ) : ℝ)) (p : ℕ) [NeZero p]
+theorem gammaRatUpperLoop_complete (im : Bool) (n : AzInt) (d : AzNat) {b : AzRat} (hb0 : 0 < ((AzRat.toRat b : ℚ) : ℝ)) (p : ℕ) [NeZero p]
     (mode : RoundingMode)
     (hvB : ((partC im (Complex.Gamma ⟨((AzRat.toRat (AzRat.ofAzInts n d.toAzInt) : ℚ) : ℝ), ((AzRat.toRat b : ℚ) : ℝ)⟩) : ℝ) : EReal)
       ∉ floatSet (p + 1)) :
-    ∃ F : ℕ, ∀ fuel, F ≤ fuel → gammaRatUpper im fuel n d b p mode = roundVal p mode
+    ∃ F : ℕ, ∀ fuel, F ≤ fuel → gammaRatUpperLoop im fuel n d b p mode = roundVal p mode
       (some ((partC im (Complex.Gamma ⟨((AzRat.toRat (AzRat.ofAzInts n d.toAzInt) : ℚ) : ℝ), ((AzRat.toRat b : ℚ) : ℝ)⟩) : ℝ) : EReal)) := by
   obtain ⟨Q, ε, tε, hQ⟩ := cgamBoxRat_conv n d hb0
   have hA : ∀ᶠ w in Filter.atTop, AEncl (CEncl.part im (Q w))
@@ -270,6 +286,30 @@ theorem gammaRatUpper_complete (im : Bool) (n : AzInt) (d : AzNat) {b : AzRat} (
       (q := listApprox [] (fun w => CEncl.part im (Q w)) ((p + zivGuardBits) * 2 ^ f)) (by rw [(hN _ hNf).1]; rfl) hs
   exact ⟨f, fun fuel hfuel => zivLoop_complete p mode (w₀ := 64) (fun _ hw hs => cgamRatApprox_spec hw hs) f (p + zivGuardBits)
     (by unfold zivGuardBits; omega) hsome fuel hfuel⟩
+
+/-- **The same with the path next to the integers in front.** -/
+theorem gammaRatUpper_eq_or (im : Bool) (fuel : ℕ) (n : AzInt) (d : AzNat) (b : AzRat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
+    gammaRatUpper im fuel n d b p mode = roundVal p mode
+        (some ((partC im (Complex.Gamma ⟨((AzRat.toRat (AzRat.ofAzInts n d.toAzInt) : ℚ) : ℝ), ((AzRat.toRat b : ℚ) : ℝ)⟩) : ℝ) : EReal)) ∨
+      gammaRatUpper im fuel n d b p mode = (AzBigExpFloat.nan, Ordering.eq) := by
+  unfold gammaRatUpper
+  split
+  · next r hr => exact Or.inl (by simpa only [Bool.false_eq_true, ↓reduceIte] using gamTayRat?_eq hr)
+  · exact gammaRatUpperLoop_eq_or im fuel n d b p mode
+
+/-- **Enough fuel gives the correctly rounded part**, unless the exact part is a rounding boundary. -/
+theorem gammaRatUpper_complete (im : Bool) (n : AzInt) (d : AzNat) {b : AzRat} (hb0 : 0 < ((AzRat.toRat b : ℚ) : ℝ)) (p : ℕ) [NeZero p]
+    (mode : RoundingMode)
+    (hvB : ((partC im (Complex.Gamma ⟨((AzRat.toRat (AzRat.ofAzInts n d.toAzInt) : ℚ) : ℝ), ((AzRat.toRat b : ℚ) : ℝ)⟩) : ℝ) : EReal)
+      ∉ floatSet (p + 1)) :
+    ∃ F : ℕ, ∀ fuel, F ≤ fuel → gammaRatUpper im fuel n d b p mode = roundVal p mode
+      (some ((partC im (Complex.Gamma ⟨((AzRat.toRat (AzRat.ofAzInts n d.toAzInt) : ℚ) : ℝ), ((AzRat.toRat b : ℚ) : ℝ)⟩) : ℝ) : EReal)) := by
+  obtain ⟨F, hF⟩ := gammaRatUpperLoop_complete im n d hb0 p mode hvB
+  refine ⟨F, fun fuel hf => ?_⟩
+  unfold gammaRatUpper
+  split
+  · next r hr => simpa only [Bool.false_eq_true, ↓reduceIte] using gamTayRat?_eq hr
+  · exact hF fuel hf
 
 /-! ### The parts -/
 

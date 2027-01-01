@@ -9,7 +9,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 module
 
-public import Azurite.AzComplexBigExpFloat.BetaExact
+public import Azurite.AzComplexBigExpFloat.BetaGap
 public import Azurite.AzBigExpFloat.Beta
 
 @[expose] public section
@@ -70,16 +70,20 @@ def betaPart (im : Bool) (fuel : ℕ) (a b : AzComplexBigExpFloat) (p : ℕ) (mo
   else if (a.im.isZero && isPoleF a.re) || (b.im.isZero && isPoleF b.re) then (.nan, .eq)
   else if a.im.isZero && b.im.isZero then
     if im then (.zero, .eq) else AzBigExpFloat.betaPrecRoundFuel fuel a.re b.re p mode
-  else if (exactAdd a.im b.im).isZero && isPoleF (exactAdd a.re b.re) then (.zero, .eq)
-  else if betaZeroPart im a.re a.im b.re b.im then (.zero, .eq)
-  else
-    match betaExact? im a.re a.im b.re b.im p mode with
-    | some r => r
-    | none =>
-      if betaIntArg a.re a.im b.re b.im then
-        nanOrElse (boxLoop im (cbetaBox a.re a.im b.re b.im) (min fuel (betaIntLevels a.re a.im b.re b.im p)) p mode)
-          fun _ => betaIntRound im a.re a.im b.re b.im p mode
-      else boxLoop im (cbetaBox a.re a.im b.re b.im) fuel p mode
+  else tryOr (betaGap? im a.re a.im b.re b.im p mode) fun _ =>
+    if isZeroSum [a.im, b.im] && isPoleSum a.re b.re then (.zero, .eq)
+    else if betaZeroPart im a.re a.im b.re b.im then (.zero, .eq)
+    else
+      match betaExact? im a.re a.im b.re b.im p mode with
+      | some r => r
+      | none =>
+        match betaTay? im a.re a.im b.re b.im p mode with
+        | some r => r
+        | none =>
+          if betaIntArg a.re a.im b.re b.im then
+            nanOrElse (boxLoop im (cbetaBox a.re a.im b.re b.im) (min fuel (betaIntLevels a.re a.im b.re b.im p)) p mode)
+              fun _ => betaIntRound im a.re a.im b.re b.im p mode
+          else boxLoop im (cbetaBox a.re a.im b.re b.im) fuel p mode
 
 /-- `B(a, b)` with the fuel of the loops of the two parts explicit. -/
 def betaPrecRoundFuel (fuel : ℕ × ℕ) (a b : AzComplexBigExpFloat) (pRe pIm : Nat) (mRe mIm : RoundingMode) : Rounded :=

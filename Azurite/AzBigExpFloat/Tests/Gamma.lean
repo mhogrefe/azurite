@@ -228,3 +228,26 @@ private def lnOk (s : String) : Bool :=
   == ("7.230031346317684e-9128", .lt)
 #guard G (X "0.3" 53) 53 == gammaPrecRoundFuel (gammaFuel 53) (X "0.3" 53) 53 .Nearest
 #guard gammaFuel 53 == 11 && lnGammaFuel 53 == 11 && agmFuel 53 == 11
+
+/-! Next to an integer: `Γ(k + d) ≈ (k − 1)!`, `Γ(d − n) ≈ (−1)ⁿ/(n! d)`, at a cost independent of `d` -/
+
+/-- `k + c · 2^(−20000)`. -/
+private def near (k c : Int) : AzBigExpFloat := ofAzInt (AzInt.ofInt (k * 2 ^ 20000 + c)) <<< AzInt.ofInt (-20000)
+/-- A result times `2^j`. -/
+private def DS (r : AzBigExpFloat × Ordering) (j : Int) : String × Ordering := D (r.1 <<< AzInt.ofInt j, r.2)
+
+#guard DS (G (near (-1) 1) 53) (-20000) == ("-1.0", .gt)
+#guard DS (G (near (-1) 1) 53 .Floor) (-20000) == ("-1.0000000000000002", .lt)
+#guard DS (G (near (-1) (-1)) 53) (-20000) == ("1.0", .gt)
+#guard DS (G (near (-2) 1) 53) (-20000) == ("0.5", .lt)
+#guard DS (G (near (-2) (-1)) 53 .Ceiling) (-20000) == ("-0.49999999999999994", .gt)
+#guard DS (G (near (-3) 1) 53) (-20000) == ("-0.16666666666666666", .gt)
+#guard D (G (near 1 1) 53) == ("1.0", .gt)
+#guard D (G (near 1 (-1)) 53) == ("1.0", .lt)
+#guard D (G (near 2 1) 53 .Up) == ("1.0000000000000002", .gt)
+#guard D (G (near 5 1) 53) == ("24.0", .lt)
+#guard D (G (near 5 (-1)) 53 .Floor) == ("23.999999999999996", .lt)
+#guard DS (R (near (-1) 1) 53) 20000 == ("-1.0", .lt)
+#guard DS (R (near (-5) 3) 53) 20000 == ("-3.6e2", .lt)
+#guard DS (R (near (-5) (-1)) 53 .Up) 20000 == ("120.00000000000001", .gt)
+#guard D (R (near 3 1) 53) == ("0.5", .gt)

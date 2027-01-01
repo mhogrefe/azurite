@@ -439,6 +439,86 @@ theorem sinOfEncl_width {Y : Encl} {y lam : ℝ} (hY : LEncl Y y lam) (h0 : 0 �
   have := sinEps_le_sinEnv (expOf Y.1) hww
   linarith
 
+/-- The width of `sinOfEnclNear`: the bound of `sinOfEncl` holds for both forms. -/
+theorem sinOfEnclNear_width {Y : Encl} {y lam : ℝ} (hY : LEncl Y y lam) (h0 : 0 ≤ lam)
+    (h1 : lam ≤ 1 / 32) (hy : y ≤ 4) {W : ℕ} (hW : 64 ≤ W) {w : ℕ} (hw : 64 ≤ w)
+    (henv : sinEnv w ≤ 1) :
+    AEncl (sinOfEnclNear Y W w) (Real.sin y) (sinEnv w + 32 * lam + 16 * (1 / 2 : ℝ) ^ W) := by
+  unfold sinOfEnclNear
+  by_cases h : (lt Y.2 one && decide (w + 16 ≤ 2 * sinLostBits Y.1)) = true
+  swap
+  · rw [ite_eq_right h]
+    exact sinOfEncl_width hY h0 h1 hy hW hw (Nat.le_add_right w _) henv
+  rw [ite_eq_left h]
+  obtain ⟨hlt, hlost⟩ := Bool.and_eq_true_iff.mp h
+  rw [decide_eq_true_eq] at hlost
+  have : NeZero W := ⟨by omega⟩
+  have hu0 : (0 : ℝ) < (1 / 2 : ℝ) ^ W := by positivity
+  have hu : (1 / 2 : ℝ) ^ W ≤ 1 / 2 := by
+    calc (1 / 2 : ℝ) ^ W ≤ (1 / 2 : ℝ) ^ 1 :=
+          pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
+      _ = 1 / 2 := by norm_num
+  have hpos : IsEnclPos Y y := by
+    obtain ⟨l, u, hl, hu, a, b, c, -⟩ := id hY
+    exact ⟨l, u, hl, hu, a, b, c⟩
+  obtain ⟨r, u, hr, hh, hs1, hs2⟩ := sinOfEnclSmall_spec hpos hlt (W := W)
+  refine ⟨r, u, hr, hh, hs1, hs2, ?_⟩
+  obtain ⟨l, v, hl, hv, p, a1, a2, a3⟩ := hY.toA h0 (by linarith)
+  have hl0 : 0 < l := by
+    obtain ⟨l', -, hl', -, hp, -⟩ := hpos
+    rw [hl, Option.some.injEq, EReal.coe_eq_coe_iff] at hl'
+    rw [hl']; exact hp
+  have huv : u = v := by
+    have h2 : Y.2.toVal = some (u : EReal) := hh
+    rw [hv, Option.some.injEq, EReal.coe_eq_coe_iff] at h2
+    exact h2.symm
+  have hv1 : v < 1 := (lt_eq_true_iff hv toVal_one').mp hlt
+  have hl1 : l ≤ 1 := by linarith
+  -- `l² ≤ 2^(−w−16)`
+  have hsq : l ^ 2 ≤ (1 / 2 : ℝ) ^ (w + 16) := by
+    have hb := abs_lt_two_zpow_expOf hl
+    rw [abs_of_pos hl0] at hb
+    have hlb : l ≤ (1 / 2 : ℝ) ^ sinLostBits Y.1 := by
+      refine hb.le.trans ?_
+      unfold sinLostBits at hlost ⊢
+      by_cases hs : (expOf Y.1).sign = true
+      · rw [ite_eq_left hs] at hlost; omega
+      · rw [ite_eq_right hs, one_div, inv_pow, ← zpow_natCast, ← zpow_neg]
+        have hv' : (expOf Y.1).toInt = -((expOf Y.1).abs.toNat : ℤ) := by
+          rw [AzInt.toInt, ite_eq_right hs]
+        rw [hv']
+    calc l ^ 2 ≤ ((1 / 2 : ℝ) ^ sinLostBits Y.1) ^ 2 := by gcongr
+      _ = (1 / 2 : ℝ) ^ (2 * sinLostBits Y.1) := by rw [← pow_mul, mul_comm]
+      _ ≤ _ := pow_le_pow_of_le_one (by norm_num) (by norm_num) hlost
+  have henv' : (1 / 2 : ℝ) ^ (w + 16) ≤ sinEnv w := by
+    unfold sinEnv
+    have h3 : (1 / 2 : ℝ) ^ (w + 16) ≤ (1 / 2 : ℝ) ^ (w + 12) :=
+      pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
+    have h4 : (0 : ℝ) < (1 / 2 : ℝ) ^ (w + 12) := by positivity
+    nlinarith [(Nat.cast_nonneg w : (0 : ℝ) ≤ w), mul_nonneg (Nat.cast_nonneg w : (0 : ℝ) ≤ w) h4.le]
+  obtain ⟨c1, hc1, hc1a, hc1b⟩ := mulCeiling_abs hl hl W
+  obtain ⟨c, hc, hca, hcb⟩ := mulCeiling_abs hc1 hl W
+  have hsh := toVal_shiftLeft_of_toVal hc (AzInt.ofInt (-2))
+  rw [AzInt.toInt_ofInt, show (2 : ℝ) ^ (-2 : ℤ) = 1 / 4 by norm_num] at hsh
+  obtain ⟨r', hr', hr1, hr2⟩ := subFloor_abs hl hsh W
+  have hrr : r = r' := by
+    have h2 : (sinOfEnclSmall Y W).1.toVal = some (r' : EReal) := hr'
+    rw [hr, Option.some.injEq, EReal.coe_eq_coe_iff] at h2
+    exact h2
+  rw [abs_of_pos (mul_pos hl0 hl0)] at hc1b
+  have hll : l * l = l ^ 2 := by ring
+  have hc1p : 0 < c1 := (mul_pos hl0 hl0).trans_le hc1a
+  have hc1u : c1 ≤ 2 * l ^ 2 := by nlinarith [sq_nonneg l]
+  rw [abs_of_pos (mul_pos hc1p hl0)] at hcb
+  have hcp : 0 < c := (mul_pos hc1p hl0).trans_le hca
+  have hc1l : c1 * l ≤ 2 * l ^ 2 := by nlinarith
+  have hcu : c ≤ 4 * l ^ 2 := by nlinarith [mul_pos hc1p hl0]
+  have hl2 : l ^ 2 ≤ 1 := by nlinarith
+  have habs : |l - c * (1 / 4)| ≤ 1 := by rw [abs_le]; constructor <;> nlinarith
+  have hwid : v - l ≤ 8 * lam := by nlinarith
+  rw [huv, hrr]
+  nlinarith
+
 theorem half_pow_le_of_64 {W : ℕ} (hW : 64 ≤ W) : (1 / 2 : ℝ) ^ W ≤ 1 / 2 ^ 64 := by
   calc (1 / 2 : ℝ) ^ W ≤ (1 / 2 : ℝ) ^ 64 :=
         pow_le_pow_of_le_one (by norm_num) (by norm_num) hW
@@ -458,9 +538,8 @@ theorem gammaSinOfFrac_some {σ : Bool} {k : AzInt} {A : Encl} {a : ℝ} {W : �
   have hY : LEncl (Encl.mul W A (Encl.pi W)) (a * π) (15 * (1 / 2 : ℝ) ^ W) :=
     (hA.mul hu8 (LEncl.pi hW)).mono (by linarith)
   have hy4 : a * π ≤ 4 := by nlinarith [Real.pi_le_four, Real.pi_pos]
-  have hS := (sinOfEncl_width hY (by positivity) (by linarith [hu.trans (by norm_num :
-    (1 : ℝ) / 2 ^ 64 ≤ 1 / 480)]) hy4 hW hw
-    (Nat.le_add_right w (sinLostBits (Encl.mul W A (Encl.pi W)).1)) henv).mono
+  have hS := (sinOfEnclNear_width hY (by positivity) (by linarith [hu.trans (by norm_num :
+    (1 : ℝ) / 2 ^ 64 ≤ 1 / 480)]) hy4 hW hw henv).mono
     (by linarith : sinEnv w + 32 * (15 * (1 / 2 : ℝ) ^ W) + 16 * (1 / 2 : ℝ) ^ W
       ≤ sinEnv w + 496 * (1 / 2 : ℝ) ^ W)
   refine ⟨_, ?_, hS⟩

@@ -154,3 +154,16 @@ private def same (a b : AzBigExpFloat) : Bool := le a b && le b a
 #guard D (polygammaPrecRoundFuel 3 2 (X "1" 53) 53 .Nearest) == ("-2.4041138063191885", .gt)
 #guard D (polygammaPrecRoundFuel 3 1 (X "0.3" 53) 53 .Nearest) == ("12.245364546107732", .gt)
 #guard polygammaPrecRoundFuel (lnGammaFuel 53) 2 (X "0.3" 53) 53 .Nearest == P 2 "0.3" 53
+
+/-! Next to a pole: `ψ⁽ᵐ⁾(d − n) ≈ (−1)ᵐ⁺¹ m!/dᵐ⁺¹`; for an even `m` the side is that of `d` -/
+
+/-- `k + c · 2^(−20000)`. -/
+private def near (k c : Int) : AzBigExpFloat := ofAzInt (AzInt.ofInt (k * 2 ^ 20000 + c)) <<< AzInt.ofInt (-20000)
+/-- A result times `2^j`. -/
+private def DS (r : AzBigExpFloat × Ordering) (j : Int) : String × Ordering := D (r.1 <<< AzInt.ofInt j, r.2)
+
+#guard DS (polygammaPrecRound 1 (near (-3) 1) 53 .Nearest) (-40000) == ("1.0", .lt)
+#guard DS (polygammaPrecRound 1 (near (-3) (-1)) 53 .Ceiling) (-40000) == ("1.0000000000000002", .gt)
+#guard DS (polygammaPrecRound 2 (near (-3) 1) 53 .Nearest) (-60000) == ("-2.0", .gt)
+#guard DS (polygammaPrecRound 2 (near (-3) (-1)) 53 .Nearest) (-60000) == ("2.0", .gt)
+#guard DS (polygammaPrecRound 2 (near (-3) (-1)) 53 .Floor) (-60000) == ("1.9999999999999998", .lt)

@@ -191,3 +191,42 @@ private def tinyA : AzBigExpFloat := (X "3" 53) <<< AzInt.ofInt (-(2 ^ 30))
 -- an integer beyond the exact values: no fuel is needed
 #guard D (betaPrecRoundFuel 0 (X "0.5" 53) (X "65" 53) 10 .Nearest)
   == D (B "0.5" "65" 10)
+
+/-! Next to integer arguments: `B(k + d, b)` at a cost that does not grow with the distance -/
+
+/-- `n · 2^k`. -/
+private def NF (n k : Int) : AzBigExpFloat := ofAzInt (AzInt.ofInt n) <<< AzInt.ofInt k
+/-- `k + c · 2^(−8000)`. -/
+private def near (k c : Int) : AzBigExpFloat := NF (k * 2 ^ 8000 + c) (-8000)
+/-- `B(a, b)` at 53 bits, times `2^j`, as its decimal output and its comparison tag. -/
+private def NB (a b : AzBigExpFloat) (j : Int) (m : RoundingMode := .Nearest) : String × Ordering :=
+  let r := betaPrecRound a b 53 m
+  (toString (r.1 <<< AzInt.ofInt j), r.2)
+
+-- `1/ε − (ψ(b) + γ) + …`
+#guard NB (NF 1 (-10 ^ 30)) (NF 1 (-1)) (-10 ^ 30) == ("1.0", .lt)
+#guard NB (NF 1 (-10 ^ 30)) (NF 1 (-1)) (-10 ^ 30) .Ceiling == ("1.0000000000000002", .gt)
+#guard NB (NF 1 (-1)) (NF 1 (-10 ^ 30)) (-10 ^ 30) == ("1.0", .lt)
+#guard NB (near 0 1) (NF (-5) (-1)) (-8000) == ("1.0", .gt)
+#guard NB (near 0 1) (NF 2 0) (-8000) == ("1.0", .gt)
+#guard NB (near 1 1) (NF 1 (-1)) 0 == ("2.0", .gt)
+#guard NB (near 2 1) (NF (-1) (-1)) 0 == ("-4.0", .gt)
+#guard NB (near (-1) 1) (NF 1 (-1)) (-8000) == ("0.5", .lt)
+-- both arguments
+#guard NB (NF 1 (-10 ^ 30)) (NF 1 (-10 ^ 30)) (-10 ^ 30) == ("2.0", .gt)
+#guard NB (near 0 1) (NF (-1) (-8001)) (-8000) == ("-1.0", .gt)
+#guard NB (near 1 1) (near 2 1) 0 == ("0.5", .gt)
+#guard NB (near (-1) 1) (near 0 1) (-8000) == ("2.0", .gt)
+-- the correction is of second order: the exact quotient
+#guard NB (near (-1) 1) (NF 3 0) (-8000) == ("-2.0", .gt)
+-- the leading term is next to a short number on the other side: `½ (1 − 2u² + …)(1 + 3ξu² + …)`, and the same at first order
+#guard NB (near 2 3) (near 1 (-1)) 0 == ("0.5", .lt)
+#guard NB (near 1 1) (NF (2 ^ 7999 - 1) (-8000)) 0 == ("2.0", .lt)
+#guard NB (near 1 4) (NF (2 ^ 7999 - 1) (-8000)) 0 == ("2.0", .gt)
+-- a long argument that is not next to an integer
+#guard NB (near (-1) 2) (NF (-3 * 2 ^ 7998 - 2) (-8000)) (-7999) == ("1.75", .lt)
+-- two tiny arguments of different exponents: `1/x + 1/y` is next to a short number, and `x + y` has too many bits to be formed
+#guard NB (NF 1 (-10 ^ 30)) (NF 1 (-3 * 10 ^ 29)) (-10 ^ 30) == ("1.0", .lt)
+#guard NB (NF 1 (-10 ^ 30)) (NF (-1) (-3 * 10 ^ 29)) (-10 ^ 30) == ("1.0", .gt)
+#guard NB (NF (-1) (-10 ^ 30)) (NF 1 (-3 * 10 ^ 29)) (-10 ^ 30) .Up == ("-1.0", .lt)
+#guard NB (NF 1 (-10 ^ 30)) (NF 1 (-100)) (-10 ^ 30) == ("1.0", .lt)

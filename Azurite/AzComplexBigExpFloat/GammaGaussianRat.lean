@@ -63,6 +63,15 @@ def cgamBoxRat (n : AzInt) (d : AzNat) (b : AzRat) (w : ℕ) : Option CEncl :=
 def cgamRatApprox (im : Bool) (n : AzInt) (d : AzNat) (b : AzRat) (p : ℕ) (mode : RoundingMode) (w : ℕ) : Roundable × Roundable :=
   firstBracket p mode [fun _ => (cgamBoxRat n d b w).map fun q => listApprox [] (fun _ => CEncl.part im q) w]
 
+/-- **`gamTayOf` for `n/d + ib`** with a rational `b`: next to an integer `k` with `|k| ≤ 4096`. -/
+def gamTayRat? (recip im : Bool) (n : AzInt) (d : AzNat) (b : AzRat) (p : ℕ) (mode : RoundingMode) : Option (AzBigExpFloat × Ordering) :=
+  let a := AzRat.ofAzInts n d.toAzInt
+  if a.num.size ≤ a.den.size + 13 then
+    let k := (a.round .Nearest).1
+    let x := a - k.toAzRat
+    gamTayOf recip im k.toInt (fun V => (ratEncl x V, ratEncl b V)) p mode
+  else none
+
 end Azurite.AzBigExpFloat
 
 namespace Azurite.AzComplexBigExpFloat
@@ -70,8 +79,15 @@ namespace Azurite.AzComplexBigExpFloat
 open AzBigExpFloat
 
 /-- **A part of `Γ(n/d + ib)` for a rational `b > 0`**: Ziv's loop on `cgamRatApprox`. -/
-def gammaRatUpper (im : Bool) (fuel : ℕ) (n : AzInt) (d : AzNat) (b : AzRat) (p : ℕ) (mode : RoundingMode) : AzBigExpFloat × Ordering :=
+def gammaRatUpperLoop (im : Bool) (fuel : ℕ) (n : AzInt) (d : AzNat) (b : AzRat) (p : ℕ) (mode : RoundingMode) : AzBigExpFloat × Ordering :=
   zivLoop (cgamRatApprox im n d b p mode) p mode fuel (p + zivGuardBits)
+
+/-- **A part of `Γ(n/d + ib)`**, `b > 0`: by Taylor polynomials next to an integer (`GammaTaylor.lean`), else `gammaRatUpperLoop`. -/
+def gammaRatUpper (im : Bool) (fuel : ℕ) (n : AzInt) (d : AzNat) (b : AzRat) (p : ℕ) (mode : RoundingMode) :
+    AzBigExpFloat × Ordering :=
+  match gamTayRat? false im n d b p mode with
+  | some r => r
+  | none => gammaRatUpperLoop im fuel n d b p mode
 
 /-- **A part of `Γ(w)`** for a Gaussian rational `w`, with the fuel of its loop. -/
 def gammaGaussianRatPart (im : Bool) (fuel : ℕ) (w : AzGaussianRat) (p : ℕ) (mode : RoundingMode) : AzBigExpFloat × Ordering :=

@@ -289,15 +289,23 @@ theorem betaPart_cases (im : Bool) (a b : AzComplexBigExpFloat) (p : ℕ) [NeZer
   have hnr : ¬(y = 0 ∧ v = 0) := fun hc => haxis (by
     rw [Bool.and_eq_true, isZero_iff_coe hy, isZero_iff_coe hv]
     exact hc)
-  have hsr := toVal_exactAdd_coe hx hu
-  have hsi := toVal_exactAdd_coe hy hv
-  by_cases hsum : ((exactAdd a.im b.im).isZero && isPoleF (exactAdd a.re b.re)) = true
+  cases hTn : betaGap? im a.re a.im b.re b.im p mode with
+  | some r =>
+    left
+    intro fuel
+    have e : betaPart im fuel a b p mode = r := by
+      unfold betaPart
+      rw [hfin0, ite_eq_right (by simp), ite_eq_right hpole, ite_eq_right haxis, hTn, tryOr_some]
+    rw [e, hpart]
+    exact betaGap?_eq hx hy hu hv (add_nat_ne_of_cases c1) (add_nat_ne_of_cases c2) hTn
+  | none =>
+  by_cases hsum : (isZeroSum [a.im, b.im] && isPoleSum a.re b.re) = true
   · left
     intro fuel
     have e : betaPart im fuel a b p mode = (AzBigExpFloat.zero, Ordering.eq) := by
       unfold betaPart
-      rw [hfin0, ite_eq_right (by simp), ite_eq_right hpole, ite_eq_right haxis, ite_eq_left hsum]
-    rw [Bool.and_eq_true, isZero_iff_coe hsi, isPoleF_iff hsr] at hsum
+      rw [hfin0, ite_eq_right (by simp), ite_eq_right hpole, ite_eq_right haxis, hTn, tryOr_none, ite_eq_left hsum]
+    rw [Bool.and_eq_true, isZeroSum_iff (listV_pair hy hv), isPoleSum_iff hx hu] at hsum
     obtain ⟨hs0, hs1, k, hk⟩ := hsum
     have hG : Complex.Gamma (⟨x, y⟩ + ⟨u, v⟩) = 0 := by
       have e3 : (⟨x, y⟩ + ⟨u, v⟩ : ℂ) = -(((-k).toNat : ℕ) : ℂ) := by
@@ -320,14 +328,14 @@ theorem betaPart_cases (im : Bool) (a b : AzComplexBigExpFloat) (p : ℕ) [NeZer
       cases im <;> simp [partC]
     rw [e, hpart, e2, EReal.coe_zero, roundVal_zero]
   have c3 : y + v = 0 → 0 < x + u ∨ (x + u < 0 ∧ ∀ k : ℤ, x + u ≠ k) := fun h0 => nonpole_cases fun hc => hsum (by
-    rw [Bool.and_eq_true, isZero_iff_coe hsi, isPoleF_iff hsr]
+    rw [Bool.and_eq_true, isZeroSum_iff (listV_pair hy hv), isPoleSum_iff hx hu]
     exact ⟨h0, hc⟩)
   by_cases hZ : betaZeroPart im a.re a.im b.re b.im = true
   · left
     intro fuel
     have e : betaPart im fuel a b p mode = (AzBigExpFloat.zero, Ordering.eq) := by
       unfold betaPart
-      rw [hfin0, ite_eq_right (by simp), ite_eq_right hpole, ite_eq_right haxis, ite_eq_right hsum, ite_eq_left hZ]
+      rw [hfin0, ite_eq_right (by simp), ite_eq_right hpole, ite_eq_right haxis, hTn, tryOr_none, ite_eq_right hsum, ite_eq_left hZ]
     rw [e, hpart, betaZeroPart_spec hx hy hu hv hnr hZ, EReal.coe_zero, roundVal_zero]
   cases hE : betaExact? im a.re a.im b.re b.im p mode with
   | some r =>
@@ -335,9 +343,21 @@ theorem betaPart_cases (im : Bool) (a b : AzComplexBigExpFloat) (p : ℕ) [NeZer
     intro fuel
     have e : betaPart im fuel a b p mode = r := by
       unfold betaPart
-      rw [hfin0, ite_eq_right (by simp), ite_eq_right hpole, ite_eq_right haxis, ite_eq_right hsum, ite_eq_right hZ, hE]
+      rw [hfin0, ite_eq_right (by simp), ite_eq_right hpole, ite_eq_right haxis, hTn, tryOr_none, ite_eq_right hsum, ite_eq_right hZ, hE]
     rw [e, hpart]
     exact betaExact?_spec hx hy hu hv hnr hE
+  | none =>
+  cases hT : betaTay? im a.re a.im b.re b.im p mode with
+  | some r =>
+    left
+    intro fuel
+    have e : betaPart im fuel a b p mode = r := by
+      unfold betaPart
+      rw [hfin0, ite_eq_right (by simp), ite_eq_right hpole, ite_eq_right haxis, hTn, tryOr_none, ite_eq_right hsum, ite_eq_right hZ, hE]
+      dsimp only
+      rw [hT]
+    rw [e, hpart]
+    exact betaTay?_eq hx hy hu hv (add_nat_ne_of_cases c1) (add_nat_ne_of_cases c2) hT
   | none =>
     have hB : ∀ w q, 64 ≤ w → cbetaBox a.re a.im b.re b.im w = some q → IsC q β := fun w q hw hq =>
       cbetaBox_spec hx hy hu hv (fun h => ne_of (c1 h)) (fun h => ne_of (c2 h)) (fun h => ne_of (c3 h)) hw hq
@@ -345,7 +365,9 @@ theorem betaPart_cases (im : Bool) (a b : AzComplexBigExpFloat) (p : ℕ) [NeZer
     · left
       intro fuel
       unfold betaPart
-      rw [hfin0, ite_eq_right (by simp), ite_eq_right hpole, ite_eq_right haxis, ite_eq_right hsum, ite_eq_right hZ, hE, hpart]
+      rw [hfin0, ite_eq_right (by simp), ite_eq_right hpole, ite_eq_right haxis, hTn, tryOr_none, ite_eq_right hsum, ite_eq_right hZ, hE, hpart]
+      dsimp only
+      rw [hT]
       dsimp only
       rw [ite_eq_left hI]
       exact nanOrElse_eq (boxLoop_eq_or im _ hB p mode) (betaIntRound_eq hx hy hu hv hnr hI p mode)
@@ -353,7 +375,9 @@ theorem betaPart_cases (im : Bool) (a b : AzComplexBigExpFloat) (p : ℕ) [NeZer
     right
     refine ⟨⟨β, hpart, fun fuel => ?_, hB, cbetaBox_conv hx hy hu hv c1 c2 c3⟩, Bool.eq_false_iff.mpr hI, Bool.eq_false_iff.mpr haxis⟩
     unfold betaPart
-    rw [hfin0, ite_eq_right (by simp), ite_eq_right hpole, ite_eq_right haxis, ite_eq_right hsum, ite_eq_right hZ, hE]
+    rw [hfin0, ite_eq_right (by simp), ite_eq_right hpole, ite_eq_right haxis, hTn, tryOr_none, ite_eq_right hsum, ite_eq_right hZ, hE]
+    dsimp only
+    rw [hT]
     dsimp only
     rw [ite_eq_right hI]
 

@@ -276,7 +276,7 @@ theorem digammaRatLimPrecRoundFuel_eq_or_loop (fuel : ℕ) (q : AzRat) (p : ℕ)
   split
   · rename_i r hr
     left
-    exact digammaRatTiny?_eq q h0 _ p mode hr
+    exact orTry_eq (fun _ h => digammaRatTiny?_eq q h0 _ p mode h) (fun _ h => digammaRatNear?_eq h) hr
   · exact Or.inr ⟨h0, hpole, rfl⟩
 
 /-- **`ψ` of a rational is correctly rounded, or the fuel ran out**, at every fuel. -/

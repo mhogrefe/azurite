@@ -20,15 +20,12 @@ import all Init.Data.Nat.Power2.Basic
 @[expose] public section
 
 /-!
-# The Ziv certificate of Pochhammer's symbol of a rational
+# The bracket of Pochhammer's symbol of a rational
 
-`pochRatApprox_cert`: at a rational `q` whose denominator is not a power of two
-(`pochRatSpecial`) and `n ≥ 1`, some level of the bracket `pochRatApprox q n` is accepted by
-`roundingPossible`.  Two ingredients: the bracket converges (`pochRatApprox_bracketConv`, from
-`pochCoreOf_coreConv` and the right split `pochRatSplit_facts`), and the value is not dyadic
-(`not_isDyadic_prod_rat`, `Equiv/PochhammerDyadic.lean`), hence no rounding boundary.
-
-This file does not import the function it certifies: `AzBigExpFloat/PochhammerRat.lean` imports it.
+The bracket `pochRatApprox q n` is valid (`pochRatCore_spec`) and converges
+(`pochRatApprox_bracketConv`, from `pochCoreOf_coreConv` and the right split `pochRatSplit_facts`).
+At a rational `q` whose denominator is not a power of two (`pochRatSpecial`) and `n ≥ 1` the value is
+not dyadic (`not_isDyadic_pochRat`), hence no rounding boundary.
 -/
 
 namespace Azurite.AzBigExpFloat
@@ -205,15 +202,5 @@ theorem pochRatHasZero_of_special {q : AzRat} (h : pochRatSpecial q = true) (n :
 theorem not_isDyadic_pochRat {q : AzRat} (h : pochRatSpecial q = true) {n : ℕ} (hn : n ≠ 0) :
     ¬ IsDyadic (∏ j ∈ range n, (((AzRat.toRat q : ℚ) : ℝ) + j)) :=
   not_isDyadic_prod_rat (AzRat.toRat q) (pochRatSpecial_spec h) hn
-
-/-- **The Ziv certificate of `(q)ₙ` at the rationals recognized by `pochRatSpecial`**: some
-level `w₀ 2^f` is accepted. -/
-theorem pochRatApprox_cert {q : AzRat} {n : ℕ} (hn : n ≠ 0) (hc : pochRatSpecial q = true)
-    (p : ℕ) [NeZero p] (mode : RoundingMode) (w₀ : ℕ) (hw₀ : 0 < w₀) :
-    ∃ f : ℕ, (roundingPossible (pochRatApprox q n (w₀ * 2 ^ f)).1
-      (pochRatApprox q n (w₀ * 2 ^ f)).2 p mode).isSome = true := by
-  have hnd := not_isDyadic_pochRat hc hn
-  exact (pochRatApprox_bracketConv q (pochRatHasZero_of_special hc n)).exists_isSome
-    (fun h0 => hnd (h0 ▸ isDyadic_zero)) p (not_mem_floatSet_of_not_isDyadic p hnd) mode w₀ hw₀
 
 end Azurite.AzBigExpFloat

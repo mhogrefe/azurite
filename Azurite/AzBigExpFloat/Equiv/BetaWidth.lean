@@ -586,8 +586,7 @@ theorem gammaSinOfFrac_some' {σ : Bool} {k : AzInt} {A : Encl} {a lamA : ℝ} {
   have hY : LEncl (Encl.mul W A (Encl.pi W)) (a * Real.pi) (lamA + 9 * (1 / 2 : ℝ) ^ W) :=
     (hA.mul hu8 (LEncl.pi hW)).mono (by linarith)
   have hy4 : a * Real.pi ≤ 4 := by nlinarith [Real.pi_le_four, Real.pi_pos]
-  have hS := (sinOfEncl_width hY (by positivity) (by linarith) hy4 hW hw
-    (Nat.le_add_right w (sinLostBits (Encl.mul W A (Encl.pi W)).1)) henv).mono
+  have hS := (sinOfEnclNear_width hY (by positivity) (by linarith) hy4 hW hw henv).mono
     (by linarith : sinEnv w + 32 * (lamA + 9 * (1 / 2 : ℝ) ^ W) + 16 * (1 / 2 : ℝ) ^ W
       ≤ sinEnv w + 32 * lamA + 304 * (1 / 2 : ℝ) ^ W)
   refine ⟨_, ?_, hS⟩

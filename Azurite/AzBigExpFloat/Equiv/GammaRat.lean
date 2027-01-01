@@ -324,7 +324,8 @@ theorem gammaRatPrecRoundFuel_eq (fuel : ℕ) (q : AzRat) (p : ℕ) [NeZero p]
   dsimp only
   split
   · rename_i r hr
-    exact gammaRatTiny?_eq q h0 _ p mode hr
+    exact orTry_eq (fun _ h => gammaRatTiny?_eq q h0 _ p mode h)
+      (fun _ h => gammaRatNear?_eq (recip := false) h) hr
   · exact gammaRatBacked_eq false q h0 hI p mode fuel _
 
 /-- **`Γ` of a rational with explicit fuel is correctly rounded unless the fuel runs out**,
@@ -432,7 +433,8 @@ theorem reciprocalGammaRatPrecRoundFuel_eq (fuel : ℕ) (q : AzRat) (p : ℕ) [N
   dsimp only
   split
   · rename_i r hr
-    exact reciprocalGammaRatTiny?_eq q h0 _ p mode hr
+    exact orTry_eq (fun _ h => reciprocalGammaRatTiny?_eq q h0 _ p mode h)
+      (fun _ h => gammaRatNear?_eq (recip := true) h) hr
   · exact gammaRatBacked_eq true q h0 hI p mode fuel _
 
 /-- **`1/Γ` of a rational with explicit fuel is correctly rounded unless the fuel runs

@@ -12,6 +12,7 @@ module
 public import Azurite.AzComplexBigExpFloat.Beta
 public import Azurite.AzComplexBigExpFloat.GammaGaussianRat
 public import Azurite.AzComplexBigExpFloat.ReciprocalGammaGaussianRat
+public import Azurite.AzComplexBigExpFloat.DigammaGaussianRat
 public import Azurite.AzBigExpFloat.BetaRat
 
 @[expose] public section
@@ -57,6 +58,36 @@ def betaIntLevelsQ (a b : AzGaussianRat) (p : ℕ) : ℕ :=
   if a.im.num = 0 then betaIntFuel a.re.num.size (b.re.num.size + b.im.num.size + b.den.size) p
   else betaIntFuel b.re.num.size (a.re.num.size + a.im.num.size + a.den.size) p
 
+/-! ### An argument next to an integer -/
+
+/-- `q = k + x` for the integer `k` next to a rational `q`; `none` for a large `q`. -/
+def splitQ (q : AzRat) : Option (AzInt × AzRat) :=
+  if q.num.size ≤ q.den.size + 13 then some ((q.round .Nearest).1, q - (q.round .Nearest).1.toAzRat) else none
+
+/-- The data of `a = k + x + iy`, from `splitQ` of its real part. -/
+def nearArgQ (s : AzInt × AzRat) (y : AzRat) : NearArg := ⟨s.1.toInt, fun V => (ratEncl s.2 V, ratEncl y V)⟩
+
+/-- `ψ(c)` for a Gaussian rational `c`, and `ψ′(c)` for a real one. -/
+def psiQ (c : AzGaussianRat) (W : ℕ) : Option (CEncl × Option Encl) :=
+  if c.im.num = 0 then
+    match digammaRatEncl c.re (gammaRatExp c.re) (decide (0 < c.re)) W, polygammaRatEncl 1 c.re (decide (0 < c.re)) W with
+    | some G, some G₁ => some ((G, ptEncl zero), some G₁)
+    | _, _ => none
+  else if 0 < c.im then (cpsiBoxRat c.num.re c.den c.im W).map fun q => (q, none)
+  else (cpsiBoxRat c.num.re c.den (-c.im) W).map fun q => (conjC q, none)
+
+/-- `oneTry` for Gaussian rationals `a = k + x + iy` (`s = (k, x)`) and `b`. -/
+def oneTryQ (im : Bool) (s : AzInt × AzRat) (y : AzRat) (b : AzGaussianRat) (p : ℕ) (mode : RoundingMode) : Option (AzBigExpFloat × Ordering) :=
+  oneTry im (nearArgQ s y) (fun V => (ratEncl b.re V, ratEncl b.im V)) (fun V => (ratEncl (b.re + s.1.toAzRat) V, ratEncl b.im V))
+    ((splitQ b.re).map fun t => ratEncl t.2 64) (psiQ (.ofParts (b.re + s.1.toAzRat) b.im)) p mode
+
+/-- **`betaTay?` for Gaussian rationals.** -/
+def betaTayQ? (im : Bool) (a b : AzGaussianRat) (p : ℕ) (mode : RoundingMode) : Option (AzBigExpFloat × Ordering) :=
+  orTry (match splitQ a.re, splitQ b.re with
+    | some s, some t => bothTry im (nearArgQ s a.im) (nearArgQ t b.im) (fun V => (ratEncl (s.2 + t.2) V, ratEncl (a.im + b.im) V)) p mode
+    | _, _ => none)
+  fun _ => orTry ((splitQ a.re).bind fun s => oneTryQ im s a.im b p mode) fun _ => (splitQ b.re).bind fun t => oneTryQ im t b.im a p mode
+
 end Azurite.AzBigExpFloat
 
 namespace Azurite.AzComplexBigExpFloat
@@ -74,10 +105,13 @@ def betaGaussianRatPart (im : Bool) (fuel : ℕ) (a b : AzGaussianRat) (p : ℕ)
     match betaExactQ? im a.re a.im b.re b.im with
     | some r => ofAzRatRound r p mode
     | none =>
-      if betaIntArgQ a.re a.im b.re b.im then
-        nanOrElse (boxLoop im (cbetaBoxRat a b) (min fuel (betaIntLevelsQ a b p)) p mode)
-          fun _ => betaIntRoundQ im a.re a.im b.re b.im p mode
-      else boxLoop im (cbetaBoxRat a b) fuel p mode
+      match betaTayQ? im a b p mode with
+      | some r => r
+      | none =>
+        if betaIntArgQ a.re a.im b.re b.im then
+          nanOrElse (boxLoop im (cbetaBoxRat a b) (min fuel (betaIntLevelsQ a b p)) p mode)
+            fun _ => betaIntRoundQ im a.re a.im b.re b.im p mode
+        else boxLoop im (cbetaBoxRat a b) fuel p mode
 
 /-- `B(a, b)` for Gaussian rationals, with the fuel of the loops of the two parts explicit. -/
 def betaGaussianRatPrecRoundFuel (fuel : ℕ × ℕ) (a b : AzGaussianRat) (pRe pIm : Nat) (mRe mIm : RoundingMode) : Rounded :=

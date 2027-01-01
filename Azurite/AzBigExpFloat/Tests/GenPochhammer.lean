@@ -122,3 +122,50 @@ private def D (r : AzBigExpFloat × Ordering) : String × Ordering := (toString 
   (genPochhammerPrecRound (ofDecimalString "-2047.984375" 53).get!
     (ofDecimalString "2048.25" 53).get! 100 .Nearest)
   == ("7.88664304761461206773192441005e5892", .gt)
+
+/-! Values next to `x^y`, to `1`, to `x/(x + y)` and to a power of two -/
+
+/-- `n · 2^k`. -/
+private def F (n k : Int) : AzBigExpFloat := ofAzInt (AzInt.ofInt n) <<< AzInt.ofInt k
+/-- The same after a multiplication by `2^k`. -/
+private def DS (r : AzBigExpFloat × Ordering) (k : Int) : String × Ordering := D (r.1 <<< AzInt.ofInt k, r.2)
+private def L : Int := 10 ^ 30
+private def G (x y : AzBigExpFloat) (m : RoundingMode := .Nearest) := genPochhammerPrecRound x y 53 m
+
+-- a huge `x`: `x^y`, from below exactly for `0 < y < 1`
+#guard DS (G (F 1 (2 * L)) (F 1 (-1))) (-L) == ("1.0", .gt)
+#guard DS (G (F 1 (2 * L)) (F 1 (-1)) .Floor) (-L) == ("0.9999999999999999", .lt)
+#guard DS (G (F 1 (2 * L)) (F (-1) (-1))) L == ("1.0", .lt)
+#guard DS (G (F 1 (2 * L)) (F (-1) (-1)) .Ceiling) L == ("1.0000000000000002", .gt)
+#guard DS (G (F 1 (2 * L)) (F 3 (-1))) (-3 * L) == ("1.0", .lt)
+#guard DS (G (F 1 L) (F (-3) 0)) (3 * L) == ("1.0", .lt)
+#guard DS (G (F (-1) L) (F (-3) 0)) (3 * L) == ("-1.0", .lt)
+#guard DS (G (F 1 8000) (F 1 (-1))) (-4000) == ("1.0", .gt)
+-- a tiny `y`: the side is the sign of `y ψ(x)`
+#guard D (G (F 3 0) (F 1 (-L))) == ("1.0", .lt)
+#guard D (G (F 3 0) (F 1 (-L)) .Ceiling) == ("1.0000000000000002", .gt)
+#guard D (G (F 1 0) (F 1 (-L))) == ("1.0", .gt)
+#guard D (G (F 1 0) (F 1 (-L)) .Floor) == ("0.9999999999999999", .lt)
+#guard D (G (F (-1) (-1)) (F (-1) (-L))) == ("1.0", .gt)
+-- tiny `x` and `y`
+#guard D (G (F 1 (-L)) (F 1 (-L))) == ("0.5", .gt)
+#guard D (G (F 1 (-L)) (F 1 (-L)) .Floor) == ("0.49999999999999994", .lt)
+#guard D (G (F (-1) (-L)) (F 3 (-L))) == ("-0.5", .lt)
+#guard D (G (F (-3) (-L)) (F 1 (-L))) == ("1.5", .gt)
+#guard D (G (F 1 (-L)) (F (-1) (-3 * L))) == ("1.0", .lt)
+#guard DS (G (F 1 (-2 * L)) (F 1 (-L))) L == ("1.0", .gt)
+#guard DS (G (F 1 (-2 * L)) (F (-1) (-L))) L == ("-1.0", .gt)
+#guard DS (G (F (-1) (-3 * L)) (F 1 (-L))) (2 * L) == ("-1.0", .lt)
+#guard DS (G (F (-1) (-3 * L)) (F 1 (-2 * L))) L == ("-1.0", .gt)
+#guard D (G (F 1 (-L)) (F (-3) 0)) == ("-0.16666666666666666", .gt)
+-- next to a pole of `Γ(x)`, any `y`: the sine of the reflection formula at a cost independent of the distance
+#guard DS (G (F (-1) (-L)) (F 1 (-1))) L == ("-1.772453850905516", .lt)
+#guard DS (G (F (-3 * 2 ^ 3000 + 1) (-3000)) (F 1 (-1))) 3000 == ("5.671852322897651", .lt)
+-- next to a pole, an integer `y`: the exact quotient
+#guard DS (G (F (2 ^ 40000 + 1) (-40000)) (F (-1) 0)) (-40000) == ("1.0", .eq)
+#guard DS (G (F (2 ^ 40000 + 1) (-40000)) (F (-2) 0)) (-40000) == ("-1.0", .gt)
+-- the fuel does not matter where `x`, `y` or `x + y` is an integer
+#guard D (genPochhammerPrecRoundFuel 0 (X "2" 53) (X "0.3" 53) 500 .Nearest)
+  == D (genPochhammerPrecRound (X "2" 53) (X "0.3" 53) 500 .Nearest)
+#guard genPochKnown (X "2" 53) (X "0.5" 53) && genPochKnown (X "1.5" 53) (X "0.5" 53)
+#guard !genPochKnown (X "-2" 53) (X "0.5" 53) && !genPochKnown (X "1.5" 53) (X "0.25" 53)

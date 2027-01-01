@@ -287,7 +287,7 @@ theorem hasDerivAt_of_slitPlane {f g : ℂ → ℂ} (hf : Differentiable ℂ f) 
     · have hn : 0 < 1 / ((n : ℝ) + 1) := by positivity
       refine mem_slitPlane_iff.2 (Or.inr ?_)
       split_ifs with h0 <;> simp only [add_im, mul_im, mul_re, neg_im, neg_re, one_re, one_im, ofReal_re, ofReal_im, I_re, I_im] <;>
-        ring_nf <;> ring_nf at hn <;> [linarith; (push Not at h0; linarith)] 
+        ring_nf <;> ring_nf at hn <;> [linarith; (push Not at h0; linarith)]
     · have h2 : Tendsto (fun n : ℕ => ((1 / ((n : ℝ) + 1) : ℝ) : ℂ)) atTop (𝓝 0) := by
         have := (continuous_ofReal.tendsto 0).comp (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
         simpa [Function.comp_def] using this

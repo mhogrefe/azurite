@@ -129,55 +129,6 @@ end Spec
 
 /-! ### Dyadic numbers -/
 
-theorem IsDyadic.mul {a b : ℝ} (ha : IsDyadic a) (hb : IsDyadic b) : IsDyadic (a * b) := by
-  obtain ⟨m, k, rfl⟩ := ha
-  obtain ⟨n, l, rfl⟩ := hb
-  refine ⟨m * n, k + l, ?_⟩
-  rw [zpow_add₀ (by norm_num : (2 : ℝ) ≠ 0)]
-  push_cast
-  ring
-
-theorem two_zpow_eq_natCast {k : ℤ} (hk : 0 ≤ k) :
-    (2 : ℝ) ^ k = (((2 : ℤ) ^ k.toNat : ℤ) : ℝ) := by
-  conv_lhs => rw [← Int.toNat_of_nonneg hk]
-  rw [zpow_natCast]
-  push_cast
-  rfl
-
-theorem IsDyadic.add {a b : ℝ} (ha : IsDyadic a) (hb : IsDyadic b) : IsDyadic (a + b) := by
-  obtain ⟨m, k, rfl⟩ := ha
-  obtain ⟨n, l, rfl⟩ := hb
-  refine ⟨m * 2 ^ (k - min k l).toNat + n * 2 ^ (l - min k l).toNat, min k l, ?_⟩
-  have h2 : (2 : ℝ) ≠ 0 := by norm_num
-  have e1 : (2 : ℝ) ^ k = (2 : ℝ) ^ (k - min k l) * (2 : ℝ) ^ min k l := by
-    rw [← zpow_add₀ h2, sub_add_cancel]
-  have e2 : (2 : ℝ) ^ l = (2 : ℝ) ^ (l - min k l) * (2 : ℝ) ^ min k l := by
-    rw [← zpow_add₀ h2, sub_add_cancel]
-  rw [e1, e2, two_zpow_eq_natCast (sub_nonneg.mpr (min_le_left k l)),
-    two_zpow_eq_natCast (sub_nonneg.mpr (min_le_right k l))]
-  push_cast
-  ring
-
-theorem IsDyadic.pow {a : ℝ} (ha : IsDyadic a) : ∀ n : ℕ, IsDyadic (a ^ n)
-  | 0 => by simpa using isDyadic_one
-  | n + 1 => by
-    rw [pow_succ]
-    exact (IsDyadic.pow ha n).mul ha
-
-theorem isDyadic_sum_range {f : ℕ → ℝ} (hf : ∀ i, IsDyadic (f i)) :
-    ∀ n : ℕ, IsDyadic (∑ i ∈ range n, f i)
-  | 0 => by simpa using isDyadic_zero
-  | n + 1 => by
-    rw [sum_range_succ]
-    exact (isDyadic_sum_range hf n).add (hf n)
-
-theorem isDyadic_prod_range {f : ℕ → ℝ} (hf : ∀ i, IsDyadic (f i)) :
-    ∀ n : ℕ, IsDyadic (∏ i ∈ range n, f i)
-  | 0 => by simpa using isDyadic_one
-  | n + 1 => by
-    rw [prod_range_succ]
-    exact (isDyadic_prod_range hf n).mul (hf n)
-
 /-- The `q`-factorial of a dyadic `q` is dyadic. -/
 theorem isDyadic_qFactorial {qv : ℝ} (hq : IsDyadic qv) (n : ℕ) :
     IsDyadic (∏ k ∈ range n, ∑ j ∈ range (k + 1), qv ^ j) :=

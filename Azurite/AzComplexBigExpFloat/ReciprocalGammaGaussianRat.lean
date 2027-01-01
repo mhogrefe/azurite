@@ -57,9 +57,16 @@ namespace Azurite.AzComplexBigExpFloat
 open AzBigExpFloat
 
 /-- **A part of `1/Γ(n/d + ib)` for a rational `b > 0`**: Ziv's loop on `crgamRatApprox`. -/
-def reciprocalGammaRatUpper (im : Bool) (fuel : ℕ) (n : AzInt) (d : AzNat) (b : AzRat) (p : ℕ) (mode : RoundingMode) :
+def reciprocalGammaRatUpperLoop (im : Bool) (fuel : ℕ) (n : AzInt) (d : AzNat) (b : AzRat) (p : ℕ) (mode : RoundingMode) :
     AzBigExpFloat × Ordering :=
   zivLoop (crgamRatApprox im n d b p mode) p mode fuel (p + zivGuardBits)
+
+/-- **A part of `1/Γ(n/d + ib)`**, `b > 0`: by Taylor polynomials next to an integer (`GammaTaylor.lean`), else `reciprocalGammaRatUpperLoop`. -/
+def reciprocalGammaRatUpper (im : Bool) (fuel : ℕ) (n : AzInt) (d : AzNat) (b : AzRat) (p : ℕ) (mode : RoundingMode) :
+    AzBigExpFloat × Ordering :=
+  match gamTayRat? true im n d b p mode with
+  | some r => r
+  | none => reciprocalGammaRatUpperLoop im fuel n d b p mode
 
 /-- **A part of `1/Γ(w)`** for a Gaussian rational `w`, with the fuel of its loop. -/
 def reciprocalGammaGaussianRatPart (im : Bool) (fuel : ℕ) (w : AzGaussianRat) (p : ℕ) (mode : RoundingMode) : AzBigExpFloat × Ordering :=

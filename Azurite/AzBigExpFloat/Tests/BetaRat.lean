@@ -145,3 +145,18 @@ private def D (r : AzBigExpFloat × Ordering) : String × Ordering := (toString 
   == ("8.71e-603", .eq)
 -- an integer beyond the exact values
 #guard D (B "1/3" "1000" 53) == ("0.26792362276096743", .gt)
+
+/-! Next to integer arguments, as for floats -/
+
+/-- `k + c/2^4000`. -/
+private def near (k c : Int) : AzRat := (AzRat.parse (toString (k * 2 ^ 4000 + c) ++ "/" ++ toString ((2 : Int) ^ 4000))).get!
+private def NB (a b : AzRat) (j : Int) : String × Ordering :=
+  let r := betaRatPrecRound a b 53 .Nearest
+  (toString (r.1 <<< AzInt.ofInt j), r.2)
+#guard NB (near 0 1) (AzRat.parse "1/3").get! (-4000) == ("1.0", .lt)
+#guard NB (near 0 1) (near 0 1) (-4000) == ("2.0", .gt)
+#guard NB (near 1 1) (AzRat.parse "1/3").get! 0 == ("3.0", .gt)
+#guard NB (near (-1) 1) (AzRat.parse "3").get! (-4000) == ("-2.0", .gt)
+-- a distance that is not dyadic: `B(ε/3, 1/3) ≈ 3/ε`, `B(1 + ε/3, 1 + ε/3) ≈ 1`
+#guard NB (AzRat.parse ("1/" ++ toString (3 * (2 : Int) ^ 4000))).get! (AzRat.parse "1/3").get! (-4000) == ("3.0", .lt)
+#guard NB (near 1 1) (near 2 1) 0 == ("0.5", .gt)

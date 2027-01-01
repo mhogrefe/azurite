@@ -12,6 +12,7 @@ module
 public import Azurite.AzBigExpFloat.Digamma
 public import Azurite.AzBigExpFloat.Equiv.DigammaWidth
 public import Azurite.AzBigExpFloat.Equiv.DigammaBracket
+public import Azurite.AzBigExpFloat.Equiv.GammaNear
 public import Azurite.AzBigExpFloat.Equiv.LnGamma
 public import Azurite.AzBigExpFloat.Equiv.NanIf
 
@@ -127,7 +128,10 @@ theorem digammaLimPrecRoundFuel_eq_or_loop (fuel : ℕ) (x : AzBigExpFloat) (p :
         | false => exact (hneg rfl).2 k hk
       rw [Spec.digamma_coe hx0 hnp]
       split
-      · next r hT => left; exact digammaTiny?_eq hv p mode hT
+      · next r hT =>
+          left
+          exact orTry_eq (fun _ h => digammaTiny?_eq hv p mode h)
+            (fun _ h => digammaNear?_eq (toVal_finite s e q m hv) h) hT
       · exact Or.inr ⟨s, e, q, m, hv, rfl, hpos, hneg, rfl⟩
 
 /-- **`ψ` is correctly rounded, or the fuel ran out**, at every fuel. -/

@@ -61,6 +61,25 @@ def lnBetaUnit (ar ai br bi : AzBigExpFloat) : Bool :=
 /-- The multiple of `π` that is the imaginary part of `ln Γ` at a real float that is no pole: `0` for `x > 0`, else `⌊x⌋`. -/
 def axisK (x : AzBigExpFloat) : AzInt := if lt zero x then 0 else truncToAzInt x - 1
 
+/-- `clbetaBox` without forming `a + b`. -/
+def clbetaSum (ar ai br bi : AzBigExpFloat) (w : ℕ) : Option CEncl :=
+  clbetaSub (w + 64) (clgamAny ar ai w) (clgamAny br bi w) (clgamSum [ar, br] [ai, bi] (axisKSum ar br) w)
+
+theorem clbetaSum_spec {ar ai br bi : AzBigExpFloat} {a b c d : ℝ} (har : ar.toVal = some (a : EReal))
+    (hai : ai.toVal = some (b : EReal)) (hbr : br.toVal = some (c : EReal)) (hbi : bi.toVal = some (d : EReal))
+    (h1 : b = 0 → 0 < a ∨ (a < 0 ∧ ∀ k : ℤ, a ≠ k)) (h2 : d = 0 → 0 < c ∨ (c < 0 ∧ ∀ k : ℤ, c ≠ k))
+    (h3 : b + d = 0 → 0 < a + c ∨ (a + c < 0 ∧ ∀ k : ℤ, a + c ≠ k)) {w : ℕ} (hw : 64 ≤ w) {q : CEncl}
+    (h : clbetaSum ar ai br bi w = some q) : IsC q (lnBetaC ⟨a, b⟩ ⟨c, d⟩) := by
+  have e : (⟨a, b⟩ + ⟨c, d⟩ : ℂ) = ⟨a + c, b + d⟩ := rfl
+  unfold lnBetaC
+  rw [e]
+  exact clbetaSub_spec (by omega) (fun _ hp => clgamAny_spec har hai h1 hw hp) (fun _ hp => clgamAny_spec hbr hbi h2 hw hp)
+    (fun _ hp => clgamSum_isC (listV_pair har hbr) (listV_pair hai hbi) (fun h0 => ⟨h3 h0, axisKSum_spec har hbr (h3 h0)⟩) hw hp) h
+
+/-- **A part of `ln B` for exponents far apart**, from `clbetaSum`. -/
+def lnBetaGap? (im : Bool) (x y u v : AzBigExpFloat) (p : ℕ) (mode : RoundingMode) : Option (AzBigExpFloat × Ordering) :=
+  if isGap x y u v then boxAttempt im (clbetaSum x y u v) p mode else none
+
 end Azurite.AzBigExpFloat
 
 namespace Azurite.AzComplexBigExpFloat
@@ -71,14 +90,14 @@ open AzBigExpFloat
 def lnBetaPart (im : Bool) (fuel : ℕ) (a b : AzComplexBigExpFloat) (p : ℕ) (mode : RoundingMode) : AzBigExpFloat × Ordering :=
   if !(a.isFinite && b.isFinite) then (.nan, .eq)
   else if (a.im.isZero && isPoleF a.re) || (b.im.isZero && isPoleF b.re) then (.nan, .eq)
-  else if (exactAdd a.im b.im).isZero && isPoleF (exactAdd a.re b.re) then (if im then (.nan, .eq) else (.infinity false, .eq))
+  else if isZeroSum [a.im, b.im] && isPoleSum a.re b.re then (if im then (.nan, .eq) else (.infinity false, .eq))
   else if a.im.isZero && b.im.isZero then
-    if im then piIntPrecRound (axisK a.re + axisK b.re - axisK (exactAdd a.re b.re)) p mode
+    if im then piIntPrecRound (axisK a.re + axisK b.re - axisKSum a.re b.re) p mode
     else (AzBigExpFloat.lnAbsBetaPrecRoundFuel fuel a.re b.re p mode).1
-  else if im && (exactAdd a.im b.im).isZero && !lt a.re b.re && !lt b.re a.re then
-    piIntPrecRound (-axisK (exactAdd a.re b.re)) p mode
+  else if im && isZeroSum [a.im, b.im] && !lt a.re b.re && !lt b.re a.re then
+    piIntPrecRound (-axisKSum a.re b.re) p mode
   else if !im && lnBetaUnit a.re a.im b.re b.im then (.zero, .eq)
-  else boxLoop im (clbetaBox a.re a.im b.re b.im) fuel p mode
+  else tryOr (lnBetaGap? im a.re a.im b.re b.im p mode) fun _ => boxLoop im (clbetaBox a.re a.im b.re b.im) fuel p mode
 
 /-- `ln B(a, b)` with the fuel of the loops of the two parts explicit. -/
 def lnBetaPrecRoundFuel (fuel : ℕ × ℕ) (a b : AzComplexBigExpFloat) (pRe pIm : Nat) (mRe mIm : RoundingMode) : Rounded :=

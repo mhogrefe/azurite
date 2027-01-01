@@ -218,6 +218,39 @@ def checkBigExponentFloatLnBeta : String → Verdict :=
 def checkBigExponentFloatLnBetaRational : String → Verdict :=
   withBigExponentFloatNames checkFloatLnBetaRational
 
+def checkBigExponentFloatPochhammer : String → Verdict :=
+  withBigExponentFloatNames checkFloatPochhammer
+
+def checkBigExponentFloatPochhammerRational : String → Verdict :=
+  withBigExponentFloatNames checkFloatPochhammerRational
+
+def checkBigExponentFloatFallingFactorial : String → Verdict :=
+  withBigExponentFloatNames checkFloatFallingFactorial
+
+def checkBigExponentFloatFallingFactorialRational : String → Verdict :=
+  withBigExponentFloatNames checkFloatFallingFactorialRational
+
+def checkBigExponentFloatGeneralizedPochhammer : String → Verdict :=
+  withBigExponentFloatNames checkFloatGeneralizedPochhammer
+
+def checkBigExponentFloatGeneralizedPochhammerRational : String → Verdict :=
+  withBigExponentFloatNames checkFloatGeneralizedPochhammerRational
+
+def checkBigExponentFloatPolygamma : String → Verdict :=
+  withBigExponentFloatNames checkFloatPolygamma
+
+def checkBigExponentFloatPolygammaRational : String → Verdict :=
+  withBigExponentFloatNames checkFloatPolygammaRational
+
+def checkBigExponentFloatTrigamma : String → Verdict :=
+  withBigExponentFloatNames checkFloatTrigamma
+
+def checkBigExponentFloatTrigammaRational : String → Verdict :=
+  withBigExponentFloatNames checkFloatTrigammaRational
+
+def checkBigExponentFloatFactorial : String → Verdict :=
+  withBigExponentFloatNames checkFloatFactorial
+
 def checkBigExponentFloatLnBetaFloatRational : String → Verdict :=
   withBigExponentFloatNames checkFloatLnBetaFloatRational
 

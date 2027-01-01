@@ -161,18 +161,18 @@ open AzBigExpFloat
 /-! ### The loop -/
 
 /-- **A part of `1/Γ(n/d + ib)`, `b > 0`, is correctly rounded, or `NaN` if the fuel runs out.** -/
-theorem reciprocalGammaRatUpper_eq_or (im : Bool) (fuel : ℕ) (n : AzInt) (d : AzNat) (b : AzRat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
-    reciprocalGammaRatUpper im fuel n d b p mode = roundVal p mode
+theorem reciprocalGammaRatUpperLoop_eq_or (im : Bool) (fuel : ℕ) (n : AzInt) (d : AzNat) (b : AzRat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
+    reciprocalGammaRatUpperLoop im fuel n d b p mode = roundVal p mode
         (some ((partC im (Complex.Gamma ⟨((AzRat.toRat (AzRat.ofAzInts n d.toAzInt) : ℚ) : ℝ), ((AzRat.toRat b : ℚ) : ℝ)⟩)⁻¹ : ℝ) : EReal)) ∨
-      reciprocalGammaRatUpper im fuel n d b p mode = (AzBigExpFloat.nan, Ordering.eq) :=
+      reciprocalGammaRatUpperLoop im fuel n d b p mode = (AzBigExpFloat.nan, Ordering.eq) :=
   zivLoop_sound p mode (w₀ := 64) (fun _ hw hs => crgamRatApprox_spec hw hs) fuel (p + zivGuardBits) (by unfold zivGuardBits; omega)
 
 /-- **Enough fuel gives the correctly rounded part of `1/Γ(n/d + ib)`**, `b > 0`, unless the exact part is a rounding boundary. -/
-theorem reciprocalGammaRatUpper_complete (im : Bool) (n : AzInt) (d : AzNat) {b : AzRat} (hb0 : 0 < ((AzRat.toRat b : ℚ) : ℝ)) (p : ℕ) [NeZero p]
+theorem reciprocalGammaRatUpperLoop_complete (im : Bool) (n : AzInt) (d : AzNat) {b : AzRat} (hb0 : 0 < ((AzRat.toRat b : ℚ) : ℝ)) (p : ℕ) [NeZero p]
     (mode : RoundingMode)
     (hvB : ((partC im (Complex.Gamma ⟨((AzRat.toRat (AzRat.ofAzInts n d.toAzInt) : ℚ) : ℝ), ((AzRat.toRat b : ℚ) : ℝ)⟩)⁻¹ : ℝ) : EReal)
       ∉ floatSet (p + 1)) :
-    ∃ F : ℕ, ∀ fuel, F ≤ fuel → reciprocalGammaRatUpper im fuel n d b p mode = roundVal p mode
+    ∃ F : ℕ, ∀ fuel, F ≤ fuel → reciprocalGammaRatUpperLoop im fuel n d b p mode = roundVal p mode
       (some ((partC im (Complex.Gamma ⟨((AzRat.toRat (AzRat.ofAzInts n d.toAzInt) : ℚ) : ℝ), ((AzRat.toRat b : ℚ) : ℝ)⟩)⁻¹ : ℝ) : EReal)) := by
   obtain ⟨Q, ε, tε, hQ⟩ := crgamBoxRat_conv n d hb0
   have hA : ∀ᶠ w in Filter.atTop, AEncl (CEncl.part im (Q w))
@@ -191,6 +191,30 @@ theorem reciprocalGammaRatUpper_complete (im : Bool) (n : AzInt) (d : AzNat) {b 
       (q := listApprox [] (fun w => CEncl.part im (Q w)) ((p + zivGuardBits) * 2 ^ f)) (by rw [(hN _ hNf).1]; rfl) hs
   exact ⟨f, fun fuel hfuel => zivLoop_complete p mode (w₀ := 64) (fun _ hw hs => crgamRatApprox_spec hw hs) f (p + zivGuardBits)
     (by unfold zivGuardBits; omega) hsome fuel hfuel⟩
+
+/-- **The same with the path next to the integers in front.** -/
+theorem reciprocalGammaRatUpper_eq_or (im : Bool) (fuel : ℕ) (n : AzInt) (d : AzNat) (b : AzRat) (p : ℕ) [NeZero p] (mode : RoundingMode) :
+    reciprocalGammaRatUpper im fuel n d b p mode = roundVal p mode
+        (some ((partC im (Complex.Gamma ⟨((AzRat.toRat (AzRat.ofAzInts n d.toAzInt) : ℚ) : ℝ), ((AzRat.toRat b : ℚ) : ℝ)⟩)⁻¹ : ℝ) : EReal)) ∨
+      reciprocalGammaRatUpper im fuel n d b p mode = (AzBigExpFloat.nan, Ordering.eq) := by
+  unfold reciprocalGammaRatUpper
+  split
+  · next r hr => exact Or.inl (by simpa only [↓reduceIte] using gamTayRat?_eq hr)
+  · exact reciprocalGammaRatUpperLoop_eq_or im fuel n d b p mode
+
+/-- **Enough fuel gives the correctly rounded part**, unless the exact part is a rounding boundary. -/
+theorem reciprocalGammaRatUpper_complete (im : Bool) (n : AzInt) (d : AzNat) {b : AzRat} (hb0 : 0 < ((AzRat.toRat b : ℚ) : ℝ)) (p : ℕ) [NeZero p]
+    (mode : RoundingMode)
+    (hvB : ((partC im (Complex.Gamma ⟨((AzRat.toRat (AzRat.ofAzInts n d.toAzInt) : ℚ) : ℝ), ((AzRat.toRat b : ℚ) : ℝ)⟩)⁻¹ : ℝ) : EReal)
+      ∉ floatSet (p + 1)) :
+    ∃ F : ℕ, ∀ fuel, F ≤ fuel → reciprocalGammaRatUpper im fuel n d b p mode = roundVal p mode
+      (some ((partC im (Complex.Gamma ⟨((AzRat.toRat (AzRat.ofAzInts n d.toAzInt) : ℚ) : ℝ), ((AzRat.toRat b : ℚ) : ℝ)⟩)⁻¹ : ℝ) : EReal)) := by
+  obtain ⟨F, hF⟩ := reciprocalGammaRatUpperLoop_complete im n d hb0 p mode hvB
+  refine ⟨F, fun fuel hf => ?_⟩
+  unfold reciprocalGammaRatUpper
+  split
+  · next r hr => simpa only [↓reduceIte] using gamTayRat?_eq hr
+  · exact hF fuel hf
 
 /-! ### The parts -/
 

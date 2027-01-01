@@ -96,3 +96,15 @@ private def D (r : AzBigExpFloat × Ordering) : String × Ordering := (toString 
 #guard D (digammaRatPrecRoundFuel 3 (Q "1/3") 53 .Nearest) == ("-3.1320337800208065", .lt)
 #guard D (digammaRatPrecRoundFuel 3 (Q "-7/2") 53 .Nearest) == ("1.388870926359529", .gt)
 #guard digammaRatPrecRoundFuel (lnGammaFuel 53) (Q "22/7") 53 .Nearest == W "22/7" 53
+
+/-! Next to a pole, as for floats -/
+
+/-- `k + c/2^8000`. -/
+private def near (k c : Int) : String := toString (k * 2 ^ 8000 + c) ++ "/" ++ toString ((2 : Int) ^ 8000)
+/-- A result times `2^j`. -/
+private def DS (r : AzBigExpFloat × Ordering) (j : Int) : String × Ordering := D (r.1 <<< AzInt.ofInt j, r.2)
+
+#guard DS (W (near (-3) 1) 53) (-8000) == ("-1.0", .lt)
+#guard DS (W (near (-3) (-1)) 53) (-8000) == ("1.0", .lt)
+-- `ψ(−3 + ε/3) ≈ −3/ε`
+#guard DS (W (toString (1 - 9 * (2 : Int) ^ 8000) ++ "/" ++ toString (3 * (2 : Int) ^ 8000)) 53) (-8000) == ("-3.0", .lt)

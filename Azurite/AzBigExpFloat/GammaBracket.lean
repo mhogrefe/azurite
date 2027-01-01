@@ -100,12 +100,26 @@ width is absolute and `sin y ≈ y` (next to a pole of `Γ`). -/
 def sinLostBits (y : AzBigExpFloat) : Nat :=
   if (expOf y).sign then 0 else (expOf y).abs.toNat
 
+/-- The enclosure `[y₁ − y₁³/4, y₂]` of `sin y` for `y ∈ Y = [y₁, y₂]` with `0 < y₁` and
+`y₂ ≤ 1` (`y − y³/4 < sin y ≤ y`): its relative width is about `y²/4` plus that of `Y`,
+whatever the size of `y`, where `sinOfEncl` needs as many extra bits as `y` is small. -/
+def sinOfEnclSmall (Y : Encl) (W : Nat) : Encl :=
+  let c := (mulPrecRound (mulPrecRound Y.1 Y.1 W .Ceiling).1 Y.1 W .Ceiling).1
+  ((subPrecRound Y.1 (c <<< AzInt.ofInt (-2)) W .Floor).1, Y.2)
+
+/-- The enclosure of `sin y` from an enclosure `Y` of `y > 0`, at Ziv level `w`: `sinOfEnclSmall`
+once `y²` is below `2^(−w−16)`, at a cost independent of the exponent of `y`; `sinOfEncl` with the
+lost bits otherwise. -/
+def sinOfEnclNear (Y : Encl) (W w : Nat) : Encl :=
+  if lt Y.2 one && decide (w + 16 ≤ 2 * sinLostBits Y.1) then sinOfEnclSmall Y W
+  else sinOfEncl Y W (w + sinLostBits Y.1)
+
 /-- `(neg, S)` from the sign `σ` of `x − k` (`true`: negative), the integer `k` and a positive
 enclosure `A` of `|x − k|`: `S` a positive enclosure of `|sin (π x)|` and `neg` the sign of
 `sin (π x)` (`true`: negative); `none` when the enclosure of the sine is not positive. -/
 def gammaSinOfFrac (σ : Bool) (k : AzInt) (A : Encl) (W w : Nat) : Option (Bool × Encl) :=
   let Y := Encl.mul W A (Encl.pi W)
-  let S := sinOfEncl Y W (w + sinLostBits Y.1)
+  let S := sinOfEnclNear Y W w
   if lt zero S.1 then some (σ != k.isOdd, S) else none
 
 /-- `(neg, S)` with `S` a positive enclosure of `|sin (π x)|` and `neg` the sign of
@@ -116,13 +130,6 @@ def gammaSinEncl (x : AzBigExpFloat) (W w : Nat) : Option (Bool × Encl) :=
   match gammaFracEncl x k W with
   | none => none
   | some (σ, A) => gammaSinOfFrac σ k A W w
-
-/-- The enclosure `[y₁ − y₁³/4, y₂]` of `sin y` for `y ∈ Y = [y₁, y₂]` with `0 < y₁` and
-`y₂ ≤ 1` (`y − y³/4 < sin y ≤ y`): its relative width is about `y²/4` plus that of `Y`,
-whatever the size of `y`, where `sinOfEncl` needs as many extra bits as `y` is small. -/
-def sinOfEnclSmall (Y : Encl) (W : Nat) : Encl :=
-  let c := (mulPrecRound (mulPrecRound Y.1 Y.1 W .Ceiling).1 Y.1 W .Ceiling).1
-  ((subPrecRound Y.1 (c <<< AzInt.ofInt (-2)) W .Floor).1, Y.2)
 
 /-- The sign and a positive enclosure of `|sin (π x)|` for a small `x`, from `sinOfEnclSmall`
 at the enclosure of `π |x|`; `none` when that enclosure does not lie in `(0, 1)` or the result

@@ -132,3 +132,16 @@ private def exact (q : String) (n p : Nat) (m : RoundingMode) : AzBigExpFloat ×
   == R "1/3" 201 53
 #guard D (fallingFactorialRatPrecRoundFuel 0 (Q "1/3") 201 53 .Nearest)
   == ("3.3178724600986942e373", .gt)
+
+/-! Huge and tiny arguments -/
+
+/-- `n · 2^k`. -/
+private def F (n k : Int) : AzBigExpFloat := ofAzInt (AzInt.ofInt n) <<< AzInt.ofInt k
+/-- The same after a multiplication by `2^k`. -/
+private def DS (r : AzBigExpFloat × Ordering) (k : Int) : String × Ordering := D (r.1 <<< AzInt.ofInt k, r.2)
+private def L : Int := 10 ^ 30
+
+#guard DS (fallingFactorialPrecRound (F 1 L) 3 53 .Nearest) (-3 * L) == ("1.0", .gt)
+#guard DS (fallingFactorialPrecRound (F 1 L) 3 53 .Floor) (-3 * L) == ("0.9999999999999999", .lt)
+#guard DS (fallingFactorialPrecRound (F 1 (-L)) 3 53 .Nearest) L == ("2.0", .gt)
+#guard DS (fallingFactorialPrecRound (F (-1) (-L)) 3 53 .Nearest) L == ("-2.0", .gt)

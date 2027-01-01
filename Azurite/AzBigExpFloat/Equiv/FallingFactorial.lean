@@ -20,11 +20,10 @@ public import Azurite.AzRat.Equiv.Unary
 # Equivalence: the falling factorial
 
 `Spec.fallingFactorial n : EReal → Option EReal` is the falling factorial on the extended
-reals — Mathlib's `(descPochhammer ℝ n).eval a` — and `fallingFactorialPrecRound_eq_or`,
-`fallingFactorialRatPrecRound_eq_or` say that the functions are its correct rounding, or
-`(nan, .eq)` when the fuel of the Ziv loop runs out.
+reals — Mathlib's `(descPochhammer ℝ n).eval a` — and `fallingFactorialPrecRound_eq`,
+`fallingFactorialRatPrecRound_eq` say that the functions are its correct rounding.
 
-The step: `prod_sub_eq` (`∏ (x − j) = (−1)ⁿ ∏ (−x + j)`) and `negRounded_roundVal`.
+The step: `prod_sub_eq` (`∏ (x − j) = (−1)ⁿ ∏ (−x + j)`) and `negResult_roundVal`.
 -/
 
 namespace Azurite.AzBigExpFloat
@@ -37,15 +36,9 @@ theorem prod_sub_eq (x : ℝ) (n : ℕ) :
   have h : ∀ j ∈ range n, x - (j : ℝ) = -(-x + j) := fun j _ => by ring
   rw [prod_congr rfl h, prod_neg, card_range]
 
-/-- Negating the rounding of `v` in the opposite mode rounds `−v`. -/
-theorem negRounded_roundVal (p : ℕ) [NeZero p] (mode : RoundingMode) (v : ℝ) :
-    negRounded (roundVal p (-mode) (some (v : EReal)))
-      = roundVal p mode (some ((-v : ℝ) : EReal)) :=
-  (roundVal_neg p mode v).symm
-
 /-- Negating the rounding in the opposite mode rounds the negated value, whatever it is. -/
-theorem negRounded_roundVal_opt (p : ℕ) [NeZero p] (mode : RoundingMode) (o : Option EReal) :
-    negRounded (roundVal p (-mode) o) = roundVal p mode (o.map Neg.neg) := by
+theorem negResult_roundVal_opt (p : ℕ) [NeZero p] (mode : RoundingMode) (o : Option EReal) :
+    negResult (roundVal p (-mode) o) = roundVal p mode (o.map Neg.neg) := by
   cases o with
   | none => rfl
   | some e =>
@@ -55,7 +48,7 @@ theorem negRounded_roundVal_opt (p : ℕ) [NeZero p] (mode : RoundingMode) (o : 
       rfl
     | coe v =>
       rw [Option.map_some, ← EReal.coe_neg]
-      exact negRounded_roundVal p mode v
+      exact negResult_roundVal p mode v
     | top =>
       rw [Option.map_some, EReal.neg_top, roundVal_bot, roundVal_top]
       rfl
@@ -70,13 +63,13 @@ theorem ZivSpec.reflect {α : Type*} {val : α → Option EReal}
     {f : ℕ → α → ℕ → RoundingMode → AzBigExpFloat × Ordering} {D N : Set α} (h : ZivSpec val f D N)
     (σ : α → Prop) [DecidablePred σ] :
     ZivSpec (fun x => if σ x then (val x).map Neg.neg else val x)
-      (fun fuel x p mode => if σ x then negRounded (f fuel x p (-mode)) else f fuel x p mode)
+      (fun fuel x p mode => if σ x then negResult (f fuel x p (-mode)) else f fuel x p mode)
       D N where
   sound := fun fuel x p _ mode => by
     by_cases hs : σ x
     · simp only [hs, ↓reduceIte]
       rcases h.sound fuel x p (-mode) with h' | h'
-      · left; rw [h', negRounded_roundVal_opt]
+      · left; rw [h', negResult_roundVal_opt]
       · right; rw [h']; rfl
     · simp only [hs, ↓reduceIte]
       exact h.sound fuel x p mode
@@ -87,7 +80,7 @@ theorem ZivSpec.reflect {α : Type*} {val : α → Option EReal}
         refine hB (-v) (by rw [hv, Option.map_some, EReal.coe_neg]) ?_
         rw [EReal.coe_neg]
         exact floatSet_neg_mem (p + 1) hmem)
-      exact ⟨F, fun fuel hfuel => by rw [hF fuel hfuel, negRounded_roundVal_opt]⟩
+      exact ⟨F, fun fuel hfuel => by rw [hF fuel hfuel, negResult_roundVal_opt]⟩
     · simp only [hs, ↓reduceIte] at hB ⊢
       exact h.complete x p mode hB
   dyadic := fun x hx v hv => by
@@ -112,7 +105,7 @@ theorem ZivSpec.reflect {α : Type*} {val : α → Option EReal}
   correct := fun x hx fuel p _ mode => by
     by_cases hs : σ x
     · simp only [hs, ↓reduceIte]
-      rw [h.correct x hx fuel p (-mode), negRounded_roundVal_opt]
+      rw [h.correct x hx fuel p (-mode), negResult_roundVal_opt]
     · simp only [hs, ↓reduceIte]
       exact h.correct x hx fuel p mode
 
@@ -176,10 +169,10 @@ theorem Spec.fallingFactorial_eq (n : ℕ) (a : EReal) :
       simp [Spec.fallingFactorial, Spec.pochhammer, hn, ho]
 
 /-- The falling factorial is the reflected rising factorial at `−x`. -/
-theorem fallingFactorialPrecRoundFuel_eq (fuel : ℕ) (x : AzBigExpFloat) (n p : ℕ)
+theorem fallingFactorialPrecRoundFuel_eq_reflect (fuel : ℕ) (x : AzBigExpFloat) (n p : ℕ)
     (mode : RoundingMode) :
     fallingFactorialPrecRoundFuel fuel x n p mode
-      = if n % 2 = 1 then negRounded (pochhammerPrecRoundFuel fuel (-x) n p (-mode))
+      = if n % 2 = 1 then negResult (pochhammerPrecRoundFuel fuel (-x) n p (-mode))
         else pochhammerPrecRoundFuel fuel (-x) n p mode := by
   by_cases hn : n = 0
   · subst hn
@@ -211,18 +204,18 @@ theorem fallingFactorialPrecRoundFuel_eq (fuel : ℕ) (x : AzBigExpFloat) (n p :
     | nan => rfl
     | infinity s =>
       show fallingFactorialPrecRoundFuel fuel (infinity s) n p mode
-        = negRounded (pochhammerPrecRoundFuel fuel (infinity (!s)) n p (-mode))
+        = negResult (pochhammerPrecRoundFuel fuel (infinity (!s)) n p (-mode))
       cases s <;> simp [fallingFactorialPrecRoundFuel, pochhammerPrecRoundFuel, hn, ho,
-        negRounded] <;> rfl
+        negResult] <;> rfl
     | zero =>
       show fallingFactorialPrecRoundFuel fuel zero n p mode
-        = negRounded (pochhammerPrecRoundFuel fuel zero n p (-mode))
+        = negResult (pochhammerPrecRoundFuel fuel zero n p (-mode))
       simp only [fallingFactorialPrecRoundFuel, pochhammerPrecRoundFuel, ite_eq_right hn,
         fallingRealFuel, ite_eq_right he]
       rfl
     | finite s e q m hv =>
       show fallingFactorialPrecRoundFuel fuel (finite s e q m hv) n p mode
-        = negRounded (pochhammerPrecRoundFuel fuel (finite (!s) e q m hv) n p (-mode))
+        = negResult (pochhammerPrecRoundFuel fuel (finite (!s) e q m hv) n p (-mode))
       simp only [fallingFactorialPrecRoundFuel, pochhammerPrecRoundFuel, ite_eq_right hn,
         fallingRealFuel, ite_eq_right he]
       rfl
@@ -232,7 +225,7 @@ symbol at `−x`, reflected for an odd `n`. -/
 theorem fallingFactorialPrecRoundFuel_zivSpec :
     ZivSpec (fun xn : AzBigExpFloat × ℕ => xn.1.toVal.bind (Spec.fallingFactorial xn.2))
       (fun fuel xn p mode => fallingFactorialPrecRoundFuel fuel xn.1 xn.2 p mode)
-      {xn | xn.2 = 0 ∨ xn.1.isFinite = false ∨ pochHasZero (-xn.1) xn.2 = true} ∅ := by
+      Set.univ ∅ := by
   have h := ((pochhammerPrecRoundFuel_zivSpec.reflect (fun xn => xn.2 % 2 = 1)).comap
     (fun xn : AzBigExpFloat × ℕ => (-xn.1, xn.2)))
   have hval : (fun xn : AzBigExpFloat × ℕ => xn.1.toVal.bind (Spec.fallingFactorial xn.2))
@@ -248,34 +241,25 @@ theorem fallingFactorialPrecRoundFuel_zivSpec :
   have hf : (fun fuel (xn : AzBigExpFloat × ℕ) p mode =>
         fallingFactorialPrecRoundFuel fuel xn.1 xn.2 p mode)
       = fun fuel (y : AzBigExpFloat × ℕ) p mode => if (-y.1, y.2).2 % 2 = 1
-        then negRounded (pochhammerPrecRoundFuel fuel (-y.1, y.2).1 (-y.1, y.2).2 p (-mode))
+        then negResult (pochhammerPrecRoundFuel fuel (-y.1, y.2).1 (-y.1, y.2).2 p (-mode))
         else pochhammerPrecRoundFuel fuel (-y.1, y.2).1 (-y.1, y.2).2 p mode := by
     funext fuel xn p mode
-    exact fallingFactorialPrecRoundFuel_eq fuel xn.1 xn.2 p mode
-  have hD : {xn : AzBigExpFloat × ℕ | xn.2 = 0 ∨ xn.1.isFinite = false ∨
-        pochHasZero (-xn.1) xn.2 = true}
-      = (fun xn : AzBigExpFloat × ℕ => (-xn.1, xn.2)) ⁻¹'
-        {xn | xn.2 = 0 ∨ xn.1.isFinite = false ∨ pochHasZero xn.1 xn.2 = true} := by
-    ext xn
-    have : (-xn.1).isFinite = xn.1.isFinite := by cases xn.1 <;> rfl
-    simp only [Set.mem_ofPred_eq, Set.mem_preimage, this]
-  rw [hval, hf, hD]
+    exact fallingFactorialPrecRoundFuel_eq_reflect fuel xn.1 xn.2 p mode
+  rw [hval, hf]
   exact h
 
-/-- **The falling factorial is correctly rounded, or the fuel ran out**, at every fuel. -/
-theorem fallingFactorialPrecRoundFuel_eq_or (fuel : ℕ) (x : AzBigExpFloat) (n p : ℕ) [NeZero p]
+/-- **The falling factorial is correctly rounded**, at every fuel. -/
+theorem fallingFactorialPrecRoundFuel_eq (fuel : ℕ) (x : AzBigExpFloat) (n p : ℕ) [NeZero p]
     (mode : RoundingMode) :
     fallingFactorialPrecRoundFuel fuel x n p mode
-        = liftVal (Spec.fallingFactorial n) x p mode ∨
-      fallingFactorialPrecRoundFuel fuel x n p mode = (nan, .eq) :=
-  fallingFactorialPrecRoundFuel_zivSpec.sound fuel (x, n) p mode
+      = liftVal (Spec.fallingFactorial n) x p mode :=
+  fallingFactorialPrecRoundFuel_zivSpec.correct (x, n) (Or.inl (Set.mem_univ _)) fuel p mode
 
-/-- **The falling factorial is correctly rounded, or the fuel ran out.** -/
-theorem fallingFactorialPrecRound_eq_or (x : AzBigExpFloat) (n p : ℕ) [NeZero p]
+/-- **The falling factorial is correctly rounded.** -/
+theorem fallingFactorialPrecRound_eq (x : AzBigExpFloat) (n p : ℕ) [NeZero p]
     (mode : RoundingMode) :
-    fallingFactorialPrecRound x n p mode = liftVal (Spec.fallingFactorial n) x p mode ∨
-      fallingFactorialPrecRound x n p mode = (nan, .eq) :=
-  fallingFactorialPrecRoundFuel_eq_or (gammaFuel p) x n p mode
+    fallingFactorialPrecRound x n p mode = liftVal (Spec.fallingFactorial n) x p mode :=
+  fallingFactorialPrecRoundFuel_eq (gammaFuel p) x n p mode
 
 /-- **The specification of the falling factorial of a rational** (`ZivSpec`): the one of
 Pochhammer's symbol at `−q`, reflected for an odd `n` — correct at every fuel, in particular,
@@ -284,7 +268,7 @@ theorem fallingFactorialRatPrecRoundFuel_zivSpec :
     ZivSpec (fun qn : AzRat × ℕ =>
         Spec.fallingFactorial qn.2 ((((AzRat.toRat qn.1 : ℚ) : ℝ) : ℝ) : EReal))
       (fun fuel qn p mode => fallingFactorialRatPrecRoundFuel fuel qn.1 qn.2 p mode)
-      {qn | qn.2 = 0 ∨ pochRatHasZero (-qn.1) qn.2 = true}
+      {qn | qn.2 = 0 ∨ pochRatSpecial qn.1 = false}
       {qn | qn.2 ≠ 0 ∧ pochRatSpecial qn.1 = true} := by
   have h := ((pochhammerRatPrecRoundFuel_zivSpec.reflect (fun qn => qn.2 % 2 = 1)).comap
     (fun qn : AzRat × ℕ => (-qn.1, qn.2)))
@@ -301,7 +285,7 @@ theorem fallingFactorialRatPrecRoundFuel_zivSpec :
   have hf : (fun fuel (qn : AzRat × ℕ) p mode =>
         fallingFactorialRatPrecRoundFuel fuel qn.1 qn.2 p mode)
       = fun fuel (y : AzRat × ℕ) p mode => if (-y.1, y.2).2 % 2 = 1
-        then negRounded (pochhammerRatPrecRoundFuel fuel (-y.1, y.2).1 (-y.1, y.2).2 p (-mode))
+        then negResult (pochhammerRatPrecRoundFuel fuel (-y.1, y.2).1 (-y.1, y.2).2 p (-mode))
         else pochhammerRatPrecRoundFuel fuel (-y.1, y.2).1 (-y.1, y.2).2 p mode := by
     funext fuel qn p mode
     unfold fallingFactorialRatPrecRoundFuel
@@ -312,21 +296,24 @@ theorem fallingFactorialRatPrecRoundFuel_zivSpec :
   rw [hval, hf]
   exact h
 
-/-- **The falling factorial of a rational is correctly rounded, or the fuel ran out**, at
-every fuel. -/
-theorem fallingFactorialRatPrecRoundFuel_eq_or (fuel : ℕ) (q : AzRat) (n p : ℕ) [NeZero p]
+/-- **The falling factorial of a rational is correctly rounded**, at every
+fuel. -/
+theorem fallingFactorialRatPrecRoundFuel_eq (fuel : ℕ) (q : AzRat) (n p : ℕ) [NeZero p]
     (mode : RoundingMode) :
     fallingFactorialRatPrecRoundFuel fuel q n p mode
-        = roundVal p mode (Spec.fallingFactorial n (((AzRat.toRat q : ℚ) : ℝ) : EReal)) ∨
-      fallingFactorialRatPrecRoundFuel fuel q n p mode = (nan, .eq) :=
-  fallingFactorialRatPrecRoundFuel_zivSpec.sound fuel (q, n) p mode
+      = roundVal p mode (Spec.fallingFactorial n (((AzRat.toRat q : ℚ) : ℝ) : EReal)) := by
+  refine fallingFactorialRatPrecRoundFuel_zivSpec.correct (q, n) ?_ fuel p mode
+  by_cases hn : n = 0
+  · exact Or.inl (Or.inl hn)
+  · cases hs : pochRatSpecial q with
+    | false => exact Or.inl (Or.inr hs)
+    | true => exact Or.inr ⟨hn, hs⟩
 
-/-- **The falling factorial of a rational is correctly rounded, or the fuel ran out.** -/
-theorem fallingFactorialRatPrecRound_eq_or (q : AzRat) (n p : ℕ) [NeZero p]
+/-- **The falling factorial of a rational is correctly rounded.** -/
+theorem fallingFactorialRatPrecRound_eq (q : AzRat) (n p : ℕ) [NeZero p]
     (mode : RoundingMode) :
     fallingFactorialRatPrecRound q n p mode
-        = roundVal p mode (Spec.fallingFactorial n (((AzRat.toRat q : ℚ) : ℝ) : EReal)) ∨
-      fallingFactorialRatPrecRound q n p mode = (nan, .eq) :=
-  fallingFactorialRatPrecRoundFuel_eq_or (gammaFuel p) q n p mode
+      = roundVal p mode (Spec.fallingFactorial n (((AzRat.toRat q : ℚ) : ℝ) : EReal)) :=
+  fallingFactorialRatPrecRoundFuel_eq (gammaFuel p) q n p mode
 
 end Azurite.AzBigExpFloat

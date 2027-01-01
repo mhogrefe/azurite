@@ -11,6 +11,7 @@ module
 
 public import Azurite.AzInt.Equiv.SumProduct
 public import Azurite.AzBigExpFloat.Beta
+public import Azurite.AzBigExpFloat.Equiv.BetaNear
 public import Azurite.AzBigExpFloat.Equiv.BetaBracket
 public import Azurite.AzBigExpFloat.Equiv.ZivSpec
 public import Azurite.AzBigExpFloat.Equiv.RoundToInteger
@@ -178,13 +179,13 @@ theorem beta_neg_half_two :
   norm_num [Finset.prod_range_succ]
 
 /-- **The exact path answers with the rounding of `B(a, b)`.** -/
-theorem betaSmallInt?_eq {a b : AzBigExpFloat} {av bv : ℝ} (ha : a.toVal = some (av : EReal))
+theorem betaIntIf?_eq {g : Bool} {a b : AzBigExpFloat} {av bv : ℝ} (ha : a.toVal = some (av : EReal))
     (hb : b.toVal = some (bv : EReal)) (ha0 : av ≠ 0) (hnp : ¬ (av < 0 ∧ ∃ k : ℤ, av = k))
     (p : ℕ) [NeZero p] (mode : RoundingMode) {r : AzBigExpFloat × Ordering}
-    (h : betaSmallInt? a b p mode = some r) :
+    (h : betaIntIf? g a b p mode = some r) :
     r = roundVal p mode
       (some ((Real.Gamma av * Real.Gamma bv / Real.Gamma (av + bv) : ℝ) : EReal)) := by
-  unfold betaSmallInt? at h
+  unfold betaIntIf? at h
   split_ifs at h with hc
   rw [Bool.and_eq_true, Bool.and_eq_true, Bool.and_eq_true] at hc
   obtain ⟨⟨⟨hint, hpos⟩, -⟩, -⟩ := hc
@@ -213,6 +214,14 @@ theorem betaSmallInt?_eq {a b : AzBigExpFloat} {av bv : ℝ} (ha : a.toVal = som
   rw [hbn]
   exact betaIntQuot_eq (by rw [AzRat.toInt_toAzInt']; exact_mod_cast hden) hN
     (ne_neg_nat_of_not_pole ha0 hnp) hn1 p mode
+
+theorem betaSmallInt?_eq {a b : AzBigExpFloat} {av bv : ℝ} (ha : a.toVal = some (av : EReal))
+    (hb : b.toVal = some (bv : EReal)) (ha0 : av ≠ 0) (hnp : ¬ (av < 0 ∧ ∃ k : ℤ, av = k))
+    (p : ℕ) [NeZero p] (mode : RoundingMode) {r : AzBigExpFloat × Ordering}
+    (h : betaSmallInt? a b p mode = some r) :
+    r = roundVal p mode
+      (some ((Real.Gamma av * Real.Gamma bv / Real.Gamma (av + bv) : ℝ) : EReal)) :=
+  betaIntIf?_eq ha hb ha0 hnp p mode h
 
 /-- The bracket of `B(a, b)` is valid, or rejected. -/
 theorem betaApprox_valid_or_none {a b : AzBigExpFloat} {av bv : ℝ}
@@ -287,6 +296,15 @@ theorem betaRealFuel_eq (fuel : ℕ) {a b : AzBigExpFloat} {av bv : ℝ}
     have hG := gamma_eq_zero_of_nonpos_int hle hk
     rw [hG, div_zero, EReal.coe_zero, roundVal_zero]
   rw [dite_eq_right hs]
+  split
+  · next r hr =>
+    refine orTry_eq (fun _ h => betaNear?_eq ha hb
+      (ne_neg_nat_of_not_nonpos_int fun h => hpole (Or.inl ⟨lt_of_le_of_ne h.1 ha0, h.2⟩))
+      (ne_neg_nat_of_not_nonpos_int fun h => hpole (Or.inr ⟨lt_of_le_of_ne h.1 hb0, h.2⟩))
+      (ne_neg_nat_of_not_nonpos_int fun h => hs ((sumIsNonposInt_iff ha hb).mpr h)) h)
+      (fun _ h => orTry_eq (fun _ h => betaIntIf?_eq ha hb ha0 (fun h => hpole (Or.inl h)) p mode h) (fun _ h => ?_) h) hr
+    have := betaIntIf?_eq hb ha hb0 (fun h => hpole (Or.inr h)) p mode h
+    rw [this, mul_comm (Real.Gamma bv), add_comm bv]
   rw [isOneVal_iff hb] at hb1
   rw [isOneVal_iff ha] at ha1
   rw [Bool.or_eq_true, betaIsNegFour_iff ha hb, betaIsNegFour_iff hb ha] at h4

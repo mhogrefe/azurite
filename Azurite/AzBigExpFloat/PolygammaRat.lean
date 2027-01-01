@@ -75,7 +75,8 @@ def polygammaRatLimPrecRoundFuel (fuel : Nat) (n : Nat) (q : AzRat) (p : Nat)
     (if n % 2 = 1 then (infinity true, .eq) else (nan, .eq))
   else if hp : p = 0 then (nan, .eq)
   else
-    match polygammaRatTiny? n q (gammaRatExp q) p mode with
+    match orTry (polygammaRatTiny? n q (gammaRatExp q) p mode)
+        fun _ => polygammaRatNear? n q p mode with
     | some r => r
     | none =>
       if hc : polygammaRatSpecial n q = true then

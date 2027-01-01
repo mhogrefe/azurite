@@ -77,13 +77,13 @@ end CSpec
 /-! ### The upper half plane -/
 
 /-- **A part of `Γ(a + ib)` for `b > 0`** is correctly rounded, or `NaN` if the fuel runs out. -/
-theorem gammaUpper_eq_or (im : Bool) (fuel : ℕ) {a b : AzBigExpFloat} {av bv : ℝ} (ha : a.toVal = some (av : EReal))
+theorem gammaUpperLoop_eq_or (im : Bool) (fuel : ℕ) {a b : AzBigExpFloat} {av bv : ℝ} (ha : a.toVal = some (av : EReal))
     (hb : b.toVal = some (bv : EReal)) (hb0 : 0 < bv) (p : ℕ) [NeZero p] (mode : RoundingMode) :
-    gammaUpper im fuel a b p mode = roundVal p mode (some ((partC im (Complex.Gamma ⟨av, bv⟩) : ℝ) : EReal)) ∨
-      gammaUpper im fuel a b p mode = (AzBigExpFloat.nan, Ordering.eq) := by
+    gammaUpperLoop im fuel a b p mode = roundVal p mode (some ((partC im (Complex.Gamma ⟨av, bv⟩) : ℝ) : EReal)) ∨
+      gammaUpperLoop im fuel a b p mode = (AzBigExpFloat.nan, Ordering.eq) := by
   have hloop := zivLoop_sound p mode (w₀ := 64) (fun w hw hs => cgamApprox_spec (im := im) ha hb hb0 hw hs) fuel (p + zivGuardBits)
     (by unfold zivGuardBits; omega)
-  unfold gammaUpper
+  unfold gammaUpperLoop
   split
   · next r hr =>
     cases im
@@ -94,11 +94,11 @@ theorem gammaUpper_eq_or (im : Bool) (fuel : ℕ) {a b : AzBigExpFloat} {av bv :
   · exact hloop
 
 /-- **Enough fuel gives the correctly rounded part of `Γ(a + ib)`**, `b > 0`, unless the exact part is a rounding boundary. -/
-theorem gammaUpper_complete (im : Bool) {a b : AzBigExpFloat} {av bv : ℝ} (ha : a.toVal = some (av : EReal))
+theorem gammaUpperLoop_complete (im : Bool) {a b : AzBigExpFloat} {av bv : ℝ} (ha : a.toVal = some (av : EReal))
     (hb : b.toVal = some (bv : EReal)) (hb0 : 0 < bv) (p : ℕ) [NeZero p] (mode : RoundingMode)
     (hvB : ((partC im (Complex.Gamma ⟨av, bv⟩) : ℝ) : EReal) ∉ floatSet (p + 1)) :
     ∃ F : ℕ, ∀ fuel, F ≤ fuel →
-      gammaUpper im fuel a b p mode = roundVal p mode (some ((partC im (Complex.Gamma ⟨av, bv⟩) : ℝ) : EReal)) := by
+      gammaUpperLoop im fuel a b p mode = roundVal p mode (some ((partC im (Complex.Gamma ⟨av, bv⟩) : ℝ) : EReal)) := by
   obtain ⟨Q, ε, tε, hQ⟩ := cgamBox_conv ha hb hb0
   have hA : ∀ᶠ w in Filter.atTop, AEncl (CEncl.part im (Q w)) (partC im (Complex.Gamma ⟨av, bv⟩)) (ε w) := by
     filter_upwards [hQ] with w hw
@@ -114,7 +114,7 @@ theorem gammaUpper_complete (im : Bool) {a b : AzBigExpFloat} {av bv : ℝ} (ha 
         listApprox [] (fun _ => CEncl.part im q) ((p + zivGuardBits) * 2 ^ f)) (by simp)
       (q := listApprox [] (fun w => CEncl.part im (Q w)) ((p + zivGuardBits) * 2 ^ f)) (by rw [(hN _ hNf).1]; rfl) hs
   refine ⟨f, fun fuel hfuel => ?_⟩
-  unfold gammaUpper
+  unfold gammaUpperLoop
   split
   · next r hr =>
     cases im
@@ -123,6 +123,29 @@ theorem gammaUpper_complete (im : Bool) {a b : AzBigExpFloat} {av bv : ℝ} (ha 
     · simp at hr
   · exact zivLoop_complete p mode (w₀ := 64) (fun w hw hs => cgamApprox_spec (im := im) ha hb hb0 hw hs) f (p + zivGuardBits)
       (by unfold zivGuardBits; omega) hsome fuel hfuel
+
+/-- **The same with the path next to the integers in front.** -/
+theorem gammaUpper_eq_or (im : Bool) (fuel : ℕ) {a b : AzBigExpFloat} {av bv : ℝ} (ha : a.toVal = some (av : EReal))
+    (hb : b.toVal = some (bv : EReal)) (hb0 : 0 < bv) (p : ℕ) [NeZero p] (mode : RoundingMode) :
+    gammaUpper im fuel a b p mode = roundVal p mode (some ((partC im (Complex.Gamma ⟨av, bv⟩) : ℝ) : EReal)) ∨
+      gammaUpper im fuel a b p mode = (AzBigExpFloat.nan, Ordering.eq) := by
+  unfold gammaUpper
+  split
+  · next r hr => exact Or.inl (by simpa only [Bool.false_eq_true, ↓reduceIte] using gamTay?_eq ha hb hr)
+  · exact gammaUpperLoop_eq_or im fuel ha hb hb0 p mode
+
+/-- **Enough fuel gives the correctly rounded part**, unless the exact part is a rounding boundary. -/
+theorem gammaUpper_complete (im : Bool) {a b : AzBigExpFloat} {av bv : ℝ} (ha : a.toVal = some (av : EReal))
+    (hb : b.toVal = some (bv : EReal)) (hb0 : 0 < bv) (p : ℕ) [NeZero p] (mode : RoundingMode)
+    (hvB : ((partC im (Complex.Gamma ⟨av, bv⟩) : ℝ) : EReal) ∉ floatSet (p + 1)) :
+    ∃ F : ℕ, ∀ fuel, F ≤ fuel →
+      gammaUpper im fuel a b p mode = roundVal p mode (some ((partC im (Complex.Gamma ⟨av, bv⟩) : ℝ) : EReal)) := by
+  obtain ⟨F, hF⟩ := gammaUpperLoop_complete im ha hb hb0 p mode hvB
+  refine ⟨F, fun fuel hf => ?_⟩
+  unfold gammaUpper
+  split
+  · next r hr => simpa only [Bool.false_eq_true, ↓reduceIte] using gamTay?_eq ha hb hr
+  · exact hF fuel hf
 
 /-! ### The real axis -/
 

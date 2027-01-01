@@ -11,6 +11,7 @@ module
 
 public import Azurite.AzBigExpFloat.Gamma
 public import Azurite.AzBigExpFloat.Equiv.GammaBracket
+public import Azurite.AzBigExpFloat.Equiv.GammaNear
 public import Azurite.AzBigExpFloat.Equiv.GammaConstants
 public import Azurite.AzBigExpFloat.Equiv.GammaSpecial
 public import Azurite.AzBigExpFloat.Equiv.ZivSpec
@@ -277,7 +278,8 @@ theorem gammaPrecRoundFuel_eq (fuel : ℕ) (x : AzBigExpFloat) (p : ℕ) [NeZero
       rw [Spec.gamma_coe hx0 hnot]
       split
       · rename_i r hr
-        exact gammaTiny?_eq hv p mode hr
+        exact orTry_eq (fun _ h => gammaTiny?_eq hv p mode h)
+          (fun _ h => gammaNear?_eq (recip := false) (toVal_finite s e q m hv) h) hr
       · split_ifs with hsm hc hI
         · obtain ⟨n, hn, hval⟩ := gammaSmallInt_spec hv hsm
           rw [hn, Nat.add_sub_cancel, hval, Real.Gamma_nat_eq_factorial,
@@ -420,7 +422,8 @@ theorem reciprocalGammaPrecRoundFuel_eq (fuel : ℕ) (x : AzBigExpFloat) (p : �
     · rw [dite_eq_right hpole, dite_eq_right hp]
       split
       · rename_i r hr
-        exact reciprocalGammaTiny?_eq hv p mode hr
+        exact orTry_eq (fun _ h => reciprocalGammaTiny?_eq hv p mode h)
+          (fun _ h => gammaNear?_eq (recip := true) (toVal_finite s e q m hv) h) hr
       · split_ifs with hsm hc hI
         · obtain ⟨n, hn, hval⟩ := gammaSmallInt_spec hv hsm
           have hf0 : ((n.factorial : ℕ) : ℝ) ≠ 0 := by positivity

@@ -10,6 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.AzComplexBigExpFloat.BetaBracket
+public import Azurite.AzComplexBigExpFloat.SumGamma
 public import Azurite.AzComplexBigExpFloat.Equiv.GammaGaussianRat
 public import Azurite.AzBigExpFloat.Equiv.BetaFloatRat
 public import Azurite.Theory.Transcendental.BetaComplex
@@ -316,9 +317,9 @@ theorem zeroLine_spec {im : Bool} {x : AzBigExpFloat} {xv : ℝ} (hx : x.toVal =
 
 /-- **Is a part of `B(ar + i ai, br + i bi)` zero by symmetry?**  For finite floats. -/
 def betaZeroPart (im : Bool) (ar ai br bi : AzBigExpFloat) : Bool :=
-  (ai.isZero && isOneVal (exactAdd (exactAdd br br) ar) && zeroLine im br) ||
-  (bi.isZero && isOneVal (exactAdd (exactAdd ar ar) br) && zeroLine im ar) ||
-  ((exactAdd ai bi).isZero && ((isOneVal (exactAdd ar br) && zeroLine im ar) || (im && le ar br && le br ar)))
+  (ai.isZero && isZeroSum [br, br, ar, -one] && zeroLine im br) ||
+  (bi.isZero && isZeroSum [ar, ar, br, -one] && zeroLine im ar) ||
+  (isZeroSum [ai, bi] && ((isZeroSum [ar, br, -one] && zeroLine im ar) || (im && le ar br && le br ar)))
 
 theorem betaZeroPart_spec {im : Bool} {ar ai br bi : AzBigExpFloat} {a b c d : ℝ} (har : ar.toVal = some (a : EReal))
     (hai : ai.toVal = some (b : EReal)) (hbr : br.toVal = some (c : EReal)) (hbi : bi.toVal = some (d : EReal))
@@ -330,13 +331,18 @@ theorem betaZeroPart_spec {im : Bool} {ar ai br bi : AzBigExpFloat} {a b c d : �
     exact_mod_cast Option.some.inj h0
   unfold betaZeroPart at h
   simp only [Bool.or_eq_true, Bool.and_eq_true] at h
+  have m1 := toVal_neg_of_coe toVal_one'
+  have s3 : ∀ {x y z : AzBigExpFloat} {xv yv zv : ℝ}, x.toVal = some (xv : EReal) → y.toVal = some (yv : EReal) → z.toVal = some (zv : EReal) →
+      isZeroSum [x, y, z, -one] = true → xv + yv + zv = 1 := fun hx hy hz h => by
+    have := (isZeroSum_iff (ListV.cons hx (ListV.cons hy (ListV.cons hz (ListV.single m1))))).mp h
+    linarith
   rcases h with (⟨⟨h1, h2⟩, h3⟩ | ⟨⟨h1, h2⟩, h3⟩) | ⟨h1, ⟨h2, h3⟩ | ⟨⟨h2, h3⟩, h4⟩⟩
-  · exact Or.inl ⟨z hai h1, (isOneVal_iff (toVal_exactAdd_coe (toVal_exactAdd_coe hbr hbr) har)).mp h2, zeroLine_spec hbr h3⟩
+  · exact Or.inl ⟨z hai h1, s3 hbr hbr har h2, zeroLine_spec hbr h3⟩
   · exact Or.inr (Or.inl
-      ⟨z hbi h1, (isOneVal_iff (toVal_exactAdd_coe (toVal_exactAdd_coe har har) hbr)).mp h2, zeroLine_spec har h3⟩)
-  · exact Or.inr (Or.inr ⟨z (toVal_exactAdd_coe hai hbi) h1,
-      Or.inl ⟨(isOneVal_iff (toVal_exactAdd_coe har hbr)).mp h2, zeroLine_spec har h3⟩⟩)
-  · exact Or.inr (Or.inr ⟨z (toVal_exactAdd_coe hai hbi) h1,
+      ⟨z hbi h1, s3 har har hbr h2, zeroLine_spec har h3⟩)
+  · exact Or.inr (Or.inr ⟨(isZeroSum_iff (listV_pair hai hbi)).mp h1,
+      Or.inl ⟨by have := (isZeroSum_iff (ListV.cons har (ListV.cons hbr (ListV.single m1)))).mp h2; linarith, zeroLine_spec har h3⟩⟩)
+  · exact Or.inr (Or.inr ⟨(isZeroSum_iff (listV_pair hai hbi)).mp h1,
       Or.inr ⟨h2, le_antisymm ((le_eq_true_iff har hbr).mp h3) ((le_eq_true_iff hbr har).mp h4)⟩⟩)
 
 /-! ### Floats -/

@@ -131,7 +131,8 @@ theorem polygammaRatLimPrecRoundFuel_eq_or_loop (fuel : ℕ) {n : ℕ} (hn : n �
   split
   · rename_i r hr
     left
-    exact polygammaRatTiny?_eq hn1 q h0 _ p mode hr
+    exact orTry_eq (fun _ h => polygammaRatTiny?_eq hn1 q h0 _ p mode h)
+      (fun _ h => polygammaRatNear?_eq hn1 h) hr
   · by_cases hc : polygammaRatSpecial n q = true
     · left
       rw [dite_eq_left hc]

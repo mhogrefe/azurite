@@ -10,18 +10,20 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.AzBigExpFloat.GenPochhammerRatBracket
-public import Azurite.AzBigExpFloat.Equiv.GenPochhammer
+public import Azurite.AzBigExpFloat.Equiv.GenPochhammerCertificate
 public import Azurite.AzBigExpFloat.Equiv.PochhammerRatCertificate
 
 @[expose] public section
 
 /-!
-# The Ziv certificate of the reciprocal branch of the generalized Pochhammer symbol
+# The brackets and the Ziv certificate of the generalized Pochhammer symbol of two rationals
 
-`recipPochRatApprox_cert`: at a rational `x` whose denominator is not a power of two and
-`n ≥ 4` (`recipPochRatSpecial`), some level of the bracket of `1/((x − n)ₙ)` is accepted by
-`roundingPossible`.  The bracket converges (`recipPochRat_coreConv`: the reciprocal of
-`pochCoreOf_coreConv`), and the value is not dyadic (`not_isDyadic_inv_prod_rat`).
+* `recipPochRat_coreConv`: the bracket of `1/((x − n)ₙ)` converges (the reciprocal of
+  `pochCoreOf_coreConv`); `not_isDyadic_recipPochRat`: the value is not dyadic if the denominator of
+  `x` is not a power of two and `n ≥ 4`.
+* `genPochRatApprox_cert`: where `y` is not an integer but `x` or `x + y` is a positive one
+  (`genPochRatKnown`), some level of the bracket of `Γ(x + y)/Γ(x)` is accepted by
+  `roundingPossible`; the value is irrational (`irrational_gamma_quot`).
 
 This file does not import the function it certifies: `AzBigExpFloat/GenPochhammerRat.lean` imports
 it.
@@ -98,33 +100,11 @@ theorem recipPochRat_coreConv (x : AzRat) {n : ℕ}
   rw [hsv] at hconv
   exact hconv
 
-/-- The bracket of `1/((x − n)ₙ)` is valid, or rejected. -/
-theorem recipPochRatApprox_valid_or_none (x : AzRat) (n : ℕ) {w : ℕ} (hw : 64 ≤ w) (p : ℕ)
-    [NeZero p] (mode : RoundingMode) :
-    (∃ lv hv : ℝ, Rounds (recipPochRatApprox (x - (n : AzRat)) n w).1 lv ∧
-        Rounds (recipPochRatApprox (x - (n : AzRat)) n w).2 hv ∧
-        lv ≤ (∏ j ∈ range n, (((AzRat.toRat x : ℚ) : ℝ) - n + j))⁻¹ ∧
-        (∏ j ∈ range n, (((AzRat.toRat x : ℚ) : ℝ) - n + j))⁻¹ ≤ hv ∧
-        (lv = (∏ j ∈ range n, (((AzRat.toRat x : ℚ) : ℝ) - n + j))⁻¹ →
-          hv = (∏ j ∈ range n, (((AzRat.toRat x : ℚ) : ℝ) - n + j))⁻¹)) ∨
-      roundingPossible (recipPochRatApprox (x - (n : AzRat)) n w).1
-        (recipPochRatApprox (x - (n : AzRat)) n w).2 p mode = none := by
-  refine gammaApproxOf_valid_or_none (fun _ _ hcw => ?_) w p mode
-  have := recipPochCoreOf_spec (fun V _ => lnGammaRatEncl_isEncl (x - (n : AzRat)) V)
-    (pochRatSplit_le _ n) hw hcw
-  rwa [coe_toRat_sub_natCast] at this
-
-/-- What `recipPochRatSpecial` says. -/
-theorem recipPochRatSpecial_spec {x : AzRat} {n : ℕ} (h : recipPochRatSpecial x n = true) :
-    pochRatSpecial x = true ∧ 4 ≤ n := by
-  unfold recipPochRatSpecial at h
-  rw [Bool.and_eq_true, decide_eq_true_eq] at h
-  exact h
-
-/-- **`1/((x − n)ₙ)` is not dyadic** at the rationals recognized by `recipPochRatSpecial`. -/
-theorem not_isDyadic_recipPochRat {x : AzRat} {n : ℕ} (h : recipPochRatSpecial x n = true) :
+/-- **`1/((x − n)ₙ)` is not dyadic** where the denominator of `x` is not a power of two and `n ≥ 4`.
+(For `n = 3` it can be: `1/((−2/3)(1/3)(4/3)) = −27/8`.) -/
+theorem not_isDyadic_recipPochRat {x : AzRat} {n : ℕ} (hs : pochRatSpecial x = true)
+    (hn : 4 ≤ n) :
     ¬ IsDyadic (∏ j ∈ range n, (((AzRat.toRat x : ℚ) : ℝ) - n + j))⁻¹ := by
-  obtain ⟨hs, hn⟩ := recipPochRatSpecial_spec h
   have hd : ¬ ∃ k : ℕ, (AzRat.toRat x - (n : ℚ)).den = 2 ^ k := by
     have : AzRat.toRat x - (n : ℚ) = AzRat.toRat x + ((-(n : ℤ) : ℤ) : ℚ) := by
       push_cast
@@ -135,17 +115,79 @@ theorem not_isDyadic_recipPochRat {x : AzRat} {n : ℕ} (h : recipPochRatSpecial
   rwa [show ((AzRat.toRat x - (n : ℚ) : ℚ) : ℝ) = ((AzRat.toRat x : ℚ) : ℝ) - n by
     push_cast; rfl] at this
 
-/-- **The Ziv certificate of `1/((x − n)ₙ)` at the rationals recognized by
-`recipPochRatSpecial`**: some level `w₀ 2^f` is accepted. -/
-theorem recipPochRatApprox_cert {x : AzRat} {n : ℕ} (hc : recipPochRatSpecial x n = true)
+/-! ### A `y` that is not an integer -/
+
+theorem isNonposIntRat_iff (x : AzRat) : isNonposIntRat x = true ↔
+    ((AzRat.toRat x : ℚ) : ℝ) ≤ 0 ∧ ∃ k : ℤ, ((AzRat.toRat x : ℚ) : ℝ) = k := by
+  rw [← nonpos_int_iff x]
+  unfold isNonposIntRat
+  rw [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq, decide_eq_true_eq, Bool.not_eq_true']
+
+/-- A rational with the denominator `1` is an integer, and conversely. -/
+theorem den_one_iff (x : AzRat) : x.den = 1 ↔ ∃ k : ℤ, ((AzRat.toRat x : ℚ) : ℝ) = k := by
+  constructor
+  · intro h; exact ⟨_, coe_toRat_eq_mkNorm_of_den_one x h⟩
+  · intro h; by_contra hd; exact not_exists_int_of_den_ne_one x hd h
+
+theorem coe_toRat_add (x y : AzRat) : ((AzRat.toRat (x + y) : ℚ) : ℝ)
+    = ((AzRat.toRat x : ℚ) : ℝ) + ((AzRat.toRat y : ℚ) : ℝ) := by
+  rw [AzRat.toRat_add]; push_cast; rfl
+
+/-- **`genPochRatKnown`** in terms of the values. -/
+theorem genPochRatKnown_iff (x y : AzRat) : genPochRatKnown x y (x + y) = true ↔
+    (¬ ∃ k : ℤ, ((AzRat.toRat y : ℚ) : ℝ) = k) ∧
+      ¬ (((AzRat.toRat x : ℚ) : ℝ) ≤ 0 ∧ ∃ k : ℤ, ((AzRat.toRat x : ℚ) : ℝ) = k) ∧
+      ¬ (((AzRat.toRat (x + y) : ℚ) : ℝ) ≤ 0 ∧ ∃ k : ℤ, ((AzRat.toRat (x + y) : ℚ) : ℝ) = k) ∧
+      ((∃ k : ℤ, ((AzRat.toRat x : ℚ) : ℝ) = k) ∨
+        ∃ k : ℤ, ((AzRat.toRat (x + y) : ℚ) : ℝ) = k) := by
+  rw [← isNonposIntRat_iff, ← isNonposIntRat_iff, ← den_one_iff, ← den_one_iff, ← den_one_iff]
+  unfold genPochRatKnown
+  rw [Bool.and_eq_true, Bool.and_eq_true, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq,
+    decide_eq_true_eq, decide_eq_true_eq, Bool.not_eq_true', Bool.not_eq_true',
+    ← Bool.not_eq_true, ← Bool.not_eq_true, and_assoc, and_assoc]
+
+/-- The value at the arguments of `genPochRatKnown` is irrational. -/
+theorem irrational_genPochRat {x y : AzRat} (h : genPochRatKnown x y (x + y) = true) :
+    Irrational (Real.Gamma ((AzRat.toRat (x + y) : ℚ) : ℝ)
+      / Real.Gamma ((AzRat.toRat x : ℚ) : ℝ)) := by
+  obtain ⟨h1, h2, h3, h4⟩ := (genPochRatKnown_iff x y).mp h
+  exact irrational_gamma_quot ⟨_, rfl⟩ ⟨_, rfl⟩ h2 h3
+    (by rwa [coe_toRat_add, add_sub_cancel_left]) h4
+
+/-- **The core of `Γ(x + y)/Γ(x)` converges** off the poles. -/
+theorem genPochRat_coreConv {x s : AzRat}
+    (hx : ¬ (((AzRat.toRat x : ℚ) : ℝ) ≤ 0 ∧ ∃ k : ℤ, ((AzRat.toRat x : ℚ) : ℝ) = k))
+    (hs : ¬ (((AzRat.toRat s : ℚ) : ℝ) ≤ 0 ∧ ∃ k : ℤ, ((AzRat.toRat s : ℚ) : ℝ) = k)) :
+    CoreConv (gammaQuotEnclOf (lnGammaRatEncl x) (lnGammaRatEncl s) (gammaRatExp x)
+        (gammaRatExp s) (gammaRatFrac x) (gammaRatFrac s))
+      (Real.Gamma ((AzRat.toRat s : ℚ) : ℝ) / Real.Gamma ((AzRat.toRat x : ℚ) : ℝ)) :=
+  gammaQuotEnclOf_coreConv (argConv_rat x (not_pole_cases hx)) (argConv_rat s (not_pole_cases hs))
+    (ex := gammaRatExp x) (es := gammaRatExp s)
+    (fun _ _ _ _ _ hF => gammaRatFrac_spec x hF) (fun _ _ _ _ _ hF => gammaRatFrac_spec s hF)
+
+/-- The bracket of `Γ(s)/Γ(x)` is valid, or rejected. -/
+theorem genPochRatApprox_valid_or_none (x s : AzRat) {w : ℕ} (hw : 64 ≤ w) (p : ℕ) [NeZero p]
+    (mode : RoundingMode) :
+    (∃ lv hv : ℝ, Rounds (genPochRatApprox x s w).1 lv ∧ Rounds (genPochRatApprox x s w).2 hv ∧
+        lv ≤ Real.Gamma ((AzRat.toRat s : ℚ) : ℝ) / Real.Gamma ((AzRat.toRat x : ℚ) : ℝ) ∧
+        Real.Gamma ((AzRat.toRat s : ℚ) : ℝ) / Real.Gamma ((AzRat.toRat x : ℚ) : ℝ) ≤ hv) ∨
+      roundingPossible (genPochRatApprox x s w).1 (genPochRatApprox x s w).2 p mode = none := by
+  have h := gammaApproxOf_valid_or_none (c := gammaQuotEnclOf (lnGammaRatEncl x)
+      (lnGammaRatEncl s) (gammaRatExp x) (gammaRatExp s) (gammaRatFrac x) (gammaRatFrac s) w)
+    (fun _ _ hc => gammaQuotEnclOf_spec (fun V _ => lnGammaRatEncl_isEncl x V)
+      (fun V _ => lnGammaRatEncl_isEncl s V)
+      (fun _ _ _ _ _ hF => gammaRatFrac_spec x hF)
+      (fun _ _ _ _ _ hF => gammaRatFrac_spec s hF) hw hc) w p mode
+  exact h.imp_left fun ⟨lv, hv', h1, h2, h3, h4, _⟩ => ⟨lv, hv', h1, h2, h3, h4⟩
+
+/-- **The Ziv certificate of `Γ(x + y)/Γ(x)`** at the arguments of `genPochRatKnown`. -/
+theorem genPochRatApprox_cert {x y : AzRat} (h : genPochRatKnown x y (x + y) = true)
     (p : ℕ) [NeZero p] (mode : RoundingMode) (w₀ : ℕ) (hw₀ : 0 < w₀) :
-    ∃ f : ℕ, (roundingPossible (recipPochRatApprox (x - (n : AzRat)) n (w₀ * 2 ^ f)).1
-      (recipPochRatApprox (x - (n : AzRat)) n (w₀ * 2 ^ f)).2 p mode).isSome = true := by
-  have hnd := not_isDyadic_recipPochRat hc
-  have hne : ∏ j ∈ range n, (((AzRat.toRat x : ℚ) : ℝ) - n + j) ≠ 0 := fun h0 => hnd (by
-    rw [h0, inv_zero]
-    exact isDyadic_zero)
-  exact (gammaApproxOf_bracketConv (recipPochRat_coreConv x hne _)).exists_isSome
-    (fun h0 => hnd (h0 ▸ isDyadic_zero)) p (not_mem_floatSet_of_not_isDyadic p hnd) mode w₀ hw₀
+    ∃ f : ℕ, (roundingPossible (genPochRatApprox x (x + y) (w₀ * 2 ^ f)).1
+      (genPochRatApprox x (x + y) (w₀ * 2 ^ f)).2 p mode).isSome = true := by
+  have hirr := irrational_genPochRat h
+  obtain ⟨-, h2, h3, -⟩ := (genPochRatKnown_iff x y).mp h
+  exact (gammaApproxOf_bracketConv (genPochRat_coreConv h2 h3)).exists_isSome
+    hirr.ne_zero p (not_mem_floatSet_of_irrational p hirr) mode w₀ hw₀
 
 end Azurite.AzBigExpFloat
