@@ -1,5 +1,5 @@
 /-
-Copyright © 2026 Mikhail Hogrefe
+Copyright © 2027 Mikhail Hogrefe
 
 This file is part of Azurite.
 
@@ -65,7 +65,7 @@ theorem polygammaNearOf_eq {m : ℕ} (hm : 1 ≤ m) {k : AzInt} {s : Bool} {D Ld
       _ < 2 * 2 ^ L * 2 ^ l * (2 ^ (l + 2)) ^ (m + 1) * (1 / 2 : ℝ) ^ E := by gcongr
       _ = 2 ^ (1 + L + l + (l + 2) * (m + 1)) * (1 / 2 : ℝ) ^ E := by
         rw [pow_add 2 (1 + L + l), pow_add 2 (1 + L), pow_add 2 1, pow_mul, pow_one]
-      _ ≤ 2 ^ E * (1 / 2 : ℝ) ^ E := 
+      _ ≤ 2 ^ E * (1 / 2 : ℝ) ^ E :=
         mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) (le_trans (by gcongr; norm_num) hbE)) (by positivity)
       _ = 1 := by rw [mul_comm]; exact hpE
   have hkv : (k.toInt : ℝ) = -n := by

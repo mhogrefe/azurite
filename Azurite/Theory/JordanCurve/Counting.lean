@@ -1,5 +1,5 @@
 /-
-Copyright © 2026 Mikhail Hogrefe
+Copyright © 2027 Mikhail Hogrefe
 
 Uses code adopted from jordan_pick (<https://github.com/rkirov/jordan_pick>, commit b3c9b7c,
 `JordanPick/JordanCurve/Counting.lean`), licensed under the Apache License, Version 2.0.

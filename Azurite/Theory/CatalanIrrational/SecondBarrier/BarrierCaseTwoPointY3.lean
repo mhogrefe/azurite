@@ -1,5 +1,5 @@
 /-
-Copyright © 2026 Mikhail Hogrefe
+Copyright © 2027 Mikhail Hogrefe
 
 Uses code adopted from the OpenAI mathematics repository (<https://github.com/openai/math>,
 commit 4eaee87,

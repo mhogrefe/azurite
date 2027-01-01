@@ -1,5 +1,5 @@
 /-
-Copyright © 2026 Mikhail Hogrefe
+Copyright © 2027 Mikhail Hogrefe
 
 Uses code adopted from Mathlib (<https://github.com/leanprover-community/mathlib4>, commit
 d13f23b, `Archive/Wiedijk100Theorems/AbelRuffini.lean`), licensed under the Apache License,

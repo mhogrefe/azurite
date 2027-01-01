@@ -1,5 +1,5 @@
 /-
-Copyright © 2026 Mikhail Hogrefe
+Copyright © 2027 Mikhail Hogrefe
 
 Uses code adopted from PrimeNumberTheoremAnd
 (<https://github.com/AlexKontorovich/PrimeNumberTheoremAnd>, commit c39a751) as patched by the

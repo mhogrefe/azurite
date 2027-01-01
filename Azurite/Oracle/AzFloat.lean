@@ -1,5 +1,5 @@
 /-
-Copyright © 2026 Mikhail Hogrefe
+Copyright © 2027 Mikhail Hogrefe
 
 This file is part of Azurite.
 
@@ -29,6 +29,7 @@ import Azurite.AzBigExpFloat.Sum
 import Azurite.AzBigExpFloat.Product
 import Azurite.AzBigExpFloat.ExpConstants
 import Azurite.AzBigExpFloat.Ln2
+import Azurite.AzBigExpFloat.GammaConstants
 import Azurite.AzBigExpFloat.Lemniscate
 import Azurite.AzBigExpFloat.GaussConstant
 import Azurite.AzBigExpFloat.PiConstants
@@ -404,6 +405,8 @@ class FloatDialect where
   lambertW0RatPrecRound (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
   lambertWm1PrecRound (x : F) (p : Nat) (mode : RoundingMode) : F × Ordering
   lambertWm1RatPrecRound (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
+  gammaOneQuarterPrecRound (p : Nat) (mode : RoundingMode) : F × Ordering
+  gammaOneThirdPrecRound (p : Nat) (mode : RoundingMode) : F × Ordering
   lemniscateConstantPrecRound (p : Nat) (mode : RoundingMode) : F × Ordering
   ln10PrecRound (p : Nat) (mode : RoundingMode) : F × Ordering
   ln2PrecRound (p : Nat) (mode : RoundingMode) : F × Ordering
@@ -707,6 +710,8 @@ instance (priority := low) floatDialect : FloatDialect where
   lambertW0RatPrecRound := AzFloat.lambertW0RatPrecRound
   lambertWm1PrecRound := AzFloat.lambertWm1PrecRound
   lambertWm1RatPrecRound := AzFloat.lambertWm1RatPrecRound
+  gammaOneQuarterPrecRound := AzFloat.gammaOneQuarterPrecRound
+  gammaOneThirdPrecRound := AzFloat.gammaOneThirdPrecRound
   lemniscateConstantPrecRound := AzFloat.lemniscateConstantPrecRound
   ln10PrecRound := AzFloat.ln10PrecRound
   ln2PrecRound := AzFloat.ln2PrecRound
@@ -1048,6 +1053,8 @@ def exactPrecision (x y : AzBigExpFloat) : Nat :=
   lambertW0RatPrecRound := AzBigExpFloat.lambertW0RatPrecRound
   lambertWm1PrecRound := AzBigExpFloat.lambertWm1PrecRound
   lambertWm1RatPrecRound := AzBigExpFloat.lambertWm1RatPrecRound
+  gammaOneQuarterPrecRound := AzBigExpFloat.gammaOneQuarterPrecRound
+  gammaOneThirdPrecRound := AzBigExpFloat.gammaOneThirdPrecRound
   lemniscateConstantPrecRound := AzBigExpFloat.lemniscateConstantPrecRound
   ln10PrecRound := AzBigExpFloat.ln10PrecRound
   ln2PrecRound := AzBigExpFloat.ln2PrecRound
@@ -1756,6 +1763,8 @@ def irrationalConstants : List (String × (Nat → RoundingMode → Fl × Orderi
     ("pi", FloatDialect.piPrecRound), ("tau", FloatDialect.tauPrecRound),
     ("e", FloatDialect.ePrecRound),
     ("gauss_constant", FloatDialect.gaussConstantPrecRound),
+    ("gamma_one_quarter", FloatDialect.gammaOneQuarterPrecRound),
+    ("gamma_one_third", FloatDialect.gammaOneThirdPrecRound),
     ("lemniscate_constant", FloatDialect.lemniscateConstantPrecRound),
     ("pi_over_2", FloatDialect.piDiv2PrecRound), ("pi_over_3", FloatDialect.piDiv3PrecRound),
     ("pi_over_4", FloatDialect.piDiv4PrecRound), ("pi_over_6", FloatDialect.piDiv6PrecRound),
