@@ -12,7 +12,6 @@ module
 public import Azurite.AzBigExpFloat.GammaBracket
 public import Azurite.AzBigExpFloat.PolygammaBracket
 public import Azurite.AzBigExpFloat.LnEncl
-public import Azurite.AzBigExpFloat.Equiv.AltSeriesWidth
 
 @[expose] public section
 
@@ -39,20 +38,33 @@ for every `n ≥ 1` and `j ≥ 1`
 an integral of a periodic Bernoulli function, and `|B̃_{2m}| ≤ |B_{2m}|`); and `θ` has the
 sign of the next term (`DLMF.glaisherSeq_sub_eq`, `DLMF.dlmf_2_10_5_bound`).
 
-* **The sum of `k ln k`** is the logarithm of the hyperfactorial `∏ k^k = (n!)ⁿ / ∏_{k<n} k!`:
-  one loop for `n!` and `∏_{k<n} k!` — `n` full multiplications, rounded down, with the upper
-  bounds from the count of the roundings (`glaisherProdLo`, `glaisherProd`) —, one power, one
-  division, **one** logarithm.
+* **`n = 2^m`**, so `ln n = m ln 2`.  Let `H = ∏_{k<n} k^k` and let `e` be the integer with
+  `H / 2^e` in `[1, 2)`.  Then, with `S` the sum of the terms `|t_k|` with alternating signs,
+
+    `A = (H / 2^e) exp v`,  `v = n²/4 − (6m (n² − n) + m − 12e)/12 · ln 2 − S`,
+
+  and `v` is between `−1/2` and `1/4`.  So there are no logarithms, and **one** exponential, of a
+  small number (`glaisherKinkelinParts`).
+* **The product `H`** by pairs (`hyperTree`): with `B_a = L_{2a} L_{2a+1}`,
+
+    `∏_a L_a^a = (∏_a B_a^a)² ∏_a L_{2a+1}`,
+
+  which halves the list; `L_{2a+1}` are multiplied by a balanced tree.  These are `2n` products,
+  nearly all of them short: natural numbers first, then floats, exactly up to `V` bits and rounded
+  down above (`mulLow`).  The upper bound comes from the count of the roundings
+  (`glaisherUpper`).
 * **The terms** alternate in sign and envelop the remainder (DLMF 2.10.4–2.10.5), so they
   are summed on enclosures by the loop of Stirling's series (`altSumLoop`), straight from
   the tangent numbers — `|t_k| = T_{k+1} / ((4^{2k+2} − 2^{2k+2}) · 2k (2k + 1) n^{2k})` —
   one division and three multiplications a term, closed by the first term below `2^(−w−16)`
-  or the last one.  (Until 2026-11-20 this was an exact rational sum over reduced Bernoulli
-  numbers, a third of the time at 1000 bits.)
-* **The parameters**: at most `j = ⌊w/12⌋ + 3` terms at `n = 8j`.  The terms decrease like
-  `(π e n / j)^(−2j)`, twelve bits a term at this ratio.
-* `A = exp (ln A)` by the exponential of an enclosure (`gammaExpEncl`), and Ziv's loop with
-  fuel: whether `A` is irrational is not known.
+  or the last one.
+* **The parameters**: `n` is the least power of `2` above `w`, or above `4w` from `w = 2048` on
+  (`hyperLog`).  A larger `n` costs more in the product and needs fewer tangent numbers; at high
+  precision the tangent numbers are the larger part.  The terms decrease like
+  `(π e n / j)^(−2j)`, about `13.7` or `18.6` bits a term (`hyperTerms`).
+* Ziv's loop has fuel: whether `A` is irrational is not known.
+
+`ln A` itself, for the Barnes `G`-function, is `ln (H / 2^e) + v` (`glaisherKinkelinLnEnclWith`).
 
 **Contract** (`Equiv/GlaisherKinkelin.lean`): `glaisherKinkelinPrecRoundFuel_zivSpec` — sound
 at every fuel, complete in the limit of the fuel wherever `A` is no rounding boundary.
@@ -60,20 +72,11 @@ at every fuel, complete in the limit of the fuel wherever `A` is no rounding bou
 
 namespace Azurite.AzBigExpFloat
 
-/-- The number of terms of the expansion at Ziv level `w`. -/
+/-- The number of terms of the expansion of `ln G` at Ziv level `w` (`BarnesGBracket.lean`). -/
 def glaisherTerms (w : Nat) : Nat := w / 12 + 3
 
-/-- The argument `n` of the expansion at Ziv level `w`. -/
+/-- The argument `n` of the expansion of `ln G` at Ziv level `w` (`BarnesGBracket.lean`). -/
 def glaisherArg (w : Nat) : Nat := 8 * glaisherTerms w
-
-/-- `(f, w)` after `k` more steps from lower bounds of `(i!, ∏_{l<i} l!)`: lower bounds of
-`(i + k)!` and `∏_{l<i+k} l!`, every product rounded down.  One full multiplication a
-step. -/
-def glaisherProdLo (V : Nat) : Nat → Nat → AzBigExpFloat → AzBigExpFloat → AzBigExpFloat × AzBigExpFloat
-  | 0, _, f, w => (f, w)
-  | k + 1, i, f, w =>
-    glaisherProdLo V k (i + 1) (mulPrecRound f (ofAzNat (AzNat.ofNat (i + 1))) V .Floor).1
-      (mulPrecRound w f V .Floor).1
 
 /-- An upper bound of a positive number from a lower bound `f` that `K` roundings down made:
 `⌈f · ⌈1 + 2K · 2^(−V)⌉⌉`.  (Each rounding loses a factor of at most `e^(3u)`, `u = 2^(−V)`,
@@ -83,11 +86,67 @@ def glaisherUpper (V : Nat) (f : AzBigExpFloat) (K : Nat) : AzBigExpFloat :=
     (addPrecRound one (ofAzNat (AzNat.ofNat (2 * K)) <<< AzInt.ofInt (-(V : Int))) V
       .Ceiling).1 V .Ceiling).1
 
-/-- Enclosures of `n!` and of `∏_{k<n} k!`: the lower bounds of `glaisherProdLo` and the upper
-bounds they imply (`n` roundings behind the first, at most `n²` behind the second). -/
-def glaisherProd (V n : Nat) : Encl × Encl :=
-  let fw := glaisherProdLo V n 0 one one
-  ((fw.1, glaisherUpper V fw.1 (3 * n)), (fw.2, glaisherUpper V fw.2 (3 * n * n)))
+/-! ### The product `∏_{k<n} k^k` -/
+
+/-- A lower bound of `x y`: exact when it has at most `V` bits, else rounded down to `V` bits. -/
+def mulLow (V : Nat) (x y : AzBigExpFloat) : AzBigExpFloat :=
+  if exactProductPrec x y ≤ V then exactMul x y else (mulPrecRound x y V .Floor).1
+
+/-- `[l₀ l₁, l₂ l₃, …]`. -/
+def pairProds {α : Type} (mul : α → α → α) : List α → List α
+  | x :: y :: l => mul x y :: pairProds mul l
+  | l => l
+
+/-- `[l₁, l₃, …]`. -/
+def oddEntries {α : Type} : List α → List α
+  | _ :: y :: l => y :: oddEntries l
+  | _ => []
+
+/-- A lower bound of the product of `2^d` positive floats. -/
+def prodTreeLow (V : Nat) : Nat → List AzBigExpFloat → AzBigExpFloat
+  | 0, l => l.headD one
+  | d + 1, l => prodTreeLow V d (pairProds (mulLow V) l)
+
+/-- A lower bound of `∏_{a<2^d} l_a^a` for `2^d` positive floats. -/
+def hyperTreeLow (V : Nat) : Nat → List AzBigExpFloat → AzBigExpFloat
+  | 0, _ => one
+  | d + 1, l =>
+    let q := hyperTreeLow V d (pairProds (mulLow V) l)
+    mulLow V (mulLow V q q) (prodTreeLow V d (oddEntries l))
+
+/-- `prodTreeLow` for natural numbers, the first `t` levels in exact arithmetic. -/
+def prodTreeNat (V : Nat) : Nat → Nat → List AzNat → AzBigExpFloat
+  | 0, _, l => prodTreeLow V 0 (l.map ofAzNat)
+  | d + 1, 0, l => prodTreeLow V (d + 1) (l.map ofAzNat)
+  | d + 1, t + 1, l => prodTreeNat V d t (pairProds (· * ·) l)
+
+/-- `hyperTreeLow` for natural numbers, the first `t` levels in exact arithmetic. -/
+def hyperTreeNat (V : Nat) : Nat → Nat → List AzNat → AzBigExpFloat
+  | 0, _, _ => one
+  | d + 1, 0, l => hyperTreeLow V (d + 1) (l.map ofAzNat)
+  | d + 1, t + 1, l =>
+    let q := hyperTreeNat V d t (pairProds (· * ·) l)
+    mulLow V (mulLow V q q) (prodTreeNat V d (t + 1) (oddEntries l))
+
+/-- `[1, 1, 2, …, n − 1] ++ l`. -/
+def hyperList : Nat → List AzNat → List AzNat
+  | 0, l => l
+  | k + 1, l => hyperList k (AzNat.ofNat (max k 1) :: l)
+
+/-- A lower bound of `∏_{k<2^m} k^k`.  The arithmetic is exact in the levels whose numbers have
+about `V` bits at most. -/
+def hyperLow (V m : Nat) : AzBigExpFloat := hyperTreeNat V m (V / m).log2 (hyperList (2 ^ m) [])
+
+/-! ### The bracket -/
+
+/-- `m` at Ziv level `w`: the expansion is taken at `n = 2^m`. -/
+def hyperLog (w : Nat) : Nat := w.log2 + (if w < 2048 then 1 else 3)
+
+/-- The number of terms of the expansion at `n = 2^(hyperLog w)`. -/
+def hyperTerms (w : Nat) : Nat := (if w < 2048 then w / 13 else w / 18) + 3
+
+/-- The working precision at Ziv level `w`. -/
+def hyperPrec (w : Nat) : Nat := w + 2 * hyperLog w + 64
 
 /-- The enclosure of `τ_k = |t_k| = c_{k+1} / (2k (2k + 1) n^{2k})` from the tangent number
 table `T`, an enclosure `p` of `n^(−2k−2)` and the enclosure `n2` of `n²`: the term
@@ -95,31 +154,43 @@ table `T`, an enclosure `p` of `n^(−2k−2)` and the enclosure `n2` of `n²`: 
 def glaisherTermEncl (V : Nat) (T : Array AzNat) (n2 : Encl) (k : Nat) (p : Encl) : Encl :=
   Encl.div V (Encl.mul V (psiTermEncl V T (k + 1) p) n2) (Encl.nat (2 * k * (2 * k + 1)))
 
-/-- An enclosure of `ln A` at Ziv level `w`, on a given table `T` of tangent numbers
-(`T = tangentNumbers (glaisherTerms w + 1)`, `glaisherKinkelinLnEncl`; the Barnes `G`-function
-shares its table). -/
+/-- The sum `S` of the terms at `n = 2^m`, from the table `T` of tangent numbers. -/
+def hyperSum (w : Nat) (T : Array AzNat) : Encl :=
+  let n := 2 ^ hyperLog w
+  let V := hyperPrec w
+  altSumLoop V (fun W => glaisherTermEncl W T (Encl.nat (n * n))) (Encl.div V (Encl.exact one) (Encl.nat (n * n)))
+    (powerOf2 (-(AzNat.ofNat (w + 16)).toAzInt)) (hyperTerms w - 1) (V + 8) 1
+    (Encl.div V (Encl.exact one) (Encl.nat (n * n * (n * n)))) (Encl.exact zero)
+
+/-- `a / 2^e`. -/
+def Encl.shiftDown (a : Encl) (e : Nat) : Encl := (a.1 <<< AzInt.ofInt (-(e : Int)), a.2 <<< AzInt.ofInt (-(e : Int)))
+
+/-- Enclosures of the two parts of `A = (H / 2^e) exp v` at Ziv level `w`, on a table `T` of at least
+`hyperTerms w + 1` tangent numbers: `H = ∏_{k<n} k^k`, `n = 2^m`, `H / 2^e` in `[1, 2)`. -/
+def glaisherKinkelinParts (w : Nat) (T : Array AzNat) : Encl × Encl :=
+  let m := hyperLog w
+  let n := 2 ^ m
+  let V := hyperPrec w
+  let lo := hyperLow V m
+  let e := (expOf lo).abs.toNat - 1
+  let L := Encl.div V (Encl.mul V (Encl.nat (6 * m * (n * n - n) + m - 12 * e)) (ln2Bracket V)) (Encl.nat 12)
+  (Encl.shiftDown (lo, glaisherUpper V lo (6 * n * n)) e,
+    Encl.sub V (Encl.sub V (Encl.nat (n * n / 4)) L) (hyperSum w T))
+
+/-- An enclosure of `ln A` at Ziv level `w`, on a table `T` of at least `hyperTerms w + 1` tangent
+numbers (the Barnes `G`-function shares its table). -/
 def glaisherKinkelinLnEnclWith (w : Nat) (T : Array AzNat) : Encl :=
-  let j := glaisherTerms w
-  let n := glaisherArg w
-  let V := w + 2 * n.log2 + 64
-  let FW := glaisherProd V n
-  let lnH := lnOfEncl (Encl.div V (Encl.powBin V FW.1 n) FW.2) V
-  let L := lnOfEncl (Encl.nat n) V
-  let c := Encl.div V (Encl.nat (6 * n * n + 6 * n + 1)) (Encl.nat 12)
-  let n2 := Encl.nat (n * n)
-  let inv2 := Encl.div V (Encl.exact one) n2
-  let p₁ := Encl.div V (Encl.exact one) (Encl.nat (n * n * (n * n)))
-  let tol := powerOf2 (-(AzNat.ofNat (w + 16)).toAzInt)
-  let S := altSumLoop V (glaisherTermEncl V T n2) inv2 tol (j - 1) 1 p₁ (Encl.exact zero)
-  Encl.sub V (Encl.add V (Encl.sub V lnH (Encl.mulPos V L c)) (Encl.nat (n * n / 4))) S
+  let P := glaisherKinkelinParts w T
+  Encl.add (hyperPrec w) (lnOfEncl P.1 (hyperPrec w)) P.2
 
 /-- An enclosure of `ln A` at Ziv level `w`. -/
 def glaisherKinkelinLnEncl (w : Nat) : Encl :=
-  glaisherKinkelinLnEnclWith w (AzNat.tangentNumbers (glaisherTerms w + 1))
+  glaisherKinkelinLnEnclWith w (AzNat.tangentNumbers (hyperTerms w + 1))
 
 /-- The sign (positive) and a positive enclosure of `A` at Ziv level `w`. -/
 def glaisherKinkelinCore (w : Nat) : Option (Bool × Encl) :=
-  (gammaExpEncl false (glaisherKinkelinLnEncl w) w).map fun g => (false, g)
+  let P := glaisherKinkelinParts w (AzNat.tangentNumbers (hyperTerms w + 1))
+  (gammaExpEncl false P.2 w).map fun g => (false, Encl.mul (hyperPrec w) P.1 g)
 
 /-- The bracket of `A` as a pair of `Roundable`s. -/
 def glaisherKinkelinApprox (w : Nat) : Roundable × Roundable :=

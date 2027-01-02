@@ -237,7 +237,7 @@ theorem lnAbsBetaEncl_spec {A B S : ℕ → Encl} {av bv sv : ℝ}
         * (Real.Gamma av * Real.Gamma bv / Real.Gamma sv))) := by
   unfold lnAbsBetaEncl at h
   dsimp only at h
-  set L := lnGammaShiftExp w
+  set L := gammaShiftExp 32768 w
   set V := w + 2 * L + 8 + 2 * w.log2 with hVdef
   have hV : 64 ≤ V := by omega
   have : NeZero V := ⟨by omega⟩

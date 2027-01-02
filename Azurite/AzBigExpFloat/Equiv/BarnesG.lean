@@ -141,9 +141,20 @@ theorem barnesGRealFuel_eq_or_loop (fuel : ℕ) {x : AzBigExpFloat} {xv : ℝ}
             exact_mod_cast (le_max_left 64 _ : 64 ≤ barnesGExactBound p)
           rw [hk']
           linarith
-  · right
-    rw [ite_eq_right hint, ite_eq_right hp]
+  · rw [ite_eq_right hint, ite_eq_right hp]
     have hni : ¬ ∃ k : ℤ, xv = k := fun h => hint ((isInteger_iff_of_toVal hx).mpr h)
+    split
+    · next r hr =>
+      left
+      cases x with
+      | nan => simp at hx
+      | infinity s => cases s <;> simp at hx
+      | zero => exact absurd ⟨0, by rw [toVal_zero', Option.some.injEq, EReal.coe_eq_coe_iff] at hx; rw [← hx]; simp⟩ hni
+      | finite s e q m hv =>
+        rw [toVal_finite, Option.some.injEq, EReal.coe_eq_coe_iff] at hx
+        rw [← hx]
+        exact reciprocalGammaTiny?_eq_of hv p mode hr fun h0 h1 => barnesGR_near_zero h0 h1
+    right
     exact ⟨fun m h => hni ⟨-(m : ℤ), by push_cast; exact h⟩, fun ⟨k, hk, _⟩ => hni ⟨k, hk⟩, rfl⟩
 
 /-- **The specification of `G`** (`ZivSpec`): sound at every fuel; complete in the limit of the

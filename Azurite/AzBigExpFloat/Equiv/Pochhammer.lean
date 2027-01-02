@@ -127,7 +127,7 @@ theorem pochCoreOf_spec {X : ℕ → Encl} {xv : ℝ} (hX : ∀ V, 64 ≤ V → 
   unfold pochCoreOf at h
   dsimp only at h
   set wL := w + bits
-  set L := lnGammaShiftExp wL
+  set L := gammaShiftExp 32768 wL
   set V := wL + 2 * L + 8 + 2 * wL.log2 with hVdef
   have hV : 64 ≤ V := by omega
   have : NeZero V := ⟨by omega⟩

@@ -130,6 +130,9 @@ private def near (s : String) : AzBigExpFloat := F s 200
 
 -- the pieces
 #guard lnGammaShiftExp 85 == 5
+-- the larger shift at the upper end of a range, and never above `w`
+#guard [85, 320, 500, 1024, 4090, 8190, 100000].map (gammaShiftExp 8192) == [5, 7, 8, 9, 11, 12, 16]
+#guard [85, 896, 1000, 4090, 8190, 100000].map (gammaShiftExp 32768) == [5, 8, 9, 11, 12, 16]
 #guard lnGammaShift (X "3" 53) (AzInt.ofInt 2) 5 == 30
 #guard lnGammaShift (X "0.3333333333333333" 53) (AzInt.ofInt (-1)) 5 == 32
 #guard lnGammaShift (X "1000" 53) (AzInt.ofInt 10) 5 == 0

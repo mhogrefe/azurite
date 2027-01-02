@@ -10,7 +10,6 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.AzBigExpFloat.Equiv.PolygammaBracket
-public import Azurite.AzBigExpFloat.Equiv.AltSeriesWidth
 public import Azurite.AzBigExpFloat.Equiv.LnGammaEventually
 public import Azurite.AzBigExpFloat.Equiv.BetaWidth
 public import Azurite.AzBigExpFloat.Equiv.LnGamma
@@ -23,7 +22,7 @@ public import Azurite.AzBigExpFloat.Equiv.LnGamma
 The width of `polygammaEncl n x pos w` tends to `0` with the Ziv level.
 
 * `LEncl.powBin`, `AEncl.mulPos`: powers by repeated squaring and the signed product.
-* `polyTermEncl_width`, `polySumLoop_eq`: the series is an `altSumLoop`.
+* `polyTermEncl_width`, `polyT_succ_le`: the terms of the series, and that they decrease.
 -/
 
 namespace Azurite.AzBigExpFloat
@@ -231,16 +230,6 @@ theorem polyTermEncl_width {V : ℕ} [NeZero V] (hu : (1 / 2 : ℝ) ^ V ≤ 1 / 
   convert this using 1
   ring
 
-/-- The loop of `ψ⁽ⁿ⁾` is the generic one. -/
-theorem polySumLoop_eq (V : ℕ) (T : Array AzNat) (n : ℕ) (inv2 : Encl) (tol : AzBigExpFloat) :
-    ∀ (fuel k : ℕ) (p acc : Encl), polySumLoop V T n inv2 tol fuel k p acc
-      = altSumLoop V (polyTermEncl V T n) inv2 tol fuel k p acc
-  | 0, k, p, acc => by rw [polySumLoop, altSumLoop]
-  | fuel + 1, k, p, acc => by
-    rw [polySumLoop, altSumLoop]
-    dsimp only
-    rw [polySumLoop_eq V T n inv2 tol fuel]
-
 /-! ### The asymptotic series -/
 
 /-- The term of index `k` of the scaled series, without its sign. -/
@@ -253,14 +242,55 @@ theorem polyT_pos (n : ℕ) {k : ℕ} (hk : 1 ≤ k) {y : ℝ} (hy : 0 < y) : 0 
   have h1 : (0 : ℝ) < ((2 * k).ascFactorial n : ℝ) := by exact_mod_cast h0
   exact div_pos (mul_pos (psiCoeffT_pos hk) h1) (pow_pos hy _)
 
+/-- **The ratio of two coefficients**: `36 c_{k+1} ≤ 2k (2k + 1) c_k`. -/
+theorem psiCoeffT_succ_le {k : ℕ} (hk : 1 ≤ k) : 36 * psiCoeffT (k + 1) ≤ 2 * k * (2 * k + 1) * psiCoeffT k := by
+  have h := mul_le_mul_of_nonneg_left (stirlingCoeffT_succ_le hk) (by positivity : (0 : ℝ) ≤ 2 * k + 1)
+  rw [psiCoeffT_eq hk, psiCoeffT_eq (by omega : 1 ≤ k + 1)]
+  push_cast
+  linarith
+
+/-- **The terms decrease** while `2k + n + 1 ≤ 6y`. -/
+theorem polyT_succ_le (n : ℕ) {k : ℕ} (hk : 1 ≤ k) {y : ℝ} (hy : 0 < y) (h : ((2 * k + n + 1 : ℕ) : ℝ) ≤ 6 * y) :
+    polyT n (k + 1) y ≤ polyT n k y := by
+  have hc := psiCoeffT_pos hk
+  have hk0 : (0 : ℝ) < k := by exact_mod_cast hk
+  have hasc : ((2 * k : ℕ) : ℝ) * ((2 * k + 1 : ℕ) : ℝ) * ((2 * (k + 1)).ascFactorial n : ℝ)
+      = ((2 * k + n : ℕ) : ℝ) * ((2 * k + n + 1 : ℕ) : ℝ) * ((2 * k).ascFactorial n : ℝ) := by
+    have h1 := Nat.succ_ascFactorial (2 * k) n
+    have h2 := Nat.succ_ascFactorial (2 * k + 1) n
+    have h3 : 2 * k * (2 * k + 1) * (2 * (k + 1)).ascFactorial n = (2 * k + n) * (2 * k + n + 1) * (2 * k).ascFactorial n := by
+      calc 2 * k * (2 * k + 1) * (2 * (k + 1)).ascFactorial n = 2 * k * ((2 * k + 1) * (2 * k + 1).succ.ascFactorial n) := by
+            rw [show 2 * (k + 1) = (2 * k + 1).succ by omega]; ring
+        _ = (2 * k + 1 + n) * (2 * k * (2 * k).succ.ascFactorial n) := by rw [h2]; ring
+        _ = _ := by rw [h1]; ring
+    exact_mod_cast h3
+  have hA : (0 : ℝ) ≤ ((2 * k).ascFactorial n : ℝ) := Nat.cast_nonneg _
+  have hA' : (0 : ℝ) ≤ ((2 * (k + 1)).ascFactorial n : ℝ) := Nat.cast_nonneg _
+  have h6 : ((2 * k + n : ℕ) : ℝ) * ((2 * k + n + 1 : ℕ) : ℝ) ≤ 36 * y ^ 2 := by
+    have h1 : ((2 * k + n : ℕ) : ℝ) ≤ 6 * y := le_trans (by exact_mod_cast Nat.le_succ _) h
+    calc ((2 * k + n : ℕ) : ℝ) * ((2 * k + n + 1 : ℕ) : ℝ) ≤ (6 * y) * (6 * y) := mul_le_mul h1 h (Nat.cast_nonneg _) (by positivity)
+      _ = _ := by ring
+  have h1 := mul_le_mul_of_nonneg_right (psiCoeffT_succ_le hk) hA'
+  have h2 := mul_le_mul_of_nonneg_right h6 (mul_nonneg hc.le hA)
+  push_cast at hasc h2
+  unfold polyT
+  rw [show 2 * (k + 1) = 2 * k + 2 by ring, pow_add, ← div_div, div_right_comm] at *
+  refine div_le_div_of_nonneg_right ?_ (by positivity)
+  rw [div_le_iff₀ (by positivity)]
+  have h3 : 2 * (k : ℝ) * (2 * k + 1) * psiCoeffT k * ((2 * k + 2).ascFactorial n : ℝ)
+      = (2 * k + n) * (2 * k + n + 1) * (psiCoeffT k * ((2 * k).ascFactorial n : ℝ)) := by
+    linear_combination (psiCoeffT k) * hasc
+  rw [h3] at h1
+  linarith
+
 open Nat in
 set_option maxHeartbeats 400000 in
 /-- **The width of the asymptotic series of `ψ⁽ⁿ⁾` on enclosures**, for `y ≥ 1`: `T` bounds
 the terms, `Lam` their relative widths, `εS` the width of the sum, `C` the magnitudes. -/
-theorem polyStirlingEncl_width {V : ℕ} (hV : 64 ≤ V) {M : ℕ} (hM : 1 ≤ M) {n : ℕ} (hn : 1 ≤ n)
+theorem polyStirlingEncl_width {V : ℕ} (hV : 64 ≤ V) {M : ℕ} (hM : 1 ≤ M) (hMV : M ≤ V) {n : ℕ} (hn : 1 ≤ n)
     {Y : Encl} {y lamY : ℝ} (hY : LEncl Y y lamY) (hlamY : 0 ≤ lamY) (hy1 : 1 ≤ y)
     {tol : AzBigExpFloat} {tolv : ℝ} (htol : tol.toVal = some (tolv : EReal)) {T B Lam εS C : ℝ}
-    (hT0 : 0 ≤ T) (hterm : ∀ k, 1 ≤ k → k ≤ M → polyT n k y ≤ T)
+    (hT1 : 1 ≤ T) (hterm : ∀ k, 1 ≤ k → k ≤ M → polyT n k y ≤ T) (hmono : ((2 * M + n : ℕ) : ℝ) ≤ 6 * y)
     (hLamge : (M + 1) * (2 * lamY + 24 * (1 / 2 : ℝ) ^ V) ≤ Lam) (hLam : Lam ≤ 1 / 2)
     (hBu : 4 * B * (1 / 2 : ℝ) ^ V ≤ 1)
     (hB : M * (T + 2 * T * Lam + 1) + 2 * T + 1 ≤ B)
@@ -276,6 +306,7 @@ theorem polyStirlingEncl_width {V : ℕ} (hV : 64 ≤ V) {M : ℕ} (hM : 1 ≤ M
   have hu : (1 / 2 : ℝ) ^ V ≤ 1 / 8 := half_pow_le_eighth (by omega)
   have hu0 : (0 : ℝ) < (1 / 2 : ℝ) ^ V := by positivity
   have hy : 0 < y := by linarith
+  have hT0 : 0 ≤ T := by linarith
   have hfac1 : (1 : ℝ) ≤ (n ! : ℝ) := by exact_mod_cast Nat.factorial_pos n
   have hfac0 : (0 : ℝ) < ((n - 1)! : ℝ) := by exact_mod_cast Nat.factorial_pos (n - 1)
   have hinvle : 1 / y ≤ 1 := by rw [div_le_one hy]; exact hy1
@@ -314,17 +345,19 @@ theorem polyStirlingEncl_width {V : ℕ} (hV : 64 ≤ V) {M : ℕ} (hM : 1 ≤ M
     push_cast
     nlinarith
   have hS := altSumLoop_width (V := V) (M := M) (t := fun k => polyT n k y)
-    (q := fun k => 1 / y ^ (2 * k)) (term := polyTermEncl V (AzNat.tangentNumbers M) n)
-    (c := 18) (μ := polyNu n y) (i2 := 1 / y ^ 2) hu hinv2
-    (fun k => by
+    (q := fun k => 1 / y ^ (2 * k)) (term := fun W => polyTermEncl W (AzNat.tangentNumbers M) n)
+    (c := 18) (μ := polyNu n y) (i2 := 1 / y ^ 2) hV hMV hinv2 (by positivity)
+    (fun k _ => by
       show 1 / y ^ (2 * (k + 1)) = 1 / y ^ (2 * k) * (1 / y ^ 2)
       rw [show 2 * (k + 1) = 2 * k + 2 by omega, pow_add]
-      field_simp) htol hLam hT0 (by norm_num)
+      field_simp) htol hLam hT1 (by norm_num) (by norm_num)
     (fun k hk _ => polyT_pos n hk hy) hterm
-    (fun k p lam hk hkM hp => polyTermEncl_width hu hk hkM n hp) hμ hBu hB (M - 1) 1 _ _
-    (2 * lamY + 18 * (1 / 2 : ℝ) ^ V) 0 le_rfl (by omega) (by simpa using hinv2)
-    (by positivity) hcond hacc (by simp)
-  rw [← polySumLoop_eq] at hS
+    (fun k hk hkM => polyT_succ_le n hk hy (le_trans (by exact_mod_cast (by omega : 2 * k + n + 1 ≤ 2 * M + n)) hmono))
+    (fun W k p lam hW hk hkM hp => by
+      have : NeZero W := ⟨by rintro rfl; norm_num at hW⟩
+      exact polyTermEncl_width hW hk hkM n hp) hμ hBu hB (M - 1) (V + 8) 1 _ _
+    (2 * lamY + 18 * (1 / 2 : ℝ) ^ V) 0 le_rfl (by omega)
+    (SeriesState.first (by simpa using hinv2) (by positivity) (hterm 1 le_rfl hM)) hcond hacc (by simp)
   have hS' := hS.mono (ε' := εS) (by
     have hM' : ((M - 1 : ℕ) : ℝ) ≤ M := by exact_mod_cast Nat.sub_le M 1
     have := mul_le_mul_of_nonneg_right hM' hD0
@@ -892,8 +925,9 @@ theorem polygammaPosEncl_conv {n : ℕ} (hn : 1 ≤ n) {xv : ℝ} (hxv : 0 < xv)
     t6.eventually (ge_mem_nhds (by norm_num : (0 : ℝ) < 1 / 2)),
     t7.eventually (ge_mem_nhds (by norm_num : (0 : ℝ) < 1 / 2)),
     t8.eventually (ge_mem_nhds (by norm_num : (0 : ℝ) < 1 / 2)),
-    (tendsto_pgWS n).eventually (ge_mem_nhds one_pos), eventually_ge_atTop 64]
-    with w e1 e2 e3 e4 e5 e6 e7 e8 e9 hw
+    (tendsto_pgWS n).eventually (ge_mem_nhds one_pos), eventually_ge_atTop (64 + 2 * n)]
+    with w e1 e2 e3 e4 e5 e6 e7 e8 e9 hwn
+  have hw : 64 ≤ w := by omega
   intro X lam₀ hX h0 hlam
   suffices key : ∃ x : ℝ, AEncl (polygammaPosEncl n X w) x (pgE n xv w) by
     obtain ⟨x, hx⟩ := key
@@ -924,7 +958,8 @@ theorem polygammaPosEncl_conv {n : ℕ} (hn : 1 ≤ n) {xv : ℝ} (hxv : 0 < xv)
   have hwR : (64 : ℝ) ≤ w := by exact_mod_cast hw
   have hw0 : (0 : ℝ) ≤ w := by linarith
   have hnR : (1 : ℝ) ≤ n := by exact_mod_cast hn
-  have hT0 : 0 ≤ T := by rw [hT]; unfold pgT; positivity
+  have hT1 : 1 ≤ T := by rw [hT]; unfold pgT; exact one_le_pow₀ (by linarith)
+  have hT0 : 0 ≤ T := by linarith
   have hMr0 : 0 ≤ Mr := by rw [hMr]; unfold pgMr; positivity
   have hMR : (M : ℝ) ≤ Mr := by
     have h1 : 2 * M ≤ w + 8 := by omega
@@ -1003,6 +1038,10 @@ theorem polygammaPosEncl_conv {n : ℕ} (hn : 1 ≤ n) {xv : ℝ} (hxv : 0 < xv)
     unfold pgTail
     rw [← hM]
     exact max_le_max le_rfl (by linarith [polyT_le n (by omega : 1 ≤ M) hy1 (hky M le_rfl)])
+  have hdec : ((2 * M + n : ℕ) : ℝ) ≤ 6 * y := by
+    have h1 : 2 * (2 * M + n) ≤ 3 * w := by omega
+    have h2 : 2 * ((2 * M + n : ℕ) : ℝ) ≤ 3 * w := by exact_mod_cast h1
+    linarith only [h2, hyge]
   -- the series at an enclosure of `y` of relative width `lam₀ + 6u`
   have hStir : ∀ Y : Encl, LEncl Y y (lam₀ + 6 * u) →
       AEncl (polyStirlingEncl V M n Y (powerOf2 (-(AzNat.ofNat (w + 16)).toAzInt)))
@@ -1045,8 +1084,8 @@ theorem polygammaPosEncl_conv {n : ℕ} (hn : 1 ≤ n) {xv : ℝ} (hxv : 0 < xv)
         mul_le_mul_of_nonneg_left (by linarith only [hlam, huU]) (by linarith only [hnR])
       have h2 : (n : ℝ) * u ≤ n * U := mul_le_mul_of_nonneg_left huU (by linarith only [hnR])
       linarith only [h1, h2]
-    have hW := polyStirlingEncl_width hV (by omega : 1 ≤ M) hn hY (by positivity) hy1
-      (toVal_lnGammaTol w) hT0 hterm (by rw [← hu]; exact hLamge) e1
+    have hW := polyStirlingEncl_width hV (by omega : 1 ≤ M) (by omega) hn hY (by positivity) hy1
+      (toVal_lnGammaTol w) hT1 hterm hdec (by rw [← hu]; exact hLamge) e1
       (by rw [← hu]; linarith only [hBu, e2]) hBge (by rw [← hu]; exact hεSge) e3
       hCdef.ge (by rw [← hu]; linarith only [hCu, e4]) (by rw [← hu]; linarith only [hfac, e5])
       (by rw [← hu]; linarith only [hlamPb, e6])

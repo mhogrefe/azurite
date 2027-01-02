@@ -52,12 +52,18 @@ private def D (r : AzBigExpFloat × Ordering) : String × Ordering := (toString 
 
 -- the enclosure of `ln A` at level 64
 #guard (toString (glaisherKinkelinLnEncl 64).1, toString (glaisherKinkelinLnEncl 64).2)
-  == ("0.248754477033784262547252880566380014758072",
-    "0.248754477033784262547252993685096284171692")
+  == ("0.24875447703378426254725299354850376023671123",
+    "0.24875447703378426254725315596935139950551203")
 
--- the parameters: at most `j = ⌊w/12⌋ + 3` terms at `n = 8j`
-#guard (glaisherTerms 64, glaisherArg 64, glaisherTerms 1000, glaisherArg 1000)
-  == (8, 64, 86, 688)
+-- the parameters: at most `hyperTerms w` terms at `n = 2^(hyperLog w)`
+#guard (hyperLog 64, hyperTerms 64, hyperLog 1000, hyperTerms 1000, hyperLog 2048, hyperTerms 2048)
+  == (7, 7, 10, 79, 14, 116)
+
+-- the product `∏_{k<n} k^k`: `108` at `n = 4` and `4^4 5^5 6^6 7^7 · 108` at `n = 8`, exact when it
+-- has at most `V` bits
+#guard toString (hyperLow 64 2) == "108.0"
+#guard valData (hyperLow 100 3) == some (true, 3319766398771200000, 1)
+#guard (valData (hyperLow 8 3)).isSome && lt (hyperLow 8 3) (hyperLow 100 3)
 
 -- `|t₁| = 1/720` at `n = 1`, from the tangent number `T₂ = 2`
 #guard toString (glaisherTermEncl 64 (AzNat.tangentNumbers 2) (Encl.nat 1) 1

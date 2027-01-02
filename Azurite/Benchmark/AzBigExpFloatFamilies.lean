@@ -368,32 +368,21 @@ private def enclFn (f : Nat → Option Encl) : Nat → RoundingMode → AzBigExp
     | some b => (b.1, .lt)
     | none => (one, .eq)
 
-/-- The logarithm of the hyperfactorial in `glaisherKinkelinLnEncl`, alone. -/
+/-- The product `∏_{k<n} k^k` in `glaisherKinkelinParts`, alone. -/
 private def gkProducts (w : Nat) : Option Encl :=
-  let n := glaisherArg w
-  let V := w + 2 * n.log2 + 64
-  let FW := glaisherProd V n
-  some (lnOfEncl (Encl.div V (Encl.powBin V FW.1 n) FW.2) V)
+  let x := hyperLow (hyperPrec w) (hyperLog w)
+  some (x, x)
 
-/-- The table of tangent numbers in `glaisherKinkelinLnEncl`, alone (its last entry is
+/-- The table of tangent numbers in `glaisherKinkelinCore`, alone (its last entry is
 converted, to force the table). -/
 private def gkTable (w : Nat) : Option Encl :=
-  let j := glaisherTerms w
+  let j := hyperTerms w
   let T := AzNat.tangentNumbers (j + 1)
   let x := (ofAzNat (T.getD j 0) <<< AzInt.ofInt 0)
   some (x, x)
 
-/-- The table and the terms of the expansion in `glaisherKinkelinLnEncl`. -/
-private def gkTerms (w : Nat) : Option Encl :=
-  let j := glaisherTerms w
-  let n := glaisherArg w
-  let V := w + 2 * n.log2 + 64
-  let n2 := Encl.nat (n * n)
-  let inv2 := Encl.div V (Encl.exact one) n2
-  let p₁ := Encl.div V (Encl.exact one) (Encl.nat (n * n * (n * n)))
-  let tol := powerOf2 (-(AzNat.ofNat (w + 16)).toAzInt)
-  some (altSumLoop V (glaisherTermEncl V (AzNat.tangentNumbers (j + 1)) n2) inv2 tol (j - 1)
-    1 p₁ (Encl.exact zero))
+/-- The table and the terms of the expansion in `glaisherKinkelinCore`. -/
+private def gkTerms (w : Nat) : Option Encl := some (hyperSum w (AzNat.tangentNumbers (hyperTerms w + 1)))
 private def fiveHalves : AzBigExpFloat := ofAzRat (AzRat.parse "5/2").get! 64
 /-- A base of the `q`-gamma function, at 64 bits. -/
 private def qf (q : String) : AzBigExpFloat := ofAzRat (AzRat.parse q).get! 64
@@ -498,8 +487,8 @@ private def misc : List Entry :=
    F "gammaExtremum 1000" (fun _ => gammaExtremumPrecRound 1000) [a "1"],
    F "omegaConstant" (fun _ => omegaConstantPrecRound) [a "1"],
    F "omegaConstant: lambertW0 1" lambertW0PrecRound [a "1"],
-   F "barnesG" barnesGPrecRound [a "1/2", a "-5/2", a "201/2", a "-41/2", a "5001/2"],
-   R "barnesGRat" barnesGRatPrecRound [a "1/2", a "1/3", a "-7/3", a "301/3", a "15001/3"],
+   F "barnesG" barnesGPrecRound [a "1/2", a "1/3", a "-5/2", a "201/2", a "-41/2", a "5001/2", a "-1000000000001/2", sh "3" (-1000000)],
+   R "barnesGRat" barnesGRatPrecRound [a "1/2", a "1/3", a "-7/3", a "301/3", a "15001/3", a "-1000000000001/3"],
    F "lnAbsBarnesG" (fun x p m => (lnAbsBarnesGPrecRound x p m).1)
      [a "1/2", a "-5/2", a "201/2", a "5001/2"],
    R "lnAbsBarnesGRat" (fun q p m => (lnAbsBarnesGRatPrecRound q p m).1) [a "1/3", a "301/3"],

@@ -66,22 +66,6 @@ theorem zivLoop_eq_of_ne_nan_or_none (p : ℕ) [NeZero p] (mode : RoundingMode)
 
 /-! ### The pieces -/
 
-/-- A float is below `2` to its exponent (`0` for zero). -/
-theorem abs_lt_two_zpow_expOf {t : AzBigExpFloat} {tv : ℝ} (ht : t.toVal = some (tv : EReal)) :
-    |tv| < (2 : ℝ) ^ (expOf t).toInt := by
-  cases t with
-  | nan => simp at ht
-  | infinity s => cases s <;> simp at ht
-  | zero =>
-    rw [toVal_zero, Option.some.injEq] at ht
-    have : tv = 0 := by exact_mod_cast ht.symm
-    rw [this, abs_zero]
-    positivity
-  | finite s e q m hv =>
-    rw [toVal_finite, Option.some.injEq, EReal.coe_eq_coe_iff] at ht
-    rw [← ht]
-    exact (abs_finiteVal_bounds s e hv).2
-
 /-- A positive lower end makes an enclosure positive. -/
 theorem IsEncl.pos_of_lt {a : Encl} {x : ℝ} (h : IsEncl a x) (hlt : lt zero a.1 = true) :
     IsEnclPos a x := by
@@ -497,11 +481,13 @@ theorem gammaTiny?_eq {s : Bool} {e : AzInt} {q : ℕ} {m : AzNat} (hv : FiniteV
   rw [neg_neg] at hneg
   exact hneg.symm
 
-/-- The tiny-argument path of `1/Γ` answers with the rounding of `1/Γ(x)`. -/
-theorem reciprocalGammaTiny?_eq {s : Bool} {e : AzInt} {q : ℕ} {m : AzNat}
+/-- The tiny-argument path of `1/Γ` answers with the rounding of every number between `x` and
+`x + x²` (`1/Γ(x)`, and the Barnes `G(x)`). -/
+theorem reciprocalGammaTiny?_eq_of {s : Bool} {e : AzInt} {q : ℕ} {m : AzNat}
     (hv : FiniteValid q m) (p : ℕ) [NeZero p] (mode : RoundingMode) {r : AzBigExpFloat × Ordering}
-    (h : reciprocalGammaTiny? (finite s e q m hv) e q p mode = some r) :
-    r = roundVal p mode (some (((Real.Gamma (finiteVal s e m))⁻¹ : ℝ) : EReal)) := by
+    (h : reciprocalGammaTiny? (finite s e q m hv) e q p mode = some r) {v : ℝ}
+    (hval : finiteVal s e m ≠ 0 → |finiteVal s e m| ≤ 1 / 2 ^ 20 → finiteVal s e m < v ∧ v < finiteVal s e m + finiteVal s e m ^ 2) :
+    r = roundVal p mode (some ((v : ℝ) : EReal)) := by
   unfold reciprocalGammaTiny? at h
   dsimp only at h
   split_ifs at h with hc
@@ -512,14 +498,14 @@ theorem reciprocalGammaTiny?_eq {s : Bool} {e : AzInt} {q : ℕ} {m : AzNat}
   have hx : (finite s e q m hv).toVal = some (xv : EReal) := toVal_finite s e q m hv
   obtain ⟨hlt, h2e⟩ := abs_finiteVal_lt_of_tiny s hv hs he
   rw [← hxv] at hlt
-  have hhalf : |xv| ≤ 1 / 2 := by
-    have : (1 / 2 : ℝ) ^ (w + 8) ≤ 1 / 2 := by
-      calc (1 / 2 : ℝ) ^ (w + 8) ≤ (1 / 2 : ℝ) ^ 1 :=
-            pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
-        _ = 1 / 2 := by norm_num
+  have hsmall : |xv| ≤ 1 / 2 ^ 20 := by
+    have : (1 / 2 : ℝ) ^ (w + 8) ≤ 1 / 2 ^ 20 := by
+      calc (1 / 2 : ℝ) ^ (w + 8) ≤ (1 / 2 : ℝ) ^ 20 :=
+            pow_le_pow_of_le_one (by norm_num) (by norm_num) (by unfold zivGuardBits at hw; omega)
+        _ = 1 / 2 ^ 20 := by norm_num
     linarith
   have hx0 : xv ≠ 0 := finiteVal_ne_zero s e hv
-  obtain ⟨hG1, hG2⟩ := inv_gamma_near_zero hx0 hhalf
+  obtain ⟨hG1, hG2⟩ := hval hx0 hsmall
   have habs : (finite s e q m hv).abs.toVal = some ((|xv| : ℝ) : EReal) := by
     rw [toVal_abs, hx, Option.map_some, ← EReal.coe_neg]
     congr 1
@@ -530,8 +516,15 @@ theorem reciprocalGammaTiny?_eq {s : Bool} {e : AzInt} {q : ℕ} {m : AzNat}
   rw [fval_of_toVal_coe hx] at hR1
   have hR2 := rounds_setPrecRound (isFinite_of_toVal_coe hhi)
   rw [fval_of_toVal_coe hhi] at hR2
-  exact roundingPossible_eq p mode (v := (Real.Gamma xv)⁻¹) hR1 hR2 hG1.le (by linarith)
+  exact roundingPossible_eq p mode (v := v) hR1 hR2 hG1.le (by linarith)
     (fun h' => absurd h' hG1.ne) h
+
+/-- The tiny-argument path of `1/Γ` answers with the rounding of `1/Γ(x)`. -/
+theorem reciprocalGammaTiny?_eq {s : Bool} {e : AzInt} {q : ℕ} {m : AzNat}
+    (hv : FiniteValid q m) (p : ℕ) [NeZero p] (mode : RoundingMode) {r : AzBigExpFloat × Ordering}
+    (h : reciprocalGammaTiny? (finite s e q m hv) e q p mode = some r) :
+    r = roundVal p mode (some (((Real.Gamma (finiteVal s e m))⁻¹ : ℝ) : EReal)) :=
+  reciprocalGammaTiny?_eq_of hv p mode h fun h0 h1 => inv_gamma_near_zero h0 (h1.trans (by norm_num))
 
 /-- The truncation of an integer float, as a natural number, is its absolute value. -/
 theorem truncToAzInt_abs_of_int {y : AzBigExpFloat} {yv : ℝ} (hy : y.toVal = some (yv : EReal))

@@ -78,7 +78,7 @@ def recipPochExactAll (x : AzBigExpFloat) (n p : Nat) (mode : RoundingMode) : Az
 distances to an integer.  `none` when a piece is missing. -/
 def lnAbsGammaQuotEncl (X S : Nat → Encl) (ex es : AzInt)
     (Fx Fs : Nat → Option (Bool × AzInt × Encl)) (w ws : Nat) : Option (Bool × Encl) :=
-  let L := lnGammaShiftExp w
+  let L := gammaShiftExp 32768 w
   let V := w + 2 * L + 8 + 2 * w.log2
   let pe := fun (e : AzInt) => max (L + 1) (if e.sign then e.abs.toNat else 0)
   let M := max (lnGammaTerms w (pe ex)) (lnGammaTerms w (pe es))

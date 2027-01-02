@@ -150,52 +150,32 @@ theorem psiTermEncl_spec {V : ℕ} [NeZero V] {M k : ℕ} (hk : 1 ≤ k) (hkM : 
   rw [psiCoeffT]
   ring
 
-/-- The loop encloses `−ν(y)` wherever it stops. -/
-theorem psiSumLoop_spec {V : ℕ} [NeZero V] (hV : 2 ≤ V) {M : ℕ} {inv2 : Encl} {y : ℝ}
-    (hy : 0 < y) (hinv2 : IsEnclPos inv2 (1 / y ^ 2)) (tol : AzBigExpFloat) :
-    ∀ (fuel k : ℕ) (p acc : Encl), 1 ≤ k → k + fuel ≤ M →
-      IsEnclPos p (1 / y ^ (2 * k)) →
-      IsEncl acc (-∑ i ∈ range (k - 1), psiTermT (i + 1) y) →
-      IsEncl (psiSumLoop V (AzNat.tangentNumbers M) inv2 tol fuel k p acc) (-psiNu y)
-  | 0, k, p, acc, hk, hkM, hp, hacc => by
-    obtain ⟨r, hν, hsign, habs⟩ := psiNu_eq_sum_add hk hy
-    rw [psiSumLoop]
-    exact stirlingClose_spec (r := -r) hacc (psiTermEncl_spec hk (by omega) hp)
-      (by rw [hν]; ring) (by rw [pow_succ]; linarith) (by rwa [abs_neg])
-  | fuel + 1, k, p, acc, hk, hkM, hp, hacc => by
-    have hτ := psiTermEncl_spec (V := V) hk (by omega : k ≤ M) hp
-    obtain ⟨r, hν, hsign, habs⟩ := psiNu_eq_sum_add hk hy
-    have hclose := stirlingClose_spec (V := V) (r := -r) hacc hτ
-      (show -psiNu y = _ by rw [hν]; ring) (by rw [pow_succ]; linarith) (by rwa [abs_neg])
-    rw [psiSumLoop]
-    dsimp only
-    split_ifs with hstop hodd hodd
-    · rwa [ite_eq_left hodd] at hclose
-    · rwa [ite_eq_right hodd] at hclose
-    all_goals
-      have hp' : IsEnclPos (Encl.mul V p inv2) (1 / y ^ (2 * (k + 1))) := by
-        have := hp.mul hV hinv2
-        convert this using 1
-        rw [show 2 * (k + 1) = 2 * k + 2 by omega, pow_add]
-        field_simp
-      have hsum : ∑ i ∈ range (k + 1 - 1), psiTermT (i + 1) y
-          = ∑ i ∈ range (k - 1), psiTermT (i + 1) y + psiTermT k y := by
-        rw [show k + 1 - 1 = (k - 1) + 1 by omega, sum_range_succ,
-          show k - 1 + 1 = k by omega]
-      refine psiSumLoop_spec hV hy hinv2 tol fuel (k + 1) _ _ (by omega) (by omega) hp' ?_
-      rw [hsum]
-    · have : -(∑ i ∈ range (k - 1), psiTermT (i + 1) y + psiTermT k y)
-          = -∑ i ∈ range (k - 1), psiTermT (i + 1) y + psiCoeffT k / y ^ (2 * k) := by
-        rw [psiTermT, (Nat.odd_iff.mpr hodd).neg_one_pow]
-        ring
-      rw [this]
-      exact hacc.add hτ.encloses
-    · have : -(∑ i ∈ range (k - 1), psiTermT (i + 1) y + psiTermT k y)
-          = -∑ i ∈ range (k - 1), psiTermT (i + 1) y - psiCoeffT k / y ^ (2 * k) := by
-        rw [psiTermT, (Nat.even_iff.mpr (by omega : k % 2 = 0)).neg_one_pow]
-        ring
-      rw [this]
-      exact hacc.sub hτ.encloses
+/-- The terms of the series envelop `−ν(y)`. -/
+theorem psiNu_envelope {y : ℝ} (hy : 0 < y) {k : ℕ} (hk : 1 ≤ k) :
+    ∃ r : ℝ, -psiNu y = altPartial (fun k => psiCoeffT k / y ^ (2 * k)) k + r ∧ 0 ≤ (-1) ^ (k + 1) * r ∧
+      |r| ≤ psiCoeffT k / y ^ (2 * k) := by
+  obtain ⟨r, hr, hsign, habs⟩ := psiNu_eq_sum_add hk hy
+  refine ⟨-r, ?_, by rw [pow_succ]; linarith, by rwa [abs_neg]⟩
+  have : altPartial (fun k => psiCoeffT k / y ^ (2 * k)) k = -∑ i ∈ range (k - 1), psiTermT (i + 1) y := by
+    rw [altPartial, ← sum_neg_distrib]
+    refine sum_congr rfl fun i _ => ?_
+    rw [psiTermT, pow_succ]
+    ring
+  rw [hr, this]
+  ring
+
+/-- The sum encloses `−ν(y)`. -/
+theorem psiSumLoop_spec {V : ℕ} [NeZero V] {M : ℕ} {inv2 : Encl} {y : ℝ}
+    (hy : 0 < y) (hinv2 : IsEnclPos inv2 (1 / y ^ 2)) (tol : AzBigExpFloat) {fuel : ℕ} (hM : fuel + 1 ≤ M) :
+    IsEncl (psiSumLoop V (AzNat.tangentNumbers M) inv2 tol fuel 1 inv2 (Encl.exact zero)) (-psiNu y) := by
+  refine altSumLoop_isEncl (M := M) (t := fun k => psiCoeffT k / y ^ (2 * k)) (q := fun k => 1 / y ^ (2 * k)) hinv2 ?_ tol
+    (fun W k p hW hk hkM hp => ?_) (fun k hk => psiNu_envelope hy hk) fuel (V + 8) 1 _ _ (by omega) le_rfl (by omega) (by simpa using hinv2)
+    (by simpa [altPartial] using isEncl0_exact_zero)
+  · intro k _
+    rw [show 2 * (k + 1) = 2 * k + 2 by ring, pow_add]
+    field_simp
+  · have : NeZero W := ⟨by omega⟩
+    exact psiTermEncl_spec hk hkM hp
 
 /-- The asymptotic series on enclosures: `ψ(y)` for `y > 0`. -/
 theorem digammaStirlingEncl_spec {V : ℕ} (hV : 64 ≤ V) {M : ℕ} (hM : 1 ≤ M) {Y : Encl} {y : ℝ}
@@ -210,8 +190,7 @@ theorem digammaStirlingEncl_spec {V : ℕ} (hV : 64 ≤ V) {M : ℕ} (hM : 1 ≤
     have := hinv.mul hV2 hinv
     convert this using 1
     field_simp
-  have hN := psiSumLoop_spec hV2 (M := M) hy hinv2 tol (M - 1) 1 _ _ le_rfl (by omega)
-    (by simpa using hinv2) (by simpa using isEncl0_exact_zero)
+  have hN := psiSumLoop_spec (V := V) (M := M) hy hinv2 tol (fuel := M - 1) (by omega)
   have := ((lnOfEncl_pos hY hV).sub (w := V) hinv.encloses0.encloses.half).sub (w := V) hN
   unfold digammaStirlingEncl
   convert this using 1
@@ -501,7 +480,7 @@ theorem harmonicEncl_spec {V : ℕ} [NeZero V] (hV : 8 ≤ V) {X : Encl} {xv : �
 end (`w ≥ 64`). -/
 theorem digammaPosEncl_spec {X : Encl} {xv : ℝ} (hX : IsEnclPos X xv) (e : AzInt) {w : ℕ}
     (hw : 64 ≤ w) : IsEncl (digammaPosEncl X e w) (DLMF.psiR xv) := by
-  set L := lnGammaShiftExp w with hL
+  set L := gammaShiftExp 32768 w with hL
   set V := w + 2 * L + 8 + 2 * w.log2 with hVdef
   have hV : 64 ≤ V := by omega
   have : NeZero V := ⟨by omega⟩

@@ -298,7 +298,7 @@ theorem lnAbsGammaQuotEncl_spec {X S : ℕ → Encl} {xv sv : ℝ}
       IsEncl r (Real.log ((if neg then -1 else 1) * (Real.Gamma sv / Real.Gamma xv))) := by
   unfold lnAbsGammaQuotEncl at h
   dsimp only at h
-  set L := lnGammaShiftExp w
+  set L := gammaShiftExp 32768 w
   set V := w + 2 * L + 8 + 2 * w.log2 with hVdef
   have hV : 64 ≤ V := by omega
   have : NeZero V := ⟨by omega⟩
@@ -429,7 +429,7 @@ theorem quotCombine_width {V : ℕ} (hV : 64 ≤ V) {ts tx qs qx : Encl}
   ring
 
 /-- The number of terms shared by the two pieces. -/
-def quotTerms (ex es : AzInt) (W : ℕ) : ℕ := max (lgTerms ex W) (lgTerms es W)
+def quotTerms (ex es : AzInt) (W : ℕ) : ℕ := max (lgTerms 32768 ex W) (lgTerms 32768 es W)
 
 theorem lnAbsGammaQuotEncl_eq (X S : ℕ → Encl) (ex es : AzInt)
     (Fx Fs : ℕ → Option (Bool × AzInt × Encl)) (W ws : ℕ) :
@@ -438,10 +438,10 @@ theorem lnAbsGammaQuotEncl_eq (X S : ℕ → Encl) (ex es : AzInt)
           pieceAt X Fx ex (quotTerms ex es W) W ws with
         | some (ns, ts, qs), some (nx, tx, qx) =>
           some (ns != nx,
-            Encl.add (W + 2 * lnGammaShiftExp W + 8 + 2 * W.log2)
-              (Encl.sub (W + 2 * lnGammaShiftExp W + 8 + 2 * W.log2) ts tx)
-              (Encl.half (lnOfEncl (Encl.div (W + 2 * lnGammaShiftExp W + 8 + 2 * W.log2)
-                qs qx) (W + 2 * lnGammaShiftExp W + 8 + 2 * W.log2))))
+            Encl.add (W + 2 * gammaShiftExp 32768 W + 8 + 2 * W.log2)
+              (Encl.sub (W + 2 * gammaShiftExp 32768 W + 8 + 2 * W.log2) ts tx)
+              (Encl.half (lnOfEncl (Encl.div (W + 2 * gammaShiftExp 32768 W + 8 + 2 * W.log2)
+                qs qx) (W + 2 * gammaShiftExp 32768 W + 8 + 2 * W.log2))))
         | _, _ => none := rfl
 
 open Filter Topology in
@@ -452,13 +452,13 @@ theorem lnAbsGammaQuotEncl_conv {X S : ℕ → Encl} {Fx Fs : ℕ → Option (Bo
     ∃ E : ℕ → ℝ, Tendsto E atTop (𝓝 0) ∧ ∀ᶠ w in atTop, ∃ (neg : Bool) (r : Encl) (x : ℝ),
       lnAbsGammaQuotEncl X S ex es Fx Fs (w + c) w = some (neg, r) ∧ AEncl r x (E w) := by
   have hm4 : ∀ w, 4 ≤ quotTerms ex es w := fun w =>
-    le_trans (lgTerms_le ex w).1 (le_max_left _ _)
+    le_trans (lgTerms_le 32768 ex w).1 (le_max_left _ _)
   have hm : ∀ w, quotTerms ex es w ≤ w / 2 + 4 := fun w =>
-    max_le (lgTerms_le ex w).2 (lgTerms_le es w).2
+    max_le (lgTerms_le 32768 ex w).2 (lgTerms_le 32768 es w).2
   have hmt : Tendsto (fun w => 2 * quotTerms ex es w - 1) atTop atTop :=
     tendsto_atTop_mono (fun w => by
-      have : lgTerms ex w ≤ quotTerms ex es w := le_max_left _ _
-      omega) (tendsto_lgTerms ex)
+      have : lgTerms 32768 ex w ≤ quotTerms ex es w := le_max_left _ _
+      omega) (tendsto_lgTerms 32768 ex)
   obtain ⟨Es, ls, Gs, hEs, hls, hGs, hevs⟩ := pieceAt_conv hS es c hm4 hm hmt
   obtain ⟨Ex, lx, Gx, hEx, hlx, hGx, hevx⟩ := pieceAt_conv hX ex c hm4 hm hmt
   have hG : PB fun w => Gs w + Gx w := hGs.add hGx
@@ -492,10 +492,10 @@ theorem lnAbsGammaQuotEncl_conv {X S : ℕ → Encl} {Fx Fs : ℕ → Option (Bo
   obtain ⟨ns, ts, qs, tsv, qsv, hps, hts, hqs, hls0, hGs1, hGs2⟩ := hs
   obtain ⟨nx, tx, qx, txv, qxv, hpx, htx, hqx, hlx0, hGx1, hGx2⟩ := hx
   rw [lnAbsGammaQuotEncl_eq, hps, hpx]
-  obtain ⟨V, hV⟩ : ∃ V : ℕ, V = w + c + 2 * lnGammaShiftExp (w + c) + 8 + 2 * (w + c).log2 :=
+  obtain ⟨V, hV⟩ : ∃ V : ℕ, V = w + c + 2 * gammaShiftExp 32768 (w + c) + 8 + 2 * (w + c).log2 :=
     ⟨_, rfl⟩
   rw [← hV]
-  have hLlog := shiftExp_le_log2 (by omega : 4 ≤ w + c)
+  have hLlog := gammaShiftExp_le_log2 32768 (by omega : 4 ≤ w + c)
   have hlogw := log2_le_self (w + c)
   have hV64 : 64 ≤ V := by omega
   have hu0 : (0 : ℝ) < (1 / 2 : ℝ) ^ V := by positivity

@@ -120,7 +120,7 @@ negative factors, with `bits` more bits for the size of `ln Γ`; `none` when a p
 missing. -/
 def pochCoreOf (X : Nat → Encl) (k n bits w : Nat) : Option (Bool × Encl) :=
   let wL := w + bits
-  let L := lnGammaShiftExp wL
+  let L := gammaShiftExp 32768 wL
   let V := wL + 2 * L + 8 + 2 * wL.log2
   let M := lnGammaTerms wL (L + 1)
   let T := AzNat.tangentNumbers M

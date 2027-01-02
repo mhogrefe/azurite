@@ -73,22 +73,9 @@ def psiTermEncl (V : Nat) (T : Array AzNat) (k : Nat) (p : Encl) : Encl :=
     p
 
 /-- The sum of the series of `−ν(y)` from the term `k` on: `p` encloses `y^(−2k)`, `acc` the
-terms before `k`, `inv2` encloses `y^(−2)`.  A term below `tol`, or the last one of the table,
-is not added: the remainder lies between `0` and it, with its sign `(−1)^(k+1)`. -/
-def psiSumLoop (V : Nat) (T : Array AzNat) (inv2 : Encl) (tol : AzBigExpFloat) :
-    Nat → Nat → Encl → Encl → Encl
-  | 0, k, p, acc =>
-    let τ := psiTermEncl V T k p
-    if k % 2 = 1 then (acc.1, (addPrecRound acc.2 τ.2 V .Ceiling).1)
-    else ((subPrecRound acc.1 τ.2 V .Floor).1, acc.2)
-  | fuel + 1, k, p, acc =>
-    let τ := psiTermEncl V T k p
-    if le τ.2 tol then
-      if k % 2 = 1 then (acc.1, (addPrecRound acc.2 τ.2 V .Ceiling).1)
-      else ((subPrecRound acc.1 τ.2 V .Floor).1, acc.2)
-    else
-      psiSumLoop V T inv2 tol fuel (k + 1) (Encl.mul V p inv2)
-        (if k % 2 = 1 then Encl.add V acc τ else Encl.sub V acc τ)
+terms before `k`, `inv2` encloses `y^(−2)`. -/
+def psiSumLoop (V : Nat) (T : Array AzNat) (inv2 : Encl) (tol : AzBigExpFloat) (fuel k : Nat) (p acc : Encl) : Encl :=
+  altSumLoop V (fun W => psiTermEncl W T) inv2 tol fuel (V + 8) k p acc
 
 /-- The enclosure of `ψ(y)` for `y > 0` from an enclosure `Y` of `y` with a positive lower
 end, with `M ≥ 1` tangent numbers: `ln y − 1/(2y) − (−ν(y))`. -/
@@ -131,7 +118,7 @@ def harmonicEncl (V : Nat) (X : Encl) (i : Nat) : Encl :=
 end) with `x < 2^e`: the shift, the number of terms and the working precision of
 `lnGammaBracketEncl`. -/
 def digammaPosEncl (X : Encl) (e : AzInt) (w : Nat) : Encl :=
-  let L := lnGammaShiftExp w
+  let L := gammaShiftExp 32768 w
   let V := w + 2 * L + 8 + 2 * w.log2
   let δ := lnGammaShift X.1 e L
   let E := max (L + 1) (if e.sign then e.abs.toNat else 0)

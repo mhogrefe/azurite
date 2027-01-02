@@ -18,7 +18,7 @@ public import Azurite.AzBigExpFloat.Equiv.PolygammaWidth
 
 The width of `digammaEncl x e pos w` tends to `0` with the Ziv level.
 
-* `psiSumLoop_eq`, `digammaStirlingEncl_width`: the asymptotic series, an `altSumLoop`.
+* `digammaStirlingEncl_width`: the asymptotic series, an `altSumLoop`.
 * `harmonicLoop_ratio`, `harmonicEncl_width`: the shift sum.
 * `digammaPosEncl_conv`, `digammaCot_width`, `digammaEncl_conv`, `digammaApprox_bracketConv`.
 -/
@@ -29,26 +29,16 @@ open Finset Filter Topology
 
 /-! ### The asymptotic series -/
 
-/-- The loop of `ψ` is the generic one. -/
-theorem psiSumLoop_eq (V : ℕ) (T : Array AzNat) (inv2 : Encl) (tol : AzBigExpFloat) :
-    ∀ (fuel k : ℕ) (p acc : Encl), psiSumLoop V T inv2 tol fuel k p acc
-      = altSumLoop V (psiTermEncl V T) inv2 tol fuel k p acc
-  | 0, k, p, acc => by rw [psiSumLoop, altSumLoop]
-  | fuel + 1, k, p, acc => by
-    rw [psiSumLoop, altSumLoop]
-    dsimp only
-    rw [psiSumLoop_eq V T inv2 tol fuel]
-
 theorem polyT_zero (k : ℕ) (y : ℝ) : polyT 0 k y = psiCoeffT k / y ^ (2 * k) := by
   simp [polyT]
 
 /-- **The width of the asymptotic series of `ψ` on enclosures**, for `y ≥ 1`: `T` bounds the
 terms, `Lam` their relative widths, `εS` the width of the sum, `G` the logarithm, `C` the
 magnitudes. -/
-theorem digammaStirlingEncl_width {V : ℕ} (hV : 64 ≤ V) {M : ℕ} (hM : 1 ≤ M) {Y : Encl}
+theorem digammaStirlingEncl_width {V : ℕ} (hV : 64 ≤ V) {M : ℕ} (hM : 1 ≤ M) (hMV : M ≤ V) {Y : Encl}
     {y lamY : ℝ} (hY : LEncl Y y lamY) (hlamY : 0 ≤ lamY) (hy1 : 1 ≤ y) {tol : AzBigExpFloat}
-    {tolv : ℝ} (htol : tol.toVal = some (tolv : EReal)) {T B Lam εS G C : ℝ} (hT0 : 0 ≤ T)
-    (hterm : ∀ k, 1 ≤ k → k ≤ M → polyT 0 k y ≤ T)
+    {tolv : ℝ} (htol : tol.toVal = some (tolv : EReal)) {T B Lam εS G C : ℝ} (hT1 : 1 ≤ T)
+    (hterm : ∀ k, 1 ≤ k → k ≤ M → polyT 0 k y ≤ T) (hky : (M : ℝ) ≤ 27 / 10 * y)
     (hLamge : (M + 1) * (2 * lamY + 24 * (1 / 2 : ℝ) ^ V) ≤ Lam) (hLam : Lam ≤ 1 / 2)
     (hBu : 4 * B * (1 / 2 : ℝ) ^ V ≤ 1)
     (hB : M * (T + 2 * T * Lam + 1) + 2 * T + 1 ≤ B)
@@ -63,6 +53,7 @@ theorem digammaStirlingEncl_width {V : ℕ} (hV : 64 ≤ V) {M : ℕ} (hM : 1 �
   have hu : (1 / 2 : ℝ) ^ V ≤ 1 / 8 := half_pow_le_eighth (by omega)
   have hu0 : (0 : ℝ) < (1 / 2 : ℝ) ^ V := by positivity
   have hy : 0 < y := by linarith
+  have hT0 : 0 ≤ T := by linarith
   have hinvle : 1 / y ≤ 1 := by rw [div_le_one hy]; exact hy1
   have hinv0 : 0 < 1 / y := by positivity
   have hinv : LEncl (Encl.div V (Encl.exact one) Y) (1 / y) (lamY + 6 * (1 / 2 : ℝ) ^ V) :=
@@ -78,18 +69,7 @@ theorem digammaStirlingEncl_width {V : ℕ} (hV : 64 ≤ V) {M : ℕ} (hM : 1 �
   have hμ : ∀ k, 1 ≤ k → k ≤ M → ∃ r : ℝ, -psiNu y = altPartial (fun k => polyT 0 k y) k + r ∧
       0 ≤ (-1) ^ (k + 1) * r ∧ |r| ≤ polyT 0 k y := by
     intro k hk _
-    obtain ⟨r, hr, hsign, habs⟩ := psiNu_eq_sum_add hk hy
-    refine ⟨-r, ?_, by rw [pow_succ]; linarith, by rw [abs_neg, polyT_zero]; exact habs⟩
-    rw [hr]
-    unfold altPartial
-    have : ∑ i ∈ range (k - 1), (-1 : ℝ) ^ (i + 1 + 1) * polyT 0 (i + 1) y
-        = -∑ i ∈ range (k - 1), psiTermT (i + 1) y := by
-      rw [← sum_neg_distrib]
-      refine sum_congr rfl fun i _ => ?_
-      rw [polyT_zero, psiTermT, pow_succ]
-      ring
-    rw [this]
-    ring
+    simpa only [polyT_zero] using psiNu_envelope hy hk
   have hacc : AEncl (Encl.exact zero) (altPartial (fun k => polyT 0 k y) 1) 0 := by
     have h : zero.toVal = some ((0 : ℝ) : EReal) := by rw [toVal_zero, EReal.coe_zero]
     unfold altPartial
@@ -112,20 +92,24 @@ theorem digammaStirlingEncl_width {V : ℕ} (hV : 64 ≤ V) {M : ℕ} (hM : 1 �
     push_cast
     nlinarith
   have hS := altSumLoop_width (V := V) (M := M) (t := fun k => polyT 0 k y)
-    (q := fun k => 1 / y ^ (2 * k)) (term := psiTermEncl V (AzNat.tangentNumbers M))
-    (c := 12) (μ := -psiNu y) (i2 := 1 / y ^ 2) hu hinv2
-    (fun k => by
+    (q := fun k => 1 / y ^ (2 * k)) (term := fun W => psiTermEncl W (AzNat.tangentNumbers M))
+    (c := 12) (μ := -psiNu y) (i2 := 1 / y ^ 2) hV hMV hinv2 (by positivity)
+    (fun k _ => by
       show 1 / y ^ (2 * (k + 1)) = 1 / y ^ (2 * k) * (1 / y ^ 2)
       rw [show 2 * (k + 1) = 2 * k + 2 by omega, pow_add]
-      field_simp) htol hLam hT0 (by norm_num)
+      field_simp) htol hLam hT1 (by norm_num) (by norm_num)
     (fun k hk _ => polyT_pos 0 hk hy) hterm
-    (fun k p lam hk hkM hp => by
+    (fun k hk hkM => polyT_succ_le 0 hk hy (by
+      have h1 : ((k : ℕ) : ℝ) + 1 ≤ M := by exact_mod_cast hkM
+      push_cast
+      linarith))
+    (fun W k p lam hW hk hkM hp => by
+      have : NeZero W := ⟨by rintro rfl; norm_num at hW⟩
       show LEncl _ (polyT 0 k y) _
       rw [polyT_zero]
-      exact psiTermEncl_width hu hk hkM hp) hμ hBu hB (M - 1) 1 _ _
-    (2 * lamY + 18 * (1 / 2 : ℝ) ^ V) 0 le_rfl (by omega) (by simpa using hinv2)
-    (by positivity) hcond hacc (by simp)
-  rw [← psiSumLoop_eq] at hS
+      exact psiTermEncl_width hW hk hkM hp) hμ hBu hB (M - 1) (V + 8) 1 _ _
+    (2 * lamY + 18 * (1 / 2 : ℝ) ^ V) 0 le_rfl (by omega)
+    (SeriesState.first (by simpa using hinv2) (by positivity) (hterm 1 le_rfl hM)) hcond hacc (by simp)
   have hS' := hS.mono (ε' := εS) (by
     have hM' : ((M - 1 : ℕ) : ℝ) ≤ M := by exact_mod_cast Nat.sub_le M 1
     have := mul_le_mul_of_nonneg_right hM' hD0
@@ -412,7 +396,7 @@ theorem harmonicEncl_width {V : ℕ} [NeZero V] (hV : 8 ≤ V) {X : Encl} {xv la
 
 noncomputable def dgTail (e : AzInt) (w : ℕ) : ℝ :=
   max ((1 / 2 : ℝ) ^ (w + 16))
-    (2 * (((2 * lgTerms e w + 0 : ℕ) : ℝ) ^ (0 + 1) * (9 / 10 : ℝ) ^ (2 * lgTerms e w - 1)))
+    (2 * (((2 * lgTerms 32768 e w + 0 : ℕ) : ℝ) ^ (0 + 1) * (9 / 10 : ℝ) ^ (2 * lgTerms 32768 e w - 1)))
 
 noncomputable def dgEpsS (e : AzInt) (w : ℕ) : ℝ :=
   2 * (pgMr w * pgT 0 w * pgLamP w * (1 / 2 : ℝ) ^ w) + 4 * (pgMr w * pgB 0 w * (1 / 2 : ℝ) ^ w)
@@ -450,10 +434,10 @@ theorem pb_dgHs (x : ℝ) : PB (dgHs x) := PB.natCast.div_const x
 
 theorem pb_dgBf (x : ℝ) : PB (dgBf x) := ((pb_dgC x).add (pb_dgHs x)).add (PB.const 2)
 
-theorem tendsto_lgTerms_atTop (e : AzInt) : Tendsto (lgTerms e) atTop atTop := by
+theorem tendsto_lgTerms_atTop (e : AzInt) : Tendsto (lgTerms 32768 e) atTop atTop := by
   rw [tendsto_atTop]
   intro K
-  filter_upwards [tendsto_atTop.mp (tendsto_lgTerms e) (2 * K)] with w hw
+  filter_upwards [tendsto_atTop.mp (tendsto_lgTerms 32768 e) (2 * K)] with w hw
   omega
 
 theorem tendsto_dgTail (e : AzInt) : Tendsto (dgTail e) atTop (𝓝 0) := by
@@ -560,18 +544,18 @@ theorem digammaPosEncl_conv_unif {α β : ℝ} (hα : 0 < α) (e : AzInt) :
     exact hx.of_isEncl (digammaPosEncl_spec hX.isEnclPos e hw)
   obtain ⟨a, ha⟩ : ∃ a : ℕ, a = e.abs.toNat := ⟨_, rfl⟩
   rw [← ha] at hwa
-  obtain ⟨L, hL⟩ : ∃ L : ℕ, L = lnGammaShiftExp w := ⟨_, rfl⟩
+  obtain ⟨L, hL⟩ : ∃ L : ℕ, L = gammaShiftExp 32768 w := ⟨_, rfl⟩
   obtain ⟨V, hVdef⟩ : ∃ V : ℕ, V = w + 2 * L + 8 + 2 * w.log2 := ⟨_, rfl⟩
-  obtain ⟨hL1, hL2⟩ := two_pow_shiftExp (by omega : 4 ≤ w)
-  have hLlog := shiftExp_le_log2 (by omega : 4 ≤ w)
+  obtain ⟨hL1, hL2⟩ := two_pow_gammaShiftExp 32768 (by omega : 4 ≤ w)
+  have hLlog := gammaShiftExp_le_log2 32768 (by omega : 4 ≤ w)
   rw [← hL] at hL1 hL2 hLlog
   have hlogw := log2_le_self w
   have hV1 : w ≤ V := by omega
   have hV2 : V ≤ 6 * w := by omega
   have hV : 64 ≤ V := by omega
   have : NeZero V := ⟨by omega⟩
-  obtain ⟨M, hM⟩ : ∃ M : ℕ, M = lgTerms e w := ⟨_, rfl⟩
-  obtain ⟨hM4, hMle⟩ := lgTerms_le e w
+  obtain ⟨M, hM⟩ : ∃ M : ℕ, M = lgTerms 32768 e w := ⟨_, rfl⟩
+  obtain ⟨hM4, hMle⟩ := lgTerms_le 32768 e w
   rw [← hM] at hM4 hMle
   obtain ⟨U, hU⟩ : ∃ U : ℝ, U = (1 / 2 : ℝ) ^ w := ⟨_, rfl⟩
   obtain ⟨u, hu⟩ : ∃ u : ℝ, u = (1 / 2 : ℝ) ^ V := ⟨_, rfl⟩
@@ -706,8 +690,8 @@ theorem digammaPosEncl_conv_unif {α β : ℝ} (hα : 0 < α) (e : AzInt) :
       ring
     rw [p5]
     linarith only [p1, p2, p3, p4, htail, hBu]
-  have hW := digammaStirlingEncl_width hV (by omega : 1 ≤ M) hY (by positivity) hy1
-    (toVal_lnGammaTol w) hT0 hterm (by rw [← hu]; exact hLamge) e1
+  have hW := digammaStirlingEncl_width hV (by omega : 1 ≤ M) (by omega) hY (by positivity) hy1
+    (toVal_lnGammaTol w) (by rw [hTdef]; linarith only [hwR]) hterm (hky M le_rfl) (by rw [← hu]; exact hLamge) e1
     (by rw [← hu]; linarith only [hBu, e2]) hBge (by rw [← hu]; exact hεSge) e3 hG
     (by linarith only [hlnWle, e5, hlam, huU])
     (C := C) hCdef.ge (by rw [← hu]; linarith only [hCu, e4])

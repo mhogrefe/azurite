@@ -92,3 +92,7 @@ private def LR (x : String) (p : Nat) (m : RoundingMode := .Nearest) :=
 #guard LR "1/3" 100 == ("-0.916094443413075069489569917361", .gt)
 #guard toString (lnAbsBarnesGRat (Q "1/3") 53).1 == "-0.9160944434130751"
 #guard toString (lnBarnesGRat (Q "1/3") 53) == "-0.9160944434130751"
+
+-- a very large negative argument, by reflection
+#guard DL (lnAbsBarnesGRatPrecRound (Q "-1000000000001/3") 113 .Nearest) == ("1390689379303471110728104.608490128", .lt, false)
+#guard DL (lnAbsBarnesGPrecRound (F "-1000000000001/2") 113 .Nearest) == ("3179734241940415872125064.8114793682", .lt, false)

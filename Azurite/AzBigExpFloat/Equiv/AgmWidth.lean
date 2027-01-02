@@ -43,19 +43,6 @@ variable {a b : ℝ}
 
 /-! ### Relative widths through the operations of a step -/
 
-/-- A sum of two enclosures of the same relative width. -/
-theorem LEncl.add' {A B : Encl} {x y lam : ℝ} {w : ℕ} [NeZero w]
-    (hu : (1 / 2 : ℝ) ^ w ≤ 1 / 8) (ha : LEncl A x lam) (hb : LEncl B y lam) :
-    LEncl (Encl.add w A B) (x + y) (lam + 6 * (1 / 2 : ℝ) ^ w) := by
-  obtain ⟨l₁, h₁, hl₁, hh₁, p₁, a₁, b₁, c₁⟩ := ha
-  obtain ⟨l₂, h₂, hl₂, hh₂, p₂, a₂, b₂, c₂⟩ := hb
-  obtain ⟨r, hr, hfr⟩ := addFloor_err hl₁ hl₂ w (by linarith)
-  obtain ⟨s, hs, hcs⟩ := addCeiling_err hh₁ hh₂ w (by linarith)
-  obtain ⟨hr0, hrs⟩ := round_pos_combine (lam := lam) (by linarith : 0 < l₁ + l₂)
-    (by rw [add_mul]; linarith : h₁ + h₂ ≤ (l₁ + l₂) * Real.exp lam) (by positivity) hu
-    hfr.ge hcs.le
-  exact ⟨r, s, hr, hs, hr0, by linarith [hfr.le], by linarith [hcs.ge], hrs⟩
-
 theorem sqrt_exp (t : ℝ) : Real.sqrt (Real.exp t) = Real.exp (t / 2) := by
   have h : Real.exp t = Real.exp (t / 2) ^ 2 := by
     rw [← Real.exp_natCast_mul]

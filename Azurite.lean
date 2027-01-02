@@ -7,6 +7,14 @@ Azurite is free software: you can redistribute it and/or modify it under the ter
 License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 -/
 
+/-
+Copyright © 2027 Mikhail Hogrefe
+
+This file is part of Azurite.
+
+Azurite is free software: you can redistribute it and/or modify it under the terms of the Apache
+License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
+-/
 import Azurite.Algorithm.AbsSquared
 import Azurite.Algorithm.BalancedProduct
 import Azurite.Algorithm.DetExpansion
@@ -187,7 +195,7 @@ import Azurite.AzBigExpFloat.Equiv.AgmBracket
 import Azurite.AzBigExpFloat.Equiv.AgmCertificate
 import Azurite.AzBigExpFloat.Equiv.AgmConstants
 import Azurite.AzBigExpFloat.Equiv.AgmWidth
-import Azurite.AzBigExpFloat.Equiv.AltSeriesWidth
+import Azurite.AzBigExpFloat.Equiv.AltSeries
 import Azurite.AzBigExpFloat.Equiv.Asec
 import Azurite.AzBigExpFloat.Equiv.AsecBracket
 import Azurite.AzBigExpFloat.Equiv.AsecPi
@@ -451,6 +459,7 @@ import Azurite.AzBigExpFloat.Equiv.RatPowRat
 import Azurite.AzBigExpFloat.Equiv.RatPowRatBracket
 import Azurite.AzBigExpFloat.Equiv.Recip
 import Azurite.AzBigExpFloat.Equiv.Rem
+import Azurite.AzBigExpFloat.Equiv.RisingEncl
 import Azurite.AzBigExpFloat.Equiv.RoundScaled
 import Azurite.AzBigExpFloat.Equiv.RoundToInteger
 import Azurite.AzBigExpFloat.Equiv.Rounding
@@ -3430,6 +3439,20 @@ import Azurite.Texts.DLMF.Chapter12.Section8
 import Azurite.Texts.DLMF.Chapter12.Section9
 import Azurite.Texts.DLMF.Chapter12.Section9Growth
 import Azurite.Texts.DLMF.Chapter12.Section9Sectors
+import Azurite.Texts.DLMF.Chapter13.Section2
+import Azurite.Texts.DLMF.Chapter13.Section2Connection
+import Azurite.Texts.DLMF.Chapter13.Section2Fund
+import Azurite.Texts.DLMF.Chapter13.Section2Infinity
+import Azurite.Texts.DLMF.Chapter13.Section2Laplace
+import Azurite.Texts.DLMF.Chapter13.Section2Large
+import Azurite.Texts.DLMF.Chapter13.Section2LogSer
+import Azurite.Texts.DLMF.Chapter13.Section2Olver
+import Azurite.Texts.DLMF.Chapter13.Section2Origin
+import Azurite.Texts.DLMF.Chapter13.Section2Origin2
+import Azurite.Texts.DLMF.Chapter13.Section2Poly
+import Azurite.Texts.DLMF.Chapter13.Section2U
+import Azurite.Texts.DLMF.Chapter13.Section2Wronskian
+import Azurite.Texts.DLMF.Chapter13.Section2Zero
 import Azurite.Texts.DLMF.Chapter2.Section1
 import Azurite.Texts.DLMF.Chapter2.Section10
 import Azurite.Texts.DLMF.Chapter2.Section10Contour
@@ -7024,6 +7047,7 @@ import Azurite.Theory.Theta.Riemann
 import Azurite.Theory.Theta.Symplectic
 import Azurite.Theory.Theta.ZeroNull
 import Azurite.Theory.Transcendental.BarnesG
+import Azurite.Theory.Transcendental.BarnesGReflect
 import Azurite.Theory.Transcendental.BetaComplex
 import Azurite.Theory.Transcendental.BetaIntDyadic
 import Azurite.Theory.Transcendental.Catalan

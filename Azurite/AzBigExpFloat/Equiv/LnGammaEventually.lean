@@ -22,7 +22,7 @@ tends to `0` as the Ziv level `w` grows, uniformly in the enclosures `X` of `x` 
 width at most `8 · 2^(−w)`.
 
 The ingredients: the size of the shift (`lnGammaShift_le`, `lnGammaShift_ge`,
-`two_pow_shiftExp`), the number of terms (`lnGammaTerms_bounds`, which tends to infinity,
+`two_pow_shiftExp`, `two_pow_gammaShiftExp`), the number of terms (`lnGammaTerms_bounds`, which tends to infinity,
 `lnGammaTerms_tendsto`), polynomially bounded sequences (`PB`, `PB.tendsto`), and
 `lnGammaBracketEncl_width`.
 -/
@@ -64,6 +64,24 @@ theorem shiftExp_le_log2 {w : ℕ} (hw : 4 ≤ w) : lnGammaShiftExp w ≤ w.log2
   have h2 : w < 2 ^ (w.log2 + 1) := Nat.lt_log2_self
   have h3 : 2 ^ lnGammaShiftExp w < 2 ^ (w.log2 + 1) := by omega
   have := (Nat.pow_lt_pow_iff_right (by norm_num : 1 < 2)).mp h3
+  omega
+
+/-- The same for `gammaShiftExp`. -/
+theorem two_pow_gammaShiftExp (k : ℕ) {w : ℕ} (hw : 4 ≤ w) : 2 ^ gammaShiftExp k w ≤ w ∧ w / 4 < 2 ^ gammaShiftExp k w := by
+  unfold gammaShiftExp
+  obtain ⟨m, hm⟩ : ∃ m, m = min (w / 4 + w * w / k) (w / 2) := ⟨_, rfl⟩
+  have h0 : w / 4 ≤ m := by rw [hm]; exact le_min (Nat.le_add_right _ _) (by omega)
+  have h3 : m ≤ w / 2 := by rw [hm]; exact min_le_right _ _
+  rw [← hm]
+  have h1 : 2 ^ m.log2 ≤ m := Nat.log2_self_le (by omega)
+  have h2 : m < 2 ^ (m.log2 + 1) := Nat.lt_log2_self
+  rw [pow_succ] at h2 ⊢
+  omega
+
+theorem gammaShiftExp_le_log2 (k : ℕ) {w : ℕ} (hw : 4 ≤ w) : gammaShiftExp k w ≤ w.log2 := by
+  have h1 := (two_pow_gammaShiftExp k hw).1
+  have h2 : w < 2 ^ (w.log2 + 1) := Nat.lt_log2_self
+  have := (Nat.pow_lt_pow_iff_right (by norm_num : 1 < 2)).mp (h1.trans_lt h2)
   omega
 
 theorem lnGammaTermsGo_spec (w E : ℕ) : ∀ fuel m : ℕ,
@@ -340,29 +358,29 @@ theorem lnW_le {G : ℝ} (hG : 0 ≤ G) {w V : ℕ} (h1 : w ≤ V) (h2 : V ≤ 6
 
 /-! ### The convergence -/
 
-/-- The number of terms of Stirling's series at Ziv level `w`. -/
-def lgTerms (e : AzInt) (w : ℕ) : ℕ :=
-  lnGammaTerms w (max (lnGammaShiftExp w + 1) (if e.sign then e.abs.toNat else 0))
+/-- The number of terms of Stirling's series at Ziv level `w`, for the shift `gammaShiftExp k`. -/
+def lgTerms (k : ℕ) (e : AzInt) (w : ℕ) : ℕ :=
+  lnGammaTerms w (max (gammaShiftExp k w + 1) (if e.sign then e.abs.toNat else 0))
 
 /-- **The width of the bracket of `ln Γ(x)` at Ziv level `w`** (for `w` large enough). -/
 noncomputable def lgEps (xv : ℝ) (e : AzInt) (w : ℕ) : ℝ :=
   lgPoly (2 ^ 42 * (6 * (w : ℝ) + 2 * (xv + 4 * w) + 10) ^ 5)
       (2 ^ 42 * (6 * (w : ℝ) + 2 * (3 + 2 * w * (|Real.log xv| + (xv + w))) + 10) ^ 5)
-      w (lgTerms e w) (xv + 4 * w) (|Real.log (Real.Gamma xv)| + 1) * (1 / 2 : ℝ) ^ w
-    + max ((1 / 2 : ℝ) ^ (w + 16)) (2 * (9 / 10 : ℝ) ^ (2 * lgTerms e w - 1))
+      w (lgTerms 8192 e w) (xv + 4 * w) (|Real.log (Real.Gamma xv)| + 1) * (1 / 2 : ℝ) ^ w
+    + max ((1 / 2 : ℝ) ^ (w + 16)) (2 * (9 / 10 : ℝ) ^ (2 * lgTerms 8192 e w - 1))
 
-theorem lgTerms_le (e : AzInt) (w : ℕ) : 4 ≤ lgTerms e w ∧ lgTerms e w ≤ w / 2 + 4 :=
+theorem lgTerms_le (k : ℕ) (e : AzInt) (w : ℕ) : 4 ≤ lgTerms k e w ∧ lgTerms k e w ≤ w / 2 + 4 :=
   ⟨(lnGammaTerms_bounds w _).1, (lnGammaTerms_bounds w _).2.1⟩
 
-theorem tendsto_lgTerms (e : AzInt) : Tendsto (fun w => 2 * lgTerms e w - 1) atTop atTop := by
+theorem tendsto_lgTerms (k : ℕ) (e : AzInt) : Tendsto (fun w => 2 * lgTerms k e w - 1) atTop atTop := by
   rw [tendsto_atTop]
   intro K
   obtain ⟨W, hW⟩ := lnGammaTerms_tendsto e.abs.toNat (K + 1)
   rw [eventually_atTop]
   refine ⟨max W 4, fun w hw => ?_⟩
   have hw4 : 4 ≤ w := le_trans (le_max_right _ _) hw
-  have hL := shiftExp_le_log2 hw4
-  have hE : max (lnGammaShiftExp w + 1) (if e.sign then e.abs.toNat else 0)
+  have hL := gammaShiftExp_le_log2 k hw4
+  have hE : max (gammaShiftExp k w + 1) (if e.sign then e.abs.toNat else 0)
       ≤ w.log2 + e.abs.toNat + 2 := by
     refine max_le (by omega) ?_
     split_ifs <;> omega
@@ -372,11 +390,11 @@ theorem tendsto_lgTerms (e : AzInt) : Tendsto (fun w => 2 * lgTerms e w - 1) atT
 
 theorem tendsto_lgEps (xv : ℝ) (e : AzInt) : Tendsto (lgEps xv e) atTop (𝓝 0) := by
   have hw : PB fun w : ℕ => (w : ℝ) := PB.natCast
-  have hM : PB fun w : ℕ => ((lgTerms e w : ℕ) : ℝ) := by
+  have hM : PB fun w : ℕ => ((lgTerms 8192 e w : ℕ) : ℝ) := by
     refine (hw.add (PB.const 4)).of_abs_le fun w => ?_
-    have h1 := (lgTerms_le e w).2
-    have h2 : ((lgTerms e w : ℕ) : ℝ) ≤ (w : ℝ) + 4 := by
-      have : lgTerms e w ≤ w + 4 := by omega
+    have h1 := (lgTerms_le 8192 e w).2
+    have h2 : ((lgTerms 8192 e w : ℕ) : ℝ) ≤ (w : ℝ) + 4 := by
+      have : lgTerms 8192 e w ≤ w + 4 := by omega
       exact_mod_cast this
     have h3 : (0 : ℝ) ≤ (w : ℝ) := Nat.cast_nonneg w
     rw [abs_of_nonneg (Nat.cast_nonneg _), abs_of_nonneg (by linarith)]
@@ -391,7 +409,7 @@ theorem tendsto_lgEps (xv : ℝ) (e : AzInt) : Tendsto (lgEps xv e) atTop (𝓝 
     ((((hw.const_mul 6).add (hGQ.const_mul 2)).add (PB.const 10)).pow 5).const_mul _
   have hpoly : PB fun w : ℕ => lgPoly (2 ^ 42 * (6 * (w : ℝ) + 2 * (xv + 4 * w) + 10) ^ 5)
       (2 ^ 42 * (6 * (w : ℝ) + 2 * (3 + 2 * w * (|Real.log xv| + (xv + w))) + 10) ^ 5)
-      w (lgTerms e w) (xv + 4 * w) (|Real.log (Real.Gamma xv)| + 1) := by
+      w (lgTerms 8192 e w) (xv + 4 * w) (|Real.log (Real.Gamma xv)| + 1) := by
     unfold lgPoly
     exact ((((((((hB.pow 2).const_mul 42).add (hB.mul (hpB.add (PB.const 70)))).add
       (hM.mul ((hM.const_mul 104).add (hB.const_mul 4)))).add (hB.const_mul 2)).add
@@ -402,9 +420,9 @@ theorem tendsto_lgEps (xv : ℝ) (e : AzInt) : Tendsto (lgEps xv e) atTop (𝓝 
   have h2 : Tendsto (fun w : ℕ => (1 / 2 : ℝ) ^ (w + 16)) atTop (𝓝 0) :=
     (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)).comp
       (tendsto_add_atTop_nat 16)
-  have h3 : Tendsto (fun w : ℕ => 2 * (9 / 10 : ℝ) ^ (2 * lgTerms e w - 1)) atTop (𝓝 0) := by
+  have h3 : Tendsto (fun w : ℕ => 2 * (9 / 10 : ℝ) ^ (2 * lgTerms 8192 e w - 1)) atTop (𝓝 0) := by
     have := ((tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 9 / 10)
-      (by norm_num)).comp (tendsto_lgTerms e)).const_mul 2
+      (by norm_num)).comp (tendsto_lgTerms 8192 e)).const_mul 2
     simpa using this
   have h4 := h1.add (h2.max h3)
   rw [max_self, add_zero] at h4
@@ -425,12 +443,12 @@ theorem lnGammaBracketEncl_of_small {xv : ℝ} (hxv : 0 < xv) (e : AzInt) {w : �
     (hlam : lam₀ ≤ 8 * (1 / 2 : ℝ) ^ w) :
     AEncl (lnGammaBracketEncl X e w) (Real.log (Real.Gamma xv)) (lgEps xv e w) := by
   set a := e.abs.toNat with ha
-  set L := lnGammaShiftExp w with hL
+  set L := gammaShiftExp 8192 w with hL
   set V := w + 2 * L + 8 + 2 * w.log2 with hV
   set δ := lnGammaShift X.1 e L with hδ
-  set M := lgTerms e w with hM
-  have hLs := two_pow_shiftExp (by omega : 4 ≤ w)
-  have hLlog := shiftExp_le_log2 (by omega : 4 ≤ w)
+  set M := lgTerms 8192 e w with hM
+  have hLs := two_pow_gammaShiftExp 8192 (by omega : 4 ≤ w)
+  have hLlog := gammaShiftExp_le_log2 8192 (by omega : 4 ≤ w)
   rw [← hL] at hLs hLlog
   obtain ⟨hL1, hL2⟩ := hLs
   have hlogw := log2_le_self w
@@ -441,7 +459,7 @@ theorem lnGammaBracketEncl_of_small {xv : ℝ} (hxv : 0 < xv) (e : AzInt) {w : �
     exact ((Nat.pow_lt_pow_iff_right (by norm_num : 1 < 2)).mp h1).le
   have hδle : δ ≤ 2 ^ L := lnGammaShift_le _ _ _
   have hδge : 2 ^ L - 2 ^ a ≤ δ := lnGammaShift_ge _ _ haL
-  have hMs := lgTerms_le e w
+  have hMs := lgTerms_le 8192 e w
   rw [← hM] at hMs
   obtain ⟨hM4, hMle⟩ := hMs
   have hsub : 2 ^ L - 2 ^ a + 2 ^ a = 2 ^ L :=
@@ -449,10 +467,6 @@ theorem lnGammaBracketEncl_of_small {xv : ℝ} (hxv : 0 < xv) (e : AzInt) {w : �
   -- real versions
   have hwR : (64 : ℝ) ≤ w := by exact_mod_cast hw
   have hδw : (δ : ℝ) ≤ w := by exact_mod_cast (by omega : δ ≤ w)
-  have hδhalf : (δ : ℝ) ≤ w / 2 := by
-    have : 2 * δ ≤ w := by omega
-    have : (2 : ℝ) * δ ≤ w := by exact_mod_cast this
-    linarith
   have hδ0 : (0 : ℝ) ≤ δ := Nat.cast_nonneg δ
   have hMR : (M : ℝ) ≤ w / 2 + 4 := by
     have : 2 * M ≤ w + 8 := by omega
@@ -489,7 +503,7 @@ theorem lnGammaBracketEncl_of_small {xv : ℝ} (hxv : 0 < xv) (e : AzInt) {w : �
     rw [hGQ]
     linarith
   have hMd : M = lnGammaTerms w (max (L + 1) (if e.sign then e.abs.toNat else 0)) := rfl
-  have hwidth := lnGammaBracketEncl_width hX h0 e hw (M := M) hL hV hδ hMd (B := B) (GQ := GQ)
+  have hwidth := lnGammaBracketEncl_width hX h0 e hw (M := M) hL hV hδ hMd (by omega) (B := B) (GQ := GQ)
     (Bf := Bf) (by linarith) (by linarith) (by linarith) f1 f2 f3 f4 f5 f6 hGQle
     (by
       rw [lnGammaWidthBound_eq]

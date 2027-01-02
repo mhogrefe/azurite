@@ -9,7 +9,12 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 
 module
 
-public import Azurite.AzBigExpFloat.Equiv.LnGammaBracket
+public import Azurite.AzBigExpFloat.LnGammaBracket
+public import Azurite.AzBigExpFloat.Equiv.DirectedRounding
+public import Azurite.AzBigExpFloat.Equiv.LnEncl
+public import Azurite.AzBigExpFloat.Equiv.PiBracket
+public import Azurite.AzBigExpFloat.Equiv.Compare
+public import Azurite.AzBigExpFloat.Equiv.Constants
 public import Mathlib.Analysis.Complex.ExponentialBounds
 
 @[expose] public section

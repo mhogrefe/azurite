@@ -132,7 +132,7 @@ the sines at level `ws`), for arguments given by enclosures: `A V`, `B V`, `S V`
 `Fs W` give their distances to an integer.  `none` when a piece is missing. -/
 def lnAbsBetaEncl (A B S : Nat → Encl) (ea eb es : AzInt)
     (Fa Fb Fs : Nat → Option (Bool × AzInt × Encl)) (w ws : Nat) : Option (Bool × Encl) :=
-  let L := lnGammaShiftExp w
+  let L := gammaShiftExp 32768 w
   let V := w + 2 * L + 8 + 2 * w.log2
   let pe := fun (e : AzInt) => max (L + 1) (if e.sign then e.abs.toNat else 0)
   let M := max (max (lnGammaTerms w (pe ea)) (lnGammaTerms w (pe eb))) (lnGammaTerms w (pe es))

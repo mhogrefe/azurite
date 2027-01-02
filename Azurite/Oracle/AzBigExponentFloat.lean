@@ -248,6 +248,12 @@ def checkBigExponentFloatTrigamma : String → Verdict :=
 def checkBigExponentFloatTrigammaRational : String → Verdict :=
   withBigExponentFloatNames checkFloatTrigammaRational
 
+def checkBigExponentFloatBarnesG : String → Verdict :=
+  withBigExponentFloatNames checkFloatBarnesG
+
+def checkBigExponentFloatBarnesGRational : String → Verdict :=
+  withBigExponentFloatNames checkFloatBarnesGRational
+
 def checkBigExponentFloatFactorial : String → Verdict :=
   withBigExponentFloatNames checkFloatFactorial
 

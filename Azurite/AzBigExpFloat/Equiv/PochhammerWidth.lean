@@ -151,33 +151,33 @@ theorem lnGammaDiff_conv {U Vv : ℕ → Encl} {u v : ℝ} (hu : 0 < u) (hv : 0 
     (hVv : ∀ V, 64 ≤ V → AEncl (Vv V) v (Kv * (1 / 2 : ℝ) ^ V)) :
     ∃ E lam G : ℕ → ℝ, Tendsto E atTop (𝓝 0) ∧ Tendsto lam atTop (𝓝 0) ∧ PB G ∧
       ∀ᶠ W in atTop, ∃ (t q : Encl) (tv qv : ℝ),
-        lnGammaDiff (U (W + 2 * lnGammaShiftExp W + 8 + 2 * W.log2))
-          (Vv (W + 2 * lnGammaShiftExp W + 8 + 2 * W.log2)) (lnGammaShiftExp W)
-          (W + 2 * lnGammaShiftExp W + 8 + 2 * W.log2)
-          (lnGammaTerms W (lnGammaShiftExp W + 1))
-          (AzNat.tangentNumbers (lnGammaTerms W (lnGammaShiftExp W + 1)))
+        lnGammaDiff (U (W + 2 * gammaShiftExp 32768 W + 8 + 2 * W.log2))
+          (Vv (W + 2 * gammaShiftExp 32768 W + 8 + 2 * W.log2)) (gammaShiftExp 32768 W)
+          (W + 2 * gammaShiftExp 32768 W + 8 + 2 * W.log2)
+          (lnGammaTerms W (gammaShiftExp 32768 W + 1))
+          (AzNat.tangentNumbers (lnGammaTerms W (gammaShiftExp 32768 W + 1)))
           (powerOf2 (-(AzNat.ofNat (W + 16)).toAzInt)) = some (t, q) ∧
         AEncl t tv (E W) ∧ LEncl q qv (lam W) ∧ 0 ≤ lam W ∧ |tv| ≤ G W := by
   obtain ⟨Bu, hBu⟩ := expOf_abs_le_of_lencl hu
   obtain ⟨Bv, hBv⟩ := expOf_abs_le_of_lencl hv
-  have hm : ∀ W, lnGammaTerms W (lnGammaShiftExp W + 1) ≤ W / 2 + 4 := fun W =>
+  have hm : ∀ W, lnGammaTerms W (gammaShiftExp 32768 W + 1) ≤ W / 2 + 4 := fun W =>
     (lnGammaTerms_bounds W _).2.1
-  have hmt : Tendsto (fun W => 2 * lnGammaTerms W (lnGammaShiftExp W + 1) - 1) atTop atTop := by
+  have hmt : Tendsto (fun W => 2 * lnGammaTerms W (gammaShiftExp 32768 W + 1) - 1) atTop atTop := by
     rw [tendsto_atTop]
     intro K
     obtain ⟨W₀, hW₀⟩ := lnGammaTerms_tendsto 0 (K + 1)
     filter_upwards [eventually_ge_atTop (max W₀ 4)] with W hW
     have h4 : 4 ≤ W := le_trans (le_max_right _ _) hW
-    have := hW₀ W (le_trans (le_max_left _ _) hW) (lnGammaShiftExp W + 1)
-      (by have := shiftExp_le_log2 h4; omega)
+    have := hW₀ W (le_trans (le_max_left _ _) hW) (gammaShiftExp 32768 W + 1)
+      (by have := gammaShiftExp_le_log2 32768 h4; omega)
     omega
   have hEu := tendsto_pcEps u hm hmt
   have hEv := tendsto_pcEps v hm hmt
   have hG : PB fun W => pochG u W + pochG v W := (pb_pochG u).add (pb_pochG v)
   have hpow : Tendsto (fun w : ℕ => (1 / 2 : ℝ) ^ w) atTop (𝓝 0) :=
     tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
-  have hE : Tendsto (fun W : ℕ => pcEps u (lnGammaTerms W (lnGammaShiftExp W + 1)) W
-      + pcEps v (lnGammaTerms W (lnGammaShiftExp W + 1)) W
+  have hE : Tendsto (fun W : ℕ => pcEps u (lnGammaTerms W (gammaShiftExp 32768 W + 1)) W
+      + pcEps v (lnGammaTerms W (gammaShiftExp 32768 W + 1)) W
       + 4 * (pochG u W + pochG v W + 1) * (1 / 2 : ℝ) ^ W) atTop (𝓝 0) := by
     have := (hEu.add hEv).add ((hG.add (PB.const 1)).const_mul 4).tendsto
     rwa [add_zero, add_zero] at this
@@ -193,14 +193,14 @@ theorem lnGammaDiff_conv {U Vv : ℕ → Encl} {u v : ℝ} (hu : 0 < u) (hv : 0 
     hEu.eventually (ge_mem_nhds (by norm_num : (0 : ℝ) < 3 / 8)),
     hEv.eventually (ge_mem_nhds (by norm_num : (0 : ℝ) < 3 / 8))]
     with W hW hWu hWv hKu hKv hsu hsv
-  obtain ⟨L, hL⟩ : ∃ L : ℕ, L = lnGammaShiftExp W := ⟨_, rfl⟩
-  obtain ⟨M, hM⟩ : ∃ M : ℕ, M = lnGammaTerms W (lnGammaShiftExp W + 1) := ⟨_, rfl⟩
+  obtain ⟨L, hL⟩ : ∃ L : ℕ, L = gammaShiftExp 32768 W := ⟨_, rfl⟩
+  obtain ⟨M, hM⟩ : ∃ M : ℕ, M = lnGammaTerms W (gammaShiftExp 32768 W + 1) := ⟨_, rfl⟩
   rw [← hM] at hsu hsv ⊢
   have hM4 : 4 ≤ M := by rw [hM]; exact (lnGammaTerms_bounds W _).1
   have hMle : M ≤ W / 2 + 4 := by rw [hM]; exact hm W
-  have hVW : W + W.log2 ≤ W + 2 * lnGammaShiftExp W + 8 + 2 * W.log2 := by omega
-  have hV64 : 64 ≤ W + 2 * lnGammaShiftExp W + 8 + 2 * W.log2 := by omega
-  obtain ⟨V, hV⟩ : ∃ V : ℕ, V = W + 2 * lnGammaShiftExp W + 8 + 2 * W.log2 := ⟨_, rfl⟩
+  have hVW : W + W.log2 ≤ W + 2 * gammaShiftExp 32768 W + 8 + 2 * W.log2 := by omega
+  have hV64 : 64 ≤ W + 2 * gammaShiftExp 32768 W + 8 + 2 * W.log2 := by omega
+  obtain ⟨V, hV⟩ : ∃ V : ℕ, V = W + 2 * gammaShiftExp 32768 W + 8 + 2 * W.log2 := ⟨_, rfl⟩
   rw [← hV] at hVW hV64 ⊢
   have : NeZero V := ⟨by omega⟩
   have hu8 : (1 / 2 : ℝ) ^ V ≤ 1 / 8 := half_pow_le_eighth (by omega)
@@ -245,15 +245,15 @@ theorem lnGammaDiff_conv {U Vv : ℕ → Encl} {u v : ℝ} (hu : 0 < u) (hv : 0 
   have hval : gu - 1 / 2 * Real.log (2 * Real.pi) - (gv - 1 / 2 * Real.log (2 * Real.pi))
       = gu - gv := by ring
   have hmul := mul_le_mul_of_nonneg_left hVleW (by linarith : 0 ≤ 4 * (pochG u W + pochG v W + 1))
-  have heq : lnGammaDiff (U V) (Vv V) (lnGammaShiftExp W) V M (AzNat.tangentNumbers M)
+  have heq : lnGammaDiff (U V) (Vv V) (gammaShiftExp 32768 W) V M (AzNat.tangentNumbers M)
       (powerOf2 (-(AzNat.ofNat (W + 16)).toAzInt))
-      = some (Encl.sub V (stirlingShifted (U V) (expOf (U V).2) (lnGammaShiftExp W) V M
+      = some (Encl.sub V (stirlingShifted (U V) (expOf (U V).2) (gammaShiftExp 32768 W) V M
           (AzNat.tangentNumbers M) (powerOf2 (-(AzNat.ofNat (W + 16)).toAzInt))).1
-          (stirlingShifted (Vv V) (expOf (Vv V).2) (lnGammaShiftExp W) V M
+          (stirlingShifted (Vv V) (expOf (Vv V).2) (gammaShiftExp 32768 W) V M
           (AzNat.tangentNumbers M) (powerOf2 (-(AzNat.ofNat (W + 16)).toAzInt))).1,
-        Encl.div V (stirlingShifted (Vv V) (expOf (Vv V).2) (lnGammaShiftExp W) V M
+        Encl.div V (stirlingShifted (Vv V) (expOf (Vv V).2) (gammaShiftExp 32768 W) V M
           (AzNat.tangentNumbers M) (powerOf2 (-(AzNat.ofNat (W + 16)).toAzInt))).2
-          (stirlingShifted (U V) (expOf (U V).2) (lnGammaShiftExp W) V M
+          (stirlingShifted (U V) (expOf (U V).2) (gammaShiftExp 32768 W) V M
           (AzNat.tangentNumbers M) (powerOf2 (-(AzNat.ofNat (W + 16)).toAzInt))).2) := by
     unfold lnGammaDiff
     rw [hc1, hc2]
@@ -274,11 +274,11 @@ theorem risingPiece_conv (m : ℕ) {U Vv : ℕ → Encl} {u v : ℝ} (hm : m ≠
     ∃ E lam G : ℕ → ℝ, Tendsto E atTop (𝓝 0) ∧ Tendsto lam atTop (𝓝 0) ∧ PB G ∧
       ∀ᶠ W in atTop, ∃ (t q : Encl) (tv qv : ℝ),
         (if m = 0 then some (Encl.exact zero, Encl.exact one)
-          else lnGammaDiff (U (W + 2 * lnGammaShiftExp W + 8 + 2 * W.log2))
-            (Vv (W + 2 * lnGammaShiftExp W + 8 + 2 * W.log2)) (lnGammaShiftExp W)
-            (W + 2 * lnGammaShiftExp W + 8 + 2 * W.log2)
-            (lnGammaTerms W (lnGammaShiftExp W + 1))
-            (AzNat.tangentNumbers (lnGammaTerms W (lnGammaShiftExp W + 1)))
+          else lnGammaDiff (U (W + 2 * gammaShiftExp 32768 W + 8 + 2 * W.log2))
+            (Vv (W + 2 * gammaShiftExp 32768 W + 8 + 2 * W.log2)) (gammaShiftExp 32768 W)
+            (W + 2 * gammaShiftExp 32768 W + 8 + 2 * W.log2)
+            (lnGammaTerms W (gammaShiftExp 32768 W + 1))
+            (AzNat.tangentNumbers (lnGammaTerms W (gammaShiftExp 32768 W + 1)))
             (powerOf2 (-(AzNat.ofNat (W + 16)).toAzInt))) = some (t, q) ∧
         AEncl t tv (E W) ∧ LEncl q qv (lam W) ∧ 0 ≤ lam W ∧ |tv| ≤ G W := by
   by_cases h0 : m = 0
@@ -359,7 +359,7 @@ theorem pochCoreOf_coreConv {X : ℕ → Encl} {xv K : ℝ}
   obtain ⟨t₁, q₁, tv₁, qv₁, hp₁, hA₁, hL₁, hl₁0, hg₁⟩ := h1
   obtain ⟨t₂, q₂, tv₂, qv₂, hp₂, hA₂, hL₂, hl₂0, hg₂⟩ := h2
   obtain ⟨V, hV⟩ : ∃ V : ℕ,
-      V = w + bits + 2 * lnGammaShiftExp (w + bits) + 8 + 2 * (w + bits).log2 := ⟨_, rfl⟩
+      V = w + bits + 2 * gammaShiftExp 32768 (w + bits) + 8 + 2 * (w + bits).log2 := ⟨_, rfl⟩
   have hVw : w + bits ≤ V := by omega
   have : NeZero V := ⟨by omega⟩
   have hu8 : (1 / 2 : ℝ) ^ V ≤ 1 / 8 := half_pow_le_eighth (by omega)

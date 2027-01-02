@@ -9606,8 +9606,7 @@ the pair of the exact value and the sign `true`.
 
 * *Convergence* (`Equiv/PolygammaWidth.lean`).  The asymptotic series is an instance of a
   generic loop: `altSumLoop` with its width `altSumLoop_width`
-  (`Equiv/AltSeriesWidth.lean`, the loop of `ln Γ` with the term as a parameter;
-  `polySumLoop_eq`).  New pieces: `LEncl.powBin` (powers by repeated squaring),
+  (`Equiv/AltSeries.lean` since 2027-01-01, the loop of `ln Γ` with the term as a parameter).  New pieces: `LEncl.powBin` (powers by repeated squaring),
   `AEncl.mulPos` (the signed product), `polyTermEncl_width`, `polyStirlingEncl_width`;
   the shift sum, computed once rounded down and scaled, by a ratio invariant between its
   lower and upper sums (`polyShiftLoop_ratio`, `polyShiftSum_width`); the sizes at level `w`
@@ -9929,6 +9928,40 @@ the specification is against `DLMF.glaisherA` (§5.17, where it is Glaisher's co
   | the table of tangent numbers | 0.02 | 0.06 | 1.2 | 41 | 602 |
   | table and terms | 0.09 | 0.30 | 3.3 | 84 | 1008 |
 
+* **Perf 4 (DONE 2027-01-01, from a note of the Malachite project): one exponential, no logarithm.**
+  The expansion is taken at `n = 2^m` (`hyperLog`), so `ln n = m ln 2`.  With `H = ∏_{k<n} k^k` and
+  `H / 2^e` in `[1, 2)`, `A = (H / 2^e) exp v`, `v = n²/4 − (6m(n² − n) + m − 12e)/12 · ln 2 − S`, and
+  `|v| < 1/2` (`glaisherKinkelinParts`, `hyper_mul_exp`).  The note has `exp (n²/4 − S)` and a root of a
+  power of `2`; here both are in `v`, so the exponential is of a small number.
+  - **The product** (`hyperLow`): `∏_a L_a^a = (∏_a (L_{2a}L_{2a+1})^a)² ∏_a L_{2a+1}`, `2n` products,
+    nearly all short: exact natural numbers in the first levels, then floats, exact up to `V` bits and
+    rounded down above (`mulLow`).  Tried first: the product of the `P_i` (the `k` with bit `i` set) as
+    exact integers, as in the note; it is a little faster at 53 bits but it grows like `n²`
+    (211 ms against 43 ms at `n = 32768`, 10000 bits).
+  - **The parameters**: `n` the least power of `2` above `w`, above `4w` from `w = 2048` on; `w/13 + 3`,
+    resp. `w/18 + 3` terms.  Measured totals at `n > cw`, `c = 1, 2, 4, 8, 16`: 3.98 / 4.29 / 5.42 / 8.35 /
+    14.4 ms at 1000 bits, 803 / 617 / 503 / 537 / 707 ms at 10000.
+  - **Proofs** (`Equiv/GlaisherKinkelin.lean`): `hyperLow_llow`, `hyperSum_aencl`, `hyper_scaling`,
+    `hyper_identity`; the widths by the calculus of `Equiv/EnclGeom.lean` (`hyperFst_lw`, `hyperSnd_tw`),
+    in place of the explicit `glaisherDelta`.  Removed: `glaisherProdLo`, `glaisherProd`, `glaisherDelta` and
+    what belonged to them.
+  - The Barnes `G`-function takes `ln A = ln (H / 2^e) + v` from the same parts
+    (`glaisherKinkelinLnEnclWith`), on its own table.
+  - Checked against mpmath: 16 precisions from 1 to 1500 bits, `Floor`, `Ceiling`, `Nearest`, with the
+    comparison tags.
+  - Timings (2027-01-01, ms at 53 / 200 / 1000 / 4000 / 10000 bits; the machine was busy, so they are rough):
+
+  | | 53 | 200 | 1000 | 4000 | 10000 |
+  |---|---|---|---|---|---|
+  | `glaisherKinkelin` (before) | 0.59 | 1.19 | 7.9 | 154 | 1657 |
+  | `glaisherKinkelin` (after) | 0.31 | 0.62 | 4.0 | 59 | 582 |
+  | `: products` (after) | 0.05 | 0.08 | 0.7 | 11 | 110 |
+  | `: table` (after) | 0.01 | 0.05 | 0.9 | 13 | 210 |
+  | `: terms`, with the table (after) | 0.08 | 0.27 | 2.4 | 51 | 457 |
+
+  The note also suggests a smaller cutoff for `gammaSpecialFast?` at low precision; not changed, ours
+  (`8p + 2048`) was measured.
+
   From the first version: −22 % at 53 bits, −44 % at 1000, −61 % at 10000.
 * **Not done.**  (a) The table is still 36 % at 10000 bits.  The fused pass is at one boxed
   limb and two wide products a limb, so what is left is less work, not a faster pass: (i) a
@@ -10061,7 +10094,7 @@ User request: "implement the Barnes G function".  `barnesGPrecRound x p mode`, `
   `barnesGPrecRound_eq_or`.  The arithmetic nature of `G` at non-integers is unknown (even
   `G(1/2)`, which is `A^(−3/2)` times known numbers), so the fuel stays.
 * **Limits.**  (a) Negative `x`: `N ≈ |x| + n`, cost linear in `|x|`; no reflection formula in
-  elementary functions (it needs the Clausen integral).  (b) Cost: `ln A` is recomputed at
+  elementary functions (it needs the Clausen integral) — but see Perf 2 below.  (b) Cost: `ln A` is recomputed at
   every call (its products and series), plus `2N` enclosure products and two series — about
   2.5 constants by the count of operations; to be measured.  Sharing the products with the
   constant (anchor at an integer) and one-sided products as in Perf 2 of the constant are the
@@ -10118,6 +10151,35 @@ User request: "implement the Barnes G function".  `barnesGPrecRound x p mode`, `
   11 to 6.2 ms at 1000 bits and from 200 to 105 at 4000 — halved, not quartered: the
   logarithm of `P` and the additions stay, and `W S` is a full product.  The shared table
   saved 0.9 ms at 1000 bits and 42 ms at 4000 (`G(5001/2)`).  Now about 2.4 constants.
+* **Perf 2 (DONE 2027-01-01, from a note of the Malachite project).**  Supersedes the limits (a)–(c)
+  above.  (a) **Series combined**: Stirling's series is put into the expansion at `y = x + N − 1`
+  (`log_barnesGR_shift`), and the two sums `μ(y)`, `ν(y)` share the list of the terms `q_k`
+  (`barnesQList`; `ν` has `q_{k+1}/(2k)`).  Three logarithms in place of five: `ln y`, `ln 2π`, and
+  `ln (P / (H/2^e))` with the constant in its parts.  (The note has two, with `P` and `A` outside the
+  exponential; the third one is the price of a bracket in the logarithm, which the `ln G` functions
+  need.)  (b) **The product of a short argument** `x = a/D` by pairs, as for the constant
+  (`barnesProdNum`), with a larger shift (`hyperLog`, `hyperTerms`).  A float counts as short by its
+  value, not by its precision.  (c) **Reflection** for `x = u − m`, `m > w + 200`:
+  `|G(x)| = G(2 − x) G(u)/G(2 − u) (sin(πu)/π)^m` (`barnesGR_reflect`, `barnesGR_sign`).  At a fixed `x` it
+  is used at small levels only, so the proof of convergence concerns the direct bracket.  (d) **Tiny
+  arguments** by the test of `1/Γ` (`barnesGR_near_zero`: `x < G(x) < x + x²`).
+  The convergence proof has one new generic piece, `altTable_aw` (an alternating sum on a table of
+  terms).  Checked against mpmath: 675 results, 15 arguments, precisions 1–300, three modes, `G` and
+  `ln |G|`, floats and rationals.
+* **Timings after Perf 2** (2027-01-01, ms; busy machine, rough.  Before: 2026-11-20, 2026-11-23):
+
+  | bits | 53 | 200 | 1000 | 4000 |
+  |---|---|---|---|---|
+  | `G(1/2)` | 0.94 (1.60) | 1.70 (3.05) | 9.4 (19.8) | 112 (387) |
+  | `G(1/3)`, float of full precision | 1.01 | 2.22 | 14.0 | 260 |
+  | `G(1/3)`, rational | 0.92 (1.54) | 1.70 (3.20) | 9.4 (20.9) | 127 (388) |
+  | `G(−41/2)` | 1.05 (1.53) | 1.91 (3.01) | 10.1 (20.5) | 112 (391) |
+  | `G(−1000000000001/2)` | 2.7 | 4.4 | 23 | 216 |
+  | `G(3·2^−1000000)` | 0.004 | 0.003 | 0.005 | 0.011 |
+  | `ln |G(1/2)|` | 1.5 | 4.7 | 12.8 | 119 |
+
+  Lower precision for the smaller terms of the series: done the same day, see “The series and the
+  rising product of the `Γ` family” at the end of this file.
 * **The rational argument (2026-11-22, user request, TIMED 2026-11-23).**
   `barnesGRatPrecRound q p mode`,
   `barnesGRat q p`, `barnesGRatPrecRoundFuel` (`AzBigExpFloat/BarnesGRat.lean`).  The bracket was
@@ -11330,3 +11392,55 @@ exactly and rounded once (`ratNearEncl`, `gammaRatLead`, `betaRatLead`, `betaRat
 
 **Left.** `ln B` next to `(1, 1)`. With exponents near `−10^30`: the complex `B` of a tiny argument and a complex one that has a tiny part itself, like
 `2^(−10^30)(1 + i)` and `½ + 2^(−10^30)i` (needs the second-order term for a complex `c`).
+
+## The series and the rising product of the `Γ` family (2027-01-01, user request)
+
+**Where the time went** (`ln Γ(1/3)`, prototype measurements, ms at levels `w = 1024` / `4096`): the rising product
+`x (x + 1) ⋯ (x + δ − 1)` 4.3 / 100, Stirling's series 1.9 / 45, the tangent numbers 1.4 / 67, all 9.0 / 234.
+
+* **Terms of decreasing precision** (an idea of the Malachite project).  A term of size `2^(−e)` needs `e` bits less than
+  the sum for the same absolute error.  `altSumLoop` makes the term `k + 1`, and the power of `1/y` in it, at
+  `V + 8 − e` bits (at least `lg V + 32`), `e` from the exponent of the term `k` (`seriesPrec`): no estimate of the
+  next term is needed, as the terms decrease.  The loops of `ln Γ`, `ψ`, `ψ⁽ⁿ⁾` and the Glaisher–Kinkelin constant are now this
+  one loop; the Barnes `G` makes the same terms as a list (`barnesQList`) and sums it twice (`altTableLoop`).
+  Proof (`Equiv/AltSeries.lean`): soundness does not depend on the precisions.  For the width, the relative width `λ_k`
+  of the power grows, but `t_k λ_k` stays below what it would be at precision `V` (`SeriesState`), because
+  `t_{k+1} ≤ t_k`.  That is `36 a_{k+1} ≤ 2k (2k − 1) a_k`, from `ζ(2k + 2) ≤ ζ(2k)` (`stirlingCoeffT_succ_le`), for
+  `k ≤ 2.7 y` (`stirlingTerm_succ_le`, `polyT_succ_le`, `glaisherTau_succ_le`).  The bounds of the widths, and so
+  everything after them, did not change.
+* **The rising product in groups** (`risingEncl`, `Equiv/RisingEncl.lean`).  `(x + j)(x + δ − 1 − j) = z + j (δ − 1 − j)` with one
+  `z = x (x + δ − 1)`; the product of `m` such factors is a polynomial of degree `m` in `z` with short integer coefficients.
+  With the powers `z, …, z^m` kept, a group costs one multiplication of two long numbers and `m` of a long by a short one,
+  in place of `2m` long ones.  `m = 4`, `8`, `16` (`risingGroupSize`, from 600 and 3000 bits).  All the terms are positive, so the
+  relative widths do not grow.  One more bit of precision keeps the old bound of the width, `i (λ₀ + 12u)`.
+* What is left at high precision is the table of tangent numbers (67 of about 113 ms at `w = 4096`).
+
+**Timings** (`az_float_families`, the two programs in turn, twice; ms, before → after; other work on the machine):
+
+| bits | 200 | 1000 | 4000 |
+|---|---|---|---|
+| `lnGamma 1/3` | 0.97 → 0.87 | 8.5 → 5.7 | 242 → 175 |
+| `beta (1/3) (5/2)` | 2.5 → 2.2 | 21.3 → 13.7 | 454 → 254 |
+| `digamma 1/3` | 0.81 → 0.80 | 8.1 → 7.4 | 227 → 195 |
+| `barnesG 1/2` | 1.69 → 1.64 | 9.4 → 8.2 | 110 → 79 |
+| `barnesG 1/3` (full precision) | 2.2 → 2.1 | 13.9 → 12.7 | 256 → 216 |
+| `glaisherKinkelin` | 0.63 → 0.61 | 4.1 → 3.7 | 54 → 40 |
+
+At 53 bits there is no clear difference.  `ψ` and `ψ⁽ⁿ⁾` have a sum of reciprocals in place of the rising product, and gain
+from the series only.  Checked against mpmath: 505 results (`ln Γ`, `Γ`, `ψ`, `ψ‴`, `B` at ten arguments, `A`; 1–3000 bits).
+
+**The shift (2027-01-02, user request).**  The threshold `2^L ∈ (w/4, w/2]` (`lnGammaShiftExp`) was measured when the product was
+slow.  Now, and for large `w` in any case, a larger one pays: the series and the tangent numbers grow faster with `w` than the
+shift does.  `gammaShiftExp k w` takes `2^L ∈ (m, 2m]`, `m = min (w/4 + w²/k) (w/2)`, so that `2^L ≤ w`.  `k` from measurements of
+both choices at 25 levels from 88 to 8190: `8192` for `ln Γ` (and `Γ`), `32768` for `ψ` (its shift takes
+divisions), `B` and the Pochhammer functions (several values share a table).  The polygamma functions (`n = 2` measured) gain
+nothing and keep `lnGammaShiftExp`; so do the complex functions, whose convergence proof has `3^δ 2^(−w) → 0` and needs `δ ≤ w/2`.
+At `w = 8190`: `ln Γ` 1532 → 685 ms, `ψ` 1708 → 997, `B` 1926 → 1051.  For `ln Γ` a shift `2^L` up to `2w` would gain 10–20 % more
+from `w ≈ 4000` on; not done, as the proofs use `δ ≤ w`.
+
+| bits | 440 | 1000 | 2000 | 4000 |
+|---|---|---|---|---|
+| `lnGamma 1/3` | 1.94 → 1.78 | 5.7 → 5.6 | 33.5 → 20.8 | 172 → 102 |
+| `gamma 1/3` | 2.16 → 2.12 | 6.3 → 6.3 | 34.6 → 22.4 | 174 → 106 |
+| `beta (1/3) (5/2)` | 4.4 → 4.4 | 13.2 → 13.3 | 53.7 → 43.6 | 247 → 183 |
+| `digamma 1/3` | 1.92 → 1.88 | 7.4 → 7.2 | 36.1 → 28.7 | 189 → 148 |

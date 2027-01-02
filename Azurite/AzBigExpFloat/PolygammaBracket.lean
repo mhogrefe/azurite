@@ -29,7 +29,7 @@ argument `y = x + δ`, as for `ψ` (`AzBigExpFloat/DigammaBracket.lean`):
 
 `c_k = T_k / (4^(2k) − 2^(2k))` with the tangent numbers, the remainder `r` between `0` and
 the first omitted term (`polyNu_eq_sum_add`, `Theory/Transcendental/PolygammaStirling.lean`).  The
-terms are those of `ψ` times a rising factorial, so the loop `polySumLoop` is `psiSumLoop`
+terms are those of `ψ` times a rising factorial, so `polySumLoop` is `psiSumLoop`
 with another term.  The shift sum is taken once, rounded down, and its upper end is that sum
 times a factor just above `1` (`polyShiftSum`, as `harmonicEncl` does for `ψ`).  The ratio of consecutive terms is `(2k+n)(2k+n+1)/(2πy)²`: against `ψ`
 the argument has to grow by the factor `1 + n/(2M)` for the same `M` terms (`polyShift`).
@@ -77,22 +77,9 @@ def polyTermEncl (V : Nat) (T : Array AzNat) (n k : Nat) (p : Encl) : Encl :=
     (Encl.exact (ofAzNat (AzNat.factorialQuotient (2 * k + n - 1) (2 * k - 1))))
 
 /-- The sum of the scaled series from the term `k` on: `p` encloses `y^(−2k)`, `acc` the terms
-before `k`, `inv2` encloses `y^(−2)`.  A term below `tol`, or the last one of the table, is
-not added: the remainder lies between `0` and it, with its sign `(−1)^(k+1)`. -/
-def polySumLoop (V : Nat) (T : Array AzNat) (n : Nat) (inv2 : Encl) (tol : AzBigExpFloat) :
-    Nat → Nat → Encl → Encl → Encl
-  | 0, k, p, acc =>
-    let τ := polyTermEncl V T n k p
-    if k % 2 = 1 then (acc.1, (addPrecRound acc.2 τ.2 V .Ceiling).1)
-    else ((subPrecRound acc.1 τ.2 V .Floor).1, acc.2)
-  | fuel + 1, k, p, acc =>
-    let τ := polyTermEncl V T n k p
-    if le τ.2 tol then
-      if k % 2 = 1 then (acc.1, (addPrecRound acc.2 τ.2 V .Ceiling).1)
-      else ((subPrecRound acc.1 τ.2 V .Floor).1, acc.2)
-    else
-      polySumLoop V T n inv2 tol fuel (k + 1) (Encl.mul V p inv2)
-        (if k % 2 = 1 then Encl.add V acc τ else Encl.sub V acc τ)
+before `k`, `inv2` encloses `y^(−2)`. -/
+def polySumLoop (V : Nat) (T : Array AzNat) (n : Nat) (inv2 : Encl) (tol : AzBigExpFloat) (fuel k : Nat) (p acc : Encl) : Encl :=
+  altSumLoop V (fun W => polyTermEncl W T n) inv2 tol fuel (V + 8) k p acc
 
 /-- The enclosure of `H(y) = (−1)ⁿ⁺¹ ψ⁽ⁿ⁾(y)` for `y > 0` from an enclosure `Y` of `y` with a
 positive lower end, with `M ≥ 1` tangent numbers. -/

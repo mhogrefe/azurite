@@ -96,23 +96,23 @@ theorem stirlingShifted_width {xv : ℝ} (hxv : 0 < xv) (e : AzInt) {w : ℕ}
     {X : Encl} {lam₀ : ℝ} (hX : LEncl X xv lam₀) (h0 : 0 ≤ lam₀)
     (hlam : lam₀ ≤ 8 * (1 / 2 : ℝ) ^ w) :
     ∃ g P : ℝ,
-      AEncl (stirlingShifted X e (lnGammaShiftExp w)
-        (w + 2 * lnGammaShiftExp w + 8 + 2 * w.log2) M (AzNat.tangentNumbers M)
+      AEncl (stirlingShifted X e (gammaShiftExp 32768 w)
+        (w + 2 * gammaShiftExp 32768 w + 8 + 2 * w.log2) M (AzNat.tangentNumbers M)
         (powerOf2 (-(AzNat.ofNat (w + 16)).toAzInt))).1
         (g - 1 / 2 * Real.log (2 * Real.pi)) (pcEps xv M w) ∧
-      LEncl (stirlingShifted X e (lnGammaShiftExp w)
-        (w + 2 * lnGammaShiftExp w + 8 + 2 * w.log2) M (AzNat.tangentNumbers M)
+      LEncl (stirlingShifted X e (gammaShiftExp 32768 w)
+        (w + 2 * gammaShiftExp 32768 w + 8 + 2 * w.log2) M (AzNat.tangentNumbers M)
         (powerOf2 (-(AzNat.ofNat (w + 16)).toAzInt))).2 P (20 * w * (1 / 2 : ℝ) ^ w) ∧
       |g| ≤ |Real.log (Real.Gamma xv)| + w * (|Real.log xv| + (xv + w)) ∧
       |Real.log P| ≤ w * (|Real.log xv| + (xv + w)) := by
   set a := e.abs.toNat with ha
-  set L := lnGammaShiftExp w with hL
+  set L := gammaShiftExp 32768 w with hL
   set V := w + 2 * L + 8 + 2 * w.log2 with hV
   unfold stirlingShifted
   dsimp only
   set δ := lnGammaShift X.1 e L with hδ
-  have hLs := two_pow_shiftExp (by omega : 4 ≤ w)
-  have hLlog := shiftExp_le_log2 (by omega : 4 ≤ w)
+  have hLs := two_pow_gammaShiftExp 32768 (by omega : 4 ≤ w)
+  have hLlog := gammaShiftExp_le_log2 32768 (by omega : 4 ≤ w)
   rw [← hL] at hLs hLlog
   obtain ⟨hL1, hL2⟩ := hLs
   have hlogw := log2_le_self w
@@ -163,7 +163,7 @@ theorem stirlingShifted_width {xv : ℝ} (hxv : 0 < xv) (e : AzInt) {w : ℕ}
   have hY : LEncl (Encl.add V X (Encl.nat δ)) (xv + δ) (lam₀ + 6 * (1 / 2 : ℝ) ^ V) :=
     hX.add_exact (w := V) (b := Encl.nat δ) hu8 h0 (toVal_ofAzNat_ofNat δ)
       (toVal_ofAzNat_ofNat δ) hδ0
-  have hS := lnGammaStirlingEncl_width' hV64 (by omega : 1 ≤ M) hY (by positivity)
+  have hS := lnGammaStirlingEncl_width' hV64 (by omega : 1 ≤ M) (by omega) hY (by positivity)
     (by linarith) (by linarith) (toVal_lnGammaTol w) (B := B) (by linarith) (by linarith)
     f1 f2 f3 f4 f5
   have hP := risingEncl_width (V := V) hu8 hX h0 δ
@@ -218,15 +218,15 @@ theorem lnGammaPiece_pos_width {xv : ℝ} (hxv : 0 < xv) (e : AzInt) {w : ℕ}
     {X : Encl} {lam₀ : ℝ} (hX : LEncl X xv lam₀) (h0 : 0 ≤ lam₀)
     (hlam : lam₀ ≤ 8 * (1 / 2 : ℝ) ^ w) (F : Unit → Option (Bool × AzInt × Encl)) (ws : ℕ) :
     ∃ (t q : Encl) (tv qv : ℝ),
-      lnGammaPiece X e F (Encl.pi (w + 2 * lnGammaShiftExp w + 8 + 2 * w.log2))
-        (lnGammaShiftExp w) (w + 2 * lnGammaShiftExp w + 8 + 2 * w.log2) M
+      lnGammaPiece X e F (Encl.pi (w + 2 * gammaShiftExp 32768 w + 8 + 2 * w.log2))
+        (gammaShiftExp 32768 w) (w + 2 * gammaShiftExp 32768 w + 8 + 2 * w.log2) M
         (AzNat.tangentNumbers M) (powerOf2 (-(AzNat.ofNat (w + 16)).toAzInt)) ws
         = some (false, t, q) ∧
       AEncl t tv (pcEps xv M w) ∧ LEncl q qv (41 * w * (1 / 2 : ℝ) ^ w + 2 * 0) ∧
       |tv| ≤ pcG xv 0 w ∧ |Real.log qv| ≤ pcG xv 0 w := by
   obtain ⟨g, P, hS, hP, hg, hlP⟩ :=
     stirlingShifted_width hxv e hw hwa hM4 hMle hsmall hX h0 hlam
-  set L := lnGammaShiftExp w with hL
+  set L := gammaShiftExp 32768 w with hL
   set V := w + 2 * L + 8 + 2 * w.log2 with hV
   have hV64 : 64 ≤ V := by omega
   have : NeZero V := ⟨by omega⟩
@@ -284,22 +284,22 @@ theorem lnGammaPiece_neg_width {x₁ : ℝ} (hx₁ : 0 < x₁) (e : AzInt) {w : 
     (hwa : 64 * (2 ^ ((if e.sign then e else 0) + 1).abs.toNat + 1) ≤ w) {M : ℕ}
     (hM4 : 4 ≤ M) (hMle : M ≤ w / 2 + 4) (hsmall : pcEps x₁ M w ≤ 3 / 8)
     {X : Encl} (hX1 : lt zero X.1 = false) (hX2 : lt X.2 zero = true) {lam₀ : ℝ}
-    (hX₁ : LEncl (Encl.sub (w + 2 * lnGammaShiftExp w + 8 + 2 * w.log2) (Encl.exact one) X)
+    (hX₁ : LEncl (Encl.sub (w + 2 * gammaShiftExp 32768 w + 8 + 2 * w.log2) (Encl.exact one) X)
       x₁ lam₀) (h0 : 0 ≤ lam₀) (hlam : lam₀ ≤ 8 * (1 / 2 : ℝ) ^ w)
     {F : Unit → Option (Bool × AzInt × Encl)} {ws : ℕ} {neg : Bool} {Sn : Encl}
     {s lamS : ℝ}
     (hF : ((F ()).bind fun t => gammaSinOfFrac t.1 t.2.1 t.2.2 (ws + 16) ws) = some (neg, Sn))
     (hSn : LEncl Sn s lamS) :
     ∃ (t q : Encl) (tv qv : ℝ),
-      lnGammaPiece X e F (Encl.pi (w + 2 * lnGammaShiftExp w + 8 + 2 * w.log2))
-        (lnGammaShiftExp w) (w + 2 * lnGammaShiftExp w + 8 + 2 * w.log2) M
+      lnGammaPiece X e F (Encl.pi (w + 2 * gammaShiftExp 32768 w + 8 + 2 * w.log2))
+        (gammaShiftExp 32768 w) (w + 2 * gammaShiftExp 32768 w + 8 + 2 * w.log2) M
         (AzNat.tangentNumbers M) (powerOf2 (-(AzNat.ofNat (w + 16)).toAzInt)) ws
         = some (neg, t, q) ∧
       AEncl t tv (pcEps x₁ M w) ∧ LEncl q qv (41 * w * (1 / 2 : ℝ) ^ w + 2 * lamS) ∧
       |tv| ≤ pcG x₁ (2 * |Real.log s|) w ∧ |Real.log qv| ≤ pcG x₁ (2 * |Real.log s|) w := by
   obtain ⟨g, P, hS, hP, hg, hlP⟩ :=
     stirlingShifted_width hx₁ ((if e.sign then e else 0) + 1) hw hwa hM4 hMle hsmall hX₁ h0 hlam
-  set L := lnGammaShiftExp w with hL
+  set L := gammaShiftExp 32768 w with hL
   set V := w + 2 * L + 8 + 2 * w.log2 with hV
   have hV64 : 64 ≤ V := by omega
   have : NeZero V := ⟨by omega⟩
@@ -638,9 +638,9 @@ def ArgConv (X : ℕ → Encl) (F : ℕ → Option (Bool × AzInt × Encl)) (v :
 terms. -/
 def pieceAt (X : ℕ → Encl) (F : ℕ → Option (Bool × AzInt × Encl)) (e : AzInt) (M W ws : ℕ) :
     Option (Bool × Encl × Encl) :=
-  lnGammaPiece (X (W + 2 * lnGammaShiftExp W + 8 + 2 * W.log2)) e (fun _ => F (ws + 16))
-    (Encl.pi (W + 2 * lnGammaShiftExp W + 8 + 2 * W.log2)) (lnGammaShiftExp W)
-    (W + 2 * lnGammaShiftExp W + 8 + 2 * W.log2) M (AzNat.tangentNumbers M)
+  lnGammaPiece (X (W + 2 * gammaShiftExp 32768 W + 8 + 2 * W.log2)) e (fun _ => F (ws + 16))
+    (Encl.pi (W + 2 * gammaShiftExp 32768 W + 8 + 2 * W.log2)) (gammaShiftExp 32768 W)
+    (W + 2 * gammaShiftExp 32768 W + 8 + 2 * W.log2) M (AzNat.tangentNumbers M)
     (powerOf2 (-(AzNat.ofNat (W + 16)).toAzInt)) ws
 
 /-- An enclosure of width `O(2^(−V))` has relative width at most `8 · 2^(−W)` at a large
@@ -717,7 +717,7 @@ theorem pieceAt_conv {X : ℕ → Encl} {F : ℕ → Option (Bool × AzInt × En
         mul_le_mul_of_nonneg_right (by push_cast; linarith [(Nat.cast_nonneg c : (0 : ℝ) ≤ c)])
           hv.le
       linarith
-    obtain ⟨V, hV⟩ : ∃ V : ℕ, V = w + c + 2 * lnGammaShiftExp (w + c) + 8 + 2 * (w + c).log2 :=
+    obtain ⟨V, hV⟩ : ∃ V : ℕ, V = w + c + 2 * gammaShiftExp 32768 (w + c) + 8 + 2 * (w + c).log2 :=
       ⟨_, rfl⟩
     have hXA := hK V (by omega)
     obtain ⟨lam₀, hXL, hl0, hl8⟩ := lencl_of_level (V := V) hW64 (by omega) hv hK'
@@ -762,7 +762,7 @@ theorem pieceAt_conv {X : ℕ → Encl} {F : ℕ → Option (Bool × AzInt × En
         mul_le_mul_of_nonneg_right (by push_cast; linarith [(Nat.cast_nonneg c : (0 : ℝ) ≤ c)])
           hx₁.le
       linarith
-    obtain ⟨V, hV⟩ : ∃ V : ℕ, V = w + c + 2 * lnGammaShiftExp (w + c) + 8 + 2 * (w + c).log2 :=
+    obtain ⟨V, hV⟩ : ∃ V : ℕ, V = w + c + 2 * gammaShiftExp 32768 (w + c) + 8 + 2 * (w + c).log2 :=
       ⟨_, rfl⟩
     have hV64 : 64 ≤ V := by omega
     have : NeZero V := ⟨by omega⟩
@@ -806,7 +806,7 @@ theorem pieceAt_conv {X : ℕ → Encl} {F : ℕ → Option (Bool × AzInt × En
 
 /-- The number of terms shared by the three pieces. -/
 def betaTerms (ea eb es : AzInt) (W : ℕ) : ℕ :=
-  max (max (lgTerms ea W) (lgTerms eb W)) (lgTerms es W)
+  max (max (lgTerms 32768 ea W) (lgTerms 32768 eb W)) (lgTerms 32768 es W)
 
 theorem lnAbsBetaEncl_eq (A B S : ℕ → Encl) (ea eb es : AzInt)
     (Fa Fb Fs : ℕ → Option (Bool × AzInt × Encl)) (W ws : ℕ) :
@@ -816,12 +816,12 @@ theorem lnAbsBetaEncl_eq (A B S : ℕ → Encl) (ea eb es : AzInt)
           pieceAt S Fs es (betaTerms ea eb es W) W ws with
         | some (na, ta, qa), some (nb, tb, qb), some (ns, ts, qs) =>
           some ((na != nb) != ns,
-            Encl.add (W + 2 * lnGammaShiftExp W + 8 + 2 * W.log2)
-              (Encl.sub (W + 2 * lnGammaShiftExp W + 8 + 2 * W.log2)
-                (Encl.add (W + 2 * lnGammaShiftExp W + 8 + 2 * W.log2) ta tb) ts)
-              (Encl.half (lnOfEncl (Encl.div (W + 2 * lnGammaShiftExp W + 8 + 2 * W.log2)
-                (Encl.mul (W + 2 * lnGammaShiftExp W + 8 + 2 * W.log2) qa qb) qs)
-                (W + 2 * lnGammaShiftExp W + 8 + 2 * W.log2))))
+            Encl.add (W + 2 * gammaShiftExp 32768 W + 8 + 2 * W.log2)
+              (Encl.sub (W + 2 * gammaShiftExp 32768 W + 8 + 2 * W.log2)
+                (Encl.add (W + 2 * gammaShiftExp 32768 W + 8 + 2 * W.log2) ta tb) ts)
+              (Encl.half (lnOfEncl (Encl.div (W + 2 * gammaShiftExp 32768 W + 8 + 2 * W.log2)
+                (Encl.mul (W + 2 * gammaShiftExp 32768 W + 8 + 2 * W.log2) qa qb) qs)
+                (W + 2 * gammaShiftExp 32768 W + 8 + 2 * W.log2))))
         | _, _, _ => none := rfl
 
 /-- **The enclosure of `ln |Γ(a) Γ(b) / Γ(s)|` converges** at convergent arguments: at every
@@ -832,14 +832,14 @@ theorem lnAbsBetaEncl_conv {A B S : ℕ → Encl} {Fa Fb Fs : ℕ → Option (Bo
     ∃ E : ℕ → ℝ, Tendsto E atTop (𝓝 0) ∧ ∀ᶠ w in atTop, ∃ (neg : Bool) (r : Encl) (x : ℝ),
       lnAbsBetaEncl A B S ea eb es Fa Fb Fs (w + c) w = some (neg, r) ∧ AEncl r x (E w) := by
   have hm4 : ∀ w, 4 ≤ betaTerms ea eb es w := fun w =>
-    le_trans (lgTerms_le ea w).1 (le_trans (le_max_left _ _) (le_max_left _ _))
+    le_trans (lgTerms_le 32768 ea w).1 (le_trans (le_max_left _ _) (le_max_left _ _))
   have hm : ∀ w, betaTerms ea eb es w ≤ w / 2 + 4 := fun w =>
-    max_le (max_le (lgTerms_le ea w).2 (lgTerms_le eb w).2) (lgTerms_le es w).2
+    max_le (max_le (lgTerms_le 32768 ea w).2 (lgTerms_le 32768 eb w).2) (lgTerms_le 32768 es w).2
   have hmt : Tendsto (fun w => 2 * betaTerms ea eb es w - 1) atTop atTop :=
     tendsto_atTop_mono (fun w => by
-      have : lgTerms ea w ≤ betaTerms ea eb es w :=
+      have : lgTerms 32768 ea w ≤ betaTerms ea eb es w :=
         le_trans (le_max_left _ _) (le_max_left _ _)
-      omega) (tendsto_lgTerms ea)
+      omega) (tendsto_lgTerms 32768 ea)
   obtain ⟨Ea, la, Ga, hEa, hla, hGa, heva⟩ := pieceAt_conv hA ea c hm4 hm hmt
   obtain ⟨Eb, lb, Gb, hEb, hlb, hGb, hevb⟩ := pieceAt_conv hB eb c hm4 hm hmt
   obtain ⟨Es, ls, Gs, hEs, hls, hGs, hevs⟩ := pieceAt_conv hS es c hm4 hm hmt
@@ -876,10 +876,10 @@ theorem lnAbsBetaEncl_conv {A B S : ℕ → Encl} {Fa Fb Fs : ℕ → Option (Bo
   obtain ⟨nb, tb, qb, tbv, qbv, hpb, htb, hqb, hlb0, hGb1, hGb2⟩ := hb
   obtain ⟨ns, ts, qs, tsv, qsv, hps, hts, hqs, hls0, hGs1, hGs2⟩ := hs
   rw [lnAbsBetaEncl_eq, hpa, hpb, hps]
-  obtain ⟨V, hV⟩ : ∃ V : ℕ, V = w + c + 2 * lnGammaShiftExp (w + c) + 8 + 2 * (w + c).log2 :=
+  obtain ⟨V, hV⟩ : ∃ V : ℕ, V = w + c + 2 * gammaShiftExp 32768 (w + c) + 8 + 2 * (w + c).log2 :=
     ⟨_, rfl⟩
   rw [← hV]
-  have hLlog := shiftExp_le_log2 (by omega : 4 ≤ w + c)
+  have hLlog := gammaShiftExp_le_log2 32768 (by omega : 4 ≤ w + c)
   have hlogw := log2_le_self (w + c)
   have hV64 : 64 ≤ V := by omega
   have hu0 : (0 : ℝ) < (1 / 2 : ℝ) ^ V := by positivity

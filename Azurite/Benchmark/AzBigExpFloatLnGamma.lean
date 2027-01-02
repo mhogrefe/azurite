@@ -67,7 +67,7 @@ def runAzBigExpFloatLnGamma (_limit : Nat) (cfg : Std.HashMap String String) (_s
       match x with
       | .finite _ e q _ _ =>
         let w := max 64 (P + 32 + lnGammaCancelBits x q)
-        let L := lnGammaShiftExp w
+        let L := gammaShiftExp 8192 w
         let V := w + 2 * L + 8 + 2 * w.log2
         let sh := lnGammaShift x e L
         let E := max (L + 1) (if e.sign then e.abs.toNat else 0)

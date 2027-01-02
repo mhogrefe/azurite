@@ -10,6 +10,8 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.AzBigExpFloat.LnGammaBracket
+public import Azurite.AzBigExpFloat.Equiv.AltSeries
+public import Azurite.AzBigExpFloat.Equiv.RisingEncl
 public import Azurite.AzBigExpFloat.Equiv.DirectedRounding
 public import Azurite.AzBigExpFloat.Equiv.LnEncl
 public import Azurite.AzBigExpFloat.Equiv.PiBracket
@@ -30,9 +32,9 @@ public import Azurite.Texts.BrentZimmermann.Chapter4.StirlingLogGamma
 `ln Γ(x)` — whatever the exponent argument `e`, which only chooses the shift
 (`lnGammaBracketEncl_spec`: the same from any enclosure of `x` with a positive lower end).
 The steps:
-`risingEncl_spec` (the rising product), `stirlingTermEncl_spec` (a coefficient of Stirling's
-series from a tangent number), `stirlingSumLoop_spec` (the partial sums, closed by the remainder
-bound of `stirlingMu_eq_sum_add` at whatever term the loop stops), `stirlingMuEncl_spec`,
+`risingEncl_spec` (the rising product, `Equiv/RisingEncl.lean`), `stirlingTermEncl_spec` (a coefficient of Stirling's
+series from a tangent number), `stirlingSumLoop_spec` (the sum, closed by the remainder
+bound of `stirlingMu_eq_sum_add` at whatever term the loop stops: `altSumLoop_isEncl`), `stirlingMuEncl_spec`,
 `lnGammaStirlingEncl_spec` (Stirling's formula for `y ≥ 1`), and the shift
 `BZ.log_Gamma_eq_log_Gamma_add_sub`.
 -/
@@ -59,14 +61,6 @@ theorem IsEncl.clamp0 {a : Encl} {x : ℝ} (ha : IsEncl a x) (hx : 0 ≤ x) :
   obtain ⟨l, h, hl, hh, h1, h2⟩ := ha
   obtain ⟨c, hc, hc0, hcle, -⟩ := clampNonneg_spec hl
   exact ⟨c, h, hc, hh, hc0, hcle.trans (max_le h1 hx), h2⟩
-
-/-- The rising product on enclosures. -/
-theorem risingEncl_spec {V : ℕ} [NeZero V] (hV : 2 ≤ V) {X : Encl} {xv : ℝ}
-    (hX : IsEnclPos X xv) : ∀ i : ℕ, IsEnclPos (risingEncl V X i) (∏ j ∈ range i, (xv + j))
-  | 0 => by rw [prod_range_zero]; exact enclosesPos_one
-  | i + 1 => by
-    rw [prod_range_succ, risingEncl]
-    exact (risingEncl_spec hV hX i).mul hV (hX.add hV (isEncl0_nat i))
 
 /-! ### Stirling's series -/
 
@@ -105,68 +99,28 @@ theorem stirlingTermEncl_spec {V : ℕ} [NeZero V] {M k : ℕ} (hk : 1 ≤ k) (h
   rw [stirlingCoeffT]
   ring
 
-/-- Closing the series at the term `k`: the remainder is between `0` and that term. -/
-theorem stirlingClose_spec {V : ℕ} [NeZero V] {k : ℕ} {acc τ : Encl} {S r b μ : ℝ}
-    (hacc : IsEncl acc S) (hτ : IsEncl0 τ b) (hμ : μ = S + r) (hsign : 0 ≤ (-1) ^ (k + 1) * r)
-    (habs : |r| ≤ b) :
-    IsEncl (if k % 2 = 1 then (acc.1, (addPrecRound acc.2 τ.2 V .Ceiling).1)
-      else ((subPrecRound acc.1 τ.2 V .Floor).1, acc.2)) μ := by
-  obtain ⟨l, h, hl, hh, h1, h2⟩ := hacc
-  obtain ⟨tl, th, -, hth, -, -, h4⟩ := hτ
-  rw [abs_le] at habs
-  split_ifs with hk
-  · rw [(Nat.even_iff.mpr (by omega : (k + 1) % 2 = 0)).neg_one_pow, one_mul] at hsign
-    obtain ⟨u, hu, hu1⟩ := addCeiling_ge hh hth V
-    exact ⟨l, u, hl, hu, by linarith, by linarith⟩
-  · rw [(Nat.odd_iff.mpr (by omega : (k + 1) % 2 = 1)).neg_one_pow] at hsign
-    obtain ⟨u, hu, hu1, -⟩ := subFloor_le hl hth V
-    exact ⟨u, h, hu, hh, by linarith, by linarith⟩
+/-- The terms of Stirling's series envelop `μ(y)`. -/
+theorem stirlingMu_envelope {y : ℝ} (hy : 0 < y) {k : ℕ} (hk : 1 ≤ k) :
+    ∃ r : ℝ, DLMF.stirlingMu y = altPartial (fun k => stirlingCoeffT k / y ^ (2 * k - 1)) k + r ∧ 0 ≤ (-1) ^ (k + 1) * r ∧
+      |r| ≤ stirlingCoeffT k / y ^ (2 * k - 1) := by
+  obtain ⟨r, h1, h2, h3⟩ := stirlingMu_eq_sum_add hk hy
+  refine ⟨r, ?_, h2, h3⟩
+  rw [h1, altPartial]
+  congr 1
+  exact sum_congr rfl fun i _ => by rw [stirlingTermT, mul_div_assoc]
 
-/-- The loop encloses `μ(y)` wherever it stops. -/
-theorem stirlingSumLoop_spec {V : ℕ} [NeZero V] (hV : 2 ≤ V) {M : ℕ} {inv2 : Encl} {y : ℝ}
-    (hy : 0 < y) (hinv2 : IsEnclPos inv2 (1 / y ^ 2)) (tol : AzBigExpFloat) :
-    ∀ (fuel k : ℕ) (p acc : Encl), 1 ≤ k → k + fuel ≤ M →
-      IsEnclPos p (1 / y ^ (2 * k - 1)) →
-      IsEncl acc (∑ i ∈ range (k - 1), stirlingTermT (i + 1) y) →
-      IsEncl (stirlingSumLoop V (AzNat.tangentNumbers M) inv2 tol fuel k p acc)
-        (DLMF.stirlingMu y)
-  | 0, k, p, acc, hk, hkM, hp, hacc => by
-    obtain ⟨r, hμ, hsign, habs⟩ := stirlingMu_eq_sum_add hk hy
-    rw [stirlingSumLoop]
-    exact stirlingClose_spec hacc (stirlingTermEncl_spec hk (by omega) hp) hμ hsign habs
-  | fuel + 1, k, p, acc, hk, hkM, hp, hacc => by
-    have hτ := stirlingTermEncl_spec (V := V) hk (by omega : k ≤ M) hp
-    rw [stirlingSumLoop]
-    dsimp only
-    split_ifs with hstop hodd hodd
-    · obtain ⟨r, hμ, hsign, habs⟩ := stirlingMu_eq_sum_add hk hy
-      have := stirlingClose_spec (V := V) hacc hτ hμ hsign habs
-      rwa [ite_eq_left hodd] at this
-    · obtain ⟨r, hμ, hsign, habs⟩ := stirlingMu_eq_sum_add hk hy
-      have := stirlingClose_spec (V := V) hacc hτ hμ hsign habs
-      rwa [ite_eq_right hodd] at this
-    all_goals
-      have hp' : IsEnclPos (Encl.mul V p inv2) (1 / y ^ (2 * (k + 1) - 1)) := by
-        have := hp.mul hV hinv2
-        convert this using 1
-        rw [show 2 * (k + 1) - 1 = (2 * k - 1) + 2 by omega, pow_add]
-        field_simp
-      have hsum : ∑ i ∈ range (k + 1 - 1), stirlingTermT (i + 1) y
-          = ∑ i ∈ range (k - 1), stirlingTermT (i + 1) y + stirlingTermT k y := by
-        rw [show k + 1 - 1 = (k - 1) + 1 by omega, sum_range_succ,
-          show k - 1 + 1 = k by omega]
-      refine stirlingSumLoop_spec hV hy hinv2 tol fuel (k + 1) _ _ (by omega) (by omega) hp' ?_
-      rw [hsum]
-    · have : stirlingTermT k y = stirlingCoeffT k / y ^ (2 * k - 1) := by
-        rw [stirlingTermT, (Nat.even_iff.mpr (by omega : (k + 1) % 2 = 0)).neg_one_pow, one_mul]
-      rw [this]
-      exact hacc.add hτ.encloses
-    · have : ∑ i ∈ range (k - 1), stirlingTermT (i + 1) y + stirlingTermT k y
-          = ∑ i ∈ range (k - 1), stirlingTermT (i + 1) y - stirlingCoeffT k / y ^ (2 * k - 1) := by
-        rw [stirlingTermT, (Nat.odd_iff.mpr (by omega : (k + 1) % 2 = 1)).neg_one_pow]
-        ring
-      rw [this]
-      exact hacc.sub hτ.encloses
+/-- The sum encloses `μ(y)`. -/
+theorem stirlingSumLoop_spec {V : ℕ} [NeZero V] {M : ℕ} {inv inv2 : Encl} {y : ℝ}
+    (hy : 0 < y) (hinv : IsEnclPos inv (1 / y)) (hinv2 : IsEnclPos inv2 (1 / y ^ 2)) (tol : AzBigExpFloat) {fuel : ℕ} (hM : fuel + 1 ≤ M) :
+    IsEncl (stirlingSumLoop V (AzNat.tangentNumbers M) inv2 tol fuel 1 inv (Encl.exact zero)) (DLMF.stirlingMu y) := by
+  refine altSumLoop_isEncl (M := M) (t := fun k => stirlingCoeffT k / y ^ (2 * k - 1)) (q := fun k => 1 / y ^ (2 * k - 1)) hinv2 ?_ tol
+    (fun W k p hW hk hkM hp => ?_) (fun k hk => stirlingMu_envelope hy hk) fuel (V + 8) 1 _ _ (by omega) le_rfl (by omega) (by simpa using hinv)
+    (by simpa [altPartial] using isEncl0_exact_zero)
+  · intro k hk
+    rw [show 2 * (k + 1) - 1 = (2 * k - 1) + 2 by omega, pow_add]
+    field_simp
+  · have : NeZero W := ⟨by omega⟩
+    exact stirlingTermEncl_spec hk hkM hp
 
 /-- The enclosure of `μ(y)`. -/
 theorem stirlingMuEncl_spec {V : ℕ} [NeZero V] (hV : 2 ≤ V) {M : ℕ} (hM : 1 ≤ M) {Y : Encl}
@@ -180,9 +134,7 @@ theorem stirlingMuEncl_spec {V : ℕ} [NeZero V] (hV : 2 ≤ V) {M : ℕ} (hM : 
     convert this using 1
     field_simp
   unfold stirlingMuEncl
-  refine stirlingSumLoop_spec hV hy hinv2 tol (M - 1) 1 _ _ le_rfl (by omega) ?_ ?_
-  · simpa using hinv
-  · simpa using isEncl0_exact_zero
+  exact stirlingSumLoop_spec hy hinv hinv2 tol (by omega)
 
 /-- Stirling's formula on enclosures, without the constant: `ln Γ(y) − ½ ln (2π)` for
 `y ≥ 1`. -/
@@ -228,7 +180,7 @@ theorem one_le_of_lnGammaShift_eq_zero {x : AzBigExpFloat} {xv : ℝ} (hx : x.to
 positive lower end (`w ≥ 64`). -/
 theorem lnGammaBracketEncl_spec {X : Encl} {xv : ℝ} (hX : IsEnclPos X xv) (e : AzInt) {w : ℕ}
     (hw : 64 ≤ w) : IsEncl (lnGammaBracketEncl X e w) (Real.log (Real.Gamma xv)) := by
-  set L := lnGammaShiftExp w with hL
+  set L := gammaShiftExp 8192 w with hL
   set V := w + 2 * L + 8 + 2 * w.log2 with hVdef
   have hV : 64 ≤ V := by omega
   have : NeZero V := ⟨by omega⟩

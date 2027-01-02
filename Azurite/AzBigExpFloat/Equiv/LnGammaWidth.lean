@@ -10,6 +10,7 @@ License, Version 2.0. See <https://www.apache.org/licenses/LICENSE-2.0>.
 module
 
 public import Azurite.AzBigExpFloat.Equiv.EnclWidth
+public import Azurite.AzBigExpFloat.Equiv.LnGammaBracket
 public import Azurite.Theory.Transcendental.StirlingTermBound
 
 @[expose] public section
@@ -20,8 +21,7 @@ public import Azurite.Theory.Transcendental.StirlingTermBound
 `Equiv/LnGammaBracket.lean` proves that `lnGammaBracketEncl` encloses `ln Γ(x)`; here its width
 is bounded, piece by piece, with the calculus of `Equiv/EnclWidth.lean`:
 
-* `risingEncl_width`: the rising product, relative width `i (λ₀ + 12u)`;
-* `stirlingTermEncl_width`, `stirlingSumLoop_width`, `stirlingMuEncl_width`: Stirling's series —
+* `stirlingTermEncl_width`, `stirlingMuEncl_width`: Stirling's series —
   every term added costs `2TΛ + 4Bu`, and the series is closed by a term that is below the
   tolerance or is the last of the table;
 * `lnGammaStirlingEncl_width`: Stirling's formula.
@@ -32,23 +32,6 @@ namespace Azurite.AzBigExpFloat
 open Finset Encl
 
 variable {V : ℕ}
-
-/-- The rising product: relative width `i (λ₀ + 12 u)`. -/
-theorem risingEncl_width [NeZero V] (hu : (1 / 2 : ℝ) ^ V ≤ 1 / 8) {X : Encl} {xv lam₀ : ℝ}
-    (hX : LEncl X xv lam₀) (h0 : 0 ≤ lam₀) :
-    ∀ i : ℕ, LEncl (risingEncl V X i) (∏ j ∈ range i, (xv + j))
-      (i * (lam₀ + 12 * (1 / 2 : ℝ) ^ V))
-  | 0 => by
-    rw [prod_range_zero, risingEncl]
-    simpa using LEncl.exact toVal_one' one_pos
-  | i + 1 => by
-    rw [prod_range_succ, risingEncl]
-    have h1 := hX.add_exact (w := V) (b := Encl.nat i) hu h0 (toVal_ofAzNat_ofNat i)
-      (toVal_ofAzNat_ofNat i) (Nat.cast_nonneg i)
-    have h2 := (risingEncl_width hu hX h0 i).mul hu h1
-    refine h2.mono (le_of_eq ?_)
-    push_cast
-    ring
 
 /-- A term of Stirling's series: the relative width of the power, plus `12 u`. -/
 theorem stirlingTermEncl_width [NeZero V] (hu : (1 / 2 : ℝ) ^ V ≤ 1 / 8) {M k : ℕ} (hk : 1 ≤ k)
@@ -90,245 +73,12 @@ theorem stirlingTermEncl_width [NeZero V] (hu : (1 / 2 : ℝ) ^ V ≤ 1 / 8) {M 
   rw [stirlingCoeffT]
   ring
 
-theorem abs_stirlingTermT {k : ℕ} (hk : 1 ≤ k) {y : ℝ} (hy : 0 < y) :
-    |stirlingTermT k y| = stirlingCoeffT k / y ^ (2 * k - 1) := by
-  unfold stirlingTermT
-  rw [abs_div, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul,
-    abs_of_pos (stirlingCoeffT_pos hk), abs_of_pos (pow_pos hy _)]
-
-theorem abs_sum_stirlingTermT_le {M : ℕ} {y T : ℝ} (hy : 0 < y)
-    (hterm : ∀ k, 1 ≤ k → k ≤ M → stirlingCoeffT k / y ^ (2 * k - 1) ≤ T) {n : ℕ} (hn : n ≤ M) :
-    |∑ i ∈ range n, stirlingTermT (i + 1) y| ≤ n * T := by
-  refine (abs_sum_le_sum_abs _ _).trans ?_
-  calc ∑ i ∈ range n, |stirlingTermT (i + 1) y| ≤ ∑ _i ∈ range n, T :=
-        sum_le_sum fun i hi => by
-          rw [abs_stirlingTermT (by omega) hy]
-          exact hterm (i + 1) (by omega) (by have := mem_range.mp hi; omega)
-    _ = n * T := by rw [sum_const, card_range, nsmul_eq_mul]
-
-/-- Closing the series, with the width. -/
-theorem stirlingClose_width [NeZero V] {k : ℕ} {acc τ : Encl} {S r μ ε th B : ℝ}
-    (hacc : AEncl acc S ε) (hτ : τ.2.toVal = some (th : EReal)) (hμ : μ = S + r)
-    (hsign : 0 ≤ (-1) ^ (k + 1) * r) (habs : |r| ≤ th) (hB : |S| + ε + th ≤ B) :
-    AEncl (if k % 2 = 1 then (acc.1, (addPrecRound acc.2 τ.2 V .Ceiling).1)
-      else ((subPrecRound acc.1 τ.2 V .Floor).1, acc.2)) μ
-      (ε + th + 2 * B * (1 / 2 : ℝ) ^ V) := by
-  obtain ⟨l, h, hl, hh, h1, h2, h3⟩ := hacc
-  have hu0 : (0 : ℝ) ≤ (1 / 2 : ℝ) ^ V := by positivity
-  have hS := abs_le.mp (le_refl |S|)
-  have hr := abs_le.mp habs
-  have hth0 : 0 ≤ th := (abs_nonneg r).trans habs
-  split_ifs with hk
-  · rw [(Nat.even_iff.mpr (by omega : (k + 1) % 2 = 0)).neg_one_pow, one_mul] at hsign
-    obtain ⟨u, hu, hu1, hu2⟩ := addCeiling_abs hh hτ V
-    have hb : |h + th| ≤ B := by
-      rw [abs_le]
-      constructor <;> linarith
-    refine ⟨l, u, hl, hu, by linarith, by linarith, ?_⟩
-    nlinarith [mul_le_mul_of_nonneg_right hb hu0]
-  · rw [(Nat.odd_iff.mpr (by omega : (k + 1) % 2 = 1)).neg_one_pow] at hsign
-    obtain ⟨u, hu, hu1, hu2⟩ := subFloor_abs hl hτ V
-    have hb : |l - th| ≤ B := by
-      rw [abs_le]
-      constructor <;> linarith
-    refine ⟨u, h, hu, hh, by linarith, by linarith, ?_⟩
-    nlinarith [mul_le_mul_of_nonneg_right hb hu0]
-
-/-- The facts at one step of the loop: the term, its upper end, and the magnitudes. -/
-theorem stirlingStep_facts [NeZero V] (hu : (1 / 2 : ℝ) ^ V ≤ 1 / 8) {M : ℕ} {y : ℝ}
-    (hy : 0 < y) {Lam T B : ℝ} (hLam : Lam ≤ 1 / 2) (hT0 : 0 ≤ T)
-    (hterm : ∀ k, 1 ≤ k → k ≤ M → stirlingCoeffT k / y ^ (2 * k - 1) ≤ T)
-    (hBu : 4 * B * (1 / 2 : ℝ) ^ V ≤ 1)
-    (hB : M * (T + 2 * T * Lam + 1) + 2 * T + 1 ≤ B) {k : ℕ} {p : Encl} {lam ε : ℝ}
-    (hk : 1 ≤ k) (hkM : k ≤ M) (hp : LEncl p (1 / y ^ (2 * k - 1)) lam) (hlam : 0 ≤ lam)
-    (hlamL : lam + 12 * (1 / 2 : ℝ) ^ V ≤ Lam)
-    (hε : ε ≤ (k - 1 : ℕ) * (2 * T * Lam + 4 * B * (1 / 2 : ℝ) ^ V)) :
-    0 ≤ Lam ∧ 0 ≤ B ∧ 2 * T * Lam ≤ T ∧ 0 ≤ 2 * T * Lam + 4 * B * (1 / 2 : ℝ) ^ V ∧
-      (∃ th : ℝ, (stirlingTermEncl V (AzNat.tangentNumbers M) k p).2.toVal = some (th : EReal) ∧
-        stirlingCoeffT k / y ^ (2 * k - 1) ≤ th ∧
-        th ≤ 2 * (stirlingCoeffT k / y ^ (2 * k - 1))) ∧
-      AEncl (stirlingTermEncl V (AzNat.tangentNumbers M) k p)
-        (stirlingCoeffT k / y ^ (2 * k - 1)) (2 * T * Lam) ∧
-      |∑ i ∈ range (k - 1), stirlingTermT (i + 1) y| + ε + 2 * T ≤ B := by
-  have hu0 : (0 : ℝ) < (1 / 2 : ℝ) ^ V := by positivity
-  have hLam0 : 0 ≤ Lam := by linarith
-  have hTL0 : 0 ≤ T * Lam := mul_nonneg hT0 hLam0
-  have hTL : 2 * T * Lam ≤ T := by nlinarith
-  have hM0 : (0 : ℝ) ≤ M := Nat.cast_nonneg M
-  have hB0 : 0 ≤ B := by
-    have := mul_nonneg hM0 (by linarith : (0 : ℝ) ≤ T + 2 * T * Lam + 1)
-    linarith
-  have hD0 : 0 ≤ 2 * T * Lam + 4 * B * (1 / 2 : ℝ) ^ V := by
-    have := mul_nonneg hB0 hu0.le
-    linarith
-  have hτ := (stirlingTermEncl_width hu hk hkM hp).mono hlamL
-  have htk := hterm k hk hkM
-  have htk0 : 0 < stirlingCoeffT k / y ^ (2 * k - 1) :=
-    div_pos (stirlingCoeffT_pos hk) (pow_pos hy _)
-  have hτA := (hτ.toA hLam0 hLam).toA
-  obtain ⟨tl, th, htl, hth, p0, a1, b1, c1⟩ := hτ
-  have hexp2 : Real.exp Lam ≤ 2 := by
-    have := Real.exp_le_exp.mpr hLam
-    have h2 : Real.exp (1 / 2) ≤ 2 := by
-      have := Real.exp_one_lt_d9
-      have hsq : Real.exp (1 / 2) * Real.exp (1 / 2) = Real.exp 1 := by
-        rw [← Real.exp_add]; norm_num
-      nlinarith [Real.exp_pos (1 / 2 : ℝ)]
-    linarith
-  have hth2 : th ≤ 2 * (stirlingCoeffT k / y ^ (2 * k - 1)) := by
-    calc th ≤ tl * Real.exp Lam := c1
-      _ ≤ (stirlingCoeffT k / y ^ (2 * k - 1)) * 2 :=
-          mul_le_mul a1 hexp2 (Real.exp_pos _).le htk0.le
-      _ = _ := by ring
-  have hsum := abs_sum_stirlingTermT_le hy hterm (n := k - 1) (by omega)
-  have hk1 : ((k - 1 : ℕ) : ℝ) ≤ M := by exact_mod_cast (by omega : k - 1 ≤ M)
-  refine ⟨hLam0, hB0, hTL, hD0, ⟨th, hth, b1, hth2⟩, hτA.mono ?_, ?_⟩
-  · have := mul_le_mul_of_nonneg_right htk hLam0
-    linarith
-  · have e1 : ((k - 1 : ℕ) : ℝ) * T ≤ M * T := mul_le_mul_of_nonneg_right hk1 hT0
-    have e2 : ((k - 1 : ℕ) : ℝ) * (2 * T * Lam + 4 * B * (1 / 2 : ℝ) ^ V)
-        ≤ M * (2 * T * Lam + 1) := mul_le_mul hk1 (by linarith) hD0 hM0
-    linarith
-
-/-- Adding a term to the partial sum. -/
-theorem stirlingAcc_width [NeZero V] {M k : ℕ} (hk : 1 ≤ k) {p acc : Encl} {y ε εt T B : ℝ}
-    (hy : 0 < y) (hacc : AEncl acc (∑ i ∈ range (k - 1), stirlingTermT (i + 1) y) ε)
-    (hτ : AEncl (stirlingTermEncl V (AzNat.tangentNumbers M) k p)
-      (stirlingCoeffT k / y ^ (2 * k - 1)) εt)
-    (htk : stirlingCoeffT k / y ^ (2 * k - 1) ≤ T) (hεt : εt ≤ T)
-    (hmag : |∑ i ∈ range (k - 1), stirlingTermT (i + 1) y| + ε + 2 * T ≤ B) :
-    AEncl (if k % 2 = 1
-        then Encl.add V acc (stirlingTermEncl V (AzNat.tangentNumbers M) k p)
-        else Encl.sub V acc (stirlingTermEncl V (AzNat.tangentNumbers M) k p))
-      (∑ i ∈ range (k + 1 - 1), stirlingTermT (i + 1) y)
-      (ε + εt + 4 * B * (1 / 2 : ℝ) ^ V) := by
-  have hsum : ∑ i ∈ range (k + 1 - 1), stirlingTermT (i + 1) y
-      = ∑ i ∈ range (k - 1), stirlingTermT (i + 1) y + stirlingTermT k y := by
-    rw [show k + 1 - 1 = (k - 1) + 1 by omega, sum_range_succ, show k - 1 + 1 = k by omega]
-  have htk0 : 0 < stirlingCoeffT k / y ^ (2 * k - 1) :=
-    div_pos (stirlingCoeffT_pos hk) (pow_pos hy _)
-  rw [hsum]
-  split_ifs with hodd
-  · have e : stirlingTermT k y = stirlingCoeffT k / y ^ (2 * k - 1) := by
-      rw [stirlingTermT, (Nat.even_iff.mpr (by omega : (k + 1) % 2 = 0)).neg_one_pow, one_mul]
-    rw [e]
-    refine hacc.add (w := V) hτ (B := B) ?_
-    have h1 := abs_add_le (∑ i ∈ range (k - 1), stirlingTermT (i + 1) y)
-      (stirlingCoeffT k / y ^ (2 * k - 1))
-    rw [abs_of_pos htk0] at h1
-    linarith
-  · have e : ∑ i ∈ range (k - 1), stirlingTermT (i + 1) y + stirlingTermT k y
-        = ∑ i ∈ range (k - 1), stirlingTermT (i + 1) y
-          - stirlingCoeffT k / y ^ (2 * k - 1) := by
-      rw [stirlingTermT, (Nat.odd_iff.mpr (by omega : (k + 1) % 2 = 1)).neg_one_pow]
-      ring
-    rw [e]
-    refine hacc.sub (w := V) hτ (B := B) ?_
-    have h1 := abs_sub (∑ i ∈ range (k - 1), stirlingTermT (i + 1) y)
-      (stirlingCoeffT k / y ^ (2 * k - 1))
-    rw [abs_of_pos htk0] at h1
-    linarith
-
-/-- **The width of the sum of Stirling's series.**  `Λ ≤ 1/2` bounds the relative widths of
-all the terms, `T` the terms themselves, `B` the magnitudes; every term added costs
-`2TΛ + 4Bu`, and the closing term is below `tol` or is the last one, of index `M`. -/
-theorem stirlingSumLoop_width [NeZero V] (hu : (1 / 2 : ℝ) ^ V ≤ 1 / 8) {M : ℕ} {inv2 : Encl}
-    {y lam₂ : ℝ} (hy : 0 < y) (hinv2 : LEncl inv2 (1 / y ^ 2) lam₂) {tol : AzBigExpFloat} {tolv : ℝ}
-    (htol : tol.toVal = some (tolv : EReal)) {Lam T B : ℝ} (hLam : Lam ≤ 1 / 2) (hT0 : 0 ≤ T)
-    (hterm : ∀ k, 1 ≤ k → k ≤ M → stirlingCoeffT k / y ^ (2 * k - 1) ≤ T)
-    (hBu : 4 * B * (1 / 2 : ℝ) ^ V ≤ 1)
-    (hB : M * (T + 2 * T * Lam + 1) + 2 * T + 1 ≤ B) :
-    ∀ (fuel k : ℕ) (p acc : Encl) (lam ε : ℝ), 1 ≤ k → k + fuel = M →
-      LEncl p (1 / y ^ (2 * k - 1)) lam → 0 ≤ lam →
-      lam + fuel * (lam₂ + 6 * (1 / 2 : ℝ) ^ V) + 12 * (1 / 2 : ℝ) ^ V ≤ Lam →
-      AEncl acc (∑ i ∈ range (k - 1), stirlingTermT (i + 1) y) ε →
-      ε ≤ (k - 1 : ℕ) * (2 * T * Lam + 4 * B * (1 / 2 : ℝ) ^ V) →
-      AEncl (stirlingSumLoop V (AzNat.tangentNumbers M) inv2 tol fuel k p acc)
-        (DLMF.stirlingMu y)
-        (ε + fuel * (2 * T * Lam + 4 * B * (1 / 2 : ℝ) ^ V)
-          + max tolv (2 * (stirlingCoeffT M / y ^ (2 * M - 1))) + 2 * B * (1 / 2 : ℝ) ^ V) := by
-  have hu0 : (0 : ℝ) < (1 / 2 : ℝ) ^ V := by positivity
-  intro fuel
-  induction fuel with
-  | zero =>
-    intro k p acc lam ε hk hkM hp hlam hlamL hacc hε
-    have hkM' : k = M := by omega
-    obtain ⟨hLam0, hB0, hTL, hD0, ⟨th, hth, hth1, hth2⟩, hτA, hmag⟩ :=
-      stirlingStep_facts hu hy hLam hT0 hterm hBu hB hk (by omega) hp hlam
-        (by simpa using hlamL) hε
-    obtain ⟨r, hμ, hsign, habs⟩ := stirlingMu_eq_sum_add hk hy
-    rw [stirlingSumLoop]
-    have htkT := hterm k hk (by omega)
-    have := stirlingClose_width (V := V) hacc hth hμ hsign (habs.trans hth1)
-      (B := B) (by linarith)
-    refine this.mono ?_
-    have : th ≤ max tolv (2 * (stirlingCoeffT M / y ^ (2 * M - 1))) := by
-      rw [← hkM']
-      exact hth2.trans (le_max_right _ _)
-    simp only [Nat.cast_zero, zero_mul, add_zero]
-    linarith
-  | succ fuel ih =>
-    intro k p acc lam ε hk hkM hp hlam hlamL hacc hε
-    have hf0 : (0 : ℝ) ≤ fuel := Nat.cast_nonneg fuel
-    have hlam₂ : 0 ≤ lam₂ + 6 * (1 / 2 : ℝ) ^ V := by
-      obtain ⟨l, h, -, -, p0, a1, b1, c1⟩ := hinv2
-      by_contra hneg
-      push Not at hneg
-      have : Real.exp lam₂ < 1 := by
-        have := Real.exp_lt_exp.mpr (by linarith : lam₂ < 0)
-        rwa [Real.exp_zero] at this
-      nlinarith
-    push_cast at hlamL
-    have hlamL' : lam + 12 * (1 / 2 : ℝ) ^ V ≤ Lam := by
-      have := mul_nonneg hf0 hlam₂
-      linarith
-    obtain ⟨hLam0, hB0, hTL, hD0, ⟨th, hth, hth1, hth2⟩, hτA, hmag⟩ :=
-      stirlingStep_facts hu hy hLam hT0 hterm hBu hB hk (by omega) hp hlam hlamL' hε
-    have htkT := hterm k hk (by omega)
-    rw [stirlingSumLoop]
-    by_cases hstop : le (stirlingTermEncl V (AzNat.tangentNumbers M) k p).2 tol = true
-    · simp only [hstop, ↓reduceIte]
-      have hthtol : th ≤ tolv := (le_eq_true_iff hth htol).mp hstop
-      obtain ⟨r, hμ, hsign, habs⟩ := stirlingMu_eq_sum_add hk hy
-      have := stirlingClose_width (V := V) hacc hth hμ hsign (habs.trans hth1)
-        (B := B) (by linarith)
-      refine this.mono ?_
-      have h1 : th ≤ max tolv (2 * (stirlingCoeffT M / y ^ (2 * M - 1))) :=
-        hthtol.trans (le_max_left _ _)
-      have h2 : (0 : ℝ) ≤ ((fuel + 1 : ℕ) : ℝ) * (2 * T * Lam + 4 * B * (1 / 2 : ℝ) ^ V) :=
-        mul_nonneg (Nat.cast_nonneg _) hD0
-      linarith
-    · simp only [hstop, Bool.false_eq_true, ↓reduceIte]
-      have hp' : LEncl (Encl.mul V p inv2) (1 / y ^ (2 * (k + 1) - 1))
-          (lam + lam₂ + 6 * (1 / 2 : ℝ) ^ V) := by
-        have := hp.mul hu hinv2
-        convert this using 1
-        rw [show 2 * (k + 1) - 1 = (2 * k - 1) + 2 by omega, pow_add]
-        field_simp
-      have hlam' : 0 ≤ lam + lam₂ + 6 * (1 / 2 : ℝ) ^ V := by linarith
-      have hlamL'' : lam + lam₂ + 6 * (1 / 2 : ℝ) ^ V
-          + (fuel : ℝ) * (lam₂ + 6 * (1 / 2 : ℝ) ^ V) + 12 * (1 / 2 : ℝ) ^ V ≤ Lam := by
-        linarith
-      have hε' : ε + 2 * T * Lam + 4 * B * (1 / 2 : ℝ) ^ V
-          ≤ ((k + 1 - 1 : ℕ) : ℝ) * (2 * T * Lam + 4 * B * (1 / 2 : ℝ) ^ V) := by
-        have e : ((k + 1 - 1 : ℕ) : ℝ) = ((k - 1 : ℕ) : ℝ) + 1 := by
-          rw [show k + 1 - 1 = (k - 1) + 1 by omega]
-          push_cast
-          ring
-        rw [e]
-        linarith
-      have hacc' := stirlingAcc_width (V := V) (M := M) (p := p) hk hy hacc hτA htkT hTL hmag
-      have := ih (k + 1) _ _ _ _ (by omega) (by omega) hp' hlam' hlamL'' hacc' hε'
-      refine this.mono (le_of_eq ?_)
-      push_cast
-      ring
-
 /-- **The width of the enclosure of `μ(y)`**: `Λ = 2M (λ_Y + 12u)` bounds the relative widths
 of the terms. -/
-theorem stirlingMuEncl_width [NeZero V] (hu : (1 / 2 : ℝ) ^ V ≤ 1 / 8) {M : ℕ} (hM : 1 ≤ M)
+theorem stirlingMuEncl_width [NeZero V] (hV : 64 ≤ V) {M : ℕ} (hM : 1 ≤ M) (hMV : M ≤ V)
     {Y : Encl} {y lamY : ℝ} (hY : LEncl Y y lamY) (hlamY : 0 ≤ lamY) {tol : AzBigExpFloat} {tolv : ℝ}
-    (htol : tol.toVal = some (tolv : EReal)) {T B : ℝ} (hT0 : 0 ≤ T)
-    (hterm : ∀ k, 1 ≤ k → k ≤ M → stirlingCoeffT k / y ^ (2 * k - 1) ≤ T)
+    (htol : tol.toVal = some (tolv : EReal)) {T B : ℝ} (hT1 : 1 ≤ T)
+    (hterm : ∀ k, 1 ≤ k → k ≤ M → stirlingCoeffT k / y ^ (2 * k - 1) ≤ T) (hky : (M : ℝ) ≤ 27 / 10 * y)
     (hLam : 2 * M * (lamY + 12 * (1 / 2 : ℝ) ^ V) ≤ 1 / 2)
     (hBu : 4 * B * (1 / 2 : ℝ) ^ V ≤ 1)
     (hB : M * (T + 2 * T * (2 * M * (lamY + 12 * (1 / 2 : ℝ) ^ V)) + 1) + 2 * T + 1 ≤ B) :
@@ -336,6 +86,9 @@ theorem stirlingMuEncl_width [NeZero V] (hu : (1 / 2 : ℝ) ^ V ≤ 1 / 8) {M : 
       (M * (2 * T * (2 * M * (lamY + 12 * (1 / 2 : ℝ) ^ V)) + 4 * B * (1 / 2 : ℝ) ^ V)
         + max tolv (2 * (stirlingCoeffT M / y ^ (2 * M - 1))) + 2 * B * (1 / 2 : ℝ) ^ V) := by
   have hy : 0 < y := hY.pos
+  have hT0 : 0 ≤ T := by linarith
+  have hu : (1 / 2 : ℝ) ^ V ≤ 1 / 8 :=
+    (pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega : 3 ≤ V)).trans (by norm_num)
   have hu0 : (0 : ℝ) < (1 / 2 : ℝ) ^ V := by positivity
   set Lam := 2 * M * (lamY + 12 * (1 / 2 : ℝ) ^ V) with hLamdef
   have hM1 : (1 : ℝ) ≤ M := by exact_mod_cast hM
@@ -349,9 +102,9 @@ theorem stirlingMuEncl_width [NeZero V] (hu : (1 / 2 : ℝ) ^ V ≤ 1 / 8) {M : 
         = 2 * lamY + 18 * (1 / 2 : ℝ) ^ V))
     convert this using 1
     field_simp
-  have hacc : AEncl (Encl.exact zero) (∑ i ∈ range (1 - 1), stirlingTermT (i + 1) y) 0 := by
+  have hacc : AEncl (Encl.exact zero) (altPartial (fun k => stirlingCoeffT k / y ^ (2 * k - 1)) 1) 0 := by
     have h : zero.toVal = some ((0 : ℝ) : EReal) := by rw [toVal_zero, EReal.coe_zero]
-    rw [Nat.sub_self, range_zero, sum_empty]
+    rw [altPartial, Nat.sub_self, range_zero, sum_empty]
     exact ⟨0, 0, h, h, le_rfl, le_rfl, by simp⟩
   have hD0 : 0 ≤ 2 * T * Lam + 4 * B * (1 / 2 : ℝ) ^ V := by
     have hB0 : 0 ≤ B := by
@@ -366,9 +119,19 @@ theorem stirlingMuEncl_width [NeZero V] (hu : (1 / 2 : ℝ) ^ V ≤ 1 / 8) {M : 
     rw [hLamdef, Nat.cast_sub hM]
     push_cast
     nlinarith
-  have := stirlingSumLoop_width hu hy hinv2 htol hLam hT0 hterm hBu hB (M - 1) 1 _ _ _ 0
-    le_rfl (by omega) (by simpa using hinv) (by linarith) hcond hacc (by simp)
-  unfold stirlingMuEncl
+  have := altSumLoop_width (V := V) (M := M) (t := fun k => stirlingCoeffT k / y ^ (2 * k - 1)) (q := fun k => 1 / y ^ (2 * k - 1))
+    (term := fun W => stirlingTermEncl W (AzNat.tangentNumbers M)) (c := 12) (μ := DLMF.stirlingMu y) hV hMV hinv2 (by positivity)
+    (fun k hk => by
+      rw [show 2 * (k + 1) - 1 = (2 * k - 1) + 2 by omega, pow_add]
+      field_simp) htol hLam hT1 (by norm_num) (by norm_num)
+    (fun k hk _ => div_pos (stirlingCoeffT_pos hk) (pow_pos hy _)) hterm
+    (fun k hk hkM => stirlingTerm_succ_le hk hy (le_trans (by exact_mod_cast (by omega : k ≤ M)) hky))
+    (fun W k p lam hW hk hkM hp => by
+      have : NeZero W := ⟨by rintro rfl; norm_num at hW⟩
+      exact stirlingTermEncl_width hW hk hkM hp)
+    (fun k hk _ => stirlingMu_envelope hy hk) hBu hB (M - 1) (V + 8) 1 _ _ _ 0 le_rfl (by omega)
+    (SeriesState.first (by simpa using hinv) (by positivity) (hterm 1 le_rfl hM)) hcond hacc (by simp)
+  unfold stirlingMuEncl stirlingSumLoop
   refine this.mono ?_
   have hM' : ((M - 1 : ℕ) : ℝ) ≤ M := by exact_mod_cast Nat.sub_le M 1
   have := mul_le_mul_of_nonneg_right hM' hD0
@@ -509,7 +272,7 @@ theorem abs_stirlingMu_le {y : ℝ} (hy : 0 < y) : |DLMF.stirlingMu y| ≤ stirl
 
 /-- Stirling's formula on enclosures, with the terms bounded by `stirlingTerm_le`
 (`M ≤ 2.7 y`). -/
-theorem lnGammaStirlingEncl_width' (hV : 64 ≤ V) {M : ℕ} (hM : 1 ≤ M) {Y : Encl} {y lamY : ℝ}
+theorem lnGammaStirlingEncl_width' (hV : 64 ≤ V) {M : ℕ} (hM : 1 ≤ M) (hMV : M ≤ V) {Y : Encl} {y lamY : ℝ}
     (hY : LEncl Y y lamY) (hlamY : 0 ≤ lamY) (hy1 : 1 ≤ y) (hky : (M : ℝ) ≤ 27 / 10 * y)
     {tol : AzBigExpFloat} {tolv : ℝ} (htol : tol.toVal = some (tolv : EReal)) {B : ℝ}
     (hB : y + 2 ≤ B) (hBM : 3 * (M : ℝ) + 3 ≤ B) (hBlam : B * lamY ≤ 1 / 8)
@@ -542,7 +305,7 @@ theorem lnGammaStirlingEncl_width' (hV : 64 ≤ V) {M : ℕ} (hM : 1 ≤ M) {Y :
   have h4Bu : 4 * B * (1 / 2 : ℝ) ^ V ≤ 1 := by
     have := mul_le_mul_of_nonneg_right hB3 (mul_nonneg (by linarith : (0 : ℝ) ≤ B) hu0.le)
     nlinarith
-  have hμ := stirlingMuEncl_width hu hM hY hlamY htol (T := 1) (B := B) zero_le_one hterm
+  have hμ := stirlingMuEncl_width hV hM hMV hY hlamY htol (T := 1) (B := B) le_rfl hterm hky
     hLam h4Bu (by nlinarith)
   have hμ' : AEncl (stirlingMuEncl V M Y tol) (DLMF.stirlingMu y)
       (M * (2 * (2 * M * (lamY + 12 * (1 / 2 : ℝ) ^ V)) + 4 * B * (1 / 2 : ℝ) ^ V)
@@ -675,9 +438,9 @@ noncomputable def lnGammaWidthBound (lam₀ : ℝ) (w V δ M : ℕ) (B GQ Bf : �
 conditions. -/
 theorem lnGammaBracketEncl_width {X : Encl} {xv lam₀ : ℝ} (hX : LEncl X xv lam₀)
     (h0 : 0 ≤ lam₀) (e : AzInt) {w : ℕ} (hw : 64 ≤ w) {L V δ M : ℕ}
-    (hL : L = lnGammaShiftExp w) (hVd : V = w + 2 * L + 8 + 2 * w.log2)
+    (hL : L = gammaShiftExp 8192 w) (hVd : V = w + 2 * L + 8 + 2 * w.log2)
     (hδ : δ = lnGammaShift X.1 e L)
-    (hMd : M = lnGammaTerms w (max (L + 1) (if e.sign then e.abs.toNat else 0)))
+    (hMd : M = lnGammaTerms w (max (L + 1) (if e.sign then e.abs.toNat else 0))) (hMV : M ≤ V)
     {B GQ Bf : ℝ} (hky : (M : ℝ) ≤ 27 / 10 * (xv + δ)) (hB : xv + δ + 2 ≤ B)
     (hBM : 3 * (M : ℝ) + 3 ≤ B) (hBlam : B * (lam₀ + 6 * (1 / 2 : ℝ) ^ V) ≤ 1 / 8)
     (hBu : B ^ 2 * (1 / 2 : ℝ) ^ V ≤ 1 / 16)
@@ -746,7 +509,7 @@ theorem lnGammaBracketEncl_width {X : Encl} {xv lam₀ : ℝ} (hX : LEncl X xv l
       (one_le_of_lnGammaShift_eq_zero hxl (hδ.symm.trans hδ0)).trans hxl1
     rw [hδ0] at hky hB hlamQ hGQ hBf ⊢
     simp only [Nat.cast_zero, add_zero] at hky hB
-    have hS := lnGammaStirlingEncl_width' hV hM (hX.mono (by linarith : lam₀ ≤ lam₀
+    have hS := lnGammaStirlingEncl_width' hV hM hMV (hX.mono (by linarith : lam₀ ≤ lam₀
       + 6 * (1 / 2 : ℝ) ^ V)) (by positivity) hy1 hky htol hB hBM hBlam hBu hLam hεln hεμ
     have hC := (lnGammaConst_width hV).mono (ε' := (lnW GQ V
         + 5 * (2 * ((0 : ℕ) : ℝ) * (lam₀ + 12 * (1 / 2 : ℝ) ^ V) + 21 * (1 / 2 : ℝ) ^ V)) / 2)
@@ -772,7 +535,7 @@ theorem lnGammaBracketEncl_width {X : Encl} {xv lam₀ : ℝ} (hX : LEncl X xv l
     have hY : LEncl (Encl.add V X (Encl.nat δ)) (xv + δ) (lam₀ + 6 * (1 / 2 : ℝ) ^ V) :=
       hX.add_exact (w := V) (b := Encl.nat δ) hu h0 (toVal_ofAzNat_ofNat δ)
         (toVal_ofAzNat_ofNat δ) hδ0'
-    have hS := lnGammaStirlingEncl_width' hV hM hY (by positivity) (by linarith) hky htol hB
+    have hS := lnGammaStirlingEncl_width' hV hM hMV hY (by positivity) (by linarith) hky htol hB
       hBM hBlam hBu hLam hεln hεμ
     have hC := lnGammaConstRising_width hV hX h0 δ hlamQ hGQ
     have hPpos : 0 < ∏ j ∈ range δ, (xv + j) :=

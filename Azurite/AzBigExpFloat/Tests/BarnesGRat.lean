@@ -60,3 +60,10 @@ private def G (x : String) (p : Nat) (m : RoundingMode := .Nearest) :=
 -- a large negative argument: exponent and sign
 #guard (fun r : AzBigExpFloat × Ordering => (r.1.exponent?.map toString, r.1.isNegative, r.2))
     (barnesGRatPrecRound (Q "-2000/3") 53 .Nearest) == (some "1608669", false, .lt)
+
+-- a very large negative argument, by reflection
+#guard (fun r : AzBigExpFloat × Ordering => (r.1.exponent?.map toString, r.1.isNegative, r.2))
+    (barnesGRatPrecRound (Q "-1000000000001/3") 53 .Nearest) == (some "2006340670938068395435600", true, .gt)
+
+-- a tiny argument
+#guard G "1/1000000000000000000000000000000000000000000000" 53 == ("1.0e-45", .lt)

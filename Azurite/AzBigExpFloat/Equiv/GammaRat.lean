@@ -95,19 +95,19 @@ theorem gammaRatTiny?_eq (q : AzRat) (h0 : q.num ≠ 0) (e : AzInt) (p : ℕ) [N
   rw [neg_neg] at hneg
   exact hneg.symm
 
-/-- The tiny-argument path of `1/Γ(q)` answers with the rounding of `1/Γ(q)`. -/
-theorem reciprocalGammaRatTiny?_eq (q : AzRat) (h0 : q.num ≠ 0) (e : AzInt) (p : ℕ) [NeZero p]
+/-- The tiny-argument path of `1/Γ(q)` answers with the rounding of every number between `q` and
+`q + q²`. -/
+theorem reciprocalGammaRatTiny?_eq_of (q : AzRat) (e : AzInt) (p : ℕ) [NeZero p]
     (mode : RoundingMode) {r : AzBigExpFloat × Ordering}
-    (h : reciprocalGammaRatTiny? q e p mode = some r) :
-    r = roundVal p mode (some (((Real.Gamma ((AzRat.toRat q : ℚ) : ℝ))⁻¹ : ℝ) : EReal)) := by
+    (h : reciprocalGammaRatTiny? q e p mode = some r) {v : ℝ}
+    (hval : gammaRatIsTiny q e p = true → ((AzRat.toRat q : ℚ) : ℝ) < v ∧ v < ((AzRat.toRat q : ℚ) : ℝ) + ((AzRat.toRat q : ℚ) : ℝ) ^ 2) :
+    r = roundVal p mode (some ((v : ℝ) : EReal)) := by
   unfold reciprocalGammaRatTiny? at h
   dsimp only at h
   split_ifs at h with hc
   have : NeZero (p + zivGuardBits + 8) := ⟨by omega⟩
-  have hx0 : ((AzRat.toRat q : ℚ) : ℝ) ≠ 0 := fun h' =>
-    h0 ((AzRat.toRat_eq_zero_iff q).mp (by exact_mod_cast h'))
   set xv := ((AzRat.toRat q : ℚ) : ℝ) with hxv
-  obtain ⟨hG1, hG2⟩ := inv_gamma_near_zero hx0 (abs_le_half_of_gammaRatIsTiny hc)
+  obtain ⟨hG1, hG2⟩ := hval hc
   obtain ⟨lo, hlo, hlo1, -⟩ := ofAzRatRound_floor_abs q (p + zivGuardBits + 8)
   obtain ⟨hi, hhi, hhi1, -⟩ := ofAzRatRound_ceiling_abs (q + q * q) (p + zivGuardBits + 8)
   have hv2 : ((AzRat.toRat (q + q * q) : ℚ) : ℝ) = xv + xv ^ 2 := by
@@ -119,8 +119,16 @@ theorem reciprocalGammaRatTiny?_eq (q : AzRat) (h0 : q.num ≠ 0) (e : AzInt) (p
   rw [fval_of_toVal_coe hlo] at hR1
   have hR2 := rounds_setPrecRound (isFinite_of_toVal_coe hhi)
   rw [fval_of_toVal_coe hhi] at hR2
-  exact roundingPossible_eq p mode (v := (Real.Gamma xv)⁻¹) hR1 hR2 (by linarith) (by linarith)
+  exact roundingPossible_eq p mode (v := v) hR1 hR2 (by linarith) (by linarith)
     (fun h' => absurd h' (by linarith)) h
+
+/-- The tiny-argument path of `1/Γ(q)` answers with the rounding of `1/Γ(q)`. -/
+theorem reciprocalGammaRatTiny?_eq (q : AzRat) (h0 : q.num ≠ 0) (e : AzInt) (p : ℕ) [NeZero p]
+    (mode : RoundingMode) {r : AzBigExpFloat × Ordering}
+    (h : reciprocalGammaRatTiny? q e p mode = some r) :
+    r = roundVal p mode (some (((Real.Gamma ((AzRat.toRat q : ℚ) : ℝ))⁻¹ : ℝ) : EReal)) :=
+  reciprocalGammaRatTiny?_eq_of q e p mode h fun hc =>
+    inv_gamma_near_zero (fun h' => h0 ((AzRat.toRat_eq_zero_iff q).mp (by exact_mod_cast h'))) (abs_le_half_of_gammaRatIsTiny hc)
 
 /-! ### The specifications -/
 

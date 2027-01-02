@@ -6788,3 +6788,29 @@ Source: dlmf.nist.gov/12.16 – 12.21 (V1.2.9).
 | §12.19 Tables, §12.20 Approximations, §12.21 Software | references only |
 
 Chapter 12 is complete apart from the items marked DEFERRED above.
+
+## Chapter 13 Confluent Hypergeometric Functions
+
+### §13.2 Definitions and Basic Properties (`Azurite/Texts/DLMF/Chapter13/Section2*.lean`, 14 files) — DONE 2027-01-01
+
+Source: dlmf.nist.gov/13.2 (V1.2.9), 13.2.1–13.2.44. Functions: `kummerM` (13.2.2), `olverM` (`𝐌`, 13.2.3), `kummerUL a b w` (`U` on the surface of the logarithm, `z = eʷ`; 13.2.42, and its limit
+in `b` for `b ∈ ℤ`), `kummerU a b z` (principal value, `kummerUL_log`). `ze^{±πi}` is `w ± πi`. Formulas are proved for `b ∉ ℤ` and extended by continuity in `b` (`eq_of_nonint`).
+
+| DLMF | Lean | Notes |
+|---|---|---|
+| 13.2.1 | **`dlmf_13_2_1`** (`M`), `olverM_ode`, `kummerUL_ode`, **`dlmf_13_2_1_U`** (principal value) | the remark on the limit of the hypergeometric equation is not stated |
+| 13.2.2–13.2.5 | **`dlmf_13_2_2`**, **`dlmf_13_2_i_entire`** (13.2.3), **`dlmf_13_2_4`**, **`dlmf_13_2_i_meromorphic`**, **`dlmf_13_2_5`**, **`dlmf_13_2_i_polynomial`** | `𝐌` is jointly continuous and holomorphic in each variable |
+| 13.2.6 | **`dlmf_13_2_6`**, **`dlmf_13_2_6_unique`**, **`dlmf_13_2_6_principal`** | `kummerUL_expansion` is the whole expansion 13.7.3 for `\|ph z\| ≤ 3π/2 − δ`; `kummerUL_eq_integral` is 13.4.4 for `z > 0` |
+| 13.2.7, 13.2.8, 13.2.10, 13.2.11 | **`dlmf_13_2_7`**, **`dlmf_13_2_7'`**, **`dlmf_13_2_7_polynomial`**, **`dlmf_13_2_8`**, **`dlmf_13_2_8'`**, **`dlmf_13_2_10`**, **`dlmf_13_2_11`** | the forms with `M` need `b`, resp. `1 − a − n`, `≠ 0, −1, −2, …` |
+| 13.2.9 | **`dlmf_13_2_9`**, `kummerUL_logSeries` | derivative in `b` of 13.2.42, term by term |
+| 13.2.12 | **`dlmf_13_2_12`** (`b ∉ ℤ`), **`dlmf_13_2_12_int`** (limit), **`dlmf_13_2_ii_entire`** | |
+| 13.2.13–13.2.22 | **`dlmf_13_2_13`** … **`dlmf_13_2_22`** | `z → 0` in any sector `α ≤ ph z ≤ β`; only 13.2.19 needs the exclusion of `a = 0, −1, …` |
+| 13.2.23 | **`dlmf_13_2_23`** | |
+| 13.2.24, 13.2.25 | **`dlmf_13_2_24_25`** (sectors reduced by `δ`), **`not_numSat_edge`** | the closed sectors fail in general, see errata |
+| 13.2.26–13.2.32 | **`dlmf_13_2_26`** … **`dlmf_13_2_32`** | `KummerPair` (fundamental pair) and `NumSatZero`; 27 and 29 are multiples of `U`, 28 by the recurrences of its coefficients |
+| 13.2.33–13.2.38 | **`dlmf_13_2_33`** … **`dlmf_13_2_38`** | `wronskL` on the surface, `wronskL_log` for the cut plane, `dlmf_13_2_34_principal` |
+| 13.2.39–13.2.44 | **`dlmf_13_2_39`** … **`dlmf_13_2_44`** | 13.2.41 and 13.2.43 with `𝐌 = M/Γ(b)`, so for every `b`; `dlmf_13_2_40_principal`, `dlmf_13_2_42_principal` |
+
+Items deferred earlier for want of `U` that can now be done: 6.11.2, 6.11.3, 7.11.5, 8.5.3, 9.6.21, 10.16.6, 10.16.8, 10.39.6, 10.39.8 (by `kummerUL_unique`). Those with Whittaker functions
+(8.5.5, 9.6.22, 2.11.29, 2.11.31) need §13.14 or §13.19.
+

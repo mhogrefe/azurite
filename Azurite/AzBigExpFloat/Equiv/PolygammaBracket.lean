@@ -86,49 +86,18 @@ theorem polyTermEncl_spec {V : ℕ} [NeZero V] {M k : ℕ} (hk : 1 ≤ k) (hkM :
   convert h using 1
   ring
 
-/-- The loop encloses `polyNu n y` wherever it stops. -/
-theorem polySumLoop_spec {V : ℕ} [NeZero V] (hV : 2 ≤ V) {M n : ℕ} (hn : 1 ≤ n) {inv2 : Encl}
-    {y : ℝ} (hy : 0 < y) (hinv2 : IsEnclPos inv2 (1 / y ^ 2)) (tol : AzBigExpFloat) :
-    ∀ (fuel k : ℕ) (p acc : Encl), 1 ≤ k → k + fuel ≤ M →
-      IsEnclPos p (1 / y ^ (2 * k)) →
-      IsEncl acc (∑ i ∈ range (k - 1), polyVTerm n (i + 1) y) →
-      IsEncl (polySumLoop V (AzNat.tangentNumbers M) n inv2 tol fuel k p acc) (polyNu n y)
-  | 0, k, p, acc, hk, hkM, hp, hacc => by
-    obtain ⟨r, hν, hsign, habs⟩ := polyNu_eq_sum_add hn hk hy
-    rw [polySumLoop]
-    exact stirlingClose_spec hacc (polyTermEncl_spec hk (by omega) n hp) hν hsign habs
-  | fuel + 1, k, p, acc, hk, hkM, hp, hacc => by
-    have hτ := polyTermEncl_spec (V := V) hk (by omega : k ≤ M) n hp
-    obtain ⟨r, hν, hsign, habs⟩ := polyNu_eq_sum_add hn hk hy
-    have hclose := stirlingClose_spec (V := V) hacc hτ hν hsign habs
-    rw [polySumLoop]
-    dsimp only
-    split_ifs with hstop hodd hodd
-    · rwa [ite_eq_left hodd] at hclose
-    · rwa [ite_eq_right hodd] at hclose
-    all_goals
-      have hp' : IsEnclPos (Encl.mul V p inv2) (1 / y ^ (2 * (k + 1))) := by
-        have := hp.mul hV hinv2
-        convert this using 1
-        rw [show 2 * (k + 1) = 2 * k + 2 by omega, pow_add]
-        field_simp
-      have hsum : ∑ i ∈ range (k + 1 - 1), polyVTerm n (i + 1) y
-          = ∑ i ∈ range (k - 1), polyVTerm n (i + 1) y + polyVTerm n k y := by
-        rw [show k + 1 - 1 = (k - 1) + 1 by omega, sum_range_succ,
-          show k - 1 + 1 = k by omega]
-      refine polySumLoop_spec hV hn hy hinv2 tol fuel (k + 1) _ _ (by omega) (by omega) hp' ?_
-      rw [hsum]
-    · have : polyVTerm n k y = psiCoeffT k * ((2 * k).ascFactorial n : ℝ) / y ^ (2 * k) := by
-        rw [polyVTerm, (Nat.even_iff.mpr (by omega : (k + 1) % 2 = 0)).neg_one_pow, one_mul]
-      rw [this]
-      exact hacc.add hτ.encloses
-    · have : ∑ i ∈ range (k - 1), polyVTerm n (i + 1) y + polyVTerm n k y
-          = ∑ i ∈ range (k - 1), polyVTerm n (i + 1) y
-            - psiCoeffT k * ((2 * k).ascFactorial n : ℝ) / y ^ (2 * k) := by
-        rw [polyVTerm, (Nat.odd_iff.mpr (by omega : (k + 1) % 2 = 1)).neg_one_pow]
-        ring
-      rw [this]
-      exact hacc.sub hτ.encloses
+/-- The sum encloses `polyNu n y`. -/
+theorem polySumLoop_spec {V : ℕ} [NeZero V] {M n : ℕ} (hn : 1 ≤ n) {inv2 : Encl} {y : ℝ}
+    (hy : 0 < y) (hinv2 : IsEnclPos inv2 (1 / y ^ 2)) (tol : AzBigExpFloat) {fuel : ℕ} (hM : fuel + 1 ≤ M) :
+    IsEncl (polySumLoop V (AzNat.tangentNumbers M) n inv2 tol fuel 1 inv2 (Encl.exact zero)) (polyNu n y) := by
+  refine altSumLoop_isEncl (M := M) (t := fun k => psiCoeffT k * ((2 * k).ascFactorial n : ℝ) / y ^ (2 * k)) (q := fun k => 1 / y ^ (2 * k)) hinv2 ?_ tol
+    (fun W k p hW hk hkM hp => ?_) (fun k hk => polyNu_eq_sum_add hn hk hy) fuel (V + 8) 1 _ _ (by omega) le_rfl (by omega) (by simpa using hinv2)
+    (by simpa [altPartial] using isEncl0_exact_zero)
+  · intro k _
+    rw [show 2 * (k + 1) = 2 * k + 2 by ring, pow_add]
+    field_simp
+  · have : NeZero W := ⟨by omega⟩
+    exact polyTermEncl_spec hk hkM n hp
 
 /-- The asymptotic series on enclosures: `(−1)ⁿ⁺¹ ψ⁽ⁿ⁾(y)` for `y > 0`. -/
 theorem polyStirlingEncl_spec {V : ℕ} (hV : 64 ≤ V) {M : ℕ} (hM : 1 ≤ M) {n : ℕ} (hn : 1 ≤ n)
@@ -143,8 +112,7 @@ theorem polyStirlingEncl_spec {V : ℕ} (hV : 64 ≤ V) {M : ℕ} (hM : 1 ≤ M)
     have := hinv.mul hV2 hinv
     convert this using 1
     field_simp
-  have hS := polySumLoop_spec hV2 (M := M) hn hy hinv2 tol (M - 1) 1 _ _ le_rfl (by omega)
-    (by simpa using hinv2) (by simpa using isEncl0_exact_zero)
+  have hS := polySumLoop_spec (V := V) (M := M) hn hy hinv2 tol (fuel := M - 1) (by omega)
   have hlead := (isEncl0_ofAzNat (AzNat.factorial (n - 1))).encloses.add (w := V)
     (((isEncl0_ofAzNat (AzNat.factorial n)).mul (w := V) hinv.encloses0).encloses.half)
   rw [AzNat.toNat_factorial, AzNat.toNat_factorial] at hlead

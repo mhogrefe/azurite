@@ -34,10 +34,12 @@ comparison against the exact value; `barnesG x` rounds to nearest at the precisi
   rounding boundary (the bracket converges: `Equiv/BarnesGWidth.lean`), and correct at every
   fuel on the special values, the zeros and the integers up to `64`.  Nothing is known about
   the arithmetic nature of the other values, so the fuel stays.
-* **Cost.**  For a negative `x` the shift, and the cost, grow with `|x|`: there is no
-  reflection formula in elementary functions.  The fuel of a negative argument is practically
-  unbounded: an astronomically negative argument runs (or exhausts the memory) rather than
-  giving a `NaN` for want of fuel.
+* **Tiny arguments.**  `G(x)` is between `x` and `x + x²` (`DLMF.barnesGR_near_zero`), as `1/Γ(x)` is,
+  so that the test of `1/Γ` for a tiny `x` is used (`reciprocalGammaTiny?`), at a cost that does not
+  grow with the exponent of `x`.
+* **Cost.**  For a large negative `x` the bracket uses a reflection formula, so that the cost
+  grows only with the number of bits of `|x|`.  The fuel of a negative argument is practically
+  unbounded, so that it is not answered with a `NaN` for want of fuel.
 -/
 
 namespace Azurite.AzBigExpFloat
@@ -63,7 +65,10 @@ def barnesGRealFuel (fuel : Nat) (x : AzBigExpFloat) (p : Nat) (mode : RoundingM
       setPrecRound (ofAzNat (barnesGNat (truncToAzInt x).abs.toNat)) p mode
     else zivLoop (barnesGApprox x) p mode fuel (max 64 (p + 32))
   else if p = 0 then (nan, .eq)
-  else zivLoop (barnesGApprox x) p mode fuel (max 64 (p + 32))
+  else
+    match reciprocalGammaTiny? x (expOf x) (x.precision?.getD 1) p mode with
+    | some r => r
+    | none => zivLoop (barnesGApprox x) p mode fuel (max 64 (p + 32))
 
 /-- **`G(x)` rounded to precision `p` with `mode`, with the fuel of the Ziv loop explicit**,
 and the comparison with the exact value.  The specification is

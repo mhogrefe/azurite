@@ -82,3 +82,17 @@ private def G (x : String) (p : Nat) (m : RoundingMode := .Nearest) :=
 -- a large negative argument (the shift is about `1000`): exponent and sign, not the decimals
 #guard (fun r : AzBigExpFloat × Ordering => (r.1.exponent?.map toString, r.1.isNegative, r.2))
     (barnesGPrecRound (F "-2001/2") 53 .Nearest) == (some "3913340", true, .gt)
+
+-- a very large negative argument, by reflection: exponent and sign; beside `−2001/2` above, which
+-- is reflected too
+#guard (fun r : AzBigExpFloat × Ordering => (r.1.exponent?.map toString, r.1.isNegative))
+    (barnesGPrecRound (F "-1000000000001/2") 53 .Nearest) == (some "4587386822192265340466485", true)
+-- the reflection and the shift agree at a level at which both are possible
+#guard match barnesDirEncl (barnesPt (F "-1501/2")) 100, (barnesReflect (F "-1501/2") 100).bind (barnesReflEncl · 100) with
+  | some a, some b => a.1 == b.1 && le a.2.1 b.2.2 && le b.2.1 a.2.2
+  | _, _ => false
+
+-- tiny arguments, `x < G(x) < x + x²`, at no cost in the exponent
+#guard barnesGPrecRound (one <<< AzInt.ofInt (-1000000)) 53 .Nearest == ((setPrecRound (one <<< AzInt.ofInt (-1000000)) 53 .Nearest).1, .lt)
+#guard (barnesGPrecRound (one <<< AzInt.ofInt (-1000000)) 53 .Ceiling).2 == .gt
+#guard (barnesGPrecRound (-(one <<< AzInt.ofInt (-1000000))) 53 .Floor).2 == .lt

@@ -81,8 +81,8 @@ theorem coe_toRat_add_nat (q : AzRat) (k : ℕ) :
   push_cast
   field_simp
 
-/-- **A rational is an argument of the bracket.** -/
-theorem barnesArg_rat (q : AzRat) : BarnesArg (barnesRatIn q) ((AzRat.toRat q : ℚ) : ℝ) where
+/-- **A rational is a point of the bracket.** -/
+theorem barnesPtArg_rat (q : AzRat) : BarnesPtArg (barnesRatPt q) ((AzRat.toRat q : ℚ) : ℝ) where
   encl := fun V hV => by
     have : NeZero (V + barnesRatExp q + 32) := ⟨by omega⟩
     obtain ⟨l, hl, hl1, hl2⟩ := ofAzRatRound_floor_abs q (V + barnesRatExp q + 32)
@@ -109,6 +109,13 @@ theorem barnesArg_rat (q : AzRat) : BarnesArg (barnesRatIn q) ((AzRat.toRat q : 
       have : (1 / 2 : ℝ) ^ 32 ≤ 1 / 4 := by norm_num
       nlinarith
     linarith
+  num := fun w a D h => by
+    change barnesRatNum q w = some (a, D) at h
+    unfold barnesRatNum at h
+    split_ifs at h
+    rw [Option.some.injEq, Prod.mk.injEq] at h
+    obtain ⟨rfl, rfl⟩ := h
+    exact coe_toRat_eq_mkNorm q
   shift_gt := fun n => by
     have hlt := abs_coe_toRat_lt q
     have hden : (0 : ℝ) < q.den.toNat := den_pos_real q
@@ -199,6 +206,59 @@ theorem barnesArg_rat (q : AzRat) : BarnesArg (barnesRatIn q) ((AzRat.toRat q : 
         simp only [hs, Bool.not_false, ↓reduceIte, neg_one_mul]
         rw [abs_of_neg (div_neg_of_neg_of_pos h0 hden)]
 
+/-- **A rational is an argument of the bracket.** -/
+theorem barnesArg_rat (q : AzRat) : BarnesArg (barnesRatIn q) ((AzRat.toRat q : ℚ) : ℝ) where
+  pt := barnesPtArg_rat q
+  refl := fun w r h => by
+    change barnesRatReflect q w = some r at h
+    unfold barnesRatReflect at h
+    split_ifs at h with h1
+    obtain ⟨hs, hd⟩ := h1
+    dsimp only at h
+    split_ifs at h
+    rw [Option.some.injEq] at h
+    subst h
+    have hden : (0 : ℝ) < q.den.toNat := den_pos_real q
+    have hlt := abs_coe_toRat_lt q
+    have hval := coe_toRat_eq_sign_mul q
+    rw [hs] at hval
+    simp only [Bool.false_eq_true, ↓reduceIte, neg_one_mul] at hval
+    have hnn : (0 : ℝ) ≤ (q.num.toNat : ℝ) / q.den.toNat := by positivity
+    obtain ⟨xv, hxv⟩ : ∃ xv : ℝ, xv = ((AzRat.toRat q : ℚ) : ℝ) := ⟨_, rfl⟩
+    obtain ⟨m, hm⟩ : ∃ m, m = q.num / q.den + 1 := ⟨_, rfl⟩
+    rw [← hm]
+    have hmr : ((m.toNat : ℕ) : ℝ) = ((q.num / q.den).toNat : ℝ) + 1 := by rw [hm, AzNat.toNat_add, AzNat.toNat_one]; push_cast; rfl
+    have hq1 : (((q.num / q.den).toNat : ℕ) : ℝ) ≤ (q.num.toNat : ℝ) / q.den.toNat := by
+      rw [AzNat.toNat_div, le_div_iff₀ hden]; exact_mod_cast Nat.div_mul_le_self _ _
+    have hni := not_exists_int_of_den_ne_one q hd
+    rw [← hxv] at hlt hval hni ⊢
+    have u0 : 0 < xv + m.toNat := by rw [hmr]; linarith [(abs_lt.mp hlt).1]
+    have u1 : xv + m.toNat < 1 := by
+      refine lt_of_le_of_ne (by rw [hmr, hval]; linarith) fun h => hni ⟨1 - m.toNat, by push_cast; linarith⟩
+    have hmq : ((AzRat.toRat m.toAzInt.toAzRat : ℚ) : ℝ) = m.toNat := by rw [AzRat.toRat_toAzRat_int, AzNat.toInt_toAzInt]; push_cast; rfl
+    have h2q : ((AzRat.toRat (AzNat.ofNat 2).toAzInt.toAzRat : ℚ) : ℝ) = 2 := by rw [AzRat.toRat_toAzRat_int, AzNat.toInt_toAzInt, AzNat.toNat_ofNat]; push_cast; rfl
+    have eu : ((AzRat.toRat (q + m.toAzInt.toAzRat) : ℚ) : ℝ) = xv + m.toNat := by rw [AzRat.toRat_add, Rat.cast_add, hmq, ← hxv]
+    have e1 : ((AzRat.toRat ((AzNat.ofNat 2).toAzInt.toAzRat - q) : ℚ) : ℝ) = 2 - xv := by rw [AzRat.toRat_sub, Rat.cast_sub, h2q, ← hxv]
+    have e3 : ((AzRat.toRat ((AzNat.ofNat 2).toAzInt.toAzRat - (q + m.toAzInt.toAzRat)) : ℚ) : ℝ) = 2 - (xv + m.toNat) := by rw [AzRat.toRat_sub, Rat.cast_sub, h2q, eu]
+    refine ⟨xv + m.toNat, u0, u1, by ring, e1 ▸ barnesPtArg_rat _, eu ▸ barnesPtArg_rat _, e3 ▸ barnesPtArg_rat _, fun W hW S hS => ?_⟩
+    obtain ⟨⟨neg, S'⟩, hS1, rfl⟩ := Option.map_eq_some_iff.mp hS
+    have h4 := gammaRatSinEnclFast_spec _ _ hW hW hS1
+    rw [eu] at h4
+    have hp : 0 < Real.sin (Real.pi * (xv + m.toNat)) := Real.sin_pos_of_pos_of_lt_pi (mul_pos Real.pi_pos u0) (by nlinarith [Real.pi_pos])
+    have h5 : 0 < (if neg then (-1 : ℝ) else 1) * Real.sin (Real.pi * (xv + m.toNat)) := by
+      obtain ⟨l, -, -, -, a0, a1, -⟩ := h4; linarith
+    rw [sign_mul_eq_abs h5, abs_of_pos hp] at h4
+    exact h4
+  refl_none := ⟨(q.num / q.den + 1).toNat, fun w hw => by
+    change barnesRatReflect q w = none
+    unfold barnesRatReflect
+    split_ifs with h1
+    · dsimp only
+      refine ite_eq_right fun h2 => ?_
+      have h3 := (AzNat.compare_eq_lt_iff _ _).mp h2
+      rw [AzNat.toNat_ofNat] at h3; omega
+    · rfl⟩
+
 /-! ### The function -/
 
 /-- The bracket of `G(q)` is valid, or rejected. -/
@@ -213,6 +273,27 @@ theorem barnesGRatApprox_valid_or_none (q : AzRat)
         (barnesGApproxOf (barnesRatIn q) w).2 p mode = none :=
   gammaApproxOf_valid_or_none (fun _ _ hc => barnesGCoreOf_spec (barnesArg_rat q) hnz hw hc)
     w p mode
+
+/-- `|q| < 2^e` for `e = gammaRatExp q`. -/
+theorem abs_coe_toRat_lt_gammaRatExp (q : AzRat) : |((AzRat.toRat q : ℚ) : ℝ)| < (2 : ℝ) ^ (gammaRatExp q).toInt := by
+  have hden : (0 : ℝ) < q.den.toNat := den_pos_real q
+  have hval := coe_toRat_eq_sign_mul q
+  have hnn : (0 : ℝ) ≤ (q.num.toNat : ℝ) / q.den.toNat := by positivity
+  unfold gammaRatExp
+  by_cases hs : q.sign = true
+  · rw [hs] at hval ⊢
+    simp only [↓reduceIte, one_mul] at hval ⊢
+    obtain ⟨c, hc, h1, -⟩ := ofAzRatRound_ceiling_abs q 32
+    refine lt_of_le_of_lt ?_ (abs_lt_two_zpow_expOf hc)
+    rw [abs_of_nonneg (by rw [hval]; exact hnn)]
+    exact h1.trans (le_abs_self c)
+  · rw [Bool.not_eq_true] at hs
+    rw [hs] at hval ⊢
+    simp only [Bool.false_eq_true, ↓reduceIte, neg_one_mul] at hval ⊢
+    obtain ⟨c, hc, h1, -⟩ := ofAzRatRound_floor_abs q 32
+    refine lt_of_le_of_lt ?_ (abs_lt_two_zpow_expOf hc)
+    rw [abs_of_nonpos (by rw [hval]; linarith)]
+    linarith [neg_abs_le c]
 
 /-- **`G` of a rational is correctly rounded, or it is the loop with fuel** off the zeros and
 the small integers. -/
@@ -264,9 +345,23 @@ theorem barnesGRatPrecRoundFuel_eq_or_loop (fuel : ℕ) (q : AzRat) (p : ℕ) [N
             exact_mod_cast (le_max_left 64 _ : 64 ≤ barnesGExactBound p)
           rw [← e, hk]
           linarith
-  · right
-    rw [ite_eq_right hd, ite_eq_right hp]
+  · rw [ite_eq_right hd, ite_eq_right hp]
     have hni := not_exists_int_of_den_ne_one q hd
+    split
+    · next r hr =>
+      left
+      refine reciprocalGammaRatTiny?_eq_of q _ p mode hr fun hc => barnesGR_near_zero (fun h => hni ⟨0, by rw [h]; simp⟩) ?_
+      unfold gammaRatIsTiny at hc
+      rw [Bool.and_eq_true, Bool.and_eq_true, Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq] at hc
+      obtain ⟨⟨⟨h1, h2⟩, -⟩, -⟩ := hc
+      have h3 := abs_coe_toRat_lt_gammaRatExp q
+      have h4 : (gammaRatExp q).toInt ≤ -20 := by
+        have : (gammaRatExp q).toInt = -((gammaRatExp q).abs.toNat : ℤ) := by unfold AzInt.toInt; rw [h1]; rfl
+        unfold zivGuardBits at h2
+        omega
+      refine h3.le.trans ((zpow_le_zpow_right₀ (by norm_num) h4).trans (le_of_eq ?_))
+      norm_num
+    right
     exact ⟨fun m h => hni ⟨-(m : ℤ), by push_cast; exact h⟩, fun ⟨k, hk, _⟩ => hni ⟨k, hk⟩, rfl⟩
 
 /-- **The specification of `G` for a rational** (`ZivSpec`): sound at every fuel; complete in

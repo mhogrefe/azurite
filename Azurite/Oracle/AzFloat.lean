@@ -30,7 +30,9 @@ import Azurite.AzBigExpFloat.Product
 import Azurite.AzBigExpFloat.ExpConstants
 import Azurite.AzBigExpFloat.Ln2
 import Azurite.AzBigExpFloat.GammaConstants
+import Azurite.AzBigExpFloat.GlaisherKinkelin
 import Azurite.AzBigExpFloat.Lemniscate
+import Azurite.AzBigExpFloat.OmegaConstant
 import Azurite.AzBigExpFloat.GaussConstant
 import Azurite.AzBigExpFloat.PiConstants
 import Azurite.AzBigExpFloat.Pi
@@ -59,6 +61,8 @@ import Azurite.AzBigExpFloat.GenPochhammer
 import Azurite.AzBigExpFloat.GenPochhammerRat
 import Azurite.AzBigExpFloat.Polygamma
 import Azurite.AzBigExpFloat.PolygammaRat
+import Azurite.AzBigExpFloat.BarnesG
+import Azurite.AzBigExpFloat.BarnesGRat
 import Azurite.AzBigExpFloat.LnBetaRat
 import Azurite.AzBigExpFloat.Ln
 import Azurite.AzBigExpFloat.LambertW
@@ -313,6 +317,8 @@ class FloatDialect where
   polygammaRatPrecRound (n : Nat) (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
   trigammaPrecRound (x : F) (p : Nat) (mode : RoundingMode) : F × Ordering
   trigammaRatPrecRound (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
+  barnesGPrecRound (x : F) (p : Nat) (mode : RoundingMode) : F × Ordering
+  barnesGRatPrecRound (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
   agmPrecRound (x y : F) (p : Nat) (mode : RoundingMode) : F × Ordering
   agmRatPrecRound (q₁ q₂ : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
   asecPiPrecRound (x : F) (p : Nat) (mode : RoundingMode) : F × Ordering
@@ -407,6 +413,7 @@ class FloatDialect where
   lambertWm1RatPrecRound (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
   gammaOneQuarterPrecRound (p : Nat) (mode : RoundingMode) : F × Ordering
   gammaOneThirdPrecRound (p : Nat) (mode : RoundingMode) : F × Ordering
+  glaisherKinkelinPrecRound (p : Nat) (mode : RoundingMode) : F × Ordering
   lemniscateConstantPrecRound (p : Nat) (mode : RoundingMode) : F × Ordering
   ln10PrecRound (p : Nat) (mode : RoundingMode) : F × Ordering
   ln2PrecRound (p : Nat) (mode : RoundingMode) : F × Ordering
@@ -447,6 +454,7 @@ class FloatDialect where
   mulSubMulRatPrecRound (x y z : F) (w : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
   neg (x : F) : F
   ofAzRatRound (q : AzRat) (p : Nat) (mode : RoundingMode) : F × Ordering
+  omegaConstantPrecRound (p : Nat) (mode : RoundingMode) : F × Ordering
   oneDivPiPrecRound (p : Nat) (mode : RoundingMode) : F × Ordering
   oneDivSqrtPiPrecRound (p : Nat) (mode : RoundingMode) : F × Ordering
   oneDivSqrtTauPrecRound (p : Nat) (mode : RoundingMode) : F × Ordering
@@ -619,6 +627,8 @@ instance (priority := low) floatDialect : FloatDialect where
   polygammaRatPrecRound := AzFloat.polygammaRatPrecRound
   trigammaPrecRound := AzFloat.trigammaPrecRound
   trigammaRatPrecRound := AzFloat.trigammaRatPrecRound
+  barnesGPrecRound := AzFloat.barnesGPrecRound
+  barnesGRatPrecRound := AzFloat.barnesGRatPrecRound
   agmPrecRound := AzFloat.agmPrecRound
   agmRatPrecRound := AzFloat.agmRatPrecRound
   asecPiPrecRound := AzFloat.asecPiPrecRound
@@ -712,6 +722,7 @@ instance (priority := low) floatDialect : FloatDialect where
   lambertWm1RatPrecRound := AzFloat.lambertWm1RatPrecRound
   gammaOneQuarterPrecRound := AzFloat.gammaOneQuarterPrecRound
   gammaOneThirdPrecRound := AzFloat.gammaOneThirdPrecRound
+  glaisherKinkelinPrecRound := AzFloat.glaisherKinkelinPrecRound
   lemniscateConstantPrecRound := AzFloat.lemniscateConstantPrecRound
   ln10PrecRound := AzFloat.ln10PrecRound
   ln2PrecRound := AzFloat.ln2PrecRound
@@ -752,6 +763,7 @@ instance (priority := low) floatDialect : FloatDialect where
   mulSubMulRatPrecRound := AzFloat.mulSubMulRatPrecRound
   neg := AzFloat.neg
   ofAzRatRound := AzFloat.ofAzRatRound
+  omegaConstantPrecRound := AzFloat.omegaConstantPrecRound
   oneDivPiPrecRound := AzFloat.oneDivPiPrecRound
   oneDivSqrtPiPrecRound := AzFloat.oneDivSqrtPiPrecRound
   oneDivSqrtTauPrecRound := AzFloat.oneDivSqrtTauPrecRound
@@ -962,6 +974,8 @@ def exactPrecision (x y : AzBigExpFloat) : Nat :=
   polygammaRatPrecRound := AzBigExpFloat.polygammaRatPrecRound
   trigammaPrecRound := AzBigExpFloat.trigammaPrecRound
   trigammaRatPrecRound := AzBigExpFloat.trigammaRatPrecRound
+  barnesGPrecRound := AzBigExpFloat.barnesGPrecRound
+  barnesGRatPrecRound := AzBigExpFloat.barnesGRatPrecRound
   agmPrecRound := AzBigExpFloat.agmPrecRound
   agmRatPrecRound := AzBigExpFloat.agmRatPrecRound
   asecPiPrecRound := AzBigExpFloat.asecPiPrecRound
@@ -1055,6 +1069,7 @@ def exactPrecision (x y : AzBigExpFloat) : Nat :=
   lambertWm1RatPrecRound := AzBigExpFloat.lambertWm1RatPrecRound
   gammaOneQuarterPrecRound := AzBigExpFloat.gammaOneQuarterPrecRound
   gammaOneThirdPrecRound := AzBigExpFloat.gammaOneThirdPrecRound
+  glaisherKinkelinPrecRound := AzBigExpFloat.glaisherKinkelinPrecRound
   lemniscateConstantPrecRound := AzBigExpFloat.lemniscateConstantPrecRound
   ln10PrecRound := AzBigExpFloat.ln10PrecRound
   ln2PrecRound := AzBigExpFloat.ln2PrecRound
@@ -1095,6 +1110,7 @@ def exactPrecision (x y : AzBigExpFloat) : Nat :=
   mulSubMulRatPrecRound := AzBigExpFloat.mulSubMulRatPrecRound
   neg := AzBigExpFloat.neg
   ofAzRatRound := AzBigExpFloat.ofAzRatRound
+  omegaConstantPrecRound := AzBigExpFloat.omegaConstantPrecRound
   oneDivPiPrecRound := AzBigExpFloat.oneDivPiPrecRound
   oneDivSqrtPiPrecRound := AzBigExpFloat.oneDivSqrtPiPrecRound
   oneDivSqrtTauPrecRound := AzBigExpFloat.oneDivSqrtTauPrecRound
@@ -1765,7 +1781,9 @@ def irrationalConstants : List (String × (Nat → RoundingMode → Fl × Orderi
     ("gauss_constant", FloatDialect.gaussConstantPrecRound),
     ("gamma_one_quarter", FloatDialect.gammaOneQuarterPrecRound),
     ("gamma_one_third", FloatDialect.gammaOneThirdPrecRound),
+    ("glaisher_kinkelin_constant", FloatDialect.glaisherKinkelinPrecRound),
     ("lemniscate_constant", FloatDialect.lemniscateConstantPrecRound),
+    ("omega_constant", FloatDialect.omegaConstantPrecRound),
     ("pi_over_2", FloatDialect.piDiv2PrecRound), ("pi_over_3", FloatDialect.piDiv3PrecRound),
     ("pi_over_4", FloatDialect.piDiv4PrecRound), ("pi_over_6", FloatDialect.piDiv6PrecRound),
     ("pi_over_8", FloatDialect.piDiv8PrecRound), ("one_over_pi", FloatDialect.oneDivPiPrecRound),
@@ -3345,6 +3363,15 @@ def checkFloatTrigamma : String → Verdict :=
 `AzFloat.trigammaRatPrecRound`. -/
 def checkFloatTrigammaRational : String → Verdict :=
   checkFloatOfRational "trigamma_rational" FloatDialect.trigammaRatPrecRound
+
+/-- `Float`'s `barnes_g` family, against `AzFloat.barnesGPrecRound`. -/
+def checkFloatBarnesG : String → Verdict :=
+  checkFloatUnaryWith "barnes_g" FloatDialect.barnesGPrecRound
+
+/-- `Float::barnes_g_rational_prec[_round][_ref](q, p[, rm]) = (r, o)`, against
+`AzFloat.barnesGRatPrecRound`. -/
+def checkFloatBarnesGRational : String → Verdict :=
+  checkFloatOfRational "barnes_g_rational" FloatDialect.barnesGRatPrecRound
 
 /-- `name_prec_round[_ref](n, p, rm) = (z, o)` or `name_prec[_ref](n, p) = (z, o)`, possibly after
 `Float::`, and with an `&` before `n` in the `_ref` forms: a sequence of numbers with the index `n`,
